@@ -3,7 +3,7 @@ import test from 'node:test';
 import {data,drain} from './helpers.mjs';
 import {GameEngine} from '../src/core/engine.js';
 import {applySkill,battleSkillPlan} from '../src/core/battle.js';
-import {applyStatus} from '../src/core/status-effects.js';
+import {applyStatus,removeStatus,statusLevel} from '../src/core/status-effects.js';
 import {applyGuard} from '../src/core/battle-turns.js';
 import {unitKey} from '../src/core/buffs.js';
 import {xpThreshold} from '../src/core/progression.js';
@@ -11,6 +11,7 @@ import {validateSave} from '../src/core/save.js';
 import {recordDefeated} from '../src/core/records.js';
 import {reviveBones} from '../src/core/feigned-death.js';
 import {shiftingDungeonData} from '../src/core/shifting-dungeon.js';
+import {setBattleTrap} from '../src/core/battle-traps.js';
 import {trapSkillChoices} from '../src/core/trap-skills.js';
 
 const beetle='stone_beetle',slinger='goblin_5_slinger',trapper='goblin_5_trapper',dummy='kagaribi_soot_rat';
@@ -93,20 +94,23 @@ test('軽い罠は初回だけ発動し、反撃・投射軽減・有料魔法�
   const arrows=trial('classic',[slinger]),a=arrows.state;
   let hp=a.actors.nio.hp;enemyTurn(arrows,a.battle.enemies[0]);const full=hp-a.actors.nio.hp;
   nioCast(arrows,'trap_net');hp=a.actors.nio.hp;enemyTurn(arrows,a.battle.enemies[0]);
-  assert.equal(hp-a.actors.nio.hp,Math.floor(full*.75));assert.ok(!a.battle.traps);
+  assert.equal(hp-a.actors.nio.hp,Math.floor(full*.25));assert.ok(!a.battle.traps);
+  assert.equal(a.battle.stuns[unitKey(a.battle.enemies[0])],1);
+  hp=a.actors.nio.hp;enemyTurn(arrows,a.battle.enemies[0]);assert.equal(a.actors.nio.hp,hp);
   const caster=trial('classic',[dummy],'heal'),mage=caster.state.battle.enemies[0];
-  mage.hp--;nioCast(caster,'trap_siphon');const mp=mage.mp;enemyTurn(caster,mage);
-  assert.equal(mage.mp,mp-data.skills.heal.mp-2);assert.ok(!caster.state.battle.traps);
+  mage.hp--;caster.state.actors.nio.mp=0;nioCast(caster,'trap_siphon');const mp=mage.mp;enemyTurn(caster,mage);
+  const drain=Math.max(8,2*data.skills.heal.mp);assert.equal(mage.mp,mp-data.skills.heal.mp-drain);assert.equal(caster.state.actors.nio.mp,drain);assert.ok(!caster.state.battle.traps);
 });
 
 test('煤袋は防御中、追い足縄は同じ相手の2行動目、吊り天井は同巡の異なる2体で発動',()=>{
   const g=trial('classic',[dummy,dummy]),s=g.state,nio=s.actors.nio;
   let [a,b]=s.battle.enemies;
   nioCast(g,'trap_soot',nio);enemyTurn(g,a);assert.ok(s.battle.traps);
-  applyGuard(s.battle,nio);enemyTurn(g,a);assert.ok(a.statuses.includes('blindness'));a.statuses=[];
+  applyGuard(s.battle,nio);enemyTurn(g,a);assert.equal(statusLevel(a,'blindness'),2);removeStatus(a,'blindness');
   nioCast(g,'trap_snare',nio);enemyTurn(g,a);reload(g);
   [a,b]=g.state.battle.enemies;const target=g.state.actors.nio,hp=target.hp;
   enemyTurn(g,a);assert.equal(target.hp,hp);assert.ok(!g.state.battle.traps);
+  assert.equal(g.state.battle.stuns[unitKey(a)],1);enemyTurn(g,a);assert.equal(target.hp,hp);
   nioCast(g,'trap_ceiling',target);const initial=[a.hp,b.hp];enemyTurn(g,a);enemyTurn(g,a);
   assert.deepEqual([a.hp,b.hp],initial);enemyTurn(g,b);
   assert.ok(a.hp<initial[0]&&b.hp<initial[1]);assert.ok(!g.state.battle.traps);
@@ -116,11 +120,12 @@ test('逆巻き鈴は指定属性だけを防ぎ、火走り溝は油のある�
   const g=trial('classic',[dummy,dummy,dummy],'fire'),s=g.state,nio=s.actors.nio,[a,b,c]=s.battle.enemies;
   nioCast(g,'trap_bell_ice');let hp=nio.hp;enemyTurn(g,a);const full=hp-nio.hp;
   assert.ok(full>0&&s.battle.traps);nioCast(g,'trap_bell_fire');hp=nio.hp;enemyTurn(g,a);
-  assert.equal(hp-nio.hp,Math.floor(full*.5));
+  assert.equal(hp-nio.hp,0);
   nioCast(g,'trap_fireline');applyStatus(g.data,s,a,'oiled');applyStatus(g.data,s,b,'oiled');
   applySkill(g,nio,a,{name:'点火',effects:[{type:'damage',element:'fire',amount:1}]},'fire',false,null,false);
   assert.ok(a.statuses.includes('ablaze')&&b.statuses.includes('ablaze'));
   assert.ok(!b.statuses.includes('oiled')&&!c.statuses.includes('ablaze')&&!s.battle.traps);
+  assert.deepEqual(s.battle.stuns,{[unitKey(a)]:1,[unitKey(b)]:1});
 });
 
 test('甲割り万力は2度目のかばいを解除して本来の標的に命中させる',()=>{
@@ -128,7 +133,7 @@ test('甲割り万力は2度目のかばいを解除して本来の標的に命�
   nioCast(g,'trap_vise');applyGuard(s.battle,shell);const before=target.hp;
   nioCast(g,'attack',target);assert.equal(target.hp,before);
   s.battle.round++;nioCast(g,'attack',target);assert.ok(target.hp<before);
-  assert.ok(!shell.guard&&!s.battle.traps);assert.equal(s.battle.stuns[unitKey(shell)],2);
+  assert.ok(!shell.guard&&!s.battle.traps);assert.equal(s.battle.stuns[unitKey(shell)],3);
 });
 
 test('骨封じ棺は仮死の敵だけを選べて、他の敵の撃破で封印、先に復活した時は消える',()=>{
@@ -157,7 +162,7 @@ test('逆巻き鈴で範囲魔法の全対象を守り、次の魔法には効�
   g.award(0,xpThreshold(data,23),['ada']);
   const fire=()=>{for(const id of ids)s.actors[id].hp=g.stats(id).hp;const before=ids.map(id=>s.actors[id].hp);enemyTurn(g,caster);return ids.map((id,i)=>before[i]-s.actors[id].hp);};
   const full=fire();assert.ok(full.every(d=>d>0));
-  nioCast(g,'trap_bell_fire');assert.deepEqual(fire(),full.map(d=>Math.floor(d*.5)));assert.deepEqual(fire(),full);
+  nioCast(g,'trap_bell_fire');assert.deepEqual(fire(),full.map(()=>0));assert.deepEqual(fire(),full);
 });
 
 test('追い足縄は二連撃を1行動と数え、保存後の次の二連撃を丸ごと止める',()=>{
@@ -178,4 +183,66 @@ test('罠のない旧戦闘を読み込めて、設置者の重複・別陣営�
   ]){
     const bad=JSON.parse(good);spoil(bad.state.battle.traps);assert.ok(validateSave(bad,g.data).length);assert.throws(()=>g.load(JSON.stringify(bad)));assert.equal(g.save(),good);
   }
+});
+
+test('設置に使う1手に対して、返し針150%、自分も踏む踏み板200%、吊り天井は2体に各250%を返す',()=>{
+  for(const [id,rate] of [['trap_barb',1.5],['trap_treadle',2],['trap_ceiling',2.5]]){
+    const g=trial('classic',[dummy,dummy]),s=g.state,nio=s.actors.nio,[a,b]=s.battle.enemies;
+    const hp=a.hp;nioCast(g,'attack',a);const normal=hp-a.hp;
+    assert.ok(normal>0);a.hp=hp;
+    nioCast(g,id,id==='trap_ceiling'?nio:undefined);
+    assert.equal(a.hp,hp);enemyTurn(g,a);
+    if(id==='trap_ceiling'){
+      assert.equal(a.hp,hp);enemyTurn(g,b);
+      assert.equal(b.hp,hp-Math.floor(normal*rate));
+    }
+    assert.equal(a.hp,hp-Math.floor(normal*rate),id);
+    assert.ok(!s.battle.traps);
+  }
+});
+
+test('吸魔札は高額魔法で吸収量が増え、相手の残りMPと設置者の空きを超えない',()=>{
+  const g=trial('classic',[dummy],'firestorm'),s=g.state,foe=s.battle.enemies[0],nio=s.actors.nio;
+  const cost=data.skills.firestorm.mp,max=g.stats('nio').mp;
+  assert.ok(cost>4);
+  for(const [initial,remaining] of [[0,30],[max-1,3]]){
+    foe.mp=cost+remaining;nio.mp=initial;nio.hp=g.stats('nio').hp;
+    nioCast(g,'trap_siphon');enemyTurn(g,foe);
+    const lost=Math.min(remaining,cost*2);
+    assert.equal(foe.mp,remaining-lost);assert.equal(nio.mp,Math.min(max,initial+lost));
+  }
+});
+
+for(const mode of ['classic','grid','frontline']){
+  test(mode+' 骨封じ棺で仮死の2体を同時に封印し、生存者のMPを戦闘終了後まで回復する',()=>{
+    const g=trial(mode,['guard_2','guard_2',dummy]),s=g.state,[a,b]=s.battle.enemies;
+    s.actors.ada.hp=g.stats('ada').hp;s.actors.ada.mp=g.stats('ada').mp-1;
+    s.actors.nio.mp=0;const fallen=s.members.find(id=>s.actors[id].hp===0);
+    if(fallen)s.actors[fallen].mp=0;
+    a.hp=b.hp=0;recordDefeated(g);
+    nioCast(g,'trap_coffin',a);reload(g);
+    const live=g.state,roster=live.battle.enemies;
+    roster[2].hp=0;recordDefeated(g);
+    assert.ok(roster[0].sealed && roster[1].sealed && !live.battle.traps);
+    assert.equal(live.records.kills.guard_2,2);
+    const recovered=Math.ceil(g.stats('nio').mp/4);
+    assert.equal(live.actors.nio.mp,recovered);assert.equal(live.actors.ada.mp,g.stats('ada').mp);
+    if(fallen)assert.equal(live.actors[fallen].mp,0);
+    recordDefeated(g);assert.equal(live.actors.nio.mp,recovered);
+    assert.ok(g.dispatch({type:'battle.step'}));assert.ok(!live.battle);assert.equal(live.actors.nio.mp,recovered);
+  });
+}
+
+test('敵陣の逆巻き鈴も同属性の全段を防ぎ、着火時に即死する魔物を守る。別属性と付随状態は通る',()=>{
+  const g=trial('classic',[trapper,'kagaribi_ember_moth']),s=g.state,[gob,moth]=s.battle.enemies,source=s.actors.nio;
+  setBattleTrap(g,gob,gob,'trap_bell_fire');
+  const action={},hp=moth.hp,multi={name:'混合攻撃',effects:[
+    {type:'damage',amount:8,element:'fire'}, {type:'damage',amount:6,element:'ice'},
+    {type:'damage',amount:10,element:'fire'}, {type:'status',status:'blindness'}
+  ]};
+  const hit=(unit,skill)=>applySkill(g,source,unit,skill,'fire',false,null,true,null,1,null,null,action);
+  hit(moth,multi);
+  assert.ok(moth.hp>0 && moth.hp<hp);assert.ok(moth.statuses.includes('blindness'));assert.ok(!s.battle.traps);
+  const hpGob=gob.hp;hit(gob,{name:'炎の後段',effects:[multi.effects[0]]});assert.equal(gob.hp,hpGob);
+  applySkill(g,source,moth,{name:'次の炎',effects:[multi.effects[0]]},'fire');assert.equal(moth.hp,0);
 });

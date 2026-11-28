@@ -391,9 +391,11 @@ function referenceTable(container, headings, rows) {
 function drawBattleReferences(){
   const levels=data.jobProfile.personalSkills;
   const traps=trapSkillChoices(data,data.system.maxLevel).sort((a,b)=>levels.nio[a]-levels.nio[b]);
-  referenceTable('trap-table',['習得Lv','罠','発動条件と効果'],traps.map(id=>[
-    levels.nio[id],data.skills[id].name,data.skills[id].description
-  ]));
+  referenceTable('trap-table',['習得Lv','罠','発動条件','発動時の効果'],traps.map(id=>{
+    const skill=data.skills[id];
+    const [condition,reward]=skill.description.replace(/^1手で設置。| 設置者につき1基、1回発動。$/g,'').split(' → ');
+    return [levels.nio[id],skill.name,condition,reward??''];
+  }));
   referenceTable('medicine-table',['習得Lv','薬','主効果','副作用・発動条件'],medicineChoices(data,data.system.maxLevel).map(id=>{
     const skill=data.skills[id];
     const [main,side]=skill.description.split(' 副作用：');

@@ -60,32 +60,51 @@ export function goblinTrap(engine,owner,allies,foes) {
   const kind=pick(kinds),id=pick(choices.filter(id=>engine.data.skills[id].effects[0].trap===kind));
   return {id,target:kind==='coffin'?foes.find(feigning):engine.data.skills[id].target==='ally'?pick(allies):owner};
 }
+function addTrapStun(engine, target, count) {
+  if (applyStun(engine,target,{count,stack:'add'})) {
+    engine.state.battle.log.push(name(engine,target)+'は'+count+'手分のスタンを受けた。');
+  }
+}
+function maxMp(engine, target) {
+  return target.instance ? target.stats.mp : engine.stats(target.id).mp;
+}
+function recoverTrapMp(engine, target, amount) {
+  const restored=Math.min(amount,maxMp(engine,target)-target.mp);
+  target.mp+=restored;
+  if(restored>0)engine.state.battle.log.push(name(engine,target)+'のMPが'+restored+'回復した。');
+}
+
 export function snareAttack(engine,source,targets,contact) {
   const key=unitKey(source);let stopped=false;
   for(const t of traps(engine.state)){
     if(spec(engine,t).trap!=='snare'||!hostile(t,source))continue;
     const aimed=contact && targets.some(u=>unitKey(u)===t.target);
     if(!aimed){if(t.followers)t.followers=t.followers.filter(k=>k!==key);continue;}
-    if(t.followers?.includes(key)){trigger(engine,t);stopped=true;}
+    if(t.followers?.includes(key)){trigger(engine,t);addTrapStun(engine,source,1);stopped=true;}
     else (t.followers??=[]).push(key);
   }
   if(stopped)engine.state.battle.log.push(name(engine,source)+'は縄に足を取られ、攻撃できなかった。');
   return stopped;
 }
+export function bellBlocksDamage(engine,source,target,element,action) {
+  if(!action || Boolean(source.instance)===Boolean(target.instance))return false;
+  const key=(target.instance?'enemy:':'actor:')+element;
+  if(action.bells?.has(key))return true;
+  const bell=traps(engine.state).find(t=>hostile(t,source) && spec(engine,t).trap==='bell' && spec(engine,t).element===element);
+  if(!bell)return false;
+  trigger(engine,bell);
+  (action.bells??=new Set()).add(key);
+  return true;
+}
 export function trapDamageRate(engine,source,target,element,projectile,action) {
-  if(!action || Boolean(source.instance)===Boolean(target.instance))return 1;
-  const s=engine.state,side=target.instance?'enemy':'actor',bellKey=side+':'+element;
-  let rate=action.bells?.has(bellKey)?0.5:1;
-  for(const t of traps(s)){
-    if(!hostile(t,source))continue;
-    const effect=spec(engine,t);
-    if(projectile && effect.trap==='net' && !action.netUsed){
-      trigger(engine,t);rate*=0.75;action.netUsed=true;
-    } else if(effect.trap==='bell' && effect.element===element && !action.bells?.has(bellKey)){
-      trigger(engine,t);(action.bells??=new Set()).add(bellKey);rate*=0.5;
-    }
-  }
-  return rate;
+  if(bellBlocksDamage(engine,source,target,element,action))return 0;
+  if(!projectile || !action || action.netUsed || Boolean(source.instance)===Boolean(target.instance))return 1;
+  const net=traps(engine.state).find(t=>hostile(t,source) && spec(engine,t).trap==='net');
+  if(!net)return 1;
+  trigger(engine,net);
+  action.netUsed=true;
+  addTrapStun(engine,source,1);
+  return .25;
 }
 export function afterTrapAction(engine,source,targets,results,id,skill,contact,strike,itemId) {
   const s=engine.state;
@@ -94,13 +113,17 @@ export function afterTrapAction(engine,source,targets,results,id,skill,contact,s
     const kind=spec(engine,t).trap;
     if(kind==='treadle' && contact && results.some(r=>r.hit)){
       trigger(engine,t);
-      if(battleAlive(s,source))strike(unit(s,t.owner),source,t.skill,0.5);
+      if(battleAlive(s,source))strike(unit(s,t.owner),source,t.skill,2);
       continue;
     }
     if(!hostile(t,source))continue;
     if(kind==='siphon' && !itemId && skill.mp>0 && abilityCategory(id)==='magic'){
-      trigger(engine,t);const loss=Math.min(source.mp,2);source.mp-=loss;
-      s.battle.log.push(name(engine,source)+'のMPが'+loss+'減った。');continue;
+      trigger(engine,t);
+      const loss=Math.min(source.mp,Math.max(8,skill.mp*2));
+      source.mp-=loss;
+      s.battle.log.push(name(engine,source)+'のMPが'+loss+'減った。');
+      recoverTrapMp(engine,unit(s,t.owner),loss);
+      continue;
     }
     if(!contact||!['barb','soot','ceiling'].includes(kind))continue;
     const hit=targets.find(u=>!hostile(t,u) && (kind==='barb'||unitKey(u)===t.target) &&
@@ -108,13 +131,15 @@ export function afterTrapAction(engine,source,targets,results,id,skill,contact,s
     if(!hit)continue;
     const owner=unit(s,t.owner);
     if(kind==='barb'){
-      trigger(engine,t);if(battleAlive(s,source))strike(owner,source,t.skill,0.3);
+      trigger(engine,t);if(battleAlive(s,source))strike(owner,source,t.skill,1.5);
     }else if(kind==='soot'&&guarded(s.battle,hit)){
-      trigger(engine,t);if(applyStatus(engine.data,s,source,'blindness'))s.battle.log.push(name(engine,source)+'の目に煤が入った。');
+      trigger(engine,t);
+      if(battleAlive(s,source))strike(owner,source,t.skill,1.5);
+      if(applyStatus(engine.data,s,source,'blindness',undefined,2))s.battle.log.push(name(engine,source)+'の目に煤が入った。');
     }else if(kind==='ceiling'){
       if(t.round===s.battle.round && t.first!==unitKey(source)){
         trigger(engine,t);
-        for(const u of [unit(s,t.first),source])if(battleAlive(s,u))strike(owner,u,t.skill,1.5);
+        for(const u of [unit(s,t.first),source])if(battleAlive(s,u))strike(owner,u,t.skill,2.5);
       }else{t.first=unitKey(source);t.round=s.battle.round;}
     }
   }
@@ -125,7 +150,7 @@ export function viseStopsCover(engine,cover) {
     if(spec(engine,t).trap!=='vise'||!hostile(t,cover))continue;
     const key=unitKey(cover);
     if(!t.guards?.includes(key)){(t.guards??=[]).push(key);continue;}
-    trigger(engine,t);clearGuard(engine.state.battle,cover);applyStun(engine,cover,{count:2});return true;
+    trigger(engine,t);clearGuard(engine.state.battle,cover);addTrapStun(engine,cover,3);return true;
   }
   return false;
 }
@@ -134,7 +159,12 @@ export function spreadTrapFire(engine,burning,ignite) {
   const t=traps(s).find(t=>spec(engine,t).trap==='fireline'&&hostile(t,burning));
   if(!t)return;
   const others=units(s).filter(u=>u!==burning && hostile(t,u) && battleAlive(s,u) && hasActiveStatus(engine.data,s,u,'oiled'));
-  if(others.length){trigger(engine,t);others.forEach(ignite);}
+  if(!others.length)return;
+  trigger(engine,t);
+  others.forEach(ignite);
+  for(const u of [burning,...others]){
+    if(battleAlive(s,u) && hasActiveStatus(engine.data,s,u,'ablaze'))addTrapStun(engine,u,1);
+  }
 }
 export function settleTrapDeaths(engine) {
   const s=engine.state,b=s.battle;
@@ -144,7 +174,11 @@ export function settleTrapDeaths(engine) {
       remove(s,t);continue;
     }
     if(kind==='coffin' && b.enemies.some(e=>e!==target && hostile(t,e) && e.hp===0 && !feigning(e) && !b.recordedKills?.includes(e.instance))){
-      trigger(engine,t);sealBones(engine,target);
+      trigger(engine,t);
+      for(const e of b.enemies)if(hostile(t,e) && feigning(e))sealBones(engine,e);
+      for(const ally of units(s)){
+        if(!hostile(t,ally) && battleAlive(s,ally))recoverTrapMp(engine,ally,Math.ceil(maxMp(engine,ally)/4));
+      }
     }
   }
 }
