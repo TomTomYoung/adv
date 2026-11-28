@@ -1,5 +1,5 @@
 import {giveMedicine,chooseHerbalistMedicine} from './medicines.js';
-import {disarmBattleTrap,afterTrapAction,setBattleTrap,settleTrapDeaths,snareAttack,spreadTrapFire,trapDamageRate,viseStopsCover} from './battle-traps.js';
+import {bellBlocksDamage,disarmBattleTrap,afterTrapAction,setBattleTrap,settleTrapDeaths,snareAttack,spreadTrapFire,trapDamageRate,viseStopsCover} from './battle-traps.js';
 import {sootOnHit} from './soot-smoke.js';
 import {oilBurnout,slimeAfterDamage,slimeDeflect,slimeHitType,slimeInitiative,slimeMoved,slimePower,slimeTurn} from './slime-actions.js';
 import {settleSkeletonCrown,skeletonAfterDamage,skeletonGuardBroken,skeletonInterrupted,skeletonTurn} from './skeleton-actions.js';
@@ -260,7 +260,7 @@ export function applySkill(engine,source,target,skill,skillId,enemySource=false,
       const element = physical && hasActiveStatus(engine.data,s,source,'water_infusion') ? 'water' : effect.element;
       const habit=b && fatalHitHabit(engine.data,target,element);
       if(habit){
-        if (consumeWaterWard(engine.data,s,target,'炎')) continue;
+        if (consumeWaterWard(engine.data,s,target,'炎') || bellBlocksDamage(engine,source,target,element,trapAction)) continue;
         damageTotal+=resolveFatalHit(engine,source,target,habit,habitImpacts);
         break;
       }
