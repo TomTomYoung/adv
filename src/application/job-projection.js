@@ -1,3 +1,4 @@
+import {trapSpellCost} from '../core/battle-trap-effects.js';
 import {frontlineSkillView} from './frontline-projection.js';
 import {isFrontline} from '../core/battle-frontline.js';
 import {isGrid} from '../core/battle-grid.js';
@@ -43,7 +44,8 @@ export function projectBattleSkills(engine,id){
     const skill=effectiveSkill(d,s,id,skillId),ids=skill.target==='enemy'?s.battle.enemies.map(e=>e.instance):skill.target==='ally'?s.members:[id];
     const availability=Object.fromEntries(ids.map(target=>{const plan=battleSkillPlan(engine,id,skillId,target);return [target,{enabled:plan.ok,reason:plan.reason??''}];}));
     const grid=isFrontline(s)?frontlineSkillView(engine,id,skillId,skill):isGrid(s)?gridSkillView(engine,id,skillId,skill):null,values=grid?.choices??Object.values(availability),enabled=values.some(v=>v.enabled);
-    const cost=[skill.mp?`MP${skill.mp}`:'',skill.hp?`HP${skill.hp}`:'',...Object.entries(skill.materials??{}).map(([item,n])=>`${d.items[item].name}×${n}`)].filter(Boolean).join(' / ');
+    const paid=trapSpellCost(engine,s.actors[id],skillId,skill);
+    const cost=[skillId==='trap_chime'?'15G':'',skill.mp?`MP${paid.mp}`:'',skill.hp?`HP${skill.hp}`:'',...Object.entries(skill.materials??{}).map(([item,n])=>`${d.items[item].name}×${n}`)].filter(Boolean).join(' / ');
     return {id:skillId,...clone(skill),...skillGrowthView(d,s,id,skillId),enabled,availability,...(grid??{}),cost,reason:enabled?'':values[0]?.reason??'対象がありません。'};
   });
 }

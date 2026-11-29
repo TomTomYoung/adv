@@ -1,3 +1,4 @@
+import {passHealing} from './battle-trap-effects.js';
 import {unitKey} from './buffs.js';
 import {applyStatus,cleanseCandidates} from './status-effects.js';
 
@@ -38,12 +39,12 @@ export function chooseHerbalistMedicine(engine, source, allies) {
   return null;
 }
 
-export function giveMedicine(engine, target, maxHp, effect, skill) {
+export function giveMedicine(engine, target, maxHp, effect, skill, source=target) {
   if (target.hp <= 0) return;
   const {data, state} = engine;
   const name = target.name ?? data.actors[target.id].name;
   if (effect.healRate) {
-    const recovered = Math.min(maxHp - target.hp, Math.ceil(maxHp * effect.healRate));
+    const recovered = passHealing(engine,source,target,Math.ceil(maxHp * effect.healRate),maxHp);
     target.hp += recovered;
     state.battle.log.push(name + 'は' + skill.name + 'でHPが' + recovered + '回復した。');
   }

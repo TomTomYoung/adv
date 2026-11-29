@@ -12784,7 +12784,7 @@
     "name": "返し針",
     "mp": 0,
     "target": "self",
-    "description": "1手で設置。味方に相手の直接攻撃が命中 → 攻撃者に設置者の通常攻撃の150%の威力で反撃。 設置者につき1基、1回発動。",
+    "description": "1手で設置。相手の直接攻撃が味方に命中 → 針1本ごとに通常攻撃の30%で反撃し、25%で毒。発動後20%で破損し、3回目は必ず破損。同じ設置者が3本まで重ねられる。連撃は1行動。",
     "effects": [
       {
         "type": "set_trap",
@@ -13122,7 +13122,7 @@
     "name": "逆巻き鈴・水",
     "mp": 0,
     "target": "self",
-    "description": "1手で設置。水属性の攻撃で味方にダメージが発生 → その1行動の水属性ダメージを全員分、全段無効化。付随する状態異常は通常通り判定。 設置者につき1基、1回発動。",
+    "description": "1手で設置。水属性の攻撃で味方にダメージが発生 → その1行動の水属性ダメージを全員分、全段無効化。付随する状態異常は通常通り判定。 防いだ行動の終了時、敵味方全員の油と火だるまを解除。",
     "effects": [
       {
         "type": "set_trap",
@@ -13171,7 +13171,7 @@
     "name": "逆巻き鈴・雷",
     "mp": 0,
     "target": "self",
-    "description": "1手で設置。雷属性の攻撃で味方にダメージが発生 → その1行動の雷属性ダメージを全員分、全段無効化。付随する状態異常は通常通り判定。 設置者につき1基、1回発動。",
+    "description": "1手で設置。雷属性の攻撃で味方にダメージが発生 → その1行動の雷属性ダメージを全員分、全段無効化。付随する状態異常は通常通り判定。 防いだ後、次に敵味方の誰かが唱える魔法のMPを最大6肩代わりする。翌巡末まで。",
     "effects": [
       {
         "type": "set_trap",
@@ -13268,7 +13268,7 @@
     "name": "火走り溝",
     "mp": 0,
     "target": "self",
-    "description": "1手で設置。油状態の相手が2体以上いる時に、そのうち1体の油に引火 → 他の油状態の相手全員に延焼。最初の1体を含め、火だるまになった相手全員に1手分のスタンを追加。 設置者につき1基、1回発動。",
+    "description": "1手で設置。油状態の相手が2体以上いる時に、そのうち1体の油に引火 → 他の油状態の相手全員に延焼。最初の1体を含め、火だるまになった相手全員に1手分のスタンを追加。 味方の油にも燃え移る。味方にはスタンを付けない。",
     "effects": [
       {
         "type": "set_trap",
@@ -15053,6 +15053,493 @@
       "range": {
         "min": 0,
         "max": 4
+      },
+      "area": {
+        "shape": "single"
+      },
+      "trajectory": "indirect",
+      "friendlyFire": false
+    }
+  },
+  "trap_legacy": {
+    "name": "毒継ぎ札",
+    "mp": 0,
+    "target": "enemy",
+    "description": "1手で設置。三巡以内に札を付けた相手が毒のまま倒れる → 未感染で毒が効く同陣営の者を残りHP順に最大2体、1巡だけ毒Lv2にする。",
+    "effects": [
+      {
+        "type": "set_trap",
+        "trap": "legacy"
+      }
+    ],
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 5
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 2
+      },
+      "area": {
+        "shape": "single"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    },
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 5
+      },
+      "area": {
+        "shape": "single"
+      },
+      "trajectory": "piercing",
+      "friendlyFire": false
+    }
+  },
+  "trap_ring": {
+    "name": "割れ目の留め輪",
+    "mp": 2,
+    "target": "enemy",
+    "description": "1手で設置。三巡以内に指定した相手が分裂し、片方だけが直接攻撃される → 実際に減ったHPの60%をもう片方にも与える。2行動まで。",
+    "effects": [
+      {
+        "type": "set_trap",
+        "trap": "ring"
+      }
+    ],
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 5
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 2
+      },
+      "area": {
+        "shape": "single"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    },
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 5
+      },
+      "area": {
+        "shape": "single"
+      },
+      "trajectory": "piercing",
+      "friendlyFire": false
+    }
+  },
+  "trap_gutter": {
+    "name": "しずくの横樋",
+    "mp": 2,
+    "target": "enemy",
+    "description": "1手で設置。三巡以内に指定した相手が仲間からHP回復を受ける → 回復できた量の75%を、設置側で残りHP割合が最も低い者に渡す。1回。",
+    "effects": [
+      {
+        "type": "set_trap",
+        "trap": "gutter"
+      }
+    ],
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 5
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 2
+      },
+      "area": {
+        "shape": "single"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    },
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 5
+      },
+      "area": {
+        "shape": "single"
+      },
+      "trajectory": "piercing",
+      "friendlyFire": false
+    }
+  },
+  "trap_fork": {
+    "name": "調子外れの音叉",
+    "mp": 3,
+    "target": "self",
+    "description": "1手で設置。二巡以内に相手が同じ者への連撃またはハーメルンを使う → 2・3発目を連撃者自身または笛吹きへ返す。1行動。",
+    "effects": [
+      {
+        "type": "set_trap",
+        "trap": "fork"
+      }
+    ],
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 0
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 0
+      },
+      "area": {
+        "shape": "single"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    },
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 0
+      },
+      "area": {
+        "shape": "single"
+      },
+      "trajectory": "indirect",
+      "friendlyFire": false
+    }
+  },
+  "trap_return": {
+    "name": "折り返し札",
+    "mp": 0,
+    "target": "enemy",
+    "description": "1手で設置。指定した相手が二手続けて別々の味方一人を直接攻撃する → 一人目が二手目の後に通常攻撃で反撃する。三巡以内に1回。",
+    "effects": [
+      {
+        "type": "set_trap",
+        "trap": "return"
+      }
+    ],
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 5
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 2
+      },
+      "area": {
+        "shape": "single"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    },
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 5
+      },
+      "area": {
+        "shape": "single"
+      },
+      "trajectory": "piercing",
+      "friendlyFire": false
+    }
+  },
+  "trap_cup": {
+    "name": "分け薬の受け皿",
+    "mp": 2,
+    "target": "self",
+    "description": "1手で設置。味方への単体HP回復が上限を超える → 余りの1.5倍を最大60蓄え、敵の一撃で残りHP35%以下になった生存者一人を即座に回復する。三巡以内。",
+    "effects": [
+      {
+        "type": "set_trap",
+        "trap": "cup"
+      }
+    ],
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 0
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 0
+      },
+      "area": {
+        "shape": "single"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    },
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 0
+      },
+      "area": {
+        "shape": "single"
+      },
+      "trajectory": "indirect",
+      "friendlyFire": false
+    }
+  },
+  "trap_beacon": {
+    "name": "狙い書きの灯台",
+    "mp": 0,
+    "target": "enemy",
+    "description": "1手で設置。予備灯油1個で設置。巡の終わり → 指定した相手に通常攻撃の65%で自動射撃。魔物解析で標的・弱点属性を変更。4巡以内に3発。",
+    "effects": [
+      {
+        "type": "set_trap",
+        "trap": "beacon"
+      }
+    ],
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 5
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 2
+      },
+      "area": {
+        "shape": "single"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    },
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 5
+      },
+      "area": {
+        "shape": "single"
+      },
+      "trajectory": "piercing",
+      "friendlyFire": false
+    },
+    "materials": {
+      "torch": 1
+    }
+  },
+  "trap_chime": {
+    "name": "反動受けの小鐘",
+    "mp": 0,
+    "target": "ally",
+    "description": "1手で設置。15Gで設置。指定した味方が有料の魔法でMPを使い切るか薬の副作用でMPを失う → 次の魔法の消費MPを最大12肩代わりする。四巡以内に1回。",
+    "effects": [
+      {
+        "type": "set_trap",
+        "trap": "chime"
+      }
+    ],
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 2
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 2
+      },
+      "area": {
+        "shape": "single"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    },
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 5
+      },
+      "area": {
+        "shape": "single"
+      },
+      "trajectory": "indirect",
+      "friendlyFire": false
+    }
+  },
+  "trap_lifeline": {
+    "name": "命綱の繭",
+    "mp": 0,
+    "target": "ally",
+    "description": "1手で設置。補修用の縄と傷薬を1個ずつ使う。指定した味方が三巡以内に敵の攻撃で致命傷を受ける → HP1で耐え、同じ行動の残りの打撃を防ぐ。行動の最後にHP45回復。一人一戦1回。",
+    "effects": [
+      {
+        "type": "set_trap",
+        "trap": "lifeline"
+      }
+    ],
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 2
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 2
+      },
+      "area": {
+        "shape": "single"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    },
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 5
+      },
+      "area": {
+        "shape": "single"
+      },
+      "trajectory": "indirect",
+      "friendlyFire": false
+    },
+    "materials": {
+      "rope": 1,
+      "potion": 1
+    }
+  },
+  "trap_pendulum": {
+    "name": "往復振り子",
+    "mp": 0,
+    "target": "self",
+    "description": "1手で設置。振り子の向いた陣営が相手一人を直接攻撃するか防御を選ぶ → 直接攻撃の初弾は空振り、防御なら普通に守る。その後反対陣営へ向きを変える。初めは相手向き。合計3回で壊れる。",
+    "effects": [
+      {
+        "type": "set_trap",
+        "trap": "pendulum"
+      }
+    ],
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 0
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 0
+      },
+      "area": {
+        "shape": "single"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    },
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 0
       },
       "area": {
         "shape": "single"

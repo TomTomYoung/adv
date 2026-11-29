@@ -34336,6 +34336,39 @@ export const referenceData={
     {
       "file": "jobs.json",
       "path": [
+        "skills",
+        "trap_beacon",
+        "materials",
+        "torch"
+      ],
+      "kind": "items",
+      "id": "torch"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "trap_lifeline",
+        "materials",
+        "rope"
+      ],
+      "kind": "items",
+      "id": "rope"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "trap_lifeline",
+        "materials",
+        "potion"
+      ],
+      "kind": "items",
+      "id": "potion"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
         "shopGoods",
         0,
         "item"
@@ -52312,6 +52345,36 @@ export const referenceData={
       },
       "medicine_star_sight": {
         "name": "星読みの秘薬"
+      },
+      "trap_legacy": {
+        "name": "毒継ぎ札"
+      },
+      "trap_ring": {
+        "name": "割れ目の留め輪"
+      },
+      "trap_gutter": {
+        "name": "しずくの横樋"
+      },
+      "trap_fork": {
+        "name": "調子外れの音叉"
+      },
+      "trap_return": {
+        "name": "折り返し札"
+      },
+      "trap_cup": {
+        "name": "分け薬の受け皿"
+      },
+      "trap_beacon": {
+        "name": "狙い書きの灯台"
+      },
+      "trap_chime": {
+        "name": "反動受けの小鐘"
+      },
+      "trap_lifeline": {
+        "name": "命綱の繭"
+      },
+      "trap_pendulum": {
+        "name": "往復振り子"
       }
     },
     "items": {
@@ -83114,6 +83177,76 @@ export const referenceData={
       "path": [
         "skills",
         "medicine_star_sight"
+      ]
+    },
+    "skills/trap_legacy": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "trap_legacy"
+      ]
+    },
+    "skills/trap_ring": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "trap_ring"
+      ]
+    },
+    "skills/trap_gutter": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "trap_gutter"
+      ]
+    },
+    "skills/trap_fork": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "trap_fork"
+      ]
+    },
+    "skills/trap_return": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "trap_return"
+      ]
+    },
+    "skills/trap_cup": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "trap_cup"
+      ]
+    },
+    "skills/trap_beacon": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "trap_beacon"
+      ]
+    },
+    "skills/trap_chime": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "trap_chime"
+      ]
+    },
+    "skills/trap_lifeline": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "trap_lifeline"
+      ]
+    },
+    "skills/trap_pendulum": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "trap_pendulum"
       ]
     },
     "fieldAbilities/survey": {

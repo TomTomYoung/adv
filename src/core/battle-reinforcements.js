@@ -1,3 +1,4 @@
+import {bindSplit} from './battle-trap-effects.js';
 import {moveTo,syncFamilyBattle} from './monster-family-field.js';
 import {isRecord} from './expression.js';
 import {habitActiveAtLevel, MONSTER_HABITS} from './monster-habits.js';
@@ -117,6 +118,7 @@ export function tryDropDivision(engine, parent) {
   const b = engine.state.battle, record = {caller: parent.instance, kind: 'division'};
   if (b.frontline) record.eventId = b.frontline.eventSerial + 1;
   const child = appendReinforcement(engine, parent.id, cell, record);
+  bindSplit(engine,parent,child);
   syncFamilyBattle(engine);
   traceFrontline(engine, 'reinforcements', {units: [unitKey(child)]});
   b.log.push(parent.name + 'が分裂し、' + child.name + 'が1体増えた。');
@@ -129,6 +131,7 @@ export function splitSlime(engine,parent){
   const cell=slimeJoinCell(engine,{x:2,y:0});if(!cell)return;
   const record={caller:parent.instance,kind:'split'};if(b.frontline)record.eventId=b.frontline.eventSerial+1;
   const child=appendReinforcement(engine,parent.id,cell,record);
+  bindSplit(engine,parent,child);
   child.hp=Math.floor(parent.hp/2);parent.hp-=child.hp;
   syncFamilyBattle(engine);
   parent.tactics.half='front';child.tactics.half='rear';

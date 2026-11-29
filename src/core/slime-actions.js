@@ -1,3 +1,4 @@
+import {passHealing} from './battle-trap-effects.js';
 import {hasMonsterHabit, MONSTER_HABITS} from './monster-habits.js';
 import {abilityCategory} from './ability-category.js';
 import {depth, living, moveTo, profession, weakest} from './monster-family-field.js';
@@ -46,7 +47,7 @@ export function slimeLabels(u){
 
 function sacrificeDrop(engine, slime, ally) {
   const habit = MONSTER_HABITS.healing_drop;
-  const healed = Math.min(ally.stats.hp - ally.hp, Math.ceil(ally.stats.hp * habit.healRatio));
+  const healed = passHealing(engine,slime,ally,Math.ceil(ally.stats.hp * habit.healRatio),ally.stats.hp);
   ally.hp += healed;
   slime.hp = 0;
   recordDefeated(engine);

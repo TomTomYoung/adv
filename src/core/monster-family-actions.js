@@ -1,3 +1,4 @@
+import {passHealing,turnFork} from './battle-trap-effects.js';
 import {battleAlive} from './frontline-lifecycle.js';
 import {statusControl,rollActionStatus} from './status-effects.js';
 import {chooseHerbalistMedicine} from './medicines.js';
@@ -90,11 +91,13 @@ export function familyTurn(engine,e,{cast,order},bonus=false) {
       if((engine.data.enemies[e.id].level??e.levelBand)>=12 && rats.length){
         if(!use(e,'hamelin'))return;
         say('ハーメルン！ '+label(engine,target)+'を狙え。');
+        let strikes=0,redirect=false;
         for(const rat of rats){
           if(!battleAlive(s,target)||!battleAlive(s,e))break;
           if(!battleAlive(s,rat)||stunned(b,rat)||statusControl(engine.data,s,rat)||rollActionStatus(engine,rat,'actionFailureChance'))continue;
           const species=engine.data.enemies[rat.id].species??rat.id;
-          use(target,species==='plague_rat'?'plague_bite':'attack',rat);
+          if(++strikes===2)redirect=turnFork(engine,e);
+          use(redirect && strikes<=3?e:target,species==='plague_rat'?'plague_bite':'attack',rat);
         }
         return;
       }
@@ -208,7 +211,7 @@ export function familyTurn(engine,e,{cast,order},bonus=false) {
     case 'peacemaker': {
       const u=[...all].filter(v=>v.tactics?.rage>0&&v.hp<v.stats.hp).sort((a,c)=>c.tactics.rage-a.tactics.rage)[0];
       if(!u)return attack();const rage=u.tactics.rage;u.tactics.rage=0;
-      use(u);u.hp=Math.min(u.stats.hp,u.hp+Math.ceil(u.stats.hp*rage/12));return;
+      use(u);u.hp+=passHealing(engine,e,u,Math.ceil(u.stats.hp*rage/12),u.stats.hp);return;
     }
     case 'heavyshield': {
       const u=[...mates].sort(byDepth).at(-1);

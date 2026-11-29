@@ -1,3 +1,4 @@
+import {armChime} from './battle-trap-state.js';
 import {abilityCategory} from './ability-category.js';
 import {dungeonEffectActive} from './dungeons.js';
 const record=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
@@ -100,6 +101,7 @@ function triggerMedicineReaction(data,state,target,id,on){
   if(reaction?.on!==on)return;
   const spent=Math.min(target.mp,reaction.mpLoss);
   target.mp-=spent;
+  if(spent)armChime(state,target);
   state.battle.log.push((target.name??data.actors[target.id].name)+'は'+data.statuses[id].name+'でMPを'+spent+'失った。');
   removeStatus(target,id);
 }
@@ -107,10 +109,10 @@ export function medicineOnMagic(data,state,source,skillId,itemId){
   if(itemId||abilityCategory(skillId)!=='magic')return;
   for(const {id} of activeStatuses(data,state,source))triggerMedicineReaction(data,state,source,id,'magic');
 }
-export function tickStatuses(data,state,target,clock){
+export function tickStatuses(data,state,target,clock,deferredStatus=null){
   for(const [id,timer] of Object.entries(target.statusDurations??{})){
     if(!target.statuses.includes(id)){delete target.statusDurations[id];continue;}
-    if(!dungeonEffectActive(data,state,'status',id)||timer[clock]===undefined)continue;
+    if(id===deferredStatus||!dungeonEffectActive(data,state,'status',id)||timer[clock]===undefined)continue;
     if(--timer[clock]<=0){
       triggerMedicineReaction(data,state,target,id,'expiry');
       removeStatus(target,id);

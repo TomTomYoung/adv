@@ -77,7 +77,7 @@ for(const mode of ['classic','grid','frontline']){
   });
   test(mode+' ニオの設置は1手で1基。罠師も設置し、次は足くくりを使う',()=>{
     const g=trial(mode,[trapper,dummy]),s=g.state;
-    nioCast(g,'trap_barb');assert.deepEqual(s.battle.traps[0],{owner:'actor:nio',target:'actor:nio',skill:'trap_barb'});
+    nioCast(g,'trap_barb');assert.deepEqual(s.battle.traps[0],{owner:'actor:nio',target:'actor:nio',skill:'trap_barb',needles:[3]});
     nioCast(g,'trap_soot',s.actors.nio);assert.equal(s.battle.traps.length,1);assert.equal(s.battle.traps[0].skill,'trap_soot');
     const gob=s.battle.enemies[0];enemyTurn(g,gob);
     const theirs=s.battle.traps.find(t=>t.owner===unitKey(gob));assert.ok(trapSkillChoices(data,5).includes(theirs.skill));
@@ -86,11 +86,11 @@ for(const mode of ['classic','grid','frontline']){
   });
 }
 
-test('軽い罠は初回だけ発動し、反撃・投射軽減・有料魔法後のMPを処理する',()=>{
+test('返し針は三回まで発動し、反撃・投射軽減・有料魔法後のMPを処理する',()=>{
   const g=trial('classic',[dummy]),s=g.state,nio=s.actors.nio,foe=s.battle.enemies[0];
   nioCast(g,'trap_barb');let before=foe.hp;enemyTurn(g,foe);
-  assert.ok(foe.hp<before);assert.ok(!s.battle.traps);
-  before=foe.hp;enemyTurn(g,foe);assert.equal(foe.hp,before);
+  assert.ok(foe.hp<before);assert.deepEqual(s.battle.traps[0].needles,[2]);
+  before=foe.hp;enemyTurn(g,foe);assert.ok(foe.hp<before);enemyTurn(g,foe);assert.ok(!s.battle.traps);
   const arrows=trial('classic',[slinger]),a=arrows.state;
   let hp=a.actors.nio.hp;enemyTurn(arrows,a.battle.enemies[0]);const full=hp-a.actors.nio.hp;
   nioCast(arrows,'trap_net');hp=a.actors.nio.hp;enemyTurn(arrows,a.battle.enemies[0]);
@@ -185,8 +185,8 @@ test('罠のない旧戦闘を読み込めて、設置者の重複・別陣営�
   }
 });
 
-test('設置に使う1手に対して、返し針150%、自分も踏む踏み板200%、吊り天井は2体に各250%を返す',()=>{
-  for(const [id,rate] of [['trap_barb',1.5],['trap_treadle',2],['trap_ceiling',2.5]]){
+test('設置に使う1手に対して、返し針30%、自分も踏む踏み板200%、吊り天井は2体に各250%を返す',()=>{
+  for(const [id,rate] of [['trap_barb',.3],['trap_treadle',2],['trap_ceiling',2.5]]){
     const g=trial('classic',[dummy,dummy]),s=g.state,nio=s.actors.nio,[a,b]=s.battle.enemies;
     const hp=a.hp;nioCast(g,'attack',a);const normal=hp-a.hp;
     assert.ok(normal>0);a.hp=hp;
@@ -197,7 +197,7 @@ test('設置に使う1手に対して、返し針150%、自分も踏む踏み板
       assert.equal(b.hp,hp-Math.floor(normal*rate));
     }
     assert.equal(a.hp,hp-Math.floor(normal*rate),id);
-    assert.ok(!s.battle.traps);
+    if(id==='trap_barb')assert.deepEqual(s.battle.traps[0].needles,[2]);else assert.ok(!s.battle.traps);
   }
 });
 
@@ -245,4 +245,95 @@ test('敵陣の逆巻き鈴も同属性の全段を防ぎ、着火時に即死�
   assert.ok(moth.hp>0 && moth.hp<hp);assert.ok(moth.statuses.includes('blindness'));assert.ok(!s.battle.traps);
   const hpGob=gob.hp;hit(gob,{name:'炎の後段',effects:[multi.effects[0]]});assert.equal(gob.hp,hpGob);
   applySkill(g,source,moth,{name:'次の炎',effects:[multi.effects[0]]},'fire');assert.equal(moth.hp,0);
+});
+
+test('返し針三本は独立して壊れ、四本目の設置と新旧セーブでの回数不正を防ぐ',()=>{
+  const g=trial('classic',[dummy]),s=g.state,foe=s.battle.enemies[0];
+  for(let i=0;i<3;i++)nioCast(g,'trap_barb');
+  assert.deepEqual(s.battle.traps[0].needles,[3,3,3]);assert.ok(!battleSkillPlan(g,'nio','trap_barb').ok);
+  const legacy=JSON.parse(g.save());delete legacy.state.battle.traps[0].needles;
+  assert.deepEqual(validateSave(legacy,g.data),[]);
+  for(const invalid of [[0],[4],[3,3,3,3],[]]){
+    const bad=JSON.parse(g.save());bad.state.battle.traps[0].needles=invalid;assert.ok(validateSave(bad,g.data).length);
+  }
+  g.random=()=>0;enemyTurn(g,foe);assert.equal(statusLevel(foe,'poison'),1);assert.ok(!s.battle.traps);
+});
+test('毒継ぎ札は撃破時に毒が通る二体に限り一巡の毒を付ける',()=>{
+  const g=trial('classic',[dummy,dummy,dummy,dummy]),s=g.state,[a,b,c,d]=s.battle.enemies;
+  d.statusImmune=['poison'];nioCast(g,'trap_legacy',a);applyStatus(g.data,s,a,'poison');a.hp=1;
+  nioCast(g,'attack',a);assert.ok(!s.battle.traps);
+  for(const foe of [b,c]){assert.equal(statusLevel(foe,'poison'),2);assert.deepEqual(foe.statusDurations.poison,{turns:1});}
+  assert.ok(!d.statuses.includes('poison'));
+});
+test('留め輪は分裂時に本体と分体を結び、連撃合計の六割を二行動まで返す',async()=>{
+  const {tryDropDivision}=await import('../src/core/battle-reinforcements.js');
+  const g=trial('classic',['slime_5_drop',dummy]),s=g.state,parent=s.battle.enemies[0];
+  nioCast(g,'trap_ring',parent);g.random=()=>0;
+  assert.ok(tryDropDivision(g,parent));const child=s.battle.enemies.at(-1);
+  assert.equal(s.battle.traps[0].partner,unitKey(child));
+  // Let both members survive two full attack actions.
+  parent.hp=child.hp=500;g.random=()=>.99;
+  for(let i=0;i<2;i++){
+    const start=parent.hp,other=child.hp;nioCast(g,'white_fang',parent);
+    assert.equal(other-child.hp,Math.floor((start-parent.hp)*.6));
+  }
+  assert.ok(!s.battle.traps);
+});
+test('しずくの横樋は外部からの回復75%を奪い、受け皿は傷薬の余りを連撃中に使う',()=>{
+  const g=trial('classic',[dummy,dummy]),s=g.state,[a,b]=s.battle.enemies,n=s.actors.nio;
+  nioCast(g,'trap_gutter',a);n.hp-=50;a.hp-=80;
+  const old=n.hp;applySkill(g,b,a,g.data.skills.potion,'potion',true,'potion');
+  assert.equal(n.hp-old,33);assert.equal(a.hp,500-80+12);assert.ok(!s.battle.traps);
+  nioCast(g,'trap_cup');n.hp=g.stats('nio').hp-15;
+  applySkill(g,n,n,g.data.skills.potion,'potion',false,'potion');assert.equal(s.battle.traps[0].reserve,45);
+  n.hp=20;applySkill(g,a,n,{name:'試験',effects:[{type:'damage',amount:5,element:'physical'}]},'attack',true,null,false);
+  assert.equal(n.hp,60);assert.ok(!s.battle.traps);
+});
+test('折り返し札は二人目を攻撃した後だけ一人目の反撃を通す',()=>{
+  const g=trial('classic',[dummy,dummy]),s=g.state,[a,b]=s.battle.enemies,n=s.actors.nio;
+  setBattleTrap(g,a,n,'trap_return');nioCast(g,'attack',a);
+  assert.equal(s.battle.traps[0].previous,unitKey(a));
+  nioCast(g,'guard',n);assert.equal(s.battle.traps[0].previous,undefined);
+  nioCast(g,'attack',a);const hp=n.hp;nioCast(g,'attack',b);
+  assert.ok(n.hp<hp);assert.ok(!s.battle.traps);
+});
+test('命綱の繭は素材を一度払い、同じ二連撃の残りを防いで45回復し、同一戦で二度救えない',()=>{
+  const g=trial('classic',[dummy],'white_fang'),s=g.state,n=s.actors.nio;
+  s.inventory.rope=1;s.inventory.potion=1;nioCast(g,'trap_lifeline',n);
+  assert.equal(s.inventory.rope,0);assert.equal(s.inventory.potion,0);n.hp=1;enemyTurn(g,s.battle.enemies[0]);
+  assert.equal(n.hp,46);assert.deepEqual(s.battle.cocoonSaved,['actor:nio']);assert.ok(!s.battle.traps);
+  s.inventory.rope=1;s.inventory.potion=1;reload(g);
+  assert.ok(!battleSkillPlan(g,'nio','trap_lifeline','nio').ok);
+});
+test('小鐘は副作用によるMP減少で鳴り、持ち金と次の魔法の支払いを一度だけ処理する',async()=>{
+  const {tickStatuses}=await import('../src/core/status-effects.js');
+  const g=trial('classic',[dummy]),s=g.state,n=s.actors.nio,foe=s.battle.enemies[0];
+  s.gold=14;assert.ok(!battleSkillPlan(g,'nio','trap_chime','nio').ok);s.gold=15;
+  nioCast(g,'trap_chime',n);assert.equal(s.gold,0);
+  n.mp=6;applyStatus(g.data,s,n,'drug_rebound');tickStatuses(g.data,s,n,'turns');tickStatuses(g.data,s,n,'turns');
+  assert.equal(n.mp,0);assert.equal(s.battle.traps[0].charged,true);
+  const {trapSpellCost}=await import('../src/core/battle-trap-effects.js');
+  assert.equal(trapSpellCost(g,n,'firestorm',g.data.skills.firestorm).mp,0);assert.equal(s.battle.traps[0].charged,true);
+  setBattleTrap(g,foe,foe,'trap_chime');foe.mp=0;s.battle.traps.at(-1).charged=true;
+  foe.ai=[{priority:0,skill:'firestorm',target:'random'}];enemyTurn(g,foe);
+  assert.equal(foe.mp,0);assert.equal(s.battle.traps.length,1);assert.equal(s.battle.traps[0].owner,'actor:nio');
+  assert.deepEqual(s.battle.trapExpenses[unitKey(foe)],['chime']);
+});
+test('水の鈴は両陣営を洗い、雷の鈴はどちらの陣営の次の有料魔法にも使える',()=>{
+  const g=trial('classic',[dummy,dummy],'lightning'),s=g.state,[a,b]=s.battle.enemies,n=s.actors.nio;
+  nioCast(g,'trap_bell_lightning');enemyTurn(g,a);assert.ok(s.battle.traps[0].charged);
+  const mp=b.mp;enemyTurn(g,b);assert.equal(b.mp,mp);assert.ok(!s.battle.traps);
+  nioCast(g,'trap_bell_water');applyStatus(g.data,s,n,'oiled');applyStatus(g.data,s,a,'ablaze');
+  const water=Object.keys(g.data.skills).find(id=>g.data.skills[id].effects.some(e=>e.type==='damage'&&e.element==='water')&&g.data.skills[id].target==='enemy');
+  a.ai=[{priority:0,skill:water,target:'random'}];enemyTurn(g,a);
+  assert.ok(!n.statuses.includes('oiled'));assert.ok(!a.statuses.includes('ablaze'));assert.ok(!s.battle.traps);
+});
+
+test('振り子の空振りは二連撃の初弾だけ。音叉が返す二打目には元の攻撃者の能力を使う',()=>{
+  const g=trial('classic',[dummy]),s=g.state,n=s.actors.nio,enemy=s.battle.enemies[0];
+  let hp=enemy.hp;nioCast(g,'white_fang',enemy);const normal=(hp-enemy.hp)/2;
+  setBattleTrap(g,enemy,enemy,'trap_pendulum');hp=enemy.hp;nioCast(g,'white_fang',enemy);
+  assert.equal(hp-enemy.hp,normal);assert.equal(s.battle.traps[0].remaining,2);
+  setBattleTrap(g,enemy,enemy,'trap_fork');hp=enemy.hp;const own=n.hp;nioCast(g,'white_fang',enemy);
+  assert.equal(hp-enemy.hp,normal);assert.ok(n.hp<own);assert.ok(!s.battle.traps);
 });

@@ -11,10 +11,10 @@ export function recordCount(records,{metric,id,sinceQuest}){
   const count=r=>['kills','encounters'].includes(metric)?(r?.[metric]?.[id]??0):(r?.[metric]??0);
   return count(records)-count(base);
 }
-export function recordDefeated(engine,victory=false,attacker=null){
+export function recordDefeated(engine,victory=false,attacker=null,deferLinkedDamage=false){
   const b=engine.state.battle,r=engine.state.records;
   syncFrontlineDefeats(engine);b.recordedKills??=[];
-  if(b.traps)settleTrapDeaths(engine);
+  if(b.traps)settleTrapDeaths(engine,deferLinkedDamage);
   for(const enemy of b.enemies)if((victory||!enemy.reviveRound)&&(enemy.hp===0||b.mode==='frontline'&&frontlineState(engine.state,enemy)==='removed')&&!b.recordedKills.includes(enemy.instance)){
     b.recordedKills.push(enemy.instance);r.kills[enemy.id]=(r.kills[enemy.id]??0)+1;
     sootOnDeath(engine,enemy,attacker);
