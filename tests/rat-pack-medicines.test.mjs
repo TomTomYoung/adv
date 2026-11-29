@@ -305,3 +305,14 @@ test('灯台は設置した巡から撃ち、解析で標的と属性を変え�
   cast(g,nio,'guard',nio,true);assert.ok(target.hp<old);assert.equal(g.state.battle.traps[0].remaining,1);
   cast(g,nio,'guard',nio,true);assert.ok(!g.state.battle.traps);
 });
+
+test('巡末で毒継ぎが起きた場合も、すでに処理済みの相手に毒が一回作用する',()=>{
+  const g=stage(12,'piper_swarm'),s=g.state,n=s.actors.nio,[first,...rats]=s.battle.enemies,carrier=rats.at(-1);
+  cast(g,n,'trap_legacy',carrier);
+  first.hp=first.stats.hp;for(const rat of rats.slice(0,-1))rat.hp=2;
+  carrier.hp=1;applyStatus(g.data,s,carrier,'poison');
+  cast(g,n,'guard',n,true);
+  assert.equal(statusLevel(first,'poison'),2);assert.equal(first.statusDurations.poison.turns,1);
+  const hp=first.hp;cast(g,n,'guard',n,true);
+  assert.ok(first.hp<hp);assert.ok(!first.statuses.includes('poison'));
+});

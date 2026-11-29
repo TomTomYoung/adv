@@ -109,10 +109,10 @@ export function medicineOnMagic(data,state,source,skillId,itemId){
   if(itemId||abilityCategory(skillId)!=='magic')return;
   for(const {id} of activeStatuses(data,state,source))triggerMedicineReaction(data,state,source,id,'magic');
 }
-export function tickStatuses(data,state,target,clock){
+export function tickStatuses(data,state,target,clock,deferredStatus=null){
   for(const [id,timer] of Object.entries(target.statusDurations??{})){
     if(!target.statuses.includes(id)){delete target.statusDurations[id];continue;}
-    if(!dungeonEffectActive(data,state,'status',id)||timer[clock]===undefined)continue;
+    if(id===deferredStatus||!dungeonEffectActive(data,state,'status',id)||timer[clock]===undefined)continue;
     if(--timer[clock]<=0){
       triggerMedicineReaction(data,state,target,id,'expiry');
       removeStatus(target,id);

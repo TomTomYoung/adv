@@ -1,4 +1,4 @@
-import {turnFork} from './battle-trap-effects.js';
+import {passHealing,turnFork} from './battle-trap-effects.js';
 import {battleAlive} from './frontline-lifecycle.js';
 import {statusControl,rollActionStatus} from './status-effects.js';
 import {chooseHerbalistMedicine} from './medicines.js';
@@ -211,7 +211,7 @@ export function familyTurn(engine,e,{cast,order},bonus=false) {
     case 'peacemaker': {
       const u=[...all].filter(v=>v.tactics?.rage>0&&v.hp<v.stats.hp).sort((a,c)=>c.tactics.rage-a.tactics.rage)[0];
       if(!u)return attack();const rage=u.tactics.rage;u.tactics.rage=0;
-      use(u);u.hp=Math.min(u.stats.hp,u.hp+Math.ceil(u.stats.hp*rage/12));return;
+      use(u);u.hp+=passHealing(engine,e,u,Math.ceil(u.stats.hp*rage/12),u.stats.hp);return;
     }
     case 'heavyshield': {
       const u=[...mates].sort(byDepth).at(-1);
