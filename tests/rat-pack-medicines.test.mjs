@@ -244,3 +244,64 @@ test('星読みと命脈は永久防御低下の上限を共有し、会心の�
   cast(g,toma,'guard',toma,true);assert.ok(!il.statuses.includes('guaranteed_critical'));
   endBattle(g,'escape');drain(g);reload(g);assert.equal(g.stats('il').vit,vit-5);
 });
+
+for(const mode of ['classic','grid','frontline']){
+  test(mode+' 音叉はハーメルンの二・三匹目だけを笛吹きへ向ける',()=>{
+    const g=stage(12,'piper_swarm',mode),s=g.state,[piper]=s.battle.enemies;
+    cast(g,s.actors.nio,'trap_fork');
+    const hp=piper.hp;turn(g,piper);assert.ok(g.dispatch({type:'battle.step'}));
+    const attacks=s.battle.log.filter(v=>v.includes('の攻撃。')||v.includes('の病牙。'));
+    assert.equal(attacks.length,6);
+    assert.deepEqual(attacks.map(l=>l.split('。')[1].startsWith(piper.name+'に')),[false,true,true,false,false,false]);
+    assert.ok(piper.hp<hp);assert.ok(!s.battle.traps);reload(g);
+  });
+  test(mode+' 振り子は敵の防御で戻り、直接攻撃の初弾だけを消して三回で壊れる',()=>{
+    const g=stage(50,'trapper_patrol',mode),s=g.state,[gob]=s.battle.enemies,nio=s.actors.nio;
+    setBattleTrap(g,gob,gob,'trap_pendulum');
+    assert.ok(!battleSkillPlan(g,'nio','trap_pendulum').ok);
+    cast(g,nio,'guard');assert.equal(s.battle.traps[0].towardEnemy,true);
+    assert.ok(s.battle.guards.includes('nio'));
+    reload(g);const [owner]=g.state.battle.enemies,actor=g.state.actors.nio;
+    const trap=g.state.battle.traps[0];assert.equal(trap.remaining,2);
+    // An ordinary player-side attack now goes through; the enemy-facing trap stays armed.
+    if(mode==='classic'){cast(g,actor,'attack',owner);assert.equal(trap.remaining,2);}
+    finishPendulumSequence(g,actor,mode);
+  });
+}
+function finishPendulumSequence(g,actor,mode) {
+  // Select the ready side through its ordinary skills; use the original owner's
+  // trap direction after the first push, without granting a new installation.
+  const b=g.state.battle;
+  const other=b.enemies[1];
+  if(mode!=='classic') {
+    // Keep the chosen melee victim in reach of the formation-dependent modes.
+    if(b.grid){b.grid.positions[unitKey(other)]={x:2,y:2};b.grid.positions[unitKey(actor)]={x:2,y:3};}
+    if(b.frontline){b.frontline.positions[unitKey(other)]={lane:2,depth:0};b.frontline.positions[unitKey(actor)]={lane:2,depth:0};}
+  }
+  other.ai=[{priority:0,skill:'attack',target:'random'}];
+  turn(g,other);assert.ok(g.dispatch({type:'battle.step',skill:mode==='classic'?undefined:'attack',target:unitKey(actor)}));
+  assert.equal(b.traps[0].remaining,1);
+  assert.ok(b.log.some(v=>v.includes('振り子で空振り')));
+  cast(g,actor,'guard');assert.ok(!b.traps);
+}
+
+test('高層の罠師が通常遭遇から振り子を仕掛け、49階では習得前',()=>{
+  for(const [floor,expected] of [[49,false],[50,true]]){
+    const g=stage(floor,'trapper_patrol'),gob=g.state.battle.enemies[0];
+    g.random=()=>.99999;turn(g,gob);assert.ok(g.dispatch({type:'battle.step'}));
+    assert.equal(g.state.battle.traps[0].skill==='trap_pendulum',expected);reload(g);
+  }
+});
+
+test('灯台は設置した巡から撃ち、解析で標的と属性を変え、素材一つで三発だけ撃つ',()=>{
+  const g=stage(24,'trapper_patrol'),s=g.state,n=s.actors.nio,[first,second]=s.battle.enemies;
+  s.inventory.torch=1;
+  const hp=first.hp;cast(g,n,'trap_beacon',first,true);
+  assert.ok(first.hp<hp);assert.equal(s.inventory.torch,0);assert.equal(s.battle.traps[0].remaining,2);
+  applySkill(g,n,second,g.data.skills.analyze,'analyze');
+  assert.equal(s.battle.traps[0].target,unitKey(second));
+  reload(g);
+  const target=g.state.battle.enemies[1],nio=g.state.actors.nio,old=target.hp;
+  cast(g,nio,'guard',nio,true);assert.ok(target.hp<old);assert.equal(g.state.battle.traps[0].remaining,1);
+  cast(g,nio,'guard',nio,true);assert.ok(!g.state.battle.traps);
+});

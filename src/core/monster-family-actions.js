@@ -1,3 +1,4 @@
+import {turnFork} from './battle-trap-effects.js';
 import {battleAlive} from './frontline-lifecycle.js';
 import {statusControl,rollActionStatus} from './status-effects.js';
 import {chooseHerbalistMedicine} from './medicines.js';
@@ -90,11 +91,13 @@ export function familyTurn(engine,e,{cast,order},bonus=false) {
       if((engine.data.enemies[e.id].level??e.levelBand)>=12 && rats.length){
         if(!use(e,'hamelin'))return;
         say('ハーメルン！ '+label(engine,target)+'を狙え。');
+        let strikes=0,redirect=false;
         for(const rat of rats){
           if(!battleAlive(s,target)||!battleAlive(s,e))break;
           if(!battleAlive(s,rat)||stunned(b,rat)||statusControl(engine.data,s,rat)||rollActionStatus(engine,rat,'actionFailureChance'))continue;
           const species=engine.data.enemies[rat.id].species??rat.id;
-          use(target,species==='plague_rat'?'plague_bite':'attack',rat);
+          if(++strikes===2)redirect=turnFork(engine,e);
+          use(redirect && strikes<=3?e:target,species==='plague_rat'?'plague_bite':'attack',rat);
         }
         return;
       }

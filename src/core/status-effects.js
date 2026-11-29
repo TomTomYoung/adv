@@ -1,3 +1,4 @@
+import {armChime} from './battle-trap-state.js';
 import {abilityCategory} from './ability-category.js';
 import {dungeonEffectActive} from './dungeons.js';
 const record=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
@@ -100,6 +101,7 @@ function triggerMedicineReaction(data,state,target,id,on){
   if(reaction?.on!==on)return;
   const spent=Math.min(target.mp,reaction.mpLoss);
   target.mp-=spent;
+  if(spent)armChime(state,target);
   state.battle.log.push((target.name??data.actors[target.id].name)+'は'+data.statuses[id].name+'でMPを'+spent+'失った。');
   removeStatus(target,id);
 }
