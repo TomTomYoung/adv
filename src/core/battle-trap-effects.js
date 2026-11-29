@@ -13,7 +13,10 @@ const find=(engine,kind,predicate)=>traps(engine.state).find(t=>t.skill==='trap_
 export function advancedTrapLabel(engine,t) {
   const {state:s}=engine;
   const parts=[];
-  if(t.skill==='trap_barb')parts.push('残り使用回数 '+(t.needles??[3]).join('・'));
+  if(t.skill==='trap_barb'){
+    const needles=t.needles??[3];
+    parts.push((t.owner.startsWith('enemy:')?'敵側':'味方側')+'・針'+needles.length+'本・各針の残り'+needles.join('・')+'回');
+  }
   if(t.skill==='trap_pendulum')parts.push((t.towardEnemy?'敵':'味方')+'向き・あと'+t.remaining+'回');
   if(t.skill==='trap_beacon')parts.push('残弾'+t.remaining);
   if(t.reserve)parts.push('蓄え'+t.reserve+'HP');

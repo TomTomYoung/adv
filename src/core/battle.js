@@ -190,7 +190,7 @@ export function applySkill(engine,source,target,skill,skillId,enemySource=false,
   const standalone=trapAction===null && engine.state.battle?.traps?.length;
   const action=standalone?{}:trapAction;
   const damage=applySkillEffects(engine,source,target,skill,skillId,enemySource,itemId,checkAccuracy,series,physicalPower,feedback,habitImpacts,action);
-  if(standalone)finishHitEffects(engine,action);
+  if(standalone){finishHitEffects(engine,action);settleTrapDeaths(engine);}
   return damage;
 }
 function applySkillEffects(engine,source,target,skill,skillId,enemySource,itemId,checkAccuracy,series,physicalPower,feedback,habitImpacts,trapAction){
@@ -311,7 +311,7 @@ function applySkillEffects(engine,source,target,skill,skillId,enemySource,itemId
       target.hp-=lost;damageTotal+=damage;
       if(b?.traps)afterIncomingHit(engine,source,target,lost);
       (b?.log??s.log).push(`${enemySource?source.name:engine.data.actors[source.id].name}の${skill.name}。${critical?'クリティカル！':''}${targetName}に${damage}。`);
-      recordDefeated(engine,false,source);
+      recordDefeated(engine,false,source,Boolean(feedback?.linkedLoss));
       if(damage>0)skeletonAfterDamage(engine,target);
       if (damage > 0 && element === 'fire') igniteOil(engine,target);
       if(oilCoat && slimeHit.contact && !source.instance && applyStatus(engine.data,s,source,'oiled')){

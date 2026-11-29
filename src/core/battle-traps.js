@@ -209,11 +209,14 @@ export function spreadTrapFire(engine,burning,ignite) {
     if(battleAlive(s,u) && hasActiveStatus(engine.data,s,u,'ablaze'))addTrapStun(engine,u,1);
   }
 }
-export function settleTrapDeaths(engine) {
+export function settleTrapDeaths(engine,deferLinkedDamage=false) {
   const s=engine.state,b=s.battle;
   for(const t of traps(s)){
     const target=unit(s,t.target),kind=spec(engine,t).trap;
     if(!battleAlive(s,unit(s,t.owner)) || (kind==='coffin'&&!feigning(target))){
+      remove(s,t);continue;
+    }
+    if(kind==='ring' && !deferLinkedDamage && (!battleAlive(s,target)||t.partner&&!battleAlive(s,unit(s,t.partner)))){
       remove(s,t);continue;
     }
     settleMarkedTarget(engine,t,target);
