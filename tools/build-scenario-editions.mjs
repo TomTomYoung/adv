@@ -1,3 +1,4 @@
+import ferryQuest from '../authoring/editions/e2/story-q114.mjs';
 import snowQuest from '../authoring/editions/e2/story-q113.mjs';
 import {buildRescueRoute} from './build-q112-world-route.mjs';
 import wagonQuest from '../authoring/editions/e2/story-q111.mjs';
@@ -195,7 +196,8 @@ export async function buildScenarioEditions({check=false}={}){
  await buildCanalWorldRoutes({check});
  for(const [quest,namespace,hint] of [
   [wagonQuest,'pass','荷揚げ河岸の廃坑搬出口から、農具返却の峠道の荷倉へ向かう。'],
-  [snowQuest,'snow','廃坑搬出口の先にある峠下の宿で、庭師オドに会う。']
+  [snowQuest,'snow','廃坑搬出口の先にある峠下の宿で、庭師オドに会う。'],
+  [ferryQuest,'ferry','荷揚げ河岸の川渡し場へ向かい、桟橋で旅芸人ネラに会う。']
  ]){
   await buildPreservedWorldFile(quest.id,(original,items)=>{
    const q=compilePreservedWorldQuest(original,items,quest.source(),namespace);
