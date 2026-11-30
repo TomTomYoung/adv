@@ -1,6 +1,6 @@
 # 戦闘・隊編成
 
-[能力の設計と採用基準](ABILITY_DESIGN_MODEL.md) ／ [既存の戦闘罠14種の見直し](TRAP_CATALOG.html#revisions) ／ [新規実装の罠10種](TRAP_CATALOG.html#proposals)。各罠の効果、仕掛ける側の狙い、相手が取れる手を記載しています。往復振り子は中盤以降のLv50から使用できます。
+[能力の設計と採用基準](ABILITY_DESIGN_MODEL.md) ／ [戦闘罠一覧（全25種・習得Lv順）](TRAP_CATALOG.html)。各罠の効果、仕掛ける側の狙い、相手が取れる手を記載しています。往復振り子は中盤以降のLv50から使用できます。
 
 2026-10-15（4迷宮への拡張）: [4迷宮の敵配置・武器・購入技能](FOUR_DUNGEON_COMBAT_DESIGN.md)。24深層種、16編成、12主、9武器種の4段階更新、32技能と30職の許可候補をまとめました。[80階とLv30までの成長・収支](../dungeons/FOUR_DUNGEON_PROGRESSION_DESIGN.md)に対応する試遊前の設計です。共通機能と12購入技能の実装範囲は[初回実装](../dungeons/EXPEDITION_IMPLEMENTATION.md)を参照し、36武器・深層敵・主・残り13購入技能は未実装です。
 
