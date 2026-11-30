@@ -1,3 +1,4 @@
+import {inducibleTraps,trapKey,trapLabel} from '../core/battle-traps.js';
 import {trapSpellCost} from '../core/battle-trap-effects.js';
 import {frontlineSkillView} from './frontline-projection.js';
 import {isFrontline} from '../core/battle-frontline.js';
@@ -46,7 +47,8 @@ export function projectBattleSkills(engine,id){
     const grid=isFrontline(s)?frontlineSkillView(engine,id,skillId,skill):isGrid(s)?gridSkillView(engine,id,skillId,skill):null,values=grid?.choices??Object.values(availability),enabled=values.some(v=>v.enabled);
     const paid=trapSpellCost(engine,s.actors[id],skillId,skill);
     const cost=[skillId==='trap_chime'?'15G':'',skill.mp?`MP${paid.mp}`:'',skill.hp?`HP${skill.hp}`:'',...Object.entries(skill.materials??{}).map(([item,n])=>`${d.items[item].name}×${n}`)].filter(Boolean).join(' / ');
-    return {id:skillId,...clone(skill),...skillGrowthView(d,s,id,skillId),enabled,availability,...(grid??{}),cost,reason:enabled?'':values[0]?.reason??'対象がありません。'};
+    const trapChoices=skill.effects.some(e=>e.type==='trigger_trap')?inducibleTraps(s).map(t=>({id:trapKey(t),label:trapLabel(engine,t)})):null;
+    return {id:skillId,...(trapChoices?{trapChoices}:{}),...clone(skill),...skillGrowthView(d,s,id,skillId),enabled,availability,...(grid??{}),cost,reason:enabled?'':values[0]?.reason??'対象がありません。'};
   });
 }
 export function projectEnemyJob(engine,enemy){

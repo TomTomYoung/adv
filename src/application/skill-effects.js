@@ -45,6 +45,7 @@ function effectText(data, enemy, effect, skill) {
   switch (effect.type) {
     case 'medicine':
     case 'disarm_trap':
+    case 'trigger_trap':
     case 'set_trap': return skill.description;
     case 'damage': return elementLabels[effect.element] + 'ダメージ（目安' + amount() + '）';
     case 'heal': return 'HPを回復（基礎回復量' + amount() + '、最大HPまで）';
@@ -86,7 +87,7 @@ export function monsterActionEffects(data, enemy, skillId) {
   if(skillId==='family_goblin_5_trapper'){
     for(const [id,level] of Object.entries(data.jobProfile.personalSkills.nio)){
       const trap=data.skills[id];
-      if(trap?.effects[0]?.type==='set_trap')lines.push('Lv'+level+' '+trap.name+'：'+trap.description);
+      if(['set_trap','trigger_trap'].includes(trap?.effects[0]?.type))lines.push('Lv'+level+' '+trap.name+'：'+trap.description);
     }
   }
   return lines;

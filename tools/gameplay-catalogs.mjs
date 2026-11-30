@@ -30,7 +30,7 @@ const usage=(data,id,api)=>{
   for (const [actor, skills] of Object.entries(data.jobProfile?.personalSkills ?? {})) {
     if (skills[id]) values.push(`${data.actors[actor].name} Lv${skills[id]}`);
   }
-  if(data.skills?.[id]?.effects[0]?.type==='set_trap')values.push('ゴブリン罠師 Lv'+data.jobProfile.personalSkills.nio[id]);
+  if(['set_trap','trigger_trap'].includes(data.skills?.[id]?.effects[0]?.type))values.push('ゴブリン罠師 Lv'+data.jobProfile.personalSkills.nio[id]);
   if(id==='armadillo_rampage')values.push('殻甲アルマジロ Lv8（防御中の手番）');
   if(id==='bomb_rock_throw')values.push('ゴブリン投石手 Lv8（生きた味方の石虫がいない時）');
   if(id==='stone_beetle_throw')values.push('ゴブリン投石手（味方に生きた石虫がいる時）');
@@ -57,7 +57,7 @@ function expressionText(node){
 const rawText=(data,effect)=>effect.formula?expressionText(data.formulas?.[effect.formula]??effect.formula):String(effect.amount??0);
 const chanceText=chance=>`${Math.round((chance??1)*1000)/10}%`;
 function effectCalculation(data,skillId,effect,prefix='計算式',priorEffects=[]){
-  if(effect.type==='medicine'||effect.type==='disarm_trap')return data.skills[skillId].description;
+  if(effect.type==='medicine'||effect.type==='disarm_trap'||effect.type==='trigger_trap'||effect.trap==='dummy')return data.skills[skillId].description;
   if(effect.type==='set_trap')return '設置時には発動せず、戦闘中に条件が成立すると1回発動。';
   const base=`max(0, ${rawText(data,effect)})`;
   if(effect.type==='damage'){

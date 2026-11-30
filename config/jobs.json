@@ -79,7 +79,9 @@
         "trap_beacon": 17,
         "trap_chime": 19,
         "trap_lifeline": 24,
-        "trap_pendulum": 50
+        "trap_pendulum": 50,
+        "trap_dummy": 6,
+        "trigger_trap": 8
       },
       "il": {
         "twin_thunder": 6
@@ -3128,6 +3130,29 @@
     }
   },
   "skills": {
+    "trap_dummy": {
+      "name": "ダミー罠",
+      "mp": 3,
+      "target": "self",
+      "description": "1手で設置。自分の陣営の罠が解除対象になる → まとめて置いたダミー3基が、本物より先に1基ずつ解除される。残りは設置した巡を含む3巡目の終了時に消える。自分のダミーが残っている間は追加できない。",
+      "effects": [
+        {
+          "type": "set_trap",
+          "trap": "dummy"
+        }
+      ]
+    },
+    "trigger_trap": {
+      "name": "罠誘発",
+      "mp": 3,
+      "target": "self",
+      "description": "敵味方どちらの罠でも1基選び、その場で1回発動させる。踏み手だけを狙う罠は誰にも当たらず1回分を消費する。すでに狙いが付いた相手や戦場全体には通常の効果が出る。",
+      "effects": [
+        {
+          "type": "trigger_trap"
+        }
+      ]
+    },
     "battle_cry": {
       "name": "戦意高揚",
       "mp": 3,
@@ -4523,7 +4548,7 @@
       "name": "足くくり",
       "mp": 0,
       "target": "enemy",
-      "description": "手元に罠がなければ個体Lvに応じた戦闘罠を1基設置する。設置済みなら足くくりで相手1人の移動を封じる。",
+      "description": "個体Lvに応じた罠を仕掛け、足くくりで相手1人の移動を封じる。相手の罠を解除することもある。Lv6から自分の罠をダミー3基で守り、Lv8から相手の罠を空撃ちさせたり、自陣の灯台を撃たせたりする。",
       "effects": [
         {
           "type": "buff",
@@ -6519,7 +6544,7 @@
       "name": "罠解除",
       "mp": 2,
       "target": "self",
-      "description": "戦場の罠を1基解除。敵の罠を優先し、同じ陣営なら先に置かれたものを選ぶ。",
+      "description": "戦場の罠を1基解除する。敵側を優先し、その陣営のダミーがあれば先に1基取り除く。ダミーが尽きると、最も古い本物を解除する。",
       "effects": [
         {
           "type": "disarm_trap"
@@ -8759,6 +8784,8 @@
     }
   ],
   "skillCues": {
+    "trap_dummy": "skill_root",
+    "trigger_trap": "skill_root",
     "battle_cry": "skill_chant",
     "sweep": "skill_cleave",
     "cover": "skill_ward",
@@ -9037,6 +9064,30 @@
     "trap_pendulum": "skill_root"
   },
   "gridProfiles": {
+    "trap_dummy": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 0
+      },
+      "area": {
+        "shape": "single"
+      },
+      "trajectory": "indirect",
+      "friendlyFire": false
+    },
+    "trigger_trap": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 0
+      },
+      "area": {
+        "shape": "single"
+      },
+      "trajectory": "indirect",
+      "friendlyFire": false
+    },
     "power": {
       "aim": "unit",
       "range": {
@@ -12789,6 +12840,54 @@
     }
   },
   "frontlineProfiles": {
+    "trap_dummy": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 0
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 0
+      },
+      "area": {
+        "shape": "single"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    },
+    "trigger_trap": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 0
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 0
+      },
+      "area": {
+        "shape": "single"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    },
     "power": {
       "aim": "unit",
       "range": {

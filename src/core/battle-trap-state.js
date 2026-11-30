@@ -7,7 +7,7 @@ export const enemySide = key => key.startsWith('enemy:');
 export const hostile = (trap,u) => enemySide(trap.owner)!==Boolean(u.instance);
 export const traps = s => s.battle?.traps ?? [];
 export const spec = (engine,t) => engine.data.skills[t.skill].effects[0];
-export const owned = (engine,u) => traps(engine.state).find(t=>t.owner===unitKey(u));
+export const owned = (engine,u) => traps(engine.state).find(t=>t.owner===unitKey(u)&&t.skill!=='trap_dummy');
 export function remove(s,t) {
   s.battle.traps=traps(s).filter(entry=>entry!==t);
   if(!s.battle.traps.length)delete s.battle.traps;
