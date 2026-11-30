@@ -10,12 +10,11 @@ for(const q of fieldIds)test(q+' every authored choice, work site and battle con
   const shortages=new Set(),testedRescues=new Set();
   function enqueue(){
     if(g.state.quests[q].stage!=='active')return;
-    const s=g.state.stories[q];
     if(!g.state.waiting){
-      go(g,q,story.scenes[s.scene].place);
+      go(g,q,story.scenes[g.state.stories[q].scene].place);
       if(!g.state.waiting)resume(g,q);
     }
-    const signature=JSON.stringify([s.scene,s.values]);
+    const s=g.state.stories[q],signature=JSON.stringify([s.scene,s.values]);
     if(seen.has(signature))return;seen.add(signature);queue.push(g.save());
   }
   enqueue();
