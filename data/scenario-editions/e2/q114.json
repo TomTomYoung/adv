@@ -1,0 +1,5103 @@
+{
+  "schemaVersion": 1,
+  "id": "q114",
+  "number": 114,
+  "title": "二人分の通行料",
+  "client": "旅芸人ネラ",
+  "brief": "一人に二人分を求める渡し守と話してください。",
+  "region": 2,
+  "type": "scene_graph",
+  "recommendedLevel": 2,
+  "requires": null,
+  "unlockHint": "荷揚げ河岸の川渡し場へ向かい、桟橋で旅芸人ネラに会う。",
+  "events": [
+    {
+      "id": "q114_scene",
+      "title": "二人分の通行料：旅芸人ネラ",
+      "points": [
+        {
+          "map": "region_2_f1",
+          "x": 5,
+          "y": 1,
+          "dungeon": "region_2"
+        }
+      ],
+      "kind": "decision",
+      "trigger": "interact",
+      "safe": true,
+      "script": "q114.visit",
+      "role": "decision",
+      "visibleWhen": {
+        "op": "and",
+        "args": [
+          {
+            "op": "or",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q114.stage"
+                },
+                "right": "active"
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q114.stage"
+                },
+                "right": "completed"
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "flags.legacyStoryRoutes.q114"
+            },
+            "right": true
+          }
+        ]
+      },
+      "dungeon": "region_2"
+    }
+  ],
+  "locations": [
+    {
+      "map": "region_2_f1",
+      "x": 5,
+      "y": 1,
+      "object": "q114_scene",
+      "role": "decision"
+    }
+  ],
+  "outcomes": {
+    "pay": {
+      "label": "二人分の渡河",
+      "text": "早く渡れた。対岸の舞を見た渡し守は、今度は二人へ拍手を送った。",
+      "gold": 69,
+      "xp": 57,
+      "requires": {
+        "op": "and",
+        "args": [
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q114.values.crossing"
+            },
+            "right": "double"
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q114.values.nelaAt"
+            },
+            "right": "far"
+          },
+          {
+            "op": "not",
+            "arg": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q114.values.echoHidden"
+              },
+              "right": true
+            }
+          }
+        ]
+      }
+    },
+    "exception": {
+      "label": "例外の一行",
+      "text": "渡し守は重量と結界を別の欄へ書いた。二人へ送られた拍手を、ネラは訂正しなかった。",
+      "gold": 69,
+      "xp": 57,
+      "requires": {
+        "op": "and",
+        "args": [
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q114.values.crossing"
+            },
+            "right": "exception"
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q114.values.nelaAt"
+            },
+            "right": "far"
+          },
+          {
+            "op": "not",
+            "arg": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q114.values.echoHidden"
+              },
+              "right": true
+            }
+          }
+        ]
+      }
+    },
+    "dismiss": {
+      "label": "対岸の輪郭",
+      "text": "渡り終えてから姉の輪郭が戻った。ネラは誰もいない舟へ一礼し、舞を始めた。",
+      "gold": 69,
+      "xp": 57,
+      "requires": {
+        "op": "and",
+        "args": [
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q114.values.crossing"
+            },
+            "right": "dismissed"
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q114.values.nelaAt"
+            },
+            "right": "far"
+          },
+          {
+            "op": "not",
+            "arg": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q114.values.echoHidden"
+              },
+              "right": true
+            }
+          }
+        ]
+      }
+    },
+    "walk": {
+      "label": "別の渡しへ",
+      "text": "ネラは迂回を選んだ。合意のないまま渡し守の手順を変えず、二人の輪郭が岸を離れた。",
+      "gold": 69,
+      "xp": 57,
+      "requires": {
+        "op": "and",
+        "args": [
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q114.values.crossing"
+            },
+            "right": "unset"
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q114.values.nelaAt"
+            },
+            "right": "lower"
+          }
+        ]
+      }
+    }
+  },
+  "model": {
+    "source": "authoring/editions/e2/story-q114.mjs",
+    "sourceDraft": "https://app.notion.com/p/3d7c3c1966b38100aaf9f909757edbf6",
+    "revision": "scenario-edition-e2-q114-r1",
+    "world": {
+      "truth": "渡し守は金を欲しているだけではない。呪具の人数で救命具を積み、過去の転覆以来手順を変えられない。分身には体重も溺死もないが、川の結界には反応する。重さと境界の人数を別に検証できる場面を置く。",
+      "fixedPast": "旅芸人ネラは、一人なのに二人分を要求する渡し守の調停を頼む。渡し守は足跡を数える呪具を信じている。ネラには亡姉の舞を映す分身が付き、舞台では二人として扱われるのに、支払時だけ一人と言うことを指摘される。"
+    },
+    "agents": [
+      {
+        "id": "cast",
+        "name": "旅芸人ネラ",
+        "beliefsAndGoals": "旅芸人ネラは、一人なのに二人分を要求する渡し守の調停を頼む。渡し守は足跡を数える呪具を信じている。ネラには亡姉の舞を映す分身が付き、舞台では二人として扱われるのに、支払時だけ一人と言うことを指摘される。"
+      },
+      {
+        "id": "party",
+        "name": "冒険者の隊",
+        "goal": "一人に二人分を求める渡し守と話してください。"
+      }
+    ],
+    "conflict": {
+      "design": "桟橋→支払う／実演する／別の渡しへ回る。二つの試験をすれば救命具一つと結界代だけの例外料金を提案できる。渡し守は無料にはせず、根拠を帳面に残す。分身を消す道はネラ本人が承諾した時だけだ。"
+    },
+    "narrative": {
+      "viewpoint": "冒険者の観察と当事者の発言",
+      "units": [
+        {
+          "id": "entry",
+          "script": "q114.ferry.entry",
+          "assertion": {
+            "title": "渡し守の桟橋",
+            "place": "pier",
+            "cast": [
+              {
+                "entity": "nela",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q114.values.nelaAt"
+                  },
+                  "right": "pier"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "ferryman",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q114.values.ferrymanAt"
+                  },
+                  "right": "pier"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "weigh",
+          "script": "q114.ferry.weigh",
+          "assertion": {
+            "title": "空舟の係留場",
+            "place": "scale",
+            "cast": [
+              {
+                "entity": "nela",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q114.values.nelaAt"
+                  },
+                  "right": "scale"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "ferryman",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q114.values.ferrymanAt"
+                  },
+                  "right": "scale"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "count",
+          "script": "q114.ferry.count",
+          "assertion": {
+            "title": "岸の結界標",
+            "place": "ward",
+            "cast": [
+              {
+                "entity": "nela",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q114.values.nelaAt"
+                  },
+                  "right": "ward"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "ferryman",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q114.values.ferrymanAt"
+                  },
+                  "right": "ward"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "consult",
+          "script": "q114.ferry.consult",
+          "assertion": {
+            "title": "渡し守の桟橋",
+            "place": "pier",
+            "cast": [
+              {
+                "entity": "nela",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q114.values.nelaAt"
+                  },
+                  "right": "pier"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "ferryman",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q114.values.ferrymanAt"
+                  },
+                  "right": "pier"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "ticket",
+          "script": "q114.ferry.ticket",
+          "assertion": {
+            "title": "渡し守の桟橋",
+            "place": "pier",
+            "cast": [
+              {
+                "entity": "nela",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q114.values.nelaAt"
+                  },
+                  "right": "pier"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "ferryman",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q114.values.ferrymanAt"
+                  },
+                  "right": "pier"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "sailing",
+          "script": "q114.ferry.sailing",
+          "assertion": {
+            "title": "渡し舟の甲板",
+            "place": "boat",
+            "cast": [
+              {
+                "entity": "nela",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q114.values.nelaAt"
+                  },
+                  "right": "boat"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "ferryman",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q114.values.ferrymanAt"
+                  },
+                  "right": "boat"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "ashore",
+          "script": "q114.ferry.ashore",
+          "assertion": {
+            "title": "対岸の舟着場",
+            "place": "far",
+            "cast": [
+              {
+                "entity": "nela",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q114.values.nelaAt"
+                  },
+                  "right": "far"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "ferryman",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q114.values.ferrymanAt"
+                  },
+                  "right": "far"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "detour",
+          "script": "q114.ferry.detour",
+          "assertion": {
+            "title": "下の渡し",
+            "place": "lower",
+            "cast": [
+              {
+                "entity": "nela",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q114.values.nelaAt"
+                  },
+                  "right": "lower"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        }
+      ]
+    },
+    "audience": {
+      "initialHypothesis": "一人に二人分を求める渡し守と話してください。"
+    },
+    "reveal": {
+      "newInformation": "渡し守は金を欲しているだけではない。呪具の人数で救命具を積み、過去の転覆以来手順を変えられない。分身には体重も溺死もないが、川の結界には反応する。重さと境界の人数を別に検証できる場面を置く。",
+      "retroactiveTargets": [
+        "source.request",
+        "source.disclosure"
+      ],
+      "policy": "各経路で提示した本文だけを後続の選択の根拠とする"
+    },
+    "beats": [
+      {
+        "id": "entry",
+        "script": "q114.ferry.entry",
+        "assertion": {
+          "title": "渡し守の桟橋",
+          "place": "pier",
+          "cast": [
+            {
+              "entity": "nela",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q114.values.nelaAt"
+                },
+                "right": "pier"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "ferryman",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q114.values.ferrymanAt"
+                },
+                "right": "pier"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "weigh",
+        "script": "q114.ferry.weigh",
+        "assertion": {
+          "title": "空舟の係留場",
+          "place": "scale",
+          "cast": [
+            {
+              "entity": "nela",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q114.values.nelaAt"
+                },
+                "right": "scale"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "ferryman",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q114.values.ferrymanAt"
+                },
+                "right": "scale"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "count",
+        "script": "q114.ferry.count",
+        "assertion": {
+          "title": "岸の結界標",
+          "place": "ward",
+          "cast": [
+            {
+              "entity": "nela",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q114.values.nelaAt"
+                },
+                "right": "ward"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "ferryman",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q114.values.ferrymanAt"
+                },
+                "right": "ward"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "consult",
+        "script": "q114.ferry.consult",
+        "assertion": {
+          "title": "渡し守の桟橋",
+          "place": "pier",
+          "cast": [
+            {
+              "entity": "nela",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q114.values.nelaAt"
+                },
+                "right": "pier"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "ferryman",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q114.values.ferrymanAt"
+                },
+                "right": "pier"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "ticket",
+        "script": "q114.ferry.ticket",
+        "assertion": {
+          "title": "渡し守の桟橋",
+          "place": "pier",
+          "cast": [
+            {
+              "entity": "nela",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q114.values.nelaAt"
+                },
+                "right": "pier"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "ferryman",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q114.values.ferrymanAt"
+                },
+                "right": "pier"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "sailing",
+        "script": "q114.ferry.sailing",
+        "assertion": {
+          "title": "渡し舟の甲板",
+          "place": "boat",
+          "cast": [
+            {
+              "entity": "nela",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q114.values.nelaAt"
+                },
+                "right": "boat"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "ferryman",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q114.values.ferrymanAt"
+                },
+                "right": "boat"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "ashore",
+        "script": "q114.ferry.ashore",
+        "assertion": {
+          "title": "対岸の舟着場",
+          "place": "far",
+          "cast": [
+            {
+              "entity": "nela",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q114.values.nelaAt"
+                },
+                "right": "far"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "ferryman",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q114.values.ferrymanAt"
+                },
+                "right": "far"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "detour",
+        "script": "q114.ferry.detour",
+        "assertion": {
+          "title": "下の渡し",
+          "place": "lower",
+          "cast": [
+            {
+              "entity": "nela",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q114.values.nelaAt"
+                },
+                "right": "lower"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      }
+    ],
+    "adaptation": {
+      "setting": "各地域の地下居住区・周辺集落への出張。場面内の移動は文章で表現",
+      "reward": "原稿の修理券・紹介等の報酬は、この版ではギルドの定額金・経験値へ換算。特殊な権利のUIや自動加入は提供しない",
+      "npc": "固有NPCは物語内の同行者。戦闘パーティーへ自動追加しない",
+      "limits": []
+    },
+    "stateRegistry": [
+      {
+        "path": "stories.q114.values.partyAt",
+        "type": "enum",
+        "initial": "pier",
+        "values": [
+          "pier",
+          "scale",
+          "ward",
+          "boat",
+          "far",
+          "lower",
+          "transit"
+        ],
+        "meaning": "party の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q114.values.nelaAt",
+        "type": "enum",
+        "initial": "pier",
+        "values": [
+          "pier",
+          "scale",
+          "ward",
+          "boat",
+          "far",
+          "lower",
+          "transit"
+        ],
+        "meaning": "nela の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q114.values.ferrymanAt",
+        "type": "enum",
+        "initial": "pier",
+        "values": [
+          "pier",
+          "scale",
+          "ward",
+          "boat",
+          "far",
+          "lower",
+          "transit"
+        ],
+        "meaning": "ferryman の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q114.values.weightTest",
+        "type": "boolean",
+        "initial": false,
+        "meaning": "weightTest",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q114.values.boundaryTest",
+        "type": "boolean",
+        "initial": false,
+        "meaning": "boundaryTest",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q114.values.consent",
+        "type": "boolean",
+        "initial": false,
+        "meaning": "consent",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q114.values.recorded",
+        "type": "boolean",
+        "initial": false,
+        "meaning": "recorded",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q114.values.echoHidden",
+        "type": "boolean",
+        "initial": false,
+        "meaning": "echoHidden",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q114.values.duet",
+        "type": "boolean",
+        "initial": false,
+        "meaning": "duet",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q114.values.crossing",
+        "type": "enum",
+        "initial": "unset",
+        "values": [
+          "unset",
+          "double",
+          "dismissed",
+          "exception"
+        ],
+        "meaning": "乗船券の料金区分",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      }
+    ],
+    "graph": [
+      {
+        "id": "entry",
+        "text": {
+          "when": {
+            "op": "or",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q114.values.weightTest"
+                },
+                "right": true
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q114.values.boundaryTest"
+                },
+                "right": true
+              }
+            ]
+          },
+          "yes": "渡し守は帳面を開いた。片方の欄には舟の重さ、もう片方には結界を抜ける足跡を書く。",
+          "no": "ネラが片足を上げると、隣の輪郭が半拍遅れて続いた。亡き姉の舞だ。「舞台では二人、渡るときだけ一人かい」。渡し守は二組の足跡を指した。「前に舟がひっくり返ってから、この数だけ救命具を積んでる」"
+        },
+        "options": [
+          {
+            "id": "pay",
+            "text": "二人分40Gを払う",
+            "to": "ticket",
+            "action": "entry_pay"
+          },
+          {
+            "id": "weight",
+            "text": "空舟の係留場へ",
+            "to": "weigh",
+            "action": "entry_weight"
+          },
+          {
+            "id": "boundary",
+            "text": "岸の結界標へ",
+            "to": "count",
+            "action": "entry_boundary"
+          },
+          {
+            "id": "exception",
+            "text": "例外料金20Gを払う",
+            "to": "ticket",
+            "action": "entry_exception",
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q114.values.weightTest"
+                  },
+                  "right": true
+                },
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q114.values.boundaryTest"
+                  },
+                  "right": true
+                }
+              ]
+            },
+            "visibleWhen": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q114.values.weightTest"
+                  },
+                  "right": true
+                },
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q114.values.boundaryTest"
+                  },
+                  "right": true
+                }
+              ]
+            }
+          },
+          {
+            "id": "dismiss",
+            "text": "ネラに相談する",
+            "to": "consult",
+            "action": "entry_dismiss"
+          },
+          {
+            "id": "walk",
+            "text": "別の渡しへ回る",
+            "to": "detour",
+            "action": "entry_walk"
+          }
+        ]
+      },
+      {
+        "id": "weigh",
+        "text": {
+          "when": {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q114.values.weightTest"
+            },
+            "right": true
+          },
+          "yes": "白線は空舟でいちばん高く、ネラが乗ると指二本ぶん下がった。姉の輪郭がその隣に加わっても、線は同じ目盛りにある。",
+          "no": "渡し守が空舟を杭へ寄せた。「まず空の線を覚えてくれ。次にあんた一人、最後に舞台と同じ二人で乗ってみてくれ」"
+        },
+        "options": [
+          {
+            "id": "measure",
+            "text": "舟の沈みを比べる",
+            "to": "weigh",
+            "action": "weigh_measure",
+            "when": {
+              "op": "not",
+              "arg": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q114.values.weightTest"
+                },
+                "right": true
+              }
+            },
+            "visibleWhen": {
+              "op": "not",
+              "arg": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q114.values.weightTest"
+                },
+                "right": true
+              }
+            }
+          },
+          {
+            "id": "back",
+            "text": "桟橋へ戻る",
+            "to": "entry",
+            "action": "weigh_back"
+          }
+        ]
+      },
+      {
+        "id": "count",
+        "text": {
+          "when": {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q114.values.boundaryTest"
+            },
+            "right": true
+          },
+          "yes": "ネラの足に一度、姉の輪郭が結界をまたいだときにもう一度、鈴が鳴った。渡し守が掌の呪具を開くと、足跡が二組残っている。",
+          "no": "岸に立てた標には細い鈴糸が渡してある。ネラは足先をそろえ、姉の出番をひと呼吸ずらした。"
+        },
+        "options": [
+          {
+            "id": "show",
+            "text": "一人ずつ結界を通る",
+            "to": "count",
+            "action": "count_show",
+            "when": {
+              "op": "not",
+              "arg": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q114.values.boundaryTest"
+                },
+                "right": true
+              }
+            },
+            "visibleWhen": {
+              "op": "not",
+              "arg": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q114.values.boundaryTest"
+                },
+                "right": true
+              }
+            }
+          },
+          {
+            "id": "back",
+            "text": "桟橋へ戻る",
+            "to": "entry",
+            "action": "count_back"
+          }
+        ]
+      },
+      {
+        "id": "consult",
+        "text": {
+          "when": {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q114.values.consent"
+            },
+            "right": true
+          },
+          "yes": "「降りたら、私が姉さんを呼ぶ。それならいい」。ネラが答えた。まだ二つの影が桟橋に落ちている。",
+          "no": "「姉さんの舞は、私が呼ぶの」。ネラは船縁に手を置いた。輪郭を休ませるなら、この川を渡る間だけにできるという。"
+        },
+        "options": [
+          {
+            "id": "ask",
+            "text": "ネラの返事を聞く",
+            "to": "consult",
+            "action": "consult_ask",
+            "when": {
+              "op": "not",
+              "arg": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q114.values.consent"
+                },
+                "right": true
+              }
+            },
+            "visibleWhen": {
+              "op": "not",
+              "arg": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q114.values.consent"
+                },
+                "right": true
+              }
+            }
+          },
+          {
+            "id": "single",
+            "text": "一人分10Gを払う",
+            "to": "ticket",
+            "action": "consult_single",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q114.values.consent"
+              },
+              "right": true
+            },
+            "visibleWhen": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q114.values.consent"
+              },
+              "right": true
+            }
+          },
+          {
+            "id": "back",
+            "text": "桟橋へ戻る",
+            "to": "entry",
+            "action": "consult_back"
+          }
+        ]
+      },
+      {
+        "id": "ticket",
+        "text": {
+          "when": {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q114.values.crossing"
+            },
+            "right": "exception"
+          },
+          "yes": "「救命具は一つ。結界を通る足跡は二組」。渡し守は二つの試験結果と例外料金を帳面に書き、次のために欄を残した。舟が来て、乗船札に鋏が入る。",
+          "no": {
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q114.values.crossing"
+              },
+              "right": "dismissed"
+            },
+            "yes": "一人分の札を受け取った。ネラは桟橋の端まで姉と並んで歩き、舟に足を掛ける前に合図を決めた。",
+            "no": "二人分の札をネラに渡すと、渡し守は、救命具を二つ舟へ積んだ。「すぐ出られるよ」と舫いを解く。"
+          }
+        },
+        "options": [
+          {
+            "id": "board",
+            "text": "舟に乗る",
+            "to": "sailing",
+            "action": "ticket_board",
+            "when": {
+              "op": "not",
+              "arg": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q114.values.crossing"
+                },
+                "right": "dismissed"
+              }
+            },
+            "visibleWhen": {
+              "op": "not",
+              "arg": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q114.values.crossing"
+                },
+                "right": "dismissed"
+              }
+            }
+          },
+          {
+            "id": "quiet",
+            "text": "分身を休ませて乗る",
+            "to": "sailing",
+            "action": "ticket_quiet",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q114.values.crossing"
+              },
+              "right": "dismissed"
+            },
+            "visibleWhen": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q114.values.crossing"
+              },
+              "right": "dismissed"
+            }
+          }
+        ]
+      },
+      {
+        "id": "sailing",
+        "text": {
+          "when": {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q114.values.echoHidden"
+            },
+            "right": true
+          },
+          "yes": "ネラは一人で欄干にもたれた。船縁に映る影も一つ。向こう岸の石畳に届くまで、姉の出番はお休みだ。",
+          "no": {
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q114.values.duet"
+              },
+              "right": true
+            },
+            "yes": "姉が片袖を返す。ネラがもう片方を返す。渡し守は櫂を動かしたまま、二人の拍子を足で取った。",
+            "no": "舟が両岸を離れた。ネラが櫂の拍子を拾うと、妹と姉の袖が並んで風を受けた。"
+          }
+        },
+        "options": [
+          {
+            "id": "dance",
+            "text": "姉と舞を合わせる",
+            "to": "sailing",
+            "action": "sailing_dance",
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "not",
+                  "arg": {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q114.values.echoHidden"
+                    },
+                    "right": true
+                  }
+                },
+                {
+                  "op": "not",
+                  "arg": {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q114.values.duet"
+                    },
+                    "right": true
+                  }
+                }
+              ]
+            },
+            "visibleWhen": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "not",
+                  "arg": {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q114.values.echoHidden"
+                    },
+                    "right": true
+                  }
+                },
+                {
+                  "op": "not",
+                  "arg": {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q114.values.duet"
+                    },
+                    "right": true
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "land",
+            "text": "対岸へ渡る",
+            "to": "ashore",
+            "action": "sailing_land"
+          }
+        ]
+      },
+      {
+        "id": "ashore",
+        "text": {
+          "when": {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q114.values.crossing"
+            },
+            "right": "dismissed"
+          },
+          "yes": "舟底が砂を擦った。対岸に立ったネラが石畳を二度踏むと、遅れて姉の輪郭が戻り、二つの袖が重なった。",
+          "no": "石畳へ上がったネラが、もう一人ぶんの場所を空けた。渡し守は綱を杭に回して、舞が始まるのを待っている。"
+        },
+        "options": [
+          {
+            "id": "finish_pay",
+            "text": "二人の舞を見届ける",
+            "to": "@pay",
+            "action": "ashore_finish_pay",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q114.values.crossing"
+              },
+              "right": "double"
+            },
+            "visibleWhen": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q114.values.crossing"
+              },
+              "right": "double"
+            }
+          },
+          {
+            "id": "finish_exception",
+            "text": "二人の舞を見届ける",
+            "to": "@exception",
+            "action": "ashore_finish_exception",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q114.values.crossing"
+              },
+              "right": "exception"
+            },
+            "visibleWhen": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q114.values.crossing"
+              },
+              "right": "exception"
+            }
+          },
+          {
+            "id": "finish_dismiss",
+            "text": "二人の舞を見届ける",
+            "to": "@dismiss",
+            "action": "ashore_finish_dismiss",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q114.values.crossing"
+              },
+              "right": "dismissed"
+            },
+            "visibleWhen": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q114.values.crossing"
+              },
+              "right": "dismissed"
+            }
+          }
+        ]
+      },
+      {
+        "id": "detour",
+        "text": "ネラは姉と岸沿いの道を歩き、下の渡しの船頭に声を掛けた。上流の渡し守は、元の桟橋で次の客を待っている。",
+        "options": [
+          {
+            "id": "finish",
+            "text": "下の渡しを選ぶ",
+            "to": "@walk",
+            "action": "detour_finish"
+          }
+        ]
+      }
+    ],
+    "standard": {
+      "id": "game-scenario-model",
+      "version": "1.1",
+      "source": "https://app.notion.com/p/v1-1-3dac3c1966b38069ab3bf87729e453c4",
+      "adapter": "adv-story-state/1",
+      "scope": "quest-episode"
+    },
+    "edition": {
+      "id": "e2",
+      "revision": 1,
+      "inherits": "e1"
+    },
+    "entryScript": "q114.ferry.visit",
+    "preserveAcceptedRoute": true,
+    "currentStoryScriptPrefix": "q114.ferry.",
+    "interruptionEntries": [
+      "q114.visit",
+      "q114.ferry.visit"
+    ],
+    "interruptionRoutes": [
+      {
+        "from": "q114.scene.entry",
+        "action": "pay",
+        "option": "pay_supplies",
+        "shortage": "q114.scene.entry.pay.shortage",
+        "resume": "q114.scene.entry.pay.resume",
+        "cost": {
+          "gold": 40
+        }
+      },
+      {
+        "from": "q114.scene.entry",
+        "action": "exception",
+        "option": "exception_supplies",
+        "shortage": "q114.scene.entry.exception.shortage",
+        "resume": "q114.scene.entry.exception.resume",
+        "cost": {
+          "gold": 20
+        }
+      },
+      {
+        "from": "q114.scene.dismiss",
+        "action": "agree",
+        "option": "agree_supplies",
+        "shortage": "q114.scene.dismiss.agree.shortage",
+        "resume": "q114.scene.dismiss.agree.resume",
+        "cost": {
+          "gold": 10
+        }
+      },
+      {
+        "from": "q114.ferry.entry",
+        "action": "pay",
+        "option": "pay_supplies",
+        "shortage": "q114.ferry.entry.pay.shortage",
+        "resume": "q114.ferry.entry.pay.resume",
+        "cost": {
+          "gold": 40
+        }
+      },
+      {
+        "from": "q114.ferry.entry",
+        "action": "exception",
+        "option": "exception_supplies",
+        "shortage": "q114.ferry.entry.exception.shortage",
+        "resume": "q114.ferry.entry.exception.resume",
+        "cost": {
+          "gold": 20
+        }
+      },
+      {
+        "from": "q114.ferry.consult",
+        "action": "single",
+        "option": "single_supplies",
+        "shortage": "q114.ferry.consult.single.shortage",
+        "resume": "q114.ferry.consult.single.resume",
+        "cost": {
+          "gold": 10
+        }
+      }
+    ]
+  },
+  "scripts": {
+    "q114.scene.entry": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q114.node",
+          "value": "entry"
+        },
+        {
+          "op": "say",
+          "text": "ネラの隣に亡姉の舞を映す分身が立つ。渡し守は人数の呪具を指した。「転覆以来、救命具は数字どおりに積む」"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "weight",
+              "text": "空舟と乗船時の重さを比べる",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "flags.quest.q114.weight"
+                      },
+                      "right": true
+                    }
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "set",
+                  "target": "flags.quest.q114.weight",
+                  "value": true
+                },
+                {
+                  "op": "say",
+                  "text": "分身を呼んでも舟の沈み方は変わらない。"
+                },
+                {
+                  "op": "jump",
+                  "script": "q114.scene.entry"
+                }
+              ]
+            },
+            {
+              "id": "boundary",
+              "text": "岸の結界で分身を実演する",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "flags.quest.q114.boundary"
+                      },
+                      "right": true
+                    }
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "set",
+                  "target": "flags.quest.q114.boundary",
+                  "value": true
+                },
+                {
+                  "op": "say",
+                  "text": "分身が結界を通る時にも、呪具は一人分を数えた。"
+                },
+                {
+                  "op": "jump",
+                  "script": "q114.scene.entry"
+                }
+              ]
+            },
+            {
+              "id": "pay",
+              "text": "二人分40Gを払う",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "gte",
+                    "left": {
+                      "ref": "gold"
+                    },
+                    "right": 40
+                  }
+                ]
+              },
+              "requirement": "G 40消費",
+              "commands": [
+                {
+                  "op": "gold.change",
+                  "amount": -40
+                },
+                {
+                  "op": "jump",
+                  "script": "q114.end.pay"
+                }
+              ]
+            },
+            {
+              "id": "exception",
+              "text": "救命具一つと結界代の例外料金20Gを提案する",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "flags.quest.q114.weight"
+                    },
+                    "right": true
+                  },
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "flags.quest.q114.boundary"
+                    },
+                    "right": true
+                  },
+                  {
+                    "op": "gte",
+                    "left": {
+                      "ref": "gold"
+                    },
+                    "right": 20
+                  }
+                ]
+              },
+              "requirement": "先に関係者との確認が必要・G 20消費",
+              "commands": [
+                {
+                  "op": "gold.change",
+                  "amount": -20
+                },
+                {
+                  "op": "jump",
+                  "script": "q114.end.exception"
+                }
+              ]
+            },
+            {
+              "id": "dismiss",
+              "text": "本人に分身を一時消せるか相談する",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q114.scene.dismiss"
+                }
+              ]
+            },
+            {
+              "id": "pay_supplies",
+              "text": "40Gを用意しに戻る",
+              "condition": {
+                "op": "not",
+                "arg": {
+                  "op": "gte",
+                  "left": {
+                    "ref": "gold"
+                  },
+                  "right": 40
+                }
+              },
+              "visibleWhen": {
+                "op": "not",
+                "arg": {
+                  "op": "gte",
+                  "left": {
+                    "ref": "gold"
+                  },
+                  "right": 40
+                }
+              },
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q114.scene.entry.pay.shortage"
+                }
+              ]
+            },
+            {
+              "id": "exception_supplies",
+              "text": "20Gを用意しに戻る",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "flags.quest.q114.weight"
+                    },
+                    "right": true
+                  },
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "flags.quest.q114.boundary"
+                    },
+                    "right": true
+                  },
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "gte",
+                      "left": {
+                        "ref": "gold"
+                      },
+                      "right": 20
+                    }
+                  }
+                ]
+              },
+              "visibleWhen": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "flags.quest.q114.weight"
+                    },
+                    "right": true
+                  },
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "flags.quest.q114.boundary"
+                    },
+                    "right": true
+                  },
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "gte",
+                      "left": {
+                        "ref": "gold"
+                      },
+                      "right": 20
+                    }
+                  }
+                ]
+              },
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q114.scene.entry.exception.shortage"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q114.scene.dismiss": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q114.node",
+          "value": "dismiss"
+        },
+        {
+          "op": "say",
+          "text": "ネラはこの渡河の間だけ分身を消すと答えた。姉の舞はできなくなるが、対岸で呼び戻せる。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "agree",
+              "text": "分身を消して一人分10Gで渡る",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "gte",
+                    "left": {
+                      "ref": "gold"
+                    },
+                    "right": 10
+                  }
+                ]
+              },
+              "requirement": "G 10消費",
+              "commands": [
+                {
+                  "op": "gold.change",
+                  "amount": -10
+                },
+                {
+                  "op": "jump",
+                  "script": "q114.end.dismiss"
+                }
+              ]
+            },
+            {
+              "id": "walk",
+              "text": "払わず別の渡しへ回る",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q114.end.walk"
+                }
+              ]
+            },
+            {
+              "id": "agree_supplies",
+              "text": "10Gを用意しに戻る",
+              "condition": {
+                "op": "not",
+                "arg": {
+                  "op": "gte",
+                  "left": {
+                    "ref": "gold"
+                  },
+                  "right": 10
+                }
+              },
+              "visibleWhen": {
+                "op": "not",
+                "arg": {
+                  "op": "gte",
+                  "left": {
+                    "ref": "gold"
+                  },
+                  "right": 10
+                }
+              },
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q114.scene.dismiss.agree.shortage"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q114.end.pay": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q114.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "早く渡れた。対岸の舞を見た渡し守は、今度は二人へ拍手を送った。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q114",
+              "outcome": "pay"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q114.end.exception": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q114.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "渡し守は重量と結界を別の欄へ書いた。二人へ送られた拍手を、ネラは訂正しなかった。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q114",
+              "outcome": "exception"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q114.end.dismiss": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q114.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "渡り終えてから姉の輪郭が戻った。ネラは誰もいない舟へ一礼し、舞を始めた。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q114",
+              "outcome": "dismiss"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q114.end.walk": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q114.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "ネラは迂回を選んだ。合意のないまま渡し守の手順を変えず、二人の輪郭が岸を離れた。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q114",
+              "outcome": "walk"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q114.visit": {
+      "commands": [
+        {
+          "op": "switch",
+          "value": {
+            "ref": "flags.questResume.q114"
+          },
+          "cases": [
+            {
+              "equals": "q114.scene.entry.pay.resume",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q114.scene.entry.pay.resume"
+                }
+              ]
+            },
+            {
+              "equals": "q114.scene.entry.exception.resume",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q114.scene.entry.exception.resume"
+                }
+              ]
+            },
+            {
+              "equals": "q114.scene.dismiss.agree.resume",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q114.scene.dismiss.agree.resume"
+                }
+              ]
+            }
+          ],
+          "default": [
+            {
+              "op": "if",
+              "condition": {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q114.stage"
+                },
+                "right": "completed"
+              },
+              "then": [
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "quests.q114.outcome"
+                  },
+                  "cases": [
+                    {
+                      "equals": "pay",
+                      "commands": [
+                        {
+                          "op": "say",
+                          "text": "早く渡れた。対岸の舞を見た渡し守は、今度は二人へ拍手を送った。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "exception",
+                      "commands": [
+                        {
+                          "op": "say",
+                          "text": "渡し守は重量と結界を別の欄へ書いた。二人へ送られた拍手を、ネラは訂正しなかった。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "dismiss",
+                      "commands": [
+                        {
+                          "op": "say",
+                          "text": "渡り終えてから姉の輪郭が戻った。ネラは誰もいない舟へ一礼し、舞を始めた。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "walk",
+                      "commands": [
+                        {
+                          "op": "say",
+                          "text": "ネラは迂回を選んだ。合意のないまま渡し守の手順を変えず、二人の輪郭が岸を離れた。"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": []
+                }
+              ],
+              "else": [
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "flags.quest.q114.node"
+                  },
+                  "cases": [
+                    {
+                      "equals": "entry",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q114.scene.entry"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "dismiss",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q114.scene.dismiss"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": [
+                    {
+                      "op": "jump",
+                      "script": "q114.scene.entry"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q114.scene.entry.pay.shortage": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q114",
+          "value": "q114.scene.entry.pay.resume"
+        },
+        {
+          "op": "say",
+          "text": "40Gが足りない。この作業はまだ行っていない。必要な品と費用をそろえてから、ここで続けよう。"
+        }
+      ]
+    },
+    "q114.scene.entry.pay.resume": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q114",
+          "value": null
+        },
+        {
+          "op": "say",
+          "text": "40Gを使う作業の続きだ。準備を確かめよう。"
+        },
+        {
+          "op": "jump",
+          "script": "q114.scene.entry"
+        }
+      ]
+    },
+    "q114.scene.entry.exception.shortage": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q114",
+          "value": "q114.scene.entry.exception.resume"
+        },
+        {
+          "op": "say",
+          "text": "20Gが足りない。この作業はまだ行っていない。必要な品と費用をそろえてから、ここで続けよう。"
+        }
+      ]
+    },
+    "q114.scene.entry.exception.resume": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q114",
+          "value": null
+        },
+        {
+          "op": "say",
+          "text": "20Gを使う作業の続きだ。準備を確かめよう。"
+        },
+        {
+          "op": "jump",
+          "script": "q114.scene.entry"
+        }
+      ]
+    },
+    "q114.scene.dismiss.agree.shortage": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q114",
+          "value": "q114.scene.dismiss.agree.resume"
+        },
+        {
+          "op": "say",
+          "text": "10Gが足りない。この作業はまだ行っていない。必要な品と費用をそろえてから、ここで続けよう。"
+        }
+      ]
+    },
+    "q114.scene.dismiss.agree.resume": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q114",
+          "value": null
+        },
+        {
+          "op": "say",
+          "text": "10Gを使う作業の続きだ。準備を確かめよう。"
+        },
+        {
+          "op": "jump",
+          "script": "q114.scene.dismiss"
+        }
+      ]
+    },
+    "q114.ferry.entry": {
+      "storyQuest": "q114",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q114",
+          "scene": "entry"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "op": "or",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q114.values.weightTest"
+                },
+                "right": true
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q114.values.boundaryTest"
+                },
+                "right": true
+              }
+            ]
+          },
+          "then": [
+            {
+              "op": "narrate",
+              "text": "渡し守は帳面を開いた。片方の欄には舟の重さ、もう片方には結界を抜ける足跡を書く。"
+            }
+          ],
+          "else": [
+            {
+              "op": "narrate",
+              "text": "ネラが片足を上げると、隣の輪郭が半拍遅れて続いた。亡き姉の舞だ。「舞台では二人、渡るときだけ一人かい」。渡し守は二組の足跡を指した。「前に舟がひっくり返ってから、この数だけ救命具を積んでる」"
+            }
+          ]
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "pay",
+              "text": "二人分40Gを払う",
+              "storyAction": {
+                "quest": "q114",
+                "action": "entry_pay"
+              },
+              "requirement": "40Gを支払う。",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q114",
+                  "action": "entry_pay"
+                },
+                {
+                  "op": "jump",
+                  "script": "q114.ferry.ticket"
+                }
+              ]
+            },
+            {
+              "id": "weight",
+              "text": "空舟の係留場へ",
+              "storyAction": {
+                "quest": "q114",
+                "action": "entry_weight"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q114",
+                  "action": "entry_weight"
+                }
+              ]
+            },
+            {
+              "id": "boundary",
+              "text": "岸の結界標へ",
+              "storyAction": {
+                "quest": "q114",
+                "action": "entry_boundary"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q114",
+                  "action": "entry_boundary"
+                }
+              ]
+            },
+            {
+              "id": "exception",
+              "text": "例外料金20Gを払う",
+              "storyAction": {
+                "quest": "q114",
+                "action": "entry_exception"
+              },
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q114.values.weightTest"
+                    },
+                    "right": true
+                  },
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q114.values.boundaryTest"
+                    },
+                    "right": true
+                  }
+                ]
+              },
+              "visibleWhen": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q114.values.weightTest"
+                    },
+                    "right": true
+                  },
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q114.values.boundaryTest"
+                    },
+                    "right": true
+                  }
+                ]
+              },
+              "requirement": "20Gを支払う。",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q114",
+                  "action": "entry_exception"
+                },
+                {
+                  "op": "jump",
+                  "script": "q114.ferry.ticket"
+                }
+              ]
+            },
+            {
+              "id": "dismiss",
+              "text": "ネラに相談する",
+              "storyAction": {
+                "quest": "q114",
+                "action": "entry_dismiss"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q114",
+                  "action": "entry_dismiss"
+                },
+                {
+                  "op": "jump",
+                  "script": "q114.ferry.consult"
+                }
+              ]
+            },
+            {
+              "id": "walk",
+              "text": "別の渡しへ回る",
+              "storyAction": {
+                "quest": "q114",
+                "action": "entry_walk"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q114",
+                  "action": "entry_walk"
+                }
+              ]
+            },
+            {
+              "id": "pay_supplies",
+              "text": "40Gを用意しに戻る",
+              "condition": {
+                "op": "not",
+                "arg": {
+                  "op": "gte",
+                  "left": {
+                    "ref": "gold"
+                  },
+                  "right": 40
+                }
+              },
+              "visibleWhen": {
+                "op": "not",
+                "arg": {
+                  "op": "gte",
+                  "left": {
+                    "ref": "gold"
+                  },
+                  "right": 40
+                }
+              },
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q114.ferry.entry.pay.shortage"
+                }
+              ]
+            },
+            {
+              "id": "exception_supplies",
+              "text": "20Gを用意しに戻る",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q114.values.weightTest"
+                    },
+                    "right": true
+                  },
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q114.values.boundaryTest"
+                    },
+                    "right": true
+                  },
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "gte",
+                      "left": {
+                        "ref": "gold"
+                      },
+                      "right": 20
+                    }
+                  }
+                ]
+              },
+              "visibleWhen": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "and",
+                    "args": [
+                      {
+                        "op": "eq",
+                        "left": {
+                          "ref": "stories.q114.values.weightTest"
+                        },
+                        "right": true
+                      },
+                      {
+                        "op": "eq",
+                        "left": {
+                          "ref": "stories.q114.values.boundaryTest"
+                        },
+                        "right": true
+                      }
+                    ]
+                  },
+                  {
+                    "op": "and",
+                    "args": [
+                      {
+                        "op": "eq",
+                        "left": {
+                          "ref": "stories.q114.values.weightTest"
+                        },
+                        "right": true
+                      },
+                      {
+                        "op": "eq",
+                        "left": {
+                          "ref": "stories.q114.values.boundaryTest"
+                        },
+                        "right": true
+                      },
+                      {
+                        "op": "not",
+                        "arg": {
+                          "op": "gte",
+                          "left": {
+                            "ref": "gold"
+                          },
+                          "right": 20
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q114.ferry.entry.exception.shortage"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q114.ferry.weigh": {
+      "storyQuest": "q114",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q114",
+          "scene": "weigh"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q114.values.weightTest"
+            },
+            "right": true
+          },
+          "then": [
+            {
+              "op": "narrate",
+              "text": "白線は空舟でいちばん高く、ネラが乗ると指二本ぶん下がった。姉の輪郭がその隣に加わっても、線は同じ目盛りにある。"
+            }
+          ],
+          "else": [
+            {
+              "op": "narrate",
+              "text": "渡し守が空舟を杭へ寄せた。「まず空の線を覚えてくれ。次にあんた一人、最後に舞台と同じ二人で乗ってみてくれ」"
+            }
+          ]
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "measure",
+              "text": "舟の沈みを比べる",
+              "storyAction": {
+                "quest": "q114",
+                "action": "weigh_measure"
+              },
+              "condition": {
+                "op": "not",
+                "arg": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q114.values.weightTest"
+                  },
+                  "right": true
+                }
+              },
+              "visibleWhen": {
+                "op": "not",
+                "arg": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q114.values.weightTest"
+                  },
+                  "right": true
+                }
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q114",
+                  "action": "weigh_measure"
+                },
+                {
+                  "op": "jump",
+                  "script": "q114.ferry.weigh"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "桟橋へ戻る",
+              "storyAction": {
+                "quest": "q114",
+                "action": "weigh_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q114",
+                  "action": "weigh_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q114.ferry.count": {
+      "storyQuest": "q114",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q114",
+          "scene": "count"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q114.values.boundaryTest"
+            },
+            "right": true
+          },
+          "then": [
+            {
+              "op": "narrate",
+              "text": "ネラの足に一度、姉の輪郭が結界をまたいだときにもう一度、鈴が鳴った。渡し守が掌の呪具を開くと、足跡が二組残っている。"
+            }
+          ],
+          "else": [
+            {
+              "op": "narrate",
+              "text": "岸に立てた標には細い鈴糸が渡してある。ネラは足先をそろえ、姉の出番をひと呼吸ずらした。"
+            }
+          ]
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "show",
+              "text": "一人ずつ結界を通る",
+              "storyAction": {
+                "quest": "q114",
+                "action": "count_show"
+              },
+              "condition": {
+                "op": "not",
+                "arg": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q114.values.boundaryTest"
+                  },
+                  "right": true
+                }
+              },
+              "visibleWhen": {
+                "op": "not",
+                "arg": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q114.values.boundaryTest"
+                  },
+                  "right": true
+                }
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q114",
+                  "action": "count_show"
+                },
+                {
+                  "op": "jump",
+                  "script": "q114.ferry.count"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "桟橋へ戻る",
+              "storyAction": {
+                "quest": "q114",
+                "action": "count_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q114",
+                  "action": "count_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q114.ferry.consult": {
+      "storyQuest": "q114",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q114",
+          "scene": "consult"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q114.values.consent"
+            },
+            "right": true
+          },
+          "then": [
+            {
+              "op": "narrate",
+              "text": "「降りたら、私が姉さんを呼ぶ。それならいい」。ネラが答えた。まだ二つの影が桟橋に落ちている。"
+            }
+          ],
+          "else": [
+            {
+              "op": "narrate",
+              "text": "「姉さんの舞は、私が呼ぶの」。ネラは船縁に手を置いた。輪郭を休ませるなら、この川を渡る間だけにできるという。"
+            }
+          ]
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "ask",
+              "text": "ネラの返事を聞く",
+              "storyAction": {
+                "quest": "q114",
+                "action": "consult_ask"
+              },
+              "condition": {
+                "op": "not",
+                "arg": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q114.values.consent"
+                  },
+                  "right": true
+                }
+              },
+              "visibleWhen": {
+                "op": "not",
+                "arg": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q114.values.consent"
+                  },
+                  "right": true
+                }
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q114",
+                  "action": "consult_ask"
+                },
+                {
+                  "op": "jump",
+                  "script": "q114.ferry.consult"
+                }
+              ]
+            },
+            {
+              "id": "single",
+              "text": "一人分10Gを払う",
+              "storyAction": {
+                "quest": "q114",
+                "action": "consult_single"
+              },
+              "condition": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q114.values.consent"
+                },
+                "right": true
+              },
+              "visibleWhen": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q114.values.consent"
+                },
+                "right": true
+              },
+              "requirement": "10Gを支払う。",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q114",
+                  "action": "consult_single"
+                },
+                {
+                  "op": "jump",
+                  "script": "q114.ferry.ticket"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "桟橋へ戻る",
+              "storyAction": {
+                "quest": "q114",
+                "action": "consult_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q114",
+                  "action": "consult_back"
+                },
+                {
+                  "op": "jump",
+                  "script": "q114.ferry.entry"
+                }
+              ]
+            },
+            {
+              "id": "single_supplies",
+              "text": "10Gを用意しに戻る",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q114.values.consent"
+                    },
+                    "right": true
+                  },
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "gte",
+                      "left": {
+                        "ref": "gold"
+                      },
+                      "right": 10
+                    }
+                  }
+                ]
+              },
+              "visibleWhen": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q114.values.consent"
+                    },
+                    "right": true
+                  },
+                  {
+                    "op": "and",
+                    "args": [
+                      {
+                        "op": "eq",
+                        "left": {
+                          "ref": "stories.q114.values.consent"
+                        },
+                        "right": true
+                      },
+                      {
+                        "op": "not",
+                        "arg": {
+                          "op": "gte",
+                          "left": {
+                            "ref": "gold"
+                          },
+                          "right": 10
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q114.ferry.consult.single.shortage"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q114.ferry.ticket": {
+      "storyQuest": "q114",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q114",
+          "scene": "ticket"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q114.values.crossing"
+            },
+            "right": "exception"
+          },
+          "then": [
+            {
+              "op": "narrate",
+              "text": "「救命具は一つ。結界を通る足跡は二組」。渡し守は二つの試験結果と例外料金を帳面に書き、次のために欄を残した。舟が来て、乗船札に鋏が入る。"
+            }
+          ],
+          "else": [
+            {
+              "op": "if",
+              "condition": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q114.values.crossing"
+                },
+                "right": "dismissed"
+              },
+              "then": [
+                {
+                  "op": "narrate",
+                  "text": "一人分の札を受け取った。ネラは桟橋の端まで姉と並んで歩き、舟に足を掛ける前に合図を決めた。"
+                }
+              ],
+              "else": [
+                {
+                  "op": "narrate",
+                  "text": "二人分の札をネラに渡すと、渡し守は、救命具を二つ舟へ積んだ。「すぐ出られるよ」と舫いを解く。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "board",
+              "text": "舟に乗る",
+              "storyAction": {
+                "quest": "q114",
+                "action": "ticket_board"
+              },
+              "condition": {
+                "op": "not",
+                "arg": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q114.values.crossing"
+                  },
+                  "right": "dismissed"
+                }
+              },
+              "visibleWhen": {
+                "op": "not",
+                "arg": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q114.values.crossing"
+                  },
+                  "right": "dismissed"
+                }
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q114",
+                  "action": "ticket_board"
+                }
+              ]
+            },
+            {
+              "id": "quiet",
+              "text": "分身を休ませて乗る",
+              "storyAction": {
+                "quest": "q114",
+                "action": "ticket_quiet"
+              },
+              "condition": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q114.values.crossing"
+                },
+                "right": "dismissed"
+              },
+              "visibleWhen": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q114.values.crossing"
+                },
+                "right": "dismissed"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q114",
+                  "action": "ticket_quiet"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q114.ferry.sailing": {
+      "storyQuest": "q114",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q114",
+          "scene": "sailing"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q114.values.echoHidden"
+            },
+            "right": true
+          },
+          "then": [
+            {
+              "op": "narrate",
+              "text": "ネラは一人で欄干にもたれた。船縁に映る影も一つ。向こう岸の石畳に届くまで、姉の出番はお休みだ。"
+            }
+          ],
+          "else": [
+            {
+              "op": "if",
+              "condition": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q114.values.duet"
+                },
+                "right": true
+              },
+              "then": [
+                {
+                  "op": "narrate",
+                  "text": "姉が片袖を返す。ネラがもう片方を返す。渡し守は櫂を動かしたまま、二人の拍子を足で取った。"
+                }
+              ],
+              "else": [
+                {
+                  "op": "narrate",
+                  "text": "舟が両岸を離れた。ネラが櫂の拍子を拾うと、妹と姉の袖が並んで風を受けた。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "dance",
+              "text": "姉と舞を合わせる",
+              "storyAction": {
+                "quest": "q114",
+                "action": "sailing_dance"
+              },
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "stories.q114.values.echoHidden"
+                      },
+                      "right": true
+                    }
+                  },
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "stories.q114.values.duet"
+                      },
+                      "right": true
+                    }
+                  }
+                ]
+              },
+              "visibleWhen": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "stories.q114.values.echoHidden"
+                      },
+                      "right": true
+                    }
+                  },
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "stories.q114.values.duet"
+                      },
+                      "right": true
+                    }
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q114",
+                  "action": "sailing_dance"
+                },
+                {
+                  "op": "jump",
+                  "script": "q114.ferry.sailing"
+                }
+              ]
+            },
+            {
+              "id": "land",
+              "text": "対岸へ渡る",
+              "storyAction": {
+                "quest": "q114",
+                "action": "sailing_land"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q114",
+                  "action": "sailing_land"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q114.ferry.ashore": {
+      "storyQuest": "q114",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q114",
+          "scene": "ashore"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q114.values.crossing"
+            },
+            "right": "dismissed"
+          },
+          "then": [
+            {
+              "op": "narrate",
+              "text": "舟底が砂を擦った。対岸に立ったネラが石畳を二度踏むと、遅れて姉の輪郭が戻り、二つの袖が重なった。"
+            }
+          ],
+          "else": [
+            {
+              "op": "narrate",
+              "text": "石畳へ上がったネラが、もう一人ぶんの場所を空けた。渡し守は綱を杭に回して、舞が始まるのを待っている。"
+            }
+          ]
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "finish_pay",
+              "text": "二人の舞を見届ける",
+              "storyAction": {
+                "quest": "q114",
+                "action": "ashore_finish_pay"
+              },
+              "condition": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q114.values.crossing"
+                },
+                "right": "double"
+              },
+              "visibleWhen": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q114.values.crossing"
+                },
+                "right": "double"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q114",
+                  "action": "ashore_finish_pay"
+                },
+                {
+                  "op": "jump",
+                  "script": "q114.ferry.end.pay"
+                }
+              ]
+            },
+            {
+              "id": "finish_exception",
+              "text": "二人の舞を見届ける",
+              "storyAction": {
+                "quest": "q114",
+                "action": "ashore_finish_exception"
+              },
+              "condition": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q114.values.crossing"
+                },
+                "right": "exception"
+              },
+              "visibleWhen": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q114.values.crossing"
+                },
+                "right": "exception"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q114",
+                  "action": "ashore_finish_exception"
+                },
+                {
+                  "op": "jump",
+                  "script": "q114.ferry.end.exception"
+                }
+              ]
+            },
+            {
+              "id": "finish_dismiss",
+              "text": "二人の舞を見届ける",
+              "storyAction": {
+                "quest": "q114",
+                "action": "ashore_finish_dismiss"
+              },
+              "condition": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q114.values.crossing"
+                },
+                "right": "dismissed"
+              },
+              "visibleWhen": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q114.values.crossing"
+                },
+                "right": "dismissed"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q114",
+                  "action": "ashore_finish_dismiss"
+                },
+                {
+                  "op": "jump",
+                  "script": "q114.ferry.end.dismiss"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q114.ferry.detour": {
+      "storyQuest": "q114",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q114",
+          "scene": "detour"
+        },
+        {
+          "op": "narrate",
+          "text": "ネラは姉と岸沿いの道を歩き、下の渡しの船頭に声を掛けた。上流の渡し守は、元の桟橋で次の客を待っている。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "finish",
+              "text": "下の渡しを選ぶ",
+              "storyAction": {
+                "quest": "q114",
+                "action": "detour_finish"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q114",
+                  "action": "detour_finish"
+                },
+                {
+                  "op": "jump",
+                  "script": "q114.ferry.end.walk"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q114.ferry.end.pay": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q114.end.pay"
+        }
+      ]
+    },
+    "q114.ferry.end.exception": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q114.end.exception"
+        }
+      ]
+    },
+    "q114.ferry.end.dismiss": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q114.end.dismiss"
+        }
+      ]
+    },
+    "q114.ferry.end.walk": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q114.end.walk"
+        }
+      ]
+    },
+    "q114.ferry.visit": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "flags.legacyStoryRoutes.q114"
+            },
+            "right": true
+          },
+          "then": [
+            {
+              "op": "jump",
+              "script": "q114.visit"
+            }
+          ],
+          "else": [
+            {
+              "op": "switch",
+              "value": {
+                "ref": "flags.questResume.q114"
+              },
+              "cases": [
+                {
+                  "equals": "q114.ferry.entry.pay.resume",
+                  "commands": [
+                    {
+                      "op": "jump",
+                      "script": "q114.ferry.entry.pay.resume"
+                    }
+                  ]
+                },
+                {
+                  "equals": "q114.ferry.entry.exception.resume",
+                  "commands": [
+                    {
+                      "op": "jump",
+                      "script": "q114.ferry.entry.exception.resume"
+                    }
+                  ]
+                },
+                {
+                  "equals": "q114.ferry.consult.single.resume",
+                  "commands": [
+                    {
+                      "op": "jump",
+                      "script": "q114.ferry.consult.single.resume"
+                    }
+                  ]
+                }
+              ],
+              "default": [
+                {
+                  "op": "if",
+                  "condition": {
+                    "op": "eq",
+                    "left": {
+                      "ref": "quests.q114.stage"
+                    },
+                    "right": "completed"
+                  },
+                  "then": [
+                    {
+                      "op": "switch",
+                      "value": {
+                        "ref": "quests.q114.outcome"
+                      },
+                      "cases": [
+                        {
+                          "equals": "pay",
+                          "commands": [
+                            {
+                              "op": "narrate",
+                              "text": "早く渡れた。対岸の舞を見た渡し守は、今度は二人へ拍手を送った。"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "exception",
+                          "commands": [
+                            {
+                              "op": "narrate",
+                              "text": "渡し守は重量と結界を別の欄へ書いた。二人へ送られた拍手を、ネラは訂正しなかった。"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "dismiss",
+                          "commands": [
+                            {
+                              "op": "narrate",
+                              "text": "渡り終えてから姉の輪郭が戻った。ネラは誰もいない舟へ一礼し、舞を始めた。"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "walk",
+                          "commands": [
+                            {
+                              "op": "narrate",
+                              "text": "ネラは迂回を選んだ。合意のないまま渡し守の手順を変えず、二人の輪郭が岸を離れた。"
+                            }
+                          ]
+                        }
+                      ],
+                      "default": []
+                    }
+                  ],
+                  "else": [
+                    {
+                      "op": "story.init",
+                      "quest": "q114"
+                    },
+                    {
+                      "op": "switch",
+                      "value": {
+                        "ref": "stories.q114.scene"
+                      },
+                      "cases": [
+                        {
+                          "equals": "entry",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q114.ferry.entry"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "weigh",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q114.ferry.weigh"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "count",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q114.ferry.count"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "consult",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q114.ferry.consult"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "ticket",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q114.ferry.ticket"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "sailing",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q114.ferry.sailing"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "ashore",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q114.ferry.ashore"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "detour",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q114.ferry.detour"
+                            }
+                          ]
+                        }
+                      ],
+                      "default": [
+                        {
+                          "op": "jump",
+                          "script": "q114.ferry.entry"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q114.ferry.entry.pay.shortage": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q114",
+          "value": "q114.ferry.entry.pay.resume"
+        },
+        {
+          "op": "say",
+          "text": "40Gが足りない。この作業はまだ行っていない。必要な品と費用をそろえてから、ここで続けよう。"
+        }
+      ]
+    },
+    "q114.ferry.entry.pay.resume": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q114",
+          "value": null
+        },
+        {
+          "op": "say",
+          "text": "40Gを使う作業の続きだ。準備を確かめよう。"
+        },
+        {
+          "op": "jump",
+          "script": "q114.ferry.entry"
+        }
+      ]
+    },
+    "q114.ferry.entry.exception.shortage": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q114",
+          "value": "q114.ferry.entry.exception.resume"
+        },
+        {
+          "op": "say",
+          "text": "20Gが足りない。この作業はまだ行っていない。必要な品と費用をそろえてから、ここで続けよう。"
+        }
+      ]
+    },
+    "q114.ferry.entry.exception.resume": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q114",
+          "value": null
+        },
+        {
+          "op": "say",
+          "text": "20Gを使う作業の続きだ。準備を確かめよう。"
+        },
+        {
+          "op": "jump",
+          "script": "q114.ferry.entry"
+        }
+      ]
+    },
+    "q114.ferry.consult.single.shortage": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q114",
+          "value": "q114.ferry.consult.single.resume"
+        },
+        {
+          "op": "say",
+          "text": "10Gが足りない。この作業はまだ行っていない。必要な品と費用をそろえてから、ここで続けよう。"
+        }
+      ]
+    },
+    "q114.ferry.consult.single.resume": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q114",
+          "value": null
+        },
+        {
+          "op": "say",
+          "text": "10Gを使う作業の続きだ。準備を確かめよう。"
+        },
+        {
+          "op": "jump",
+          "script": "q114.ferry.consult"
+        }
+      ]
+    }
+  },
+  "story": {
+    "version": 1,
+    "modelVersion": "1.1",
+    "places": {
+      "pier": "渡し守の桟橋",
+      "scale": "空舟の係留場",
+      "ward": "岸の結界標",
+      "boat": "渡し舟の甲板",
+      "far": "対岸の舟着場",
+      "lower": "下の渡し",
+      "transit": "移動中（現在地はワールド状態）"
+    },
+    "connections": [
+      [
+        "transit",
+        "pier"
+      ],
+      [
+        "transit",
+        "scale"
+      ],
+      [
+        "transit",
+        "ward"
+      ],
+      [
+        "transit",
+        "boat"
+      ],
+      [
+        "transit",
+        "far"
+      ],
+      [
+        "transit",
+        "lower"
+      ]
+    ],
+    "registry": {
+      "partyAt": {
+        "type": "enum",
+        "initial": "pier",
+        "values": [
+          "pier",
+          "scale",
+          "ward",
+          "boat",
+          "far",
+          "lower",
+          "transit"
+        ],
+        "meaning": "party の所在または保持者"
+      },
+      "nelaAt": {
+        "type": "enum",
+        "initial": "pier",
+        "values": [
+          "pier",
+          "scale",
+          "ward",
+          "boat",
+          "far",
+          "lower",
+          "transit"
+        ],
+        "meaning": "nela の所在または保持者"
+      },
+      "ferrymanAt": {
+        "type": "enum",
+        "initial": "pier",
+        "values": [
+          "pier",
+          "scale",
+          "ward",
+          "boat",
+          "far",
+          "lower",
+          "transit"
+        ],
+        "meaning": "ferryman の所在または保持者"
+      },
+      "weightTest": {
+        "type": "boolean",
+        "initial": false,
+        "meaning": "weightTest"
+      },
+      "boundaryTest": {
+        "type": "boolean",
+        "initial": false,
+        "meaning": "boundaryTest"
+      },
+      "consent": {
+        "type": "boolean",
+        "initial": false,
+        "meaning": "consent"
+      },
+      "recorded": {
+        "type": "boolean",
+        "initial": false,
+        "meaning": "recorded"
+      },
+      "echoHidden": {
+        "type": "boolean",
+        "initial": false,
+        "meaning": "echoHidden"
+      },
+      "duet": {
+        "type": "boolean",
+        "initial": false,
+        "meaning": "duet"
+      },
+      "crossing": {
+        "type": "enum",
+        "initial": "unset",
+        "values": [
+          "unset",
+          "double",
+          "dismissed",
+          "exception"
+        ],
+        "meaning": "乗船券の料金区分"
+      }
+    },
+    "entities": {
+      "party": {
+        "holder": "partyAt",
+        "kind": "group"
+      },
+      "nela": {
+        "holder": "nelaAt",
+        "kind": "person",
+        "character": "e2_q114_nela"
+      },
+      "ferryman": {
+        "holder": "ferrymanAt",
+        "kind": "person",
+        "character": "e2_q114_ferryman"
+      }
+    },
+    "propositions": {},
+    "initialKnowledge": {},
+    "invariants": [
+      {
+        "id": "ledger",
+        "condition": {
+          "op": "and",
+          "args": [
+            {
+              "op": "or",
+              "args": [
+                {
+                  "op": "not",
+                  "arg": {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q114.values.crossing"
+                    },
+                    "right": "exception"
+                  }
+                },
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q114.values.recorded"
+                  },
+                  "right": true
+                }
+              ]
+            },
+            {
+              "op": "or",
+              "args": [
+                {
+                  "op": "not",
+                  "arg": {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q114.values.recorded"
+                    },
+                    "right": true
+                  }
+                },
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "eq",
+                      "left": {
+                        "ref": "stories.q114.values.crossing"
+                      },
+                      "right": "exception"
+                    },
+                    {
+                      "op": "and",
+                      "args": [
+                        {
+                          "op": "eq",
+                          "left": {
+                            "ref": "stories.q114.values.weightTest"
+                          },
+                          "right": true
+                        },
+                        {
+                          "op": "eq",
+                          "left": {
+                            "ref": "stories.q114.values.boundaryTest"
+                          },
+                          "right": true
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "message": "例外の記載には重量と結界の二つの実演を要する。"
+      },
+      {
+        "id": "consent",
+        "condition": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "arg": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q114.values.crossing"
+                },
+                "right": "dismissed"
+              }
+            },
+            {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q114.values.consent"
+              },
+              "right": true
+            }
+          ]
+        },
+        "message": "一人分の札はネラが承諾してから買う。"
+      },
+      {
+        "id": "silence",
+        "condition": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "arg": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q114.values.echoHidden"
+                },
+                "right": true
+              }
+            },
+            {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q114.values.crossing"
+                  },
+                  "right": "dismissed"
+                },
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "op": "eq",
+                      "left": {
+                        "ref": "stories.q114.values.nelaAt"
+                      },
+                      "right": "transit"
+                    },
+                    {
+                      "op": "eq",
+                      "left": {
+                        "ref": "stories.q114.values.nelaAt"
+                      },
+                      "right": "boat"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "message": "分身を休ませるのは本人が承諾した渡河の間だけ。"
+      }
+    ],
+    "scenes": {
+      "entry": {
+        "title": "渡し守の桟橋",
+        "place": "pier",
+        "cast": [
+          {
+            "entity": "nela",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q114.values.nelaAt"
+              },
+              "right": "pier"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "ferryman",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q114.values.ferrymanAt"
+              },
+              "right": "pier"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      },
+      "weigh": {
+        "title": "空舟の係留場",
+        "place": "scale",
+        "cast": [
+          {
+            "entity": "nela",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q114.values.nelaAt"
+              },
+              "right": "scale"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "ferryman",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q114.values.ferrymanAt"
+              },
+              "right": "scale"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      },
+      "count": {
+        "title": "岸の結界標",
+        "place": "ward",
+        "cast": [
+          {
+            "entity": "nela",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q114.values.nelaAt"
+              },
+              "right": "ward"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "ferryman",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q114.values.ferrymanAt"
+              },
+              "right": "ward"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      },
+      "consult": {
+        "title": "渡し守の桟橋",
+        "place": "pier",
+        "cast": [
+          {
+            "entity": "nela",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q114.values.nelaAt"
+              },
+              "right": "pier"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "ferryman",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q114.values.ferrymanAt"
+              },
+              "right": "pier"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      },
+      "ticket": {
+        "title": "渡し守の桟橋",
+        "place": "pier",
+        "cast": [
+          {
+            "entity": "nela",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q114.values.nelaAt"
+              },
+              "right": "pier"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "ferryman",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q114.values.ferrymanAt"
+              },
+              "right": "pier"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      },
+      "sailing": {
+        "title": "渡し舟の甲板",
+        "place": "boat",
+        "cast": [
+          {
+            "entity": "nela",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q114.values.nelaAt"
+              },
+              "right": "boat"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "ferryman",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q114.values.ferrymanAt"
+              },
+              "right": "boat"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      },
+      "ashore": {
+        "title": "対岸の舟着場",
+        "place": "far",
+        "cast": [
+          {
+            "entity": "nela",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q114.values.nelaAt"
+              },
+              "right": "far"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "ferryman",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q114.values.ferrymanAt"
+              },
+              "right": "far"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      },
+      "detour": {
+        "title": "下の渡し",
+        "place": "lower",
+        "cast": [
+          {
+            "entity": "nela",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q114.values.nelaAt"
+              },
+              "right": "lower"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      }
+    },
+    "actions": {
+      "entry_pay": {
+        "from": [
+          "entry"
+        ],
+        "to": "ticket",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "crossing",
+            "value": "double"
+          }
+        ],
+        "cost": {
+          "gold": 40
+        },
+        "once": true
+      },
+      "entry_weight": {
+        "from": [
+          "entry"
+        ],
+        "to": "weigh",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "nela",
+              "ferryman"
+            ],
+            "path": [
+              "transit",
+              "scale"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "scale",
+          "companions": [
+            "nela",
+            "ferryman"
+          ]
+        },
+        "depart": []
+      },
+      "entry_boundary": {
+        "from": [
+          "entry"
+        ],
+        "to": "count",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "nela",
+              "ferryman"
+            ],
+            "path": [
+              "transit",
+              "ward"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "ward",
+          "companions": [
+            "nela",
+            "ferryman"
+          ]
+        },
+        "depart": []
+      },
+      "entry_exception": {
+        "from": [
+          "entry"
+        ],
+        "to": "ticket",
+        "requires": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q114.values.weightTest"
+              },
+              "right": true
+            },
+            {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q114.values.boundaryTest"
+              },
+              "right": true
+            }
+          ]
+        },
+        "effects": [
+          {
+            "op": "set",
+            "key": "recorded",
+            "value": true
+          },
+          {
+            "op": "set",
+            "key": "crossing",
+            "value": "exception"
+          }
+        ],
+        "cost": {
+          "gold": 20
+        },
+        "once": true
+      },
+      "entry_dismiss": {
+        "from": [
+          "entry"
+        ],
+        "to": "consult",
+        "requires": true,
+        "effects": [],
+        "once": false
+      },
+      "entry_walk": {
+        "from": [
+          "entry"
+        ],
+        "to": "detour",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "nela"
+            ],
+            "path": [
+              "transit",
+              "lower"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": true,
+        "journey": {
+          "to": "lower",
+          "companions": [
+            "nela"
+          ]
+        },
+        "depart": []
+      },
+      "weigh_measure": {
+        "from": [
+          "weigh"
+        ],
+        "to": "weigh",
+        "requires": {
+          "op": "not",
+          "arg": {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q114.values.weightTest"
+            },
+            "right": true
+          }
+        },
+        "effects": [
+          {
+            "op": "set",
+            "key": "weightTest",
+            "value": true
+          }
+        ],
+        "once": true
+      },
+      "weigh_back": {
+        "from": [
+          "weigh"
+        ],
+        "to": "entry",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "nela",
+              "ferryman"
+            ],
+            "path": [
+              "transit",
+              "pier"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "pier",
+          "companions": [
+            "nela",
+            "ferryman"
+          ]
+        },
+        "depart": []
+      },
+      "count_show": {
+        "from": [
+          "count"
+        ],
+        "to": "count",
+        "requires": {
+          "op": "not",
+          "arg": {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q114.values.boundaryTest"
+            },
+            "right": true
+          }
+        },
+        "effects": [
+          {
+            "op": "set",
+            "key": "boundaryTest",
+            "value": true
+          }
+        ],
+        "once": true
+      },
+      "count_back": {
+        "from": [
+          "count"
+        ],
+        "to": "entry",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "nela",
+              "ferryman"
+            ],
+            "path": [
+              "transit",
+              "pier"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "pier",
+          "companions": [
+            "nela",
+            "ferryman"
+          ]
+        },
+        "depart": []
+      },
+      "consult_ask": {
+        "from": [
+          "consult"
+        ],
+        "to": "consult",
+        "requires": {
+          "op": "not",
+          "arg": {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q114.values.consent"
+            },
+            "right": true
+          }
+        },
+        "effects": [
+          {
+            "op": "set",
+            "key": "consent",
+            "value": true
+          }
+        ],
+        "once": true
+      },
+      "consult_single": {
+        "from": [
+          "consult"
+        ],
+        "to": "ticket",
+        "requires": {
+          "op": "eq",
+          "left": {
+            "ref": "stories.q114.values.consent"
+          },
+          "right": true
+        },
+        "effects": [
+          {
+            "op": "set",
+            "key": "crossing",
+            "value": "dismissed"
+          }
+        ],
+        "cost": {
+          "gold": 10
+        },
+        "once": true
+      },
+      "consult_back": {
+        "from": [
+          "consult"
+        ],
+        "to": "entry",
+        "requires": true,
+        "effects": [],
+        "once": false
+      },
+      "ticket_board": {
+        "from": [
+          "ticket"
+        ],
+        "to": "sailing",
+        "requires": {
+          "op": "not",
+          "arg": {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q114.values.crossing"
+            },
+            "right": "dismissed"
+          }
+        },
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "nela",
+              "ferryman"
+            ],
+            "path": [
+              "transit",
+              "boat"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": true,
+        "journey": {
+          "to": "boat",
+          "companions": [
+            "nela",
+            "ferryman"
+          ]
+        },
+        "depart": []
+      },
+      "ticket_quiet": {
+        "from": [
+          "ticket"
+        ],
+        "to": "sailing",
+        "requires": {
+          "op": "eq",
+          "left": {
+            "ref": "stories.q114.values.crossing"
+          },
+          "right": "dismissed"
+        },
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "nela",
+              "ferryman"
+            ],
+            "path": [
+              "transit",
+              "boat"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": true,
+        "journey": {
+          "to": "boat",
+          "companions": [
+            "nela",
+            "ferryman"
+          ]
+        },
+        "depart": [
+          {
+            "op": "set",
+            "key": "echoHidden",
+            "value": true
+          }
+        ]
+      },
+      "sailing_dance": {
+        "from": [
+          "sailing"
+        ],
+        "to": "sailing",
+        "requires": {
+          "op": "and",
+          "args": [
+            {
+              "op": "not",
+              "arg": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q114.values.echoHidden"
+                },
+                "right": true
+              }
+            },
+            {
+              "op": "not",
+              "arg": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q114.values.duet"
+                },
+                "right": true
+              }
+            }
+          ]
+        },
+        "effects": [
+          {
+            "op": "set",
+            "key": "duet",
+            "value": true
+          }
+        ],
+        "once": true
+      },
+      "sailing_land": {
+        "from": [
+          "sailing"
+        ],
+        "to": "ashore",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "nela",
+              "ferryman"
+            ],
+            "path": [
+              "transit",
+              "far"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          },
+          {
+            "op": "set",
+            "key": "echoHidden",
+            "value": false
+          }
+        ],
+        "once": true,
+        "journey": {
+          "to": "far",
+          "companions": [
+            "nela",
+            "ferryman"
+          ]
+        },
+        "depart": []
+      },
+      "ashore_finish_pay": {
+        "from": [
+          "ashore"
+        ],
+        "ending": "pay",
+        "requires": {
+          "op": "eq",
+          "left": {
+            "ref": "stories.q114.values.crossing"
+          },
+          "right": "double"
+        },
+        "effects": [],
+        "once": true
+      },
+      "ashore_finish_exception": {
+        "from": [
+          "ashore"
+        ],
+        "ending": "exception",
+        "requires": {
+          "op": "eq",
+          "left": {
+            "ref": "stories.q114.values.crossing"
+          },
+          "right": "exception"
+        },
+        "effects": [],
+        "once": true
+      },
+      "ashore_finish_dismiss": {
+        "from": [
+          "ashore"
+        ],
+        "ending": "dismiss",
+        "requires": {
+          "op": "eq",
+          "left": {
+            "ref": "stories.q114.values.crossing"
+          },
+          "right": "dismissed"
+        },
+        "effects": [],
+        "once": true
+      },
+      "detour_finish": {
+        "from": [
+          "detour"
+        ],
+        "ending": "walk",
+        "requires": true,
+        "effects": [],
+        "once": true
+      }
+    },
+    "endings": {
+      "pay": {
+        "op": "and",
+        "args": [
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q114.values.crossing"
+            },
+            "right": "double"
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q114.values.nelaAt"
+            },
+            "right": "far"
+          },
+          {
+            "op": "not",
+            "arg": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q114.values.echoHidden"
+              },
+              "right": true
+            }
+          }
+        ]
+      },
+      "exception": {
+        "op": "and",
+        "args": [
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q114.values.crossing"
+            },
+            "right": "exception"
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q114.values.nelaAt"
+            },
+            "right": "far"
+          },
+          {
+            "op": "not",
+            "arg": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q114.values.echoHidden"
+              },
+              "right": true
+            }
+          }
+        ]
+      },
+      "dismiss": {
+        "op": "and",
+        "args": [
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q114.values.crossing"
+            },
+            "right": "dismissed"
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q114.values.nelaAt"
+            },
+            "right": "far"
+          },
+          {
+            "op": "not",
+            "arg": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q114.values.echoHidden"
+              },
+              "right": true
+            }
+          }
+        ]
+      },
+      "walk": {
+        "op": "and",
+        "args": [
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q114.values.crossing"
+            },
+            "right": "unset"
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q114.values.nelaAt"
+            },
+            "right": "lower"
+          }
+        ]
+      }
+    },
+    "worldPlaces": {
+      "pier": {
+        "kind": "town",
+        "location": "e2_q114_pier"
+      },
+      "scale": {
+        "kind": "town",
+        "location": "e2_q114_scale"
+      },
+      "ward": {
+        "kind": "town",
+        "location": "e2_q114_ward"
+      },
+      "boat": {
+        "kind": "town",
+        "location": "e2_q114_boat"
+      },
+      "far": {
+        "kind": "town",
+        "location": "e2_q114_far"
+      },
+      "lower": {
+        "kind": "town",
+        "location": "e2_q114_lower"
+      }
+    },
+    "revision": 1
+  }
+}
