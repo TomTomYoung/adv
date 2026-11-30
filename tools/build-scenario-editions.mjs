@@ -1,3 +1,4 @@
+import snowQuest from '../authoring/editions/e2/story-q113.mjs';
 import {buildRescueRoute} from './build-q112-world-route.mjs';
 import wagonQuest from '../authoring/editions/e2/story-q111.mjs';
 import {compilePreservedWorldQuest,buildPreservedWorldFile} from './preserved-world-quest.mjs';
@@ -192,12 +193,17 @@ export async function buildScenarioEditions({check=false}={}){
  await buildHeroMemorial({check});
  await buildDeepAbyssWorldRoutes({check});
  await buildCanalWorldRoutes({check});
- await buildPreservedWorldFile(wagonQuest.id,(original,items)=>{
-  const q=compilePreservedWorldQuest(original,items,wagonQuest.source(),'pass');
-  q.unlockHint='荷揚げ河岸の廃坑搬出口から、農具返却の峠道の荷倉へ向かう。';
-  for(const key of Object.keys(original.outcomes))q.scripts[q.id+'.pass.end.'+key]={commands:[{op:'jump',script:q.id+'.end.'+key}]};
-  return q;
- },{check});
+ for(const [quest,namespace,hint] of [
+  [wagonQuest,'pass','荷揚げ河岸の廃坑搬出口から、農具返却の峠道の荷倉へ向かう。'],
+  [snowQuest,'snow','廃坑搬出口の先にある峠下の宿で、庭師オドに会う。']
+ ]){
+  await buildPreservedWorldFile(quest.id,(original,items)=>{
+   const q=compilePreservedWorldQuest(original,items,quest.source(),namespace);
+   q.unlockHint=hint;
+   for(const key of Object.keys(original.outcomes))q.scripts[q.id+'.'+namespace+'.end.'+key]={commands:[{op:'jump',script:q.id+'.end.'+key}]};
+   return q;
+  },{check});
+ }
  await buildRescueRoute({check});
  await buildCompanionEdition({check});
  const geography=await buildOddlandGeography({check});

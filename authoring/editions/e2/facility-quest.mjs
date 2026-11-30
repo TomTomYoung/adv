@@ -27,7 +27,7 @@ export function facilityQuest(number,parent,sites,people,author){
     for(const n of s.nodes)for(const o of n.options){
       if(o.to.startsWith('@'))continue;
       const to=s.story.scenes[o.to].place;
-      if(to!==s.story.scenes[n.id].place)trip(o.action,to,{companions:o.companions??[],depart:o.effects});
+      if(to!==s.story.scenes[n.id].place)trip(o.action,to,{companions:o.companions??[],depart:o.effects,arrive:o.arrive});
     }
     s.story.endings=endings;return s.done();
   }

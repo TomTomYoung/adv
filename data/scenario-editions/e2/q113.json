@@ -1,0 +1,5746 @@
+{
+  "schemaVersion": 1,
+  "id": "q113",
+  "number": 113,
+  "title": "雪解けを待たない男",
+  "client": "庭師オド",
+  "brief": "山道が閉じる前に故郷へ戻る旅を手伝ってください。",
+  "region": 2,
+  "type": "scene_graph",
+  "recommendedLevel": 2,
+  "requires": null,
+  "unlockHint": "廃坑搬出口の先にある峠下の宿で、庭師オドに会う。",
+  "events": [
+    {
+      "id": "q113_scene",
+      "title": "雪解けを待たない男：庭師オド",
+      "points": [
+        {
+          "map": "region_2_f1",
+          "x": 4,
+          "y": 1,
+          "dungeon": "region_2"
+        }
+      ],
+      "kind": "decision",
+      "trigger": "interact",
+      "safe": true,
+      "script": "q113.visit",
+      "role": "decision",
+      "visibleWhen": {
+        "op": "and",
+        "args": [
+          {
+            "op": "or",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q113.stage"
+                },
+                "right": "active"
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q113.stage"
+                },
+                "right": "completed"
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "flags.legacyStoryRoutes.q113"
+            },
+            "right": true
+          }
+        ]
+      },
+      "dungeon": "region_2"
+    }
+  ],
+  "locations": [
+    {
+      "map": "region_2_f1",
+      "x": 4,
+      "y": 1,
+      "object": "q113_scene",
+      "role": "decision"
+    }
+  ],
+  "outcomes": {
+    "valley": {
+      "label": "春を待つ苗",
+      "text": "谷の苗床に箱を置いた。オドは道端の花の名を教えた。悲しみが済んだ、とは言わなかった。",
+      "gold": 69,
+      "xp": 57,
+      "requires": {
+        "op": "and",
+        "args": [
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q113.values.destination"
+            },
+            "right": "valley"
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q113.values.saplingAt"
+            },
+            "right": "bed"
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q113.values.odoAt"
+            },
+            "right": "bed"
+          }
+        ]
+      }
+    },
+    "daughter": {
+      "label": "娘の家の一本",
+      "text": "苗は一本だけ娘の家に植わった。空になった箱より、残してあった父の部屋をオドは長く見た。",
+      "gold": 69,
+      "xp": 57,
+      "requires": {
+        "op": "and",
+        "args": [
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q113.values.stages"
+            },
+            "right": 2
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q113.values.saplingAt"
+            },
+            "right": "home"
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q113.values.odoAt"
+            },
+            "right": "home"
+          }
+        ]
+      }
+    },
+    "garden": {
+      "label": "別の家族の庭",
+      "text": "苗は雪解けの便に託された。オドは新しい家族へ水やりの手紙を書き、最後に娘の住所を添えた。",
+      "gold": 69,
+      "xp": 57,
+      "requires": {
+        "op": "and",
+        "args": [
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q113.values.booked"
+            },
+            "right": true
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q113.values.saplingAt"
+            },
+            "right": "box"
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q113.values.odoAt"
+            },
+            "right": "freight"
+          }
+        ]
+      }
+    }
+  },
+  "model": {
+    "source": "authoring/editions/e2/story-q113.mjs",
+    "sourceDraft": "https://app.notion.com/p/3d7c3c1966b38100aaf9f909757edbf6",
+    "revision": "scenario-edition-e2-q113-r1",
+    "world": {
+      "truth": "荷を墓へ向ける描写で弔いの旅を予感させるが、箱から生きた根が出る。娘の二通目には「庭は売った。父さんの部屋は残した」とある。苗を届ける目的はそのままでは達せず、帰宅の意味を話し合う必要がある。",
+      "fixedPast": "庭師オドは、封鎖前の山道を越えて故郷へ帰りたいと言う。娘は手紙で引き留め、案内人は雪崩の危険を説明する。オドが運ぶのは亡妻の遺骨ではなく、妻が生前に予約した苗木だ。庭を完成させれば悲しみが終わると信じている。"
+    },
+    "agents": [
+      {
+        "id": "cast",
+        "name": "庭師オド",
+        "beliefsAndGoals": "庭師オドは、封鎖前の山道を越えて故郷へ帰りたいと言う。娘は手紙で引き留め、案内人は雪崩の危険を説明する。オドが運ぶのは亡妻の遺骨ではなく、妻が生前に予約した苗木だ。庭を完成させれば悲しみが終わると信じている。"
+      },
+      {
+        "id": "party",
+        "name": "冒険者の隊",
+        "goal": "山道が閉じる前に故郷へ戻る旅を手伝ってください。"
+      }
+    ],
+    "conflict": {
+      "design": "宿→旧道の偵察／娘への伝言→峠の決断。安全な季節まで預かる、娘の町へ迂回する、旧庭の新所有者へ受入れを確認して進む道がある。旧庭へ勝手に植えることは成功扱いにしない。危険を越える前ならいつでも宿へ戻れる。"
+    },
+    "narrative": {
+      "viewpoint": "冒険者の観察と当事者の発言",
+      "units": [
+        {
+          "id": "entry",
+          "script": "q113.snow.entry",
+          "assertion": {
+            "title": "峠下の宿",
+            "place": "inn",
+            "cast": [
+              {
+                "entity": "odo",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q113.values.odoAt"
+                  },
+                  "right": "inn"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "lobby",
+          "script": "q113.snow.lobby",
+          "assertion": {
+            "title": "峠下の宿",
+            "place": "inn",
+            "cast": [
+              {
+                "entity": "odo",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q113.values.odoAt"
+                  },
+                  "right": "inn"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "survey",
+          "script": "q113.snow.survey",
+          "assertion": {
+            "title": "旧道の見張り場",
+            "place": "lookout",
+            "cast": [
+              {
+                "entity": "guide",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q113.values.guideAt"
+                  },
+                  "right": "lookout"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "surveyed",
+          "script": "q113.snow.surveyed",
+          "assertion": {
+            "title": "旧道の見張り場",
+            "place": "lookout",
+            "cast": [
+              {
+                "entity": "guide",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q113.values.guideAt"
+                  },
+                  "right": "lookout"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "mail",
+          "script": "q113.snow.mail",
+          "assertion": {
+            "title": "麓の郵便所",
+            "place": "post",
+            "cast": [
+              {
+                "entity": "odo",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q113.values.odoAt"
+                  },
+                  "right": "post"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "postmaster",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q113.values.postmasterAt"
+                  },
+                  "right": "post"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "permitted",
+          "script": "q113.snow.permitted",
+          "assertion": {
+            "title": "麓の郵便所",
+            "place": "post",
+            "cast": [
+              {
+                "entity": "odo",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q113.values.odoAt"
+                  },
+                  "right": "post"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "postmaster",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q113.values.postmasterAt"
+                  },
+                  "right": "post"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "letterRead",
+          "script": "q113.snow.letterRead",
+          "assertion": {
+            "title": "麓の郵便所",
+            "place": "post",
+            "cast": [
+              {
+                "entity": "odo",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q113.values.odoAt"
+                  },
+                  "right": "post"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "postmaster",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q113.values.postmasterAt"
+                  },
+                  "right": "post"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "summit",
+          "script": "q113.snow.summit",
+          "assertion": {
+            "title": "峠の道標",
+            "place": "pass",
+            "cast": [
+              {
+                "entity": "odo",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q113.values.odoAt"
+                  },
+                  "right": "pass"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "request",
+          "script": "q113.snow.request",
+          "assertion": {
+            "title": "雪解け便の荷預所",
+            "place": "freight",
+            "cast": [
+              {
+                "entity": "odo",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q113.values.odoAt"
+                  },
+                  "right": "freight"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "owner",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q113.values.ownerAt"
+                  },
+                  "right": "freight"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "answer",
+          "script": "q113.snow.answer",
+          "assertion": {
+            "title": "雪解け便の荷預所",
+            "place": "freight",
+            "cast": [
+              {
+                "entity": "odo",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q113.values.odoAt"
+                  },
+                  "right": "freight"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "owner",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q113.values.ownerAt"
+                  },
+                  "right": "freight"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "shipping",
+          "script": "q113.snow.shipping",
+          "assertion": {
+            "title": "雪解け便の荷預所",
+            "place": "freight",
+            "cast": [
+              {
+                "entity": "odo",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q113.values.odoAt"
+                  },
+                  "right": "freight"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "owner",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q113.values.ownerAt"
+                  },
+                  "right": "freight"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "nursery",
+          "script": "q113.snow.nursery",
+          "assertion": {
+            "title": "谷の苗床",
+            "place": "bed",
+            "cast": [
+              {
+                "entity": "odo",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q113.values.odoAt"
+                  },
+                  "right": "bed"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "keeper",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q113.values.keeperAt"
+                  },
+                  "right": "bed"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "atHome",
+          "script": "q113.snow.atHome",
+          "assertion": {
+            "title": "娘の家",
+            "place": "home",
+            "cast": [
+              {
+                "entity": "odo",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q113.values.odoAt"
+                  },
+                  "right": "home"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "daughter",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q113.values.daughterAt"
+                  },
+                  "right": "home"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        }
+      ]
+    },
+    "audience": {
+      "initialHypothesis": "山道が閉じる前に故郷へ戻る旅を手伝ってください。"
+    },
+    "reveal": {
+      "newInformation": "荷を墓へ向ける描写で弔いの旅を予感させるが、箱から生きた根が出る。娘の二通目には「庭は売った。父さんの部屋は残した」とある。苗を届ける目的はそのままでは達せず、帰宅の意味を話し合う必要がある。",
+      "retroactiveTargets": [
+        "source.request",
+        "source.disclosure"
+      ],
+      "policy": "各経路で提示した本文だけを後続の選択の根拠とする"
+    },
+    "beats": [
+      {
+        "id": "entry",
+        "script": "q113.snow.entry",
+        "assertion": {
+          "title": "峠下の宿",
+          "place": "inn",
+          "cast": [
+            {
+              "entity": "odo",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q113.values.odoAt"
+                },
+                "right": "inn"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "lobby",
+        "script": "q113.snow.lobby",
+        "assertion": {
+          "title": "峠下の宿",
+          "place": "inn",
+          "cast": [
+            {
+              "entity": "odo",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q113.values.odoAt"
+                },
+                "right": "inn"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "survey",
+        "script": "q113.snow.survey",
+        "assertion": {
+          "title": "旧道の見張り場",
+          "place": "lookout",
+          "cast": [
+            {
+              "entity": "guide",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q113.values.guideAt"
+                },
+                "right": "lookout"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "surveyed",
+        "script": "q113.snow.surveyed",
+        "assertion": {
+          "title": "旧道の見張り場",
+          "place": "lookout",
+          "cast": [
+            {
+              "entity": "guide",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q113.values.guideAt"
+                },
+                "right": "lookout"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "mail",
+        "script": "q113.snow.mail",
+        "assertion": {
+          "title": "麓の郵便所",
+          "place": "post",
+          "cast": [
+            {
+              "entity": "odo",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q113.values.odoAt"
+                },
+                "right": "post"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "postmaster",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q113.values.postmasterAt"
+                },
+                "right": "post"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "permitted",
+        "script": "q113.snow.permitted",
+        "assertion": {
+          "title": "麓の郵便所",
+          "place": "post",
+          "cast": [
+            {
+              "entity": "odo",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q113.values.odoAt"
+                },
+                "right": "post"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "postmaster",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q113.values.postmasterAt"
+                },
+                "right": "post"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "letterRead",
+        "script": "q113.snow.letterRead",
+        "assertion": {
+          "title": "麓の郵便所",
+          "place": "post",
+          "cast": [
+            {
+              "entity": "odo",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q113.values.odoAt"
+                },
+                "right": "post"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "postmaster",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q113.values.postmasterAt"
+                },
+                "right": "post"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "summit",
+        "script": "q113.snow.summit",
+        "assertion": {
+          "title": "峠の道標",
+          "place": "pass",
+          "cast": [
+            {
+              "entity": "odo",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q113.values.odoAt"
+                },
+                "right": "pass"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "request",
+        "script": "q113.snow.request",
+        "assertion": {
+          "title": "雪解け便の荷預所",
+          "place": "freight",
+          "cast": [
+            {
+              "entity": "odo",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q113.values.odoAt"
+                },
+                "right": "freight"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "owner",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q113.values.ownerAt"
+                },
+                "right": "freight"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "answer",
+        "script": "q113.snow.answer",
+        "assertion": {
+          "title": "雪解け便の荷預所",
+          "place": "freight",
+          "cast": [
+            {
+              "entity": "odo",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q113.values.odoAt"
+                },
+                "right": "freight"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "owner",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q113.values.ownerAt"
+                },
+                "right": "freight"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "shipping",
+        "script": "q113.snow.shipping",
+        "assertion": {
+          "title": "雪解け便の荷預所",
+          "place": "freight",
+          "cast": [
+            {
+              "entity": "odo",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q113.values.odoAt"
+                },
+                "right": "freight"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "owner",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q113.values.ownerAt"
+                },
+                "right": "freight"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "nursery",
+        "script": "q113.snow.nursery",
+        "assertion": {
+          "title": "谷の苗床",
+          "place": "bed",
+          "cast": [
+            {
+              "entity": "odo",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q113.values.odoAt"
+                },
+                "right": "bed"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "keeper",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q113.values.keeperAt"
+                },
+                "right": "bed"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "atHome",
+        "script": "q113.snow.atHome",
+        "assertion": {
+          "title": "娘の家",
+          "place": "home",
+          "cast": [
+            {
+              "entity": "odo",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q113.values.odoAt"
+                },
+                "right": "home"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "daughter",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q113.values.daughterAt"
+                },
+                "right": "home"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      }
+    ],
+    "adaptation": {
+      "setting": "各地域の地下居住区・周辺集落への出張。場面内の移動は文章で表現",
+      "reward": "原稿の修理券・紹介等の報酬は、この版ではギルドの定額金・経験値へ換算。特殊な権利のUIや自動加入は提供しない",
+      "npc": "固有NPCは物語内の同行者。戦闘パーティーへ自動追加しない",
+      "limits": []
+    },
+    "stateRegistry": [
+      {
+        "path": "stories.q113.values.partyAt",
+        "type": "enum",
+        "initial": "inn",
+        "values": [
+          "inn",
+          "lookout",
+          "post",
+          "pass",
+          "freight",
+          "bed",
+          "home",
+          "transit"
+        ],
+        "meaning": "party の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q113.values.odoAt",
+        "type": "enum",
+        "initial": "inn",
+        "values": [
+          "inn",
+          "lookout",
+          "post",
+          "pass",
+          "freight",
+          "bed",
+          "home",
+          "transit"
+        ],
+        "meaning": "odo の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q113.values.guideAt",
+        "type": "enum",
+        "initial": "lookout",
+        "values": [
+          "inn",
+          "lookout",
+          "post",
+          "pass",
+          "freight",
+          "bed",
+          "home",
+          "transit"
+        ],
+        "meaning": "guide の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q113.values.postmasterAt",
+        "type": "enum",
+        "initial": "post",
+        "values": [
+          "inn",
+          "lookout",
+          "post",
+          "pass",
+          "freight",
+          "bed",
+          "home",
+          "transit"
+        ],
+        "meaning": "postmaster の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q113.values.ownerAt",
+        "type": "enum",
+        "initial": "freight",
+        "values": [
+          "inn",
+          "lookout",
+          "post",
+          "pass",
+          "freight",
+          "bed",
+          "home",
+          "transit"
+        ],
+        "meaning": "owner の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q113.values.keeperAt",
+        "type": "enum",
+        "initial": "bed",
+        "values": [
+          "inn",
+          "lookout",
+          "post",
+          "pass",
+          "freight",
+          "bed",
+          "home",
+          "transit"
+        ],
+        "meaning": "keeper の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q113.values.daughterAt",
+        "type": "enum",
+        "initial": "home",
+        "values": [
+          "inn",
+          "lookout",
+          "post",
+          "pass",
+          "freight",
+          "bed",
+          "home",
+          "transit"
+        ],
+        "meaning": "daughter の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q113.values.boxAt",
+        "type": "enum",
+        "initial": "odo",
+        "values": [
+          "inn",
+          "lookout",
+          "post",
+          "pass",
+          "freight",
+          "bed",
+          "home",
+          "transit",
+          "party",
+          "odo",
+          "guide",
+          "postmaster",
+          "owner",
+          "keeper",
+          "daughter",
+          "sapling",
+          "letter"
+        ],
+        "meaning": "box の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q113.values.saplingAt",
+        "type": "enum",
+        "initial": "box",
+        "values": [
+          "inn",
+          "lookout",
+          "post",
+          "pass",
+          "freight",
+          "bed",
+          "home",
+          "transit",
+          "party",
+          "odo",
+          "guide",
+          "postmaster",
+          "owner",
+          "keeper",
+          "daughter",
+          "box",
+          "letter"
+        ],
+        "meaning": "sapling の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q113.values.letterAt",
+        "type": "enum",
+        "initial": "postmaster",
+        "values": [
+          "inn",
+          "lookout",
+          "post",
+          "pass",
+          "freight",
+          "bed",
+          "home",
+          "transit",
+          "party",
+          "odo",
+          "guide",
+          "postmaster",
+          "owner",
+          "keeper",
+          "daughter",
+          "box",
+          "sapling"
+        ],
+        "meaning": "letter の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q113.values.roots",
+        "type": "boolean",
+        "initial": false,
+        "meaning": "roots",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q113.values.permission",
+        "type": "boolean",
+        "initial": false,
+        "meaning": "permission",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q113.values.secondLetter",
+        "type": "boolean",
+        "initial": false,
+        "meaning": "secondLetter",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q113.values.weather",
+        "type": "boolean",
+        "initial": false,
+        "meaning": "weather",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q113.values.ownerConsent",
+        "type": "boolean",
+        "initial": false,
+        "meaning": "ownerConsent",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q113.values.booked",
+        "type": "boolean",
+        "initial": false,
+        "meaning": "booked",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q113.values.stages",
+        "type": "integer",
+        "initial": 0,
+        "min": 0,
+        "max": 2,
+        "meaning": "今の山行で到着済みの区間。宿へ引き返すと0に戻る",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q113.values.destination",
+        "type": "enum",
+        "initial": "undecided",
+        "values": [
+          "undecided",
+          "old_garden",
+          "daughter",
+          "valley"
+        ],
+        "meaning": "苗の引受先",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      }
+    ],
+    "graph": [
+      {
+        "id": "entry",
+        "text": "長い箱を抱いたオドは、宿の窓から墓地へ続く坂を見ている。「雪が閉じる前に、こいつを連れて帰りたい」。箱の隙間から、白いものが一筋のぞいた。",
+        "options": [
+          {
+            "id": "look",
+            "text": "箱の中を確かめる",
+            "to": "lobby",
+            "action": "entry_look"
+          }
+        ]
+      },
+      {
+        "id": "lobby",
+        "text": {
+          "when": {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q113.values.secondLetter"
+            },
+            "right": true
+          },
+          "yes": "オドは娘の手紙を内ポケットに戻した。箱を膝に乗せ、宿の窓から峠を見ている。",
+          "no": "白いのは土を探す生きた根だった。「あれが生きてるうちに頼んだ苗だ。庭を仕上げたら、わしも少しは」。オドは箱に濡れ布を戻した。"
+        },
+        "options": [
+          {
+            "id": "scout",
+            "text": "旧道を偵察する",
+            "to": "survey",
+            "action": "lobby_scout"
+          },
+          {
+            "id": "post",
+            "text": "娘への伝言を頼みに行く",
+            "to": "mail",
+            "action": "lobby_post"
+          },
+          {
+            "id": "climb",
+            "text": "第一の区間を上る",
+            "to": "summit",
+            "action": "lobby_climb",
+            "when": {
+              "op": "or",
+              "args": [
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q113.values.weather"
+                  },
+                  "right": true
+                },
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q113.values.secondLetter"
+                  },
+                  "right": true
+                }
+              ]
+            }
+          },
+          {
+            "id": "wait",
+            "text": "谷の苗床へ",
+            "to": "nursery",
+            "action": "lobby_wait"
+          }
+        ]
+      },
+      {
+        "id": "survey",
+        "text": "案内人が測り竿の昨日の刻みを見せた。今朝はその上まで雪が積もり、旧道を覆う雪庇に割れ目が走っている。オドと苗木は宿で待っている。",
+        "options": [
+          {
+            "id": "report",
+            "text": "通れる道を聞く",
+            "to": "surveyed",
+            "action": "survey_report"
+          },
+          {
+            "id": "back",
+            "text": "宿へ戻る",
+            "to": "lobby",
+            "action": "survey_back"
+          }
+        ]
+      },
+      {
+        "id": "surveyed",
+        "text": "「旧道には入るな。娘さんの町へ下る南道は歩ける」。案内人は同じ報告を峠の道標にも掲げてあると言った。",
+        "options": [
+          {
+            "id": "back",
+            "text": "宿へ戻る",
+            "to": "lobby",
+            "action": "surveyed_back"
+          }
+        ]
+      },
+      {
+        "id": "mail",
+        "text": {
+          "when": {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q113.values.letterAt"
+            },
+            "right": "postmaster"
+          },
+          "yes": "オドが「苗は宿まで来た」と娘への伝言を頼むと、郵便係が二通目の手紙を出した。封には父親の名がある。",
+          "no": {
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q113.values.secondLetter"
+              },
+              "right": true
+            },
+            "yes": "郵便係が次の便を仕分けている。二通目の手紙はオドが持っている。",
+            "no": {
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q113.values.permission"
+                },
+                "right": true
+              },
+              "yes": "オドは持ち帰った紙をもう一度開いた。「さっきの続きを頼めるか」",
+              "no": "封はまだ閉じている。オドが返事を決めるまで、手紙は本人が持つ。"
+            }
+          }
+        },
+        "options": [
+          {
+            "id": "receive",
+            "text": "オドに手紙を渡す",
+            "to": "mail",
+            "action": "mail_receive",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q113.values.letterAt"
+              },
+              "right": "postmaster"
+            },
+            "visibleWhen": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q113.values.letterAt"
+              },
+              "right": "postmaster"
+            }
+          },
+          {
+            "id": "permission",
+            "text": "読んでよいか尋ねる",
+            "to": "permitted",
+            "action": "mail_permission",
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q113.values.letterAt"
+                  },
+                  "right": "odo"
+                },
+                {
+                  "op": "not",
+                  "arg": {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q113.values.permission"
+                    },
+                    "right": true
+                  }
+                }
+              ]
+            },
+            "visibleWhen": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q113.values.letterAt"
+                  },
+                  "right": "odo"
+                },
+                {
+                  "op": "not",
+                  "arg": {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q113.values.permission"
+                    },
+                    "right": true
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "read",
+            "text": "一緒に手紙を読む",
+            "to": "letterRead",
+            "action": "mail_read",
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q113.values.permission"
+                  },
+                  "right": true
+                },
+                {
+                  "op": "not",
+                  "arg": {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q113.values.secondLetter"
+                    },
+                    "right": true
+                  }
+                }
+              ]
+            },
+            "visibleWhen": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q113.values.permission"
+                  },
+                  "right": true
+                },
+                {
+                  "op": "not",
+                  "arg": {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q113.values.secondLetter"
+                    },
+                    "right": true
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "back",
+            "text": "宿へ戻る",
+            "to": "lobby",
+            "action": "mail_back"
+          }
+        ]
+      },
+      {
+        "id": "permitted",
+        "text": "オドが自分で封を切り、紙をこちらに向けた。「一緒に読んでくれ。何て返したらいいかも聞いてほしい」",
+        "options": [
+          {
+            "id": "read",
+            "text": "一緒に手紙を読む",
+            "to": "letterRead",
+            "action": "permitted_read"
+          },
+          {
+            "id": "back",
+            "text": "宿へ戻る",
+            "to": "lobby",
+            "action": "permitted_back"
+          }
+        ]
+      },
+      {
+        "id": "letterRead",
+        "text": "「庭は売った。父さんの部屋は残した」。オドは二度目も声に出して読んだ。「苗を植えたら終わると思ったんだ」。娘の家なら、南道から帰れる。",
+        "options": [
+          {
+            "id": "back",
+            "text": "宿へ戻る",
+            "to": "lobby",
+            "action": "letterRead_back"
+          }
+        ]
+      },
+      {
+        "id": "summit",
+        "text": {
+          "when": {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q113.values.weather"
+            },
+            "right": true
+          },
+          "yes": "峠の道標に着いた。第一の区間はここまでだ。案内人の報告どおり、旧道の雪には長い割れ目がある。南道は娘の町へ、荷預所への枝道は谷へ下る。",
+          "no": "峠の道標に着いた。第一の区間はここまでだ。次の道を選ぶ前に、道標に結んである案内人の現場報告を確かめられる。"
+        },
+        "options": [
+          {
+            "id": "report",
+            "text": "現場報告を読む",
+            "to": "summit",
+            "action": "summit_report",
+            "when": {
+              "op": "not",
+              "arg": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q113.values.weather"
+                },
+                "right": true
+              }
+            },
+            "visibleWhen": {
+              "op": "not",
+              "arg": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q113.values.weather"
+                },
+                "right": true
+              }
+            }
+          },
+          {
+            "id": "daughter",
+            "text": "南道で娘の家へ",
+            "to": "atHome",
+            "action": "summit_daughter",
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q113.values.secondLetter"
+                  },
+                  "right": true
+                },
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q113.values.weather"
+                  },
+                  "right": true
+                },
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q113.values.stages"
+                  },
+                  "right": 1
+                }
+              ]
+            }
+          },
+          {
+            "id": "owner",
+            "text": "新所有者を訪ねる",
+            "to": "request",
+            "action": "summit_owner",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q113.values.weather"
+              },
+              "right": true
+            }
+          },
+          {
+            "id": "valley",
+            "text": "谷の苗床へ",
+            "to": "nursery",
+            "action": "summit_valley"
+          },
+          {
+            "id": "back",
+            "text": "宿へ戻る",
+            "to": "lobby",
+            "action": "summit_back"
+          }
+        ]
+      },
+      {
+        "id": "request",
+        "text": {
+          "when": {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q113.values.ownerConsent"
+            },
+            "right": true
+          },
+          "yes": "新所有者が箱のために春の便を空けて待っている。送り出すかは、まだオドが決められる。",
+          "no": "旧庭を買った家族の一人が、荷預所で春の農具を選んでいる。オドが箱の蓋を開くと、その人は根を包む布の前にしゃがんだ。"
+        },
+        "options": [
+          {
+            "id": "offer",
+            "text": "苗の受入れを頼む",
+            "to": "answer",
+            "action": "request_offer",
+            "when": {
+              "op": "not",
+              "arg": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q113.values.ownerConsent"
+                },
+                "right": true
+              }
+            },
+            "visibleWhen": {
+              "op": "not",
+              "arg": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q113.values.ownerConsent"
+                },
+                "right": true
+              }
+            }
+          },
+          {
+            "id": "book",
+            "text": "春の便に託す",
+            "to": "shipping",
+            "action": "request_book",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q113.values.ownerConsent"
+              },
+              "right": true
+            },
+            "visibleWhen": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q113.values.ownerConsent"
+              },
+              "right": true
+            }
+          },
+          {
+            "id": "valley",
+            "text": "確約せず谷へ",
+            "to": "nursery",
+            "action": "request_valley"
+          },
+          {
+            "id": "back",
+            "text": "宿へ戻る",
+            "to": "lobby",
+            "action": "request_back"
+          }
+        ]
+      },
+      {
+        "id": "answer",
+        "text": "「春になったら、うちの庭に植えます。雪が消えるまではここで根を守れますよ」。新所有者は箱に手を伸ばさず、オドの返事を待った。",
+        "options": [
+          {
+            "id": "book",
+            "text": "春の便に託す",
+            "to": "shipping",
+            "action": "answer_book"
+          },
+          {
+            "id": "valley",
+            "text": "確約せず谷へ",
+            "to": "nursery",
+            "action": "answer_valley"
+          },
+          {
+            "id": "back",
+            "text": "宿へ戻る",
+            "to": "lobby",
+            "action": "answer_back"
+          }
+        ]
+      },
+      {
+        "id": "shipping",
+        "text": "新所有者が苗の箱を受け取り、冬越しの棚に置いた。荷札には雪解け後の便と行き先の庭を書き、植え付けの日は空けてある。",
+        "options": [
+          {
+            "id": "note",
+            "text": "水やりの手紙を添える",
+            "to": "@garden",
+            "action": "shipping_note"
+          }
+        ]
+      },
+      {
+        "id": "nursery",
+        "text": "番人が垣の内側の土を手でほぐした。「春までここで根を張れる」。苗を下ろすまで、箱はオドの腕の中にある。",
+        "options": [
+          {
+            "id": "entrust",
+            "text": "春まで苗を預ける",
+            "to": "@valley",
+            "action": "nursery_entrust"
+          },
+          {
+            "id": "back",
+            "text": "宿へ戻る",
+            "to": "lobby",
+            "action": "nursery_back"
+          }
+        ]
+      },
+      {
+        "id": "atHome",
+        "text": "南道を下りきると、娘が小さな庭の木戸を開けた。「ここになら一本、植えられるよ」。二階の部屋には父が使っていた椅子が置いてある。",
+        "options": [
+          {
+            "id": "plant",
+            "text": "娘と一本植える",
+            "to": "@daughter",
+            "action": "atHome_plant"
+          }
+        ]
+      }
+    ],
+    "standard": {
+      "id": "game-scenario-model",
+      "version": "1.1",
+      "source": "https://app.notion.com/p/v1-1-3dac3c1966b38069ab3bf87729e453c4",
+      "adapter": "adv-story-state/1",
+      "scope": "quest-episode"
+    },
+    "edition": {
+      "id": "e2",
+      "revision": 1,
+      "inherits": "e1"
+    },
+    "entryScript": "q113.snow.visit",
+    "preserveAcceptedRoute": true,
+    "currentStoryScriptPrefix": "q113.snow.",
+    "interruptionRoutes": [],
+    "interruptionEntries": []
+  },
+  "scripts": {
+    "q113.scene.entry": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q113.node",
+          "value": "entry"
+        },
+        {
+          "op": "say",
+          "text": "オドの長い箱から根がのぞく。妻が予約していた苗木だという。案内人は、次の山行区間へ進む前に雪崩情報を聞くよう勧めた。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "weather",
+              "text": "案内人の現場報告を聞く",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "set",
+                  "target": "flags.quest.q113.weather",
+                  "value": true
+                },
+                {
+                  "op": "jump",
+                  "script": "q113.scene.pass"
+                }
+              ]
+            },
+            {
+              "id": "letter",
+              "text": "本人の許可で娘の手紙を読む",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q113.scene.letter"
+                }
+              ]
+            },
+            {
+              "id": "wait",
+              "text": "山行を延期し、谷で苗を預かる",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q113.end.valley"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q113.scene.letter": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q113.node",
+          "value": "letter"
+        },
+        {
+          "op": "say",
+          "text": "「庭は売った。父さんの部屋は残した」オドは二通目の手紙を折った。「木を植えたら、終わると思ったんだ」"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "pass",
+              "text": "次の区間へ進む前に行先を相談する",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "set",
+                  "target": "flags.quest.q113.letter",
+                  "value": true
+                },
+                {
+                  "op": "jump",
+                  "script": "q113.scene.pass"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q113.scene.pass": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q113.node",
+          "value": "pass"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "flags.quest.q113.weather"
+            },
+            "right": true
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "旧道は雪崩の危険が高い。安全な迂回路なら娘の町へ行ける。"
+            }
+          ],
+          "else": [
+            {
+              "op": "say",
+              "text": "次区間の旧道は安全確認が済んでいない。進む前に案内人の報告を取り直した。"
+            }
+          ]
+        },
+        {
+          "op": "say",
+          "text": "旧庭へ苗を植えるには、新所有者の承諾が必要だ。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "daughter",
+              "text": "娘の家へ迂回し、一本だけ植える",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "flags.quest.q113.letter"
+                    },
+                    "right": true
+                  }
+                ]
+              },
+              "requirement": "先に関係者との確認が必要",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q113.end.daughter"
+                }
+              ]
+            },
+            {
+              "id": "owner",
+              "text": "新所有者へ受入れを問い合わせる",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q113.scene.owner"
+                }
+              ]
+            },
+            {
+              "id": "valley",
+              "text": "今季は谷へ預ける",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q113.end.valley"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q113.scene.owner": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q113.node",
+          "value": "owner"
+        },
+        {
+          "op": "say",
+          "text": "新しい家族は苗を引き取りたいと答えた。今は危険な道を越えず、雪解け後の運搬便に載せることで合意する。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "agree",
+              "text": "自分の庭へ戻すのでなく、新しい家族に託す",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q113.end.garden"
+                }
+              ]
+            },
+            {
+              "id": "valley",
+              "text": "受渡しを確約せず、谷に預ける",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q113.end.valley"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q113.end.valley": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q113.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "谷の苗床に箱を置いた。オドは道端の花の名を教えた。悲しみが済んだ、とは言わなかった。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q113",
+              "outcome": "valley"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q113.end.daughter": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q113.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "苗は一本だけ娘の家に植わった。空になった箱より、残してあった父の部屋をオドは長く見た。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q113",
+              "outcome": "daughter"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q113.end.garden": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q113.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "苗は雪解けの便に託された。オドは新しい家族へ水やりの手紙を書き、最後に娘の住所を添えた。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q113",
+              "outcome": "garden"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q113.visit": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q113.stage"
+            },
+            "right": "completed"
+          },
+          "then": [
+            {
+              "op": "switch",
+              "value": {
+                "ref": "quests.q113.outcome"
+              },
+              "cases": [
+                {
+                  "equals": "valley",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "谷の苗床に箱を置いた。オドは道端の花の名を教えた。悲しみが済んだ、とは言わなかった。"
+                    }
+                  ]
+                },
+                {
+                  "equals": "daughter",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "苗は一本だけ娘の家に植わった。空になった箱より、残してあった父の部屋をオドは長く見た。"
+                    }
+                  ]
+                },
+                {
+                  "equals": "garden",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "苗は雪解けの便に託された。オドは新しい家族へ水やりの手紙を書き、最後に娘の住所を添えた。"
+                    }
+                  ]
+                }
+              ],
+              "default": []
+            }
+          ],
+          "else": [
+            {
+              "op": "switch",
+              "value": {
+                "ref": "flags.quest.q113.node"
+              },
+              "cases": [
+                {
+                  "equals": "entry",
+                  "commands": [
+                    {
+                      "op": "jump",
+                      "script": "q113.scene.entry"
+                    }
+                  ]
+                },
+                {
+                  "equals": "letter",
+                  "commands": [
+                    {
+                      "op": "jump",
+                      "script": "q113.scene.letter"
+                    }
+                  ]
+                },
+                {
+                  "equals": "pass",
+                  "commands": [
+                    {
+                      "op": "jump",
+                      "script": "q113.scene.pass"
+                    }
+                  ]
+                },
+                {
+                  "equals": "owner",
+                  "commands": [
+                    {
+                      "op": "jump",
+                      "script": "q113.scene.owner"
+                    }
+                  ]
+                }
+              ],
+              "default": [
+                {
+                  "op": "jump",
+                  "script": "q113.scene.entry"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q113.snow.entry": {
+      "storyQuest": "q113",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q113",
+          "scene": "entry"
+        },
+        {
+          "op": "narrate",
+          "text": "長い箱を抱いたオドは、宿の窓から墓地へ続く坂を見ている。「雪が閉じる前に、こいつを連れて帰りたい」。箱の隙間から、白いものが一筋のぞいた。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "look",
+              "text": "箱の中を確かめる",
+              "storyAction": {
+                "quest": "q113",
+                "action": "entry_look"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q113",
+                  "action": "entry_look"
+                },
+                {
+                  "op": "jump",
+                  "script": "q113.snow.lobby"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q113.snow.lobby": {
+      "storyQuest": "q113",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q113",
+          "scene": "lobby"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q113.values.secondLetter"
+            },
+            "right": true
+          },
+          "then": [
+            {
+              "op": "narrate",
+              "text": "オドは娘の手紙を内ポケットに戻した。箱を膝に乗せ、宿の窓から峠を見ている。"
+            }
+          ],
+          "else": [
+            {
+              "op": "narrate",
+              "text": "白いのは土を探す生きた根だった。「あれが生きてるうちに頼んだ苗だ。庭を仕上げたら、わしも少しは」。オドは箱に濡れ布を戻した。"
+            }
+          ]
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "scout",
+              "text": "旧道を偵察する",
+              "storyAction": {
+                "quest": "q113",
+                "action": "lobby_scout"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q113",
+                  "action": "lobby_scout"
+                }
+              ]
+            },
+            {
+              "id": "post",
+              "text": "娘への伝言を頼みに行く",
+              "storyAction": {
+                "quest": "q113",
+                "action": "lobby_post"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q113",
+                  "action": "lobby_post"
+                }
+              ]
+            },
+            {
+              "id": "climb",
+              "text": "第一の区間を上る",
+              "storyAction": {
+                "quest": "q113",
+                "action": "lobby_climb"
+              },
+              "condition": {
+                "op": "or",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q113.values.weather"
+                    },
+                    "right": true
+                  },
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q113.values.secondLetter"
+                    },
+                    "right": true
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q113",
+                  "action": "lobby_climb"
+                }
+              ]
+            },
+            {
+              "id": "wait",
+              "text": "谷の苗床へ",
+              "storyAction": {
+                "quest": "q113",
+                "action": "lobby_wait"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q113",
+                  "action": "lobby_wait"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q113.snow.survey": {
+      "storyQuest": "q113",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q113",
+          "scene": "survey"
+        },
+        {
+          "op": "narrate",
+          "text": "案内人が測り竿の昨日の刻みを見せた。今朝はその上まで雪が積もり、旧道を覆う雪庇に割れ目が走っている。オドと苗木は宿で待っている。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "report",
+              "text": "通れる道を聞く",
+              "storyAction": {
+                "quest": "q113",
+                "action": "survey_report"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q113",
+                  "action": "survey_report"
+                },
+                {
+                  "op": "jump",
+                  "script": "q113.snow.surveyed"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "宿へ戻る",
+              "storyAction": {
+                "quest": "q113",
+                "action": "survey_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q113",
+                  "action": "survey_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q113.snow.surveyed": {
+      "storyQuest": "q113",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q113",
+          "scene": "surveyed"
+        },
+        {
+          "op": "narrate",
+          "text": "「旧道には入るな。娘さんの町へ下る南道は歩ける」。案内人は同じ報告を峠の道標にも掲げてあると言った。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "back",
+              "text": "宿へ戻る",
+              "storyAction": {
+                "quest": "q113",
+                "action": "surveyed_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q113",
+                  "action": "surveyed_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q113.snow.mail": {
+      "storyQuest": "q113",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q113",
+          "scene": "mail"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q113.values.letterAt"
+            },
+            "right": "postmaster"
+          },
+          "then": [
+            {
+              "op": "narrate",
+              "text": "オドが「苗は宿まで来た」と娘への伝言を頼むと、郵便係が二通目の手紙を出した。封には父親の名がある。"
+            }
+          ],
+          "else": [
+            {
+              "op": "if",
+              "condition": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q113.values.secondLetter"
+                },
+                "right": true
+              },
+              "then": [
+                {
+                  "op": "narrate",
+                  "text": "郵便係が次の便を仕分けている。二通目の手紙はオドが持っている。"
+                }
+              ],
+              "else": [
+                {
+                  "op": "if",
+                  "condition": {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q113.values.permission"
+                    },
+                    "right": true
+                  },
+                  "then": [
+                    {
+                      "op": "narrate",
+                      "text": "オドは持ち帰った紙をもう一度開いた。「さっきの続きを頼めるか」"
+                    }
+                  ],
+                  "else": [
+                    {
+                      "op": "narrate",
+                      "text": "封はまだ閉じている。オドが返事を決めるまで、手紙は本人が持つ。"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "receive",
+              "text": "オドに手紙を渡す",
+              "storyAction": {
+                "quest": "q113",
+                "action": "mail_receive"
+              },
+              "condition": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q113.values.letterAt"
+                },
+                "right": "postmaster"
+              },
+              "visibleWhen": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q113.values.letterAt"
+                },
+                "right": "postmaster"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q113",
+                  "action": "mail_receive"
+                },
+                {
+                  "op": "jump",
+                  "script": "q113.snow.mail"
+                }
+              ]
+            },
+            {
+              "id": "permission",
+              "text": "読んでよいか尋ねる",
+              "storyAction": {
+                "quest": "q113",
+                "action": "mail_permission"
+              },
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q113.values.letterAt"
+                    },
+                    "right": "odo"
+                  },
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "stories.q113.values.permission"
+                      },
+                      "right": true
+                    }
+                  }
+                ]
+              },
+              "visibleWhen": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q113.values.letterAt"
+                    },
+                    "right": "odo"
+                  },
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "stories.q113.values.permission"
+                      },
+                      "right": true
+                    }
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q113",
+                  "action": "mail_permission"
+                },
+                {
+                  "op": "jump",
+                  "script": "q113.snow.permitted"
+                }
+              ]
+            },
+            {
+              "id": "read",
+              "text": "一緒に手紙を読む",
+              "storyAction": {
+                "quest": "q113",
+                "action": "mail_read"
+              },
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q113.values.permission"
+                    },
+                    "right": true
+                  },
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "stories.q113.values.secondLetter"
+                      },
+                      "right": true
+                    }
+                  }
+                ]
+              },
+              "visibleWhen": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q113.values.permission"
+                    },
+                    "right": true
+                  },
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "stories.q113.values.secondLetter"
+                      },
+                      "right": true
+                    }
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q113",
+                  "action": "mail_read"
+                },
+                {
+                  "op": "jump",
+                  "script": "q113.snow.letterRead"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "宿へ戻る",
+              "storyAction": {
+                "quest": "q113",
+                "action": "mail_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q113",
+                  "action": "mail_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q113.snow.permitted": {
+      "storyQuest": "q113",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q113",
+          "scene": "permitted"
+        },
+        {
+          "op": "narrate",
+          "text": "オドが自分で封を切り、紙をこちらに向けた。「一緒に読んでくれ。何て返したらいいかも聞いてほしい」"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "read",
+              "text": "一緒に手紙を読む",
+              "storyAction": {
+                "quest": "q113",
+                "action": "permitted_read"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q113",
+                  "action": "permitted_read"
+                },
+                {
+                  "op": "jump",
+                  "script": "q113.snow.letterRead"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "宿へ戻る",
+              "storyAction": {
+                "quest": "q113",
+                "action": "permitted_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q113",
+                  "action": "permitted_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q113.snow.letterRead": {
+      "storyQuest": "q113",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q113",
+          "scene": "letterRead"
+        },
+        {
+          "op": "narrate",
+          "text": "「庭は売った。父さんの部屋は残した」。オドは二度目も声に出して読んだ。「苗を植えたら終わると思ったんだ」。娘の家なら、南道から帰れる。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "back",
+              "text": "宿へ戻る",
+              "storyAction": {
+                "quest": "q113",
+                "action": "letterRead_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q113",
+                  "action": "letterRead_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q113.snow.summit": {
+      "storyQuest": "q113",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q113",
+          "scene": "summit"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q113.values.weather"
+            },
+            "right": true
+          },
+          "then": [
+            {
+              "op": "narrate",
+              "text": "峠の道標に着いた。第一の区間はここまでだ。案内人の報告どおり、旧道の雪には長い割れ目がある。南道は娘の町へ、荷預所への枝道は谷へ下る。"
+            }
+          ],
+          "else": [
+            {
+              "op": "narrate",
+              "text": "峠の道標に着いた。第一の区間はここまでだ。次の道を選ぶ前に、道標に結んである案内人の現場報告を確かめられる。"
+            }
+          ]
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "report",
+              "text": "現場報告を読む",
+              "storyAction": {
+                "quest": "q113",
+                "action": "summit_report"
+              },
+              "condition": {
+                "op": "not",
+                "arg": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q113.values.weather"
+                  },
+                  "right": true
+                }
+              },
+              "visibleWhen": {
+                "op": "not",
+                "arg": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q113.values.weather"
+                  },
+                  "right": true
+                }
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q113",
+                  "action": "summit_report"
+                },
+                {
+                  "op": "jump",
+                  "script": "q113.snow.summit"
+                }
+              ]
+            },
+            {
+              "id": "daughter",
+              "text": "南道で娘の家へ",
+              "storyAction": {
+                "quest": "q113",
+                "action": "summit_daughter"
+              },
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q113.values.secondLetter"
+                    },
+                    "right": true
+                  },
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q113.values.weather"
+                    },
+                    "right": true
+                  },
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q113.values.stages"
+                    },
+                    "right": 1
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q113",
+                  "action": "summit_daughter"
+                }
+              ]
+            },
+            {
+              "id": "owner",
+              "text": "新所有者を訪ねる",
+              "storyAction": {
+                "quest": "q113",
+                "action": "summit_owner"
+              },
+              "condition": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q113.values.weather"
+                },
+                "right": true
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q113",
+                  "action": "summit_owner"
+                }
+              ]
+            },
+            {
+              "id": "valley",
+              "text": "谷の苗床へ",
+              "storyAction": {
+                "quest": "q113",
+                "action": "summit_valley"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q113",
+                  "action": "summit_valley"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "宿へ戻る",
+              "storyAction": {
+                "quest": "q113",
+                "action": "summit_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q113",
+                  "action": "summit_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q113.snow.request": {
+      "storyQuest": "q113",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q113",
+          "scene": "request"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q113.values.ownerConsent"
+            },
+            "right": true
+          },
+          "then": [
+            {
+              "op": "narrate",
+              "text": "新所有者が箱のために春の便を空けて待っている。送り出すかは、まだオドが決められる。"
+            }
+          ],
+          "else": [
+            {
+              "op": "narrate",
+              "text": "旧庭を買った家族の一人が、荷預所で春の農具を選んでいる。オドが箱の蓋を開くと、その人は根を包む布の前にしゃがんだ。"
+            }
+          ]
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "offer",
+              "text": "苗の受入れを頼む",
+              "storyAction": {
+                "quest": "q113",
+                "action": "request_offer"
+              },
+              "condition": {
+                "op": "not",
+                "arg": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q113.values.ownerConsent"
+                  },
+                  "right": true
+                }
+              },
+              "visibleWhen": {
+                "op": "not",
+                "arg": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q113.values.ownerConsent"
+                  },
+                  "right": true
+                }
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q113",
+                  "action": "request_offer"
+                },
+                {
+                  "op": "jump",
+                  "script": "q113.snow.answer"
+                }
+              ]
+            },
+            {
+              "id": "book",
+              "text": "春の便に託す",
+              "storyAction": {
+                "quest": "q113",
+                "action": "request_book"
+              },
+              "condition": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q113.values.ownerConsent"
+                },
+                "right": true
+              },
+              "visibleWhen": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q113.values.ownerConsent"
+                },
+                "right": true
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q113",
+                  "action": "request_book"
+                },
+                {
+                  "op": "jump",
+                  "script": "q113.snow.shipping"
+                }
+              ]
+            },
+            {
+              "id": "valley",
+              "text": "確約せず谷へ",
+              "storyAction": {
+                "quest": "q113",
+                "action": "request_valley"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q113",
+                  "action": "request_valley"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "宿へ戻る",
+              "storyAction": {
+                "quest": "q113",
+                "action": "request_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q113",
+                  "action": "request_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q113.snow.answer": {
+      "storyQuest": "q113",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q113",
+          "scene": "answer"
+        },
+        {
+          "op": "narrate",
+          "text": "「春になったら、うちの庭に植えます。雪が消えるまではここで根を守れますよ」。新所有者は箱に手を伸ばさず、オドの返事を待った。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "book",
+              "text": "春の便に託す",
+              "storyAction": {
+                "quest": "q113",
+                "action": "answer_book"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q113",
+                  "action": "answer_book"
+                },
+                {
+                  "op": "jump",
+                  "script": "q113.snow.shipping"
+                }
+              ]
+            },
+            {
+              "id": "valley",
+              "text": "確約せず谷へ",
+              "storyAction": {
+                "quest": "q113",
+                "action": "answer_valley"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q113",
+                  "action": "answer_valley"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "宿へ戻る",
+              "storyAction": {
+                "quest": "q113",
+                "action": "answer_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q113",
+                  "action": "answer_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q113.snow.shipping": {
+      "storyQuest": "q113",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q113",
+          "scene": "shipping"
+        },
+        {
+          "op": "narrate",
+          "text": "新所有者が苗の箱を受け取り、冬越しの棚に置いた。荷札には雪解け後の便と行き先の庭を書き、植え付けの日は空けてある。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "note",
+              "text": "水やりの手紙を添える",
+              "storyAction": {
+                "quest": "q113",
+                "action": "shipping_note"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q113",
+                  "action": "shipping_note"
+                },
+                {
+                  "op": "jump",
+                  "script": "q113.snow.end.garden"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q113.snow.nursery": {
+      "storyQuest": "q113",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q113",
+          "scene": "nursery"
+        },
+        {
+          "op": "narrate",
+          "text": "番人が垣の内側の土を手でほぐした。「春までここで根を張れる」。苗を下ろすまで、箱はオドの腕の中にある。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "entrust",
+              "text": "春まで苗を預ける",
+              "storyAction": {
+                "quest": "q113",
+                "action": "nursery_entrust"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q113",
+                  "action": "nursery_entrust"
+                },
+                {
+                  "op": "jump",
+                  "script": "q113.snow.end.valley"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "宿へ戻る",
+              "storyAction": {
+                "quest": "q113",
+                "action": "nursery_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q113",
+                  "action": "nursery_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q113.snow.atHome": {
+      "storyQuest": "q113",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q113",
+          "scene": "atHome"
+        },
+        {
+          "op": "narrate",
+          "text": "南道を下りきると、娘が小さな庭の木戸を開けた。「ここになら一本、植えられるよ」。二階の部屋には父が使っていた椅子が置いてある。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "plant",
+              "text": "娘と一本植える",
+              "storyAction": {
+                "quest": "q113",
+                "action": "atHome_plant"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q113",
+                  "action": "atHome_plant"
+                },
+                {
+                  "op": "jump",
+                  "script": "q113.snow.end.daughter"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q113.snow.end.valley": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q113.end.valley"
+        }
+      ]
+    },
+    "q113.snow.end.daughter": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q113.end.daughter"
+        }
+      ]
+    },
+    "q113.snow.end.garden": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q113.end.garden"
+        }
+      ]
+    },
+    "q113.snow.visit": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "flags.legacyStoryRoutes.q113"
+            },
+            "right": true
+          },
+          "then": [
+            {
+              "op": "jump",
+              "script": "q113.visit"
+            }
+          ],
+          "else": [
+            {
+              "op": "if",
+              "condition": {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q113.stage"
+                },
+                "right": "completed"
+              },
+              "then": [
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "quests.q113.outcome"
+                  },
+                  "cases": [
+                    {
+                      "equals": "valley",
+                      "commands": [
+                        {
+                          "op": "narrate",
+                          "text": "谷の苗床に箱を置いた。オドは道端の花の名を教えた。悲しみが済んだ、とは言わなかった。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "daughter",
+                      "commands": [
+                        {
+                          "op": "narrate",
+                          "text": "苗は一本だけ娘の家に植わった。空になった箱より、残してあった父の部屋をオドは長く見た。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "garden",
+                      "commands": [
+                        {
+                          "op": "narrate",
+                          "text": "苗は雪解けの便に託された。オドは新しい家族へ水やりの手紙を書き、最後に娘の住所を添えた。"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": []
+                }
+              ],
+              "else": [
+                {
+                  "op": "story.init",
+                  "quest": "q113"
+                },
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "stories.q113.scene"
+                  },
+                  "cases": [
+                    {
+                      "equals": "entry",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q113.snow.entry"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "lobby",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q113.snow.lobby"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "survey",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q113.snow.survey"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "surveyed",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q113.snow.surveyed"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "mail",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q113.snow.mail"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "permitted",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q113.snow.permitted"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "letterRead",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q113.snow.letterRead"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "summit",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q113.snow.summit"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "request",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q113.snow.request"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "answer",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q113.snow.answer"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "shipping",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q113.snow.shipping"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "nursery",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q113.snow.nursery"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "atHome",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q113.snow.atHome"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": [
+                    {
+                      "op": "jump",
+                      "script": "q113.snow.entry"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "story": {
+    "version": 1,
+    "modelVersion": "1.1",
+    "places": {
+      "inn": "峠下の宿",
+      "lookout": "旧道の見張り場",
+      "post": "麓の郵便所",
+      "pass": "峠の道標",
+      "freight": "雪解け便の荷預所",
+      "bed": "谷の苗床",
+      "home": "娘の家",
+      "transit": "移動中（現在地はワールド状態）"
+    },
+    "connections": [
+      [
+        "transit",
+        "inn"
+      ],
+      [
+        "transit",
+        "lookout"
+      ],
+      [
+        "transit",
+        "post"
+      ],
+      [
+        "transit",
+        "pass"
+      ],
+      [
+        "transit",
+        "freight"
+      ],
+      [
+        "transit",
+        "bed"
+      ],
+      [
+        "transit",
+        "home"
+      ]
+    ],
+    "registry": {
+      "partyAt": {
+        "type": "enum",
+        "initial": "inn",
+        "values": [
+          "inn",
+          "lookout",
+          "post",
+          "pass",
+          "freight",
+          "bed",
+          "home",
+          "transit"
+        ],
+        "meaning": "party の所在または保持者"
+      },
+      "odoAt": {
+        "type": "enum",
+        "initial": "inn",
+        "values": [
+          "inn",
+          "lookout",
+          "post",
+          "pass",
+          "freight",
+          "bed",
+          "home",
+          "transit"
+        ],
+        "meaning": "odo の所在または保持者"
+      },
+      "guideAt": {
+        "type": "enum",
+        "initial": "lookout",
+        "values": [
+          "inn",
+          "lookout",
+          "post",
+          "pass",
+          "freight",
+          "bed",
+          "home",
+          "transit"
+        ],
+        "meaning": "guide の所在または保持者"
+      },
+      "postmasterAt": {
+        "type": "enum",
+        "initial": "post",
+        "values": [
+          "inn",
+          "lookout",
+          "post",
+          "pass",
+          "freight",
+          "bed",
+          "home",
+          "transit"
+        ],
+        "meaning": "postmaster の所在または保持者"
+      },
+      "ownerAt": {
+        "type": "enum",
+        "initial": "freight",
+        "values": [
+          "inn",
+          "lookout",
+          "post",
+          "pass",
+          "freight",
+          "bed",
+          "home",
+          "transit"
+        ],
+        "meaning": "owner の所在または保持者"
+      },
+      "keeperAt": {
+        "type": "enum",
+        "initial": "bed",
+        "values": [
+          "inn",
+          "lookout",
+          "post",
+          "pass",
+          "freight",
+          "bed",
+          "home",
+          "transit"
+        ],
+        "meaning": "keeper の所在または保持者"
+      },
+      "daughterAt": {
+        "type": "enum",
+        "initial": "home",
+        "values": [
+          "inn",
+          "lookout",
+          "post",
+          "pass",
+          "freight",
+          "bed",
+          "home",
+          "transit"
+        ],
+        "meaning": "daughter の所在または保持者"
+      },
+      "boxAt": {
+        "type": "enum",
+        "initial": "odo",
+        "values": [
+          "inn",
+          "lookout",
+          "post",
+          "pass",
+          "freight",
+          "bed",
+          "home",
+          "transit",
+          "party",
+          "odo",
+          "guide",
+          "postmaster",
+          "owner",
+          "keeper",
+          "daughter",
+          "sapling",
+          "letter"
+        ],
+        "meaning": "box の所在または保持者"
+      },
+      "saplingAt": {
+        "type": "enum",
+        "initial": "box",
+        "values": [
+          "inn",
+          "lookout",
+          "post",
+          "pass",
+          "freight",
+          "bed",
+          "home",
+          "transit",
+          "party",
+          "odo",
+          "guide",
+          "postmaster",
+          "owner",
+          "keeper",
+          "daughter",
+          "box",
+          "letter"
+        ],
+        "meaning": "sapling の所在または保持者"
+      },
+      "letterAt": {
+        "type": "enum",
+        "initial": "postmaster",
+        "values": [
+          "inn",
+          "lookout",
+          "post",
+          "pass",
+          "freight",
+          "bed",
+          "home",
+          "transit",
+          "party",
+          "odo",
+          "guide",
+          "postmaster",
+          "owner",
+          "keeper",
+          "daughter",
+          "box",
+          "sapling"
+        ],
+        "meaning": "letter の所在または保持者"
+      },
+      "roots": {
+        "type": "boolean",
+        "initial": false,
+        "meaning": "roots"
+      },
+      "permission": {
+        "type": "boolean",
+        "initial": false,
+        "meaning": "permission"
+      },
+      "secondLetter": {
+        "type": "boolean",
+        "initial": false,
+        "meaning": "secondLetter"
+      },
+      "weather": {
+        "type": "boolean",
+        "initial": false,
+        "meaning": "weather"
+      },
+      "ownerConsent": {
+        "type": "boolean",
+        "initial": false,
+        "meaning": "ownerConsent"
+      },
+      "booked": {
+        "type": "boolean",
+        "initial": false,
+        "meaning": "booked"
+      },
+      "stages": {
+        "type": "integer",
+        "initial": 0,
+        "min": 0,
+        "max": 2,
+        "meaning": "今の山行で到着済みの区間。宿へ引き返すと0に戻る"
+      },
+      "destination": {
+        "type": "enum",
+        "initial": "undecided",
+        "values": [
+          "undecided",
+          "old_garden",
+          "daughter",
+          "valley"
+        ],
+        "meaning": "苗の引受先"
+      }
+    },
+    "entities": {
+      "party": {
+        "holder": "partyAt",
+        "kind": "group"
+      },
+      "odo": {
+        "holder": "odoAt",
+        "kind": "person",
+        "character": "e2_q113_odo"
+      },
+      "guide": {
+        "holder": "guideAt",
+        "kind": "person",
+        "character": "e2_q113_guide"
+      },
+      "postmaster": {
+        "holder": "postmasterAt",
+        "kind": "person",
+        "character": "e2_q113_postmaster"
+      },
+      "owner": {
+        "holder": "ownerAt",
+        "kind": "person",
+        "character": "e2_q113_owner"
+      },
+      "keeper": {
+        "holder": "keeperAt",
+        "kind": "person",
+        "character": "e2_q113_keeper"
+      },
+      "daughter": {
+        "holder": "daughterAt",
+        "kind": "person",
+        "character": "e2_q113_daughter"
+      },
+      "box": {
+        "holder": "boxAt",
+        "kind": "item"
+      },
+      "sapling": {
+        "holder": "saplingAt",
+        "kind": "item"
+      },
+      "letter": {
+        "holder": "letterAt",
+        "kind": "item"
+      }
+    },
+    "propositions": {},
+    "initialKnowledge": {},
+    "invariants": [
+      {
+        "id": "privateLetter",
+        "condition": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "arg": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q113.values.secondLetter"
+                },
+                "right": true
+              }
+            },
+            {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q113.values.permission"
+                  },
+                  "right": true
+                },
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q113.values.letterAt"
+                  },
+                  "right": "odo"
+                }
+              ]
+            }
+          ]
+        },
+        "message": "オドが手紙を受け取り、読むことを許してから内容を共有する。"
+      },
+      {
+        "id": "secondLeg",
+        "condition": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "arg": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q113.values.stages"
+                },
+                "right": 2
+              }
+            },
+            {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q113.values.secondLetter"
+                  },
+                  "right": true
+                },
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q113.values.weather"
+                  },
+                  "right": true
+                },
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q113.values.destination"
+                  },
+                  "right": "daughter"
+                }
+              ]
+            }
+          ]
+        },
+        "message": "現場報告と手紙を確認し、南道で娘の町に着くと第二区間が完了する。"
+      },
+      {
+        "id": "springShipment",
+        "condition": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "arg": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q113.values.booked"
+                },
+                "right": true
+              }
+            },
+            {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q113.values.ownerConsent"
+                  },
+                  "right": true
+                },
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q113.values.boxAt"
+                  },
+                  "right": "owner"
+                },
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q113.values.destination"
+                  },
+                  "right": "old_garden"
+                }
+              ]
+            }
+          ]
+        },
+        "message": "新所有者が承諾し、実際に箱を受け取ったときに雪解け便へ託す。"
+      }
+    ],
+    "scenes": {
+      "entry": {
+        "title": "峠下の宿",
+        "place": "inn",
+        "cast": [
+          {
+            "entity": "odo",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q113.values.odoAt"
+              },
+              "right": "inn"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "lobby": {
+        "title": "峠下の宿",
+        "place": "inn",
+        "cast": [
+          {
+            "entity": "odo",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q113.values.odoAt"
+              },
+              "right": "inn"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "survey": {
+        "title": "旧道の見張り場",
+        "place": "lookout",
+        "cast": [
+          {
+            "entity": "guide",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q113.values.guideAt"
+              },
+              "right": "lookout"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "surveyed": {
+        "title": "旧道の見張り場",
+        "place": "lookout",
+        "cast": [
+          {
+            "entity": "guide",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q113.values.guideAt"
+              },
+              "right": "lookout"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "mail": {
+        "title": "麓の郵便所",
+        "place": "post",
+        "cast": [
+          {
+            "entity": "odo",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q113.values.odoAt"
+              },
+              "right": "post"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "postmaster",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q113.values.postmasterAt"
+              },
+              "right": "post"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      },
+      "permitted": {
+        "title": "麓の郵便所",
+        "place": "post",
+        "cast": [
+          {
+            "entity": "odo",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q113.values.odoAt"
+              },
+              "right": "post"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "postmaster",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q113.values.postmasterAt"
+              },
+              "right": "post"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      },
+      "letterRead": {
+        "title": "麓の郵便所",
+        "place": "post",
+        "cast": [
+          {
+            "entity": "odo",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q113.values.odoAt"
+              },
+              "right": "post"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "postmaster",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q113.values.postmasterAt"
+              },
+              "right": "post"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      },
+      "summit": {
+        "title": "峠の道標",
+        "place": "pass",
+        "cast": [
+          {
+            "entity": "odo",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q113.values.odoAt"
+              },
+              "right": "pass"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "request": {
+        "title": "雪解け便の荷預所",
+        "place": "freight",
+        "cast": [
+          {
+            "entity": "odo",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q113.values.odoAt"
+              },
+              "right": "freight"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "owner",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q113.values.ownerAt"
+              },
+              "right": "freight"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      },
+      "answer": {
+        "title": "雪解け便の荷預所",
+        "place": "freight",
+        "cast": [
+          {
+            "entity": "odo",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q113.values.odoAt"
+              },
+              "right": "freight"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "owner",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q113.values.ownerAt"
+              },
+              "right": "freight"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      },
+      "shipping": {
+        "title": "雪解け便の荷預所",
+        "place": "freight",
+        "cast": [
+          {
+            "entity": "odo",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q113.values.odoAt"
+              },
+              "right": "freight"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "owner",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q113.values.ownerAt"
+              },
+              "right": "freight"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      },
+      "nursery": {
+        "title": "谷の苗床",
+        "place": "bed",
+        "cast": [
+          {
+            "entity": "odo",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q113.values.odoAt"
+              },
+              "right": "bed"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "keeper",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q113.values.keeperAt"
+              },
+              "right": "bed"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      },
+      "atHome": {
+        "title": "娘の家",
+        "place": "home",
+        "cast": [
+          {
+            "entity": "odo",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q113.values.odoAt"
+              },
+              "right": "home"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "daughter",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q113.values.daughterAt"
+              },
+              "right": "home"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      }
+    },
+    "actions": {
+      "entry_look": {
+        "from": [
+          "entry"
+        ],
+        "to": "lobby",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "roots",
+            "value": true
+          }
+        ],
+        "once": true
+      },
+      "lobby_scout": {
+        "from": [
+          "lobby"
+        ],
+        "to": "survey",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "lookout"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "lookout",
+          "companions": []
+        },
+        "depart": []
+      },
+      "lobby_post": {
+        "from": [
+          "lobby"
+        ],
+        "to": "mail",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "odo"
+            ],
+            "path": [
+              "transit",
+              "post"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "post",
+          "companions": [
+            "odo"
+          ]
+        },
+        "depart": []
+      },
+      "lobby_climb": {
+        "from": [
+          "lobby"
+        ],
+        "to": "summit",
+        "requires": {
+          "op": "or",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q113.values.weather"
+              },
+              "right": true
+            },
+            {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q113.values.secondLetter"
+              },
+              "right": true
+            }
+          ]
+        },
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "odo"
+            ],
+            "path": [
+              "transit",
+              "pass"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          },
+          {
+            "op": "set",
+            "key": "stages",
+            "value": 1
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "pass",
+          "companions": [
+            "odo"
+          ]
+        },
+        "depart": []
+      },
+      "lobby_wait": {
+        "from": [
+          "lobby"
+        ],
+        "to": "nursery",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "odo"
+            ],
+            "path": [
+              "transit",
+              "bed"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "bed",
+          "companions": [
+            "odo"
+          ]
+        },
+        "depart": []
+      },
+      "survey_report": {
+        "from": [
+          "survey"
+        ],
+        "to": "surveyed",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "weather",
+            "value": true
+          }
+        ],
+        "once": false
+      },
+      "survey_back": {
+        "from": [
+          "survey"
+        ],
+        "to": "lobby",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "inn"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "inn",
+          "companions": []
+        },
+        "depart": []
+      },
+      "surveyed_back": {
+        "from": [
+          "surveyed"
+        ],
+        "to": "lobby",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "inn"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "inn",
+          "companions": []
+        },
+        "depart": []
+      },
+      "mail_receive": {
+        "from": [
+          "mail"
+        ],
+        "to": "mail",
+        "requires": {
+          "op": "eq",
+          "left": {
+            "ref": "stories.q113.values.letterAt"
+          },
+          "right": "postmaster"
+        },
+        "effects": [
+          {
+            "op": "transfer",
+            "entity": "letter",
+            "from": "postmaster",
+            "to": "odo"
+          }
+        ],
+        "once": true
+      },
+      "mail_permission": {
+        "from": [
+          "mail"
+        ],
+        "to": "permitted",
+        "requires": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q113.values.letterAt"
+              },
+              "right": "odo"
+            },
+            {
+              "op": "not",
+              "arg": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q113.values.permission"
+                },
+                "right": true
+              }
+            }
+          ]
+        },
+        "effects": [
+          {
+            "op": "set",
+            "key": "permission",
+            "value": true
+          }
+        ],
+        "once": true
+      },
+      "mail_read": {
+        "from": [
+          "mail"
+        ],
+        "to": "letterRead",
+        "requires": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q113.values.permission"
+              },
+              "right": true
+            },
+            {
+              "op": "not",
+              "arg": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q113.values.secondLetter"
+                },
+                "right": true
+              }
+            }
+          ]
+        },
+        "effects": [
+          {
+            "op": "set",
+            "key": "secondLetter",
+            "value": true
+          }
+        ],
+        "once": true
+      },
+      "mail_back": {
+        "from": [
+          "mail"
+        ],
+        "to": "lobby",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "odo"
+            ],
+            "path": [
+              "transit",
+              "inn"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          },
+          {
+            "op": "set",
+            "key": "stages",
+            "value": 0
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "inn",
+          "companions": [
+            "odo"
+          ]
+        },
+        "depart": []
+      },
+      "permitted_read": {
+        "from": [
+          "permitted"
+        ],
+        "to": "letterRead",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "secondLetter",
+            "value": true
+          }
+        ],
+        "once": true
+      },
+      "permitted_back": {
+        "from": [
+          "permitted"
+        ],
+        "to": "lobby",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "odo"
+            ],
+            "path": [
+              "transit",
+              "inn"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          },
+          {
+            "op": "set",
+            "key": "stages",
+            "value": 0
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "inn",
+          "companions": [
+            "odo"
+          ]
+        },
+        "depart": []
+      },
+      "letterRead_back": {
+        "from": [
+          "letterRead"
+        ],
+        "to": "lobby",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "odo"
+            ],
+            "path": [
+              "transit",
+              "inn"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          },
+          {
+            "op": "set",
+            "key": "stages",
+            "value": 0
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "inn",
+          "companions": [
+            "odo"
+          ]
+        },
+        "depart": []
+      },
+      "summit_report": {
+        "from": [
+          "summit"
+        ],
+        "to": "summit",
+        "requires": {
+          "op": "not",
+          "arg": {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q113.values.weather"
+            },
+            "right": true
+          }
+        },
+        "effects": [
+          {
+            "op": "set",
+            "key": "weather",
+            "value": true
+          }
+        ],
+        "once": true
+      },
+      "summit_daughter": {
+        "from": [
+          "summit"
+        ],
+        "to": "atHome",
+        "requires": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q113.values.secondLetter"
+              },
+              "right": true
+            },
+            {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q113.values.weather"
+              },
+              "right": true
+            },
+            {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q113.values.stages"
+              },
+              "right": 1
+            }
+          ]
+        },
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "odo"
+            ],
+            "path": [
+              "transit",
+              "home"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          },
+          {
+            "op": "set",
+            "key": "stages",
+            "value": 2
+          }
+        ],
+        "once": true,
+        "journey": {
+          "to": "home",
+          "companions": [
+            "odo"
+          ]
+        },
+        "depart": [
+          {
+            "op": "set",
+            "key": "destination",
+            "value": "daughter"
+          }
+        ]
+      },
+      "summit_owner": {
+        "from": [
+          "summit"
+        ],
+        "to": "request",
+        "requires": {
+          "op": "eq",
+          "left": {
+            "ref": "stories.q113.values.weather"
+          },
+          "right": true
+        },
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "odo"
+            ],
+            "path": [
+              "transit",
+              "freight"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "freight",
+          "companions": [
+            "odo"
+          ]
+        },
+        "depart": []
+      },
+      "summit_valley": {
+        "from": [
+          "summit"
+        ],
+        "to": "nursery",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "odo"
+            ],
+            "path": [
+              "transit",
+              "bed"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "bed",
+          "companions": [
+            "odo"
+          ]
+        },
+        "depart": []
+      },
+      "summit_back": {
+        "from": [
+          "summit"
+        ],
+        "to": "lobby",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "odo"
+            ],
+            "path": [
+              "transit",
+              "inn"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          },
+          {
+            "op": "set",
+            "key": "stages",
+            "value": 0
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "inn",
+          "companions": [
+            "odo"
+          ]
+        },
+        "depart": []
+      },
+      "request_offer": {
+        "from": [
+          "request"
+        ],
+        "to": "answer",
+        "requires": {
+          "op": "not",
+          "arg": {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q113.values.ownerConsent"
+            },
+            "right": true
+          }
+        },
+        "effects": [
+          {
+            "op": "set",
+            "key": "ownerConsent",
+            "value": true
+          }
+        ],
+        "once": true
+      },
+      "request_book": {
+        "from": [
+          "request"
+        ],
+        "to": "shipping",
+        "requires": {
+          "op": "eq",
+          "left": {
+            "ref": "stories.q113.values.ownerConsent"
+          },
+          "right": true
+        },
+        "effects": [
+          {
+            "op": "transfer",
+            "entity": "box",
+            "from": "odo",
+            "to": "owner"
+          },
+          {
+            "op": "set",
+            "key": "destination",
+            "value": "old_garden"
+          },
+          {
+            "op": "set",
+            "key": "booked",
+            "value": true
+          }
+        ],
+        "once": true
+      },
+      "request_valley": {
+        "from": [
+          "request"
+        ],
+        "to": "nursery",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "odo"
+            ],
+            "path": [
+              "transit",
+              "bed"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "bed",
+          "companions": [
+            "odo"
+          ]
+        },
+        "depart": []
+      },
+      "request_back": {
+        "from": [
+          "request"
+        ],
+        "to": "lobby",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "odo"
+            ],
+            "path": [
+              "transit",
+              "inn"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          },
+          {
+            "op": "set",
+            "key": "stages",
+            "value": 0
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "inn",
+          "companions": [
+            "odo"
+          ]
+        },
+        "depart": []
+      },
+      "answer_book": {
+        "from": [
+          "answer"
+        ],
+        "to": "shipping",
+        "requires": true,
+        "effects": [
+          {
+            "op": "transfer",
+            "entity": "box",
+            "from": "odo",
+            "to": "owner"
+          },
+          {
+            "op": "set",
+            "key": "booked",
+            "value": true
+          },
+          {
+            "op": "set",
+            "key": "destination",
+            "value": "old_garden"
+          }
+        ],
+        "once": true
+      },
+      "answer_valley": {
+        "from": [
+          "answer"
+        ],
+        "to": "nursery",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "odo"
+            ],
+            "path": [
+              "transit",
+              "bed"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "bed",
+          "companions": [
+            "odo"
+          ]
+        },
+        "depart": []
+      },
+      "answer_back": {
+        "from": [
+          "answer"
+        ],
+        "to": "lobby",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "odo"
+            ],
+            "path": [
+              "transit",
+              "inn"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          },
+          {
+            "op": "set",
+            "key": "stages",
+            "value": 0
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "inn",
+          "companions": [
+            "odo"
+          ]
+        },
+        "depart": []
+      },
+      "shipping_note": {
+        "from": [
+          "shipping"
+        ],
+        "ending": "garden",
+        "requires": true,
+        "effects": [],
+        "once": true
+      },
+      "nursery_entrust": {
+        "from": [
+          "nursery"
+        ],
+        "ending": "valley",
+        "requires": true,
+        "effects": [
+          {
+            "op": "transfer",
+            "entity": "sapling",
+            "from": "box",
+            "to": "bed"
+          },
+          {
+            "op": "set",
+            "key": "destination",
+            "value": "valley"
+          }
+        ],
+        "once": true
+      },
+      "nursery_back": {
+        "from": [
+          "nursery"
+        ],
+        "to": "lobby",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "odo"
+            ],
+            "path": [
+              "transit",
+              "inn"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          },
+          {
+            "op": "set",
+            "key": "stages",
+            "value": 0
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "inn",
+          "companions": [
+            "odo"
+          ]
+        },
+        "depart": []
+      },
+      "atHome_plant": {
+        "from": [
+          "atHome"
+        ],
+        "ending": "daughter",
+        "requires": true,
+        "effects": [
+          {
+            "op": "transfer",
+            "entity": "sapling",
+            "from": "box",
+            "to": "home"
+          }
+        ],
+        "once": true
+      }
+    },
+    "endings": {
+      "valley": {
+        "op": "and",
+        "args": [
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q113.values.destination"
+            },
+            "right": "valley"
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q113.values.saplingAt"
+            },
+            "right": "bed"
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q113.values.odoAt"
+            },
+            "right": "bed"
+          }
+        ]
+      },
+      "daughter": {
+        "op": "and",
+        "args": [
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q113.values.stages"
+            },
+            "right": 2
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q113.values.saplingAt"
+            },
+            "right": "home"
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q113.values.odoAt"
+            },
+            "right": "home"
+          }
+        ]
+      },
+      "garden": {
+        "op": "and",
+        "args": [
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q113.values.booked"
+            },
+            "right": true
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q113.values.saplingAt"
+            },
+            "right": "box"
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q113.values.odoAt"
+            },
+            "right": "freight"
+          }
+        ]
+      }
+    },
+    "worldPlaces": {
+      "inn": {
+        "kind": "town",
+        "location": "e2_q113_inn"
+      },
+      "lookout": {
+        "kind": "town",
+        "location": "e2_q113_lookout"
+      },
+      "post": {
+        "kind": "town",
+        "location": "e2_q113_post"
+      },
+      "pass": {
+        "kind": "town",
+        "location": "e2_q113_pass"
+      },
+      "freight": {
+        "kind": "town",
+        "location": "e2_q113_freight"
+      },
+      "bed": {
+        "kind": "town",
+        "location": "e2_q113_bed"
+      },
+      "home": {
+        "kind": "town",
+        "location": "e2_q113_home"
+      }
+    },
+    "revision": 1
+  }
+}
