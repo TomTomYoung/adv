@@ -83,7 +83,7 @@ export function renderCharacter(view,parent,m){
 }
 export function renderParty(view,parent,m){
   if(view.frontlineFormationOpen){renderFrontlineFormation(view,parent,m);return;}
-  if(view.formationOpen){renderFormation(view,parent,m);return;}
+  if(view.formationOpen&&m.formation){renderFormation(view,parent,m);return;}
   const section=make('section','panel-content party-board');section.setAttribute('aria-label','隊の状態');
   if(m.scouting?.recon)section.append(make('p','requirement',`${m.scouting.recon.name}は偵察中。あと${m.scouting.recon.remaining}歩で合流します。`));
   view.partySelection??={};view.partyPages??={};

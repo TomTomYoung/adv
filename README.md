@@ -64,7 +64,7 @@ q001〜q010とq201〜q210はシナリオモデル v1.1 で作成しています�
 
 ## 戦闘方式
 
-初期設定はClassicです。「記録 → 戦闘方式」からGrid（位置・射程）とFrontline（前中後衛）も選べ、次の戦闘から反映されます。前進、戦闘不能者の退避、陣地の縮小・拡大、排除とノックバックはFrontlineの規則です。[Grid](doc/battle/GRID_BATTLE.md)／[Frontlineとバトルテスター](doc/battle/FRONTLINE_BATTLE.md)。技能・敵編成・消耗の実戦調整は継続します。
+既定はClassicです。「記録 → 戦闘方式」で自動・従来式・Frontline（前中後衛）を選べます。Grid（位置・射程）は凍結中です。[現行の戦闘進行と割り込み](doc/battle/BATTLE_SYSTEM.md) ／ [前中後衛とバトルテスター](doc/battle/FRONTLINE_BATTLE.md) ／ [Gridの保存互換と復帰手順](doc/battle/GRID_BATTLE.md)
 
 ## 内容
 

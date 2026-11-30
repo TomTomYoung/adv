@@ -2,7 +2,7 @@ import {enableOil} from '../src/core/expedition-oil.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
-import {data,newGame,drain,inspect,walk,goTownLocation} from './helpers.mjs';
+import {gridTestData as data,newGridTestGame as newGame,drain,inspect,walk,goTownLocation} from './helpers.mjs';
 import {validateSave} from '../src/core/save.js';
 import {reinforcementDefinitionErrors,joinReinforcements} from '../src/core/battle-reinforcements.js';
 import {activeActor,battleSkillPlan,applySkill} from '../src/core/battle.js';

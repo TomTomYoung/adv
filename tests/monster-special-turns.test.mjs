@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {data, drain} from './helpers.mjs';
+import {gridTestData as data, drain} from './helpers.mjs';
 import {GameEngine} from '../src/core/engine.js';
 import {applyGuard, applyStun, clearGuard} from '../src/core/battle-turns.js';
 import {applyStatus, statusLevel} from '../src/core/status-effects.js';

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {data,newGame,drain,goTownLocation} from './helpers.mjs';
+import {gridTestData as data,newGridTestGame as newGame,drain,goTownLocation} from './helpers.mjs';
 import {GameEngine} from '../src/core/engine.js';
 import {skillPurchasePlan} from '../src/core/expedition.js';
 import {activeActor,battleSkillPlan,applySkill} from '../src/core/battle.js';
