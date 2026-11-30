@@ -26,7 +26,7 @@ try{
       applyTheme(THEME_DEFAULT);const data=await loadContent(),g=new GameEngine(data,29);while(g.state.waiting?.type==='text')g.dispatch({type:'advance'});
       g.changeJob('ada','mage');g.award(0,data.system.xpBase*9*10);g.state.members=['ada'];g.state.partyFormation=nextFormation(g.state.members,g.state.partyFormation);
       for(const id of data.encounters.wild_pair_10.enemies){data.enemies[id].ai=[{priority:1,skill:'guard',target:'self'}];data.enemies[id].stats.agi=0;}
-      g.teleport('region_2_f1',1,1);g.startBattle('wild_pair_10',{win:[],lose:[],escape:[]});
+      g.teleport('region_2_f1',1,1);g.startBattle('wild_pair_10',{win:[],lose:[],escape:[]},{naturalPreemptive:false});
       for(const id of ['paralysis','blindness','spell_seal','skill_seal','item_seal','confusion'])applyStatus(data,g.state,g.state.actors.ada,id);
       data.statuses.paralysis.actionFailureChance=1;g.random=()=>.99;
       const root=document.querySelector('#app');root.dataset.view=mode==='scene'?'scene':'normal';
@@ -64,7 +64,7 @@ try{
     assert.match(await page.locator('.battle-commands').innerText(),/狂暴化で敵に通常攻撃/);
     await page.getByRole('button',{name:'行動を進める',exact:true}).click();
     assert.match(await page.locator('.battle-log').innerText(),/狂暴化して襲いかかった/);
-    assert.match(await page.locator('.battle-log').innerText(),/クリティカル/);
+    assert.match(await page.locator('.battle-log').innerText(),/会心の一撃/);
     const afterBerserk=await page.evaluate(()=>{const saved=g.save();g.load(saved);return {same:g.save()===saved,mp:g.state.actors.ada.mp,uses:g.state.actors.ada.skillProgress.attack.uses};});
     assert.equal(afterBerserk.same,true);assert.equal(afterBerserk.mp,beforeBerserk.mp);assert.equal(afterBerserk.uses,beforeBerserk.uses+1);
     await page.screenshot({path:path.join(output,`${mode}-${width}-berserk.png`)});
