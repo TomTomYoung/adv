@@ -72,7 +72,7 @@ export async function captureBattleMix(browser,base,output,name,{checkSelection=
   engine.state.members=[actor];
   engine.state.partyFormation=nextFormation(engine.state.members,engine.state.partyFormation);
   engine.dispatch({type:'travel',dungeon:'kagaribi'});
-  engine.startBattle('roaming_1',{win:[],lose:[],escape:[]},{battleMode:'classic'});
+  engine.startBattle('roaming_1',{win:[],lose:[],escape:[]},{battleMode:'classic',naturalPreemptive:false});
   const page=await browser.newPage({viewport:{width:1100,height:850}});
   page.setDefaultTimeout(150000);
   try{
