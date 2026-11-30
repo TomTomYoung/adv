@@ -15,7 +15,7 @@ const moth='kagaribi_ember_moth', soot='kagaribi_soot_moth';
 const oilBeetle = 'kagaribi_oil_beetle';
 const hit={type:'damage',element:'fire',amount:1};
 function game(roster,mode='classic',setup=()=>{}) {
-  const database={...data,enemies:structuredClone(data.enemies),encounters:{...data.encounters,habit_test:{id:'habit_test',enemies:roster,text:'灯蛾が現れた。',escape:true}}};
+  const database={...data,system:{...data.system,criticalRate:0},enemies:structuredClone(data.enemies),encounters:{...data.encounters,habit_test:{id:'habit_test',enemies:roster,text:'灯蛾が現れた。',escape:true}}};
   const g=new GameEngine(database,75);
   drain(g);
   g.state.actors.nio.hp=0;

@@ -20,7 +20,7 @@ function start(mode,level=9,group='oil_globe_firebrand',legacy=false){
   const map=g.data.maps[g.data.dungeons[SHIFTING_DUNGEON].maps[level-1]];
   g.teleport(map.id,map.entrance.x,map.entrance.y,map.entrance.facing);
   const encounter=legacy ? map.id+'_lv'+level+'_'+group : map.encounterPool.find(row=>row.encounter.endsWith('_'+group)).encounter;
-  g.startBattle(encounter,{win:[],escape:[],lose:[]},{battleMode:mode,manualTurns:true});
+  g.startBattle(encounter,{win:[],escape:[],lose:[]},{battleMode:mode,manualTurns:true,naturalPreemptive:false});
   g.random=()=>.49;return g;
 }
 const unit=(g,key)=>g.state.battle.enemies.find(u=>u.classSkill?.endsWith('_'+key));

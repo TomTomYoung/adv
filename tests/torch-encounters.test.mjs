@@ -23,7 +23,7 @@ test('darkness has a separate chance and a 100 percent kuragari pool, with exact
     const g=make(null,0);let calls=0;g.random=()=>{calls++;return calls===1?roll:0.999999;};
     processFieldEvents(g);assert.equal(calls,0);assert.equal(g.state.battle,null);step(g);
     assert.equal(g.state.battle?.encounter??null,roll<0.22?'kuragari_hunt':null);
-    assert.equal(calls,roll<0.22?2:1);
+    assert.equal(calls,roll<0.22?3:1); // Encounter, pool, then initiative.
   }
 });
 test('only successful cadence steps roll; turning, collision, extinguishing and save/load do not',()=>{

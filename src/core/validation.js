@@ -147,6 +147,10 @@ export function validateContent(data){
   if(data.game.schemaVersion!==1)fail('game','schemaVersion未対応');
   reference(data.scripts,data.game.startScript,'game.startScript');
   for(const id of data.game.initial.members)reference(data.actors,id,'initial.members');
+  for(const [key,max] of [['criticalRate',1],['preemptiveRate',0.5]]){
+    const rate=data.system[key];
+    if(!Number.isFinite(rate)||rate<0||rate>max)fail('system.'+key,'確率が範囲外です');
+  }
   if(data.game.initial.members.length>data.system.maxParty)fail('initial.members','人数超過');
   for(const [id,s] of Object.entries(data.scripts))commands(s.commands,`scripts.${id}`);
   for(const {id,at} of checkpointCommits)if(!checkpointBegins.has(id))fail(at,'確定するイベントチェックポイントの開始命令がありません');

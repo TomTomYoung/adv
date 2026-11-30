@@ -48,8 +48,9 @@ export class EffectsRenderer {
     const parts=strikePieces(track.pattern,track.color);let remaining=parts.length;
     for(const part of parts){const e=document.createElement('div');e.className='fx-strike-piece';e.style.clipPath=part.shape;e.style.background=part.color;g.element.append(e);this.animate(e,part.frames,duration,()=>{if(--remaining===0)g.clean();});}
   }
-  damage(target,mode){
-    const tags=[target.missed?'回避':target.guarded?'防御':target.critical?'会心':target.weak?'弱点':target.resisted?'軽減':'',...(target.statusAdded??[]),...(target.statusRemoved??[]).map(s=>`${s}解除`)].filter(Boolean);
+  damage(target,mode,source){
+    const criticalLabel=source?.key?.startsWith('enemy:')?'痛恨':'会心';
+    const tags=[target.missed?'回避':target.guarded?'防御':target.weak?'弱点':target.resisted?'軽減':'',target.critical?criticalLabel:'',...(target.statusAdded??[]),...(target.statusRemoved??[]).map(s=>`${s}解除`)].filter(Boolean);
     if(!(target.damage>0||target.healing>0||tags.length)||mode==='off')return;
     const a=this.anchor(target),width=100,height=32;
     // Keep numbers inside the viewport, including the top-row portraits on phones.
@@ -115,7 +116,7 @@ export class EffectsRenderer {
           if(event.path&&this.design.paths[event.path])playPath(this,this.design.paths[event.path],target,source,mode);
           if(event.phase==='defeat')this.hide(this.anchor(target).element);
           for(const id of event.effects){const effect=model.effects[id];if(effect&&!target.missed)this.play(effect,target,model.effectAssets,mode,source);}
-          if(!event.phase||event.phase==='impact')this.damage(target,mode);
+          if(!event.phase||event.phase==='impact')this.damage(target,mode,event.source);
         }
       };
       const delay=feedbackDelay(model.feedback,event.at);

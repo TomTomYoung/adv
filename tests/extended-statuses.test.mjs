@@ -49,8 +49,8 @@ test('sleep wakes at the 100/50/25 percent hit boundaries, at most once per targ
   const {g,a}=game(),enemy=g.state.battle.enemies[0],multi={name:'二段',effects:[...attack.effects,...attack.effects]};
   for(const [level,chance] of [[1,1],[2,.5],[3,.25]]){
     inflict(g,enemy,'sleep',level);let rolls=0;g.random=()=>{rolls++;return chance;};applySkill(g,a,enemy,multi,'attack');
-    if(level===1){assert.ok(!enemy.statuses.includes('sleep'));assert.equal(rolls,0);}
-    else{assert.ok(enemy.statuses.includes('sleep'));assert.equal(rolls,1);g.random=()=>chance-.001;applySkill(g,a,enemy,attack,'attack');assert.ok(!enemy.statuses.includes('sleep'));}
+    if(level===1){assert.ok(!enemy.statuses.includes('sleep'));assert.equal(rolls,1);}
+    else{assert.ok(enemy.statuses.includes('sleep'));assert.equal(rolls,2);g.random=()=>chance-.001;applySkill(g,a,enemy,attack,'attack');assert.ok(!enemy.statuses.includes('sleep'));}
   }
 });
 
@@ -65,8 +65,8 @@ test('sleep is not woken by misses, guarded zero damage or poison; a hit can new
 test('sure hit overrides blindness for its level duration but leaves spell seals and critical chance independent',()=>{
   const {g,d,a}=game(),enemy=g.state.battle.enemies[0];inflict(g,a,'blindness',3);
   for(const level of [1,2,3]){
-    inflict(g,a,'sure_hit',level);g.random=()=>{throw Error('certain hit and zero critical chance must not draw');};
-    assert.equal(applySkill(g,a,enemy,attack,'attack'),10);assert.equal(criticalChance(d,g.state,a,enemy),0);
+    inflict(g,a,'sure_hit',level);let rolls=0;g.random=()=>{rolls++;return .99;};
+    assert.equal(applySkill(g,a,enemy,attack,'attack'),10);assert.equal(rolls,1);assert.equal(criticalChance(d,g.state,a,enemy),.05);
     for(let i=0;i<level-1;i++){tickStatuses(d,g.state,a,'turns');assert.equal(statusAccuracy(d,g.state,a),1);}
     tickStatuses(d,g.state,a,'turns');assert.equal(statusAccuracy(d,g.state,a),.1);
   }
@@ -138,15 +138,16 @@ test('enemy misfire can hit its own side and shares the same critical and cost r
   enemy.ai=d.enemies[enemy.id].ai=[{priority:1,skill:'fire',target:'random'}];inflict(g,enemy,'misfire',3);inflict(g,enemy,'guaranteed_critical',3);
   const hp=a.hp,enemyHp=enemy.hp,mp=enemy.mp;let draws=[0,0,0];g.random=()=>draws.shift()??.99;guard(g);
   assert.equal(a.hp,hp);assert.ok(enemy.hp<enemyHp);assert.equal(enemy.mp,mp-d.skills.fire.mp);
-  assert.match(g.state.battle.log.join('\n'),/暴発した/);assert.match(g.state.battle.log.join('\n'),/クリティカル/);roundtrip(g);
+  assert.match(g.state.battle.log.join('\n'),/暴発した/);assert.match(g.state.battle.log.join('\n'),/痛恨の一撃/);roundtrip(g);
 });
 
 test('critical bonuses add on both sides, respect level boundaries, and roll once per target for multi-hit damage',()=>{
   const {g,d,a}=game(),enemy=g.state.battle.enemies[0];
   for(const [level,chance] of [[1,.1],[2,.25],[3,.5]]){
-    inflict(g,a,'critical_up',level);inflict(g,enemy,'critical_vulnerability',level);assert.equal(criticalChance(d,g.state,a,enemy),chance*2);
-    let rolls=0;g.random=()=>{rolls++;return chance*2-.001;};assert.equal(applySkill(g,a,enemy,{...attack,effects:[...attack.effects,...attack.effects]},'attack'),40);assert.equal(rolls,chance*2===1?0:1);
-    if(chance<.5){g.random=()=>chance*2;assert.equal(applySkill(g,a,enemy,attack,'attack'),10);}
+    const total=Math.min(1,.05+chance*2);
+    inflict(g,a,'critical_up',level);inflict(g,enemy,'critical_vulnerability',level);assert.equal(criticalChance(d,g.state,a,enemy),total);
+    let rolls=0;g.random=()=>{rolls++;return total-.001;};assert.equal(applySkill(g,a,enemy,{...attack,effects:[...attack.effects,...attack.effects]},'attack'),40);assert.equal(rolls,total===1?0:1);
+    if(chance<.5){g.random=()=>total;assert.equal(applySkill(g,a,enemy,attack,'attack'),10);}
     removeStatus(a);removeStatus(enemy);
   }
 });
@@ -156,11 +157,11 @@ test('guaranteed critical is independent of hit checks, works for magic and vict
   assert.equal(applySkill(g,a,enemy,attack,'attack'),0);inflict(g,a,'sure_hit',3);inflict(g,enemy,'guaranteed_critical_vulnerability',3);
   g.random=()=>{throw Error('guaranteed hit and critical must not draw');};assert.equal(applySkill(g,a,enemy,attack,'attack'),20);
   removeStatus(a,'guaranteed_critical');assert.equal(applySkill(g,a,enemy,{...attack,effects:[{type:'damage',amount:10,element:'fire'}]},'fire'),20);
-  applyGuard(g.state.battle,enemy,3);assert.equal(applySkill(g,a,enemy,attack,'attack'),0);assert.match(g.state.battle.log.join('\n'),/クリティカル/);
+  applyGuard(g.state.battle,enemy,3);assert.equal(applySkill(g,a,enemy,attack,'attack'),0);assert.match(g.state.battle.log.join('\n'),/会心の一撃/);
 });
 
-test('healing, poison and self-effect damage are not critical attacks; ordinary attacks add no random draws',()=>{
-  const {g,a}=game(),enemy=g.state.battle.enemies[0];g.random=()=>{throw Error('no chance, no roll');};assert.equal(applySkill(g,a,enemy,attack,'attack'),10);
+test('zero base chance, healing and self-effect damage never draw for critical hits',()=>{
+  const {g,d,a}=game(),enemy=g.state.battle.enemies[0];d.system.criticalRate=0;g.random=()=>{throw Error('no chance, no roll');};assert.equal(applySkill(g,a,enemy,attack,'attack'),10);
   inflict(g,a,'guaranteed_critical');inflict(g,a,'guaranteed_critical_vulnerability');const hp=a.hp;
   assert.equal(applySkill(g,a,a,attack,'attack',false,null,false),10);assert.equal(a.hp,hp-10);
   applySkill(g,a,a,{name:'回復',effects:[{type:'heal',amount:5}]},'heal');assert.equal(a.hp,hp-5);
@@ -178,6 +179,6 @@ test('new persistent states keep levels and recovery ages while timed battle sta
 test('environment suppression suspends new action, hit, critical and recovery effects',()=>{
   const {g,d,a}=game(),enemy=g.state.battle.enemies[0];for(const id of ids)inflict(g,a,id,3);
   const dungeon=Object.values(d.dungeons).find(d=>Object.values(d.systems).some(s=>s.use==='suppression_zone')),zone=Object.values(dungeon.systems).find(s=>s.use==='suppression_zone');zone.statuses.push(...ids);
-  const point=zone.cells[0];g.teleport(point.map,point.x,point.y);assert.equal(statusControl(d,g.state,a),null);assert.equal(criticalChance(d,g.state,a,enemy),0);
+  const point=zone.cells[0];g.teleport(point.map,point.x,point.y);assert.equal(statusControl(d,g.state,a),null);assert.equal(criticalChance(d,g.state,a,enemy),.05);
   g.random=()=>{throw Error('suppressed states do not recover');};recoverStatuses(g,a);assert.equal(a.statusRecoveryTurns,undefined);
 });

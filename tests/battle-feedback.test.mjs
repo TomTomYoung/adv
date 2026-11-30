@@ -11,7 +11,7 @@ import {decorateFeedback} from '../src/presentation-design.js';
 import {defaultPresentation} from '../src/presentation-presets.js';
 import {feedbackDelay} from '../src/feedback-timing.js';
 
-function battle(){const g=newGame(311);g.state.members=['ada'];g.state.partyFormation=nextFormation(g.state.members,g.state.partyFormation);g.startBattle('wild_pair_1',{win:[],lose:[],escape:[]});for(const e of g.state.battle.enemies){e.hp=1000;e.ai=[{priority:1,skill:'attack',target:'weakest'}];}return g;}
+function battle(){const g=newGame(311);g.state.members=['ada'];g.state.partyFormation=nextFormation(g.state.members,g.state.partyFormation);g.startBattle('wild_pair_1',{win:[],lose:[],escape:[]},{naturalPreemptive:false});for(const e of g.state.battle.enemies){e.hp=1000;e.ai=[{priority:1,skill:'attack',target:'weakest'}];}return g;}
 
 test('view and audio delays share the render origin and never schedule in the past',()=>{
   assert.equal(100+feedbackDelay({startedAt:80},130,100),160+feedbackDelay({startedAt:80},130,160));
@@ -59,7 +59,7 @@ test('all-target enemy attacks use one sound and one anticipation with each targ
   const hits=g.feedback.events.filter(e=>e.phase==='impact'&&e.source?.key.startsWith('enemy:'));
   assert.equal(hits.length,2);assert.equal(g.feedback.events.filter(e=>e.effects.includes('enemy_advance')).length,2);
   for(const hit of hits){assert.equal(hit.sound,'se_skill_smash');assert.equal(hit.targets.length,2);assert.ok(hit.targets.every(t=>t.damage>0));}
-  const h=newGame();h.state.members=['toma','dora'];h.state.partyFormation=nextFormation(h.state.members,h.state.partyFormation);h.startBattle('wild_pair_1',{win:[],lose:[],escape:[]});h.dispatch({type:'battle',action:'skill',skill:'group_heal'});
+  const h=newGame();h.state.members=['toma','dora'];h.state.partyFormation=nextFormation(h.state.members,h.state.partyFormation);h.startBattle('wild_pair_1',{win:[],lose:[],escape:[]},{naturalPreemptive:false});h.dispatch({type:'battle',action:'skill',skill:'group_heal'});
   const heal=h.feedback.events.find(e=>e.sound==='se_skill_heal');assert.ok(heal.targets.every(t=>t.damage===undefined));
 });
 
@@ -114,4 +114,12 @@ test('reduced mode retains a still damage number; off mode shows no effects; hid
   c.fx.present(c.model,'reduced');t.mock.timers.tick(130);assert.equal(c.document.body.querySelectorAll('.fx-strike').length,0);
   const number=c.animations.find(a=>a.element.className.includes('fx-damage'));assert.ok(number);assert.ok(number.frames.every(f=>f.transform===undefined));
   c.fx.capture();c.model.feedback.revision++;c.fx.present(c.model,'off');t.mock.timers.tick(130);assert.equal(c.document.body.querySelectorAll('.fx-overlay').length,0);
+});
+
+test('ダメージ表示は攻撃者で会心と痛恨を区別し、防御中にも表示する',t=>{
+  const c=renderer(t);
+  for(const [key,label] of [['actor:ada','会心'],['enemy:enemy_0','痛恨']]){
+    c.fx.damage({key:'enemy:enemy_0',damage:8,critical:true,guarded:true},'full',{key});
+    assert.equal(c.document.body.querySelectorAll('.fx-damage small').at(-1).textContent,'防御・'+label);
+  }
 });

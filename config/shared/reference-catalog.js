@@ -51274,6 +51274,12 @@ export const referenceData={
       "guardRate": {
         "name": "guardRate"
       },
+      "criticalRate": {
+        "name": "criticalRate"
+      },
+      "preemptiveRate": {
+        "name": "preemptiveRate"
+      },
       "escapeRate": {
         "name": "escapeRate"
       },

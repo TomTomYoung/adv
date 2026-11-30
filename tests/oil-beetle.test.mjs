@@ -10,7 +10,7 @@ const pair = 'kagaribi_oil_beetle_moth';
 function start(mode, encounter = solo) {
   const g = new GameEngine(data, 52);
   drain(g);
-  g.random = () => 0;
+  g.random = () => .1;
   g.startBattle(encounter, {}, {battleMode:mode, manualTurns:true, preemptive:{side:'enemies', actions:2}});
   return g;
 }
