@@ -10,8 +10,11 @@ test('town districts expose all destinations, with all canal sites reachable aft
   assert.deepEqual(links(),['帰り火亭','旅道具店','灯番組合','坂下町','荷揚げ河岸']);
   assert.deepEqual(model().worldTravel.actions,[]);
   assert.ok(g.dispatch({type:'location.move',id:'e2_wharf'}));checkpoint(g);
-  assert.deepEqual(links(),['倉庫通り','運河通り','水道待避場','廃坑搬出口']);
+  assert.deepEqual(links(),['倉庫通り','運河通り','水道待避場','廃坑搬出口','川渡し場']);
   assert.deepEqual(model().worldTravel.actions.map(a=>a.label),['地下水道へ下りる','水門救助口へ']);
+  assert.ok(g.dispatch({type:'location.move',id:'e2_ferry_landing'}));checkpoint(g);
+  assert.ok(model().town.links.some(link=>link.id==='e2_q114_pier'&&link.name==='渡し守の桟橋'));
+  assert.ok(g.dispatch({type:'location.move',id:'e2_wharf'}));
   town(g,'e2_canal_quarter');
   const sites=new Set();
   for(const group of model().town.links){
