@@ -72,7 +72,7 @@ export function createTesterEngine(base,config,{manualTurns=true}={}){
  const engine=new GameEngine(data,config.seed);engine.state.vm=[];engine.state.waiting=null;engine.state.battle=null;engine.state.battleResult=null;engine.state.rng=(config.seed>>>0)||1;engine.state.partyFormation=Object.fromEntries(config.allies.map(({id,depth,lane})=>[id,{x:lane,y:depth}]));engine.state.partyFrontlineFormation=Object.fromEntries(config.allies.map(({id,depth,lane})=>[id,{depth,lane}]));
  delete engine.state.presentation.message;delete engine.state.presentation.cast;delete engine.state.presentation.castCue;
  for(const u of config.allies){const a=engine.state.actors[u.id];a.hp=u.hp;a.mp=u.mp;a.statuses=[];if(u.status)applyStatus(data,engine.state,a,u.status);}
- engine.startBattle('lab_battle',{win:[],lose:[],escape:[]},{manualTurns:true});
+ engine.startBattle('lab_battle',{win:[],lose:[],escape:[]},{manualTurns:true,naturalPreemptive:false});
  for(let i=0;i<config.enemies.length;i++)if(engine.state.battle&&config.enemies[i].status)applyStatus(data,engine.state,engine.state.battle?.enemies[i],config.enemies[i].status);
  // Install all statuses before allowing the normal queue (including enemy
  // initiative/preemptive actions) to advance. Diagnostic pacing is the default.

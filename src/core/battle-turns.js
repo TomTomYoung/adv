@@ -40,7 +40,15 @@ export function resolvePreemptive(engine,encounter,options){
   const eligible=candidates.filter(c=>(!q?.effects.patrol||c.side!=='enemies')&&(c.chance===undefined||engine.random()<c.chance));
   // Definition priority first, then action count, then allies for a stable tie.
   eligible.sort((a,c)=>(c.priority??0)-(a.priority??0)||c.actions-a.actions||(a.side===c.side?0:a.side==='allies'?-1:1));
-  const winner=eligible[0];if(!winner)return;
+  let winner=eligible[0];
+  const rate=engine.data.system.preemptiveRate;
+  if(!candidates.length && options.naturalPreemptive!==false && rate>0){
+    const roll=engine.random();
+    if(roll<rate)winner={side:'allies',actions:1};
+    else if(roll<2*rate && !q?.effects.patrol)winner={side:'enemies',actions:1};
+  }
+  if(!winner)return;
+  b.openingSide=winner.side;
   b.preemptive={side:winner.side,remaining:winner.actions};b.log.push(`${winner.side==='allies'?'味方':'敵'}が先制。${winner.actions}回行動できます。`);
 }
 export const stunned=(battle,unit)=>(battle?.stuns?.[unitKey(unit)]??0)>0;
@@ -69,6 +77,7 @@ export function battleTurnSaveErrors(state){
       if(index>queue.length||queue.length>valid.size||keys.size!==queue.length||queue.some(key=>typeof key!=='string'||!valid.has(key))||b.preemptive||b.acted?.some(id=>queue.includes('actor:'+id)&&!queue.slice(0,index).includes('actor:'+id))||(!b.event&&!b.manualTurns&&index<queue.length&&queue[index].startsWith('enemy:')))errors.push('戦闘行動キュー不正');
     }else if(!b.preemptive&&!b.event)errors.push('戦闘行動キュー不正');
   }
+  if(b.openingSide!==undefined && (!['allies','enemies'].includes(b.openingSide)||b.preemptive && b.preemptive.side!==b.openingSide))errors.push('開戦時の先制陣営不正');
   const p=b.preemptive;if(p!==undefined&&(!isRecord(p)||Object.keys(p).some(k=>!['side','remaining'].includes(k))||!['allies','enemies'].includes(p.side)||!Number.isInteger(p.remaining)||p.remaining<1||p.remaining>20||b.round!==1||b.acted?.length||p.side==='enemies'&&!b.event&&!b.manualTurns))errors.push('先制陣営・残り行動回数不正');
   return errors;
 }

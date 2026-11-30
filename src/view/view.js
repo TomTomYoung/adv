@@ -299,6 +299,7 @@ export class GameView {
     }
     commands.append(node('h2','battle-actor',`${m.battle.actorName} の行動`));section.append(commands);
     if(m.battle.preemptive)commands.append(node('p','battle-preemptive',`${m.battle.preemptive.side==='allies'?'味方':'敵'}の先制　残り${m.battle.preemptive.remaining}回`));
+    else if(m.battle.round===1 && m.battle.openingSide)commands.append(node('p','battle-preemptive',m.battle.openingSide==='allies'?'味方が先制しました。':'敵が先制しました。'));
     const chooseAction=(action,id,target,name,focus)=>{
       const intent={type:'battle',action,[action]:id};
       if(m.battle.grid||m.battle.frontline){this.gridChoice=null;this.pendingBattleAction={intent,target,name,focus};this.render(m);return;}

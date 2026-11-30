@@ -1,6 +1,6 @@
 import {afterIncomingHit,aimBeacon,finishHitEffects,forgetReturnTarget,magicPaid,passHealing,protectedDamage,swingPendulum,trapRoundEnd,trapSpellCost,turnFork} from './battle-trap-effects.js';
 import {giveMedicine,chooseHerbalistMedicine} from './medicines.js';
-import {bellBlocksDamage,disarmBattleTrap,afterTrapAction,placementProblem,setBattleTrap,settleTrapDeaths,snareAttack,spreadTrapFire,trapDamageRate,viseStopsCover} from './battle-traps.js';
+import {bellBlocksDamage,disarmBattleTrap,afterTrapAction,placementProblem,prepareAmbushTraps,setBattleTrap,settleTrapDeaths,snareAttack,spreadTrapFire,trapDamageRate,viseStopsCover} from './battle-traps.js';
 import {sootOnHit} from './soot-smoke.js';
 import {oilBurnout,slimeAfterDamage,slimeDeflect,slimeHitType,slimeInitiative,slimeMoved,slimePower,slimeTurn} from './slime-actions.js';
 import {settleSkeletonCrown,skeletonAfterDamage,skeletonGuardBroken,skeletonInterrupted,skeletonTurn} from './skeleton-actions.js';
@@ -67,6 +67,7 @@ export function startBattle(engine,id,continuations,options={}){
   if(encounter.reinforcements)engine.state.battle.reinforcements=[];
   syncFamilyBattle(engine);
   resolvePreemptive(engine,encounter,options);
+  if(engine.state.battle.preemptive?.side==='enemies')prepareAmbushTraps(engine);
   prepareFrontlineRound(engine,(u,on,attacker)=>frontlineReact(engine,u,on,attacker));
   engine.state.waiting={type:'battle'};engine.state.presentation.music='battle';engine.log(encounter.text);engine.eventCue('encounter');
   if(engine.state.members.every(id=>!battleAlive(engine.state,engine.state.actors[id])))endBattle(engine,'lose');
@@ -292,8 +293,10 @@ function applySkillEffects(engine,source,target,skill,skillId,enemySource,itemId
       const oilCoat = hasMonsterHabit(engine.data,target,'oil_coat');
       const slimeHit=b?.familyField || oilCoat ? slimeHitType(engine.data,source,skill,skillId,physical,projectile) : null;
       const familyScale=familyPower(engine,source,target)*(slimeHit?slimePower(engine.data,target,slimeHit):1);
-      let damage=guardRate===0?0:Math.max(1,Math.floor(Math.floor(raw)*power*guardRate*elementScale*taken*familyScale*(critical?CRITICAL_DAMAGE_MULTIPLIER:1)));
+      let damage=guardRate===0?0:Math.max(1,Math.floor(Math.floor(raw)*power*guardRate*elementScale*taken*familyScale));
       if(series?.basis==='final'){const index=skill.effects.indexOf(effect);series.finalBase[index]??=damage;damage=Math.max(0,Math.floor(series.finalBase[index]*series.factor));}
+      if(guardRate===0)damage=0;
+      if(critical)damage*=CRITICAL_DAMAGE_MULTIPLIER;
       if(series?.basis==='power'&&series.factor===0)damage=0;
       if (element === 'fire' && damage > 0 && consumeWaterWard(engine.data,s,target,'炎')) {
         if (feedback) { feedback.guarded = true; feedback.weak = false; }
@@ -310,7 +313,7 @@ function applySkillEffects(engine,source,target,skill,skillId,enemySource,itemId
       if(feedback && b?.traps?.some(t=>t.skill==='trap_ring' && t.partner && [t.target,t.partner].includes(unitKey(target))))feedback.linkedLoss=(feedback.linkedLoss??0)+lost;
       target.hp-=lost;damageTotal+=damage;
       if(b?.traps)afterIncomingHit(engine,source,target,lost);
-      (b?.log??s.log).push(`${enemySource?source.name:engine.data.actors[source.id].name}の${skill.name}。${critical?'クリティカル！':''}${targetName}に${damage}。`);
+      (b?.log??s.log).push(`${enemySource?source.name:engine.data.actors[source.id].name}の${skill.name}。${critical?(enemySource?'痛恨の一撃！':'会心の一撃！'):''}${targetName}に${damage}。`);
       recordDefeated(engine,false,source,Boolean(feedback?.linkedLoss));
       if(damage>0)skeletonAfterDamage(engine,target);
       if (damage > 0 && element === 'fire') igniteOil(engine,target);

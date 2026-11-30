@@ -174,7 +174,7 @@ try{
   await families.getByRole('link',{name:'すべて',exact:true}).click();
   await guide.waitForFunction(total => document.querySelectorAll('#monster-index .guide-entry').length===total,Object.keys(enemies).length);
   for(const [id,actions,habits] of [
-    ['goblin_5_trapper',['足くくり'],[]],
+    ['goblin_5_trapper',['足くくり'],['伏せ罠']],
     ['goblin_5_slinger',['飛礫','爆弾岩投げ'],[]],
     ['kagaribi_soot_rat',['攻撃'],['煤煙']],
     ['garden_root_shell',['防御','攻撃','乱転がり'],['転がり甲羅']],

@@ -72,7 +72,7 @@ function stage(lv, group) {
   const map=game.data.maps[game.data.dungeons[SHIFTING_DUNGEON].maps[lv-1]];
   game.teleport(map.id,map.entrance.x,map.entrance.y,map.entrance.facing);
   const encounter=map.encounterPool.find(row=>row.encounter.endsWith('_'+group)).encounter;
-  game.startBattle(encounter,{win:[],lose:[],escape:[]},{manualTurns:true});
+  game.startBattle(encounter,{win:[],lose:[],escape:[]},{manualTurns:true,naturalPreemptive:false});
   return game;
 }
 

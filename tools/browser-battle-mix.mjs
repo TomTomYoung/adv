@@ -6,7 +6,7 @@ import {newGame} from '../tests/helpers.mjs';
 import {nextFormation} from '../src/core/battle-formation.js';
 
 function installRecorder(save){
-  localStorage.setItem('lantern-archive:v1:scenario:e1:auto',save);
+  localStorage.setItem('lantern-archive:v1:scenario:saves',JSON.stringify({schemaVersion:1,preference:'e1',active:'e1',editions:{e1:{auto:save}}}));
   localStorage.setItem('lantern-archive:v1:settings',JSON.stringify({sound:false,viewLayout:'scene',scenarioEdition:'e1',volume:.5,seVolume:.8}));
   let ctx,tap,recording=false,pcm=[];
   const played=[],ended=[];
@@ -68,11 +68,11 @@ function waveFile(samples,rate){
 }
 
 export async function captureBattleMix(browser,base,output,name,{checkSelection=true,actor='ada',skill='attack',impactFile='se_chip_contact.wav'}={}){
-  const engine=newGame(311);
+  const engine=newGame(7311); // Ordinary hits leave both combatants alive for the response sound.
   engine.state.members=[actor];
   engine.state.partyFormation=nextFormation(engine.state.members,engine.state.partyFormation);
   engine.dispatch({type:'travel',dungeon:'kagaribi'});
-  engine.startBattle('roaming_1',{win:[],lose:[],escape:[]},{battleMode:'classic'});
+  engine.startBattle('roaming_1',{win:[],lose:[],escape:[]},{battleMode:'classic',naturalPreemptive:false});
   const page=await browser.newPage({viewport:{width:1100,height:850}});
   page.setDefaultTimeout(150000);
   try{

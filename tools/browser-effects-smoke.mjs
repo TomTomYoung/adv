@@ -32,7 +32,7 @@ try{
     const {applyTheme,THEME_DEFAULT}=await import('./src/view/theme.js');applyTheme(THEME_DEFAULT);const data=await loadContent();
     window.setup=async({actor='ada',mode='full',layout='scene',kill=false,battleMode='classic'}={})=>{
       window.view?.destroy();window.sound?.stopEffects();const g=new GameEngine(data,42);while(g.state.waiting?.type==='text')g.dispatch({type:'advance'});
-      g.state.members=[actor];g.state.partyFormation=nextFormation(g.state.members,g.state.partyFormation);g.dispatch({type:'travel',dungeon:'kagaribi'});g.startBattle(kill?'wild_waterwheel_beaver':'wild_pair_1',{win:[],lose:[],escape:[]},{battleMode});
+      g.state.members=[actor];g.state.partyFormation=nextFormation(g.state.members,g.state.partyFormation);g.dispatch({type:'travel',dungeon:'kagaribi'});g.startBattle(kill?'wild_waterwheel_beaver':'wild_pair_1',{win:[],lose:[],escape:[]},{battleMode,naturalPreemptive:false});
       if(kill)g.state.battle.enemies[0].hp=1;
       const marks=[],voices=[],root=document.querySelector('#app');root.dataset.view=layout;
       const sound=new GameAudio({battleSound:null,createAudio:url=>({paused:true,volume:0,pause(){this.paused=true;},addEventListener(){},play(){this.paused=false;voices.push({url,at:performance.now()});return Promise.resolve();}})});sound.configure(true,1,1);
@@ -40,7 +40,7 @@ try{
       const render=()=>{const m=projectGame(g);m.feedback.startedAt=performance.now();view.render(m);sound.sync(m);return m;};
       const dispatch=intent=>{const ok=g.dispatch(intent);window.last=render();return ok;};
       const view=new (layout==='scene'?SceneView:GameView)(root,dispatch,ui),damage=view.effects.damage.bind(view.effects);
-      view.effects.damage=(target,m)=>{if(target.damage>0)marks.push({key:target.key,damage:target.damage,at:performance.now()});damage(target,m);};
+      view.effects.damage=(target,m,source)=>{if(target.damage>0)marks.push({key:target.key,damage:target.damage,at:performance.now()});damage(target,m,source);};
       Object.assign(window,{g,view,sound,render,dispatch,marks,voices});render();
       await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode().catch(()=>{})));await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
       marks.length=0;voices.length=0;

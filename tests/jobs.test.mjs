@@ -14,7 +14,7 @@ const resources=g=>structuredClone({actors:g.state.actors,inventory:g.state.inve
 function atLevel(g,level){g.award(0,data.system.xpBase*(level-1)*level-g.state.actors.ada.xp);assert.equal(g.state.actors.ada.level,level);}
 function setup(job,level=10){const g=newGame(17);if(job!=='warrior')assert.ok(g.dispatch({type:'job.change',actor:'ada',job}));atLevel(g,level);g.state.members=['ada','nio','sera','il','berg'];g.state.partyFormation=nextFormation(g.state.members,g.state.partyFormation);g.healAll();return g;}
 function actAs(g,id){const b=g.state.battle,key='actor:'+id,remaining=(b.turnQueue??[]).slice(b.turnIndex).filter(slot=>slot!==key);b.acted=[];b.turnQueue=[key,...remaining];b.turnIndex=0;assert.equal(activeActor(g),id);}
-function start(g,id='wild_pair_10'){g.dispatch({type:'travel',region:10});if(id==='wild_pair_10'){const original=g.stats.bind(g);g.stats=actorId=>{const stats=original(actorId);return {...stats,agi:actorId==='ada'?1000:stats.agi};};}g.startBattle(id,{win:[],lose:[],escape:[]});actAs(g,'ada');}
+function start(g,id='wild_pair_10'){g.dispatch({type:'travel',region:10});if(id==='wild_pair_10'){const original=g.stats.bind(g);g.stats=actorId=>{const stats=original(actorId);return {...stats,agi:actorId==='ada'?1000:stats.agi};};}g.startBattle(id,{win:[],lose:[],escape:[]},{naturalPreemptive:false});actAs(g,'ada');}
 function equipSkill(g,id){const spec=data.skills[id];let item=spec.equippedItem;if(!item&&spec.weaponTypes)item=Object.keys(data.items).find(key=>spec.weaponTypes.includes(data.items[key].equipmentType));if(item){g.give(item,1-(g.state.inventory[item]??0));assert.ok(g.dispatch({type:'equip',actor:'ada',item}));}for(const [item,n] of Object.entries(spec.materials??{}))g.state.inventory[item]=n;}
 
 for(const job of Object.values(data.jobs))test(`30職実行 ${job.name}: Lv1/5/10/30・全習得技能・装備・保存`,()=>{
@@ -40,7 +40,7 @@ for(const job of Object.values(data.jobs))test(`30職実行 ${job.name}: Lv1/5/1
       }
       if(spec.effects.some(e=>e.type==='repel')){
         assert.equal(battleSkillPlan(run,'ada',grant.skill,'ada').ok,false);
-        run.state.battle=null;run.state.waiting=null;run.returnTown();run.dispatch({type:'travel',dungeon:'kagaribi'});run.startBattle('kuragari_hunt',{win:[],lose:[],escape:[]});actAs(run,'ada');
+        run.state.battle=null;run.state.waiting=null;run.returnTown();run.dispatch({type:'travel',dungeon:'kagaribi'});run.startBattle('kuragari_hunt',{win:[],lose:[],escape:[]},{naturalPreemptive:false});actAs(run,'ada');
       }
       const target=spec.target==='ally'?'nio':spec.target==='self'?'ada':'enemy_0';
       if(spec.requiresAnalyzed)run.state.battle.analyzed.push('enemy_0','enemy_1');
@@ -155,6 +155,7 @@ test('壊れた成長履歴・付与元・期限・装備・敵耐性は読み�
 test('かばうは隊順の一人へ一度だけ転送し、全体攻撃・倒れた保護者・連鎖を除外します',()=>{
   for(const mode of ['order','chain','fallen','area']){
     const g=setup('knight',1);g.dispatch({type:'job.change',actor:'nio',job:'knight'});g.data=structuredClone(data);
+    g.data.system.criticalRate=0;
     const skill=mode==='area'?'probe_area':'probe_single';g.data.skills[skill]={name:'検証打撃',mp:0,target:mode==='area'?'all_enemies':'enemy',effects:[{type:'damage',amount:10,element:'physical'}]};g.data.enemies.waterwheel_beaver.ai=[{priority:1,skill,target:'weakest'}];
     g.state.actors.sera.hp=20;start(g,'wild_waterwheel_beaver');
     assert.ok(g.dispatch({type:'battle',action:'skill',skill:'cover',target:mode==='chain'?'nio':'sera'}));actAs(g,'nio');assert.ok(g.dispatch({type:'battle',action:'skill',skill:'cover',target:'sera'}));

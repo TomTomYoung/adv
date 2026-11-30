@@ -10,7 +10,7 @@ import {distance,gridMovePlan,gridDefinitionErrors,revivePosition} from '../src/
 import {projectGame} from '../src/application/projection.js';
 import {applyStatus} from '../src/core/status-effects.js';
 function game(){const d=structuredClone(data),g=new GameEngine(d,78);drain(g);for(const id of d.encounters.wild_pair_1.enemies){d.enemies[id].stats.agi=0;d.enemies[id].stats.hp=2000;d.enemies[id].ai=[{skill:'guard',priority:1,target:'self'}];}return {g,d};}
-function start(g,options={}){g.startBattle('wild_pair_1',{win:[],lose:[],escape:[]},{battleMode:'grid',...options});return g.state.battle;}
+function start(g,options={}){g.startBattle('wild_pair_1',{win:[],lose:[],escape:[]},{battleMode:'grid',naturalPreemptive:false,...options});return g.state.battle;}
 const roundtrip=g=>{const saved=g.save();assert.deepEqual(validateSave(JSON.parse(saved),g.data),[]);g.load(saved);assert.equal(g.save(),saved);};
 const set=(g,id,x,y)=>{g.state.battle.grid.positions[id]={x,y};};
 const skill=(shape='single',extra={})=>({name:'試験',mp:0,target:'enemy',effects:[{type:'damage',amount:1}],targeting:{aim:'cell',range:{min:0,max:5},area:{shape},trajectory:'indirect',friendlyFire:false,...extra}});
@@ -91,7 +91,7 @@ test('self targeting projects only the acting unit, while side-wide skills retai
 test('grid confusion and berserk cannot strike outside the shared range, and misfire stays in its legal band',()=>{
  for(const status of ['confusion','berserk','misfire']){
   const {g,d}=game();g.changeJob('ada','warrior');g.state.members=['ada','nio'];g.state.partyFormation=nextFormation(g.state.members);const b=start(g);b.turnQueue=['actor:ada','actor:nio','enemy:enemy_0','enemy:enemy_1'];b.turnIndex=0;
-  set(g,'actor:ada',0,3);set(g,'actor:nio',1,3);set(g,'enemy:enemy_0',0,2);set(g,'enemy:enemy_1',4,0);g.state.actors.ada.mp=100;applyStatus(d,g.state,g.state.actors.ada,status,undefined,3);g.random=()=>0;
+  set(g,'actor:ada',0,3);set(g,'actor:nio',1,3);set(g,'enemy:enemy_0',0,2);set(g,'enemy:enemy_1',4,0);g.state.actors.ada.mp=100;applyStatus(d,g.state,g.state.actors.ada,status,undefined,3);g.random=()=>.1;
   const far=b.enemies[1].hp;
   if(status==='misfire'){assert.ok(g.dispatch({type:'battle',action:'skill',skill:'power',target:'enemy_0'}));assert.ok(g.state.actors.nio.hp<g.stats('nio').hp);}
   else assert.ok(g.dispatch(status==='berserk'?{type:'battle',action:'wait'}:{type:'battle',action:'skill',skill:'guard'}));

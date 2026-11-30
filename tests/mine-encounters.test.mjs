@@ -13,7 +13,7 @@ import {frontlineTargetPlan} from '../src/core/frontline-targeting.js';
 const old=JSON.parse(await fs.readFile(new URL('./fixtures/mine-encounters-save-1.33.0.json',import.meta.url)));
 const saved=g=>{const s=g.save();assert.deepEqual(validateSave(JSON.parse(s),g.data),[]);g.load(s);assert.equal(g.save(),s);};
 const ready=()=>{const g=newGame();g.load(JSON.stringify(old));return g;};
-const start=(mode,id='mine_shallow_c')=>{const g=ready();g.startBattle(id,{}, {battleMode:mode,manualTurns:true});return g;};
+const start=(mode,id='mine_shallow_c')=>{const g=ready();g.startBattle(id,{}, {battleMode:mode,manualTurns:true,naturalPreemptive:false});return g;};
 const nextRound=g=>{const round=g.state.battle.round;for(let n=0;n<80&&g.state.battle?.round===round;n++)assert.ok(g.dispatch({type:'battle.step'}));assert.equal(g.state.battle?.round,round+1);};
 const atRound=(g,n)=>{while(g.state.battle.round<n)nextRound(g);assert.equal(g.state.battle.round,n);};
 const enemyTurn=(g,index)=>{const b=g.state.battle,key=`enemy:enemy_${index}`;for(let n=0;b.turnQueue?.[b.turnIndex]!==key;n++){assert.ok(n<80);assert.ok(g.dispatch({type:'battle.step'}));}assert.ok(g.dispatch({type:'battle.step'}));};
@@ -37,9 +37,9 @@ for(const mode of ['classic','grid','frontline']){
   }
  });
  test(`${mode}: confusion cannot bypass the mole's preparation condition`,()=>{
-  const g=start(mode,'mine_mole_lesson');applyStatus(g.data,g.state,g.state.battle.enemies[0],'confusion',undefined,3);g.random=()=>0;
+  const g=start(mode,'mine_mole_lesson');applyStatus(g.data,g.state,g.state.battle.enemies[0],'confusion',undefined,3);g.random=()=>.1;
   enemyTurn(g,0);assert.ok(g.state.battle.log.some(t=>t.includes('こんらん')));assert.ok(!g.state.battle.log.some(t=>t.includes('低位の貫通突進')));assert.equal(enemyStats(g,g.state.battle.enemies[0]).vit,14);saved(g);
-  const prepared=start(mode,'mine_mole_lesson');atRound(prepared,2);enemyTurn(prepared,0);atRound(prepared,3);applyStatus(prepared.data,prepared.state,prepared.state.battle.enemies[0],'confusion',undefined,3);prepared.random=()=>0;enemyTurn(prepared,0);
+  const prepared=start(mode,'mine_mole_lesson');atRound(prepared,2);enemyTurn(prepared,0);atRound(prepared,3);applyStatus(prepared.data,prepared.state,prepared.state.battle.enemies[0],'confusion',undefined,3);prepared.random=()=>.1;enemyTurn(prepared,0);
   assert.ok(prepared.state.battle.log.some(t=>t.includes('低位の貫通突進')));assert.equal(prepared.state.battle.buffs.filter(b=>b.id==='mine_drill_ready').length,0);saved(prepared);
  });
  test(`${mode}: partial defense penetration still respects guard`,()=>{

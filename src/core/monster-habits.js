@@ -38,6 +38,13 @@ export const MONSTER_HABITS = {
     minLevel: 8,
     description: 'Lv8から、防御中に手番を迎えると2〜3回転がって攻撃する。攻撃ごとに、自分を除く敵味方の生存者から1体を等確率で選ぶ。同じ相手に続けて当たることもある。'
   },
+  ambush_traps: {
+    name: '伏せ罠',
+    minLevel: 5,
+    chance: 0.5,
+    count: 2,
+    description: '敵先制のとき、ゴブリン罠師1体につき50％の確率で、習得済みの異なる罠2種を仕掛けた状態で戦闘に入る。先制の手番はそのまま使える。'
+  },
   bomb_rock_throw: {
     name: '爆弾岩投げ',
     onTurn: true,

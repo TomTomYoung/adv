@@ -22,7 +22,7 @@ export function statusControl(data,state,target){
 export function criticalChance(data,state,source,target){
   const attack=activeStatuses(data,state,source),defense=activeStatuses(data,state,target);
   if(attack.some(e=>e.guaranteedCritical)||defense.some(e=>e.guaranteedCriticalTaken))return 1;
-  return Math.min(1,attack.reduce((n,e)=>n+(e.criticalChance??0),0)+defense.reduce((n,e)=>n+(e.criticalTakenChance??0),0));
+  return Math.min(1,attack.reduce((n,e)=>n+(e.criticalChance??0),data.system.criticalRate)+defense.reduce((n,e)=>n+(e.criticalTakenChance??0),0));
 }
 export function wakeOnDamage(engine,target){
   if(target.hp<=0)return;

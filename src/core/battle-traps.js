@@ -4,6 +4,7 @@ import {battleAlive} from './frontline-lifecycle.js';
 import {feigning,sealBones} from './feigned-death.js';
 import {applyStun,clearGuard,guarded} from './battle-turns.js';
 import {applyStatus,hasActiveStatus} from './status-effects.js';
+import {hasMonsterHabit,MONSTER_HABITS} from './monster-habits.js';
 import {abilityCategory} from './ability-category.js';
 
 import {units,unit,name,enemySide,hostile,traps,spec,owned,remove,trigger} from './battle-trap-state.js';
@@ -40,20 +41,28 @@ export function placementProblem(engine,owner,skill,target=null) {
   return '';
 }
 export function setBattleTrap(engine,owner,target,id) {
+  placeTrap(engine,owner,target,id,false);
+}
+function placeTrap(engine,owner,target,id,prepared) {
   const s=engine.state, skill=engine.data.skills[id], effect=skill?.effects[0];
   if(effect?.type!=='set_trap'||!s.battle||!battleAlive(s,owner)||placementProblem(engine,owner,skill,target))return;
   const kind=effect.trap, previous=owned(engine,owner);
-  if(kind==='barb' && previous?.skill===id){
+  if(!prepared && previous?.prepared)return;
+  if(!prepared && kind==='barb' && previous?.skill===id){
     (previous.needles??=[3]).push(3);
     s.battle.log.push(name(engine,owner)+'は返し針を重ねた。残り'+previous.needles.length+'本。');
     return;
   }
-  if(previous)remove(s,previous);
+  if(previous && !prepared)remove(s,previous);
   if(owner.instance && (skill.materials||kind==='chime')){
     const expenses=s.battle.trapExpenses??={};
     (expenses[unitKey(owner)]??=[]).push(kind);
   }else if(kind==='chime')s.gold-=15;
   const t={owner:unitKey(owner),target:unitKey(target),skill:id};
+  if(prepared){
+    t.prepared=true;
+    owner.mp-=skill.mp;
+  }
   if(TRAP_DURATION[kind])t.expires=s.battle.round+TRAP_DURATION[kind]-1;
   if(kind==='barb')t.needles=[3];
   if(kind==='pendulum'){t.towardEnemy=!Boolean(owner.instance);t.remaining=3;}
@@ -63,16 +72,20 @@ export function setBattleTrap(engine,owner,target,id) {
 }
 export function goblinTrap(engine,owner,allies,foes) {
   const previous=owned(engine,owner);
-  const level=engine.data.enemies[owner.id].level??owner.levelBand??1;
-  const pick=list=>list[Math.floor(engine.random()*list.length)];
   if(previous){
+    if(previous.prepared)return null;
     if(previous.skill==='trap_barb' && !placementProblem(engine,owner,engine.data.skills.trap_barb) && engine.random()<.4)return {id:'trap_barb',target:owner};
     return null;
   }
+  return chooseGoblinTrap(engine,owner,allies,foes);
+}
+function chooseGoblinTrap(engine,owner,allies,foes,excludedKinds=[]) {
+  const level=engine.data.enemies[owner.id].level??owner.levelBand??1;
+  const pick=list=>list[Math.floor(engine.random()*list.length)];
   const choices=[];
   for(const id of trapSkillChoices(engine.data,level)){
     const skill=engine.data.skills[id],kind=skill.effects[0].trap;
-    if(owner.mp<skill.mp||placementProblem(engine,owner,skill))continue;
+    if(excludedKinds.includes(kind)||owner.mp<skill.mp||placementProblem(engine,owner,skill))continue;
     if(kind==='fireline' && foes.filter(u=>hasActiveStatus(engine.data,engine.state,u,'oiled')).length<2)continue;
     if(kind==='ceiling' && foes.length<2)continue;
     let candidates=skill.target==='self'?[owner]:skill.target==='ally'?allies:foes;
@@ -85,6 +98,24 @@ export function goblinTrap(engine,owner,allies,foes) {
   const kind=pick([...new Set(choices.map(v=>v.kind))]);
   const option=pick(choices.filter(v=>v.kind===kind));
   return {id:option.id,target:pick(option.candidates)};
+}
+export function prepareAmbushTraps(engine) {
+  const s=engine.state,habit=MONSTER_HABITS.ambush_traps;
+  const allies=s.battle.enemies.filter(u=>battleAlive(s,u));
+  const foes=s.members.map(id=>s.actors[id]).filter(u=>battleAlive(s,u));
+  if(!foes.length)return;
+  for(const owner of allies){
+    if(!hasMonsterHabit(engine.data,owner,'ambush_traps')||engine.random()>=habit.chance)continue;
+    const kinds=[];
+    for(let i=0;i<habit.count;i++){
+      const choice=chooseGoblinTrap(engine,owner,allies,foes,kinds);
+      if(!choice)break;
+      const skill=engine.data.skills[choice.id];
+      if(!kinds.length)s.battle.log.push(owner.name+'の伏せ罠！');
+      placeTrap(engine,owner,choice.target,choice.id,true);
+      kinds.push(skill.effects[0].trap);
+    }
+  }
 }
 function addTrapStun(engine, target, count) {
   if (applyStun(engine,target,{count,stack:'add'})) {
@@ -233,17 +264,26 @@ export function trapsValid(data,s) {
   const b=s.battle,list=b?.traps??[];
   if(!b)return true;
   if(!Array.isArray(s.battle.enemies)||!Array.isArray(s.members)||!s.actors||!s.battle.enemies.every(u=>u?.instance)||!s.members.every(id=>s.actors[id]))return false;
-  if(!Array.isArray(list)||b.traps!==undefined&&!list.length||list.length>s.members.length+b.enemies.length)return false;
+  if(!Array.isArray(list)||b.traps!==undefined&&!list.length||list.length>s.members.length+b.enemies.length*MONSTER_HABITS.ambush_traps.count)return false;
   const keys=new Set(units(s).map(unitKey)),owners=new Set();
   const keyList=(v,side)=>v===undefined||Array.isArray(v)&&v.length<=keys.size&&new Set(v).size===v.length&&v.every(k=>keys.has(k)&&enemySide(k)===side);
   if(b.cocoonSaved!==undefined && (!Array.isArray(b.cocoonSaved)||new Set(b.cocoonSaved).size!==b.cocoonSaved.length||!b.cocoonSaved.every(k=>keys.has(k))))return false;
   if(b.trapExpenses!==undefined && (!b.trapExpenses||typeof b.trapExpenses!=='object'||Array.isArray(b.trapExpenses)||!Object.entries(b.trapExpenses).every(([k,paid])=>keys.has(k)&&enemySide(k)&&Array.isArray(paid)&&paid.length>0&&new Set(paid).size===paid.length&&paid.every(v=>['chime','lifeline','beacon'].includes(v)))))return false;
   const count=(v,min,max)=>Number.isInteger(v)&&v>=min&&v<=max;
-  const unique=new Set();
+  const unique=new Set(),preparedKinds=new Map();
   return list.every(t=>{
     if(!t||!keys.has(t.owner)||!keys.has(t.target)||owners.has(t.owner))return false;
-    owners.add(t.owner);
     const effect=data.skills[t.skill]?.effects?.[0],kind=effect?.trap,foe=!enemySide(t.owner);
+    if(t.prepared!==undefined){
+      const owner=unit(s,t.owner),kinds=preparedKinds.get(t.owner)??new Set();
+      if(t.prepared!==true||!hasMonsterHabit(data,owner,'ambush_traps')||kinds.has(kind)||kinds.size>=MONSTER_HABITS.ambush_traps.count)return false;
+      if(!trapSkillChoices(data,data.enemies[owner.id].level??owner.levelBand??1).includes(t.skill))return false;
+      kinds.add(kind);
+      preparedKinds.set(t.owner,kinds);
+    }else{
+      if(preparedKinds.has(t.owner))return false;
+      owners.add(t.owner);
+    }
     const additions={barb:['needles'],pendulum:['remaining','towardEnemy'],beacon:['remaining'],cup:['reserve'],ring:['remaining','partner'],return:['previous'],chime:['charged'],bell:['charged']};
     const extra=additions[kind]??[];
     const duration=TRAP_DURATION[kind]??(kind==='bell'&&t.charged?2:0);
@@ -260,7 +300,7 @@ export function trapsValid(data,s) {
     if(kind==='ring' && (t.partner!==undefined?(!keys.has(t.partner)||t.partner===t.target||enemySide(t.partner)!==foe||!count(t.remaining,1,2)):t.remaining!==undefined))return false;
     if(t.previous!==undefined&&(!keys.has(t.previous)||enemySide(t.previous)===foe))return false;
     if(t.reserve!==undefined&&!count(t.reserve,1,60))return false;
-    return effect?.type==='set_trap' && Object.keys(t).every(k=>['owner','target','skill','guards','followers','first','round',...(duration?['expires']:[]),...extra].includes(k)) &&
+    return effect?.type==='set_trap' && Object.keys(t).every(k=>['owner','target','skill','prepared','guards','followers','first','round',...(duration?['expires']:[]),...extra].includes(k)) &&
       (enemySide(t.target)===foe)===(data.skills[t.skill].target==='enemy') &&
       (t.guards===undefined||kind==='vise'&&keyList(t.guards,foe)) &&
       (t.followers===undefined||kind==='snare'&&keyList(t.followers,foe)) &&
