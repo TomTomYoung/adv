@@ -2,7 +2,7 @@
 // healing, enemy HP changes or encounter suppression. This is a fixed policy,
 // not a claim that every player route or party composition has been balanced.
 import assert from 'node:assert/strict';
-import {pathTo,drain,inspect,goTownLocation,data} from '../tests/helpers.mjs';
+import {pathTo,drain,inspect,goTownLocation,data,gridTestData} from '../tests/helpers.mjs';
 import {GameEngine} from '../src/core/engine.js';
 import {activeActor,battleSkillPlan,enemyStats} from '../src/core/battle.js';
 import {projectBattleSkills} from '../src/application/job-projection.js';
@@ -34,7 +34,7 @@ export function campaignGridMove(g,a){
 export class Campaign {
  constructor({seed=1907,size=4,mode='classic',optional=true,training=false,fieldTraining=false,route='standard',questOrder='standard',loadout='standard'}={}){
   assert.ok(['standard','shortcuts'].includes(route));assert.ok(['standard','reverse'].includes(questOrder));assert.ok(['standard','bow'].includes(loadout));
-  this.options={seed,size,mode,optional,training,fieldTraining,route,questOrder,loadout};this.g=new GameEngine(data,seed);drain(this.g);
+  this.options={seed,size,mode,optional,training,fieldTraining,route,questOrder,loadout};this.g=new GameEngine(mode==='grid'?gridTestData:data,seed);drain(this.g);
   this.report={...this.options,skillUses:{},checkpoints:[],battles:[],purchases:[],consumed:{},returns:[],connections:{},opened:[],oilSpentWalking:0,mpSpent:0,rests:0,spentGold:0,spentGems:0,minOil:180};
   this.supplying=false;
  }

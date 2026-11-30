@@ -1,3 +1,4 @@
+import {battleModes,playableBattleMode} from './core/battle-modes.js';
 import {loadContent} from './core/loader.js';
 import {readContentJson} from './core/read-content-json.js';
 import {projectGame} from './application/projection.js';
@@ -64,12 +65,14 @@ async function selectEdition(edition,preferred,options={}){
     if(version!==loadVersion)return false;
     const errors=questPartyErrors(next,catalog);
     if(errors.length){cache.delete(edition);throw Error(errors.slice(0,3).join(' / '));}
+    const modeLabels={auto:'本編の指定',classic:'Classic',grid:'Grid',frontline:'Frontline'};
+    fill('battle-mode',['auto',...battleModes(next)].map(id=>[id,modeLabels[id]]),$('battle-mode').value);
     data=next;
     loading=false;
     $('edition').value=edition;
     filterQuests(preferred);
     for(const [key,id] of [['party','party'],['level','level'],['outcome','outcome'],['start','start'],['battleMode','battle-mode'],['seed','seed']]){
-      if(options[key]!==undefined)$(id).value=String(options[key]);
+      if(options[key]!==undefined)$(id).value=key==='battleMode'?playableBattleMode(data,options[key]):String(options[key]);
     }
     refreshParty();
     status(`${Object.keys(data.quests).length}件の想定を読み込みました。`);

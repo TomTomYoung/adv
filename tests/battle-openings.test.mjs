@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {data,drain} from './helpers.mjs';
+import {gridTestData as data,drain} from './helpers.mjs';
 import {GameEngine} from '../src/core/engine.js';
 import {applySkill} from '../src/core/battle.js';
 import {battleTrapLabels,disarmBattleTrap,settleTrapDeaths} from '../src/core/battle-traps.js';

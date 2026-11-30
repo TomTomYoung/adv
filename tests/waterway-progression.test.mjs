@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
-import {data,newGame,drain,walk,navigateMaps,inspect,goTownLocation} from './helpers.mjs';
+import {gridTestData as data,newGridTestGame as newGame,drain,walk,navigateMaps,inspect,goTownLocation} from './helpers.mjs';
 import {campPlan,checkpointPlan} from '../src/core/expedition.js';
 import {connectionBlocked,connectionSide} from '../src/core/systems/map-connections.js';
 import {validateSave} from '../src/core/save.js';

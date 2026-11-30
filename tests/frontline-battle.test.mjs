@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {data,drain} from './helpers.mjs';
+import {gridTestData as data,drain} from './helpers.mjs';
 import {GameEngine} from '../src/core/engine.js';
 import {testerPreset,createTesterEngine,testerProfile,testerCurrentUnit,testerPlan,validateTesterCase} from '../src/application/battle-tester-model.js';
 import {frontlineTargetPlan,frontlineTargetingErrors,frontlineAreaCells} from '../src/core/frontline-targeting.js';

@@ -7,7 +7,9 @@ import {GameEngine,DIRECTIONS} from '../src/core/engine.js';
 import {activeActor} from '../src/core/battle.js';
 import {dungeonInterior,locationRoot} from '../src/core/world.js';
 export const data=await loadContent(file=>fs.readFile(path.resolve(import.meta.dirname,'..',file),'utf8').then(JSON.parse));
-export function newGame(seed=42){const engine=new GameEngine(data,seed);drain(engine);return engine;}
+export const gridTestData={...data,game:{...data.game,battle:{...data.game.battle,gridEnabled:true}}};
+export const newGridTestGame=(seed=42)=>newGame(seed,gridTestData);
+export function newGame(seed=42,content=data){const engine=new GameEngine(content,seed);drain(engine);return engine;}
 export function drain(engine){let fuel=1000;while(['text','battle_result'].includes(engine.state.waiting?.type)||engine.state.waiting?.type==='command'&&engine.state.waiting.command==='result'){assert.ok(--fuel);engine.dispatch({type:'advance'});}}
 // Select the same physical object a test intends to inspect when several
 // nearby objects now share the message window. Never choose story decisions.

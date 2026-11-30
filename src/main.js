@@ -1,5 +1,6 @@
 import {PresentationClock} from './application/presentation-clock.js';
 import {ScenarioEditionSession} from './application/scenario-editions.js';
+import {battleModes} from './core/battle-modes.js';
 import {loadPlayableContent} from './core/loader.js';
 import {readContentJson} from './core/read-content-json.js';
 import {runtimeReader,versionRuntimeAssets} from './application/runtime-content.js';
@@ -85,7 +86,12 @@ function menu(){
     catch(error){status(`記録を書き出せませんでした。 ${error.message}`);}
   }));dialog.append(row);
   const label=make('label','記録ファイルを読み込む'),input=make('input');input.type='file';input.accept='.json,application/json';input.addEventListener('change',()=>{const f=input.files[0];if(!f)return;editionAction(async()=>{if(f.size>data.system.maxSaveBytes)throw Error('記録ファイルが大きすぎます。');await editionSession.importSave(await f.text());});});label.append(input);dialog.append(label);
-  const battleLabel=make('label','戦闘方式'),battleMode=make('select');battleMode.setAttribute('aria-label','戦闘方式');for(const [id,name] of [['auto','自動（遭遇設定に従う）'],['classic','従来式'],['grid','Grid（位置・射程）'],['frontline','Frontline（前中後衛）']])battleMode.append(new Option(name,id));battleMode.value=lastModel.battleModePreference;battleMode.disabled=lastModel.busy;battleMode.addEventListener('change',()=>dispatch({type:'battle.mode.set',mode:battleMode.value}));battleLabel.append(battleMode);dialog.append(battleLabel,make('p','次の戦闘から反映します。戦闘側で指定された方式が優先されます。'));
+  const battleLabel=make('label','戦闘方式'),battleMode=make('select');
+  battleMode.setAttribute('aria-label','戦闘方式');
+  const modeLabels={auto:'自動（遭遇設定に従う）',classic:'従来式',grid:'Grid（位置・射程）',frontline:'Frontline（前中後衛）'};
+  for(const id of ['auto',...battleModes(engine.data)])battleMode.append(new Option(modeLabels[id],id));
+  battleMode.value=lastModel.battleModePreference;battleMode.disabled=lastModel.busy;
+  battleMode.addEventListener('change',()=>dispatch({type:'battle.mode.set',mode:battleMode.value}));battleLabel.append(battleMode);dialog.append(battleLabel,make('p','次の戦闘から反映します。戦闘側で指定された方式が優先されます。'));
   const section=make('div');section.className='modal-section';const volumeLabel=make('label','音量'),volume=make('input');volume.type='range';volume.min='0';volume.max='100';volume.value=String(settings.volume*100);volume.addEventListener('input',()=>{settings.volume=Number(volume.value)/100;storageWrite('settings',JSON.stringify(settings));syncAudio();});volumeLabel.append(volume);section.append(volumeLabel,make('p','音量0は消音です。右上の「音：再生中」で再生状態を確認できます。'));
   const seLabel=make('label','SE音量'),seVolume=make('input');seVolume.type='range';seVolume.min='0';seVolume.max='100';seVolume.value=String(settings.seVolume*100);seVolume.addEventListener('input',()=>{settings.seVolume=Number(seVolume.value)/100;storageWrite('settings',JSON.stringify(settings));syncAudio();});seLabel.append(seVolume);section.append(seLabel);
   const motionLabel=make('label','画面演出'),motion=make('select');motion.setAttribute('aria-label','画面演出');for(const [id,name] of [['full','通常'],['reduced','動きを控える'],['off','切']])motion.append(new Option(name,id));motion.value=settings.effects;motion.addEventListener('change',()=>{settings.effects=motion.value;storageWrite('settings',JSON.stringify(settings));render();});motionLabel.append(motion);section.append(motionLabel);

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
-import {data,newGame,drain,goTownLocation,inspect} from './helpers.mjs';
+import {gridTestData as data,newGridTestGame as newGame,drain,goTownLocation,inspect} from './helpers.mjs';
 import {validateSave} from '../src/core/save.js';
 import {oilTotal} from '../src/core/expedition-oil.js';
 import {capacityUpgradePlan,weaponCraftPlan,workshopDefinitionErrors} from '../src/core/expedition-workshop.js';

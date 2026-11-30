@@ -1,3 +1,4 @@
+import {playableBattleMode} from '../core/battle-modes.js';
 import {GameEngine} from '../core/engine.js';
 import {acceptedStoryRouteData} from '../core/accepted-story-routes.js';
 import {nextFormation} from '../core/battle-formation.js';
@@ -82,7 +83,8 @@ function preparePrerequisites(engine,id){
 }
 
 export function createQuestTrial(data,catalog,options){
-  const {quest,party,level,seed=1907,start='reception',battleMode='auto',outcome}=options;
+  const {quest,party,level,seed=1907,start='reception',battleMode:requestedMode='auto',outcome}=options;
+  const battleMode=playableBattleMode(data,requestedMode);
   const plan=catalog.quests?.[data.scenarioEdition]?.[quest],team=catalog.parties?.[party];
   if(!plan||!plan.parties.includes(party)||!team||!integer(level,plan.level.min,plan.level.max)||!integer(seed,1,4294967295)||!['reception','site'].includes(start)||!['auto','classic','grid','frontline'].includes(battleMode)||outcome!==undefined&&!own(data.quests[quest].outcomes,outcome))throw Error('依頼・編成・レベル帯・シード・開始条件を確認してください。');
   const engine=new GameEngine(data,seed),s=engine.state;

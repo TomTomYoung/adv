@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {data, newGame} from './helpers.mjs';
+import {gridTestData as data, newGridTestGame as newGame} from './helpers.mjs';
 import {applySkill,battleSkillPlan} from '../src/core/battle.js';
 import {applyGuard} from '../src/core/battle-turns.js';
 import {applyStatus} from '../src/core/status-effects.js';
