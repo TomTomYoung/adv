@@ -337,3 +337,83 @@ test('振り子の空振りは二連撃の初弾だけ。音叉が返す二打�
   setBattleTrap(g,enemy,enemy,'trap_fork');hp=enemy.hp;const own=n.hp;nioCast(g,'white_fang',enemy);
   assert.equal(hp-enemy.hp,normal);assert.ok(n.hp<own);assert.ok(!s.battle.traps);
 });
+
+function induce(g,trap) {
+  next(g,g.state.actors.nio);
+  return g.dispatch({type:'battle',action:'skill',skill:'trigger_trap',target:trap.owner+'/'+trap.skill});
+}
+
+for(const mode of ['classic','grid','frontline']){
+  test(mode+' 罠誘発で選んだ返し針だけが空振りし、水の鈴を選ぶと敵味方の油が消える',()=>{
+    const g=trial(mode,[dummy]),s=g.state,nio=s.actors.nio,foe=s.battle.enemies[0];
+    setBattleTrap(g,foe,foe,'trap_barb');setBattleTrap(g,foe,foe,'trap_barb');
+    setBattleTrap(g,nio,nio,'trap_bell_water');
+    const [needles,bell]=s.battle.traps;
+    const hp=[nio.hp,foe.hp],mp=nio.mp;
+    applyStatus(g.data,s,nio,'oiled');applyStatus(g.data,s,foe,'oiled');
+    assert.ok(induce(g,needles));assert.deepEqual(needles.needles,[2,2]);assert.deepEqual([nio.hp,foe.hp],hp);
+    assert.equal(nio.mp,mp-3);assert.ok(nio.statuses.includes('oiled'));assert.ok(foe.statuses.includes('oiled'));
+    assert.ok(induce(g,bell));assert.deepEqual(s.battle.traps,[needles]);
+    assert.ok(!nio.statuses.includes('oiled')&&!foe.statuses.includes('oiled'));
+    next(g,nio);const before=g.save();assert.equal(induce(g,bell),false);
+    assert.equal(nio.mp,mp-6);assert.deepEqual(JSON.parse(g.save()).state.battle,JSON.parse(before).state.battle);
+  });
+  test(mode+' ダミー3基と本物が共存し、解除1回につきダミーが1基ずつ減る',()=>{
+    const g=trial(mode,[trapper]),s=g.state,b=s.battle,nio=s.actors.nio,foe=b.enemies[0];
+    nioCast(g,'trap_dummy');nioCast(g,'trap_barb');setBattleTrap(g,foe,foe,'trap_net');setBattleTrap(g,foe,foe,'trap_dummy');
+    assert.equal(b.traps.length,4);
+    assert.equal(battleSkillPlan(g,'nio','trap_dummy').ok,false);
+    const fake=b.traps.find(t=>t.owner===unitKey(foe)&&t.skill==='trap_dummy');
+    assert.equal(battleSkillPlan(g,'nio','trigger_trap',fake.owner+'/'+fake.skill).ok,false);
+    for(const expected of [2,1,0]){
+      nioCast(g,'battle_disarm');
+      assert.equal(b.traps.find(t=>t.owner===unitKey(foe)&&t.skill==='trap_dummy')?.remaining??0,expected);
+      assert.ok(b.traps.some(t=>t.skill==='trap_net'));
+      assert.deepEqual(validateSave(JSON.parse(g.save()),g.data),[]);
+    }
+    reload(g);nioCast(g,'battle_disarm');
+    assert.deepEqual(g.state.battle.traps.map(t=>t.skill),['trap_dummy','trap_barb']);
+  });
+}
+
+test('誘発で灯台の標的・残弾、振り子の向き、受け皿の蓄えを引き継ぐ',()=>{
+  const g=trial('classic',[dummy]),s=g.state,b=s.battle,nio=s.actors.nio,foe=b.enemies[0];
+  setBattleTrap(g,nio,foe,'trap_beacon');
+  const beacon=b.traps[0],hp=foe.hp;
+  assert.ok(induce(g,beacon));assert.ok(foe.hp<hp);assert.equal(beacon.remaining,2);
+  assert.ok(induce(g,beacon));assert.ok(induce(g,beacon));assert.equal(b.traps,undefined);
+  setBattleTrap(g,nio,nio,'trap_pendulum');
+  const swing=b.traps[0];assert.ok(induce(g,swing));assert.equal(swing.towardEnemy,false);assert.equal(swing.remaining,2);
+  setBattleTrap(g,nio,nio,'trap_cup');
+  const cup=b.traps[0];cup.reserve=30;nio.hp-=50;const wounded=nio.hp;
+  assert.ok(induce(g,cup));assert.equal(nio.hp,wounded+30);assert.equal(b.traps,undefined);
+});
+
+test('ダミーだけなら罠誘発は使えず、残数や期限の破損した保存記録は拒否する',()=>{
+  const g=trial('classic',[dummy]),nio=g.state.actors.nio;
+  nioCast(g,'trap_dummy');const saved=JSON.parse(g.save());
+  assert.equal(battleSkillPlan(g,'nio','trigger_trap').ok,false);
+  for(const edit of [t=>t[0].remaining=4,t=>t[0].remaining=0,t=>t[0].expires+=1,t=>t.push({...t[0]}),t=>t[0].prepared=true]){
+    const copy=structuredClone(saved);edit(copy.state.battle.traps);assert.ok(validateSave(copy,g.data).length);
+  }
+  reload(g);assert.equal(g.state.battle.traps[0].remaining,3);
+});
+
+test('ゴブリン罠師は本物の前にダミーを解除し、高Lvでは自分の罠を守って相手の針を空撃ちさせる',()=>{
+  const g=trial('classic',[trapper]),s=g.state,nio=s.actors.nio,gob=s.battle.enemies[0];
+  setBattleTrap(g,nio,nio,'trap_barb');setBattleTrap(g,nio,nio,'trap_dummy');
+  setBattleTrap(g,gob,gob,'trap_net');
+  const [barb,fakes,net]=s.battle.traps;
+  g.random=()=>.1;
+  enemyTurn(g,gob);
+  assert.equal(fakes.remaining,2);assert.deepEqual(barb.needles,[3]);
+
+  g.data.enemies[trapper]={...g.data.enemies[trapper],level:8};gob.mp=12;
+  const hp=[gob.hp,nio.hp];enemyTurn(g,gob);
+  assert.deepEqual([gob.hp,nio.hp],hp);assert.equal(fakes.remaining,2);
+  assert.match(s.battle.log.join(' '),/空撃ち|誰にも当たらず/);
+  assert.ok(!s.battle.traps.includes(barb)); // 20%の破損判定も通常どおり。
+  enemyTurn(g,gob);
+  assert.ok(s.battle.traps.includes(net));
+  assert.equal(s.battle.traps.find(t=>t.owner===unitKey(gob)&&t.skill==='trap_dummy')?.remaining,3);
+});

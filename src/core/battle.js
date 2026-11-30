@@ -1,6 +1,6 @@
 import {afterIncomingHit,aimBeacon,finishHitEffects,forgetReturnTarget,magicPaid,passHealing,protectedDamage,swingPendulum,trapRoundEnd,trapSpellCost,turnFork} from './battle-trap-effects.js';
 import {giveMedicine,chooseHerbalistMedicine} from './medicines.js';
-import {bellBlocksDamage,disarmBattleTrap,afterTrapAction,placementProblem,prepareAmbushTraps,setBattleTrap,settleTrapDeaths,snareAttack,spreadTrapFire,trapDamageRate,viseStopsCover} from './battle-traps.js';
+import {bellBlocksDamage,disarmBattleTrap,afterTrapAction,placementProblem,goblinInductionTarget,inducibleTraps,induceBattleTrap,trapKey,prepareAmbushTraps,setBattleTrap,settleTrapDeaths,snareAttack,spreadTrapFire,trapDamageRate,viseStopsCover} from './battle-traps.js';
 import {sootOnHit} from './soot-smoke.js';
 import {oilBurnout,slimeAfterDamage,slimeDeflect,slimeHitType,slimeInitiative,slimeMoved,slimePower,slimeTurn} from './slime-actions.js';
 import {settleSkeletonCrown,skeletonAfterDamage,skeletonGuardBroken,skeletonInterrupted,skeletonTurn} from './skeleton-actions.js';
@@ -117,6 +117,13 @@ export function battleSkillPlan(engine,actorId,skillId,targetId,options={}){
   const grant=permission(engine.data,s,actorId,skillId,'battle.skill');
   if(!grant)return fail('この職業・レベルでは習得していません。');
   const reason=statusAbilityReason(engine.data,s,s.actors[actorId],skillId)||effectsProblem(engine.data,skill,s)||placementProblem(engine,s.actors[actorId],skill)||costProblem(engine.data,s,actorId,trapSpellCost(engine,s.actors[actorId],skillId,skill));if(reason)return fail(reason);
+  if(skill.effects.some(e=>e.type==='trigger_trap')){
+    const pool=inducibleTraps(s),actor=s.actors[actorId];
+    if(!pool.length)return fail('誘発できる罠がありません。');
+    const self=targetId==null||[actorId,unitKey(actor)].includes(targetId);
+    const trap=self?pool[0]:pool.find(t=>trapKey(t)===targetId);
+    return trap?{ok:true,skill,targets:[actor],trap}:fail('選んだ罠はもうありません。');
+  }
   if(skill.effects.some(e=>e.type==='disarm_trap')&&!b.traps?.length)return fail('戦場に解除できる罠がありません。');
   if(skill.effects.some(e=>e.type==='repel')){
     if(!canRepel(engine.data,s,skill))return fail('この火で撃退できるのは、篝火の迷宮のくらがりです。');
@@ -235,6 +242,11 @@ function applySkillEffects(engine,source,target,skill,skillId,enemySource,itemId
   }
   let brokeGuard=false;
   for(const effect of skill.effects){
+    if(effect.type==='trigger_trap'){
+      induceBattleTrap(engine,source,trapAction?.selectedTrap,
+        (owner,victim,id,power,element)=>trapStrike(engine,owner,victim,id,power,element),victim=>igniteOil(engine,victim,false));
+      continue;
+    }
     if(effect.type==='disarm_trap'){disarmBattleTrap(engine,source);continue;}
     if(effect.type==='medicine'){giveMedicine(engine,target,targetStats.hp,effect,skill,source);continue;}
     if(effect.type==='frontline_remove'){removeFrontline(engine,target);break;}
@@ -433,7 +445,7 @@ function trapStrike(engine,owner,victim,id,power,element='physical') {
   applySkill(engine,owner,victim,id==='attack'?base:counter,id,Boolean(owner.instance),null,id==='attack',element==='physical'?null:{snapshot:damageSnapshot(engine,owner,victim,Boolean(owner.instance)),factor:power,basis:'final',finalBase:{}},power,null,null,action);
   finishHitEffects(engine,action);
 }
-function useSkill(engine,source,targets,skill,skillId,enemySource=false,itemId=null,reaction=false){
+function useSkill(engine,source,targets,skill,skillId,enemySource=false,itemId=null,reaction=false,selectedTrap=null){
   const physicalPower=actionPower(engine.data,dungeonBuffs(engine.data,engine.state),unitKey(source));
   const origin=describeTarget(engine,unitKey(source)),sourceName=source.name??engine.data.actors[source.id]?.name??'対象';
   if(skillId==='stone_beetle_throw' || skillId==='family_goblin_5_slinger' && source.classSkill===skillId){
@@ -469,7 +481,7 @@ function useSkill(engine,source,targets,skill,skillId,enemySource=false,itemId=n
   targets=sampleSkillTargets(engine,source,skill,skillId,targets);
   const defended=familyIntercept(engine,source,targets,skill);
   targets=defended[0]===targets[0]?rollingShellIntercept(engine,source,defended,skill,skillId):defended;
-  const trapAction={};
+  const trapAction=selectedTrap?{selectedTrap}:{};
   if(engine.state.battle.traps && snareAttack(engine,source,targets,trapContact(engine,source,skill,skillId)))return false;
   const singleOpponent=targets.length===1 && skill.target==='enemy' && Boolean(source.instance)!==Boolean(targets[0].instance) && (skill.targeting?.area?.shape??'single')==='single';
   let blank=singleOpponent && !reaction && !itemId && trapContact(engine,source,skill,skillId) && swingPendulum(engine,source,false);
@@ -564,6 +576,11 @@ function performSkill(engine,source,selection){
   }
   const {skill,skillId,targets,itemId}=selection,enemySource=Boolean(source.instance),s=engine.state;
   if(skill.effects[0]?.type==='set_trap' && placementProblem(engine,source,skill,targets?.[0]))return false;
+  let selectedTrap=selection.trap;
+  if(skill.effects.some(e=>e.type==='trigger_trap')){
+    selectedTrap??=enemySource?goblinInductionTarget(engine,source):inducibleTraps(s)[0];
+    if(!selectedTrap||!inducibleTraps(s).includes(selectedTrap))return false;
+  }
   const paid=itemId?skill:trapSpellCost(engine,source,skillId,skill,true);
   if(itemId)engine.give(itemId,-1);
   else if(enemySource)source.mp-=paid.mp;
@@ -593,7 +610,7 @@ function performSkill(engine,source,selection){
     }
     return;
   }
-  const results=useSkill(engine,source,targets,skill,skillId,enemySource,itemId,selection.reaction);
+  const results=useSkill(engine,source,targets,skill,skillId,enemySource,itemId,selection.reaction,selectedTrap);
   if(results&&skill.selfEffects?.length)applySkill(engine,source,source,{...skill,effects:skill.selfEffects},skillId,enemySource,null,false);
   return results;
 }

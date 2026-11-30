@@ -8,18 +8,31 @@ import {hasMonsterHabit,MONSTER_HABITS} from './monster-habits.js';
 import {abilityCategory} from './ability-category.js';
 
 import {units,unit,name,enemySide,hostile,traps,spec,owned,remove,trigger} from './battle-trap-state.js';
-import {advancedTrapLabel,afterMarkedAttack,settleMarkedTarget} from './battle-trap-effects.js';
+import {advancedTrapLabel,afterMarkedAttack,settleMarkedTarget,advancePendulum,fireBeacon,finishHitEffects,returnStrike,spreadLegacyPoison} from './battle-trap-effects.js';
 
 export function disarmBattleTrap(engine, source) {
   const list=traps(engine.state);
-  const trap=list.find(t=>hostile(t,source)) ?? list[0];
+  const enemyTraps=list.filter(t=>hostile(t,source));
+  const side=enemyTraps.length?enemyTraps:list;
+  const trap=side.find(t=>t.skill==='trap_dummy')??side[0];
   if(!trap)return;
+  if(trap.skill==='trap_dummy'){
+    if(--trap.remaining===0)remove(engine.state,trap);
+    engine.state.battle.log.push(name(engine,source)+'はダミー罠を1基解除した。残り'+trap.remaining+'基。');
+    return;
+  }
   remove(engine.state,trap);
   engine.state.battle.log.push(name(engine,source)+'は'+name(engine,unit(engine.state,trap.owner))+'の'+engine.data.skills[trap.skill].name+'を解除した。');
 }
+export function trapKey(t) {return t.owner+'/'+t.skill;}
+export function inducibleTraps(s) {return traps(s).filter(t=>t.skill!=='trap_dummy');}
+export function trapLabel(engine,t){
+  const s=engine.state;
+  return name(engine,unit(s,t.owner))+'の'+engine.data.skills[t.skill].name+'（'+name(engine,unit(s,t.target))+advancedTrapLabel(engine,t)+'）';
+}
 export function battleTrapLabels(engine) {
   const s=engine.state;
-  return traps(s).map(t=>name(engine,unit(s,t.owner))+'の'+engine.data.skills[t.skill].name+'（'+name(engine,unit(s,t.target))+advancedTrapLabel(engine,t)+'）');
+  return traps(s).map(t=>trapLabel(engine,t));
 }
 export function placementProblem(engine,owner,skill,target=null) {
   const effect=skill.effects[0];
@@ -29,6 +42,7 @@ export function placementProblem(engine,owner,skill,target=null) {
   const same=u=>Boolean(owner.instance)===Boolean(u.instance);
   if(target && (skill.target==='enemy')===same(target))return 'この陣営には設置できません。';
   if(target && (kind==='coffin'?!feigning(target):!battleAlive(s,target)))return '設置対象の状態が合いません。';
+  if(kind==='dummy' && list.some(t=>t.skill==='trap_dummy' && t.owner===unitKey(owner)))return '自分のダミー罠が残っています。';
   if(kind==='barb' && previous?.skill==='trap_barb' && previous.needles?.length>=3)return '返し針は3本までです。';
   if(kind==='pendulum' && list.some(t=>t.skill==='trap_pendulum'))return '振り子は戦場に1基までです。';
   if(kind==='beacon' && list.some(t=>t.skill==='trap_beacon'&&!hostile(t,owner)))return '灯台は各陣営1基までです。';
@@ -47,6 +61,12 @@ function placeTrap(engine,owner,target,id,prepared) {
   const s=engine.state, skill=engine.data.skills[id], effect=skill?.effects[0];
   if(effect?.type!=='set_trap'||!s.battle||!battleAlive(s,owner)||placementProblem(engine,owner,skill,target))return;
   const kind=effect.trap, previous=owned(engine,owner);
+  if(kind==='dummy'){
+    const remaining=3;
+    (s.battle.traps??=[]).push({owner:unitKey(owner),target:unitKey(owner),skill:id,remaining,expires:s.battle.round+TRAP_DURATION.dummy-1});
+    s.battle.log.push(name(engine,owner)+'はダミー罠を'+remaining+'基仕掛けた。');
+    return;
+  }
   if(!prepared && previous?.prepared)return;
   if(!prepared && kind==='barb' && previous?.skill===id){
     (previous.needles??=[3]).push(3);
@@ -71,13 +91,23 @@ function placeTrap(engine,owner,target,id,prepared) {
   s.battle.log.push(name(engine,owner)+'は'+name(engine,target)+'に'+skill.name+'を仕掛けた。');
 }
 export function goblinTrap(engine,owner,allies,foes) {
-  const previous=owned(engine,owner);
+  const previous=owned(engine,owner),d=engine.data;
+  const level=d.enemies[owner.id].level??owner.levelBand??1;
+  if(level>=d.jobProfile.personalSkills.nio.trigger_trap && owner.mp>=d.skills.trigger_trap.mp && goblinInductionTarget(engine,owner) && engine.random()<.4)return {id:'trigger_trap',target:owner};
+  if(owner.mp>=d.skills.battle_disarm.mp && inducibleTraps(engine.state).some(t=>hostile(t,owner)) && engine.random()<.3)return {id:'battle_disarm',target:owner};
   if(previous){
+    const dummy=engine.data.skills.trap_dummy;
+    if(level>=d.jobProfile.personalSkills.nio.trap_dummy && owner.mp>=dummy.mp && !placementProblem(engine,owner,dummy) && engine.random()<.3)return {id:'trap_dummy',target:owner};
     if(previous.prepared)return null;
     if(previous.skill==='trap_barb' && !placementProblem(engine,owner,engine.data.skills.trap_barb) && engine.random()<.4)return {id:'trap_barb',target:owner};
     return null;
   }
   return chooseGoblinTrap(engine,owner,allies,foes);
+}
+export function goblinInductionTarget(engine,source){
+  const s=engine.state,pool=inducibleTraps(s);
+  return pool.find(t=>!hostile(t,source)&&t.skill==='trap_beacon'&&battleAlive(s,unit(s,t.target)))
+    ??pool.find(t=>hostile(t,source)&&['trap_barb','trap_soot','trap_treadle','trap_snare','trap_net','trap_vise','trap_siphon'].includes(t.skill));
 }
 function chooseGoblinTrap(engine,owner,allies,foes,excludedKinds=[]) {
   const level=engine.data.enemies[owner.id].level??owner.levelBand??1;
@@ -85,7 +115,7 @@ function chooseGoblinTrap(engine,owner,allies,foes,excludedKinds=[]) {
   const choices=[];
   for(const id of trapSkillChoices(engine.data,level)){
     const skill=engine.data.skills[id],kind=skill.effects[0].trap;
-    if(excludedKinds.includes(kind)||owner.mp<skill.mp||placementProblem(engine,owner,skill))continue;
+    if(kind==='dummy'||excludedKinds.includes(kind)||owner.mp<skill.mp||placementProblem(engine,owner,skill))continue;
     if(kind==='fireline' && foes.filter(u=>hasActiveStatus(engine.data,engine.state,u,'oiled')).length<2)continue;
     if(kind==='ceiling' && foes.length<2)continue;
     let candidates=skill.target==='self'?[owner]:skill.target==='ally'?allies:foes;
@@ -122,6 +152,7 @@ function addTrapStun(engine, target, count) {
     engine.state.battle.log.push(name(engine,target)+'は'+count+'手分のスタンを受けた。');
   }
 }
+function maxHp(engine,target){return target.instance?target.stats.hp:engine.stats(target.id).hp;}
 function maxMp(engine, target) {
   return target.instance ? target.stats.mp : engine.stats(target.id).mp;
 }
@@ -195,16 +226,7 @@ export function afterTrapAction(engine,source,targets,results,id,skill,contact,s
     if(!hit)continue;
     const owner=unit(s,t.owner);
     if(kind==='barb'){
-      const remaining=[];
-      for(const uses of t.needles??[3]){
-        if(battleAlive(s,source)){
-          strike(owner,source,t.skill,.3);
-          if(engine.random()<.25 && applyStatus(engine.data,s,source,'poison'))s.battle.log.push(name(engine,source)+'は返し針で毒を受けた。');
-        }
-        if(uses>1 && engine.random()>=.2)remaining.push(uses-1);
-      }
-      t.needles=remaining;
-      if(!remaining.length)trigger(engine,t);
+      releaseBarbs(engine,t,source,strike);
     }else if(kind==='soot'&&guarded(s.battle,hit)){
       trigger(engine,t);
       if(battleAlive(s,source))strike(owner,source,t.skill,1.5);
@@ -216,6 +238,19 @@ export function afterTrapAction(engine,source,targets,results,id,skill,contact,s
       }else{t.first=unitKey(source);t.round=s.battle.round;}
     }
   }
+}
+function releaseBarbs(engine,t,source,strike){
+  const s=engine.state,owner=unit(s,t.owner);
+  const remaining=[];
+  for(const uses of t.needles??[3]){
+    if(battleAlive(s,source)){
+      strike(owner,source,t.skill,.3);
+      if(engine.random()<.25 && applyStatus(engine.data,s,source,'poison'))s.battle.log.push(name(engine,source)+'は返し針で毒を受けた。');
+    }
+    if(uses>1 && engine.random()>=.2)remaining.push(uses-1);
+  }
+  t.needles=remaining;
+  if(!remaining.length)trigger(engine,t);
 }
 export function viseStopsCover(engine,cover) {
   if(!guarded(engine.state.battle,cover))return false;
@@ -233,10 +268,14 @@ export function spreadTrapFire(engine,burning,ignite) {
   if(!t)return;
   const others=units(s).filter(u=>u!==burning && hostile(t,u) && battleAlive(s,u) && hasActiveStatus(engine.data,s,u,'oiled'));
   if(!others.length)return;
+  burnOilLine(engine,t,burning,others,ignite);
+}
+function burnOilLine(engine,t,burning,others,ignite) {
+  const s=engine.state;
   trigger(engine,t);
   others.forEach(ignite);
   units(s).filter(u=>!hostile(t,u)&&battleAlive(s,u)&&hasActiveStatus(engine.data,s,u,'oiled')).forEach(ignite);
-  for(const u of [burning,...others]){
+  for(const u of (burning?[burning,...others]:others)){
     if(battleAlive(s,u) && hasActiveStatus(engine.data,s,u,'ablaze'))addTrapStun(engine,u,1);
   }
 }
@@ -252,28 +291,112 @@ export function settleTrapDeaths(engine,deferLinkedDamage=false) {
     }
     settleMarkedTarget(engine,t,target);
     if(kind==='coffin' && b.enemies.some(e=>e!==target && hostile(t,e) && e.hp===0 && !feigning(e) && !b.recordedKills?.includes(e.instance))){
-      trigger(engine,t);
-      for(const e of b.enemies)if(hostile(t,e) && feigning(e))sealBones(engine,e);
-      for(const ally of units(s)){
-        if(!hostile(t,ally) && battleAlive(s,ally))recoverTrapMp(engine,ally,Math.ceil(maxMp(engine,ally)/4));
-      }
+      closeCoffin(engine,t);
     }
   }
+}
+function closeCoffin(engine,t){
+  const s=engine.state;
+  trigger(engine,t);
+  for(const e of units(s))if(hostile(t,e)&&feigning(e))sealBones(engine,e);
+  for(const ally of units(s))if(!hostile(t,ally)&&battleAlive(s,ally))recoverTrapMp(engine,ally,Math.ceil(maxMp(engine,ally)/4));
+}
+// A manual trigger has no incoming attack, spell payment or healing amount.
+// Only stored targets and resources can supply the missing parts of an effect.
+export function induceBattleTrap(engine,source,t,strike,ignite) {
+  const s=engine.state;
+  if(!inducibleTraps(s).includes(t))return false;
+  const {trap:kind,element}=spec(engine,t),owner=unit(s,t.owner),target=unit(s,t.target);
+  const log=message=>s.battle.log.push(message);
+  log(name(engine,source)+'は'+name(engine,owner)+'の'+engine.data.skills[t.skill].name+'を誘発した。');
+  switch(kind){
+    case 'barb':
+      log('返し針は誰にも当たらず、針ごとに1回分を消費した。');
+      releaseBarbs(engine,t,null,strike);
+      break;
+    case 'ceiling':
+      trigger(engine,t);
+      if(t.round===s.battle.round && t.first && battleAlive(s,unit(s,t.first)))strike(owner,unit(s,t.first),t.skill,2.5);
+      else log('吊り天井が落ちた。下には誰もいなかった。');
+      break;
+    case 'bell':
+      if(element==='lightning' && !t.charged){
+        t.charged=true;t.expires=s.battle.round+1;
+        log('雷の鈴に電気がたまった。次の魔法の消費MPを最大6肩代わりする。');
+      }else{
+        trigger(engine,t);
+        if(element==='water')finishHitEffects(engine,{wash:true});
+      }
+      break;
+    case 'fireline':
+      burnOilLine(engine,t,null,units(s).filter(u=>hostile(t,u)&&battleAlive(s,u)&&hasActiveStatus(engine.data,s,u,'oiled')),ignite);
+      break;
+    case 'coffin': closeCoffin(engine,t);break;
+    case 'legacy':
+      trigger(engine,t);
+      if(hasActiveStatus(engine.data,s,target,'poison'))spreadLegacyPoison(engine,t);
+      else log('札の相手は毒を受けていないため、毒は広がらなかった。');
+      break;
+    case 'beacon': fireBeacon(engine,t,strike);break;
+    case 'pendulum':
+      advancePendulum(engine,t);
+      log(t.remaining?'振り子が'+(t.towardEnemy?'敵':'味方')+'側へ向きを変えた。':'振り子が最後の一往復を終えて壊れた。');
+      break;
+    case 'chime':
+      if(t.charged)trigger(engine,t);
+      else{t.charged=true;log('小鐘が鳴った。'+name(engine,target)+'が次に使う魔法の消費MPを最大12肩代わりする。');}
+      break;
+    case 'cup': {
+      const ally=units(s).filter(u=>!hostile(t,u)&&battleAlive(s,u)).sort((a,b)=>a.hp/maxHp(engine,a)-b.hp/maxHp(engine,b))[0];
+      trigger(engine,t);
+      if(ally && t.reserve){const gain=Math.min(t.reserve,maxHp(engine,ally)-ally.hp);ally.hp+=gain;log(name(engine,ally)+'は受け皿で'+gain+'HP回復した。');}
+      else log('受け皿は空だった。');
+      break;
+    }
+    case 'lifeline':
+      trigger(engine,t);
+      if(battleAlive(s,target)){
+        (s.battle.cocoonSaved??=[]).push(t.target);
+        finishHitEffects(engine,{saved:new Set([target])});
+      }
+      break;
+    case 'return':
+      trigger(engine,t);
+      if(t.previous)returnStrike(engine,unit(s,t.previous),target,strike);
+      else log('札に反撃者が記録されていない。');
+      break;
+    case 'ring':
+      if(!t.partner || --t.remaining===0)trigger(engine,t);
+      log('留め輪が鳴った。分けるダメージがなく、誰のHPも減らなかった。');
+      break;
+    case 'net': case 'siphon': case 'soot': case 'snare': case 'vise':
+    case 'treadle': case 'fork': case 'gutter':
+      trigger(engine,t);
+      log(kind==='gutter'?'回復が起きていないため、横樋を流れるHPは0。':'空撃ちになり、誰にも当たらなかった。');
+      break;
+  }
+  return true;
 }
 export function trapsValid(data,s) {
   const b=s.battle,list=b?.traps??[];
   if(!b)return true;
   if(!Array.isArray(s.battle.enemies)||!Array.isArray(s.members)||!s.actors||!s.battle.enemies.every(u=>u?.instance)||!s.members.every(id=>s.actors[id]))return false;
-  if(!Array.isArray(list)||b.traps!==undefined&&!list.length||list.length>s.members.length+b.enemies.length*MONSTER_HABITS.ambush_traps.count)return false;
+  if(!Array.isArray(list)||b.traps!==undefined&&!list.length||list.length>2*s.members.length+b.enemies.length*(1+MONSTER_HABITS.ambush_traps.count))return false;
   const keys=new Set(units(s).map(unitKey)),owners=new Set();
   const keyList=(v,side)=>v===undefined||Array.isArray(v)&&v.length<=keys.size&&new Set(v).size===v.length&&v.every(k=>keys.has(k)&&enemySide(k)===side);
   if(b.cocoonSaved!==undefined && (!Array.isArray(b.cocoonSaved)||new Set(b.cocoonSaved).size!==b.cocoonSaved.length||!b.cocoonSaved.every(k=>keys.has(k))))return false;
   if(b.trapExpenses!==undefined && (!b.trapExpenses||typeof b.trapExpenses!=='object'||Array.isArray(b.trapExpenses)||!Object.entries(b.trapExpenses).every(([k,paid])=>keys.has(k)&&enemySide(k)&&Array.isArray(paid)&&paid.length>0&&new Set(paid).size===paid.length&&paid.every(v=>['chime','lifeline','beacon'].includes(v)))))return false;
   const count=(v,min,max)=>Number.isInteger(v)&&v>=min&&v<=max;
-  const unique=new Set(),preparedKinds=new Map();
+  const unique=new Set(),preparedKinds=new Map(),decoyOwners=new Set();
   return list.every(t=>{
-    if(!t||!keys.has(t.owner)||!keys.has(t.target)||owners.has(t.owner))return false;
+    if(!t||!keys.has(t.owner)||!keys.has(t.target))return false;
     const effect=data.skills[t.skill]?.effects?.[0],kind=effect?.trap,foe=!enemySide(t.owner);
+    if(kind==='dummy'){
+      if(decoyOwners.has(t.owner)||t.owner!==t.target||!count(t.remaining,1,3)||!count(t.expires,b.round,b.round+TRAP_DURATION.dummy-1))return false;
+      decoyOwners.add(t.owner);
+      return Object.keys(t).every(k=>['owner','target','skill','remaining','expires'].includes(k));
+    }
+    if(owners.has(t.owner))return false;
     if(t.prepared!==undefined){
       const owner=unit(s,t.owner),kinds=preparedKinds.get(t.owner)??new Set();
       if(t.prepared!==true||!hasMonsterHabit(data,owner,'ambush_traps')||kinds.has(kind)||kinds.size>=MONSTER_HABITS.ambush_traps.count)return false;

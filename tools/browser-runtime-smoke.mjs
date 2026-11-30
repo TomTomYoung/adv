@@ -117,9 +117,10 @@ try{
   assert.deepEqual(await guide.getByRole('navigation',{name:'図鑑のページ'}).getByRole('link').allTextContents(), ['キャラ図鑑','魔物図鑑','魔物編成','罠表','薬表']);
   await guide.locator('#nav-traps').click();
   await guide.locator('#traps').waitFor();
-  assert.equal(await guide.locator('#trap-table tbody tr').count(),24);
+  assert.equal(await guide.locator('#trap-table tbody tr').count(),25);
   const trapRows=guide.locator('#trap-table tbody tr');
-  assert.equal(await trapRows.locator('td:nth-child(4)').evaluateAll(cells=>cells.filter(c=>c.textContent.trim()).length),24);
+  assert.equal(await trapRows.locator('td:nth-child(4)').evaluateAll(cells=>cells.filter(c=>c.textContent.trim()).length),25);
+  assert.match(await trapRows.filter({hasText:'ダミー罠'}).innerText(),/3基.*先に1基ずつ/);
   assert.match(await trapRows.filter({hasText:'踏み板罠'}).innerText(),/設置者.*200%/);
   assert.match(await trapRows.filter({hasText:'吊り天井'}).innerText(),/同じ巡.*2体.*250%/);
   await guide.locator('#nav-medicines').click();

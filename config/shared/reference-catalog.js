@@ -52381,6 +52381,12 @@ export const referenceData={
       },
       "trap_pendulum": {
         "name": "往復振り子"
+      },
+      "trap_dummy": {
+        "name": "ダミー罠"
+      },
+      "trigger_trap": {
+        "name": "罠誘発"
       }
     },
     "items": {
@@ -81321,6 +81327,20 @@ export const referenceData={
       "path": [
         "jobs",
         "pilgrim"
+      ]
+    },
+    "skills/trap_dummy": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "trap_dummy"
+      ]
+    },
+    "skills/trigger_trap": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "trigger_trap"
       ]
     },
     "skills/battle_cry": {

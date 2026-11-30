@@ -18,6 +18,7 @@ export function advancedTrapLabel(engine,t) {
     parts.push((t.owner.startsWith('enemy:')?'敵側':'味方側')+'・針'+needles.length+'本・各針の残り'+needles.join('・')+'回');
   }
   if(t.skill==='trap_pendulum')parts.push((t.towardEnemy?'敵':'味方')+'向き・あと'+t.remaining+'回');
+  if(t.skill==='trap_dummy')parts.push('残り'+t.remaining+'基');
   if(t.skill==='trap_beacon')parts.push('残弾'+t.remaining);
   if(t.reserve)parts.push('蓄え'+t.reserve+'HP');
   if(t.charged)parts.push('次の魔法を肩代わり');
@@ -30,10 +31,13 @@ export function advancedTrapLabel(engine,t) {
 export function swingPendulum(engine,source,guard) {
   const t=find(engine,'pendulum',t=>t.towardEnemy===Boolean(source.instance));
   if(!t)return false;
-  t.towardEnemy=!t.towardEnemy;
   engine.state.battle.log.push(name(engine,source)+(guard?'は防御して振り子を押し返した。':'の最初の一打は振り子で空振りした。'));
-  if(--t.remaining===0)trigger(engine,t);
+  advancePendulum(engine,t);
   return true;
+}
+export function advancePendulum(engine,t){
+  t.towardEnemy=!t.towardEnemy;
+  if(--t.remaining===0)trigger(engine,t);
 }
 export function turnFork(engine,source) {
   const t=find(engine,'fork',t=>hostile(t,source));
@@ -104,7 +108,7 @@ export function afterMarkedAttack(engine,source,targets,results,contact,strike) 
       const last=t.previous;t.previous=unitKey(victim);
       if(!last||last===t.previous)continue;
       const responder=unit(s,last);trigger(engine,t);
-      if(battleAlive(s,responder)&&battleAlive(s,source)&&!stunned(s.battle,responder)&&!statusControl(engine.data,s,responder)&&!rollActionStatus(engine,responder,'actionFailureChance'))strike(responder,source,'attack',1);
+      returnStrike(engine,responder,source,strike);
     }
     if(t.skill==='trap_ring' && t.partner && single && !hostile(t,source)){
       const key=unitKey(victim);
@@ -117,20 +121,27 @@ export function afterMarkedAttack(engine,source,targets,results,contact,strike) 
     }
   }
 }
+export function returnStrike(engine,responder,target,strike){
+  const s=engine.state;
+  if(battleAlive(s,responder)&&battleAlive(s,target)&&!stunned(s.battle,responder)&&!statusControl(engine.data,s,responder)&&!rollActionStatus(engine,responder,'actionFailureChance'))strike(responder,target,'attack',1);
+}
 export function settleMarkedTarget(engine,t,target){
   const s=engine.state;
   if(t.skill==='trap_legacy'&&!battleAlive(s,target)&&!feigning(target)){
     trigger(engine,t);
     if(!hasActiveStatus(engine.data,s,target,'poison'))return;
-    let count=0;
-    for(const u of living(engine,t,true).sort((a,b)=>b.hp-a.hp)){
-      if(!u.statuses.includes('poison')&&applyStatus(engine.data,s,u,'poison',{turns:1},2)){
-        s.battle.log.push(name(engine,u)+'に毒継ぎ札の毒Lv2。');
-        if(++count===2)break;
-      }
-    }
+    spreadLegacyPoison(engine,t);
   }
   if(['trap_gutter','trap_return','trap_chime','trap_lifeline'].includes(t.skill)&&!battleAlive(s,target))remove(s,t);
+}
+export function spreadLegacyPoison(engine,t){
+  let count=0;
+  for(const u of living(engine,t,true).filter(u=>unitKey(u)!==t.target).sort((a,b)=>b.hp-a.hp)){
+    if(!u.statuses.includes('poison')&&applyStatus(engine.data,engine.state,u,'poison',{turns:1},2)){
+      engine.state.battle.log.push(name(engine,u)+'に毒継ぎ札の毒Lv2。');
+      if(++count===2)break;
+    }
+  }
 }
 export function trapSpellCost(engine,source,id,skill,commit=false) {
   if(!skill.mp || !engine.state.battle || abilityCategory(id)!=='magic')return skill;
@@ -158,11 +169,18 @@ export function trapRoundEnd(engine,strike){
     const target=unit(s,t.target);
     if(t.skill==='trap_ring'&&(!battleAlive(s,target)||t.partner&&!battleAlive(s,unit(s,t.partner)))){remove(s,t);continue;}
     if(t.skill==='trap_beacon'&&battleAlive(s,target)&&battleAlive(s,unit(s,t.owner))){
-      const resist=target.resist??engine.data.actors[target.id]?.resist??{};
-      const weakness=s.battle.analyzed.includes(target.instance) && ['fire','ice','lightning','water','light','earth','dark'].filter(e=>resist[e]>1).sort((a,b)=>resist[b]-resist[a])[0];
-      strike(unit(s,t.owner),target,t.skill,.65,weakness||'physical');
-      if(--t.remaining===0){remove(s,t);continue;}
+      fireBeacon(engine,t,strike);
     }
     if(t.expires<=s.battle.round)remove(s,t);
   }
+}
+
+export function fireBeacon(engine,t,strike){
+  const s=engine.state,target=unit(s,t.target);
+  if(battleAlive(s,target)){
+    const resist=target.resist??engine.data.actors[target.id]?.resist??{};
+    const weakness=s.battle.analyzed.includes(target.instance) && ['fire','ice','lightning','water','light','earth','dark'].filter(e=>resist[e]>1).sort((a,b)=>resist[b]-resist[a])[0];
+    strike(unit(s,t.owner),target,t.skill,.65,weakness||'physical');
+  }else s.battle.log.push('灯台は標的を失い、空撃ちした。');
+  if(--t.remaining===0)remove(s,t);
 }

@@ -302,13 +302,22 @@ export class GameView {
     else if(m.battle.round===1 && m.battle.openingSide)commands.append(node('p','battle-preemptive',m.battle.openingSide==='allies'?'味方が先制しました。':'敵が先制しました。'));
     const chooseAction=(action,id,target,name,focus)=>{
       const intent={type:'battle',action,[action]:id};
-      if(m.battle.grid||m.battle.frontline){this.gridChoice=null;this.pendingBattleAction={intent,target,name,focus};this.render(m);return;}
+      if(target==='trap'||m.battle.grid||m.battle.frontline){this.gridChoice=null;this.pendingBattleAction={intent,target,name,focus};this.render(m);return;}
       if(!['enemy','ally'].includes(target)){this.act({...intent,target:m.battle.actorId});return;}
       this.pendingBattleAction={intent,target,name,focus};this.render(m);
     };
     const pending=this.pendingBattleAction;
     if(m.battle.stunned){commands.append(node('p','requirement','スタンで今回の行動はできません。'),button('行動を進める',()=>this.act({type:'battle',action:'wait'})));}
     else if(m.battle.control){commands.append(node('p','requirement',m.battle.control.reason),button('行動を進める',()=>this.act({type:'battle',action:'wait'})));}
+    else if(pending?.target==='trap'){
+      const targets=node('div','battle-targets');
+      commands.append(node('h3','battle-menu-title','誘発する罠'),targets);
+      for(const trap of m.battle.skills.find(s=>s.id===pending.intent.skill)?.trapChoices??[]){
+        const b=button(trap.label,()=>{this.pendingBattleAction=null;this.battleMenu=null;this.act({...pending.intent,target:trap.id});},'battle-target');
+        b.dataset.focus='target:'+trap.id;targets.append(b);
+      }
+      const back=button('戻る',()=>this.cancel());back.dataset.focus='battle:back';targets.append(back);
+    }
     else if(pending&&m.battle.frontline){renderFrontlineControls(this,commands,m);}
     else if(pending&&m.battle.grid){renderGridControls(this,commands,m);}
     else if(pending){
@@ -326,7 +335,7 @@ export class GameView {
       const actions=node('div','battle-actions'),basic=new Set(['attack','guard']);
       const label=this.battleMenu==='skills'?'スキル':this.battleMenu==='items'?'アイテム':'行動';actions.setAttribute('aria-label',label);
       commands.append(node('h3','battle-menu-title',this.battleMenu?label:'行動？'));
-      const appendSkill=s=>{const focus=`skill:${s.id}`,b=button(`${s.name}${s.skillLevel>1?` Lv${s.skillLevel}`:''}${s.cost?' '+s.cost:s.mp?' MP'+s.mp:''}`,()=>chooseAction('skill',s.id,s.target,s.name,focus),'',!s.enabled);b.dataset.focus=focus;b.title=s.reason||s.description||s.name;actions.append(b);};
+      const appendSkill=s=>{const focus=`skill:${s.id}`,b=button(`${s.name}${s.skillLevel>1?` Lv${s.skillLevel}`:''}${s.cost?' '+s.cost:s.mp?' MP'+s.mp:''}`,()=>chooseAction('skill',s.id,s.trapChoices?'trap':s.target,s.name,focus),'',!s.enabled);b.dataset.focus=focus;b.title=s.reason||s.description||s.name;actions.append(b);};
       if(this.battleMenu==='skills')for(const s of m.battle.skills.filter(s=>!basic.has(s.id)))appendSkill(s);
       else if(this.battleMenu==='items')for(const item of m.battle.items){const focus=`battle-item:${item.id}`,b=button(`${item.name} ×${item.count}`,()=>chooseAction('item',item.id,item.target??'ally',item.name,focus),'',item.enabled===false);b.dataset.focus=focus;b.title=item.reason??'';actions.append(b);}
       else{
