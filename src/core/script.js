@@ -71,7 +71,7 @@ export function pump(engine){
       case 'story.init':initStory(engine,c.quest);break;
       case 'story.scene':enterStoryScene(engine,c.quest,c.scene);break;
       case 'story.journey':beginStoryJourney(engine,c.quest,c.action);return;
-      case 'story.action':applyStoryAction(engine,c.quest,c.action);break;
+      case 'story.action':applyStoryAction(engine,c.quest,c.action,{afterDefeat:frame.path.at(-1)==='on_lose'});break;
       case 'say':case 'narrate':{
         const text=String(v(c.text)),speaker=c.name??c.speaker??engine.data.characters[c.character]?.name??'';
         const message={text,speaker,...(c.character?{speakerId:c.character}:{})};state.waiting={type:'text',...message};state.presentation.message=message;engine.log(text);break;

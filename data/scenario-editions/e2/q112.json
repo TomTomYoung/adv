@@ -1,0 +1,6500 @@
+{
+  "schemaVersion": 1,
+  "id": "q112",
+  "number": 112,
+  "title": "置いていく灯",
+  "client": "監督リオ",
+  "brief": "灯の乏しい坑道に残る三人を救出してください。",
+  "region": 2,
+  "type": "scene_graph",
+  "recommendedLevel": 2,
+  "requires": null,
+  "unlockHint": "廃坑の地上搬出口でリオに会い、塩哭きの廃坑へ下りる。",
+  "events": [
+    {
+      "id": "q112_scene",
+      "title": "置いていく灯：監督リオ",
+      "points": [
+        {
+          "map": "region_2_f1",
+          "x": 3,
+          "y": 1,
+          "dungeon": "region_2"
+        }
+      ],
+      "kind": "decision",
+      "trigger": "interact",
+      "safe": true,
+      "script": "q112.visit",
+      "role": "decision",
+      "visibleWhen": {
+        "op": "and",
+        "args": [
+          {
+            "op": "or",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q112.stage"
+                },
+                "right": "active"
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q112.stage"
+                },
+                "right": "completed"
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "flags.legacyStoryRoutes.q112"
+            },
+            "right": true
+          }
+        ]
+      },
+      "dungeon": "region_2"
+    },
+    {
+      "id": "q112_rescue_cut",
+      "title": "置いていく灯：崩れた切羽",
+      "points": [
+        {
+          "dungeon": "region_2",
+          "map": "region_2_f1",
+          "x": 5,
+          "y": 1
+        }
+      ],
+      "kind": "decision",
+      "trigger": "interact",
+      "interactionRange": "here",
+      "safe": true,
+      "script": "q112.rescue.visit",
+      "role": "decision",
+      "visibleWhen": {
+        "op": "and",
+        "args": [
+          {
+            "op": "or",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q112.stage"
+                },
+                "right": "active"
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q112.stage"
+                },
+                "right": "completed"
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "flags.currentStoryRoutes.q112"
+            },
+            "right": true
+          }
+        ]
+      },
+      "dungeon": "region_2"
+    },
+    {
+      "id": "q112_rescue_cache",
+      "title": "置いていく灯：脇道の灯油庫",
+      "points": [
+        {
+          "dungeon": "region_2",
+          "map": "region_2_f1",
+          "x": 5,
+          "y": 3
+        }
+      ],
+      "kind": "decision",
+      "trigger": "interact",
+      "interactionRange": "here",
+      "safe": true,
+      "script": "q112.rescue.visit",
+      "role": "decision",
+      "visibleWhen": {
+        "op": "and",
+        "args": [
+          {
+            "op": "or",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q112.stage"
+                },
+                "right": "active"
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q112.stage"
+                },
+                "right": "completed"
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "flags.currentStoryRoutes.q112"
+            },
+            "right": true
+          }
+        ]
+      },
+      "dungeon": "region_2"
+    },
+    {
+      "id": "q112_rescue_lamp",
+      "title": "置いていく灯：分岐の中継灯",
+      "points": [
+        {
+          "dungeon": "region_2",
+          "map": "region_2_f1",
+          "x": 5,
+          "y": 2
+        }
+      ],
+      "kind": "decision",
+      "trigger": "interact",
+      "interactionRange": "here",
+      "safe": true,
+      "script": "q112.rescue.visit",
+      "role": "decision",
+      "visibleWhen": {
+        "op": "and",
+        "args": [
+          {
+            "op": "or",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q112.stage"
+                },
+                "right": "active"
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q112.stage"
+                },
+                "right": "completed"
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "flags.currentStoryRoutes.q112"
+            },
+            "right": true
+          }
+        ]
+      },
+      "dungeon": "region_2"
+    },
+    {
+      "id": "q112_rescue_safe",
+      "title": "置いていく灯：支保枠の安全区画",
+      "points": [
+        {
+          "dungeon": "region_2",
+          "map": "region_2_f1",
+          "x": 2,
+          "y": 1
+        }
+      ],
+      "kind": "decision",
+      "trigger": "interact",
+      "interactionRange": "here",
+      "safe": true,
+      "script": "q112.rescue.visit",
+      "role": "decision",
+      "visibleWhen": {
+        "op": "and",
+        "args": [
+          {
+            "op": "or",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q112.stage"
+                },
+                "right": "active"
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q112.stage"
+                },
+                "right": "completed"
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "flags.currentStoryRoutes.q112"
+            },
+            "right": true
+          }
+        ]
+      },
+      "dungeon": "region_2"
+    }
+  ],
+  "locations": [
+    {
+      "map": "region_2_f1",
+      "x": 3,
+      "y": 1,
+      "object": "q112_scene",
+      "role": "decision"
+    }
+  ],
+  "outcomes": {
+    "delegate": {
+      "label": "救助班への委任",
+      "text": "地上班が救助を引き継いだ。リオは救助費の精算より先に、帰ってきた三人の名前を確かめた。",
+      "gold": 69,
+      "xp": 57,
+      "requires": {
+        "op": "and",
+        "args": [
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q112.values.handed"
+            },
+            "right": true
+          },
+          {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q112.values.rioAt"
+                },
+                "right": "surface"
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q112.values.patientAt"
+                },
+                "right": "surface"
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q112.values.runnerAt"
+                },
+                "right": "surface"
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q112.values.walkerAt"
+                },
+                "right": "surface"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "lighten": {
+      "label": "荷を置く救助",
+      "text": "装備は残したが三人は上がった。リオは置いてきた荷を、人を置いた数のようには数えなかった。",
+      "gold": 69,
+      "xp": 57,
+      "requires": {
+        "op": "and",
+        "args": [
+          {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q112.values.rioAt"
+                },
+                "right": "surface"
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q112.values.patientAt"
+                },
+                "right": "surface"
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q112.values.runnerAt"
+                },
+                "right": "surface"
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q112.values.walkerAt"
+                },
+                "right": "surface"
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q112.values.gearAt"
+            },
+            "right": "cut"
+          }
+        ]
+      }
+    },
+    "supply": {
+      "label": "灯を継ぐ救助",
+      "text": "中継灯を使い、三人と装備を運び出した。最後に消す灯だけは、リオが戻って確かめた。",
+      "gold": 69,
+      "xp": 57,
+      "requires": {
+        "op": "and",
+        "args": [
+          {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q112.values.rioAt"
+                },
+                "right": "surface"
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q112.values.patientAt"
+                },
+                "right": "surface"
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q112.values.runnerAt"
+                },
+                "right": "surface"
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q112.values.walkerAt"
+                },
+                "right": "surface"
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q112.values.patientHP"
+            },
+            "right": 2
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q112.values.lit"
+            },
+            "right": true
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q112.values.gearAt"
+            },
+            "right": "surface"
+          }
+        ]
+      }
+    },
+    "relay": {
+      "label": "戻る場所の灯",
+      "text": "リオの灯を目印に援軍が下りた。置いた灯は、戻る約束を示すものになった。",
+      "gold": 69,
+      "xp": 57,
+      "requires": {
+        "op": "and",
+        "args": [
+          {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q112.values.rioAt"
+                },
+                "right": "surface"
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q112.values.patientAt"
+                },
+                "right": "surface"
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q112.values.runnerAt"
+                },
+                "right": "surface"
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q112.values.walkerAt"
+                },
+                "right": "surface"
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q112.values.roundTrips"
+            },
+            "right": 1
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q112.values.lanternAt"
+            },
+            "right": "rio"
+          }
+        ]
+      }
+    }
+  },
+  "model": {
+    "source": "authoring/editions/e2/story-q112.mjs",
+    "sourceDraft": "https://app.notion.com/p/3d7c3c1966b38100aaf9f909757edbf6",
+    "revision": "scenario-edition-e2-q112-r1",
+    "world": {
+      "truth": "帰路の壁には、昔の救助でリオが残した目印がある。先に放置の痕跡として見せ、後に彼が援軍を連れて戻った日付も見つかる。過去の失敗を必ず捏造に反転させず、救えなかった事実と戻ろうとした行為を両方残する。",
+      "fixedPast": "坑夫三人の救出を、監督リオが求める。救助班の灯は出口まで足りない。リオは全員を連れ帰ることに固執し、負傷者自身は「歩ける二人を先に」と言う。かつて一人を置いた経験から、監督は相談そのものを放棄と受け取っている。"
+    },
+    "agents": [
+      {
+        "id": "cast",
+        "name": "監督リオ",
+        "beliefsAndGoals": "坑夫三人の救出を、監督リオが求める。救助班の灯は出口まで足りない。リオは全員を連れ帰ることに固執し、負傷者自身は「歩ける二人を先に」と言う。かつて一人を置いた経験から、監督は相談そのものを放棄と受け取っている。"
+      },
+      {
+        "id": "party",
+        "name": "冒険者の隊",
+        "goal": "灯の乏しい坑道に残る三人を救出してください。"
+      }
+    ],
+    "conflict": {
+      "design": "下降→負傷者へ到達→一斉退避／補給探索／連絡役を先行。補給探索の前に灯火の不足を表示する。`F.signal`があれば安全区画に負傷者を置き、明示した一回の往復で援軍を呼べる。戦闘に敗れれば地上班が救出を引き継ぎ、委任の結末になる。"
+    },
+    "narrative": {
+      "viewpoint": "冒険者の観察と当事者の発言",
+      "units": [
+        {
+          "id": "entry",
+          "script": "q112.rescue.entry",
+          "assertion": {
+            "title": "廃坑・地上の搬出口",
+            "place": "surface",
+            "cast": [
+              {
+                "entity": "rio",
+                "display": {
+                  "x": 25,
+                  "y": 10,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "team",
+                "display": {
+                  "x": 75,
+                  "y": 10,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "injured",
+          "script": "q112.rescue.injured",
+          "assertion": {
+            "title": "崩れた切羽",
+            "place": "cut",
+            "cast": [
+              {
+                "entity": "rio",
+                "display": {
+                  "x": 13,
+                  "y": 10,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "patient",
+                "display": {
+                  "x": 38,
+                  "y": 10,
+                  "layer": 1
+                }
+              },
+              {
+                "entity": "runner",
+                "display": {
+                  "x": 63,
+                  "y": 10,
+                  "layer": 2
+                }
+              },
+              {
+                "entity": "walker",
+                "display": {
+                  "x": 88,
+                  "y": 10,
+                  "layer": 3
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "cleared",
+          "script": "q112.rescue.cleared",
+          "assertion": {
+            "title": "崩れた切羽",
+            "place": "cut",
+            "cast": [
+              {
+                "entity": "rio",
+                "display": {
+                  "x": 13,
+                  "y": 10,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "patient",
+                "display": {
+                  "x": 38,
+                  "y": 10,
+                  "layer": 1
+                }
+              },
+              {
+                "entity": "runner",
+                "display": {
+                  "x": 63,
+                  "y": 10,
+                  "layer": 2
+                }
+              },
+              {
+                "entity": "walker",
+                "display": {
+                  "x": 88,
+                  "y": 10,
+                  "layer": 3
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "store",
+          "script": "q112.rescue.store",
+          "assertion": {
+            "title": "脇道の灯油庫",
+            "place": "cache",
+            "cast": [],
+            "requires": true
+          }
+        },
+        {
+          "id": "found",
+          "script": "q112.rescue.found",
+          "assertion": {
+            "title": "脇道の灯油庫",
+            "place": "cache",
+            "cast": [],
+            "requires": true
+          }
+        },
+        {
+          "id": "unlit",
+          "script": "q112.rescue.unlit",
+          "assertion": {
+            "title": "分岐の中継灯",
+            "place": "lamp",
+            "cast": [],
+            "requires": true
+          }
+        },
+        {
+          "id": "burning",
+          "script": "q112.rescue.burning",
+          "assertion": {
+            "title": "分岐の中継灯",
+            "place": "lamp",
+            "cast": [],
+            "requires": true
+          }
+        },
+        {
+          "id": "braced",
+          "script": "q112.rescue.braced",
+          "assertion": {
+            "title": "崩れた切羽",
+            "place": "cut",
+            "cast": [
+              {
+                "entity": "rio",
+                "display": {
+                  "x": 13,
+                  "y": 10,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "patient",
+                "display": {
+                  "x": 38,
+                  "y": 10,
+                  "layer": 1
+                }
+              },
+              {
+                "entity": "runner",
+                "display": {
+                  "x": 63,
+                  "y": 10,
+                  "layer": 2
+                }
+              },
+              {
+                "entity": "walker",
+                "display": {
+                  "x": 88,
+                  "y": 10,
+                  "layer": 3
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "loaded",
+          "script": "q112.rescue.loaded",
+          "assertion": {
+            "title": "崩れた切羽",
+            "place": "cut",
+            "cast": [
+              {
+                "entity": "rio",
+                "display": {
+                  "x": 13,
+                  "y": 10,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "patient",
+                "display": {
+                  "x": 38,
+                  "y": 10,
+                  "layer": 1
+                }
+              },
+              {
+                "entity": "runner",
+                "display": {
+                  "x": 63,
+                  "y": 10,
+                  "layer": 2
+                }
+              },
+              {
+                "entity": "walker",
+                "display": {
+                  "x": 88,
+                  "y": 10,
+                  "layer": 3
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "plan",
+          "script": "q112.rescue.plan",
+          "assertion": {
+            "title": "崩れた切羽",
+            "place": "cut",
+            "cast": [
+              {
+                "entity": "rio",
+                "display": {
+                  "x": 13,
+                  "y": 10,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "patient",
+                "display": {
+                  "x": 38,
+                  "y": 10,
+                  "layer": 1
+                }
+              },
+              {
+                "entity": "runner",
+                "display": {
+                  "x": 63,
+                  "y": 10,
+                  "layer": 2
+                }
+              },
+              {
+                "entity": "walker",
+                "display": {
+                  "x": 88,
+                  "y": 10,
+                  "layer": 3
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "agreed",
+          "script": "q112.rescue.agreed",
+          "assertion": {
+            "title": "崩れた切羽",
+            "place": "cut",
+            "cast": [
+              {
+                "entity": "rio",
+                "display": {
+                  "x": 13,
+                  "y": 10,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "patient",
+                "display": {
+                  "x": 38,
+                  "y": 10,
+                  "layer": 1
+                }
+              },
+              {
+                "entity": "runner",
+                "display": {
+                  "x": 63,
+                  "y": 10,
+                  "layer": 2
+                }
+              },
+              {
+                "entity": "walker",
+                "display": {
+                  "x": 88,
+                  "y": 10,
+                  "layer": 3
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "sheltered",
+          "script": "q112.rescue.sheltered",
+          "assertion": {
+            "title": "支保枠の安全区画",
+            "place": "safe",
+            "cast": [
+              {
+                "entity": "rio",
+                "display": {
+                  "x": 13,
+                  "y": 10,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "patient",
+                "display": {
+                  "x": 38,
+                  "y": 10,
+                  "layer": 1
+                }
+              },
+              {
+                "entity": "runner",
+                "display": {
+                  "x": 63,
+                  "y": 10,
+                  "layer": 2
+                }
+              },
+              {
+                "entity": "walker",
+                "display": {
+                  "x": 88,
+                  "y": 10,
+                  "layer": 3
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "call",
+          "script": "q112.rescue.call",
+          "assertion": {
+            "title": "廃坑・地上の搬出口",
+            "place": "surface",
+            "cast": [
+              {
+                "entity": "runner",
+                "display": {
+                  "x": 17,
+                  "y": 10,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "walker",
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "layer": 1
+                }
+              },
+              {
+                "entity": "team",
+                "display": {
+                  "x": 83,
+                  "y": 10,
+                  "layer": 2
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "aid",
+          "script": "q112.rescue.aid",
+          "assertion": {
+            "title": "支保枠の安全区画",
+            "place": "safe",
+            "cast": [
+              {
+                "entity": "rio",
+                "display": {
+                  "x": 13,
+                  "y": 10,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "patient",
+                "display": {
+                  "x": 38,
+                  "y": 10,
+                  "layer": 1
+                }
+              },
+              {
+                "entity": "runner",
+                "display": {
+                  "x": 63,
+                  "y": 10,
+                  "layer": 2
+                }
+              },
+              {
+                "entity": "team",
+                "display": {
+                  "x": 88,
+                  "y": 10,
+                  "layer": 3
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "handoff",
+          "script": "q112.rescue.handoff",
+          "assertion": {
+            "title": "廃坑・地上の搬出口",
+            "place": "surface",
+            "cast": [
+              {
+                "entity": "team",
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "lightExit",
+          "script": "q112.rescue.lightExit",
+          "assertion": {
+            "title": "廃坑・地上の搬出口",
+            "place": "surface",
+            "cast": [
+              {
+                "entity": "rio",
+                "display": {
+                  "x": 10,
+                  "y": 10,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "patient",
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "layer": 1
+                }
+              },
+              {
+                "entity": "runner",
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "layer": 2
+                }
+              },
+              {
+                "entity": "walker",
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "layer": 3
+                }
+              },
+              {
+                "entity": "team",
+                "display": {
+                  "x": 90,
+                  "y": 10,
+                  "layer": 4
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "supplyExit",
+          "script": "q112.rescue.supplyExit",
+          "assertion": {
+            "title": "廃坑・地上の搬出口",
+            "place": "surface",
+            "cast": [
+              {
+                "entity": "rio",
+                "display": {
+                  "x": 10,
+                  "y": 10,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "patient",
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "layer": 1
+                }
+              },
+              {
+                "entity": "runner",
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "layer": 2
+                }
+              },
+              {
+                "entity": "walker",
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "layer": 3
+                }
+              },
+              {
+                "entity": "team",
+                "display": {
+                  "x": 90,
+                  "y": 10,
+                  "layer": 4
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "relayExit",
+          "script": "q112.rescue.relayExit",
+          "assertion": {
+            "title": "廃坑・地上の搬出口",
+            "place": "surface",
+            "cast": [
+              {
+                "entity": "rio",
+                "display": {
+                  "x": 10,
+                  "y": 10,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "patient",
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "layer": 1
+                }
+              },
+              {
+                "entity": "runner",
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "layer": 2
+                }
+              },
+              {
+                "entity": "walker",
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "layer": 3
+                }
+              },
+              {
+                "entity": "team",
+                "display": {
+                  "x": 90,
+                  "y": 10,
+                  "layer": 4
+                }
+              }
+            ],
+            "requires": true
+          }
+        }
+      ]
+    },
+    "audience": {
+      "initialHypothesis": "灯の乏しい坑道に残る三人を救出してください。"
+    },
+    "reveal": {
+      "newInformation": "帰路の壁には、昔の救助でリオが残した目印がある。先に放置の痕跡として見せ、後に彼が援軍を連れて戻った日付も見つかる。過去の失敗を必ず捏造に反転させず、救えなかった事実と戻ろうとした行為を両方残する。",
+      "retroactiveTargets": [
+        "source.request",
+        "source.disclosure"
+      ],
+      "policy": "各経路で提示した本文だけを後続の選択の根拠とする"
+    },
+    "beats": [
+      {
+        "id": "entry",
+        "script": "q112.rescue.entry",
+        "assertion": {
+          "title": "廃坑・地上の搬出口",
+          "place": "surface",
+          "cast": [
+            {
+              "entity": "rio",
+              "display": {
+                "x": 25,
+                "y": 10,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "team",
+              "display": {
+                "x": 75,
+                "y": 10,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "injured",
+        "script": "q112.rescue.injured",
+        "assertion": {
+          "title": "崩れた切羽",
+          "place": "cut",
+          "cast": [
+            {
+              "entity": "rio",
+              "display": {
+                "x": 13,
+                "y": 10,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "patient",
+              "display": {
+                "x": 38,
+                "y": 10,
+                "layer": 1
+              }
+            },
+            {
+              "entity": "runner",
+              "display": {
+                "x": 63,
+                "y": 10,
+                "layer": 2
+              }
+            },
+            {
+              "entity": "walker",
+              "display": {
+                "x": 88,
+                "y": 10,
+                "layer": 3
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "cleared",
+        "script": "q112.rescue.cleared",
+        "assertion": {
+          "title": "崩れた切羽",
+          "place": "cut",
+          "cast": [
+            {
+              "entity": "rio",
+              "display": {
+                "x": 13,
+                "y": 10,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "patient",
+              "display": {
+                "x": 38,
+                "y": 10,
+                "layer": 1
+              }
+            },
+            {
+              "entity": "runner",
+              "display": {
+                "x": 63,
+                "y": 10,
+                "layer": 2
+              }
+            },
+            {
+              "entity": "walker",
+              "display": {
+                "x": 88,
+                "y": 10,
+                "layer": 3
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "store",
+        "script": "q112.rescue.store",
+        "assertion": {
+          "title": "脇道の灯油庫",
+          "place": "cache",
+          "cast": [],
+          "requires": true
+        }
+      },
+      {
+        "id": "found",
+        "script": "q112.rescue.found",
+        "assertion": {
+          "title": "脇道の灯油庫",
+          "place": "cache",
+          "cast": [],
+          "requires": true
+        }
+      },
+      {
+        "id": "unlit",
+        "script": "q112.rescue.unlit",
+        "assertion": {
+          "title": "分岐の中継灯",
+          "place": "lamp",
+          "cast": [],
+          "requires": true
+        }
+      },
+      {
+        "id": "burning",
+        "script": "q112.rescue.burning",
+        "assertion": {
+          "title": "分岐の中継灯",
+          "place": "lamp",
+          "cast": [],
+          "requires": true
+        }
+      },
+      {
+        "id": "braced",
+        "script": "q112.rescue.braced",
+        "assertion": {
+          "title": "崩れた切羽",
+          "place": "cut",
+          "cast": [
+            {
+              "entity": "rio",
+              "display": {
+                "x": 13,
+                "y": 10,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "patient",
+              "display": {
+                "x": 38,
+                "y": 10,
+                "layer": 1
+              }
+            },
+            {
+              "entity": "runner",
+              "display": {
+                "x": 63,
+                "y": 10,
+                "layer": 2
+              }
+            },
+            {
+              "entity": "walker",
+              "display": {
+                "x": 88,
+                "y": 10,
+                "layer": 3
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "loaded",
+        "script": "q112.rescue.loaded",
+        "assertion": {
+          "title": "崩れた切羽",
+          "place": "cut",
+          "cast": [
+            {
+              "entity": "rio",
+              "display": {
+                "x": 13,
+                "y": 10,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "patient",
+              "display": {
+                "x": 38,
+                "y": 10,
+                "layer": 1
+              }
+            },
+            {
+              "entity": "runner",
+              "display": {
+                "x": 63,
+                "y": 10,
+                "layer": 2
+              }
+            },
+            {
+              "entity": "walker",
+              "display": {
+                "x": 88,
+                "y": 10,
+                "layer": 3
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "plan",
+        "script": "q112.rescue.plan",
+        "assertion": {
+          "title": "崩れた切羽",
+          "place": "cut",
+          "cast": [
+            {
+              "entity": "rio",
+              "display": {
+                "x": 13,
+                "y": 10,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "patient",
+              "display": {
+                "x": 38,
+                "y": 10,
+                "layer": 1
+              }
+            },
+            {
+              "entity": "runner",
+              "display": {
+                "x": 63,
+                "y": 10,
+                "layer": 2
+              }
+            },
+            {
+              "entity": "walker",
+              "display": {
+                "x": 88,
+                "y": 10,
+                "layer": 3
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "agreed",
+        "script": "q112.rescue.agreed",
+        "assertion": {
+          "title": "崩れた切羽",
+          "place": "cut",
+          "cast": [
+            {
+              "entity": "rio",
+              "display": {
+                "x": 13,
+                "y": 10,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "patient",
+              "display": {
+                "x": 38,
+                "y": 10,
+                "layer": 1
+              }
+            },
+            {
+              "entity": "runner",
+              "display": {
+                "x": 63,
+                "y": 10,
+                "layer": 2
+              }
+            },
+            {
+              "entity": "walker",
+              "display": {
+                "x": 88,
+                "y": 10,
+                "layer": 3
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "sheltered",
+        "script": "q112.rescue.sheltered",
+        "assertion": {
+          "title": "支保枠の安全区画",
+          "place": "safe",
+          "cast": [
+            {
+              "entity": "rio",
+              "display": {
+                "x": 13,
+                "y": 10,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "patient",
+              "display": {
+                "x": 38,
+                "y": 10,
+                "layer": 1
+              }
+            },
+            {
+              "entity": "runner",
+              "display": {
+                "x": 63,
+                "y": 10,
+                "layer": 2
+              }
+            },
+            {
+              "entity": "walker",
+              "display": {
+                "x": 88,
+                "y": 10,
+                "layer": 3
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "call",
+        "script": "q112.rescue.call",
+        "assertion": {
+          "title": "廃坑・地上の搬出口",
+          "place": "surface",
+          "cast": [
+            {
+              "entity": "runner",
+              "display": {
+                "x": 17,
+                "y": 10,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "walker",
+              "display": {
+                "x": 50,
+                "y": 10,
+                "layer": 1
+              }
+            },
+            {
+              "entity": "team",
+              "display": {
+                "x": 83,
+                "y": 10,
+                "layer": 2
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "aid",
+        "script": "q112.rescue.aid",
+        "assertion": {
+          "title": "支保枠の安全区画",
+          "place": "safe",
+          "cast": [
+            {
+              "entity": "rio",
+              "display": {
+                "x": 13,
+                "y": 10,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "patient",
+              "display": {
+                "x": 38,
+                "y": 10,
+                "layer": 1
+              }
+            },
+            {
+              "entity": "runner",
+              "display": {
+                "x": 63,
+                "y": 10,
+                "layer": 2
+              }
+            },
+            {
+              "entity": "team",
+              "display": {
+                "x": 88,
+                "y": 10,
+                "layer": 3
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "handoff",
+        "script": "q112.rescue.handoff",
+        "assertion": {
+          "title": "廃坑・地上の搬出口",
+          "place": "surface",
+          "cast": [
+            {
+              "entity": "team",
+              "display": {
+                "x": 50,
+                "y": 10,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "lightExit",
+        "script": "q112.rescue.lightExit",
+        "assertion": {
+          "title": "廃坑・地上の搬出口",
+          "place": "surface",
+          "cast": [
+            {
+              "entity": "rio",
+              "display": {
+                "x": 10,
+                "y": 10,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "patient",
+              "display": {
+                "x": 30,
+                "y": 10,
+                "layer": 1
+              }
+            },
+            {
+              "entity": "runner",
+              "display": {
+                "x": 50,
+                "y": 10,
+                "layer": 2
+              }
+            },
+            {
+              "entity": "walker",
+              "display": {
+                "x": 70,
+                "y": 10,
+                "layer": 3
+              }
+            },
+            {
+              "entity": "team",
+              "display": {
+                "x": 90,
+                "y": 10,
+                "layer": 4
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "supplyExit",
+        "script": "q112.rescue.supplyExit",
+        "assertion": {
+          "title": "廃坑・地上の搬出口",
+          "place": "surface",
+          "cast": [
+            {
+              "entity": "rio",
+              "display": {
+                "x": 10,
+                "y": 10,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "patient",
+              "display": {
+                "x": 30,
+                "y": 10,
+                "layer": 1
+              }
+            },
+            {
+              "entity": "runner",
+              "display": {
+                "x": 50,
+                "y": 10,
+                "layer": 2
+              }
+            },
+            {
+              "entity": "walker",
+              "display": {
+                "x": 70,
+                "y": 10,
+                "layer": 3
+              }
+            },
+            {
+              "entity": "team",
+              "display": {
+                "x": 90,
+                "y": 10,
+                "layer": 4
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "relayExit",
+        "script": "q112.rescue.relayExit",
+        "assertion": {
+          "title": "廃坑・地上の搬出口",
+          "place": "surface",
+          "cast": [
+            {
+              "entity": "rio",
+              "display": {
+                "x": 10,
+                "y": 10,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "patient",
+              "display": {
+                "x": 30,
+                "y": 10,
+                "layer": 1
+              }
+            },
+            {
+              "entity": "runner",
+              "display": {
+                "x": 50,
+                "y": 10,
+                "layer": 2
+              }
+            },
+            {
+              "entity": "walker",
+              "display": {
+                "x": 70,
+                "y": 10,
+                "layer": 3
+              }
+            },
+            {
+              "entity": "team",
+              "display": {
+                "x": 90,
+                "y": 10,
+                "layer": 4
+              }
+            }
+          ],
+          "requires": true
+        }
+      }
+    ],
+    "adaptation": {
+      "setting": "各地域の地下居住区・周辺集落への出張。場面内の移動は文章で表現",
+      "reward": "原稿の修理券・紹介等の報酬は、この版ではギルドの定額金・経験値へ換算。特殊な権利のUIや自動加入は提供しない",
+      "npc": "固有NPCは物語内の同行者。戦闘パーティーへ自動追加しない",
+      "limits": []
+    },
+    "stateRegistry": [
+      {
+        "path": "stories.q112.values.partyAt",
+        "type": "enum",
+        "initial": "surface",
+        "values": [
+          "surface",
+          "cut",
+          "cache",
+          "lamp",
+          "safe",
+          "transit"
+        ],
+        "meaning": "party の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q112.values.rioAt",
+        "type": "enum",
+        "initial": "surface",
+        "values": [
+          "surface",
+          "cut",
+          "cache",
+          "lamp",
+          "safe",
+          "transit"
+        ],
+        "meaning": "rio の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q112.values.patientAt",
+        "type": "enum",
+        "initial": "cut",
+        "values": [
+          "surface",
+          "cut",
+          "cache",
+          "lamp",
+          "safe",
+          "transit"
+        ],
+        "meaning": "patient の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q112.values.runnerAt",
+        "type": "enum",
+        "initial": "cut",
+        "values": [
+          "surface",
+          "cut",
+          "cache",
+          "lamp",
+          "safe",
+          "transit"
+        ],
+        "meaning": "runner の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q112.values.walkerAt",
+        "type": "enum",
+        "initial": "cut",
+        "values": [
+          "surface",
+          "cut",
+          "cache",
+          "lamp",
+          "safe",
+          "transit"
+        ],
+        "meaning": "walker の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q112.values.teamAt",
+        "type": "enum",
+        "initial": "surface",
+        "values": [
+          "surface",
+          "cut",
+          "cache",
+          "lamp",
+          "safe",
+          "transit"
+        ],
+        "meaning": "team の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q112.values.mobility",
+        "type": "enum",
+        "initial": "assisted",
+        "values": [
+          "assisted"
+        ],
+        "meaning": "負傷者は担架または肩を貸す介助者と移動する",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q112.values.gearAt",
+        "type": "enum",
+        "initial": "cut",
+        "values": [
+          "surface",
+          "cut",
+          "cache",
+          "lamp",
+          "safe",
+          "transit",
+          "party",
+          "rio",
+          "patient",
+          "runner",
+          "walker",
+          "team",
+          "lantern"
+        ],
+        "meaning": "gear の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q112.values.lanternAt",
+        "type": "enum",
+        "initial": "rio",
+        "values": [
+          "surface",
+          "cut",
+          "cache",
+          "lamp",
+          "safe",
+          "transit",
+          "party",
+          "rio",
+          "patient",
+          "runner",
+          "walker",
+          "team",
+          "gear"
+        ],
+        "meaning": "lantern の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q112.values.patientHP",
+        "type": "integer",
+        "initial": 2,
+        "min": 1,
+        "max": 2,
+        "meaning": "負傷者の搬送体力。1では荷を持った搬送に耐えられない",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q112.values.roundTrips",
+        "type": "integer",
+        "initial": 0,
+        "min": 0,
+        "max": 1,
+        "meaning": "連絡役が地上班と安全区画へ戻った回数",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q112.values.cleared",
+        "type": "boolean",
+        "initial": false,
+        "meaning": "cleared",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q112.values.cache",
+        "type": "boolean",
+        "initial": false,
+        "meaning": "cache",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q112.values.lit",
+        "type": "boolean",
+        "initial": false,
+        "meaning": "lit",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q112.values.signal",
+        "type": "boolean",
+        "initial": false,
+        "meaning": "signal",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q112.values.relay",
+        "type": "boolean",
+        "initial": false,
+        "meaning": "relay",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q112.values.called",
+        "type": "boolean",
+        "initial": false,
+        "meaning": "called",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q112.values.returnedDate",
+        "type": "boolean",
+        "initial": false,
+        "meaning": "returnedDate",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q112.values.handed",
+        "type": "boolean",
+        "initial": false,
+        "meaning": "handed",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      }
+    ],
+    "graph": [
+      {
+        "id": "entry",
+        "text": "リオは坑口で三人分の名札を握っていた。「歩けるのは二人。もう一人は脚をやった。わしの担架灯じゃ、荷まで運ぶあいだはもたん」。地上班は空の担架を降ろし、知らせを待った。",
+        "options": [
+          {
+            "id": "descend",
+            "text": "リオと坑道を下りる",
+            "to": "injured",
+            "action": "entry_descend"
+          }
+        ]
+      },
+      {
+        "id": "injured",
+        "text": [
+          {
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q112.values.cleared"
+              },
+              "right": true
+            },
+            "yes": "脇道が開いている。リオが負傷者の脚に巻いた布を押さえた。",
+            "no": "壁にひとつ、古い灯の煤跡がある。「ここで一人、待たせた」。リオの手が止まる。「歩ける二人を先に」と、負傷者の方から声がした。"
+          },
+          {
+            "when": {
+              "op": "has_item",
+              "item": "torch",
+              "count": 1
+            },
+            "yes": {
+              "format": "リオの担架灯では、荷まで運ぶ時間が足りない。隊の灯火 {light}、負傷者HP {hp}/2、予備灯油 {oil}個。灯油庫までは灯火2が要る。荷ごと運ぶには中継灯と負傷者HP2が要る。",
+              "values": {
+                "light": {
+                  "ref": "light"
+                },
+                "hp": {
+                  "ref": "stories.q112.values.patientHP"
+                },
+                "oil": {
+                  "ref": "inventory.torch"
+                }
+              }
+            },
+            "no": {
+              "format": "リオの担架灯では、荷まで運ぶ時間が足りない。隊の灯火 {light}、負傷者HP {hp}/2、予備灯油 {oil}個。灯油庫までは灯火2が要る。荷ごと運ぶには中継灯と負傷者HP2が要る。",
+              "values": {
+                "light": {
+                  "ref": "light"
+                },
+                "hp": {
+                  "ref": "stories.q112.values.patientHP"
+                },
+                "oil": 0
+              }
+            }
+          },
+          {
+            "when": {
+              "op": "gte",
+              "left": {
+                "ref": "light"
+              },
+              "right": 2
+            },
+            "yes": "脇道の奥に空の油缶が横たわっている。",
+            "no": "脇道を探る明かりが足りない。出口までは手綱をたどれる。"
+          }
+        ],
+        "options": [
+          {
+            "id": "fight",
+            "text": "灯油庫への脇道を開く",
+            "to": "cleared",
+            "action": "injured_fight",
+            "combat": true,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "gte",
+                  "left": {
+                    "ref": "light"
+                  },
+                  "right": 2
+                },
+                {
+                  "op": "not",
+                  "arg": {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q112.values.cleared"
+                    },
+                    "right": true
+                  }
+                }
+              ]
+            },
+            "visibleWhen": {
+              "op": "not",
+              "arg": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q112.values.cleared"
+                },
+                "right": true
+              }
+            }
+          },
+          {
+            "id": "cache",
+            "text": "開いた脇道で灯油庫へ",
+            "to": "store",
+            "action": "injured_cache",
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q112.values.cleared"
+                  },
+                  "right": true
+                },
+                {
+                  "op": "not",
+                  "arg": {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q112.values.lit"
+                    },
+                    "right": true
+                  }
+                }
+              ]
+            },
+            "visibleWhen": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q112.values.cleared"
+                  },
+                  "right": true
+                },
+                {
+                  "op": "not",
+                  "arg": {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q112.values.lit"
+                    },
+                    "right": true
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "splint",
+            "text": "添え木で脚を固定する",
+            "to": "braced",
+            "action": "injured_splint",
+            "when": {
+              "op": "not",
+              "arg": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q112.values.patientHP"
+                },
+                "right": 2
+              }
+            },
+            "visibleWhen": {
+              "op": "not",
+              "arg": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q112.values.patientHP"
+                },
+                "right": 2
+              }
+            }
+          },
+          {
+            "id": "loaded",
+            "text": "荷を担架に結ぶ",
+            "to": "loaded",
+            "action": "injured_loaded",
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q112.values.patientHP"
+                  },
+                  "right": 2
+                },
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q112.values.lit"
+                  },
+                  "right": true
+                }
+              ]
+            },
+            "visibleWhen": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q112.values.lit"
+              },
+              "right": true
+            }
+          },
+          {
+            "id": "signal",
+            "text": "地上との連絡手順を聞く",
+            "to": "plan",
+            "action": "injured_signal"
+          },
+          {
+            "id": "lighten",
+            "text": "荷を置いて三人と上がる",
+            "to": "lightExit",
+            "action": "injured_lighten"
+          }
+        ]
+      },
+      {
+        "id": "cleared",
+        "text": "魔物が退いた。戦いを待つうちに負傷者の震えが強くなった。リオが脚を支える。「庫を見てきてくれ。ここで待つ」",
+        "options": [
+          {
+            "id": "search",
+            "text": "灯油庫へ下りる",
+            "to": "store",
+            "action": "cleared_search"
+          },
+          {
+            "id": "reconsider",
+            "text": "負傷者のもとへ",
+            "to": "injured",
+            "action": "cleared_reconsider"
+          }
+        ]
+      },
+      {
+        "id": "store",
+        "text": "戸の奥には底の乾いた油缶が並んでいた。帰りの分岐に、中継灯を掛ける鉤が見える。空き缶の横には古い救助日誌の切れ端がある。",
+        "options": [
+          {
+            "id": "find",
+            "text": "油缶と日誌を調べる",
+            "to": "found",
+            "action": "store_find"
+          }
+        ]
+      },
+      {
+        "id": "found",
+        "text": "日誌の日付は煤跡の翌日だった。リオは援軍と戻っていた。収容者の欄に、あの日待たせた一人の名はなかった。",
+        "options": [
+          {
+            "id": "lamp",
+            "text": "分岐の中継灯へ",
+            "to": "unlit",
+            "action": "found_lamp"
+          }
+        ]
+      },
+      {
+        "id": "unlit",
+        "text": {
+          "when": {
+            "op": "has_item",
+            "item": "torch",
+            "count": 1
+          },
+          "yes": "芯を引き出した。手持ちの予備灯油を一つ注げば、担架と荷を運ぶ間も分岐を照らせる。",
+          "no": "芯を引き出したが、予備灯油がない。補給後はこの中継灯から再開できる。"
+        },
+        "options": [
+          {
+            "id": "oil",
+            "text": "灯油を注ぐ",
+            "to": "burning",
+            "action": "unlit_oil"
+          },
+          {
+            "id": "back",
+            "text": "切羽へ戻る",
+            "to": "injured",
+            "action": "unlit_back"
+          }
+        ]
+      },
+      {
+        "id": "burning",
+        "text": "火が芯に移った。二つに分かれる通路のどちらからも、鉤に掛かった灯が見える。切羽で待つ三人を迎えに行く。",
+        "options": [
+          {
+            "id": "fetch",
+            "text": "切羽へ戻る",
+            "to": "injured",
+            "action": "burning_fetch"
+          }
+        ]
+      },
+      {
+        "id": "braced",
+        "text": "坑夫が添え木の革紐を握り返した。「それなら担架を揺らしても大丈夫だ」。負傷者HPが2に戻った。",
+        "options": [
+          {
+            "id": "ready",
+            "text": "搬送の手順を決める",
+            "to": "injured",
+            "action": "braced_ready"
+          }
+        ]
+      },
+      {
+        "id": "loaded",
+        "text": "二人が荷を担いだ。リオは中継灯を見通せる側から、添え木をした脚に肩を貸す。",
+        "options": [
+          {
+            "id": "haul",
+            "text": "担架と荷を地上へ",
+            "to": "supplyExit",
+            "action": "loaded_haul"
+          }
+        ]
+      },
+      {
+        "id": "plan",
+        "text": "支保枠の内側で待てば、声が地上へ抜ける。連絡役は歩ける二人で上がり、担架班を連れて一度だけ戻る。負傷者が「俺はここで説明を聞いて決めたい」と言った。",
+        "options": [
+          {
+            "id": "agree",
+            "text": "一人ずつ返事を聞く",
+            "to": "agreed",
+            "action": "plan_agree",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q112.values.signal"
+              },
+              "right": true
+            }
+          },
+          {
+            "id": "delegate",
+            "text": "地上の救助班に引き継ぐ",
+            "to": "handoff",
+            "action": "plan_delegate"
+          },
+          {
+            "id": "lighten",
+            "text": "荷を置いて一緒に上がる",
+            "to": "lightExit",
+            "action": "plan_lighten"
+          }
+        ]
+      },
+      {
+        "id": "agreed",
+        "text": "「待てる」と負傷者。「俺が必ず戻る」と連絡役。もう一人も「俺は上で引き受ける」と頷いた。リオは三人の顔を順に見た。「わしがそばに残る。それで行こう」",
+        "options": [
+          {
+            "id": "shelter",
+            "text": "三人を安全区画へ",
+            "to": "sheltered",
+            "action": "agreed_shelter"
+          }
+        ]
+      },
+      {
+        "id": "sheltered",
+        "text": "リオは支保枠に自分の灯を掛け、負傷者の隣に腰を下ろした。煤跡の下に、昔リオが援軍と戻った日付が刻まれている。「今度はこの灯まで帰ってこい」",
+        "options": [
+          {
+            "id": "out",
+            "text": "二人と地上へ",
+            "to": "call",
+            "action": "sheltered_out",
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q112.values.signal"
+                  },
+                  "right": true
+                },
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q112.values.relay"
+                  },
+                  "right": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "call",
+        "text": "連絡役が坑道の曲がりと灯の位置を指でなぞった。一緒に上がった坑夫は受け入れに残る。地上班が担架を持ち上げた。",
+        "options": [
+          {
+            "id": "return",
+            "text": "援軍と灯へ戻る",
+            "to": "aid",
+            "action": "call_return"
+          }
+        ]
+      },
+      {
+        "id": "aid",
+        "text": "連絡役が約束の灯を指した。リオの手はまだ負傷者の手に重なっていた。担架班が着き、負傷者を乗せて、灯をリオに手渡す。",
+        "options": [
+          {
+            "id": "lift",
+            "text": "担架を地上へ",
+            "to": "relayExit",
+            "action": "aid_lift",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q112.values.roundTrips"
+              },
+              "right": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "handoff",
+        "text": "隊から居場所を聞いた地上班が担架を下ろした。リオは切羽で待っている。「古い救助印をたどろう。翌日の日付は、あの監督が俺たちを連れて戻った日だ」",
+        "options": [
+          {
+            "id": "receive",
+            "text": "三人の帰着を確認する",
+            "to": "@delegate",
+            "action": "handoff_receive"
+          }
+        ]
+      },
+      {
+        "id": "lightExit",
+        "text": "空けた両手で負傷者を支え、三人が搬出口を越えた。帰りに見た煤跡には、援軍と戻った翌日の日付があった。「あの人は間に合わなかった」。リオは三枚の名札を本人に返した。",
+        "options": [
+          {
+            "id": "count",
+            "text": "三人の帰着を確認する",
+            "to": "@lighten",
+            "action": "lightExit_count"
+          }
+        ]
+      },
+      {
+        "id": "supplyExit",
+        "text": "担架の後ろに、坑夫が道具袋を三つ並べた。あの分岐では、帰りも中継灯が荷の縁まで照らしていた。",
+        "options": [
+          {
+            "id": "unload",
+            "text": "三人と荷を引き渡す",
+            "to": "@supply",
+            "action": "supplyExit_unload"
+          }
+        ]
+      },
+      {
+        "id": "relayExit",
+        "text": "地上に残った坑夫が担架を迎える。連絡役は一往復を終え、リオは三人が揃ったところで自分の灯を消した。",
+        "options": [
+          {
+            "id": "count",
+            "text": "地上で三人の名を確かめる",
+            "to": "@relay",
+            "action": "relayExit_count"
+          }
+        ]
+      }
+    ],
+    "standard": {
+      "id": "game-scenario-model",
+      "version": "1.1",
+      "source": "https://app.notion.com/p/v1-1-3dac3c1966b38069ab3bf87729e453c4",
+      "adapter": "adv-story-state/1",
+      "scope": "quest-episode"
+    },
+    "edition": {
+      "id": "e2",
+      "revision": 1,
+      "inherits": "e1"
+    },
+    "entryScript": "q112.rescue.visit",
+    "preserveAcceptedRoute": true,
+    "currentStoryScriptPrefix": "q112.rescue.",
+    "interruptionEntries": [
+      "q112.visit",
+      "q112.rescue.visit"
+    ],
+    "interruptionRoutes": [
+      {
+        "from": "q112.scene.supply",
+        "action": "oil",
+        "option": "oil_supplies",
+        "shortage": "q112.scene.supply.oil.shortage",
+        "resume": "q112.scene.supply.oil.resume",
+        "cost": {
+          "torch": 1
+        }
+      },
+      {
+        "from": "q112.rescue.unlit",
+        "action": "oil",
+        "option": "oil_supplies",
+        "shortage": "q112.rescue.unlit.oil.shortage",
+        "resume": "q112.rescue.unlit.oil.resume",
+        "cost": {
+          "torch": 1
+        }
+      }
+    ]
+  },
+  "scripts": {
+    "q112.scene.entry": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q112.node",
+          "value": "entry"
+        },
+        {
+          "op": "say",
+          "text": "出口までの灯が足りない。負傷者が「歩ける二人を先に」と言うと、リオは首を振った。昔の救助で残した印に、戻った日付が重なっている。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "supply",
+              "text": "脇道の魔物を退け、灯油庫へ向かう",
+              "requirement": "戦闘。勝利時に行為を確定",
+              "commands": [
+                {
+                  "op": "battle.start",
+                  "encounter": "guard_2",
+                  "on_win": [
+                    {
+                      "op": "jump",
+                      "script": "q112.scene.supply"
+                    }
+                  ],
+                  "on_escape": [
+                    {
+                      "op": "say",
+                      "text": "退路へ戻った。作戦は確定していない。"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q112.scene.entry"
+                    }
+                  ],
+                  "on_lose": [
+                    {
+                      "op": "say",
+                      "text": "地上の救助班が隊を回収した。依頼の場を訪ねれば相談を再開できる。"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q112.end.delegate"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "signal",
+              "text": "地上との連絡手順を確かめる",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q112.scene.signal"
+                }
+              ]
+            },
+            {
+              "id": "lighten",
+              "text": "全員で装備を捨て、身軽になって退避する",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q112.end.lighten"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q112.scene.supply": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q112.node",
+          "value": "supply"
+        },
+        {
+          "op": "say",
+          "text": "庫の灯油は空だった。自分たちの予備灯油が一つあれば、古い中継灯を点けて荷まで運び出せる。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "oil",
+              "text": "予備灯油一つで中継灯を点ける",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "has_item",
+                    "item": "torch",
+                    "count": 1
+                  }
+                ]
+              },
+              "requirement": "松明 1消費",
+              "commands": [
+                {
+                  "op": "item.take",
+                  "item": "torch",
+                  "count": 1
+                },
+                {
+                  "op": "jump",
+                  "script": "q112.end.supply"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "別の救助手順へ戻る",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q112.scene.entry"
+                }
+              ]
+            },
+            {
+              "id": "oil_supplies",
+              "text": "予備灯油1個を用意しに戻る",
+              "condition": {
+                "op": "not",
+                "arg": {
+                  "op": "has_item",
+                  "item": "torch",
+                  "count": 1
+                }
+              },
+              "visibleWhen": {
+                "op": "not",
+                "arg": {
+                  "op": "has_item",
+                  "item": "torch",
+                  "count": 1
+                }
+              },
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q112.scene.supply.oil.shortage"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q112.scene.signal": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q112.node",
+          "value": "signal"
+        },
+        {
+          "op": "say",
+          "text": "連絡役が地上へ一往復すれば援軍が来る。安全区画を確かめ、三人に説明すると分割救助に同意した。リオは今度は自分が負傷者と残ると言った。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "relay",
+              "text": "連絡役を送り、一往復で援軍を呼ぶ",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q112.end.relay"
+                }
+              ]
+            },
+            {
+              "id": "delegate",
+              "text": "地上班へ救助全体を委ねる",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q112.end.delegate"
+                }
+              ]
+            },
+            {
+              "id": "lighten",
+              "text": "全員一緒の軽装退避を選ぶ",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q112.end.lighten"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q112.end.delegate": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q112.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "地上班が救助を引き継いだ。リオは救助費の精算より先に、帰ってきた三人の名前を確かめた。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q112",
+              "outcome": "delegate"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q112.end.lighten": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q112.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "装備は残したが三人は上がった。リオは置いてきた荷を、人を置いた数のようには数えなかった。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q112",
+              "outcome": "lighten"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q112.end.supply": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q112.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "中継灯を使い、三人と装備を運び出した。最後に消す灯だけは、リオが戻って確かめた。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q112",
+              "outcome": "supply"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q112.end.relay": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q112.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "リオの灯を目印に援軍が下りた。置いた灯は、戻る約束を示すものになった。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q112",
+              "outcome": "relay"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q112.visit": {
+      "commands": [
+        {
+          "op": "switch",
+          "value": {
+            "ref": "flags.questResume.q112"
+          },
+          "cases": [
+            {
+              "equals": "q112.scene.supply.oil.resume",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q112.scene.supply.oil.resume"
+                }
+              ]
+            }
+          ],
+          "default": [
+            {
+              "op": "if",
+              "condition": {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q112.stage"
+                },
+                "right": "completed"
+              },
+              "then": [
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "quests.q112.outcome"
+                  },
+                  "cases": [
+                    {
+                      "equals": "delegate",
+                      "commands": [
+                        {
+                          "op": "say",
+                          "text": "地上班が救助を引き継いだ。リオは救助費の精算より先に、帰ってきた三人の名前を確かめた。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "lighten",
+                      "commands": [
+                        {
+                          "op": "say",
+                          "text": "装備は残したが三人は上がった。リオは置いてきた荷を、人を置いた数のようには数えなかった。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "supply",
+                      "commands": [
+                        {
+                          "op": "say",
+                          "text": "中継灯を使い、三人と装備を運び出した。最後に消す灯だけは、リオが戻って確かめた。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "relay",
+                      "commands": [
+                        {
+                          "op": "say",
+                          "text": "リオの灯を目印に援軍が下りた。置いた灯は、戻る約束を示すものになった。"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": []
+                }
+              ],
+              "else": [
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "flags.quest.q112.node"
+                  },
+                  "cases": [
+                    {
+                      "equals": "entry",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q112.scene.entry"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "supply",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q112.scene.supply"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "signal",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q112.scene.signal"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": [
+                    {
+                      "op": "jump",
+                      "script": "q112.scene.entry"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q112.scene.supply.oil.shortage": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q112",
+          "value": "q112.scene.supply.oil.resume"
+        },
+        {
+          "op": "say",
+          "text": "予備灯油1個が足りない。この作業はまだ行っていない。必要な品と費用をそろえてから、ここで続けよう。"
+        }
+      ]
+    },
+    "q112.scene.supply.oil.resume": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q112",
+          "value": null
+        },
+        {
+          "op": "say",
+          "text": "予備灯油1個を使う作業の続きだ。準備を確かめよう。"
+        },
+        {
+          "op": "jump",
+          "script": "q112.scene.supply"
+        }
+      ]
+    },
+    "q112.rescue.entry": {
+      "storyQuest": "q112",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q112",
+          "scene": "entry"
+        },
+        {
+          "op": "narrate",
+          "text": "リオは坑口で三人分の名札を握っていた。「歩けるのは二人。もう一人は脚をやった。わしの担架灯じゃ、荷まで運ぶあいだはもたん」。地上班は空の担架を降ろし、知らせを待った。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "descend",
+              "text": "リオと坑道を下りる",
+              "storyAction": {
+                "quest": "q112",
+                "action": "entry_descend"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q112",
+                  "action": "entry_descend"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q112.rescue.injured": {
+      "storyQuest": "q112",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q112",
+          "scene": "injured"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q112.values.cleared"
+            },
+            "right": true
+          },
+          "then": [
+            {
+              "op": "narrate",
+              "text": "脇道が開いている。リオが負傷者の脚に巻いた布を押さえた。"
+            }
+          ],
+          "else": [
+            {
+              "op": "narrate",
+              "text": "壁にひとつ、古い灯の煤跡がある。「ここで一人、待たせた」。リオの手が止まる。「歩ける二人を先に」と、負傷者の方から声がした。"
+            }
+          ]
+        },
+        {
+          "op": "if",
+          "condition": {
+            "op": "has_item",
+            "item": "torch",
+            "count": 1
+          },
+          "then": [
+            {
+              "op": "narrate",
+              "text": {
+                "format": "リオの担架灯では、荷まで運ぶ時間が足りない。隊の灯火 {light}、負傷者HP {hp}/2、予備灯油 {oil}個。灯油庫までは灯火2が要る。荷ごと運ぶには中継灯と負傷者HP2が要る。",
+                "values": {
+                  "light": {
+                    "ref": "light"
+                  },
+                  "hp": {
+                    "ref": "stories.q112.values.patientHP"
+                  },
+                  "oil": {
+                    "ref": "inventory.torch"
+                  }
+                }
+              }
+            }
+          ],
+          "else": [
+            {
+              "op": "narrate",
+              "text": {
+                "format": "リオの担架灯では、荷まで運ぶ時間が足りない。隊の灯火 {light}、負傷者HP {hp}/2、予備灯油 {oil}個。灯油庫までは灯火2が要る。荷ごと運ぶには中継灯と負傷者HP2が要る。",
+                "values": {
+                  "light": {
+                    "ref": "light"
+                  },
+                  "hp": {
+                    "ref": "stories.q112.values.patientHP"
+                  },
+                  "oil": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "op": "if",
+          "condition": {
+            "op": "gte",
+            "left": {
+              "ref": "light"
+            },
+            "right": 2
+          },
+          "then": [
+            {
+              "op": "narrate",
+              "text": "脇道の奥に空の油缶が横たわっている。"
+            }
+          ],
+          "else": [
+            {
+              "op": "narrate",
+              "text": "脇道を探る明かりが足りない。出口までは手綱をたどれる。"
+            }
+          ]
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "fight",
+              "text": "灯油庫への脇道を開く",
+              "storyAction": {
+                "quest": "q112",
+                "action": "injured_fight"
+              },
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "gte",
+                    "left": {
+                      "ref": "light"
+                    },
+                    "right": 2
+                  },
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "stories.q112.values.cleared"
+                      },
+                      "right": true
+                    }
+                  }
+                ]
+              },
+              "visibleWhen": {
+                "op": "not",
+                "arg": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q112.values.cleared"
+                  },
+                  "right": true
+                }
+              },
+              "requirement": "灯火2以上。勝利で開通、逃走で切羽へ、全滅で地上班に委任。",
+              "commands": [
+                {
+                  "op": "battle.start",
+                  "encounter": "guard_2",
+                  "on_win": [
+                    {
+                      "op": "story.action",
+                      "quest": "q112",
+                      "action": "injured_fight"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q112.rescue.cleared"
+                    }
+                  ],
+                  "on_escape": [
+                    {
+                      "op": "narrate",
+                      "text": "切羽まで引いた。三人はリオと待っている。"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q112.rescue.injured"
+                    }
+                  ],
+                  "on_lose": [
+                    {
+                      "op": "story.action",
+                      "quest": "q112",
+                      "action": "injured_loss"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q112.rescue.end.delegate"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "cache",
+              "text": "開いた脇道で灯油庫へ",
+              "storyAction": {
+                "quest": "q112",
+                "action": "injured_cache"
+              },
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q112.values.cleared"
+                    },
+                    "right": true
+                  },
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "stories.q112.values.lit"
+                      },
+                      "right": true
+                    }
+                  }
+                ]
+              },
+              "visibleWhen": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q112.values.cleared"
+                    },
+                    "right": true
+                  },
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "stories.q112.values.lit"
+                      },
+                      "right": true
+                    }
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q112",
+                  "action": "injured_cache"
+                }
+              ]
+            },
+            {
+              "id": "splint",
+              "text": "添え木で脚を固定する",
+              "storyAction": {
+                "quest": "q112",
+                "action": "injured_splint"
+              },
+              "condition": {
+                "op": "not",
+                "arg": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q112.values.patientHP"
+                  },
+                  "right": 2
+                }
+              },
+              "visibleWhen": {
+                "op": "not",
+                "arg": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q112.values.patientHP"
+                  },
+                  "right": 2
+                }
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q112",
+                  "action": "injured_splint"
+                },
+                {
+                  "op": "jump",
+                  "script": "q112.rescue.braced"
+                }
+              ]
+            },
+            {
+              "id": "loaded",
+              "text": "荷を担架に結ぶ",
+              "storyAction": {
+                "quest": "q112",
+                "action": "injured_loaded"
+              },
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q112.values.patientHP"
+                    },
+                    "right": 2
+                  },
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q112.values.lit"
+                    },
+                    "right": true
+                  }
+                ]
+              },
+              "visibleWhen": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q112.values.lit"
+                },
+                "right": true
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q112",
+                  "action": "injured_loaded"
+                },
+                {
+                  "op": "jump",
+                  "script": "q112.rescue.loaded"
+                }
+              ]
+            },
+            {
+              "id": "signal",
+              "text": "地上との連絡手順を聞く",
+              "storyAction": {
+                "quest": "q112",
+                "action": "injured_signal"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q112",
+                  "action": "injured_signal"
+                },
+                {
+                  "op": "jump",
+                  "script": "q112.rescue.plan"
+                }
+              ]
+            },
+            {
+              "id": "lighten",
+              "text": "荷を置いて三人と上がる",
+              "storyAction": {
+                "quest": "q112",
+                "action": "injured_lighten"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q112",
+                  "action": "injured_lighten"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q112.rescue.cleared": {
+      "storyQuest": "q112",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q112",
+          "scene": "cleared"
+        },
+        {
+          "op": "narrate",
+          "text": "魔物が退いた。戦いを待つうちに負傷者の震えが強くなった。リオが脚を支える。「庫を見てきてくれ。ここで待つ」"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "search",
+              "text": "灯油庫へ下りる",
+              "storyAction": {
+                "quest": "q112",
+                "action": "cleared_search"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q112",
+                  "action": "cleared_search"
+                }
+              ]
+            },
+            {
+              "id": "reconsider",
+              "text": "負傷者のもとへ",
+              "storyAction": {
+                "quest": "q112",
+                "action": "cleared_reconsider"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q112",
+                  "action": "cleared_reconsider"
+                },
+                {
+                  "op": "jump",
+                  "script": "q112.rescue.injured"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q112.rescue.store": {
+      "storyQuest": "q112",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q112",
+          "scene": "store"
+        },
+        {
+          "op": "narrate",
+          "text": "戸の奥には底の乾いた油缶が並んでいた。帰りの分岐に、中継灯を掛ける鉤が見える。空き缶の横には古い救助日誌の切れ端がある。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "find",
+              "text": "油缶と日誌を調べる",
+              "storyAction": {
+                "quest": "q112",
+                "action": "store_find"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q112",
+                  "action": "store_find"
+                },
+                {
+                  "op": "jump",
+                  "script": "q112.rescue.found"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q112.rescue.found": {
+      "storyQuest": "q112",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q112",
+          "scene": "found"
+        },
+        {
+          "op": "narrate",
+          "text": "日誌の日付は煤跡の翌日だった。リオは援軍と戻っていた。収容者の欄に、あの日待たせた一人の名はなかった。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "lamp",
+              "text": "分岐の中継灯へ",
+              "storyAction": {
+                "quest": "q112",
+                "action": "found_lamp"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q112",
+                  "action": "found_lamp"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q112.rescue.unlit": {
+      "storyQuest": "q112",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q112",
+          "scene": "unlit"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "op": "has_item",
+            "item": "torch",
+            "count": 1
+          },
+          "then": [
+            {
+              "op": "narrate",
+              "text": "芯を引き出した。手持ちの予備灯油を一つ注げば、担架と荷を運ぶ間も分岐を照らせる。"
+            }
+          ],
+          "else": [
+            {
+              "op": "narrate",
+              "text": "芯を引き出したが、予備灯油がない。補給後はこの中継灯から再開できる。"
+            }
+          ]
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "oil",
+              "text": "灯油を注ぐ",
+              "storyAction": {
+                "quest": "q112",
+                "action": "unlit_oil"
+              },
+              "requirement": "予備灯油1個を使う。",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q112",
+                  "action": "unlit_oil"
+                },
+                {
+                  "op": "jump",
+                  "script": "q112.rescue.burning"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "切羽へ戻る",
+              "storyAction": {
+                "quest": "q112",
+                "action": "unlit_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q112",
+                  "action": "unlit_back"
+                }
+              ]
+            },
+            {
+              "id": "oil_supplies",
+              "text": "予備灯油1個を用意しに戻る",
+              "condition": {
+                "op": "not",
+                "arg": {
+                  "op": "has_item",
+                  "item": "torch",
+                  "count": 1
+                }
+              },
+              "visibleWhen": {
+                "op": "not",
+                "arg": {
+                  "op": "has_item",
+                  "item": "torch",
+                  "count": 1
+                }
+              },
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q112.rescue.unlit.oil.shortage"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q112.rescue.burning": {
+      "storyQuest": "q112",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q112",
+          "scene": "burning"
+        },
+        {
+          "op": "narrate",
+          "text": "火が芯に移った。二つに分かれる通路のどちらからも、鉤に掛かった灯が見える。切羽で待つ三人を迎えに行く。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "fetch",
+              "text": "切羽へ戻る",
+              "storyAction": {
+                "quest": "q112",
+                "action": "burning_fetch"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q112",
+                  "action": "burning_fetch"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q112.rescue.braced": {
+      "storyQuest": "q112",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q112",
+          "scene": "braced"
+        },
+        {
+          "op": "narrate",
+          "text": "坑夫が添え木の革紐を握り返した。「それなら担架を揺らしても大丈夫だ」。負傷者HPが2に戻った。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "ready",
+              "text": "搬送の手順を決める",
+              "storyAction": {
+                "quest": "q112",
+                "action": "braced_ready"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q112",
+                  "action": "braced_ready"
+                },
+                {
+                  "op": "jump",
+                  "script": "q112.rescue.injured"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q112.rescue.loaded": {
+      "storyQuest": "q112",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q112",
+          "scene": "loaded"
+        },
+        {
+          "op": "narrate",
+          "text": "二人が荷を担いだ。リオは中継灯を見通せる側から、添え木をした脚に肩を貸す。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "haul",
+              "text": "担架と荷を地上へ",
+              "storyAction": {
+                "quest": "q112",
+                "action": "loaded_haul"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q112",
+                  "action": "loaded_haul"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q112.rescue.plan": {
+      "storyQuest": "q112",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q112",
+          "scene": "plan"
+        },
+        {
+          "op": "narrate",
+          "text": "支保枠の内側で待てば、声が地上へ抜ける。連絡役は歩ける二人で上がり、担架班を連れて一度だけ戻る。負傷者が「俺はここで説明を聞いて決めたい」と言った。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "agree",
+              "text": "一人ずつ返事を聞く",
+              "storyAction": {
+                "quest": "q112",
+                "action": "plan_agree"
+              },
+              "condition": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q112.values.signal"
+                },
+                "right": true
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q112",
+                  "action": "plan_agree"
+                },
+                {
+                  "op": "jump",
+                  "script": "q112.rescue.agreed"
+                }
+              ]
+            },
+            {
+              "id": "delegate",
+              "text": "地上の救助班に引き継ぐ",
+              "storyAction": {
+                "quest": "q112",
+                "action": "plan_delegate"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q112",
+                  "action": "plan_delegate"
+                }
+              ]
+            },
+            {
+              "id": "lighten",
+              "text": "荷を置いて一緒に上がる",
+              "storyAction": {
+                "quest": "q112",
+                "action": "plan_lighten"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q112",
+                  "action": "plan_lighten"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q112.rescue.agreed": {
+      "storyQuest": "q112",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q112",
+          "scene": "agreed"
+        },
+        {
+          "op": "narrate",
+          "text": "「待てる」と負傷者。「俺が必ず戻る」と連絡役。もう一人も「俺は上で引き受ける」と頷いた。リオは三人の顔を順に見た。「わしがそばに残る。それで行こう」"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "shelter",
+              "text": "三人を安全区画へ",
+              "storyAction": {
+                "quest": "q112",
+                "action": "agreed_shelter"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q112",
+                  "action": "agreed_shelter"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q112.rescue.sheltered": {
+      "storyQuest": "q112",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q112",
+          "scene": "sheltered"
+        },
+        {
+          "op": "narrate",
+          "text": "リオは支保枠に自分の灯を掛け、負傷者の隣に腰を下ろした。煤跡の下に、昔リオが援軍と戻った日付が刻まれている。「今度はこの灯まで帰ってこい」"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "out",
+              "text": "二人と地上へ",
+              "storyAction": {
+                "quest": "q112",
+                "action": "sheltered_out"
+              },
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q112.values.signal"
+                    },
+                    "right": true
+                  },
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q112.values.relay"
+                    },
+                    "right": true
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q112",
+                  "action": "sheltered_out"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q112.rescue.call": {
+      "storyQuest": "q112",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q112",
+          "scene": "call"
+        },
+        {
+          "op": "narrate",
+          "text": "連絡役が坑道の曲がりと灯の位置を指でなぞった。一緒に上がった坑夫は受け入れに残る。地上班が担架を持ち上げた。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "return",
+              "text": "援軍と灯へ戻る",
+              "storyAction": {
+                "quest": "q112",
+                "action": "call_return"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q112",
+                  "action": "call_return"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q112.rescue.aid": {
+      "storyQuest": "q112",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q112",
+          "scene": "aid"
+        },
+        {
+          "op": "narrate",
+          "text": "連絡役が約束の灯を指した。リオの手はまだ負傷者の手に重なっていた。担架班が着き、負傷者を乗せて、灯をリオに手渡す。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "lift",
+              "text": "担架を地上へ",
+              "storyAction": {
+                "quest": "q112",
+                "action": "aid_lift"
+              },
+              "condition": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q112.values.roundTrips"
+                },
+                "right": 1
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q112",
+                  "action": "aid_lift"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q112.rescue.handoff": {
+      "storyQuest": "q112",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q112",
+          "scene": "handoff"
+        },
+        {
+          "op": "narrate",
+          "text": "隊から居場所を聞いた地上班が担架を下ろした。リオは切羽で待っている。「古い救助印をたどろう。翌日の日付は、あの監督が俺たちを連れて戻った日だ」"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "receive",
+              "text": "三人の帰着を確認する",
+              "storyAction": {
+                "quest": "q112",
+                "action": "handoff_receive"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q112",
+                  "action": "handoff_receive"
+                },
+                {
+                  "op": "jump",
+                  "script": "q112.rescue.end.delegate"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q112.rescue.lightExit": {
+      "storyQuest": "q112",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q112",
+          "scene": "lightExit"
+        },
+        {
+          "op": "narrate",
+          "text": "空けた両手で負傷者を支え、三人が搬出口を越えた。帰りに見た煤跡には、援軍と戻った翌日の日付があった。「あの人は間に合わなかった」。リオは三枚の名札を本人に返した。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "count",
+              "text": "三人の帰着を確認する",
+              "storyAction": {
+                "quest": "q112",
+                "action": "lightExit_count"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q112",
+                  "action": "lightExit_count"
+                },
+                {
+                  "op": "jump",
+                  "script": "q112.rescue.end.lighten"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q112.rescue.supplyExit": {
+      "storyQuest": "q112",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q112",
+          "scene": "supplyExit"
+        },
+        {
+          "op": "narrate",
+          "text": "担架の後ろに、坑夫が道具袋を三つ並べた。あの分岐では、帰りも中継灯が荷の縁まで照らしていた。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "unload",
+              "text": "三人と荷を引き渡す",
+              "storyAction": {
+                "quest": "q112",
+                "action": "supplyExit_unload"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q112",
+                  "action": "supplyExit_unload"
+                },
+                {
+                  "op": "jump",
+                  "script": "q112.rescue.end.supply"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q112.rescue.relayExit": {
+      "storyQuest": "q112",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q112",
+          "scene": "relayExit"
+        },
+        {
+          "op": "narrate",
+          "text": "地上に残った坑夫が担架を迎える。連絡役は一往復を終え、リオは三人が揃ったところで自分の灯を消した。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "count",
+              "text": "地上で三人の名を確かめる",
+              "storyAction": {
+                "quest": "q112",
+                "action": "relayExit_count"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q112",
+                  "action": "relayExit_count"
+                },
+                {
+                  "op": "jump",
+                  "script": "q112.rescue.end.relay"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q112.rescue.end.delegate": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q112.end.delegate"
+        }
+      ]
+    },
+    "q112.rescue.end.lighten": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q112.end.lighten"
+        }
+      ]
+    },
+    "q112.rescue.end.supply": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q112.end.supply"
+        }
+      ]
+    },
+    "q112.rescue.end.relay": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q112.end.relay"
+        }
+      ]
+    },
+    "q112.rescue.visit": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "flags.legacyStoryRoutes.q112"
+            },
+            "right": true
+          },
+          "then": [
+            {
+              "op": "jump",
+              "script": "q112.visit"
+            }
+          ],
+          "else": [
+            {
+              "op": "switch",
+              "value": {
+                "ref": "flags.questResume.q112"
+              },
+              "cases": [
+                {
+                  "equals": "q112.rescue.unlit.oil.resume",
+                  "commands": [
+                    {
+                      "op": "jump",
+                      "script": "q112.rescue.unlit.oil.resume"
+                    }
+                  ]
+                }
+              ],
+              "default": [
+                {
+                  "op": "if",
+                  "condition": {
+                    "op": "eq",
+                    "left": {
+                      "ref": "quests.q112.stage"
+                    },
+                    "right": "completed"
+                  },
+                  "then": [
+                    {
+                      "op": "switch",
+                      "value": {
+                        "ref": "quests.q112.outcome"
+                      },
+                      "cases": [
+                        {
+                          "equals": "delegate",
+                          "commands": [
+                            {
+                              "op": "narrate",
+                              "text": "地上班が救助を引き継いだ。リオは救助費の精算より先に、帰ってきた三人の名前を確かめた。"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "lighten",
+                          "commands": [
+                            {
+                              "op": "narrate",
+                              "text": "装備は残したが三人は上がった。リオは置いてきた荷を、人を置いた数のようには数えなかった。"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "supply",
+                          "commands": [
+                            {
+                              "op": "narrate",
+                              "text": "中継灯を使い、三人と装備を運び出した。最後に消す灯だけは、リオが戻って確かめた。"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "relay",
+                          "commands": [
+                            {
+                              "op": "narrate",
+                              "text": "リオの灯を目印に援軍が下りた。置いた灯は、戻る約束を示すものになった。"
+                            }
+                          ]
+                        }
+                      ],
+                      "default": []
+                    }
+                  ],
+                  "else": [
+                    {
+                      "op": "story.init",
+                      "quest": "q112"
+                    },
+                    {
+                      "op": "switch",
+                      "value": {
+                        "ref": "stories.q112.scene"
+                      },
+                      "cases": [
+                        {
+                          "equals": "entry",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q112.rescue.entry"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "injured",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q112.rescue.injured"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "cleared",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q112.rescue.cleared"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "store",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q112.rescue.store"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "found",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q112.rescue.found"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "unlit",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q112.rescue.unlit"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "burning",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q112.rescue.burning"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "braced",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q112.rescue.braced"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "loaded",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q112.rescue.loaded"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "plan",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q112.rescue.plan"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "agreed",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q112.rescue.agreed"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "sheltered",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q112.rescue.sheltered"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "call",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q112.rescue.call"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "aid",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q112.rescue.aid"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "handoff",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q112.rescue.handoff"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "lightExit",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q112.rescue.lightExit"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "supplyExit",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q112.rescue.supplyExit"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "relayExit",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q112.rescue.relayExit"
+                            }
+                          ]
+                        }
+                      ],
+                      "default": [
+                        {
+                          "op": "jump",
+                          "script": "q112.rescue.entry"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q112.rescue.unlit.oil.shortage": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q112",
+          "value": "q112.rescue.unlit.oil.resume"
+        },
+        {
+          "op": "say",
+          "text": "予備灯油1個が足りない。この作業はまだ行っていない。必要な品と費用をそろえてから、ここで続けよう。"
+        }
+      ]
+    },
+    "q112.rescue.unlit.oil.resume": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q112",
+          "value": null
+        },
+        {
+          "op": "say",
+          "text": "予備灯油1個を使う作業の続きだ。準備を確かめよう。"
+        },
+        {
+          "op": "jump",
+          "script": "q112.rescue.unlit"
+        }
+      ]
+    }
+  },
+  "story": {
+    "version": 1,
+    "modelVersion": "1.1",
+    "places": {
+      "surface": "廃坑・地上の搬出口",
+      "cut": "崩れた切羽",
+      "cache": "脇道の灯油庫",
+      "lamp": "分岐の中継灯",
+      "safe": "支保枠の安全区画",
+      "transit": "移動中（現在地はワールド状態）"
+    },
+    "connections": [
+      [
+        "surface",
+        "cut"
+      ],
+      [
+        "transit",
+        "surface"
+      ],
+      [
+        "transit",
+        "cut"
+      ],
+      [
+        "transit",
+        "cache"
+      ],
+      [
+        "transit",
+        "lamp"
+      ],
+      [
+        "transit",
+        "safe"
+      ]
+    ],
+    "registry": {
+      "partyAt": {
+        "type": "enum",
+        "initial": "surface",
+        "values": [
+          "surface",
+          "cut",
+          "cache",
+          "lamp",
+          "safe",
+          "transit"
+        ],
+        "meaning": "party の所在または保持者"
+      },
+      "rioAt": {
+        "type": "enum",
+        "initial": "surface",
+        "values": [
+          "surface",
+          "cut",
+          "cache",
+          "lamp",
+          "safe",
+          "transit"
+        ],
+        "meaning": "rio の所在または保持者"
+      },
+      "patientAt": {
+        "type": "enum",
+        "initial": "cut",
+        "values": [
+          "surface",
+          "cut",
+          "cache",
+          "lamp",
+          "safe",
+          "transit"
+        ],
+        "meaning": "patient の所在または保持者"
+      },
+      "runnerAt": {
+        "type": "enum",
+        "initial": "cut",
+        "values": [
+          "surface",
+          "cut",
+          "cache",
+          "lamp",
+          "safe",
+          "transit"
+        ],
+        "meaning": "runner の所在または保持者"
+      },
+      "walkerAt": {
+        "type": "enum",
+        "initial": "cut",
+        "values": [
+          "surface",
+          "cut",
+          "cache",
+          "lamp",
+          "safe",
+          "transit"
+        ],
+        "meaning": "walker の所在または保持者"
+      },
+      "teamAt": {
+        "type": "enum",
+        "initial": "surface",
+        "values": [
+          "surface",
+          "cut",
+          "cache",
+          "lamp",
+          "safe",
+          "transit"
+        ],
+        "meaning": "team の所在または保持者"
+      },
+      "mobility": {
+        "type": "enum",
+        "initial": "assisted",
+        "values": [
+          "assisted"
+        ],
+        "meaning": "負傷者は担架または肩を貸す介助者と移動する"
+      },
+      "gearAt": {
+        "type": "enum",
+        "initial": "cut",
+        "values": [
+          "surface",
+          "cut",
+          "cache",
+          "lamp",
+          "safe",
+          "transit",
+          "party",
+          "rio",
+          "patient",
+          "runner",
+          "walker",
+          "team",
+          "lantern"
+        ],
+        "meaning": "gear の所在または保持者"
+      },
+      "lanternAt": {
+        "type": "enum",
+        "initial": "rio",
+        "values": [
+          "surface",
+          "cut",
+          "cache",
+          "lamp",
+          "safe",
+          "transit",
+          "party",
+          "rio",
+          "patient",
+          "runner",
+          "walker",
+          "team",
+          "gear"
+        ],
+        "meaning": "lantern の所在または保持者"
+      },
+      "patientHP": {
+        "type": "integer",
+        "initial": 2,
+        "min": 1,
+        "max": 2,
+        "meaning": "負傷者の搬送体力。1では荷を持った搬送に耐えられない"
+      },
+      "roundTrips": {
+        "type": "integer",
+        "initial": 0,
+        "min": 0,
+        "max": 1,
+        "meaning": "連絡役が地上班と安全区画へ戻った回数"
+      },
+      "cleared": {
+        "type": "boolean",
+        "initial": false,
+        "meaning": "cleared"
+      },
+      "cache": {
+        "type": "boolean",
+        "initial": false,
+        "meaning": "cache"
+      },
+      "lit": {
+        "type": "boolean",
+        "initial": false,
+        "meaning": "lit"
+      },
+      "signal": {
+        "type": "boolean",
+        "initial": false,
+        "meaning": "signal"
+      },
+      "relay": {
+        "type": "boolean",
+        "initial": false,
+        "meaning": "relay"
+      },
+      "called": {
+        "type": "boolean",
+        "initial": false,
+        "meaning": "called"
+      },
+      "returnedDate": {
+        "type": "boolean",
+        "initial": false,
+        "meaning": "returnedDate"
+      },
+      "handed": {
+        "type": "boolean",
+        "initial": false,
+        "meaning": "handed"
+      }
+    },
+    "entities": {
+      "party": {
+        "holder": "partyAt",
+        "kind": "group"
+      },
+      "rio": {
+        "holder": "rioAt",
+        "kind": "person",
+        "character": "e2_q112_rio"
+      },
+      "patient": {
+        "holder": "patientAt",
+        "kind": "person",
+        "character": "e2_q112_patient",
+        "mobility": "mobility"
+      },
+      "runner": {
+        "holder": "runnerAt",
+        "kind": "person",
+        "character": "e2_q112_runner"
+      },
+      "walker": {
+        "holder": "walkerAt",
+        "kind": "person",
+        "character": "e2_q112_walker"
+      },
+      "team": {
+        "holder": "teamAt",
+        "kind": "person",
+        "character": "e2_q112_team"
+      },
+      "gear": {
+        "holder": "gearAt",
+        "kind": "item"
+      },
+      "lantern": {
+        "holder": "lanternAt",
+        "kind": "item"
+      }
+    },
+    "propositions": {},
+    "initialKnowledge": {},
+    "invariants": [
+      {
+        "id": "safePassage",
+        "condition": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "arg": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q112.values.lit"
+                },
+                "right": true
+              }
+            },
+            {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q112.values.cleared"
+                  },
+                  "right": true
+                },
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q112.values.cache"
+                  },
+                  "right": true
+                }
+              ]
+            }
+          ]
+        },
+        "message": "灯油庫を確認してから中継灯を点ける。"
+      },
+      {
+        "id": "roundTrip",
+        "condition": {
+          "op": "or",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q112.values.roundTrips"
+              },
+              "right": 0
+            },
+            {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q112.values.signal"
+                  },
+                  "right": true
+                },
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q112.values.relay"
+                  },
+                  "right": true
+                },
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q112.values.called"
+                  },
+                  "right": true
+                }
+              ]
+            }
+          ]
+        },
+        "message": "全員の同意と地上への連絡を経て援軍が到着する。"
+      }
+    ],
+    "scenes": {
+      "entry": {
+        "title": "廃坑・地上の搬出口",
+        "place": "surface",
+        "cast": [
+          {
+            "entity": "rio",
+            "display": {
+              "x": 25,
+              "y": 10,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "team",
+            "display": {
+              "x": 75,
+              "y": 10,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      },
+      "injured": {
+        "title": "崩れた切羽",
+        "place": "cut",
+        "cast": [
+          {
+            "entity": "rio",
+            "display": {
+              "x": 13,
+              "y": 10,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "patient",
+            "display": {
+              "x": 38,
+              "y": 10,
+              "layer": 1
+            }
+          },
+          {
+            "entity": "runner",
+            "display": {
+              "x": 63,
+              "y": 10,
+              "layer": 2
+            }
+          },
+          {
+            "entity": "walker",
+            "display": {
+              "x": 88,
+              "y": 10,
+              "layer": 3
+            }
+          }
+        ],
+        "requires": true
+      },
+      "cleared": {
+        "title": "崩れた切羽",
+        "place": "cut",
+        "cast": [
+          {
+            "entity": "rio",
+            "display": {
+              "x": 13,
+              "y": 10,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "patient",
+            "display": {
+              "x": 38,
+              "y": 10,
+              "layer": 1
+            }
+          },
+          {
+            "entity": "runner",
+            "display": {
+              "x": 63,
+              "y": 10,
+              "layer": 2
+            }
+          },
+          {
+            "entity": "walker",
+            "display": {
+              "x": 88,
+              "y": 10,
+              "layer": 3
+            }
+          }
+        ],
+        "requires": true
+      },
+      "store": {
+        "title": "脇道の灯油庫",
+        "place": "cache",
+        "cast": [],
+        "requires": true
+      },
+      "found": {
+        "title": "脇道の灯油庫",
+        "place": "cache",
+        "cast": [],
+        "requires": true
+      },
+      "unlit": {
+        "title": "分岐の中継灯",
+        "place": "lamp",
+        "cast": [],
+        "requires": true
+      },
+      "burning": {
+        "title": "分岐の中継灯",
+        "place": "lamp",
+        "cast": [],
+        "requires": true
+      },
+      "braced": {
+        "title": "崩れた切羽",
+        "place": "cut",
+        "cast": [
+          {
+            "entity": "rio",
+            "display": {
+              "x": 13,
+              "y": 10,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "patient",
+            "display": {
+              "x": 38,
+              "y": 10,
+              "layer": 1
+            }
+          },
+          {
+            "entity": "runner",
+            "display": {
+              "x": 63,
+              "y": 10,
+              "layer": 2
+            }
+          },
+          {
+            "entity": "walker",
+            "display": {
+              "x": 88,
+              "y": 10,
+              "layer": 3
+            }
+          }
+        ],
+        "requires": true
+      },
+      "loaded": {
+        "title": "崩れた切羽",
+        "place": "cut",
+        "cast": [
+          {
+            "entity": "rio",
+            "display": {
+              "x": 13,
+              "y": 10,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "patient",
+            "display": {
+              "x": 38,
+              "y": 10,
+              "layer": 1
+            }
+          },
+          {
+            "entity": "runner",
+            "display": {
+              "x": 63,
+              "y": 10,
+              "layer": 2
+            }
+          },
+          {
+            "entity": "walker",
+            "display": {
+              "x": 88,
+              "y": 10,
+              "layer": 3
+            }
+          }
+        ],
+        "requires": true
+      },
+      "plan": {
+        "title": "崩れた切羽",
+        "place": "cut",
+        "cast": [
+          {
+            "entity": "rio",
+            "display": {
+              "x": 13,
+              "y": 10,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "patient",
+            "display": {
+              "x": 38,
+              "y": 10,
+              "layer": 1
+            }
+          },
+          {
+            "entity": "runner",
+            "display": {
+              "x": 63,
+              "y": 10,
+              "layer": 2
+            }
+          },
+          {
+            "entity": "walker",
+            "display": {
+              "x": 88,
+              "y": 10,
+              "layer": 3
+            }
+          }
+        ],
+        "requires": true
+      },
+      "agreed": {
+        "title": "崩れた切羽",
+        "place": "cut",
+        "cast": [
+          {
+            "entity": "rio",
+            "display": {
+              "x": 13,
+              "y": 10,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "patient",
+            "display": {
+              "x": 38,
+              "y": 10,
+              "layer": 1
+            }
+          },
+          {
+            "entity": "runner",
+            "display": {
+              "x": 63,
+              "y": 10,
+              "layer": 2
+            }
+          },
+          {
+            "entity": "walker",
+            "display": {
+              "x": 88,
+              "y": 10,
+              "layer": 3
+            }
+          }
+        ],
+        "requires": true
+      },
+      "sheltered": {
+        "title": "支保枠の安全区画",
+        "place": "safe",
+        "cast": [
+          {
+            "entity": "rio",
+            "display": {
+              "x": 13,
+              "y": 10,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "patient",
+            "display": {
+              "x": 38,
+              "y": 10,
+              "layer": 1
+            }
+          },
+          {
+            "entity": "runner",
+            "display": {
+              "x": 63,
+              "y": 10,
+              "layer": 2
+            }
+          },
+          {
+            "entity": "walker",
+            "display": {
+              "x": 88,
+              "y": 10,
+              "layer": 3
+            }
+          }
+        ],
+        "requires": true
+      },
+      "call": {
+        "title": "廃坑・地上の搬出口",
+        "place": "surface",
+        "cast": [
+          {
+            "entity": "runner",
+            "display": {
+              "x": 17,
+              "y": 10,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "walker",
+            "display": {
+              "x": 50,
+              "y": 10,
+              "layer": 1
+            }
+          },
+          {
+            "entity": "team",
+            "display": {
+              "x": 83,
+              "y": 10,
+              "layer": 2
+            }
+          }
+        ],
+        "requires": true
+      },
+      "aid": {
+        "title": "支保枠の安全区画",
+        "place": "safe",
+        "cast": [
+          {
+            "entity": "rio",
+            "display": {
+              "x": 13,
+              "y": 10,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "patient",
+            "display": {
+              "x": 38,
+              "y": 10,
+              "layer": 1
+            }
+          },
+          {
+            "entity": "runner",
+            "display": {
+              "x": 63,
+              "y": 10,
+              "layer": 2
+            }
+          },
+          {
+            "entity": "team",
+            "display": {
+              "x": 88,
+              "y": 10,
+              "layer": 3
+            }
+          }
+        ],
+        "requires": true
+      },
+      "handoff": {
+        "title": "廃坑・地上の搬出口",
+        "place": "surface",
+        "cast": [
+          {
+            "entity": "team",
+            "display": {
+              "x": 50,
+              "y": 10,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "lightExit": {
+        "title": "廃坑・地上の搬出口",
+        "place": "surface",
+        "cast": [
+          {
+            "entity": "rio",
+            "display": {
+              "x": 10,
+              "y": 10,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "patient",
+            "display": {
+              "x": 30,
+              "y": 10,
+              "layer": 1
+            }
+          },
+          {
+            "entity": "runner",
+            "display": {
+              "x": 50,
+              "y": 10,
+              "layer": 2
+            }
+          },
+          {
+            "entity": "walker",
+            "display": {
+              "x": 70,
+              "y": 10,
+              "layer": 3
+            }
+          },
+          {
+            "entity": "team",
+            "display": {
+              "x": 90,
+              "y": 10,
+              "layer": 4
+            }
+          }
+        ],
+        "requires": true
+      },
+      "supplyExit": {
+        "title": "廃坑・地上の搬出口",
+        "place": "surface",
+        "cast": [
+          {
+            "entity": "rio",
+            "display": {
+              "x": 10,
+              "y": 10,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "patient",
+            "display": {
+              "x": 30,
+              "y": 10,
+              "layer": 1
+            }
+          },
+          {
+            "entity": "runner",
+            "display": {
+              "x": 50,
+              "y": 10,
+              "layer": 2
+            }
+          },
+          {
+            "entity": "walker",
+            "display": {
+              "x": 70,
+              "y": 10,
+              "layer": 3
+            }
+          },
+          {
+            "entity": "team",
+            "display": {
+              "x": 90,
+              "y": 10,
+              "layer": 4
+            }
+          }
+        ],
+        "requires": true
+      },
+      "relayExit": {
+        "title": "廃坑・地上の搬出口",
+        "place": "surface",
+        "cast": [
+          {
+            "entity": "rio",
+            "display": {
+              "x": 10,
+              "y": 10,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "patient",
+            "display": {
+              "x": 30,
+              "y": 10,
+              "layer": 1
+            }
+          },
+          {
+            "entity": "runner",
+            "display": {
+              "x": 50,
+              "y": 10,
+              "layer": 2
+            }
+          },
+          {
+            "entity": "walker",
+            "display": {
+              "x": 70,
+              "y": 10,
+              "layer": 3
+            }
+          },
+          {
+            "entity": "team",
+            "display": {
+              "x": 90,
+              "y": 10,
+              "layer": 4
+            }
+          }
+        ],
+        "requires": true
+      }
+    },
+    "actions": {
+      "entry_descend": {
+        "from": [
+          "entry"
+        ],
+        "to": "injured",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "rio"
+            ],
+            "path": [
+              "transit",
+              "cut"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": true,
+        "journey": {
+          "to": "cut",
+          "companions": [
+            "rio"
+          ]
+        },
+        "depart": []
+      },
+      "injured_fight": {
+        "from": [
+          "injured"
+        ],
+        "to": "cleared",
+        "requires": {
+          "op": "and",
+          "args": [
+            {
+              "op": "gte",
+              "left": {
+                "ref": "light"
+              },
+              "right": 2
+            },
+            {
+              "op": "not",
+              "arg": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q112.values.cleared"
+                },
+                "right": true
+              }
+            }
+          ]
+        },
+        "effects": [
+          {
+            "op": "set",
+            "key": "cleared",
+            "value": true
+          },
+          {
+            "op": "set",
+            "key": "patientHP",
+            "value": 1
+          }
+        ],
+        "once": true
+      },
+      "injured_cache": {
+        "from": [
+          "injured"
+        ],
+        "to": "store",
+        "requires": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q112.values.cleared"
+              },
+              "right": true
+            },
+            {
+              "op": "not",
+              "arg": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q112.values.lit"
+                },
+                "right": true
+              }
+            }
+          ]
+        },
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "cache"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "cache",
+          "companions": []
+        },
+        "depart": []
+      },
+      "injured_splint": {
+        "from": [
+          "injured"
+        ],
+        "to": "braced",
+        "requires": {
+          "op": "not",
+          "arg": {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q112.values.patientHP"
+            },
+            "right": 2
+          }
+        },
+        "effects": [
+          {
+            "op": "set",
+            "key": "patientHP",
+            "value": 2
+          }
+        ],
+        "once": true
+      },
+      "injured_loaded": {
+        "from": [
+          "injured"
+        ],
+        "to": "loaded",
+        "requires": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q112.values.patientHP"
+              },
+              "right": 2
+            },
+            {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q112.values.lit"
+              },
+              "right": true
+            }
+          ]
+        },
+        "effects": [
+          {
+            "op": "transfer",
+            "entity": "gear",
+            "from": "cut",
+            "to": "walker"
+          }
+        ],
+        "once": true
+      },
+      "injured_signal": {
+        "from": [
+          "injured"
+        ],
+        "to": "plan",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "signal",
+            "value": true
+          }
+        ],
+        "once": true
+      },
+      "injured_lighten": {
+        "from": [
+          "injured"
+        ],
+        "to": "lightExit",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "rio",
+              "patient",
+              "runner",
+              "walker"
+            ],
+            "path": [
+              "transit",
+              "surface"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          },
+          {
+            "op": "set",
+            "key": "returnedDate",
+            "value": true
+          }
+        ],
+        "once": true,
+        "journey": {
+          "to": "surface",
+          "companions": [
+            "rio",
+            "patient",
+            "runner",
+            "walker"
+          ]
+        },
+        "depart": []
+      },
+      "cleared_search": {
+        "from": [
+          "cleared"
+        ],
+        "to": "store",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "cache"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": true,
+        "journey": {
+          "to": "cache",
+          "companions": []
+        },
+        "depart": []
+      },
+      "cleared_reconsider": {
+        "from": [
+          "cleared"
+        ],
+        "to": "injured",
+        "requires": true,
+        "effects": [],
+        "once": true
+      },
+      "store_find": {
+        "from": [
+          "store"
+        ],
+        "to": "found",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "cache",
+            "value": true
+          },
+          {
+            "op": "set",
+            "key": "returnedDate",
+            "value": true
+          }
+        ],
+        "once": false
+      },
+      "found_lamp": {
+        "from": [
+          "found"
+        ],
+        "to": "unlit",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "lamp"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "lamp",
+          "companions": []
+        },
+        "depart": []
+      },
+      "unlit_oil": {
+        "from": [
+          "unlit"
+        ],
+        "to": "burning",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "lit",
+            "value": true
+          }
+        ],
+        "cost": {
+          "torch": 1
+        },
+        "once": true
+      },
+      "unlit_back": {
+        "from": [
+          "unlit"
+        ],
+        "to": "injured",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "cut"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "cut",
+          "companions": []
+        },
+        "depart": []
+      },
+      "burning_fetch": {
+        "from": [
+          "burning"
+        ],
+        "to": "injured",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "cut"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": true,
+        "journey": {
+          "to": "cut",
+          "companions": []
+        },
+        "depart": []
+      },
+      "braced_ready": {
+        "from": [
+          "braced"
+        ],
+        "to": "injured",
+        "requires": true,
+        "effects": [],
+        "once": true
+      },
+      "loaded_haul": {
+        "from": [
+          "loaded"
+        ],
+        "to": "supplyExit",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "rio",
+              "patient",
+              "runner",
+              "walker"
+            ],
+            "path": [
+              "transit",
+              "surface"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": true,
+        "journey": {
+          "to": "surface",
+          "companions": [
+            "rio",
+            "patient",
+            "runner",
+            "walker"
+          ]
+        },
+        "depart": []
+      },
+      "plan_agree": {
+        "from": [
+          "plan"
+        ],
+        "to": "agreed",
+        "requires": {
+          "op": "eq",
+          "left": {
+            "ref": "stories.q112.values.signal"
+          },
+          "right": true
+        },
+        "effects": [
+          {
+            "op": "set",
+            "key": "relay",
+            "value": true
+          }
+        ],
+        "once": true
+      },
+      "plan_delegate": {
+        "from": [
+          "plan"
+        ],
+        "to": "handoff",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "surface"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": true,
+        "journey": {
+          "to": "surface",
+          "companions": []
+        },
+        "depart": []
+      },
+      "plan_lighten": {
+        "from": [
+          "plan"
+        ],
+        "to": "lightExit",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "rio",
+              "patient",
+              "runner",
+              "walker"
+            ],
+            "path": [
+              "transit",
+              "surface"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          },
+          {
+            "op": "set",
+            "key": "returnedDate",
+            "value": true
+          }
+        ],
+        "once": true,
+        "journey": {
+          "to": "surface",
+          "companions": [
+            "rio",
+            "patient",
+            "runner",
+            "walker"
+          ]
+        },
+        "depart": []
+      },
+      "agreed_shelter": {
+        "from": [
+          "agreed"
+        ],
+        "to": "sheltered",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "rio",
+              "patient",
+              "runner",
+              "walker"
+            ],
+            "path": [
+              "transit",
+              "safe"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          },
+          {
+            "op": "transfer",
+            "entity": "lantern",
+            "from": "rio",
+            "to": "safe"
+          },
+          {
+            "op": "set",
+            "key": "returnedDate",
+            "value": true
+          }
+        ],
+        "once": true,
+        "journey": {
+          "to": "safe",
+          "companions": [
+            "rio",
+            "patient",
+            "runner",
+            "walker"
+          ]
+        },
+        "depart": []
+      },
+      "sheltered_out": {
+        "from": [
+          "sheltered"
+        ],
+        "to": "call",
+        "requires": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q112.values.signal"
+              },
+              "right": true
+            },
+            {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q112.values.relay"
+              },
+              "right": true
+            }
+          ]
+        },
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "runner",
+              "walker"
+            ],
+            "path": [
+              "transit",
+              "surface"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": true,
+        "journey": {
+          "to": "surface",
+          "companions": [
+            "runner",
+            "walker"
+          ]
+        },
+        "depart": []
+      },
+      "call_return": {
+        "from": [
+          "call"
+        ],
+        "to": "aid",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "runner",
+              "team"
+            ],
+            "path": [
+              "transit",
+              "safe"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          },
+          {
+            "op": "set",
+            "key": "roundTrips",
+            "value": 1
+          }
+        ],
+        "once": true,
+        "journey": {
+          "to": "safe",
+          "companions": [
+            "runner",
+            "team"
+          ]
+        },
+        "depart": [
+          {
+            "op": "set",
+            "key": "called",
+            "value": true
+          }
+        ]
+      },
+      "aid_lift": {
+        "from": [
+          "aid"
+        ],
+        "to": "relayExit",
+        "requires": {
+          "op": "eq",
+          "left": {
+            "ref": "stories.q112.values.roundTrips"
+          },
+          "right": 1
+        },
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "rio",
+              "patient",
+              "runner",
+              "team"
+            ],
+            "path": [
+              "transit",
+              "surface"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": true,
+        "journey": {
+          "to": "surface",
+          "companions": [
+            "rio",
+            "patient",
+            "runner",
+            "team"
+          ]
+        },
+        "depart": [
+          {
+            "op": "transfer",
+            "entity": "lantern",
+            "from": "safe",
+            "to": "rio"
+          }
+        ]
+      },
+      "handoff_receive": {
+        "from": [
+          "handoff"
+        ],
+        "ending": "delegate",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "team"
+            ],
+            "path": [
+              "surface",
+              "cut"
+            ],
+            "assistant": "team",
+            "carrier": "party"
+          },
+          {
+            "op": "move",
+            "entities": [
+              "rio",
+              "patient",
+              "runner",
+              "walker",
+              "team"
+            ],
+            "path": [
+              "cut",
+              "surface"
+            ],
+            "assistant": "team",
+            "carrier": "party"
+          },
+          {
+            "op": "set",
+            "key": "handed",
+            "value": true
+          },
+          {
+            "op": "set",
+            "key": "returnedDate",
+            "value": true
+          }
+        ],
+        "once": true
+      },
+      "lightExit_count": {
+        "from": [
+          "lightExit"
+        ],
+        "ending": "lighten",
+        "requires": true,
+        "effects": [],
+        "once": true
+      },
+      "supplyExit_unload": {
+        "from": [
+          "supplyExit"
+        ],
+        "ending": "supply",
+        "requires": true,
+        "effects": [
+          {
+            "op": "transfer",
+            "entity": "gear",
+            "from": "walker",
+            "to": "surface"
+          }
+        ],
+        "once": true
+      },
+      "relayExit_count": {
+        "from": [
+          "relayExit"
+        ],
+        "ending": "relay",
+        "requires": true,
+        "effects": [],
+        "once": true
+      },
+      "injured_loss": {
+        "from": [
+          "injured"
+        ],
+        "ending": "delegate",
+        "requires": {
+          "op": "not",
+          "arg": {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q112.values.cleared"
+            },
+            "right": true
+          }
+        },
+        "once": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "team"
+            ],
+            "path": [
+              "surface",
+              "cut"
+            ],
+            "assistant": "team",
+            "carrier": "party"
+          },
+          {
+            "op": "move",
+            "entities": [
+              "rio",
+              "patient",
+              "runner",
+              "walker",
+              "team"
+            ],
+            "path": [
+              "cut",
+              "surface"
+            ],
+            "assistant": "team",
+            "carrier": "party"
+          },
+          {
+            "op": "set",
+            "key": "handed",
+            "value": true
+          }
+        ]
+      }
+    },
+    "endings": {
+      "delegate": {
+        "op": "and",
+        "args": [
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q112.values.handed"
+            },
+            "right": true
+          },
+          {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q112.values.rioAt"
+                },
+                "right": "surface"
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q112.values.patientAt"
+                },
+                "right": "surface"
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q112.values.runnerAt"
+                },
+                "right": "surface"
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q112.values.walkerAt"
+                },
+                "right": "surface"
+              }
+            ]
+          }
+        ]
+      },
+      "lighten": {
+        "op": "and",
+        "args": [
+          {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q112.values.rioAt"
+                },
+                "right": "surface"
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q112.values.patientAt"
+                },
+                "right": "surface"
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q112.values.runnerAt"
+                },
+                "right": "surface"
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q112.values.walkerAt"
+                },
+                "right": "surface"
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q112.values.gearAt"
+            },
+            "right": "cut"
+          }
+        ]
+      },
+      "supply": {
+        "op": "and",
+        "args": [
+          {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q112.values.rioAt"
+                },
+                "right": "surface"
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q112.values.patientAt"
+                },
+                "right": "surface"
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q112.values.runnerAt"
+                },
+                "right": "surface"
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q112.values.walkerAt"
+                },
+                "right": "surface"
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q112.values.patientHP"
+            },
+            "right": 2
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q112.values.lit"
+            },
+            "right": true
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q112.values.gearAt"
+            },
+            "right": "surface"
+          }
+        ]
+      },
+      "relay": {
+        "op": "and",
+        "args": [
+          {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q112.values.rioAt"
+                },
+                "right": "surface"
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q112.values.patientAt"
+                },
+                "right": "surface"
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q112.values.runnerAt"
+                },
+                "right": "surface"
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q112.values.walkerAt"
+                },
+                "right": "surface"
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q112.values.roundTrips"
+            },
+            "right": 1
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q112.values.lanternAt"
+            },
+            "right": "rio"
+          }
+        ]
+      }
+    },
+    "worldPlaces": {
+      "surface": {
+        "kind": "town",
+        "location": "e2_cart_surface"
+      },
+      "cut": {
+        "kind": "dungeon",
+        "dungeon": "region_2",
+        "map": "region_2_f1",
+        "x": 5,
+        "y": 1,
+        "event": "q112_rescue_cut"
+      },
+      "cache": {
+        "kind": "dungeon",
+        "dungeon": "region_2",
+        "map": "region_2_f1",
+        "x": 5,
+        "y": 3,
+        "event": "q112_rescue_cache"
+      },
+      "lamp": {
+        "kind": "dungeon",
+        "dungeon": "region_2",
+        "map": "region_2_f1",
+        "x": 5,
+        "y": 2,
+        "event": "q112_rescue_lamp"
+      },
+      "safe": {
+        "kind": "dungeon",
+        "dungeon": "region_2",
+        "map": "region_2_f1",
+        "x": 2,
+        "y": 1,
+        "event": "q112_rescue_safe"
+      }
+    },
+    "revision": 1
+  }
+}
