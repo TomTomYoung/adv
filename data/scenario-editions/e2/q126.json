@@ -1,0 +1,3247 @@
+{
+  "schemaVersion": 1,
+  "id": "q126",
+  "number": 126,
+  "title": "獲物のいない狩猟祭",
+  "client": "祭主催コル",
+  "brief": "獲物の少ない狩猟祭を、今年も開けるよう手伝ってください。",
+  "region": 3,
+  "type": "authored_progression",
+  "recommendedLevel": 3,
+  "requires": null,
+  "unlockHint": "狩猟祭の広場の祭の会場へ向かう。",
+  "events": [
+    {
+      "id": "q126_scene",
+      "title": "獲物のいない狩猟祭：祭主催コル",
+      "points": [
+        {
+          "map": "region_3_f2",
+          "x": 3,
+          "y": 1,
+          "dungeon": "region_3"
+        }
+      ],
+      "kind": "decision",
+      "trigger": "interact",
+      "safe": true,
+      "script": "q126.flow.visit",
+      "role": "decision",
+      "visibleWhen": {
+        "op": "and",
+        "args": [
+          {
+            "op": "or",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q126.stage"
+                },
+                "right": "active"
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q126.stage"
+                },
+                "right": "completed"
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "flags.legacyStoryRoutes.q126"
+            },
+            "right": true
+          }
+        ]
+      },
+      "dungeon": "region_3"
+    }
+  ],
+  "locations": [
+    {
+      "map": "region_3_f2",
+      "x": 3,
+      "y": 1,
+      "object": "q126_scene",
+      "role": "decision"
+    }
+  ],
+  "outcomes": {
+    "hunt": {
+      "label": "少ない獲物の祭",
+      "text": "得た肉を屋台で分けた。コルは一番遅い帰還札を受け取ってから鐘を鳴らした。",
+      "gold": 81,
+      "xp": 63,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q126.values.resolution"
+        },
+        "right": "hunt"
+      }
+    },
+    "track": {
+      "label": "木標の競技",
+      "text": "木標への到達は討伐として数えなかった。子供と熟練者が別の部門で走り、屋台には手配した食材が並んだ。",
+      "gold": 81,
+      "xp": 63,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q126.values.resolution"
+        },
+        "right": "track"
+      }
+    },
+    "show": {
+      "label": "来年への演技",
+      "text": "参加者は追い方を実演した。コルは来年の規則案を残し、最後の演者が戻ったところで鐘を鳴らした。",
+      "gold": 81,
+      "xp": 63,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q126.values.resolution"
+        },
+        "right": "show"
+      }
+    }
+  },
+  "model": {
+    "source": "authoring/editions/e2/field-routes/regions.mjs",
+    "sourceDraft": "https://app.notion.com/p/3d7c3c1966b38125aeffc8f5049e6960",
+    "revision": "scenario-edition-e2-q126-r1",
+    "world": {
+      "truth": "倉庫には、昔使った木製の獲物が残っている。祭の初期は追跡技術を競う遊びだった。古式を万能の正解にはせず、食肉を期待する屋台と、狩人の腕を見たい観客の利害も置く。",
+      "fixedPast": "祭主催のコルは、毎年の狩猟競技に出て町を盛り上げてほしいと頼む。今年は獲物が少なく、若い競技者は遠くまで追うつもりだ。コルは予算を失いたくない一方、自分の息子を遭難させた祭を繰り返したくない。"
+    },
+    "agents": [
+      {
+        "id": "cast",
+        "name": "祭主催コル",
+        "beliefsAndGoals": "祭主催のコルは、毎年の狩猟競技に出て町を盛り上げてほしいと頼む。今年は獲物が少なく、若い競技者は遠くまで追うつもりだ。コルは予算を失いたくない一方、自分の息子を遭難させた祭を繰り返したくない。"
+      },
+      {
+        "id": "party",
+        "name": "冒険者の隊",
+        "goal": "獲物の少ない狩猟祭を、今年も開けるよう手伝ってください。"
+      }
+    ],
+    "conflict": {
+      "request": "獲物の少ない狩猟祭を、今年も開けるよう手伝ってください。",
+      "progression": "屋台への食糧手配から競技規則の変更、本番で全員の帰還を確認するまでを進める。"
+    },
+    "narrative": {
+      "viewpoint": "冒険者の観察と当事者の発言",
+      "units": [
+        {
+          "id": "entry_hunt_site",
+          "script": "q126.field.entry_hunt_site",
+          "assertion": {
+            "title": "猟場の境",
+            "place": "hunt",
+            "cast": [],
+            "requires": true
+          }
+        },
+        {
+          "id": "entry_show_site",
+          "script": "q126.field.entry_show_site",
+          "assertion": {
+            "title": "木の獲物の演台",
+            "place": "show",
+            "cast": [],
+            "requires": true
+          }
+        },
+        {
+          "id": "entry",
+          "script": "q126.field.entry",
+          "assertion": {
+            "title": "祭の会場",
+            "place": "entry",
+            "cast": [
+              {
+                "entity": "entryResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q126.values.entryResidentAt"
+                  },
+                  "right": "entry"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "food_provide_done",
+          "script": "q126.field.food_provide_done",
+          "assertion": {
+            "title": "祭の炊事場",
+            "place": "food",
+            "cast": [
+              {
+                "entity": "foodResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q126.values.foodResidentAt"
+                  },
+                  "right": "food"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "food_show_site",
+          "script": "q126.field.food_show_site",
+          "assertion": {
+            "title": "木の獲物の演台",
+            "place": "show",
+            "cast": [],
+            "requires": true
+          }
+        },
+        {
+          "id": "food",
+          "script": "q126.field.food",
+          "assertion": {
+            "title": "祭の炊事場",
+            "place": "food",
+            "cast": [
+              {
+                "entity": "foodResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q126.values.foodResidentAt"
+                  },
+                  "right": "food"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "rules_demo_site",
+          "script": "q126.field.rules_demo_site",
+          "assertion": {
+            "title": "木の獲物の演台",
+            "place": "show",
+            "cast": [],
+            "requires": true
+          }
+        },
+        {
+          "id": "rules",
+          "script": "q126.field.rules",
+          "assertion": {
+            "title": "古い競技札の倉",
+            "place": "rules",
+            "cast": [],
+            "requires": true
+          }
+        },
+        {
+          "id": "last",
+          "script": "q126.field.last",
+          "assertion": {
+            "title": "帰着判定の門",
+            "place": "last",
+            "cast": [
+              {
+                "entity": "lastResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q126.values.lastResidentAt"
+                  },
+                  "right": "last"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        }
+      ]
+    },
+    "audience": {
+      "initialHypothesis": "獲物の少ない狩猟祭を、今年も開けるよう手伝ってください。"
+    },
+    "reveal": {
+      "newInformation": "倉庫には、昔使った木製の獲物が残っている。祭の初期は追跡技術を競う遊びだった。古式を万能の正解にはせず、食肉を期待する屋台と、狩人の腕を見たい観客の利害も置く。",
+      "retroactiveTargets": [],
+      "policy": "各経路で提示した本文だけを後続の選択の根拠とする",
+      "gate": null,
+      "window": "個別の場面・行為・当事者の応答に沿って開示する",
+      "earlyDiscovery": "原稿の各選択で定義。二地点の回収は要求しない",
+      "missedProof": "その場で得た情報と選んだ行為が、次の場面を決める"
+    },
+    "beats": [
+      {
+        "id": "entry_hunt_site",
+        "script": "q126.field.entry_hunt_site",
+        "assertion": {
+          "title": "猟場の境",
+          "place": "hunt",
+          "cast": [],
+          "requires": true
+        }
+      },
+      {
+        "id": "entry_show_site",
+        "script": "q126.field.entry_show_site",
+        "assertion": {
+          "title": "木の獲物の演台",
+          "place": "show",
+          "cast": [],
+          "requires": true
+        }
+      },
+      {
+        "id": "entry",
+        "script": "q126.field.entry",
+        "assertion": {
+          "title": "祭の会場",
+          "place": "entry",
+          "cast": [
+            {
+              "entity": "entryResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q126.values.entryResidentAt"
+                },
+                "right": "entry"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "food_provide_done",
+        "script": "q126.field.food_provide_done",
+        "assertion": {
+          "title": "祭の炊事場",
+          "place": "food",
+          "cast": [
+            {
+              "entity": "foodResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q126.values.foodResidentAt"
+                },
+                "right": "food"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "food_show_site",
+        "script": "q126.field.food_show_site",
+        "assertion": {
+          "title": "木の獲物の演台",
+          "place": "show",
+          "cast": [],
+          "requires": true
+        }
+      },
+      {
+        "id": "food",
+        "script": "q126.field.food",
+        "assertion": {
+          "title": "祭の炊事場",
+          "place": "food",
+          "cast": [
+            {
+              "entity": "foodResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q126.values.foodResidentAt"
+                },
+                "right": "food"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "rules_demo_site",
+        "script": "q126.field.rules_demo_site",
+        "assertion": {
+          "title": "木の獲物の演台",
+          "place": "show",
+          "cast": [],
+          "requires": true
+        }
+      },
+      {
+        "id": "rules",
+        "script": "q126.field.rules",
+        "assertion": {
+          "title": "古い競技札の倉",
+          "place": "rules",
+          "cast": [],
+          "requires": true
+        }
+      },
+      {
+        "id": "last",
+        "script": "q126.field.last",
+        "assertion": {
+          "title": "帰着判定の門",
+          "place": "last",
+          "cast": [
+            {
+              "entity": "lastResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q126.values.lastResidentAt"
+                },
+                "right": "last"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      }
+    ],
+    "adaptation": {
+      "setting": "各地域の地下居住区・周辺集落への出張。場面内の移動は文章で表現",
+      "reward": "原稿の修理券・紹介等の報酬は、この版ではギルドの定額金・経験値へ換算。特殊な権利のUIや自動加入は提供しない",
+      "npc": "固有NPCは物語内の同行者。戦闘パーティーへ自動追加しない",
+      "limits": []
+    },
+    "stateRegistry": [
+      {
+        "path": "stories.q126.values.partyAt",
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "food",
+          "rules",
+          "last",
+          "hunt",
+          "show",
+          "transit"
+        ],
+        "meaning": "party の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q126.values.entryResidentAt",
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "food",
+          "rules",
+          "last",
+          "hunt",
+          "show",
+          "transit"
+        ],
+        "meaning": "entryResident の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q126.values.foodResidentAt",
+        "type": "enum",
+        "initial": "food",
+        "values": [
+          "entry",
+          "food",
+          "rules",
+          "last",
+          "hunt",
+          "show",
+          "transit"
+        ],
+        "meaning": "foodResident の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q126.values.lastResidentAt",
+        "type": "enum",
+        "initial": "last",
+        "values": [
+          "entry",
+          "food",
+          "rules",
+          "last",
+          "hunt",
+          "show",
+          "transit"
+        ],
+        "meaning": "lastResident の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q126.values.resolution",
+        "type": "enum",
+        "initial": "open",
+        "values": [
+          "open",
+          "hunt",
+          "track",
+          "show"
+        ],
+        "meaning": "現場で確定した結末",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      }
+    ],
+    "graph": [
+      {
+        "id": "entry_hunt_site",
+        "text": "遠くへ延びる獣道の前に狩人が集まる。",
+        "options": [
+          {
+            "id": "perform",
+            "text": "範囲を限った現行の狩猟に参加する",
+            "to": "@hunt",
+            "action": "entry_hunt_site_perform",
+            "combat": true,
+            "when": true
+          },
+          {
+            "id": "back",
+            "text": "祭の会場へ戻る",
+            "to": "entry",
+            "action": "entry_hunt_site_back"
+          }
+        ]
+      },
+      {
+        "id": "entry_show_site",
+        "text": "木彫りの獲物で演技を披露できる。",
+        "options": [
+          {
+            "id": "perform",
+            "text": "今年は模範演技に切り替える",
+            "to": "@show",
+            "action": "entry_show_site_perform",
+            "when": true
+          },
+          {
+            "id": "back",
+            "text": "祭の会場へ戻る",
+            "to": "entry",
+            "action": "entry_show_site_back"
+          }
+        ]
+      },
+      {
+        "id": "entry",
+        "text": "倉には木製の獲物がある。主催コルは息子を遭難で失い、屋台は今年の食肉を待っている。",
+        "options": [
+          {
+            "id": "wood",
+            "text": "木標を使う古い競技を屋台へ提案する",
+            "to": "food",
+            "action": "entry_wood",
+            "when": true
+          },
+          {
+            "id": "hunt",
+            "text": "猟場の境へ",
+            "to": "entry_hunt_site",
+            "action": "entry_hunt",
+            "when": true
+          },
+          {
+            "id": "show",
+            "text": "木の獲物の演台へ",
+            "to": "entry_show_site",
+            "action": "entry_show",
+            "when": true
+          }
+        ]
+      },
+      {
+        "id": "food_provide_done",
+        "text": "代替食材が届くまで鍋が空いている。",
+        "options": [
+          {
+            "id": "continue",
+            "text": "古い競技札の倉へ",
+            "to": "rules",
+            "action": "food_provide_done_continue"
+          }
+        ]
+      },
+      {
+        "id": "food_show_site",
+        "text": "木彫りの獲物で演技を披露できる。",
+        "options": [
+          {
+            "id": "perform",
+            "text": "食材を約束せず、模範演技だけ開く",
+            "to": "@show",
+            "action": "food_show_site_perform",
+            "when": true
+          },
+          {
+            "id": "back",
+            "text": "祭の炊事場へ戻る",
+            "to": "food",
+            "action": "food_show_site_back"
+          }
+        ]
+      },
+      {
+        "id": "food",
+        "text": "屋台は代替食材があれば狩猟にこだわらない。糧食二つで今夜の不足を補える。",
+        "options": [
+          {
+            "id": "provide",
+            "text": "糧食二つを屋台へ渡す",
+            "to": "food_provide_done",
+            "action": "food_provide",
+            "when": true
+          },
+          {
+            "id": "show",
+            "text": "木の獲物の演台へ",
+            "to": "food_show_site",
+            "action": "food_show",
+            "when": true
+          }
+        ]
+      },
+      {
+        "id": "rules_demo_site",
+        "text": "木彫りの獲物で演技を披露できる。",
+        "options": [
+          {
+            "id": "perform",
+            "text": "規則は来年へ預け、今年は模範演技にする",
+            "to": "@show",
+            "action": "rules_demo_site_perform",
+            "when": true
+          },
+          {
+            "id": "back",
+            "text": "古い競技札の倉へ戻る",
+            "to": "rules",
+            "action": "rules_demo_site_back"
+          }
+        ]
+      },
+      {
+        "id": "rules",
+        "text": "初期の札は討伐数でなく木標への到達を競っていた。コルは子供と熟練者を分け、帰還確認を入れたいという。",
+        "options": [
+          {
+            "id": "start",
+            "text": "二部門と帰還確認を告知して競技を始める",
+            "to": "last",
+            "action": "rules_start",
+            "when": true
+          },
+          {
+            "id": "demo",
+            "text": "木の獲物の演台へ",
+            "to": "rules_demo_site",
+            "action": "rules_demo",
+            "when": true
+          }
+        ]
+      },
+      {
+        "id": "last",
+        "text": "最速の選手が帰った。最後の一人は遅いが、見張りから無事の合図がある。",
+        "options": [
+          {
+            "id": "wait",
+            "text": "最後の帰還札を受け取ってから閉会の鐘を鳴らす",
+            "to": "@track",
+            "action": "last_wait",
+            "when": true
+          },
+          {
+            "id": "help",
+            "text": "順位を付ける競技を中止し、演技として全員を迎える",
+            "to": "@show",
+            "action": "last_help",
+            "when": true
+          }
+        ]
+      }
+    ],
+    "progression": "屋台への食糧手配から競技規則の変更、本番で全員の帰還を確認するまでを進める。",
+    "flowVersion": 2,
+    "entryScript": "q126.field.visit",
+    "choiceContract": {
+      "progression": "屋台への食糧手配から競技規則の変更、本番で全員の帰還を確認するまでを進める。",
+      "resources": "明記した資材・金のみ消費。戦闘付き作業は勝利まで消費しない",
+      "residue": "完了後の結末・各場面で得た合意と行為を保持"
+    },
+    "standard": {
+      "id": "game-scenario-model",
+      "version": "1.1",
+      "source": "https://app.notion.com/p/v1-1-3dac3c1966b38069ab3bf87729e453c4",
+      "adapter": "adv-story-state/1",
+      "scope": "quest-episode"
+    },
+    "edition": {
+      "id": "e2",
+      "revision": 1,
+      "inherits": "e1"
+    },
+    "preserveAcceptedRoute": true,
+    "currentStoryScriptPrefix": "q126.field.",
+    "interruptionEntries": [
+      "q126.visit",
+      "q126.flow.visit",
+      "q126.field.visit"
+    ],
+    "interruptionRoutes": [
+      {
+        "from": "q126.scene.entry",
+        "action": "food",
+        "option": "food_supplies",
+        "shortage": "q126.scene.entry.food.shortage",
+        "resume": "q126.scene.entry.food.resume",
+        "cost": {
+          "ration": 2
+        }
+      },
+      {
+        "from": "q126.flow.food",
+        "action": "provide",
+        "option": "provide_supplies",
+        "shortage": "q126.flow.food.provide.shortage",
+        "resume": "q126.flow.food.provide.resume",
+        "cost": {
+          "ration": 2
+        }
+      },
+      {
+        "from": "q126.field.food",
+        "action": "provide",
+        "option": "provide_supplies",
+        "shortage": "q126.field.food.provide.shortage",
+        "resume": "q126.field.food.provide.resume",
+        "cost": {
+          "ration": 2
+        }
+      }
+    ]
+  },
+  "scripts": {
+    "q126.scene.entry": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q126.node",
+          "value": "entry"
+        },
+        {
+          "op": "say",
+          "text": "倉庫には古い木製の獲物があった。コルは昔、息子を遭難で失ったという。屋台は祭の食肉を当てにしている。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "rules",
+              "text": "木標を追った古い競技札を読む",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "flags.quest.q126.rules"
+                      },
+                      "right": true
+                    }
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "set",
+                  "target": "flags.quest.q126.rules",
+                  "value": true
+                },
+                {
+                  "op": "say",
+                  "text": "初期の祭は追跡技術を競っていた。肉を得る祭とは別の目的だった。"
+                },
+                {
+                  "op": "jump",
+                  "script": "q126.scene.entry"
+                }
+              ]
+            },
+            {
+              "id": "food",
+              "text": "代替食材として糧食二つを手配する",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "flags.quest.q126.food"
+                      },
+                      "right": true
+                    }
+                  },
+                  {
+                    "op": "has_item",
+                    "item": "ration",
+                    "count": 2
+                  }
+                ]
+              },
+              "requirement": "野営糧食 2消費",
+              "commands": [
+                {
+                  "op": "item.take",
+                  "item": "ration",
+                  "count": 2
+                },
+                {
+                  "op": "set",
+                  "target": "flags.quest.q126.food",
+                  "value": true
+                },
+                {
+                  "op": "jump",
+                  "script": "q126.scene.entry"
+                }
+              ]
+            },
+            {
+              "id": "hunt",
+              "text": "範囲を限った現行の狩猟に参加する",
+              "requirement": "戦闘。勝利時に行為を確定",
+              "commands": [
+                {
+                  "op": "battle.start",
+                  "encounter": "story_125",
+                  "on_win": [
+                    {
+                      "op": "jump",
+                      "script": "q126.end.hunt"
+                    }
+                  ],
+                  "on_escape": [
+                    {
+                      "op": "say",
+                      "text": "退路へ戻った。作戦は確定していない。"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q126.scene.entry"
+                    }
+                  ],
+                  "on_lose": [
+                    {
+                      "op": "say",
+                      "text": "地上の救助班が隊を回収した。依頼の場を訪ねれば相談を再開できる。"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "track",
+              "text": "食材と規則を揃え、追跡競技に変える",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "flags.quest.q126.rules"
+                    },
+                    "right": true
+                  },
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "flags.quest.q126.food"
+                    },
+                    "right": true
+                  }
+                ]
+              },
+              "requirement": "先に関係者との確認が必要",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q126.end.track"
+                }
+              ]
+            },
+            {
+              "id": "show",
+              "text": "今年は模範演技で祭を支える",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q126.end.show"
+                }
+              ]
+            },
+            {
+              "id": "food_supplies",
+              "text": "野営糧食2個を用意しに戻る",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "flags.quest.q126.food"
+                      },
+                      "right": true
+                    }
+                  },
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "has_item",
+                      "item": "ration",
+                      "count": 2
+                    }
+                  }
+                ]
+              },
+              "visibleWhen": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "flags.quest.q126.food"
+                      },
+                      "right": true
+                    }
+                  },
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "has_item",
+                      "item": "ration",
+                      "count": 2
+                    }
+                  }
+                ]
+              },
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q126.scene.entry.food.shortage"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q126.end.hunt": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q126.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "得た肉を屋台で分けた。コルは一番遅い帰還札を受け取ってから鐘を鳴らした。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q126",
+              "outcome": "hunt"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q126.end.track": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q126.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "木標への到達は討伐として数えなかった。子供と熟練者が別の部門で走り、屋台には手配した食材が並んだ。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q126",
+              "outcome": "track"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q126.end.show": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q126.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "参加者は追い方を実演した。コルは来年の規則案を残し、最後の演者が戻ったところで鐘を鳴らした。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q126",
+              "outcome": "show"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q126.visit": {
+      "commands": [
+        {
+          "op": "switch",
+          "value": {
+            "ref": "flags.questResume.q126"
+          },
+          "cases": [
+            {
+              "equals": "q126.scene.entry.food.resume",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q126.scene.entry.food.resume"
+                }
+              ]
+            },
+            {
+              "equals": "q126.flow.food.provide.resume",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q126.flow.food.provide.resume"
+                }
+              ]
+            }
+          ],
+          "default": [
+            {
+              "op": "if",
+              "condition": {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q126.stage"
+                },
+                "right": "completed"
+              },
+              "then": [
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "quests.q126.outcome"
+                  },
+                  "cases": [
+                    {
+                      "equals": "hunt",
+                      "commands": [
+                        {
+                          "op": "say",
+                          "text": "得た肉を屋台で分けた。コルは一番遅い帰還札を受け取ってから鐘を鳴らした。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "track",
+                      "commands": [
+                        {
+                          "op": "say",
+                          "text": "木標への到達は討伐として数えなかった。子供と熟練者が別の部門で走り、屋台には手配した食材が並んだ。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "show",
+                      "commands": [
+                        {
+                          "op": "say",
+                          "text": "参加者は追い方を実演した。コルは来年の規則案を残し、最後の演者が戻ったところで鐘を鳴らした。"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": []
+                }
+              ],
+              "else": [
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "flags.quest.q126.node"
+                  },
+                  "cases": [
+                    {
+                      "equals": "entry",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q126.scene.entry"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": [
+                    {
+                      "op": "jump",
+                      "script": "q126.scene.entry"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q126.flow.entry": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.flow.q126.node",
+          "value": "entry"
+        },
+        {
+          "op": "say",
+          "text": "倉には木製の獲物がある。主催コルは息子を遭難で失い、屋台は今年の食肉を待っている。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "wood",
+              "text": "木標を使う古い競技を屋台へ提案する",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q126.flow.food"
+                }
+              ]
+            },
+            {
+              "id": "hunt",
+              "text": "範囲を限った現行の狩猟に参加する",
+              "requirement": "戦闘（支払い・作業確定は勝利時）",
+              "commands": [
+                {
+                  "op": "battle.start",
+                  "encounter": "story_125",
+                  "on_win": [
+                    {
+                      "op": "jump",
+                      "script": "q126.flow.end.hunt"
+                    }
+                  ],
+                  "on_escape": [
+                    {
+                      "op": "say",
+                      "text": "退路へ戻った。勝利を前提とした作業や支払いはまだ行っていない。"
+                    }
+                  ],
+                  "on_lose": [
+                    {
+                      "op": "say",
+                      "text": "救助班に運び出された。現場へ戻れば、直前の作業から再開できる。"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "show",
+              "text": "今年は模範演技に切り替える",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q126.flow.end.show"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q126.flow.food": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.flow.q126.node",
+          "value": "food"
+        },
+        {
+          "op": "say",
+          "text": "屋台は代替食材があれば狩猟にこだわらない。糧食二つで今夜の不足を補える。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "provide",
+              "text": "糧食二つを屋台へ渡す",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "has_item",
+                    "item": "ration",
+                    "count": 2
+                  }
+                ]
+              },
+              "requirement": "野営糧食 2消費",
+              "commands": [
+                {
+                  "op": "item.take",
+                  "item": "ration",
+                  "count": 2
+                },
+                {
+                  "op": "jump",
+                  "script": "q126.flow.rules"
+                }
+              ]
+            },
+            {
+              "id": "show",
+              "text": "食材を約束せず、模範演技だけ開く",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q126.flow.end.show"
+                }
+              ]
+            },
+            {
+              "id": "provide_supplies",
+              "text": "野営糧食2個を用意しに戻る",
+              "condition": {
+                "op": "not",
+                "arg": {
+                  "op": "has_item",
+                  "item": "ration",
+                  "count": 2
+                }
+              },
+              "visibleWhen": {
+                "op": "not",
+                "arg": {
+                  "op": "has_item",
+                  "item": "ration",
+                  "count": 2
+                }
+              },
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q126.flow.food.provide.shortage"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q126.flow.rules": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.flow.q126.node",
+          "value": "rules"
+        },
+        {
+          "op": "say",
+          "text": "初期の札は討伐数でなく木標への到達を競っていた。コルは子供と熟練者を分け、帰還確認を入れたいという。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "start",
+              "text": "二部門と帰還確認を告知して競技を始める",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q126.flow.last"
+                }
+              ]
+            },
+            {
+              "id": "demo",
+              "text": "規則は来年へ預け、今年は模範演技にする",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q126.flow.end.show"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q126.flow.last": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.flow.q126.node",
+          "value": "last"
+        },
+        {
+          "op": "say",
+          "text": "最速の選手が帰った。最後の一人は遅いが、見張りから無事の合図がある。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "wait",
+              "text": "最後の帰還札を受け取ってから閉会の鐘を鳴らす",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q126.flow.end.track"
+                }
+              ]
+            },
+            {
+              "id": "help",
+              "text": "順位を付ける競技を中止し、演技として全員を迎える",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q126.flow.end.show"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q126.flow.end.hunt": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q126.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "得た肉を屋台で分けた。コルは一番遅い帰還札を受け取ってから鐘を鳴らした。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q126",
+              "outcome": "hunt"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q126.flow.end.track": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q126.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "木標への到達は討伐として数えなかった。子供と熟練者が別の部門で走り、屋台には手配した食材が並んだ。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q126",
+              "outcome": "track"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q126.flow.end.show": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q126.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "参加者は追い方を実演した。コルは来年の規則案を残し、最後の演者が戻ったところで鐘を鳴らした。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q126",
+              "outcome": "show"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q126.flow.visit": {
+      "commands": [
+        {
+          "op": "switch",
+          "value": {
+            "ref": "flags.questResume.q126"
+          },
+          "cases": [
+            {
+              "equals": "q126.scene.entry.food.resume",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q126.scene.entry.food.resume"
+                }
+              ]
+            },
+            {
+              "equals": "q126.flow.food.provide.resume",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q126.flow.food.provide.resume"
+                }
+              ]
+            }
+          ],
+          "default": [
+            {
+              "op": "if",
+              "condition": {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q126.stage"
+                },
+                "right": "completed"
+              },
+              "then": [
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "quests.q126.outcome"
+                  },
+                  "cases": [
+                    {
+                      "equals": "hunt",
+                      "commands": [
+                        {
+                          "op": "say",
+                          "text": "得た肉を屋台で分けた。コルは一番遅い帰還札を受け取ってから鐘を鳴らした。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "track",
+                      "commands": [
+                        {
+                          "op": "say",
+                          "text": "木標への到達は討伐として数えなかった。子供と熟練者が別の部門で走り、屋台には手配した食材が並んだ。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "show",
+                      "commands": [
+                        {
+                          "op": "say",
+                          "text": "参加者は追い方を実演した。コルは来年の規則案を残し、最後の演者が戻ったところで鐘を鳴らした。"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": []
+                }
+              ],
+              "else": [
+                {
+                  "op": "if",
+                  "condition": {
+                    "op": "eq",
+                    "left": {
+                      "ref": "flags.legacyQuestRoutes.q126"
+                    },
+                    "right": true
+                  },
+                  "then": [
+                    {
+                      "op": "jump",
+                      "script": "q126.visit"
+                    }
+                  ],
+                  "else": [
+                    {
+                      "op": "switch",
+                      "value": {
+                        "ref": "flags.flow.q126.node"
+                      },
+                      "cases": [
+                        {
+                          "equals": "entry",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q126.flow.entry"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "food",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q126.flow.food"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "rules",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q126.flow.rules"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "last",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q126.flow.last"
+                            }
+                          ]
+                        }
+                      ],
+                      "default": [
+                        {
+                          "op": "jump",
+                          "script": "q126.flow.entry"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q126.scene.entry.food.shortage": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q126",
+          "value": "q126.scene.entry.food.resume"
+        },
+        {
+          "op": "say",
+          "text": "野営糧食2個が足りない。この作業はまだ行っていない。必要な品と費用をそろえてから、ここで続けよう。"
+        }
+      ]
+    },
+    "q126.scene.entry.food.resume": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q126",
+          "value": null
+        },
+        {
+          "op": "say",
+          "text": "野営糧食2個を使う作業の続きだ。準備を確かめよう。"
+        },
+        {
+          "op": "jump",
+          "script": "q126.scene.entry"
+        }
+      ]
+    },
+    "q126.flow.food.provide.shortage": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q126",
+          "value": "q126.flow.food.provide.resume"
+        },
+        {
+          "op": "say",
+          "text": "野営糧食2個が足りない。この作業はまだ行っていない。必要な品と費用をそろえてから、ここで続けよう。"
+        }
+      ]
+    },
+    "q126.flow.food.provide.resume": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q126",
+          "value": null
+        },
+        {
+          "op": "say",
+          "text": "野営糧食2個を使う作業の続きだ。準備を確かめよう。"
+        },
+        {
+          "op": "jump",
+          "script": "q126.flow.food"
+        }
+      ]
+    },
+    "q126.field.entry_hunt_site": {
+      "storyQuest": "q126",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q126",
+          "scene": "entry_hunt_site"
+        },
+        {
+          "op": "narrate",
+          "text": "遠くへ延びる獣道の前に狩人が集まる。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "perform",
+              "text": "範囲を限った現行の狩猟に参加する",
+              "storyAction": {
+                "quest": "q126",
+                "action": "entry_hunt_site_perform"
+              },
+              "condition": true,
+              "requirement": "戦闘に勝つと次の場面へ進む。",
+              "commands": [
+                {
+                  "op": "battle.start",
+                  "encounter": "story_125",
+                  "on_win": [
+                    {
+                      "op": "story.action",
+                      "quest": "q126",
+                      "action": "entry_hunt_site_perform"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q126.field.end.hunt"
+                    }
+                  ],
+                  "on_escape": [
+                    {
+                      "op": "narrate",
+                      "text": "退路へ戻った。戦闘後に予定していた作業は、まだ成立していない。"
+                    }
+                  ],
+                  "on_lose": []
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "祭の会場へ戻る",
+              "storyAction": {
+                "quest": "q126",
+                "action": "entry_hunt_site_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q126",
+                  "action": "entry_hunt_site_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q126.field.entry_show_site": {
+      "storyQuest": "q126",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q126",
+          "scene": "entry_show_site"
+        },
+        {
+          "op": "narrate",
+          "text": "木彫りの獲物で演技を披露できる。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "perform",
+              "text": "今年は模範演技に切り替える",
+              "storyAction": {
+                "quest": "q126",
+                "action": "entry_show_site_perform"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q126",
+                  "action": "entry_show_site_perform"
+                },
+                {
+                  "op": "jump",
+                  "script": "q126.field.end.show"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "祭の会場へ戻る",
+              "storyAction": {
+                "quest": "q126",
+                "action": "entry_show_site_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q126",
+                  "action": "entry_show_site_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q126.field.entry": {
+      "storyQuest": "q126",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q126",
+          "scene": "entry"
+        },
+        {
+          "op": "narrate",
+          "text": "倉には木製の獲物がある。主催コルは息子を遭難で失い、屋台は今年の食肉を待っている。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "wood",
+              "text": "木標を使う古い競技を屋台へ提案する",
+              "storyAction": {
+                "quest": "q126",
+                "action": "entry_wood"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q126",
+                  "action": "entry_wood"
+                }
+              ]
+            },
+            {
+              "id": "hunt",
+              "text": "猟場の境へ",
+              "storyAction": {
+                "quest": "q126",
+                "action": "entry_hunt"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q126",
+                  "action": "entry_hunt"
+                }
+              ]
+            },
+            {
+              "id": "show",
+              "text": "木の獲物の演台へ",
+              "storyAction": {
+                "quest": "q126",
+                "action": "entry_show"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q126",
+                  "action": "entry_show"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q126.field.food_provide_done": {
+      "storyQuest": "q126",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q126",
+          "scene": "food_provide_done"
+        },
+        {
+          "op": "narrate",
+          "text": "代替食材が届くまで鍋が空いている。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "continue",
+              "text": "古い競技札の倉へ",
+              "storyAction": {
+                "quest": "q126",
+                "action": "food_provide_done_continue"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q126",
+                  "action": "food_provide_done_continue"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q126.field.food_show_site": {
+      "storyQuest": "q126",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q126",
+          "scene": "food_show_site"
+        },
+        {
+          "op": "narrate",
+          "text": "木彫りの獲物で演技を披露できる。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "perform",
+              "text": "食材を約束せず、模範演技だけ開く",
+              "storyAction": {
+                "quest": "q126",
+                "action": "food_show_site_perform"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q126",
+                  "action": "food_show_site_perform"
+                },
+                {
+                  "op": "jump",
+                  "script": "q126.field.end.show"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "祭の炊事場へ戻る",
+              "storyAction": {
+                "quest": "q126",
+                "action": "food_show_site_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q126",
+                  "action": "food_show_site_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q126.field.food": {
+      "storyQuest": "q126",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q126",
+          "scene": "food"
+        },
+        {
+          "op": "narrate",
+          "text": "屋台は代替食材があれば狩猟にこだわらない。糧食二つで今夜の不足を補える。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "provide",
+              "text": "糧食二つを屋台へ渡す",
+              "storyAction": {
+                "quest": "q126",
+                "action": "food_provide"
+              },
+              "condition": true,
+              "requirement": "野営糧食2個を使う。",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q126",
+                  "action": "food_provide"
+                },
+                {
+                  "op": "jump",
+                  "script": "q126.field.food_provide_done"
+                }
+              ]
+            },
+            {
+              "id": "show",
+              "text": "木の獲物の演台へ",
+              "storyAction": {
+                "quest": "q126",
+                "action": "food_show"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q126",
+                  "action": "food_show"
+                }
+              ]
+            },
+            {
+              "id": "provide_supplies",
+              "text": "野営糧食2個を用意しに戻る",
+              "condition": {
+                "op": "and",
+                "args": [
+                  true,
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "has_item",
+                      "item": "ration",
+                      "count": 2
+                    }
+                  }
+                ]
+              },
+              "visibleWhen": {
+                "op": "and",
+                "args": [
+                  true,
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "has_item",
+                      "item": "ration",
+                      "count": 2
+                    }
+                  }
+                ]
+              },
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q126.field.food.provide.shortage"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q126.field.rules_demo_site": {
+      "storyQuest": "q126",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q126",
+          "scene": "rules_demo_site"
+        },
+        {
+          "op": "narrate",
+          "text": "木彫りの獲物で演技を披露できる。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "perform",
+              "text": "規則は来年へ預け、今年は模範演技にする",
+              "storyAction": {
+                "quest": "q126",
+                "action": "rules_demo_site_perform"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q126",
+                  "action": "rules_demo_site_perform"
+                },
+                {
+                  "op": "jump",
+                  "script": "q126.field.end.show"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "古い競技札の倉へ戻る",
+              "storyAction": {
+                "quest": "q126",
+                "action": "rules_demo_site_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q126",
+                  "action": "rules_demo_site_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q126.field.rules": {
+      "storyQuest": "q126",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q126",
+          "scene": "rules"
+        },
+        {
+          "op": "narrate",
+          "text": "初期の札は討伐数でなく木標への到達を競っていた。コルは子供と熟練者を分け、帰還確認を入れたいという。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "start",
+              "text": "二部門と帰還確認を告知して競技を始める",
+              "storyAction": {
+                "quest": "q126",
+                "action": "rules_start"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q126",
+                  "action": "rules_start"
+                }
+              ]
+            },
+            {
+              "id": "demo",
+              "text": "木の獲物の演台へ",
+              "storyAction": {
+                "quest": "q126",
+                "action": "rules_demo"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q126",
+                  "action": "rules_demo"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q126.field.last": {
+      "storyQuest": "q126",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q126",
+          "scene": "last"
+        },
+        {
+          "op": "narrate",
+          "text": "最速の選手が帰った。最後の一人は遅いが、見張りから無事の合図がある。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "wait",
+              "text": "最後の帰還札を受け取ってから閉会の鐘を鳴らす",
+              "storyAction": {
+                "quest": "q126",
+                "action": "last_wait"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q126",
+                  "action": "last_wait"
+                },
+                {
+                  "op": "jump",
+                  "script": "q126.field.end.track"
+                }
+              ]
+            },
+            {
+              "id": "help",
+              "text": "順位を付ける競技を中止し、演技として全員を迎える",
+              "storyAction": {
+                "quest": "q126",
+                "action": "last_help"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q126",
+                  "action": "last_help"
+                },
+                {
+                  "op": "jump",
+                  "script": "q126.field.end.show"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q126.field.end.hunt": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q126.flow.end.hunt"
+        }
+      ]
+    },
+    "q126.field.end.track": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q126.flow.end.track"
+        }
+      ]
+    },
+    "q126.field.end.show": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q126.flow.end.show"
+        }
+      ]
+    },
+    "q126.field.visit": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "flags.legacyStoryRoutes.q126"
+            },
+            "right": true
+          },
+          "then": [
+            {
+              "op": "jump",
+              "script": "q126.flow.visit"
+            }
+          ],
+          "else": [
+            {
+              "op": "switch",
+              "value": {
+                "ref": "flags.questResume.q126"
+              },
+              "cases": [
+                {
+                  "equals": "q126.field.food.provide.resume",
+                  "commands": [
+                    {
+                      "op": "jump",
+                      "script": "q126.field.food.provide.resume"
+                    }
+                  ]
+                }
+              ],
+              "default": [
+                {
+                  "op": "if",
+                  "condition": {
+                    "op": "eq",
+                    "left": {
+                      "ref": "quests.q126.stage"
+                    },
+                    "right": "completed"
+                  },
+                  "then": [
+                    {
+                      "op": "switch",
+                      "value": {
+                        "ref": "quests.q126.outcome"
+                      },
+                      "cases": [
+                        {
+                          "equals": "hunt",
+                          "commands": [
+                            {
+                              "op": "narrate",
+                              "text": "得た肉を屋台で分けた。コルは一番遅い帰還札を受け取ってから鐘を鳴らした。"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "track",
+                          "commands": [
+                            {
+                              "op": "narrate",
+                              "text": "木標への到達は討伐として数えなかった。子供と熟練者が別の部門で走り、屋台には手配した食材が並んだ。"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "show",
+                          "commands": [
+                            {
+                              "op": "narrate",
+                              "text": "参加者は追い方を実演した。コルは来年の規則案を残し、最後の演者が戻ったところで鐘を鳴らした。"
+                            }
+                          ]
+                        }
+                      ],
+                      "default": []
+                    }
+                  ],
+                  "else": [
+                    {
+                      "op": "story.init",
+                      "quest": "q126"
+                    },
+                    {
+                      "op": "switch",
+                      "value": {
+                        "ref": "stories.q126.scene"
+                      },
+                      "cases": [
+                        {
+                          "equals": "entry_hunt_site",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q126.field.entry_hunt_site"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "entry_show_site",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q126.field.entry_show_site"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "entry",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q126.field.entry"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "food_provide_done",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q126.field.food_provide_done"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "food_show_site",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q126.field.food_show_site"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "food",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q126.field.food"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "rules_demo_site",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q126.field.rules_demo_site"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "rules",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q126.field.rules"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "last",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q126.field.last"
+                            }
+                          ]
+                        }
+                      ],
+                      "default": [
+                        {
+                          "op": "jump",
+                          "script": "q126.field.entry"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q126.field.food.provide.shortage": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q126",
+          "value": "q126.field.food.provide.resume"
+        },
+        {
+          "op": "say",
+          "text": "野営糧食2個が足りない。この作業はまだ行っていない。必要な品と費用をそろえてから、ここで続けよう。"
+        }
+      ]
+    },
+    "q126.field.food.provide.resume": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q126",
+          "value": null
+        },
+        {
+          "op": "say",
+          "text": "野営糧食2個を使う作業の続きだ。準備を確かめよう。"
+        },
+        {
+          "op": "jump",
+          "script": "q126.field.food"
+        }
+      ]
+    }
+  },
+  "story": {
+    "version": 1,
+    "modelVersion": "1.1",
+    "places": {
+      "entry": "祭の会場",
+      "food": "祭の炊事場",
+      "rules": "古い競技札の倉",
+      "last": "帰着判定の門",
+      "hunt": "猟場の境",
+      "show": "木の獲物の演台",
+      "transit": "移動中（現在地はワールド状態）"
+    },
+    "connections": [
+      [
+        "transit",
+        "entry"
+      ],
+      [
+        "transit",
+        "food"
+      ],
+      [
+        "transit",
+        "rules"
+      ],
+      [
+        "transit",
+        "last"
+      ],
+      [
+        "transit",
+        "hunt"
+      ],
+      [
+        "transit",
+        "show"
+      ]
+    ],
+    "registry": {
+      "partyAt": {
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "food",
+          "rules",
+          "last",
+          "hunt",
+          "show",
+          "transit"
+        ],
+        "meaning": "party の所在または保持者"
+      },
+      "entryResidentAt": {
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "food",
+          "rules",
+          "last",
+          "hunt",
+          "show",
+          "transit"
+        ],
+        "meaning": "entryResident の所在または保持者"
+      },
+      "foodResidentAt": {
+        "type": "enum",
+        "initial": "food",
+        "values": [
+          "entry",
+          "food",
+          "rules",
+          "last",
+          "hunt",
+          "show",
+          "transit"
+        ],
+        "meaning": "foodResident の所在または保持者"
+      },
+      "lastResidentAt": {
+        "type": "enum",
+        "initial": "last",
+        "values": [
+          "entry",
+          "food",
+          "rules",
+          "last",
+          "hunt",
+          "show",
+          "transit"
+        ],
+        "meaning": "lastResident の所在または保持者"
+      },
+      "resolution": {
+        "type": "enum",
+        "initial": "open",
+        "values": [
+          "open",
+          "hunt",
+          "track",
+          "show"
+        ],
+        "meaning": "現場で確定した結末"
+      }
+    },
+    "entities": {
+      "party": {
+        "holder": "partyAt",
+        "kind": "group"
+      },
+      "entryResident": {
+        "holder": "entryResidentAt",
+        "kind": "person",
+        "character": "e2_q126_entryResident"
+      },
+      "foodResident": {
+        "holder": "foodResidentAt",
+        "kind": "person",
+        "character": "e2_q126_foodResident"
+      },
+      "lastResident": {
+        "holder": "lastResidentAt",
+        "kind": "person",
+        "character": "e2_q126_lastResident"
+      }
+    },
+    "propositions": {},
+    "initialKnowledge": {},
+    "invariants": [],
+    "scenes": {
+      "entry_hunt_site": {
+        "title": "猟場の境",
+        "place": "hunt",
+        "cast": [],
+        "requires": true
+      },
+      "entry_show_site": {
+        "title": "木の獲物の演台",
+        "place": "show",
+        "cast": [],
+        "requires": true
+      },
+      "entry": {
+        "title": "祭の会場",
+        "place": "entry",
+        "cast": [
+          {
+            "entity": "entryResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q126.values.entryResidentAt"
+              },
+              "right": "entry"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "food_provide_done": {
+        "title": "祭の炊事場",
+        "place": "food",
+        "cast": [
+          {
+            "entity": "foodResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q126.values.foodResidentAt"
+              },
+              "right": "food"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "food_show_site": {
+        "title": "木の獲物の演台",
+        "place": "show",
+        "cast": [],
+        "requires": true
+      },
+      "food": {
+        "title": "祭の炊事場",
+        "place": "food",
+        "cast": [
+          {
+            "entity": "foodResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q126.values.foodResidentAt"
+              },
+              "right": "food"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "rules_demo_site": {
+        "title": "木の獲物の演台",
+        "place": "show",
+        "cast": [],
+        "requires": true
+      },
+      "rules": {
+        "title": "古い競技札の倉",
+        "place": "rules",
+        "cast": [],
+        "requires": true
+      },
+      "last": {
+        "title": "帰着判定の門",
+        "place": "last",
+        "cast": [
+          {
+            "entity": "lastResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q126.values.lastResidentAt"
+              },
+              "right": "last"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      }
+    },
+    "actions": {
+      "entry_hunt_site_perform": {
+        "from": [
+          "entry_hunt_site"
+        ],
+        "ending": "hunt",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "hunt"
+          }
+        ],
+        "once": false
+      },
+      "entry_hunt_site_back": {
+        "from": [
+          "entry_hunt_site"
+        ],
+        "to": "entry",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "entry"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "entry",
+          "companions": []
+        },
+        "depart": []
+      },
+      "entry_show_site_perform": {
+        "from": [
+          "entry_show_site"
+        ],
+        "ending": "show",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "show"
+          }
+        ],
+        "once": false
+      },
+      "entry_show_site_back": {
+        "from": [
+          "entry_show_site"
+        ],
+        "to": "entry",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "entry"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "entry",
+          "companions": []
+        },
+        "depart": []
+      },
+      "entry_wood": {
+        "from": [
+          "entry"
+        ],
+        "to": "food",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "food"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "food",
+          "companions": []
+        },
+        "depart": []
+      },
+      "entry_hunt": {
+        "from": [
+          "entry"
+        ],
+        "to": "entry_hunt_site",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "hunt"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "hunt",
+          "companions": []
+        },
+        "depart": []
+      },
+      "entry_show": {
+        "from": [
+          "entry"
+        ],
+        "to": "entry_show_site",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "show"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "show",
+          "companions": []
+        },
+        "depart": []
+      },
+      "food_provide_done_continue": {
+        "from": [
+          "food_provide_done"
+        ],
+        "to": "rules",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "rules"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "rules",
+          "companions": []
+        },
+        "depart": []
+      },
+      "food_show_site_perform": {
+        "from": [
+          "food_show_site"
+        ],
+        "ending": "show",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "show"
+          }
+        ],
+        "once": false
+      },
+      "food_show_site_back": {
+        "from": [
+          "food_show_site"
+        ],
+        "to": "food",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "food"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "food",
+          "companions": []
+        },
+        "depart": []
+      },
+      "food_provide": {
+        "from": [
+          "food"
+        ],
+        "to": "food_provide_done",
+        "requires": true,
+        "effects": [],
+        "cost": {
+          "ration": 2
+        },
+        "once": false
+      },
+      "food_show": {
+        "from": [
+          "food"
+        ],
+        "to": "food_show_site",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "show"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "show",
+          "companions": []
+        },
+        "depart": []
+      },
+      "rules_demo_site_perform": {
+        "from": [
+          "rules_demo_site"
+        ],
+        "ending": "show",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "show"
+          }
+        ],
+        "once": false
+      },
+      "rules_demo_site_back": {
+        "from": [
+          "rules_demo_site"
+        ],
+        "to": "rules",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "rules"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "rules",
+          "companions": []
+        },
+        "depart": []
+      },
+      "rules_start": {
+        "from": [
+          "rules"
+        ],
+        "to": "last",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "last"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "last",
+          "companions": []
+        },
+        "depart": []
+      },
+      "rules_demo": {
+        "from": [
+          "rules"
+        ],
+        "to": "rules_demo_site",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "show"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "show",
+          "companions": []
+        },
+        "depart": []
+      },
+      "last_wait": {
+        "from": [
+          "last"
+        ],
+        "ending": "track",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "track"
+          }
+        ],
+        "once": false
+      },
+      "last_help": {
+        "from": [
+          "last"
+        ],
+        "ending": "show",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "show"
+          }
+        ],
+        "once": false
+      }
+    },
+    "endings": {
+      "hunt": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q126.values.resolution"
+        },
+        "right": "hunt"
+      },
+      "track": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q126.values.resolution"
+        },
+        "right": "track"
+      },
+      "show": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q126.values.resolution"
+        },
+        "right": "show"
+      }
+    },
+    "worldPlaces": {
+      "entry": {
+        "kind": "town",
+        "location": "e2_q126_entry"
+      },
+      "food": {
+        "kind": "town",
+        "location": "e2_q126_food"
+      },
+      "rules": {
+        "kind": "town",
+        "location": "e2_q126_rules"
+      },
+      "last": {
+        "kind": "town",
+        "location": "e2_q126_last"
+      },
+      "hunt": {
+        "kind": "town",
+        "location": "e2_q126_hunt"
+      },
+      "show": {
+        "kind": "town",
+        "location": "e2_q126_show"
+      }
+    },
+    "revision": 1
+  }
+}

@@ -1,0 +1,1964 @@
+{
+  "schemaVersion": 1,
+  "id": "q197",
+  "number": 197,
+  "title": "忘れられる勝利",
+  "client": "封印の記録官エル",
+  "brief": "勝利の記憶を糧にする災厄への対処を相談してください。",
+  "region": 10,
+  "type": "scene_graph",
+  "recommendedLevel": 10,
+  "requires": null,
+  "unlockHint": "名を刻まない封印の封印の記録庫へ向かう。",
+  "events": [
+    {
+      "id": "q197_scene",
+      "title": "忘れられる勝利：封印の記録官エル",
+      "points": [
+        {
+          "map": "region_10_f2",
+          "x": 3,
+          "y": 1,
+          "dungeon": "region_10"
+        }
+      ],
+      "kind": "decision",
+      "trigger": "interact",
+      "safe": true,
+      "script": "q197.visit",
+      "role": "decision",
+      "visibleWhen": {
+        "op": "and",
+        "args": [
+          {
+            "op": "or",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q197.stage"
+                },
+                "right": "active"
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q197.stage"
+                },
+                "right": "completed"
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "flags.legacyStoryRoutes.q197"
+            },
+            "right": true
+          }
+        ]
+      },
+      "dungeon": "region_10"
+    }
+  ],
+  "locations": [
+    {
+      "map": "region_10_f2",
+      "x": 3,
+      "y": 1,
+      "object": "q197_scene",
+      "role": "decision"
+    }
+  ],
+  "outcomes": {
+    "forget": {
+      "label": "名のない勝利",
+      "text": "人々は誰の勝利かを語れなくなった。記念品も名を取り戻す仕掛けにはならない。帰り道で隣の歩調に合わせる習慣だけは残った。",
+      "gold": 165,
+      "xp": 105,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q197.values.resolution"
+        },
+        "right": "forget"
+      }
+    },
+    "seal": {
+      "label": "猶予を作る封印",
+      "text": "一時封印を補修した。解決とは報告せず、記憶を失う同意を急がせない時間を作った。",
+      "gold": 165,
+      "xp": 105,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q197.values.resolution"
+        },
+        "right": "seal"
+      }
+    },
+    "other": {
+      "label": "名を残す探索",
+      "text": "別策の調査を引き受けた。見つかったことにはせず、勝利を伝える価値と災厄の危険を両方記録した。",
+      "gold": 165,
+      "xp": 105,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q197.values.resolution"
+        },
+        "right": "other"
+      }
+    }
+  },
+  "model": {
+    "source": "authoring/editions/e2/field-routes/regions.mjs",
+    "sourceDraft": "https://app.notion.com/p/3d7c3c1966b381e293decc4199c9ed94",
+    "revision": "scenario-edition-e2-q197-r1",
+    "world": {
+      "truth": "名前を消しても災厄の被害は消えない。失うのは「誰が終わらせたか」の結び付きだ。初期の史料に原因と復旧だけが残る空白を置き、以前にも同じ選択があったと示す。忘却を功績への罰や作者の万能リセットにはしない。",
+      "fixedPast": "記憶を餌に戻る災厄を封じるため、勝利した英雄の名を公の記憶から切り離す儀式が必要だ。記録官は主人公の同意を求める。仲間は勝利を覚えていたい。主人公は人々を守れても、共に戦った関係まで失うことを恐れられる。"
+    },
+    "agents": [
+      {
+        "id": "cast",
+        "name": "封印の記録官エル",
+        "beliefsAndGoals": "記憶を餌に戻る災厄を封じるため、勝利した英雄の名を公の記憶から切り離す儀式が必要だ。記録官は主人公の同意を求める。仲間は勝利を覚えていたい。主人公は人々を守れても、共に戦った関係まで失うことを恐れられる。"
+      },
+      {
+        "id": "party",
+        "name": "冒険者の隊",
+        "goal": "勝利の記憶を糧にする災厄への対処を相談してください。"
+      }
+    ],
+    "conflict": {
+      "design": "再発→史料調査→一時封印／完全儀式／別の封印手段を探す旅へ出る。完全儀式の前に仲間が残せるものを選ぶ。名を含まぬ品は残せるが、後で誰の品かを自動で思い出す抜け道にはしない。"
+    },
+    "narrative": {
+      "viewpoint": "冒険者の観察と当事者の発言",
+      "units": [
+        {
+          "id": "entry_seal_site",
+          "script": "q197.field.entry_seal_site",
+          "assertion": {
+            "title": "今の封印石",
+            "place": "stone",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q197.values.guide0At"
+                  },
+                  "right": "stone"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "entry",
+          "script": "q197.field.entry",
+          "assertion": {
+            "title": "封印の記録庫",
+            "place": "entry",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q197.values.guide0At"
+                  },
+                  "right": "entry"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "consent_agree_site",
+          "script": "q197.field.consent_agree_site",
+          "assertion": {
+            "title": "今の封印石",
+            "place": "stone",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q197.values.guide0At"
+                  },
+                  "right": "stone"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "consent_seal_site",
+          "script": "q197.field.consent_seal_site",
+          "assertion": {
+            "title": "今の封印石",
+            "place": "stone",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q197.values.guide0At"
+                  },
+                  "right": "stone"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "consent",
+          "script": "q197.field.consent",
+          "assertion": {
+            "title": "旧封印の史料室",
+            "place": "consent",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q197.values.guide0At"
+                  },
+                  "right": "consent"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "consentResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q197.values.consentResidentAt"
+                  },
+                  "right": "consent"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        }
+      ]
+    },
+    "audience": {
+      "initialHypothesis": "勝利の記憶を糧にする災厄への対処を相談してください。"
+    },
+    "reveal": {
+      "newInformation": "名前を消しても災厄の被害は消えない。失うのは「誰が終わらせたか」の結び付きだ。初期の史料に原因と復旧だけが残る空白を置き、以前にも同じ選択があったと示す。忘却を功績への罰や作者の万能リセットにはしない。",
+      "retroactiveTargets": [
+        "source.request",
+        "source.disclosure"
+      ],
+      "policy": "各経路で提示した本文だけを後続の選択の根拠とする"
+    },
+    "beats": [
+      {
+        "id": "entry_seal_site",
+        "script": "q197.field.entry_seal_site",
+        "assertion": {
+          "title": "今の封印石",
+          "place": "stone",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q197.values.guide0At"
+                },
+                "right": "stone"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "entry",
+        "script": "q197.field.entry",
+        "assertion": {
+          "title": "封印の記録庫",
+          "place": "entry",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q197.values.guide0At"
+                },
+                "right": "entry"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "consent_agree_site",
+        "script": "q197.field.consent_agree_site",
+        "assertion": {
+          "title": "今の封印石",
+          "place": "stone",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q197.values.guide0At"
+                },
+                "right": "stone"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "consent_seal_site",
+        "script": "q197.field.consent_seal_site",
+        "assertion": {
+          "title": "今の封印石",
+          "place": "stone",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q197.values.guide0At"
+                },
+                "right": "stone"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "consent",
+        "script": "q197.field.consent",
+        "assertion": {
+          "title": "旧封印の史料室",
+          "place": "consent",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q197.values.guide0At"
+                },
+                "right": "consent"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "consentResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q197.values.consentResidentAt"
+                },
+                "right": "consent"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      }
+    ],
+    "adaptation": {
+      "setting": "各地域の地下居住区・周辺集落への出張。場面内の移動は文章で表現",
+      "reward": "原稿の修理券・紹介等の報酬は、この版ではギルドの定額金・経験値へ換算。特殊な権利のUIや自動加入は提供しない",
+      "npc": "固有NPCは物語内の同行者。戦闘パーティーへ自動追加しない",
+      "limits": "忘却の対象は本依頼の当事者と記念行為。既存依頼・戦闘の客観記録や他のNPC状態は削除しない。"
+    },
+    "stateRegistry": [
+      {
+        "path": "stories.q197.values.partyAt",
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "consent",
+          "stone",
+          "transit"
+        ],
+        "meaning": "party の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q197.values.consentResidentAt",
+        "type": "enum",
+        "initial": "consent",
+        "values": [
+          "entry",
+          "consent",
+          "stone",
+          "transit"
+        ],
+        "meaning": "consentResident の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q197.values.guide0At",
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "consent",
+          "stone",
+          "transit"
+        ],
+        "meaning": "guide0 の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q197.values.resolution",
+        "type": "enum",
+        "initial": "open",
+        "values": [
+          "open",
+          "forget",
+          "seal",
+          "other"
+        ],
+        "meaning": "現場で確定した結末",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      }
+    ],
+    "graph": [
+      {
+        "id": "entry_seal_site",
+        "text": "補修も忘却の儀式もここで見届ける。",
+        "options": [
+          {
+            "id": "perform",
+            "text": "今は一時封印を補修し、判断を延ばす",
+            "to": "@seal",
+            "action": "entry_seal_site_perform",
+            "when": true
+          },
+          {
+            "id": "back",
+            "text": "封印の記録庫へ戻る",
+            "to": "entry",
+            "action": "entry_seal_site_back"
+          }
+        ]
+      },
+      {
+        "id": "entry",
+        "text": "記念式典のたび封印が弱まる。勝者の名を語る記憶が災厄へ流れているらしい。エルは忘却を提案するが、まず過去の事例を確かめる必要がある。",
+        "options": [
+          {
+            "id": "verify",
+            "text": "名を伝えなかった旧封印の経過を調べる",
+            "to": "consent",
+            "action": "entry_verify",
+            "when": true
+          },
+          {
+            "id": "seal",
+            "text": "今の封印石へ",
+            "to": "entry_seal_site",
+            "action": "entry_seal",
+            "when": true
+          },
+          {
+            "id": "other",
+            "text": "忘却を選ばず、別の対策の調査を続ける",
+            "to": "@other",
+            "action": "entry_other",
+            "when": true
+          }
+        ]
+      },
+      {
+        "id": "consent_agree_site",
+        "text": "補修も忘却の儀式もここで見届ける。",
+        "options": [
+          {
+            "id": "perform",
+            "text": "当事者の同意を受け、名のない記念品だけを残す",
+            "to": "@forget",
+            "action": "consent_agree_site_perform",
+            "when": true
+          },
+          {
+            "id": "back",
+            "text": "旧封印の史料室へ戻る",
+            "to": "consent",
+            "action": "consent_agree_site_back"
+          }
+        ]
+      },
+      {
+        "id": "consent_seal_site",
+        "text": "補修も忘却の儀式もここで見届ける。",
+        "options": [
+          {
+            "id": "perform",
+            "text": "同意を急がず一時封印にとどめる",
+            "to": "@seal",
+            "action": "consent_seal_site_perform",
+            "when": true
+          },
+          {
+            "id": "back",
+            "text": "旧封印の史料室へ戻る",
+            "to": "consent",
+            "action": "consent_seal_site_back"
+          }
+        ]
+      },
+      {
+        "id": "consent",
+        "text": "旧記録は仕組みを裏づけた。ただし消すのはこの勝利を公に伝える名の記憶で、戦いそのものをなかったことにはしない。当事者へ損失を説明した。",
+        "options": [
+          {
+            "id": "agree",
+            "text": "今の封印石へ",
+            "to": "consent_agree_site",
+            "action": "consent_agree",
+            "when": true
+          },
+          {
+            "id": "seal",
+            "text": "今の封印石へ",
+            "to": "consent_seal_site",
+            "action": "consent_seal",
+            "when": true
+          },
+          {
+            "id": "other",
+            "text": "名を残す方法の調査を続ける",
+            "to": "@other",
+            "action": "consent_other",
+            "when": true
+          }
+        ]
+      }
+    ],
+    "standard": {
+      "id": "game-scenario-model",
+      "version": "1.1",
+      "source": "https://app.notion.com/p/v1-1-3dac3c1966b38069ab3bf87729e453c4",
+      "adapter": "adv-story-state/1",
+      "scope": "quest-episode"
+    },
+    "edition": {
+      "id": "e2",
+      "revision": 1,
+      "inherits": "e1"
+    },
+    "entryScript": "q197.field.visit",
+    "preserveAcceptedRoute": true,
+    "currentStoryScriptPrefix": "q197.field.",
+    "interruptionRoutes": [],
+    "interruptionEntries": []
+  },
+  "scripts": {
+    "q197.scene.entry": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q197.node",
+          "value": "entry"
+        },
+        {
+          "op": "say",
+          "text": "記念式典のたび封印が弱まる。勝者の名を語る記憶が災厄へ流れているらしい。エルは忘却を提案するが、まず過去の事例を確かめる必要がある。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "verify",
+              "text": "名を伝えなかった旧封印の経過を調べる",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q197.scene.consent"
+                }
+              ]
+            },
+            {
+              "id": "seal",
+              "text": "今は一時封印を補修し、判断を延ばす",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q197.end.seal"
+                }
+              ]
+            },
+            {
+              "id": "other",
+              "text": "忘却を選ばず、別の対策の調査を続ける",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q197.end.other"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q197.scene.consent": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q197.node",
+          "value": "consent"
+        },
+        {
+          "op": "say",
+          "text": "旧記録は仕組みを裏づけた。ただし消すのはこの勝利を公に伝える名の記憶で、戦いそのものをなかったことにはしない。当事者へ損失を説明した。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "agree",
+              "text": "当事者の同意を受け、名のない記念品だけを残す",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q197.end.forget"
+                }
+              ]
+            },
+            {
+              "id": "seal",
+              "text": "同意を急がず一時封印にとどめる",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q197.end.seal"
+                }
+              ]
+            },
+            {
+              "id": "other",
+              "text": "名を残す方法の調査を続ける",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q197.end.other"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q197.end.forget": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q197.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "人々は誰の勝利かを語れなくなった。記念品も名を取り戻す仕掛けにはならない。帰り道で隣の歩調に合わせる習慣だけは残った。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q197",
+              "outcome": "forget"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q197.end.seal": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q197.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "一時封印を補修した。解決とは報告せず、記憶を失う同意を急がせない時間を作った。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q197",
+              "outcome": "seal"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q197.end.other": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q197.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "別策の調査を引き受けた。見つかったことにはせず、勝利を伝える価値と災厄の危険を両方記録した。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q197",
+              "outcome": "other"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q197.visit": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q197.stage"
+            },
+            "right": "completed"
+          },
+          "then": [
+            {
+              "op": "switch",
+              "value": {
+                "ref": "quests.q197.outcome"
+              },
+              "cases": [
+                {
+                  "equals": "forget",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "人々は誰の勝利かを語れなくなった。記念品も名を取り戻す仕掛けにはならない。帰り道で隣の歩調に合わせる習慣だけは残った。"
+                    }
+                  ]
+                },
+                {
+                  "equals": "seal",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "一時封印を補修した。解決とは報告せず、記憶を失う同意を急がせない時間を作った。"
+                    }
+                  ]
+                },
+                {
+                  "equals": "other",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "別策の調査を引き受けた。見つかったことにはせず、勝利を伝える価値と災厄の危険を両方記録した。"
+                    }
+                  ]
+                }
+              ],
+              "default": []
+            }
+          ],
+          "else": [
+            {
+              "op": "switch",
+              "value": {
+                "ref": "flags.quest.q197.node"
+              },
+              "cases": [
+                {
+                  "equals": "entry",
+                  "commands": [
+                    {
+                      "op": "jump",
+                      "script": "q197.scene.entry"
+                    }
+                  ]
+                },
+                {
+                  "equals": "consent",
+                  "commands": [
+                    {
+                      "op": "jump",
+                      "script": "q197.scene.consent"
+                    }
+                  ]
+                }
+              ],
+              "default": [
+                {
+                  "op": "jump",
+                  "script": "q197.scene.entry"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q197.field.entry_seal_site": {
+      "storyQuest": "q197",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q197",
+          "scene": "entry_seal_site"
+        },
+        {
+          "op": "narrate",
+          "text": "補修も忘却の儀式もここで見届ける。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "perform",
+              "text": "今は一時封印を補修し、判断を延ばす",
+              "storyAction": {
+                "quest": "q197",
+                "action": "entry_seal_site_perform"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q197",
+                  "action": "entry_seal_site_perform"
+                },
+                {
+                  "op": "jump",
+                  "script": "q197.field.end.seal"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "封印の記録庫へ戻る",
+              "storyAction": {
+                "quest": "q197",
+                "action": "entry_seal_site_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q197",
+                  "action": "entry_seal_site_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q197.field.entry": {
+      "storyQuest": "q197",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q197",
+          "scene": "entry"
+        },
+        {
+          "op": "narrate",
+          "text": "記念式典のたび封印が弱まる。勝者の名を語る記憶が災厄へ流れているらしい。エルは忘却を提案するが、まず過去の事例を確かめる必要がある。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "verify",
+              "text": "名を伝えなかった旧封印の経過を調べる",
+              "storyAction": {
+                "quest": "q197",
+                "action": "entry_verify"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q197",
+                  "action": "entry_verify"
+                }
+              ]
+            },
+            {
+              "id": "seal",
+              "text": "今の封印石へ",
+              "storyAction": {
+                "quest": "q197",
+                "action": "entry_seal"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q197",
+                  "action": "entry_seal"
+                }
+              ]
+            },
+            {
+              "id": "other",
+              "text": "忘却を選ばず、別の対策の調査を続ける",
+              "storyAction": {
+                "quest": "q197",
+                "action": "entry_other"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q197",
+                  "action": "entry_other"
+                },
+                {
+                  "op": "jump",
+                  "script": "q197.field.end.other"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q197.field.consent_agree_site": {
+      "storyQuest": "q197",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q197",
+          "scene": "consent_agree_site"
+        },
+        {
+          "op": "narrate",
+          "text": "補修も忘却の儀式もここで見届ける。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "perform",
+              "text": "当事者の同意を受け、名のない記念品だけを残す",
+              "storyAction": {
+                "quest": "q197",
+                "action": "consent_agree_site_perform"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q197",
+                  "action": "consent_agree_site_perform"
+                },
+                {
+                  "op": "jump",
+                  "script": "q197.field.end.forget"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "旧封印の史料室へ戻る",
+              "storyAction": {
+                "quest": "q197",
+                "action": "consent_agree_site_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q197",
+                  "action": "consent_agree_site_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q197.field.consent_seal_site": {
+      "storyQuest": "q197",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q197",
+          "scene": "consent_seal_site"
+        },
+        {
+          "op": "narrate",
+          "text": "補修も忘却の儀式もここで見届ける。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "perform",
+              "text": "同意を急がず一時封印にとどめる",
+              "storyAction": {
+                "quest": "q197",
+                "action": "consent_seal_site_perform"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q197",
+                  "action": "consent_seal_site_perform"
+                },
+                {
+                  "op": "jump",
+                  "script": "q197.field.end.seal"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "旧封印の史料室へ戻る",
+              "storyAction": {
+                "quest": "q197",
+                "action": "consent_seal_site_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q197",
+                  "action": "consent_seal_site_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q197.field.consent": {
+      "storyQuest": "q197",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q197",
+          "scene": "consent"
+        },
+        {
+          "op": "narrate",
+          "text": "旧記録は仕組みを裏づけた。ただし消すのはこの勝利を公に伝える名の記憶で、戦いそのものをなかったことにはしない。当事者へ損失を説明した。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "agree",
+              "text": "今の封印石へ",
+              "storyAction": {
+                "quest": "q197",
+                "action": "consent_agree"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q197",
+                  "action": "consent_agree"
+                }
+              ]
+            },
+            {
+              "id": "seal",
+              "text": "今の封印石へ",
+              "storyAction": {
+                "quest": "q197",
+                "action": "consent_seal"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q197",
+                  "action": "consent_seal"
+                }
+              ]
+            },
+            {
+              "id": "other",
+              "text": "名を残す方法の調査を続ける",
+              "storyAction": {
+                "quest": "q197",
+                "action": "consent_other"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q197",
+                  "action": "consent_other"
+                },
+                {
+                  "op": "jump",
+                  "script": "q197.field.end.other"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q197.field.end.forget": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q197.end.forget"
+        }
+      ]
+    },
+    "q197.field.end.seal": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q197.end.seal"
+        }
+      ]
+    },
+    "q197.field.end.other": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q197.end.other"
+        }
+      ]
+    },
+    "q197.field.visit": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "flags.legacyStoryRoutes.q197"
+            },
+            "right": true
+          },
+          "then": [
+            {
+              "op": "jump",
+              "script": "q197.visit"
+            }
+          ],
+          "else": [
+            {
+              "op": "if",
+              "condition": {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q197.stage"
+                },
+                "right": "completed"
+              },
+              "then": [
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "quests.q197.outcome"
+                  },
+                  "cases": [
+                    {
+                      "equals": "forget",
+                      "commands": [
+                        {
+                          "op": "narrate",
+                          "text": "人々は誰の勝利かを語れなくなった。記念品も名を取り戻す仕掛けにはならない。帰り道で隣の歩調に合わせる習慣だけは残った。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "seal",
+                      "commands": [
+                        {
+                          "op": "narrate",
+                          "text": "一時封印を補修した。解決とは報告せず、記憶を失う同意を急がせない時間を作った。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "other",
+                      "commands": [
+                        {
+                          "op": "narrate",
+                          "text": "別策の調査を引き受けた。見つかったことにはせず、勝利を伝える価値と災厄の危険を両方記録した。"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": []
+                }
+              ],
+              "else": [
+                {
+                  "op": "story.init",
+                  "quest": "q197"
+                },
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "stories.q197.scene"
+                  },
+                  "cases": [
+                    {
+                      "equals": "entry_seal_site",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q197.field.entry_seal_site"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "entry",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q197.field.entry"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "consent_agree_site",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q197.field.consent_agree_site"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "consent_seal_site",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q197.field.consent_seal_site"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "consent",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q197.field.consent"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": [
+                    {
+                      "op": "jump",
+                      "script": "q197.field.entry"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "story": {
+    "version": 1,
+    "modelVersion": "1.1",
+    "places": {
+      "entry": "封印の記録庫",
+      "consent": "旧封印の史料室",
+      "stone": "今の封印石",
+      "transit": "移動中（現在地はワールド状態）"
+    },
+    "connections": [
+      [
+        "transit",
+        "entry"
+      ],
+      [
+        "transit",
+        "consent"
+      ],
+      [
+        "transit",
+        "stone"
+      ]
+    ],
+    "registry": {
+      "partyAt": {
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "consent",
+          "stone",
+          "transit"
+        ],
+        "meaning": "party の所在または保持者"
+      },
+      "consentResidentAt": {
+        "type": "enum",
+        "initial": "consent",
+        "values": [
+          "entry",
+          "consent",
+          "stone",
+          "transit"
+        ],
+        "meaning": "consentResident の所在または保持者"
+      },
+      "guide0At": {
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "consent",
+          "stone",
+          "transit"
+        ],
+        "meaning": "guide0 の所在または保持者"
+      },
+      "resolution": {
+        "type": "enum",
+        "initial": "open",
+        "values": [
+          "open",
+          "forget",
+          "seal",
+          "other"
+        ],
+        "meaning": "現場で確定した結末"
+      }
+    },
+    "entities": {
+      "party": {
+        "holder": "partyAt",
+        "kind": "group"
+      },
+      "consentResident": {
+        "holder": "consentResidentAt",
+        "kind": "person",
+        "character": "e2_q197_consentResident"
+      },
+      "guide0": {
+        "holder": "guide0At",
+        "kind": "person",
+        "character": "e2_q197_guide0"
+      }
+    },
+    "propositions": {},
+    "initialKnowledge": {},
+    "invariants": [],
+    "scenes": {
+      "entry_seal_site": {
+        "title": "今の封印石",
+        "place": "stone",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q197.values.guide0At"
+              },
+              "right": "stone"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "entry": {
+        "title": "封印の記録庫",
+        "place": "entry",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q197.values.guide0At"
+              },
+              "right": "entry"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "consent_agree_site": {
+        "title": "今の封印石",
+        "place": "stone",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q197.values.guide0At"
+              },
+              "right": "stone"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "consent_seal_site": {
+        "title": "今の封印石",
+        "place": "stone",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q197.values.guide0At"
+              },
+              "right": "stone"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "consent": {
+        "title": "旧封印の史料室",
+        "place": "consent",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q197.values.guide0At"
+              },
+              "right": "consent"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "consentResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q197.values.consentResidentAt"
+              },
+              "right": "consent"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      }
+    },
+    "actions": {
+      "entry_seal_site_perform": {
+        "from": [
+          "entry_seal_site"
+        ],
+        "ending": "seal",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "seal"
+          }
+        ],
+        "once": false
+      },
+      "entry_seal_site_back": {
+        "from": [
+          "entry_seal_site"
+        ],
+        "to": "entry",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "entry"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "entry",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "entry_verify": {
+        "from": [
+          "entry"
+        ],
+        "to": "consent",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "consent"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "consent",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "entry_seal": {
+        "from": [
+          "entry"
+        ],
+        "to": "entry_seal_site",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "stone"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "stone",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "entry_other": {
+        "from": [
+          "entry"
+        ],
+        "ending": "other",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "other"
+          }
+        ],
+        "once": false
+      },
+      "consent_agree_site_perform": {
+        "from": [
+          "consent_agree_site"
+        ],
+        "ending": "forget",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "forget"
+          }
+        ],
+        "once": false
+      },
+      "consent_agree_site_back": {
+        "from": [
+          "consent_agree_site"
+        ],
+        "to": "consent",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "consent"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "consent",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "consent_seal_site_perform": {
+        "from": [
+          "consent_seal_site"
+        ],
+        "ending": "seal",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "seal"
+          }
+        ],
+        "once": false
+      },
+      "consent_seal_site_back": {
+        "from": [
+          "consent_seal_site"
+        ],
+        "to": "consent",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "consent"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "consent",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "consent_agree": {
+        "from": [
+          "consent"
+        ],
+        "to": "consent_agree_site",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "stone"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "stone",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "consent_seal": {
+        "from": [
+          "consent"
+        ],
+        "to": "consent_seal_site",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "stone"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "stone",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "consent_other": {
+        "from": [
+          "consent"
+        ],
+        "ending": "other",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "other"
+          }
+        ],
+        "once": false
+      }
+    },
+    "endings": {
+      "forget": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q197.values.resolution"
+        },
+        "right": "forget"
+      },
+      "seal": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q197.values.resolution"
+        },
+        "right": "seal"
+      },
+      "other": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q197.values.resolution"
+        },
+        "right": "other"
+      }
+    },
+    "worldPlaces": {
+      "entry": {
+        "kind": "town",
+        "location": "e2_q197_entry"
+      },
+      "consent": {
+        "kind": "town",
+        "location": "e2_q197_consent"
+      },
+      "stone": {
+        "kind": "town",
+        "location": "e2_q197_stone"
+      }
+    },
+    "revision": 1
+  }
+}

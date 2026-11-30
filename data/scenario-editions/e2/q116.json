@@ -1,0 +1,2504 @@
+{
+  "schemaVersion": 1,
+  "id": "q116",
+  "number": 116,
+  "title": "帰り道だけの地図",
+  "client": "地図師フェン",
+  "brief": "行先の書かれていない地図を、実際に確かめてください。",
+  "region": 2,
+  "type": "scene_graph",
+  "recommendedLevel": 2,
+  "requires": null,
+  "unlockHint": "渡り鳥の民の帰り道の地図師の机へ向かう。",
+  "events": [
+    {
+      "id": "q116_scene",
+      "title": "帰り道だけの地図：地図師フェン",
+      "points": [
+        {
+          "map": "region_2_f2",
+          "x": 2,
+          "y": 1,
+          "dungeon": "region_2"
+        }
+      ],
+      "kind": "decision",
+      "trigger": "interact",
+      "safe": true,
+      "script": "q116.visit",
+      "role": "decision",
+      "visibleWhen": {
+        "op": "and",
+        "args": [
+          {
+            "op": "or",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q116.stage"
+                },
+                "right": "active"
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q116.stage"
+                },
+                "right": "completed"
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "flags.legacyStoryRoutes.q116"
+            },
+            "right": true
+          }
+        ]
+      },
+      "dungeon": "region_2"
+    }
+  ],
+  "locations": [
+    {
+      "map": "region_2_f2",
+      "x": 2,
+      "y": 1,
+      "object": "q116_scene",
+      "role": "decision"
+    }
+  ],
+  "outcomes": {
+    "fixed": {
+      "label": "町からの案内図",
+      "text": "町の旅行者には使いやすい図になった。老婆は別の余白へ、来月帰る道を引いた。",
+      "gold": 69,
+      "xp": 57,
+      "requires": {
+        "op": "and",
+        "args": [
+          {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q116.values.followed"
+                },
+                "right": true
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q116.values.consent"
+                },
+                "right": true
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q116.values.fenAt"
+                },
+                "right": "town"
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q116.values.resolution"
+            },
+            "right": "fixed"
+          }
+        ]
+      }
+    },
+    "moving": {
+      "label": "移る帰着先",
+      "text": "居場所は伏せ、季節の読み方を教える会が開かれた。フェンは地図の中心でなく、余白から線を引いた。",
+      "gold": 69,
+      "xp": 57,
+      "requires": {
+        "op": "and",
+        "args": [
+          {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q116.values.followed"
+                },
+                "right": true
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q116.values.consent"
+                },
+                "right": true
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q116.values.fenAt"
+                },
+                "right": "town"
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q116.values.resolution"
+            },
+            "right": "moving"
+          }
+        ]
+      }
+    },
+    "return": {
+      "label": "返された原図",
+      "text": "老婆は原図を受け取り、次は一緒に一枚描こうと言った。フェンは白紙を持って再訪する日を決めた。",
+      "gold": 69,
+      "xp": 57,
+      "requires": {
+        "op": "and",
+        "args": [
+          {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q116.values.followed"
+                    },
+                    "right": true
+                  },
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q116.values.consent"
+                    },
+                    "right": true
+                  },
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q116.values.fenAt"
+                    },
+                    "right": "town"
+                  }
+                ]
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q116.values.mapAt"
+                },
+                "right": "elder"
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q116.values.resolution"
+            },
+            "right": "return"
+          }
+        ]
+      }
+    }
+  },
+  "model": {
+    "source": "authoring/editions/e2/field-routes/escort.mjs",
+    "sourceDraft": "https://app.notion.com/p/3d7c3c1966b38100aaf9f909757edbf6",
+    "revision": "scenario-edition-e2-q116-r1",
+    "world": {
+      "truth": "鳥の民の家は季節とともに移動する。線は定住地から毎年の住居へ帰る経路だ。老婆は誤記を訂正しないのではなく、家を一つに固定する発想を採らないだけだ。道中の目印が仮設の炊事場として使われていることで示す。",
+      "fixedPast": "地図師フェンは、行き先のない地図を買い取り、その道を確かめてほしいと頼む。線はすべて同じ町から外へ伸びている。地図を描いた渡り鳥の民の老婆は「帰る道しか描いていない」と言い、町の学者は逆向きだと笑う。"
+    },
+    "agents": [
+      {
+        "id": "cast",
+        "name": "地図師フェン",
+        "beliefsAndGoals": "地図師フェンは、行き先のない地図を買い取り、その道を確かめてほしいと頼む。線はすべて同じ町から外へ伸びている。地図を描いた渡り鳥の民の老婆は「帰る道しか描いていない」と言い、町の学者は逆向きだと笑う。"
+      },
+      {
+        "id": "party",
+        "name": "冒険者の隊",
+        "goal": "行先の書かれていない地図を、実際に確かめてください。"
+      }
+    ],
+    "conflict": {
+      "design": "地図を読む→老婆と話す／一本を試す→帰還報告。季節を知らず進むと空の野営地へ着くが、残された標で現在の営地へ追える。固定の町を中心に描き直す、複数の帰着先を残す、公開せず本人へ返す道がある。"
+    },
+    "narrative": {
+      "viewpoint": "冒険者の観察と当事者の発言",
+      "units": [
+        {
+          "id": "entry",
+          "script": "q116.field.entry",
+          "assertion": {
+            "title": "地図師の机",
+            "place": "town",
+            "cast": [
+              {
+                "entity": "fen",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q116.values.fenAt"
+                  },
+                  "right": "town"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "elder",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q116.values.elderAt"
+                  },
+                  "right": "town"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "season",
+          "script": "q116.field.season",
+          "assertion": {
+            "title": "地図師の机",
+            "place": "town",
+            "cast": [
+              {
+                "entity": "fen",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q116.values.fenAt"
+                  },
+                  "right": "town"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "elder",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q116.values.elderAt"
+                  },
+                  "right": "town"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "empty",
+          "script": "q116.field.empty",
+          "assertion": {
+            "title": "空の野営地",
+            "place": "camp",
+            "cast": [
+              {
+                "entity": "fen",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q116.values.fenAt"
+                  },
+                  "right": "camp"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "arrival",
+          "script": "q116.field.arrival",
+          "assertion": {
+            "title": "今季の営地",
+            "place": "home",
+            "cast": [
+              {
+                "entity": "fen",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q116.values.fenAt"
+                  },
+                  "right": "home"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "resident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q116.values.residentAt"
+                  },
+                  "right": "home"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "reply",
+          "script": "q116.field.reply",
+          "assertion": {
+            "title": "今季の営地",
+            "place": "home",
+            "cast": [
+              {
+                "entity": "fen",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q116.values.fenAt"
+                  },
+                  "right": "home"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "resident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q116.values.residentAt"
+                  },
+                  "right": "home"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "report",
+          "script": "q116.field.report",
+          "assertion": {
+            "title": "地図師の机",
+            "place": "town",
+            "cast": [
+              {
+                "entity": "fen",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q116.values.fenAt"
+                  },
+                  "right": "town"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "elder",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q116.values.elderAt"
+                  },
+                  "right": "town"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        }
+      ]
+    },
+    "audience": {
+      "initialHypothesis": "行先の書かれていない地図を、実際に確かめてください。"
+    },
+    "reveal": {
+      "newInformation": "鳥の民の家は季節とともに移動する。線は定住地から毎年の住居へ帰る経路だ。老婆は誤記を訂正しないのではなく、家を一つに固定する発想を採らないだけだ。道中の目印が仮設の炊事場として使われていることで示す。",
+      "retroactiveTargets": [
+        "source.request",
+        "source.disclosure"
+      ],
+      "policy": "各経路で提示した本文だけを後続の選択の根拠とする"
+    },
+    "beats": [
+      {
+        "id": "entry",
+        "script": "q116.field.entry",
+        "assertion": {
+          "title": "地図師の机",
+          "place": "town",
+          "cast": [
+            {
+              "entity": "fen",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q116.values.fenAt"
+                },
+                "right": "town"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "elder",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q116.values.elderAt"
+                },
+                "right": "town"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "season",
+        "script": "q116.field.season",
+        "assertion": {
+          "title": "地図師の机",
+          "place": "town",
+          "cast": [
+            {
+              "entity": "fen",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q116.values.fenAt"
+                },
+                "right": "town"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "elder",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q116.values.elderAt"
+                },
+                "right": "town"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "empty",
+        "script": "q116.field.empty",
+        "assertion": {
+          "title": "空の野営地",
+          "place": "camp",
+          "cast": [
+            {
+              "entity": "fen",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q116.values.fenAt"
+                },
+                "right": "camp"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "arrival",
+        "script": "q116.field.arrival",
+        "assertion": {
+          "title": "今季の営地",
+          "place": "home",
+          "cast": [
+            {
+              "entity": "fen",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q116.values.fenAt"
+                },
+                "right": "home"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "resident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q116.values.residentAt"
+                },
+                "right": "home"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "reply",
+        "script": "q116.field.reply",
+        "assertion": {
+          "title": "今季の営地",
+          "place": "home",
+          "cast": [
+            {
+              "entity": "fen",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q116.values.fenAt"
+                },
+                "right": "home"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "resident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q116.values.residentAt"
+                },
+                "right": "home"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "report",
+        "script": "q116.field.report",
+        "assertion": {
+          "title": "地図師の机",
+          "place": "town",
+          "cast": [
+            {
+              "entity": "fen",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q116.values.fenAt"
+                },
+                "right": "town"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "elder",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q116.values.elderAt"
+                },
+                "right": "town"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      }
+    ],
+    "adaptation": {
+      "setting": "各地域の地下居住区・周辺集落への出張。場面内の移動は文章で表現",
+      "reward": "原稿の修理券・紹介等の報酬は、この版ではギルドの定額金・経験値へ換算。特殊な権利のUIや自動加入は提供しない",
+      "npc": "固有NPCは物語内の同行者。戦闘パーティーへ自動追加しない",
+      "limits": []
+    },
+    "stateRegistry": [
+      {
+        "path": "stories.q116.values.partyAt",
+        "type": "enum",
+        "initial": "town",
+        "values": [
+          "town",
+          "camp",
+          "home",
+          "transit"
+        ],
+        "meaning": "party の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q116.values.fenAt",
+        "type": "enum",
+        "initial": "town",
+        "values": [
+          "town",
+          "camp",
+          "home",
+          "transit"
+        ],
+        "meaning": "fen の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q116.values.elderAt",
+        "type": "enum",
+        "initial": "town",
+        "values": [
+          "town",
+          "camp",
+          "home",
+          "transit"
+        ],
+        "meaning": "elder の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q116.values.residentAt",
+        "type": "enum",
+        "initial": "home",
+        "values": [
+          "town",
+          "camp",
+          "home",
+          "transit"
+        ],
+        "meaning": "resident の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q116.values.mapAt",
+        "type": "enum",
+        "initial": "fen",
+        "values": [
+          "town",
+          "camp",
+          "home",
+          "transit",
+          "party",
+          "fen",
+          "elder",
+          "resident"
+        ],
+        "meaning": "map の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q116.values.season",
+        "type": "boolean",
+        "initial": false,
+        "meaning": "season",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q116.values.followed",
+        "type": "boolean",
+        "initial": false,
+        "meaning": "followed",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q116.values.consent",
+        "type": "boolean",
+        "initial": false,
+        "meaning": "consent",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q116.values.resolution",
+        "type": "enum",
+        "initial": "open",
+        "values": [
+          "open",
+          "fixed",
+          "moving",
+          "return"
+        ],
+        "meaning": "現場で確定した結末",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      }
+    ],
+    "graph": [
+      {
+        "id": "entry",
+        "text": "「この線を逆にたどれば町へ帰れるのか」とフェンが聞くと、老婆は首を振った。「私らが帰る先は、その月で変わるよ」",
+        "options": [
+          {
+            "id": "season",
+            "text": "季節の印を聞く",
+            "to": "season",
+            "action": "entry_season"
+          },
+          {
+            "id": "try",
+            "text": "一本の道を歩く",
+            "to": "empty",
+            "action": "entry_try"
+          }
+        ]
+      },
+      {
+        "id": "season",
+        "text": "老婆が出発月に当たる結び目を示した。フェンは印を写し、原図を持った。",
+        "options": [
+          {
+            "id": "walk",
+            "text": "今季の道を歩く",
+            "to": "arrival",
+            "action": "season_walk"
+          }
+        ]
+      },
+      {
+        "id": "empty",
+        "text": "鍋を掛けた跡が残っている。次に移った方角を示す結び目が、炉の脇の枝にある。",
+        "options": [
+          {
+            "id": "follow",
+            "text": "移転標をたどる",
+            "to": "arrival",
+            "action": "empty_follow"
+          }
+        ]
+      },
+      {
+        "id": "arrival",
+        "text": "同じ組み方の枝に、今度は煮炊きの鍋が掛かっていた。フェンは住人に、どこまで地図へ載せてよいか尋ねた。",
+        "options": [
+          {
+            "id": "agree",
+            "text": "住人の返事を聞く",
+            "to": "reply",
+            "action": "arrival_agree"
+          }
+        ]
+      },
+      {
+        "id": "reply",
+        "text": "「帰り方なら教えていい。今夜、子供たちがどこで寝るかまでは書かないでくれ」。フェンは営地の座標を帳面から外した。",
+        "options": [
+          {
+            "id": "report",
+            "text": "町へ戻って報告する",
+            "to": "report",
+            "action": "reply_report"
+          }
+        ]
+      },
+      {
+        "id": "report",
+        "text": "フェンが余白のある地図を広げた。確かめた道をどう伝えるか、老婆も隣で待っている。",
+        "options": [
+          {
+            "id": "fixed",
+            "text": "定住者向けの案内図を描く",
+            "to": "@fixed",
+            "action": "report_fixed"
+          },
+          {
+            "id": "moving",
+            "text": "読み方を講習で伝える",
+            "to": "@moving",
+            "action": "report_moving"
+          },
+          {
+            "id": "return",
+            "text": "原図を老婆に返す",
+            "to": "@return",
+            "action": "report_return"
+          }
+        ]
+      }
+    ],
+    "standard": {
+      "id": "game-scenario-model",
+      "version": "1.1",
+      "source": "https://app.notion.com/p/v1-1-3dac3c1966b38069ab3bf87729e453c4",
+      "adapter": "adv-story-state/1",
+      "scope": "quest-episode"
+    },
+    "edition": {
+      "id": "e2",
+      "revision": 1,
+      "inherits": "e1"
+    },
+    "entryScript": "q116.field.visit",
+    "preserveAcceptedRoute": true,
+    "currentStoryScriptPrefix": "q116.field.",
+    "interruptionRoutes": [],
+    "interruptionEntries": []
+  },
+  "scripts": {
+    "q116.scene.entry": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q116.node",
+          "value": "entry"
+        },
+        {
+          "op": "say",
+          "text": "線は町から外へ延びる。鳥の民の老婆は「帰る道だけ描いた」と言った。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "season",
+              "text": "出発月と目印の対応を聞く",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "set",
+                  "target": "flags.quest.q116.season",
+                  "value": true
+                },
+                {
+                  "op": "jump",
+                  "script": "q116.scene.road"
+                }
+              ]
+            },
+            {
+              "id": "try",
+              "text": "一本の道を実際に歩く",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q116.scene.road"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q116.scene.road": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q116.node",
+          "value": "road"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "flags.quest.q116.season"
+            },
+            "right": true
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "季節の印を選ぶと、炊事の煙が上がる営地へ着いた。"
+            }
+          ],
+          "else": [
+            {
+              "op": "say",
+              "text": "空の炊事場へ着いた。残された移転標を追うと、今の営地へたどり着く。"
+            }
+          ]
+        },
+        {
+          "op": "say",
+          "text": "家は季節とともに動く。住人は読み方の公開に同意したが、正確な居場所を載せるのは断った。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "report",
+              "text": "歩いた経路と住人の意思を報告する",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "set",
+                  "target": "flags.quest.q116.followed",
+                  "value": true
+                },
+                {
+                  "op": "jump",
+                  "script": "q116.scene.report"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q116.scene.report": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q116.node",
+          "value": "report"
+        },
+        {
+          "op": "say",
+          "text": "フェンは地図の中央に町を描こうとして手を止めた。目的地を一つに固定すると便利だが、家のあり方は伝わらない。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "fixed",
+              "text": "定住地からの案内図として描き直す",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q116.end.fixed"
+                }
+              ]
+            },
+            {
+              "id": "moving",
+              "text": "読み方の講習を添え、移る帰着先を残す",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q116.end.moving"
+                }
+              ]
+            },
+            {
+              "id": "return",
+              "text": "公開せず、老婆へ原図を返す",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q116.end.return"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q116.end.fixed": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q116.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "町の旅行者には使いやすい図になった。老婆は別の余白へ、来月帰る道を引いた。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q116",
+              "outcome": "fixed"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q116.end.moving": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q116.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "居場所は伏せ、季節の読み方を教える会が開かれた。フェンは地図の中心でなく、余白から線を引いた。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q116",
+              "outcome": "moving"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q116.end.return": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q116.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "老婆は原図を受け取り、次は一緒に一枚描こうと言った。フェンは白紙を持って再訪する日を決めた。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q116",
+              "outcome": "return"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q116.visit": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q116.stage"
+            },
+            "right": "completed"
+          },
+          "then": [
+            {
+              "op": "switch",
+              "value": {
+                "ref": "quests.q116.outcome"
+              },
+              "cases": [
+                {
+                  "equals": "fixed",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "町の旅行者には使いやすい図になった。老婆は別の余白へ、来月帰る道を引いた。"
+                    }
+                  ]
+                },
+                {
+                  "equals": "moving",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "居場所は伏せ、季節の読み方を教える会が開かれた。フェンは地図の中心でなく、余白から線を引いた。"
+                    }
+                  ]
+                },
+                {
+                  "equals": "return",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "老婆は原図を受け取り、次は一緒に一枚描こうと言った。フェンは白紙を持って再訪する日を決めた。"
+                    }
+                  ]
+                }
+              ],
+              "default": []
+            }
+          ],
+          "else": [
+            {
+              "op": "switch",
+              "value": {
+                "ref": "flags.quest.q116.node"
+              },
+              "cases": [
+                {
+                  "equals": "entry",
+                  "commands": [
+                    {
+                      "op": "jump",
+                      "script": "q116.scene.entry"
+                    }
+                  ]
+                },
+                {
+                  "equals": "road",
+                  "commands": [
+                    {
+                      "op": "jump",
+                      "script": "q116.scene.road"
+                    }
+                  ]
+                },
+                {
+                  "equals": "report",
+                  "commands": [
+                    {
+                      "op": "jump",
+                      "script": "q116.scene.report"
+                    }
+                  ]
+                }
+              ],
+              "default": [
+                {
+                  "op": "jump",
+                  "script": "q116.scene.entry"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q116.field.entry": {
+      "storyQuest": "q116",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q116",
+          "scene": "entry"
+        },
+        {
+          "op": "narrate",
+          "text": "「この線を逆にたどれば町へ帰れるのか」とフェンが聞くと、老婆は首を振った。「私らが帰る先は、その月で変わるよ」"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "season",
+              "text": "季節の印を聞く",
+              "storyAction": {
+                "quest": "q116",
+                "action": "entry_season"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q116",
+                  "action": "entry_season"
+                },
+                {
+                  "op": "jump",
+                  "script": "q116.field.season"
+                }
+              ]
+            },
+            {
+              "id": "try",
+              "text": "一本の道を歩く",
+              "storyAction": {
+                "quest": "q116",
+                "action": "entry_try"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q116",
+                  "action": "entry_try"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q116.field.season": {
+      "storyQuest": "q116",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q116",
+          "scene": "season"
+        },
+        {
+          "op": "narrate",
+          "text": "老婆が出発月に当たる結び目を示した。フェンは印を写し、原図を持った。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "walk",
+              "text": "今季の道を歩く",
+              "storyAction": {
+                "quest": "q116",
+                "action": "season_walk"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q116",
+                  "action": "season_walk"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q116.field.empty": {
+      "storyQuest": "q116",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q116",
+          "scene": "empty"
+        },
+        {
+          "op": "narrate",
+          "text": "鍋を掛けた跡が残っている。次に移った方角を示す結び目が、炉の脇の枝にある。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "follow",
+              "text": "移転標をたどる",
+              "storyAction": {
+                "quest": "q116",
+                "action": "empty_follow"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q116",
+                  "action": "empty_follow"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q116.field.arrival": {
+      "storyQuest": "q116",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q116",
+          "scene": "arrival"
+        },
+        {
+          "op": "narrate",
+          "text": "同じ組み方の枝に、今度は煮炊きの鍋が掛かっていた。フェンは住人に、どこまで地図へ載せてよいか尋ねた。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "agree",
+              "text": "住人の返事を聞く",
+              "storyAction": {
+                "quest": "q116",
+                "action": "arrival_agree"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q116",
+                  "action": "arrival_agree"
+                },
+                {
+                  "op": "jump",
+                  "script": "q116.field.reply"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q116.field.reply": {
+      "storyQuest": "q116",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q116",
+          "scene": "reply"
+        },
+        {
+          "op": "narrate",
+          "text": "「帰り方なら教えていい。今夜、子供たちがどこで寝るかまでは書かないでくれ」。フェンは営地の座標を帳面から外した。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "report",
+              "text": "町へ戻って報告する",
+              "storyAction": {
+                "quest": "q116",
+                "action": "reply_report"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q116",
+                  "action": "reply_report"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q116.field.report": {
+      "storyQuest": "q116",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q116",
+          "scene": "report"
+        },
+        {
+          "op": "narrate",
+          "text": "フェンが余白のある地図を広げた。確かめた道をどう伝えるか、老婆も隣で待っている。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "fixed",
+              "text": "定住者向けの案内図を描く",
+              "storyAction": {
+                "quest": "q116",
+                "action": "report_fixed"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q116",
+                  "action": "report_fixed"
+                },
+                {
+                  "op": "jump",
+                  "script": "q116.field.end.fixed"
+                }
+              ]
+            },
+            {
+              "id": "moving",
+              "text": "読み方を講習で伝える",
+              "storyAction": {
+                "quest": "q116",
+                "action": "report_moving"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q116",
+                  "action": "report_moving"
+                },
+                {
+                  "op": "jump",
+                  "script": "q116.field.end.moving"
+                }
+              ]
+            },
+            {
+              "id": "return",
+              "text": "原図を老婆に返す",
+              "storyAction": {
+                "quest": "q116",
+                "action": "report_return"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q116",
+                  "action": "report_return"
+                },
+                {
+                  "op": "jump",
+                  "script": "q116.field.end.return"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q116.field.end.fixed": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q116.end.fixed"
+        }
+      ]
+    },
+    "q116.field.end.moving": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q116.end.moving"
+        }
+      ]
+    },
+    "q116.field.end.return": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q116.end.return"
+        }
+      ]
+    },
+    "q116.field.visit": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "flags.legacyStoryRoutes.q116"
+            },
+            "right": true
+          },
+          "then": [
+            {
+              "op": "jump",
+              "script": "q116.visit"
+            }
+          ],
+          "else": [
+            {
+              "op": "if",
+              "condition": {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q116.stage"
+                },
+                "right": "completed"
+              },
+              "then": [
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "quests.q116.outcome"
+                  },
+                  "cases": [
+                    {
+                      "equals": "fixed",
+                      "commands": [
+                        {
+                          "op": "narrate",
+                          "text": "町の旅行者には使いやすい図になった。老婆は別の余白へ、来月帰る道を引いた。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "moving",
+                      "commands": [
+                        {
+                          "op": "narrate",
+                          "text": "居場所は伏せ、季節の読み方を教える会が開かれた。フェンは地図の中心でなく、余白から線を引いた。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "return",
+                      "commands": [
+                        {
+                          "op": "narrate",
+                          "text": "老婆は原図を受け取り、次は一緒に一枚描こうと言った。フェンは白紙を持って再訪する日を決めた。"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": []
+                }
+              ],
+              "else": [
+                {
+                  "op": "story.init",
+                  "quest": "q116"
+                },
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "stories.q116.scene"
+                  },
+                  "cases": [
+                    {
+                      "equals": "entry",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q116.field.entry"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "season",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q116.field.season"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "empty",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q116.field.empty"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "arrival",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q116.field.arrival"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "reply",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q116.field.reply"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "report",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q116.field.report"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": [
+                    {
+                      "op": "jump",
+                      "script": "q116.field.entry"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "story": {
+    "version": 1,
+    "modelVersion": "1.1",
+    "places": {
+      "town": "地図師の机",
+      "camp": "空の野営地",
+      "home": "今季の営地",
+      "transit": "移動中（現在地はワールド状態）"
+    },
+    "connections": [
+      [
+        "transit",
+        "town"
+      ],
+      [
+        "transit",
+        "camp"
+      ],
+      [
+        "transit",
+        "home"
+      ]
+    ],
+    "registry": {
+      "partyAt": {
+        "type": "enum",
+        "initial": "town",
+        "values": [
+          "town",
+          "camp",
+          "home",
+          "transit"
+        ],
+        "meaning": "party の所在または保持者"
+      },
+      "fenAt": {
+        "type": "enum",
+        "initial": "town",
+        "values": [
+          "town",
+          "camp",
+          "home",
+          "transit"
+        ],
+        "meaning": "fen の所在または保持者"
+      },
+      "elderAt": {
+        "type": "enum",
+        "initial": "town",
+        "values": [
+          "town",
+          "camp",
+          "home",
+          "transit"
+        ],
+        "meaning": "elder の所在または保持者"
+      },
+      "residentAt": {
+        "type": "enum",
+        "initial": "home",
+        "values": [
+          "town",
+          "camp",
+          "home",
+          "transit"
+        ],
+        "meaning": "resident の所在または保持者"
+      },
+      "mapAt": {
+        "type": "enum",
+        "initial": "fen",
+        "values": [
+          "town",
+          "camp",
+          "home",
+          "transit",
+          "party",
+          "fen",
+          "elder",
+          "resident"
+        ],
+        "meaning": "map の所在または保持者"
+      },
+      "season": {
+        "type": "boolean",
+        "initial": false,
+        "meaning": "season"
+      },
+      "followed": {
+        "type": "boolean",
+        "initial": false,
+        "meaning": "followed"
+      },
+      "consent": {
+        "type": "boolean",
+        "initial": false,
+        "meaning": "consent"
+      },
+      "resolution": {
+        "type": "enum",
+        "initial": "open",
+        "values": [
+          "open",
+          "fixed",
+          "moving",
+          "return"
+        ],
+        "meaning": "現場で確定した結末"
+      }
+    },
+    "entities": {
+      "party": {
+        "holder": "partyAt",
+        "kind": "group"
+      },
+      "fen": {
+        "holder": "fenAt",
+        "kind": "person",
+        "character": "e2_q116_fen"
+      },
+      "elder": {
+        "holder": "elderAt",
+        "kind": "person",
+        "character": "e2_q116_elder"
+      },
+      "resident": {
+        "holder": "residentAt",
+        "kind": "person",
+        "character": "e2_q116_resident"
+      },
+      "map": {
+        "holder": "mapAt",
+        "kind": "item"
+      }
+    },
+    "propositions": {},
+    "initialKnowledge": {},
+    "invariants": [],
+    "scenes": {
+      "entry": {
+        "title": "地図師の机",
+        "place": "town",
+        "cast": [
+          {
+            "entity": "fen",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q116.values.fenAt"
+              },
+              "right": "town"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "elder",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q116.values.elderAt"
+              },
+              "right": "town"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      },
+      "season": {
+        "title": "地図師の机",
+        "place": "town",
+        "cast": [
+          {
+            "entity": "fen",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q116.values.fenAt"
+              },
+              "right": "town"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "elder",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q116.values.elderAt"
+              },
+              "right": "town"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      },
+      "empty": {
+        "title": "空の野営地",
+        "place": "camp",
+        "cast": [
+          {
+            "entity": "fen",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q116.values.fenAt"
+              },
+              "right": "camp"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "arrival": {
+        "title": "今季の営地",
+        "place": "home",
+        "cast": [
+          {
+            "entity": "fen",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q116.values.fenAt"
+              },
+              "right": "home"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "resident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q116.values.residentAt"
+              },
+              "right": "home"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      },
+      "reply": {
+        "title": "今季の営地",
+        "place": "home",
+        "cast": [
+          {
+            "entity": "fen",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q116.values.fenAt"
+              },
+              "right": "home"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "resident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q116.values.residentAt"
+              },
+              "right": "home"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      },
+      "report": {
+        "title": "地図師の机",
+        "place": "town",
+        "cast": [
+          {
+            "entity": "fen",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q116.values.fenAt"
+              },
+              "right": "town"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "elder",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q116.values.elderAt"
+              },
+              "right": "town"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      }
+    },
+    "actions": {
+      "entry_season": {
+        "from": [
+          "entry"
+        ],
+        "to": "season",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "season",
+            "value": true
+          }
+        ],
+        "once": true
+      },
+      "entry_try": {
+        "from": [
+          "entry"
+        ],
+        "to": "empty",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "fen"
+            ],
+            "path": [
+              "transit",
+              "camp"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "camp",
+          "companions": [
+            "fen"
+          ]
+        },
+        "depart": []
+      },
+      "season_walk": {
+        "from": [
+          "season"
+        ],
+        "to": "arrival",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "fen"
+            ],
+            "path": [
+              "transit",
+              "home"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          },
+          {
+            "op": "set",
+            "key": "followed",
+            "value": true
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "home",
+          "companions": [
+            "fen"
+          ]
+        },
+        "depart": []
+      },
+      "empty_follow": {
+        "from": [
+          "empty"
+        ],
+        "to": "arrival",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "fen"
+            ],
+            "path": [
+              "transit",
+              "home"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          },
+          {
+            "op": "set",
+            "key": "followed",
+            "value": true
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "home",
+          "companions": [
+            "fen"
+          ]
+        },
+        "depart": []
+      },
+      "arrival_agree": {
+        "from": [
+          "arrival"
+        ],
+        "to": "reply",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "consent",
+            "value": true
+          }
+        ],
+        "once": true
+      },
+      "reply_report": {
+        "from": [
+          "reply"
+        ],
+        "to": "report",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "fen"
+            ],
+            "path": [
+              "transit",
+              "town"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "town",
+          "companions": [
+            "fen"
+          ]
+        },
+        "depart": []
+      },
+      "report_fixed": {
+        "from": [
+          "report"
+        ],
+        "ending": "fixed",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "fixed"
+          }
+        ],
+        "once": true
+      },
+      "report_moving": {
+        "from": [
+          "report"
+        ],
+        "ending": "moving",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "moving"
+          }
+        ],
+        "once": true
+      },
+      "report_return": {
+        "from": [
+          "report"
+        ],
+        "ending": "return",
+        "requires": true,
+        "effects": [
+          {
+            "op": "transfer",
+            "entity": "map",
+            "from": "fen",
+            "to": "elder"
+          },
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "return"
+          }
+        ],
+        "once": true
+      }
+    },
+    "endings": {
+      "fixed": {
+        "op": "and",
+        "args": [
+          {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q116.values.followed"
+                },
+                "right": true
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q116.values.consent"
+                },
+                "right": true
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q116.values.fenAt"
+                },
+                "right": "town"
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q116.values.resolution"
+            },
+            "right": "fixed"
+          }
+        ]
+      },
+      "moving": {
+        "op": "and",
+        "args": [
+          {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q116.values.followed"
+                },
+                "right": true
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q116.values.consent"
+                },
+                "right": true
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q116.values.fenAt"
+                },
+                "right": "town"
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q116.values.resolution"
+            },
+            "right": "moving"
+          }
+        ]
+      },
+      "return": {
+        "op": "and",
+        "args": [
+          {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q116.values.followed"
+                    },
+                    "right": true
+                  },
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q116.values.consent"
+                    },
+                    "right": true
+                  },
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q116.values.fenAt"
+                    },
+                    "right": "town"
+                  }
+                ]
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q116.values.mapAt"
+                },
+                "right": "elder"
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q116.values.resolution"
+            },
+            "right": "return"
+          }
+        ]
+      }
+    },
+    "worldPlaces": {
+      "town": {
+        "kind": "town",
+        "location": "e2_q116_town"
+      },
+      "camp": {
+        "kind": "town",
+        "location": "e2_q116_camp"
+      },
+      "home": {
+        "kind": "town",
+        "location": "e2_q116_home"
+      }
+    },
+    "revision": 1
+  }
+}

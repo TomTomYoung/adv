@@ -1,0 +1,2376 @@
+{
+  "schemaVersion": 1,
+  "id": "q117",
+  "number": 117,
+  "title": "空の棺の護送",
+  "client": "老騎士ヴァル",
+  "brief": "封じた棺を祖先の墓へ運んでください。私も同行する。",
+  "region": 2,
+  "type": "scene_graph",
+  "recommendedLevel": 2,
+  "requires": null,
+  "unlockHint": "老騎士の家と墓地の護送馬車の庭へ向かう。",
+  "events": [
+    {
+      "id": "q117_scene",
+      "title": "空の棺の護送：老騎士ヴァル",
+      "points": [
+        {
+          "map": "region_2_f2",
+          "x": 3,
+          "y": 1,
+          "dungeon": "region_2"
+        }
+      ],
+      "kind": "decision",
+      "trigger": "interact",
+      "safe": true,
+      "script": "q117.visit",
+      "role": "decision",
+      "visibleWhen": {
+        "op": "and",
+        "args": [
+          {
+            "op": "or",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q117.stage"
+                },
+                "right": "active"
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q117.stage"
+                },
+                "right": "completed"
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "flags.legacyStoryRoutes.q117"
+            },
+            "right": true
+          }
+        ]
+      },
+      "dungeon": "region_2"
+    }
+  ],
+  "locations": [
+    {
+      "map": "region_2_f2",
+      "x": 3,
+      "y": 1,
+      "object": "q117_scene",
+      "role": "decision"
+    }
+  ],
+  "outcomes": {
+    "bury": {
+      "label": "称号の墓",
+      "text": "鎧は地中へ収まった。墓守が名を尋ねると、ヴァルは称号を付けずに答えた。",
+      "gold": 69,
+      "xp": 57,
+      "requires": {
+        "op": "and",
+        "args": [
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q117.values.armourAt"
+            },
+            "right": "grave"
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q117.values.resolution"
+            },
+            "right": "bury"
+          }
+        ]
+      }
+    },
+    "return": {
+      "label": "返す鎧",
+      "text": "息子は鎧を預かった。父がまた着ることは求めず、平服のまま夕食へ招いた。",
+      "gold": 69,
+      "xp": 57,
+      "requires": {
+        "op": "and",
+        "args": [
+          {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q117.values.accepted"
+                },
+                "right": true
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q117.values.armourAt"
+                },
+                "right": "son"
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q117.values.resolution"
+            },
+            "right": "return"
+          }
+        ]
+      }
+    },
+    "oath": {
+      "label": "平服の誓い",
+      "text": "武器を納めたヴァルは平服で門を出た。退役は決まり、家族との話は生きた本人に残った。",
+      "gold": 69,
+      "xp": 57,
+      "requires": {
+        "op": "and",
+        "args": [
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q117.values.weaponAt"
+            },
+            "right": "grave"
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q117.values.resolution"
+            },
+            "right": "oath"
+          }
+        ]
+      }
+    }
+  },
+  "model": {
+    "source": "authoring/editions/e2/field-routes/escort.mjs",
+    "sourceDraft": "https://app.notion.com/p/3d7c3c1966b38100aaf9f909757edbf6",
+    "revision": "scenario-edition-e2-q117-r1",
+    "world": {
+      "truth": "重さの割に棺が音を立て、途中で本人が鎧の留め具を直す。息子が反対するのは相続ではなく、生きた父との関係まで終わった形にされることだ。戦いをやめる決意と、家族から逃げる決意を分ける。",
+      "fixedPast": "老騎士ヴァルは、封をした棺を祖先の墓へ運ぶよう頼み、自分も同行する。墓守は葬儀に本人がいることを不審に思う。棺に入っているのは鎧だけで、騎士は家督を譲るため、自分の称号を弔おうとしている。"
+    },
+    "agents": [
+      {
+        "id": "cast",
+        "name": "老騎士ヴァル",
+        "beliefsAndGoals": "老騎士ヴァルは、封をした棺を祖先の墓へ運ぶよう頼み、自分も同行する。墓守は葬儀に本人がいることを不審に思う。棺に入っているのは鎧だけで、騎士は家督を譲るため、自分の称号を弔おうとしている。"
+      },
+      {
+        "id": "party",
+        "name": "冒険者の隊",
+        "goal": "封じた棺を祖先の墓へ運んでください。私も同行する。"
+      }
+    ],
+    "conflict": {
+      "design": "護送→家の門で息子と会う→墓地。鎧を埋葬する、家へ返す、武器だけを納めて退役を公に誓う道がある。息子との対面を拒んだ場合でも退役はできるが、和解は未成立だ。襲撃戦から退けば家へ戻り、再出発を相談できる。"
+    },
+    "narrative": {
+      "viewpoint": "冒険者の観察と当事者の発言",
+      "units": [
+        {
+          "id": "entry",
+          "script": "q117.field.entry",
+          "assertion": {
+            "title": "護送馬車の庭",
+            "place": "yard",
+            "cast": [
+              {
+                "entity": "val",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q117.values.valAt"
+                  },
+                  "right": "yard"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "gate",
+          "script": "q117.field.gate",
+          "assertion": {
+            "title": "老騎士の家の門",
+            "place": "gate",
+            "cast": [
+              {
+                "entity": "val",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q117.values.valAt"
+                  },
+                  "right": "gate"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "son",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q117.values.sonAt"
+                  },
+                  "right": "gate"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "son",
+          "script": "q117.field.son",
+          "assertion": {
+            "title": "老騎士の家の門",
+            "place": "gate",
+            "cast": [
+              {
+                "entity": "val",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q117.values.valAt"
+                  },
+                  "right": "gate"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "son",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q117.values.sonAt"
+                  },
+                  "right": "gate"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "grave",
+          "script": "q117.field.grave",
+          "assertion": {
+            "title": "家の墓地",
+            "place": "grave",
+            "cast": [
+              {
+                "entity": "val",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q117.values.valAt"
+                  },
+                  "right": "grave"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "keeper",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q117.values.keeperAt"
+                  },
+                  "right": "grave"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "home",
+          "script": "q117.field.home",
+          "assertion": {
+            "title": "老騎士の家の門",
+            "place": "gate",
+            "cast": [
+              {
+                "entity": "val",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q117.values.valAt"
+                  },
+                  "right": "gate"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "son",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q117.values.sonAt"
+                  },
+                  "right": "gate"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        }
+      ]
+    },
+    "audience": {
+      "initialHypothesis": "封じた棺を祖先の墓へ運んでください。私も同行する。"
+    },
+    "reveal": {
+      "newInformation": "重さの割に棺が音を立て、途中で本人が鎧の留め具を直す。息子が反対するのは相続ではなく、生きた父との関係まで終わった形にされることだ。戦いをやめる決意と、家族から逃げる決意を分ける。",
+      "retroactiveTargets": [
+        "source.request",
+        "source.disclosure"
+      ],
+      "policy": "各経路で提示した本文だけを後続の選択の根拠とする"
+    },
+    "beats": [
+      {
+        "id": "entry",
+        "script": "q117.field.entry",
+        "assertion": {
+          "title": "護送馬車の庭",
+          "place": "yard",
+          "cast": [
+            {
+              "entity": "val",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q117.values.valAt"
+                },
+                "right": "yard"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "gate",
+        "script": "q117.field.gate",
+        "assertion": {
+          "title": "老騎士の家の門",
+          "place": "gate",
+          "cast": [
+            {
+              "entity": "val",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q117.values.valAt"
+                },
+                "right": "gate"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "son",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q117.values.sonAt"
+                },
+                "right": "gate"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "son",
+        "script": "q117.field.son",
+        "assertion": {
+          "title": "老騎士の家の門",
+          "place": "gate",
+          "cast": [
+            {
+              "entity": "val",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q117.values.valAt"
+                },
+                "right": "gate"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "son",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q117.values.sonAt"
+                },
+                "right": "gate"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "grave",
+        "script": "q117.field.grave",
+        "assertion": {
+          "title": "家の墓地",
+          "place": "grave",
+          "cast": [
+            {
+              "entity": "val",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q117.values.valAt"
+                },
+                "right": "grave"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "keeper",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q117.values.keeperAt"
+                },
+                "right": "grave"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "home",
+        "script": "q117.field.home",
+        "assertion": {
+          "title": "老騎士の家の門",
+          "place": "gate",
+          "cast": [
+            {
+              "entity": "val",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q117.values.valAt"
+                },
+                "right": "gate"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "son",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q117.values.sonAt"
+                },
+                "right": "gate"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      }
+    ],
+    "adaptation": {
+      "setting": "各地域の地下居住区・周辺集落への出張。場面内の移動は文章で表現",
+      "reward": "原稿の修理券・紹介等の報酬は、この版ではギルドの定額金・経験値へ換算。特殊な権利のUIや自動加入は提供しない",
+      "npc": "固有NPCは物語内の同行者。戦闘パーティーへ自動追加しない",
+      "limits": []
+    },
+    "stateRegistry": [
+      {
+        "path": "stories.q117.values.partyAt",
+        "type": "enum",
+        "initial": "yard",
+        "values": [
+          "yard",
+          "gate",
+          "grave",
+          "transit"
+        ],
+        "meaning": "party の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q117.values.valAt",
+        "type": "enum",
+        "initial": "yard",
+        "values": [
+          "yard",
+          "gate",
+          "grave",
+          "transit"
+        ],
+        "meaning": "val の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q117.values.sonAt",
+        "type": "enum",
+        "initial": "gate",
+        "values": [
+          "yard",
+          "gate",
+          "grave",
+          "transit"
+        ],
+        "meaning": "son の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q117.values.keeperAt",
+        "type": "enum",
+        "initial": "grave",
+        "values": [
+          "yard",
+          "gate",
+          "grave",
+          "transit"
+        ],
+        "meaning": "keeper の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q117.values.coffinAt",
+        "type": "enum",
+        "initial": "val",
+        "values": [
+          "yard",
+          "gate",
+          "grave",
+          "transit",
+          "party",
+          "val",
+          "son",
+          "keeper",
+          "armour",
+          "weapon"
+        ],
+        "meaning": "coffin の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q117.values.armourAt",
+        "type": "enum",
+        "initial": "coffin",
+        "values": [
+          "yard",
+          "gate",
+          "grave",
+          "transit",
+          "party",
+          "val",
+          "son",
+          "keeper",
+          "coffin",
+          "weapon"
+        ],
+        "meaning": "armour の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q117.values.weaponAt",
+        "type": "enum",
+        "initial": "val",
+        "values": [
+          "yard",
+          "gate",
+          "grave",
+          "transit",
+          "party",
+          "val",
+          "son",
+          "keeper",
+          "coffin",
+          "armour"
+        ],
+        "meaning": "weapon の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q117.values.heard",
+        "type": "boolean",
+        "initial": false,
+        "meaning": "heard",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q117.values.opened",
+        "type": "boolean",
+        "initial": false,
+        "meaning": "opened",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q117.values.accepted",
+        "type": "boolean",
+        "initial": false,
+        "meaning": "accepted",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q117.values.resolution",
+        "type": "enum",
+        "initial": "open",
+        "values": [
+          "open",
+          "bury",
+          "return",
+          "oath"
+        ],
+        "meaning": "現場で確定した結末",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      }
+    ],
+    "graph": [
+      {
+        "id": "entry",
+        "text": "封をした棺から、車輪が跳ねるたびに金属の音がする。ヴァルが棺の脇の留め具を締め直した。",
+        "options": [
+          {
+            "id": "escort",
+            "text": "家の門まで護送する",
+            "to": "gate",
+            "action": "entry_escort"
+          }
+        ]
+      },
+      {
+        "id": "gate",
+        "text": "「家督は受け取るよ。でも親父はどこへ帰るんだ」。息子は道を空け、話すかどうかを父に任せた。",
+        "options": [
+          {
+            "id": "son",
+            "text": "息子の話を聞く",
+            "to": "son",
+            "action": "gate_son"
+          },
+          {
+            "id": "grave",
+            "text": "そのまま墓地へ",
+            "to": "grave",
+            "action": "gate_grave"
+          }
+        ]
+      },
+      {
+        "id": "son",
+        "text": "父が自分で封を解く。棺の中には、人の形に組んだ鎧だけがあった。",
+        "options": [
+          {
+            "id": "grave",
+            "text": "鎧を墓地まで運ぶ",
+            "to": "grave",
+            "action": "son_grave"
+          }
+        ]
+      },
+      {
+        "id": "grave",
+        "text": {
+          "when": {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q117.values.heard"
+            },
+            "right": true
+          },
+          "yes": "墓守は開いた棺をのぞき、父親が名を告げるのを待った。",
+          "no": "ヴァルが自分で棺を開き、墓守に鎧を見せた。「弔うのは称号だ」"
+        },
+        "options": [
+          {
+            "id": "bury",
+            "text": "本人の鎧を納める",
+            "to": "@bury",
+            "action": "grave_bury"
+          },
+          {
+            "id": "return",
+            "text": "鎧を家へ運び戻す",
+            "to": "home",
+            "action": "grave_return",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q117.values.heard"
+              },
+              "right": true
+            },
+            "visibleWhen": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q117.values.heard"
+              },
+              "right": true
+            }
+          },
+          {
+            "id": "oath",
+            "text": "武器だけを納めて誓う",
+            "to": "@oath",
+            "action": "grave_oath"
+          }
+        ]
+      },
+      {
+        "id": "home",
+        "text": "息子が棺の前で膝をついた。「預かるよ。親父の椅子も家にある」。父が鎧の留め具を外して息子へ渡す。",
+        "options": [
+          {
+            "id": "accept",
+            "text": "息子に鎧を渡す",
+            "to": "@return",
+            "action": "home_accept"
+          }
+        ]
+      }
+    ],
+    "standard": {
+      "id": "game-scenario-model",
+      "version": "1.1",
+      "source": "https://app.notion.com/p/v1-1-3dac3c1966b38069ab3bf87729e453c4",
+      "adapter": "adv-story-state/1",
+      "scope": "quest-episode"
+    },
+    "edition": {
+      "id": "e2",
+      "revision": 1,
+      "inherits": "e1"
+    },
+    "entryScript": "q117.field.visit",
+    "preserveAcceptedRoute": true,
+    "currentStoryScriptPrefix": "q117.field.",
+    "interruptionRoutes": [],
+    "interruptionEntries": []
+  },
+  "scripts": {
+    "q117.scene.entry": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q117.node",
+          "value": "entry"
+        },
+        {
+          "op": "say",
+          "text": "棺が金属の音を立て、ヴァルが留め具を直した。家の門で、息子が行く手に立つ。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "son",
+              "text": "息子の話を聞く",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "set",
+                  "target": "flags.quest.q117.son",
+                  "value": true
+                },
+                {
+                  "op": "jump",
+                  "script": "q117.scene.son"
+                }
+              ]
+            },
+            {
+              "id": "grave",
+              "text": "対面は断り、墓まで護送する",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q117.scene.grave"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q117.scene.son": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q117.node",
+          "value": "son"
+        },
+        {
+          "op": "say",
+          "text": "「家督は受け取る。でも、生きた父まで弔うのか」ヴァルは棺を開いた。入っているのは鎧だけだ。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "grave",
+              "text": "息子の意思を聞いて墓へ",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q117.scene.grave"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q117.scene.grave": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q117.node",
+          "value": "grave"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "flags.quest.q117.son"
+            },
+            "right": true
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "息子の言葉を聞いたヴァルは、退役と家族への別れを分けて考えている。"
+            }
+          ],
+          "else": [
+            {
+              "op": "say",
+              "text": "ヴァルは墓守へ鎧を見せ、称号だけを弔いたいと話した。息子とは話していない。"
+            }
+          ]
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "bury",
+              "text": "本人の希望どおり鎧を埋葬する",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q117.end.bury"
+                }
+              ]
+            },
+            {
+              "id": "return",
+              "text": "鎧を家へ返すよう提案する",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "flags.quest.q117.son"
+                    },
+                    "right": true
+                  }
+                ]
+              },
+              "requirement": "先に関係者との確認が必要",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q117.end.return"
+                }
+              ]
+            },
+            {
+              "id": "oath",
+              "text": "武器だけを納め、公に退役を誓う",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q117.end.oath"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q117.end.bury": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q117.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "鎧は地中へ収まった。墓守が名を尋ねると、ヴァルは称号を付けずに答えた。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q117",
+              "outcome": "bury"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q117.end.return": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q117.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "息子は鎧を預かった。父がまた着ることは求めず、平服のまま夕食へ招いた。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q117",
+              "outcome": "return"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q117.end.oath": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q117.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "武器を納めたヴァルは平服で門を出た。退役は決まり、家族との話は生きた本人に残った。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q117",
+              "outcome": "oath"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q117.visit": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q117.stage"
+            },
+            "right": "completed"
+          },
+          "then": [
+            {
+              "op": "switch",
+              "value": {
+                "ref": "quests.q117.outcome"
+              },
+              "cases": [
+                {
+                  "equals": "bury",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "鎧は地中へ収まった。墓守が名を尋ねると、ヴァルは称号を付けずに答えた。"
+                    }
+                  ]
+                },
+                {
+                  "equals": "return",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "息子は鎧を預かった。父がまた着ることは求めず、平服のまま夕食へ招いた。"
+                    }
+                  ]
+                },
+                {
+                  "equals": "oath",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "武器を納めたヴァルは平服で門を出た。退役は決まり、家族との話は生きた本人に残った。"
+                    }
+                  ]
+                }
+              ],
+              "default": []
+            }
+          ],
+          "else": [
+            {
+              "op": "switch",
+              "value": {
+                "ref": "flags.quest.q117.node"
+              },
+              "cases": [
+                {
+                  "equals": "entry",
+                  "commands": [
+                    {
+                      "op": "jump",
+                      "script": "q117.scene.entry"
+                    }
+                  ]
+                },
+                {
+                  "equals": "son",
+                  "commands": [
+                    {
+                      "op": "jump",
+                      "script": "q117.scene.son"
+                    }
+                  ]
+                },
+                {
+                  "equals": "grave",
+                  "commands": [
+                    {
+                      "op": "jump",
+                      "script": "q117.scene.grave"
+                    }
+                  ]
+                }
+              ],
+              "default": [
+                {
+                  "op": "jump",
+                  "script": "q117.scene.entry"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q117.field.entry": {
+      "storyQuest": "q117",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q117",
+          "scene": "entry"
+        },
+        {
+          "op": "narrate",
+          "text": "封をした棺から、車輪が跳ねるたびに金属の音がする。ヴァルが棺の脇の留め具を締め直した。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "escort",
+              "text": "家の門まで護送する",
+              "storyAction": {
+                "quest": "q117",
+                "action": "entry_escort"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q117",
+                  "action": "entry_escort"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q117.field.gate": {
+      "storyQuest": "q117",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q117",
+          "scene": "gate"
+        },
+        {
+          "op": "narrate",
+          "text": "「家督は受け取るよ。でも親父はどこへ帰るんだ」。息子は道を空け、話すかどうかを父に任せた。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "son",
+              "text": "息子の話を聞く",
+              "storyAction": {
+                "quest": "q117",
+                "action": "gate_son"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q117",
+                  "action": "gate_son"
+                },
+                {
+                  "op": "jump",
+                  "script": "q117.field.son"
+                }
+              ]
+            },
+            {
+              "id": "grave",
+              "text": "そのまま墓地へ",
+              "storyAction": {
+                "quest": "q117",
+                "action": "gate_grave"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q117",
+                  "action": "gate_grave"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q117.field.son": {
+      "storyQuest": "q117",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q117",
+          "scene": "son"
+        },
+        {
+          "op": "narrate",
+          "text": "父が自分で封を解く。棺の中には、人の形に組んだ鎧だけがあった。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "grave",
+              "text": "鎧を墓地まで運ぶ",
+              "storyAction": {
+                "quest": "q117",
+                "action": "son_grave"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q117",
+                  "action": "son_grave"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q117.field.grave": {
+      "storyQuest": "q117",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q117",
+          "scene": "grave"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q117.values.heard"
+            },
+            "right": true
+          },
+          "then": [
+            {
+              "op": "narrate",
+              "text": "墓守は開いた棺をのぞき、父親が名を告げるのを待った。"
+            }
+          ],
+          "else": [
+            {
+              "op": "narrate",
+              "text": "ヴァルが自分で棺を開き、墓守に鎧を見せた。「弔うのは称号だ」"
+            }
+          ]
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "bury",
+              "text": "本人の鎧を納める",
+              "storyAction": {
+                "quest": "q117",
+                "action": "grave_bury"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q117",
+                  "action": "grave_bury"
+                },
+                {
+                  "op": "jump",
+                  "script": "q117.field.end.bury"
+                }
+              ]
+            },
+            {
+              "id": "return",
+              "text": "鎧を家へ運び戻す",
+              "storyAction": {
+                "quest": "q117",
+                "action": "grave_return"
+              },
+              "condition": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q117.values.heard"
+                },
+                "right": true
+              },
+              "visibleWhen": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q117.values.heard"
+                },
+                "right": true
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q117",
+                  "action": "grave_return"
+                }
+              ]
+            },
+            {
+              "id": "oath",
+              "text": "武器だけを納めて誓う",
+              "storyAction": {
+                "quest": "q117",
+                "action": "grave_oath"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q117",
+                  "action": "grave_oath"
+                },
+                {
+                  "op": "jump",
+                  "script": "q117.field.end.oath"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q117.field.home": {
+      "storyQuest": "q117",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q117",
+          "scene": "home"
+        },
+        {
+          "op": "narrate",
+          "text": "息子が棺の前で膝をついた。「預かるよ。親父の椅子も家にある」。父が鎧の留め具を外して息子へ渡す。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "accept",
+              "text": "息子に鎧を渡す",
+              "storyAction": {
+                "quest": "q117",
+                "action": "home_accept"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q117",
+                  "action": "home_accept"
+                },
+                {
+                  "op": "jump",
+                  "script": "q117.field.end.return"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q117.field.end.bury": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q117.end.bury"
+        }
+      ]
+    },
+    "q117.field.end.return": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q117.end.return"
+        }
+      ]
+    },
+    "q117.field.end.oath": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q117.end.oath"
+        }
+      ]
+    },
+    "q117.field.visit": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "flags.legacyStoryRoutes.q117"
+            },
+            "right": true
+          },
+          "then": [
+            {
+              "op": "jump",
+              "script": "q117.visit"
+            }
+          ],
+          "else": [
+            {
+              "op": "if",
+              "condition": {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q117.stage"
+                },
+                "right": "completed"
+              },
+              "then": [
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "quests.q117.outcome"
+                  },
+                  "cases": [
+                    {
+                      "equals": "bury",
+                      "commands": [
+                        {
+                          "op": "narrate",
+                          "text": "鎧は地中へ収まった。墓守が名を尋ねると、ヴァルは称号を付けずに答えた。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "return",
+                      "commands": [
+                        {
+                          "op": "narrate",
+                          "text": "息子は鎧を預かった。父がまた着ることは求めず、平服のまま夕食へ招いた。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "oath",
+                      "commands": [
+                        {
+                          "op": "narrate",
+                          "text": "武器を納めたヴァルは平服で門を出た。退役は決まり、家族との話は生きた本人に残った。"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": []
+                }
+              ],
+              "else": [
+                {
+                  "op": "story.init",
+                  "quest": "q117"
+                },
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "stories.q117.scene"
+                  },
+                  "cases": [
+                    {
+                      "equals": "entry",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q117.field.entry"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "gate",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q117.field.gate"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "son",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q117.field.son"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "grave",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q117.field.grave"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "home",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q117.field.home"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": [
+                    {
+                      "op": "jump",
+                      "script": "q117.field.entry"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "story": {
+    "version": 1,
+    "modelVersion": "1.1",
+    "places": {
+      "yard": "護送馬車の庭",
+      "gate": "老騎士の家の門",
+      "grave": "家の墓地",
+      "transit": "移動中（現在地はワールド状態）"
+    },
+    "connections": [
+      [
+        "transit",
+        "yard"
+      ],
+      [
+        "transit",
+        "gate"
+      ],
+      [
+        "transit",
+        "grave"
+      ]
+    ],
+    "registry": {
+      "partyAt": {
+        "type": "enum",
+        "initial": "yard",
+        "values": [
+          "yard",
+          "gate",
+          "grave",
+          "transit"
+        ],
+        "meaning": "party の所在または保持者"
+      },
+      "valAt": {
+        "type": "enum",
+        "initial": "yard",
+        "values": [
+          "yard",
+          "gate",
+          "grave",
+          "transit"
+        ],
+        "meaning": "val の所在または保持者"
+      },
+      "sonAt": {
+        "type": "enum",
+        "initial": "gate",
+        "values": [
+          "yard",
+          "gate",
+          "grave",
+          "transit"
+        ],
+        "meaning": "son の所在または保持者"
+      },
+      "keeperAt": {
+        "type": "enum",
+        "initial": "grave",
+        "values": [
+          "yard",
+          "gate",
+          "grave",
+          "transit"
+        ],
+        "meaning": "keeper の所在または保持者"
+      },
+      "coffinAt": {
+        "type": "enum",
+        "initial": "val",
+        "values": [
+          "yard",
+          "gate",
+          "grave",
+          "transit",
+          "party",
+          "val",
+          "son",
+          "keeper",
+          "armour",
+          "weapon"
+        ],
+        "meaning": "coffin の所在または保持者"
+      },
+      "armourAt": {
+        "type": "enum",
+        "initial": "coffin",
+        "values": [
+          "yard",
+          "gate",
+          "grave",
+          "transit",
+          "party",
+          "val",
+          "son",
+          "keeper",
+          "coffin",
+          "weapon"
+        ],
+        "meaning": "armour の所在または保持者"
+      },
+      "weaponAt": {
+        "type": "enum",
+        "initial": "val",
+        "values": [
+          "yard",
+          "gate",
+          "grave",
+          "transit",
+          "party",
+          "val",
+          "son",
+          "keeper",
+          "coffin",
+          "armour"
+        ],
+        "meaning": "weapon の所在または保持者"
+      },
+      "heard": {
+        "type": "boolean",
+        "initial": false,
+        "meaning": "heard"
+      },
+      "opened": {
+        "type": "boolean",
+        "initial": false,
+        "meaning": "opened"
+      },
+      "accepted": {
+        "type": "boolean",
+        "initial": false,
+        "meaning": "accepted"
+      },
+      "resolution": {
+        "type": "enum",
+        "initial": "open",
+        "values": [
+          "open",
+          "bury",
+          "return",
+          "oath"
+        ],
+        "meaning": "現場で確定した結末"
+      }
+    },
+    "entities": {
+      "party": {
+        "holder": "partyAt",
+        "kind": "group"
+      },
+      "val": {
+        "holder": "valAt",
+        "kind": "person",
+        "character": "e2_q117_val"
+      },
+      "son": {
+        "holder": "sonAt",
+        "kind": "person",
+        "character": "e2_q117_son"
+      },
+      "keeper": {
+        "holder": "keeperAt",
+        "kind": "person",
+        "character": "e2_q117_keeper"
+      },
+      "coffin": {
+        "holder": "coffinAt",
+        "kind": "item"
+      },
+      "armour": {
+        "holder": "armourAt",
+        "kind": "item"
+      },
+      "weapon": {
+        "holder": "weaponAt",
+        "kind": "item"
+      }
+    },
+    "propositions": {},
+    "initialKnowledge": {},
+    "invariants": [],
+    "scenes": {
+      "entry": {
+        "title": "護送馬車の庭",
+        "place": "yard",
+        "cast": [
+          {
+            "entity": "val",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q117.values.valAt"
+              },
+              "right": "yard"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "gate": {
+        "title": "老騎士の家の門",
+        "place": "gate",
+        "cast": [
+          {
+            "entity": "val",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q117.values.valAt"
+              },
+              "right": "gate"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "son",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q117.values.sonAt"
+              },
+              "right": "gate"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      },
+      "son": {
+        "title": "老騎士の家の門",
+        "place": "gate",
+        "cast": [
+          {
+            "entity": "val",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q117.values.valAt"
+              },
+              "right": "gate"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "son",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q117.values.sonAt"
+              },
+              "right": "gate"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      },
+      "grave": {
+        "title": "家の墓地",
+        "place": "grave",
+        "cast": [
+          {
+            "entity": "val",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q117.values.valAt"
+              },
+              "right": "grave"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "keeper",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q117.values.keeperAt"
+              },
+              "right": "grave"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      },
+      "home": {
+        "title": "老騎士の家の門",
+        "place": "gate",
+        "cast": [
+          {
+            "entity": "val",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q117.values.valAt"
+              },
+              "right": "gate"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "son",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q117.values.sonAt"
+              },
+              "right": "gate"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      }
+    },
+    "actions": {
+      "entry_escort": {
+        "from": [
+          "entry"
+        ],
+        "to": "gate",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "val"
+            ],
+            "path": [
+              "transit",
+              "gate"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "gate",
+          "companions": [
+            "val"
+          ]
+        },
+        "depart": []
+      },
+      "gate_son": {
+        "from": [
+          "gate"
+        ],
+        "to": "son",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "heard",
+            "value": true
+          },
+          {
+            "op": "set",
+            "key": "opened",
+            "value": true
+          }
+        ],
+        "once": true
+      },
+      "gate_grave": {
+        "from": [
+          "gate"
+        ],
+        "to": "grave",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "val"
+            ],
+            "path": [
+              "transit",
+              "grave"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          },
+          {
+            "op": "set",
+            "key": "opened",
+            "value": true
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "grave",
+          "companions": [
+            "val"
+          ]
+        },
+        "depart": []
+      },
+      "son_grave": {
+        "from": [
+          "son"
+        ],
+        "to": "grave",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "val"
+            ],
+            "path": [
+              "transit",
+              "grave"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "grave",
+          "companions": [
+            "val"
+          ]
+        },
+        "depart": [
+          {
+            "op": "set",
+            "key": "opened",
+            "value": true
+          }
+        ]
+      },
+      "grave_bury": {
+        "from": [
+          "grave"
+        ],
+        "ending": "bury",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "opened",
+            "value": true
+          },
+          {
+            "op": "transfer",
+            "entity": "armour",
+            "from": "coffin",
+            "to": "grave"
+          },
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "bury"
+          }
+        ],
+        "once": true
+      },
+      "grave_return": {
+        "from": [
+          "grave"
+        ],
+        "to": "home",
+        "requires": {
+          "op": "eq",
+          "left": {
+            "ref": "stories.q117.values.heard"
+          },
+          "right": true
+        },
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "val"
+            ],
+            "path": [
+              "transit",
+              "gate"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "gate",
+          "companions": [
+            "val"
+          ]
+        },
+        "depart": [
+          {
+            "op": "set",
+            "key": "opened",
+            "value": true
+          }
+        ]
+      },
+      "grave_oath": {
+        "from": [
+          "grave"
+        ],
+        "ending": "oath",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "opened",
+            "value": true
+          },
+          {
+            "op": "transfer",
+            "entity": "weapon",
+            "from": "val",
+            "to": "grave"
+          },
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "oath"
+          }
+        ],
+        "once": true
+      },
+      "home_accept": {
+        "from": [
+          "home"
+        ],
+        "ending": "return",
+        "requires": true,
+        "effects": [
+          {
+            "op": "transfer",
+            "entity": "armour",
+            "from": "coffin",
+            "to": "son"
+          },
+          {
+            "op": "set",
+            "key": "accepted",
+            "value": true
+          },
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "return"
+          }
+        ],
+        "once": true
+      }
+    },
+    "endings": {
+      "bury": {
+        "op": "and",
+        "args": [
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q117.values.armourAt"
+            },
+            "right": "grave"
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q117.values.resolution"
+            },
+            "right": "bury"
+          }
+        ]
+      },
+      "return": {
+        "op": "and",
+        "args": [
+          {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q117.values.accepted"
+                },
+                "right": true
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q117.values.armourAt"
+                },
+                "right": "son"
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q117.values.resolution"
+            },
+            "right": "return"
+          }
+        ]
+      },
+      "oath": {
+        "op": "and",
+        "args": [
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q117.values.weaponAt"
+            },
+            "right": "grave"
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q117.values.resolution"
+            },
+            "right": "oath"
+          }
+        ]
+      }
+    },
+    "worldPlaces": {
+      "yard": {
+        "kind": "town",
+        "location": "e2_q117_yard"
+      },
+      "gate": {
+        "kind": "town",
+        "location": "e2_q117_gate"
+      },
+      "grave": {
+        "kind": "town",
+        "location": "e2_q117_grave"
+      }
+    },
+    "revision": 1
+  }
+}

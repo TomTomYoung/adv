@@ -1,0 +1,2168 @@
+{
+  "schemaVersion": 1,
+  "id": "q193",
+  "number": 193,
+  "title": "祈りの届かない場所",
+  "client": "谷の若者ルネ",
+  "brief": "祈りの効かない谷から、病人が治療を受ける道を作ってください。",
+  "region": 10,
+  "type": "scene_graph",
+  "recommendedLevel": 10,
+  "requires": null,
+  "unlockHint": "祈りの届かない谷の谷の境界へ向かう。",
+  "events": [
+    {
+      "id": "q193_scene",
+      "title": "祈りの届かない場所：谷の若者ルネ",
+      "points": [
+        {
+          "map": "region_10_f1",
+          "x": 5,
+          "y": 1,
+          "dungeon": "region_10"
+        },
+        {
+          "map": "prayerless_valley_f1",
+          "x": 9,
+          "y": 7,
+          "dungeon": "prayerless_valley"
+        }
+      ],
+      "kind": "decision",
+      "trigger": "interact",
+      "safe": true,
+      "script": "q193.visit",
+      "role": "decision",
+      "visibleWhen": {
+        "op": "and",
+        "args": [
+          {
+            "op": "or",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q193.stage"
+                },
+                "right": "active"
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q193.stage"
+                },
+                "right": "completed"
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "flags.legacyStoryRoutes.q193"
+            },
+            "right": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "prayerless_valley",
+      "title": "境界の内側の祈り",
+      "dungeon": "prayerless_valley",
+      "points": [
+        {
+          "map": "prayerless_valley_f1",
+          "x": 4,
+          "y": 1,
+          "dungeon": "prayerless_valley"
+        },
+        {
+          "map": "prayerless_valley_f1",
+          "x": 5,
+          "y": 1,
+          "dungeon": "prayerless_valley"
+        }
+      ],
+      "trigger": "action",
+      "script": "dungeon.scene.prayerless_valley.v1",
+      "condition": {
+        "op": "in",
+        "left": {
+          "ref": "quests.q193.stage"
+        },
+        "right": [
+          "active",
+          "completed"
+        ]
+      },
+      "requirement": "関連する依頼を受けると調査できる。",
+      "note": {
+        "text": "谷の境界内で、指定された祈り・術の使用と効果が止まる区域を確認した。セイとの相談では、治療場所に加え、病人の意思と移動の負担を確かめる。",
+        "when": {
+          "op": "eq",
+          "left": {
+            "ref": "flags.dungeonNotes.prayerless_valley"
+          },
+          "right": true
+        }
+      }
+    }
+  ],
+  "locations": [
+    {
+      "map": "region_10_f1",
+      "x": 5,
+      "y": 1,
+      "object": "q193_scene",
+      "role": "decision"
+    },
+    {
+      "map": "prayerless_valley_f1",
+      "x": 9,
+      "y": 7,
+      "object": "q193_scene",
+      "role": "decision"
+    }
+  ],
+  "outcomes": {
+    "migrate": {
+      "label": "希望者の移住",
+      "text": "出る人を送り、残る人の安全も尊重した。ルネは帰省の日を長老と決めてから境を越えた。",
+      "gold": 165,
+      "xp": 105,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q193.values.resolution"
+        },
+        "right": "migrate"
+      }
+    },
+    "clinic": {
+      "label": "境界の治療小屋",
+      "text": "往復できる治療小屋が開いた。谷の安全は残り、光の戻った護符を預ける小箱が入口に置かれた。",
+      "gold": 165,
+      "xp": 105,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q193.values.resolution"
+        },
+        "right": "clinic"
+      }
+    },
+    "local": {
+      "label": "谷でできる看護",
+      "text": "祈りが効いたことにはせず、食事と介助を助けた。外の治療を望む声は未解決のまま引き継いだ。",
+      "gold": 165,
+      "xp": 105,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q193.values.resolution"
+        },
+        "right": "local"
+      }
+    }
+  },
+  "model": {
+    "source": "authoring/editions/e2/field-routes/regions.mjs",
+    "sourceDraft": "https://app.notion.com/p/3d7c3c1966b381e293decc4199c9ed94",
+    "revision": "scenario-edition-e2-q193-r1",
+    "world": {
+      "truth": "護符は消えるのでなく、谷の境界を越えるとまた灯る。効かないことが信仰の否定ではなく、地域固有の遮断だと示す。セイは救いたい思いと、自分の力が必要とされる場所へ連れ出したい願いを区別できていない。",
+      "fixedPast": "巡礼師セイは、祈祷が使えない谷から住民を移住させようとする。谷の人々は、呪いと神罰も届かない安全を選んで住んでいる。外で治療を受けたい若者と、追われてここへ来た老人で希望が割れる。"
+    },
+    "agents": [
+      {
+        "id": "cast",
+        "name": "谷の若者ルネ",
+        "beliefsAndGoals": "巡礼師セイは、祈祷が使えない谷から住民を移住させようとする。谷の人々は、呪いと神罰も届かない安全を選んで住んでいる。外で治療を受けたい若者と、追われてここへ来た老人で希望が割れる。"
+      },
+      {
+        "id": "party",
+        "name": "冒険者の隊",
+        "goal": "祈りの効かない谷から、病人が治療を受ける道を作ってください。"
+      }
+    ],
+    "conflict": {
+      "design": "谷へ入る→住民の個別相談→全体移住を求める／境界外の治療拠点／現地の生活支援。拠点は物資と往復の護衛が条件だ。希望しない者を自動同行にしない。護衛戦から退けば谷へ戻り、再調整できる。"
+    },
+    "narrative": {
+      "viewpoint": "冒険者の観察と当事者の発言",
+      "units": [
+        {
+          "id": "entry",
+          "script": "q193.field.entry",
+          "assertion": {
+            "title": "谷の境界",
+            "place": "entry",
+            "cast": [
+              {
+                "entity": "entryResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q193.values.entryResidentAt"
+                  },
+                  "right": "entry"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "consent_migrate_site",
+          "script": "q193.field.consent_migrate_site",
+          "assertion": {
+            "title": "移住先の受付",
+            "place": "home",
+            "cast": [],
+            "requires": true
+          }
+        },
+        {
+          "id": "consent_clinic_site",
+          "script": "q193.field.consent_clinic_site",
+          "assertion": {
+            "title": "巡回診療の山道",
+            "place": "clinic",
+            "cast": [],
+            "requires": true
+          }
+        },
+        {
+          "id": "consent",
+          "script": "q193.field.consent",
+          "assertion": {
+            "title": "谷の集会所",
+            "place": "consent",
+            "cast": [
+              {
+                "entity": "consentResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q193.values.consentResidentAt"
+                  },
+                  "right": "consent"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "consent_clinic_site_perform_escape_return",
+          "script": "q193.field.consent_clinic_site_perform_escape_return",
+          "assertion": {
+            "title": "巡回診療の山道",
+            "place": "clinic",
+            "cast": [],
+            "requires": true
+          }
+        },
+        {
+          "id": "consent_clinic_site_perform_loss_return",
+          "script": "q193.field.consent_clinic_site_perform_loss_return",
+          "assertion": {
+            "title": "巡回診療の山道",
+            "place": "clinic",
+            "cast": [],
+            "requires": true
+          }
+        }
+      ]
+    },
+    "audience": {
+      "initialHypothesis": "祈りの効かない谷から、病人が治療を受ける道を作ってください。"
+    },
+    "reveal": {
+      "newInformation": "護符は消えるのでなく、谷の境界を越えるとまた灯る。効かないことが信仰の否定ではなく、地域固有の遮断だと示す。セイは救いたい思いと、自分の力が必要とされる場所へ連れ出したい願いを区別できていない。",
+      "retroactiveTargets": [
+        "source.request",
+        "source.disclosure"
+      ],
+      "policy": "各経路で提示した本文だけを後続の選択の根拠とする"
+    },
+    "beats": [
+      {
+        "id": "entry",
+        "script": "q193.field.entry",
+        "assertion": {
+          "title": "谷の境界",
+          "place": "entry",
+          "cast": [
+            {
+              "entity": "entryResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q193.values.entryResidentAt"
+                },
+                "right": "entry"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "consent_migrate_site",
+        "script": "q193.field.consent_migrate_site",
+        "assertion": {
+          "title": "移住先の受付",
+          "place": "home",
+          "cast": [],
+          "requires": true
+        }
+      },
+      {
+        "id": "consent_clinic_site",
+        "script": "q193.field.consent_clinic_site",
+        "assertion": {
+          "title": "巡回診療の山道",
+          "place": "clinic",
+          "cast": [],
+          "requires": true
+        }
+      },
+      {
+        "id": "consent",
+        "script": "q193.field.consent",
+        "assertion": {
+          "title": "谷の集会所",
+          "place": "consent",
+          "cast": [
+            {
+              "entity": "consentResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q193.values.consentResidentAt"
+                },
+                "right": "consent"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "consent_clinic_site_perform_escape_return",
+        "script": "q193.field.consent_clinic_site_perform_escape_return",
+        "assertion": {
+          "title": "巡回診療の山道",
+          "place": "clinic",
+          "cast": [],
+          "requires": true
+        }
+      },
+      {
+        "id": "consent_clinic_site_perform_loss_return",
+        "script": "q193.field.consent_clinic_site_perform_loss_return",
+        "assertion": {
+          "title": "巡回診療の山道",
+          "place": "clinic",
+          "cast": [],
+          "requires": true
+        }
+      }
+    ],
+    "adaptation": {
+      "setting": "各地域の地下居住区・周辺集落への出張。場面内の移動は文章で表現",
+      "reward": "原稿の修理券・紹介等の報酬は、この版ではギルドの定額金・経験値へ換算。特殊な権利のUIや自動加入は提供しない",
+      "npc": "固有NPCは物語内の同行者。戦闘パーティーへ自動追加しない",
+      "limits": "祈り・呪いの遮断は本依頼の谷の場面設定。既存マップ全体の魔法使用制限は変更しない。"
+    },
+    "stateRegistry": [
+      {
+        "path": "stories.q193.values.partyAt",
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "consent",
+          "clinic",
+          "home",
+          "transit"
+        ],
+        "meaning": "party の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q193.values.entryResidentAt",
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "consent",
+          "clinic",
+          "home",
+          "transit"
+        ],
+        "meaning": "entryResident の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q193.values.consentResidentAt",
+        "type": "enum",
+        "initial": "consent",
+        "values": [
+          "entry",
+          "consent",
+          "clinic",
+          "home",
+          "transit"
+        ],
+        "meaning": "consentResident の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q193.values.resolution",
+        "type": "enum",
+        "initial": "open",
+        "values": [
+          "open",
+          "migrate",
+          "clinic",
+          "local"
+        ],
+        "meaning": "現場で確定した結末",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      }
+    ],
+    "graph": [
+      {
+        "id": "entry",
+        "text": "この谷では祈りも呪いも届かない。追われて逃げ込んだ年長者には、それが安全だった。境界の外へ出た護符だけが淡く光る。",
+        "options": [
+          {
+            "id": "listen",
+            "text": "出たい人と残りたい人を別々に聞く",
+            "to": "consent",
+            "action": "entry_listen",
+            "when": true
+          },
+          {
+            "id": "local",
+            "text": "移住は決めず、谷内の看護を手伝う",
+            "to": "@local",
+            "action": "entry_local",
+            "when": true
+          }
+        ]
+      },
+      {
+        "id": "consent_migrate_site",
+        "text": "希望者を受け入れる人が待つ。",
+        "options": [
+          {
+            "id": "perform",
+            "text": "希望者だけの移住を支える",
+            "to": "@migrate",
+            "action": "consent_migrate_site_perform",
+            "when": true
+          },
+          {
+            "id": "back",
+            "text": "谷の集会所へ戻る",
+            "to": "consent",
+            "action": "consent_migrate_site_back"
+          }
+        ]
+      },
+      {
+        "id": "consent_clinic_site",
+        "text": "薬と食料を携えて谷へ戻る道。",
+        "options": [
+          {
+            "id": "perform",
+            "text": "糧食一つを携え、治療小屋への護衛をする",
+            "to": "@clinic",
+            "action": "consent_clinic_site_perform",
+            "combat": true,
+            "when": true
+          },
+          {
+            "id": "back",
+            "text": "谷の集会所へ戻る",
+            "to": "consent",
+            "action": "consent_clinic_site_back"
+          }
+        ]
+      },
+      {
+        "id": "consent",
+        "text": "ルネと希望者は治療を望み、長老は残る。全員を移す同意はない。境界外の小屋なら、往復を望む人が使える。",
+        "options": [
+          {
+            "id": "migrate",
+            "text": "移住先の受付へ",
+            "to": "consent_migrate_site",
+            "action": "consent_migrate",
+            "when": true
+          },
+          {
+            "id": "clinic",
+            "text": "巡回診療の山道へ",
+            "to": "consent_clinic_site",
+            "action": "consent_clinic",
+            "when": true
+          },
+          {
+            "id": "local",
+            "text": "今は谷内の看護を手伝う",
+            "to": "@local",
+            "action": "consent_local",
+            "when": true
+          }
+        ]
+      },
+      {
+        "id": "consent_clinic_site_perform_escape_return",
+        "text": "作戦を切り上げた。次の相談先は谷の集会所だ。",
+        "options": [
+          {
+            "id": "return",
+            "text": "谷の集会所へ",
+            "to": "consent",
+            "action": "consent_clinic_site_perform_escape_return_return"
+          }
+        ]
+      },
+      {
+        "id": "consent_clinic_site_perform_loss_return",
+        "text": "作戦を切り上げた。次の相談先は谷の集会所だ。",
+        "options": [
+          {
+            "id": "return",
+            "text": "谷の集会所へ",
+            "to": "consent",
+            "action": "consent_clinic_site_perform_loss_return_return"
+          }
+        ]
+      }
+    ],
+    "standard": {
+      "id": "game-scenario-model",
+      "version": "1.1",
+      "source": "https://app.notion.com/p/v1-1-3dac3c1966b38069ab3bf87729e453c4",
+      "adapter": "adv-story-state/1",
+      "scope": "quest-episode"
+    },
+    "edition": {
+      "id": "e2",
+      "revision": 1,
+      "inherits": "e1"
+    },
+    "entryScript": "q193.field.visit",
+    "preserveAcceptedRoute": true,
+    "currentStoryScriptPrefix": "q193.field.",
+    "interruptionEntries": [
+      "q193.visit",
+      "q193.field.visit"
+    ],
+    "interruptionRoutes": [
+      {
+        "from": "q193.scene.consent",
+        "action": "clinic",
+        "option": "clinic_supplies",
+        "shortage": "q193.scene.consent.clinic.shortage",
+        "resume": "q193.scene.consent.clinic.resume",
+        "cost": {
+          "ration": 1
+        }
+      },
+      {
+        "from": "q193.field.consent_clinic_site",
+        "action": "perform",
+        "option": "perform_supplies",
+        "shortage": "q193.field.consent_clinic_site.perform.shortage",
+        "resume": "q193.field.consent_clinic_site.perform.resume",
+        "cost": {
+          "ration": 1
+        }
+      }
+    ]
+  },
+  "scripts": {
+    "q193.scene.entry": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q193.node",
+          "value": "entry"
+        },
+        {
+          "op": "say",
+          "text": "この谷では祈りも呪いも届かない。追われて逃げ込んだ年長者には、それが安全だった。境界の外へ出た護符だけが淡く光る。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "listen",
+              "text": "出たい人と残りたい人を別々に聞く",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q193.scene.consent"
+                }
+              ]
+            },
+            {
+              "id": "local",
+              "text": "移住は決めず、谷内の看護を手伝う",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q193.end.local"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q193.scene.consent": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q193.node",
+          "value": "consent"
+        },
+        {
+          "op": "say",
+          "text": "ルネと希望者は治療を望み、長老は残る。全員を移す同意はない。境界外の小屋なら、往復を望む人が使える。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "migrate",
+              "text": "希望者だけの移住を支える",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q193.end.migrate"
+                }
+              ]
+            },
+            {
+              "id": "clinic",
+              "text": "糧食一つを携え、治療小屋への護衛をする",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "has_item",
+                    "item": "ration",
+                    "count": 1
+                  }
+                ]
+              },
+              "requirement": "野営糧食 1消費・戦闘。勝利時に行為を確定",
+              "commands": [
+                {
+                  "op": "battle.start",
+                  "encounter": "guard_10",
+                  "on_win": [
+                    {
+                      "op": "item.take",
+                      "item": "ration",
+                      "count": 1
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q193.end.clinic"
+                    }
+                  ],
+                  "on_escape": [
+                    {
+                      "op": "say",
+                      "text": "退路へ戻った。作戦は確定していない。"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q193.scene.consent"
+                    }
+                  ],
+                  "on_lose": [
+                    {
+                      "op": "say",
+                      "text": "地上の救助班が隊を回収した。依頼の場を訪ねれば相談を再開できる。"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q193.scene.consent"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "local",
+              "text": "今は谷内の看護を手伝う",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q193.end.local"
+                }
+              ]
+            },
+            {
+              "id": "clinic_supplies",
+              "text": "野営糧食1個を用意しに戻る",
+              "condition": {
+                "op": "not",
+                "arg": {
+                  "op": "has_item",
+                  "item": "ration",
+                  "count": 1
+                }
+              },
+              "visibleWhen": {
+                "op": "not",
+                "arg": {
+                  "op": "has_item",
+                  "item": "ration",
+                  "count": 1
+                }
+              },
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q193.scene.consent.clinic.shortage"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q193.end.migrate": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q193.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "出る人を送り、残る人の安全も尊重した。ルネは帰省の日を長老と決めてから境を越えた。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q193",
+              "outcome": "migrate"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q193.end.clinic": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q193.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "往復できる治療小屋が開いた。谷の安全は残り、光の戻った護符を預ける小箱が入口に置かれた。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q193",
+              "outcome": "clinic"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q193.end.local": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q193.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "祈りが効いたことにはせず、食事と介助を助けた。外の治療を望む声は未解決のまま引き継いだ。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q193",
+              "outcome": "local"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q193.visit": {
+      "commands": [
+        {
+          "op": "switch",
+          "value": {
+            "ref": "flags.questResume.q193"
+          },
+          "cases": [
+            {
+              "equals": "q193.scene.consent.clinic.resume",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q193.scene.consent.clinic.resume"
+                }
+              ]
+            }
+          ],
+          "default": [
+            {
+              "op": "if",
+              "condition": {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q193.stage"
+                },
+                "right": "completed"
+              },
+              "then": [
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "quests.q193.outcome"
+                  },
+                  "cases": [
+                    {
+                      "equals": "migrate",
+                      "commands": [
+                        {
+                          "op": "say",
+                          "text": "出る人を送り、残る人の安全も尊重した。ルネは帰省の日を長老と決めてから境を越えた。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "clinic",
+                      "commands": [
+                        {
+                          "op": "say",
+                          "text": "往復できる治療小屋が開いた。谷の安全は残り、光の戻った護符を預ける小箱が入口に置かれた。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "local",
+                      "commands": [
+                        {
+                          "op": "say",
+                          "text": "祈りが効いたことにはせず、食事と介助を助けた。外の治療を望む声は未解決のまま引き継いだ。"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": []
+                }
+              ],
+              "else": [
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "flags.quest.q193.node"
+                  },
+                  "cases": [
+                    {
+                      "equals": "entry",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q193.scene.entry"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "consent",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q193.scene.consent"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": [
+                    {
+                      "op": "jump",
+                      "script": "q193.scene.entry"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "dungeon.scene.prayerless_valley.v1": {
+      "dungeonScene": "prayerless_valley",
+      "commands": [
+        {
+          "op": "narrate",
+          "text": "境界石の内と外で、祈りの届き方を確かめる。治療へ向かう道を作るなら、どこで術を使えるかを確かめておく必要がある。"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "op": "gte",
+            "left": {
+              "ref": "location.x"
+            },
+            "right": 5
+          },
+          "then": [
+            {
+              "op": "narrate",
+              "text": "境界の内側にいる。回復の祈りと指定された術は使用できず、この区域が遮る祈りや呪いの効果も停止する。病人をどちら側へ運ぶかは、本人の意思と移動の負担を確かめて相談する。"
+            },
+            {
+              "op": "choice",
+              "options": [
+                {
+                  "id": "record",
+                  "text": "確認した事実を依頼の手帳へ記す",
+                  "condition": {
+                    "op": "ne",
+                    "left": {
+                      "ref": "flags.dungeonNotes.prayerless_valley"
+                    },
+                    "right": true
+                  },
+                  "commands": [
+                    {
+                      "op": "set",
+                      "target": "flags.dungeonNotes.prayerless_valley",
+                      "value": true
+                    },
+                    {
+                      "op": "narrate",
+                      "text": "現地の観察を手帳に記した。"
+                    }
+                  ]
+                },
+                {
+                  "id": "leave",
+                  "text": "探索へ戻る",
+                  "commands": []
+                }
+              ]
+            }
+          ],
+          "else": [
+            {
+              "op": "narrate",
+              "text": "今は境界の外側にいる。境界石を越えた区画で、術の制限がどう変わるかを調べられる。"
+            }
+          ]
+        }
+      ]
+    },
+    "q193.scene.consent.clinic.shortage": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q193",
+          "value": "q193.scene.consent.clinic.resume"
+        },
+        {
+          "op": "say",
+          "text": "野営糧食1個が足りない。この作業はまだ行っていない。必要な品と費用をそろえてから、ここで続けよう。"
+        }
+      ]
+    },
+    "q193.scene.consent.clinic.resume": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q193",
+          "value": null
+        },
+        {
+          "op": "say",
+          "text": "野営糧食1個を使う作業の続きだ。準備を確かめよう。"
+        },
+        {
+          "op": "jump",
+          "script": "q193.scene.consent"
+        }
+      ]
+    },
+    "q193.field.entry": {
+      "storyQuest": "q193",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q193",
+          "scene": "entry"
+        },
+        {
+          "op": "narrate",
+          "text": "この谷では祈りも呪いも届かない。追われて逃げ込んだ年長者には、それが安全だった。境界の外へ出た護符だけが淡く光る。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "listen",
+              "text": "出たい人と残りたい人を別々に聞く",
+              "storyAction": {
+                "quest": "q193",
+                "action": "entry_listen"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q193",
+                  "action": "entry_listen"
+                }
+              ]
+            },
+            {
+              "id": "local",
+              "text": "移住は決めず、谷内の看護を手伝う",
+              "storyAction": {
+                "quest": "q193",
+                "action": "entry_local"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q193",
+                  "action": "entry_local"
+                },
+                {
+                  "op": "jump",
+                  "script": "q193.field.end.local"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q193.field.consent_migrate_site": {
+      "storyQuest": "q193",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q193",
+          "scene": "consent_migrate_site"
+        },
+        {
+          "op": "narrate",
+          "text": "希望者を受け入れる人が待つ。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "perform",
+              "text": "希望者だけの移住を支える",
+              "storyAction": {
+                "quest": "q193",
+                "action": "consent_migrate_site_perform"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q193",
+                  "action": "consent_migrate_site_perform"
+                },
+                {
+                  "op": "jump",
+                  "script": "q193.field.end.migrate"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "谷の集会所へ戻る",
+              "storyAction": {
+                "quest": "q193",
+                "action": "consent_migrate_site_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q193",
+                  "action": "consent_migrate_site_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q193.field.consent_clinic_site": {
+      "storyQuest": "q193",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q193",
+          "scene": "consent_clinic_site"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "flags.fieldRescue.q193"
+            },
+            "right": "consent_clinic_site_perform_loss"
+          },
+          "then": [
+            {
+              "op": "story.action",
+              "quest": "q193",
+              "action": "consent_clinic_site_perform_loss"
+            },
+            {
+              "op": "set",
+              "target": "flags.fieldRescue.q193",
+              "value": null
+            },
+            {
+              "op": "jump",
+              "script": "q193.field.consent_clinic_site_perform_loss_return"
+            }
+          ],
+          "else": []
+        },
+        {
+          "op": "narrate",
+          "text": "薬と食料を携えて谷へ戻る道。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "perform",
+              "text": "糧食一つを携え、治療小屋への護衛をする",
+              "storyAction": {
+                "quest": "q193",
+                "action": "consent_clinic_site_perform"
+              },
+              "condition": true,
+              "requirement": "野営糧食1個を使う。 戦闘に勝つと次の場面へ進む。",
+              "commands": [
+                {
+                  "op": "battle.start",
+                  "encounter": "guard_10",
+                  "on_win": [
+                    {
+                      "op": "story.action",
+                      "quest": "q193",
+                      "action": "consent_clinic_site_perform"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q193.field.end.clinic"
+                    }
+                  ],
+                  "on_escape": [
+                    {
+                      "op": "story.action",
+                      "quest": "q193",
+                      "action": "consent_clinic_site_perform_escape"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q193.field.consent_clinic_site_perform_escape_return"
+                    }
+                  ],
+                  "on_lose": [
+                    {
+                      "op": "set",
+                      "target": "flags.fieldRescue.q193",
+                      "value": "consent_clinic_site_perform_loss"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "谷の集会所へ戻る",
+              "storyAction": {
+                "quest": "q193",
+                "action": "consent_clinic_site_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q193",
+                  "action": "consent_clinic_site_back"
+                }
+              ]
+            },
+            {
+              "id": "perform_supplies",
+              "text": "野営糧食1個を用意しに戻る",
+              "condition": {
+                "op": "and",
+                "args": [
+                  true,
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "has_item",
+                      "item": "ration",
+                      "count": 1
+                    }
+                  }
+                ]
+              },
+              "visibleWhen": {
+                "op": "and",
+                "args": [
+                  true,
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "has_item",
+                      "item": "ration",
+                      "count": 1
+                    }
+                  }
+                ]
+              },
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q193.field.consent_clinic_site.perform.shortage"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q193.field.consent": {
+      "storyQuest": "q193",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q193",
+          "scene": "consent"
+        },
+        {
+          "op": "narrate",
+          "text": "ルネと希望者は治療を望み、長老は残る。全員を移す同意はない。境界外の小屋なら、往復を望む人が使える。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "migrate",
+              "text": "移住先の受付へ",
+              "storyAction": {
+                "quest": "q193",
+                "action": "consent_migrate"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q193",
+                  "action": "consent_migrate"
+                }
+              ]
+            },
+            {
+              "id": "clinic",
+              "text": "巡回診療の山道へ",
+              "storyAction": {
+                "quest": "q193",
+                "action": "consent_clinic"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q193",
+                  "action": "consent_clinic"
+                }
+              ]
+            },
+            {
+              "id": "local",
+              "text": "今は谷内の看護を手伝う",
+              "storyAction": {
+                "quest": "q193",
+                "action": "consent_local"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q193",
+                  "action": "consent_local"
+                },
+                {
+                  "op": "jump",
+                  "script": "q193.field.end.local"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q193.field.consent_clinic_site_perform_escape_return": {
+      "storyQuest": "q193",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q193",
+          "scene": "consent_clinic_site_perform_escape_return"
+        },
+        {
+          "op": "narrate",
+          "text": "作戦を切り上げた。次の相談先は谷の集会所だ。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "return",
+              "text": "谷の集会所へ",
+              "storyAction": {
+                "quest": "q193",
+                "action": "consent_clinic_site_perform_escape_return_return"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q193",
+                  "action": "consent_clinic_site_perform_escape_return_return"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q193.field.consent_clinic_site_perform_loss_return": {
+      "storyQuest": "q193",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q193",
+          "scene": "consent_clinic_site_perform_loss_return"
+        },
+        {
+          "op": "narrate",
+          "text": "作戦を切り上げた。次の相談先は谷の集会所だ。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "return",
+              "text": "谷の集会所へ",
+              "storyAction": {
+                "quest": "q193",
+                "action": "consent_clinic_site_perform_loss_return_return"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q193",
+                  "action": "consent_clinic_site_perform_loss_return_return"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q193.field.end.migrate": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q193.end.migrate"
+        }
+      ]
+    },
+    "q193.field.end.clinic": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q193.end.clinic"
+        }
+      ]
+    },
+    "q193.field.end.local": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q193.end.local"
+        }
+      ]
+    },
+    "q193.field.visit": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "flags.legacyStoryRoutes.q193"
+            },
+            "right": true
+          },
+          "then": [
+            {
+              "op": "jump",
+              "script": "q193.visit"
+            }
+          ],
+          "else": [
+            {
+              "op": "switch",
+              "value": {
+                "ref": "flags.questResume.q193"
+              },
+              "cases": [
+                {
+                  "equals": "q193.field.consent_clinic_site.perform.resume",
+                  "commands": [
+                    {
+                      "op": "jump",
+                      "script": "q193.field.consent_clinic_site.perform.resume"
+                    }
+                  ]
+                }
+              ],
+              "default": [
+                {
+                  "op": "if",
+                  "condition": {
+                    "op": "eq",
+                    "left": {
+                      "ref": "quests.q193.stage"
+                    },
+                    "right": "completed"
+                  },
+                  "then": [
+                    {
+                      "op": "switch",
+                      "value": {
+                        "ref": "quests.q193.outcome"
+                      },
+                      "cases": [
+                        {
+                          "equals": "migrate",
+                          "commands": [
+                            {
+                              "op": "narrate",
+                              "text": "出る人を送り、残る人の安全も尊重した。ルネは帰省の日を長老と決めてから境を越えた。"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "clinic",
+                          "commands": [
+                            {
+                              "op": "narrate",
+                              "text": "往復できる治療小屋が開いた。谷の安全は残り、光の戻った護符を預ける小箱が入口に置かれた。"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "local",
+                          "commands": [
+                            {
+                              "op": "narrate",
+                              "text": "祈りが効いたことにはせず、食事と介助を助けた。外の治療を望む声は未解決のまま引き継いだ。"
+                            }
+                          ]
+                        }
+                      ],
+                      "default": []
+                    }
+                  ],
+                  "else": [
+                    {
+                      "op": "story.init",
+                      "quest": "q193"
+                    },
+                    {
+                      "op": "switch",
+                      "value": {
+                        "ref": "stories.q193.scene"
+                      },
+                      "cases": [
+                        {
+                          "equals": "entry",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q193.field.entry"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "consent_migrate_site",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q193.field.consent_migrate_site"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "consent_clinic_site",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q193.field.consent_clinic_site"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "consent",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q193.field.consent"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "consent_clinic_site_perform_escape_return",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q193.field.consent_clinic_site_perform_escape_return"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "consent_clinic_site_perform_loss_return",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q193.field.consent_clinic_site_perform_loss_return"
+                            }
+                          ]
+                        }
+                      ],
+                      "default": [
+                        {
+                          "op": "jump",
+                          "script": "q193.field.entry"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q193.field.consent_clinic_site.perform.shortage": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q193",
+          "value": "q193.field.consent_clinic_site.perform.resume"
+        },
+        {
+          "op": "say",
+          "text": "野営糧食1個が足りない。この作業はまだ行っていない。必要な品と費用をそろえてから、ここで続けよう。"
+        }
+      ]
+    },
+    "q193.field.consent_clinic_site.perform.resume": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q193",
+          "value": null
+        },
+        {
+          "op": "say",
+          "text": "野営糧食1個を使う作業の続きだ。準備を確かめよう。"
+        },
+        {
+          "op": "jump",
+          "script": "q193.field.consent_clinic_site"
+        }
+      ]
+    }
+  },
+  "story": {
+    "version": 1,
+    "modelVersion": "1.1",
+    "places": {
+      "entry": "谷の境界",
+      "consent": "谷の集会所",
+      "clinic": "巡回診療の山道",
+      "home": "移住先の受付",
+      "transit": "移動中（現在地はワールド状態）"
+    },
+    "connections": [
+      [
+        "transit",
+        "entry"
+      ],
+      [
+        "transit",
+        "consent"
+      ],
+      [
+        "transit",
+        "clinic"
+      ],
+      [
+        "transit",
+        "home"
+      ]
+    ],
+    "registry": {
+      "partyAt": {
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "consent",
+          "clinic",
+          "home",
+          "transit"
+        ],
+        "meaning": "party の所在または保持者"
+      },
+      "entryResidentAt": {
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "consent",
+          "clinic",
+          "home",
+          "transit"
+        ],
+        "meaning": "entryResident の所在または保持者"
+      },
+      "consentResidentAt": {
+        "type": "enum",
+        "initial": "consent",
+        "values": [
+          "entry",
+          "consent",
+          "clinic",
+          "home",
+          "transit"
+        ],
+        "meaning": "consentResident の所在または保持者"
+      },
+      "resolution": {
+        "type": "enum",
+        "initial": "open",
+        "values": [
+          "open",
+          "migrate",
+          "clinic",
+          "local"
+        ],
+        "meaning": "現場で確定した結末"
+      }
+    },
+    "entities": {
+      "party": {
+        "holder": "partyAt",
+        "kind": "group"
+      },
+      "entryResident": {
+        "holder": "entryResidentAt",
+        "kind": "person",
+        "character": "e2_q193_entryResident"
+      },
+      "consentResident": {
+        "holder": "consentResidentAt",
+        "kind": "person",
+        "character": "e2_q193_consentResident"
+      }
+    },
+    "propositions": {},
+    "initialKnowledge": {},
+    "invariants": [],
+    "scenes": {
+      "entry": {
+        "title": "谷の境界",
+        "place": "entry",
+        "cast": [
+          {
+            "entity": "entryResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q193.values.entryResidentAt"
+              },
+              "right": "entry"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "consent_migrate_site": {
+        "title": "移住先の受付",
+        "place": "home",
+        "cast": [],
+        "requires": true
+      },
+      "consent_clinic_site": {
+        "title": "巡回診療の山道",
+        "place": "clinic",
+        "cast": [],
+        "requires": true
+      },
+      "consent": {
+        "title": "谷の集会所",
+        "place": "consent",
+        "cast": [
+          {
+            "entity": "consentResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q193.values.consentResidentAt"
+              },
+              "right": "consent"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "consent_clinic_site_perform_escape_return": {
+        "title": "巡回診療の山道",
+        "place": "clinic",
+        "cast": [],
+        "requires": true
+      },
+      "consent_clinic_site_perform_loss_return": {
+        "title": "巡回診療の山道",
+        "place": "clinic",
+        "cast": [],
+        "requires": true
+      }
+    },
+    "actions": {
+      "entry_listen": {
+        "from": [
+          "entry"
+        ],
+        "to": "consent",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "consent"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "consent",
+          "companions": []
+        },
+        "depart": []
+      },
+      "entry_local": {
+        "from": [
+          "entry"
+        ],
+        "ending": "local",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "local"
+          }
+        ],
+        "once": false
+      },
+      "consent_migrate_site_perform": {
+        "from": [
+          "consent_migrate_site"
+        ],
+        "ending": "migrate",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "migrate"
+          }
+        ],
+        "once": false
+      },
+      "consent_migrate_site_back": {
+        "from": [
+          "consent_migrate_site"
+        ],
+        "to": "consent",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "consent"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "consent",
+          "companions": []
+        },
+        "depart": []
+      },
+      "consent_clinic_site_perform": {
+        "from": [
+          "consent_clinic_site"
+        ],
+        "ending": "clinic",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "clinic"
+          }
+        ],
+        "cost": {
+          "ration": 1
+        },
+        "once": false,
+        "escapeAction": "consent_clinic_site_perform_escape",
+        "lossAction": "consent_clinic_site_perform_loss"
+      },
+      "consent_clinic_site_back": {
+        "from": [
+          "consent_clinic_site"
+        ],
+        "to": "consent",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "consent"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "consent",
+          "companions": []
+        },
+        "depart": []
+      },
+      "consent_migrate": {
+        "from": [
+          "consent"
+        ],
+        "to": "consent_migrate_site",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "home"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "home",
+          "companions": []
+        },
+        "depart": []
+      },
+      "consent_clinic": {
+        "from": [
+          "consent"
+        ],
+        "to": "consent_clinic_site",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "clinic"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "clinic",
+          "companions": []
+        },
+        "depart": []
+      },
+      "consent_local": {
+        "from": [
+          "consent"
+        ],
+        "ending": "local",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "local"
+          }
+        ],
+        "once": false
+      },
+      "consent_clinic_site_perform_escape_return_return": {
+        "from": [
+          "consent_clinic_site_perform_escape_return"
+        ],
+        "to": "consent",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "consent"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "consent",
+          "companions": []
+        },
+        "depart": []
+      },
+      "consent_clinic_site_perform_escape": {
+        "from": [
+          "consent_clinic_site"
+        ],
+        "to": "consent_clinic_site_perform_escape_return",
+        "requires": true,
+        "once": false,
+        "effects": []
+      },
+      "consent_clinic_site_perform_loss_return_return": {
+        "from": [
+          "consent_clinic_site_perform_loss_return"
+        ],
+        "to": "consent",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "consent"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "consent",
+          "companions": []
+        },
+        "depart": []
+      },
+      "consent_clinic_site_perform_loss": {
+        "from": [
+          "consent_clinic_site"
+        ],
+        "to": "consent_clinic_site_perform_loss_return",
+        "requires": true,
+        "once": false,
+        "effects": []
+      }
+    },
+    "endings": {
+      "migrate": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q193.values.resolution"
+        },
+        "right": "migrate"
+      },
+      "clinic": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q193.values.resolution"
+        },
+        "right": "clinic"
+      },
+      "local": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q193.values.resolution"
+        },
+        "right": "local"
+      }
+    },
+    "worldPlaces": {
+      "entry": {
+        "kind": "town",
+        "location": "e2_q193_entry"
+      },
+      "consent": {
+        "kind": "town",
+        "location": "e2_q193_consent"
+      },
+      "clinic": {
+        "kind": "town",
+        "location": "e2_q193_clinic"
+      },
+      "home": {
+        "kind": "town",
+        "location": "e2_q193_home"
+      }
+    },
+    "revision": 1
+  }
+}

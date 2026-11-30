@@ -1,0 +1,2886 @@
+{
+  "schemaVersion": 1,
+  "id": "q198",
+  "number": 198,
+  "title": "旅の終わりの道標",
+  "client": "道標職人ユノ",
+  "brief": "旅の終わりに立てる道標へ、どの道を示すか決めてください。",
+  "region": 10,
+  "type": "authored_progression",
+  "recommendedLevel": 10,
+  "requires": null,
+  "unlockHint": "三つ辻の道標の三つ辻の作業場へ向かう。",
+  "events": [
+    {
+      "id": "q198_scene",
+      "title": "旅の終わりの道標：道標職人ユノ",
+      "points": [
+        {
+          "map": "region_10_f2",
+          "x": 5,
+          "y": 1,
+          "dungeon": "region_10"
+        }
+      ],
+      "kind": "decision",
+      "trigger": "interact",
+      "safe": true,
+      "script": "q198.flow.visit",
+      "role": "decision",
+      "visibleWhen": {
+        "op": "and",
+        "args": [
+          {
+            "op": "or",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q198.stage"
+                },
+                "right": "active"
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q198.stage"
+                },
+                "right": "completed"
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "flags.legacyStoryRoutes.q198"
+            },
+            "right": true
+          }
+        ]
+      },
+      "dungeon": "region_10"
+    }
+  ],
+  "locations": [
+    {
+      "map": "region_10_f2",
+      "x": 5,
+      "y": 1,
+      "object": "q198_scene",
+      "role": "decision"
+    }
+  ],
+  "outcomes": {
+    "many": {
+      "label": "選べる道標",
+      "text": "行先だけでなく用途と時間、危険が並んだ。旅人は自分の荷を見てから、違う矢印の方へ歩き出した。",
+      "gold": 165,
+      "xp": 105,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q198.values.resolution"
+        },
+        "right": "many"
+      }
+    },
+    "short": {
+      "label": "急ぐ人の道",
+      "text": "短い道と足場の注意を刻んだ。荷車に向くとは書かず、ユノは別の道標を作る余地を残した。",
+      "gold": 165,
+      "xp": 105,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q198.values.resolution"
+        },
+        "right": "short"
+      }
+    },
+    "safe": {
+      "label": "遠回りの道",
+      "text": "水場と広い迂回路を刻んだ。時間がかかることも添え、急ぐ旅人にはその負担が見えるようにした。",
+      "gold": 165,
+      "xp": 105,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q198.values.resolution"
+        },
+        "right": "safe"
+      }
+    },
+    "draft": {
+      "label": "確かめるための仮標",
+      "text": "推測を通行保証にせず、仮標に聞取り先を書いた。完成を急がないことも職人の仕事になった。",
+      "gold": 165,
+      "xp": 105,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q198.values.resolution"
+        },
+        "right": "draft"
+      }
+    }
+  },
+  "model": {
+    "source": "authoring/editions/e2/field-routes/regions.mjs",
+    "sourceDraft": "https://app.notion.com/p/3d7c3c1966b381e293decc4199c9ed94",
+    "revision": "scenario-edition-e2-q198-r1",
+    "world": {
+      "truth": "過去に主人公が開いた道は、利用者に応じて価値が違う。救った橋も、荷車には狭い場合がある。景色を順に見せ、同じ山の姿が行き先によって変わることを、地図の表現の問題へ重ねる。",
+      "fixedPast": "帰郷する地図師が、三つの分かれ道へ最後の道標を立てる仕事を頼む。町、鉱山、避難集落はそれぞれ自分の道を太く描いてほしい。最短路、商売の道、安全な道が一致せず、地図師は中立なら一本の正解を示せると信じている。"
+    },
+    "agents": [
+      {
+        "id": "cast",
+        "name": "道標職人ユノ",
+        "beliefsAndGoals": "帰郷する地図師が、三つの分かれ道へ最後の道標を立てる仕事を頼む。町、鉱山、避難集落はそれぞれ自分の道を太く描いてほしい。最短路、商売の道、安全な道が一致せず、地図師は中立なら一本の正解を示せると信じている。"
+      },
+      {
+        "id": "party",
+        "name": "冒険者の隊",
+        "goal": "旅の終わりに立てる道標へ、どの道を示すか決めてください。"
+      }
+    ],
+    "conflict": {
+      "request": "旅の終わりに立てる道標へ、どの道を示すか決めてください。",
+      "progression": "峠と井戸道を実際に歩きながら利用者の事情を聞き、確認した道だけを刻む。"
+    },
+    "narrative": {
+      "viewpoint": "冒険者の観察と当事者の発言",
+      "units": [
+        {
+          "id": "entry",
+          "script": "q198.field.entry",
+          "assertion": {
+            "title": "三つ辻の作業場",
+            "place": "entry",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q198.values.guide0At"
+                  },
+                  "right": "entry"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "ridge",
+          "script": "q198.field.ridge",
+          "assertion": {
+            "title": "商人の峠道",
+            "place": "ridge",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q198.values.guide0At"
+                  },
+                  "right": "ridge"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "ridgeResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q198.values.ridgeResidentAt"
+                  },
+                  "right": "ridge"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "well",
+          "script": "q198.field.well",
+          "assertion": {
+            "title": "巡礼者の井戸道",
+            "place": "well",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q198.values.guide0At"
+                  },
+                  "right": "well"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "wellResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q198.values.wellResidentAt"
+                  },
+                  "right": "well"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "carve",
+          "script": "q198.field.carve",
+          "assertion": {
+            "title": "道標職人の彫台",
+            "place": "carve",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q198.values.guide0At"
+                  },
+                  "right": "carve"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        }
+      ]
+    },
+    "audience": {
+      "initialHypothesis": "旅の終わりに立てる道標へ、どの道を示すか決めてください。"
+    },
+    "reveal": {
+      "newInformation": "過去に主人公が開いた道は、利用者に応じて価値が違う。救った橋も、荷車には狭い場合がある。景色を順に見せ、同じ山の姿が行き先によって変わることを、地図の表現の問題へ重ねる。",
+      "retroactiveTargets": [],
+      "policy": "各経路で提示した本文だけを後続の選択の根拠とする",
+      "gate": null,
+      "window": "個別の場面・行為・当事者の応答に沿って開示する",
+      "earlyDiscovery": "原稿の各選択で定義。二地点の回収は要求しない",
+      "missedProof": "その場で得た情報と選んだ行為が、次の場面を決める"
+    },
+    "beats": [
+      {
+        "id": "entry",
+        "script": "q198.field.entry",
+        "assertion": {
+          "title": "三つ辻の作業場",
+          "place": "entry",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q198.values.guide0At"
+                },
+                "right": "entry"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "ridge",
+        "script": "q198.field.ridge",
+        "assertion": {
+          "title": "商人の峠道",
+          "place": "ridge",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q198.values.guide0At"
+                },
+                "right": "ridge"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "ridgeResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q198.values.ridgeResidentAt"
+                },
+                "right": "ridge"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "well",
+        "script": "q198.field.well",
+        "assertion": {
+          "title": "巡礼者の井戸道",
+          "place": "well",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q198.values.guide0At"
+                },
+                "right": "well"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "wellResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q198.values.wellResidentAt"
+                },
+                "right": "well"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "carve",
+        "script": "q198.field.carve",
+        "assertion": {
+          "title": "道標職人の彫台",
+          "place": "carve",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q198.values.guide0At"
+                },
+                "right": "carve"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      }
+    ],
+    "adaptation": {
+      "setting": "各地域の地下居住区・周辺集落への出張。場面内の移動は文章で表現",
+      "reward": "原稿の修理券・紹介等の報酬は、この版ではギルドの定額金・経験値へ換算。特殊な権利のUIや自動加入は提供しない",
+      "npc": "固有NPCは物語内の同行者。戦闘パーティーへ自動追加しない",
+      "limits": []
+    },
+    "stateRegistry": [
+      {
+        "path": "stories.q198.values.partyAt",
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "ridge",
+          "well",
+          "carve",
+          "transit"
+        ],
+        "meaning": "party の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q198.values.ridgeResidentAt",
+        "type": "enum",
+        "initial": "ridge",
+        "values": [
+          "entry",
+          "ridge",
+          "well",
+          "carve",
+          "transit"
+        ],
+        "meaning": "ridgeResident の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q198.values.wellResidentAt",
+        "type": "enum",
+        "initial": "well",
+        "values": [
+          "entry",
+          "ridge",
+          "well",
+          "carve",
+          "transit"
+        ],
+        "meaning": "wellResident の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q198.values.guide0At",
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "ridge",
+          "well",
+          "carve",
+          "transit"
+        ],
+        "meaning": "guide0 の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q198.values.fast",
+        "type": "boolean",
+        "initial": false,
+        "meaning": "fast",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q198.values.safe",
+        "type": "boolean",
+        "initial": false,
+        "meaning": "safe",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q198.values.resolution",
+        "type": "enum",
+        "initial": "open",
+        "values": [
+          "open",
+          "many",
+          "short",
+          "safe",
+          "draft"
+        ],
+        "meaning": "現場で確定した結末",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      }
+    ],
+    "graph": [
+      {
+        "id": "entry",
+        "text": "商人は短い道、避難民は広い道、巡礼者は水場を求める。ユノはまだ矢印を彫っていない。",
+        "options": [
+          {
+            "id": "ridge",
+            "text": "商人と峠の短い道を歩く",
+            "to": "ridge",
+            "action": "entry_ridge",
+            "when": true
+          },
+          {
+            "id": "well",
+            "text": "避難民と巡礼者の井戸道を歩く",
+            "to": "well",
+            "action": "entry_well",
+            "when": true
+          },
+          {
+            "id": "draft",
+            "text": "確認前の仮標に聞取り先だけ書く",
+            "to": "@draft",
+            "action": "entry_draft",
+            "when": true
+          }
+        ]
+      },
+      {
+        "id": "ridge",
+        "text": "商人は速く渡るが、狭い足場で荷車を止めた。徒歩の所要時間と、荷車には不向きな箇所を測った。",
+        "options": [
+          {
+            "id": "record",
+            "text": "峠道の注意と時間を記録して職人へ戻る",
+            "to": "carve",
+            "action": "ridge_record",
+            "when": true
+          },
+          {
+            "id": "water",
+            "text": "先に井戸道も歩いてから戻る",
+            "to": "well",
+            "action": "ridge_water",
+            "when": true
+          }
+        ]
+      },
+      {
+        "id": "well",
+        "text": "井戸で水が汲め、子供と荷車も並んで歩ける。巡礼者の休憩を含む時間は峠より長い。",
+        "options": [
+          {
+            "id": "record",
+            "text": "水場・広さ・時間を記録して職人へ戻る",
+            "to": "carve",
+            "action": "well_record",
+            "when": true
+          },
+          {
+            "id": "ridge",
+            "text": "先に峠道も歩いてから戻る",
+            "to": "ridge",
+            "action": "well_ridge",
+            "when": true
+          }
+        ]
+      },
+      {
+        "id": "carve",
+        "text": "ユノは確認済みの道だけを板へ置いた。両方を刻むなら、速さと荷の違いも並べる。",
+        "options": [
+          {
+            "id": "many",
+            "text": "二本の用途・時間・危険を並べる",
+            "to": "@many",
+            "action": "carve_many",
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q198.values.fast"
+                  },
+                  "right": true
+                },
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q198.values.safe"
+                  },
+                  "right": true
+                }
+              ]
+            }
+          },
+          {
+            "id": "short",
+            "text": "確認した峠道と足場の注意を刻む",
+            "to": "@short",
+            "action": "carve_short",
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q198.values.fast"
+                  },
+                  "right": true
+                }
+              ]
+            }
+          },
+          {
+            "id": "safe",
+            "text": "確認した井戸道と所要時間を刻む",
+            "to": "@safe",
+            "action": "carve_safe",
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q198.values.safe"
+                  },
+                  "right": true
+                }
+              ]
+            }
+          },
+          {
+            "id": "other",
+            "text": "もう一方の道も確かめに出る",
+            "to": "entry",
+            "action": "carve_other",
+            "when": true
+          },
+          {
+            "id": "draft",
+            "text": "確定をやめ、仮標を置く",
+            "to": "@draft",
+            "action": "carve_draft",
+            "when": true
+          }
+        ]
+      }
+    ],
+    "progression": "峠と井戸道を実際に歩きながら利用者の事情を聞き、確認した道だけを刻む。",
+    "flowVersion": 2,
+    "entryScript": "q198.field.visit",
+    "choiceContract": {
+      "progression": "峠と井戸道を実際に歩きながら利用者の事情を聞き、確認した道だけを刻む。",
+      "resources": "明記した資材・金のみ消費。戦闘付き作業は勝利まで消費しない",
+      "residue": "完了後の結末・各場面で得た合意と行為を保持"
+    },
+    "standard": {
+      "id": "game-scenario-model",
+      "version": "1.1",
+      "source": "https://app.notion.com/p/v1-1-3dac3c1966b38069ab3bf87729e453c4",
+      "adapter": "adv-story-state/1",
+      "scope": "quest-episode"
+    },
+    "edition": {
+      "id": "e2",
+      "revision": 1,
+      "inherits": "e1"
+    },
+    "preserveAcceptedRoute": true,
+    "currentStoryScriptPrefix": "q198.field.",
+    "interruptionRoutes": [],
+    "interruptionEntries": []
+  },
+  "scripts": {
+    "q198.scene.entry": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q198.node",
+          "value": "entry"
+        },
+        {
+          "op": "say",
+          "text": "商人は最短路を、避難民は安全な遠回りを、巡礼者は井戸を通る道を求めている。一つの「正しい道」では用事が違う。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "trade",
+              "text": "商人の荷と所要時間を聞く",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "flags.quest.q198.trade"
+                      },
+                      "right": true
+                    }
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "set",
+                  "target": "flags.quest.q198.trade",
+                  "value": true
+                },
+                {
+                  "op": "jump",
+                  "script": "q198.scene.entry"
+                }
+              ]
+            },
+            {
+              "id": "refuge",
+              "text": "避難民の歩幅と危険を聞く",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "flags.quest.q198.refuge"
+                      },
+                      "right": true
+                    }
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "set",
+                  "target": "flags.quest.q198.refuge",
+                  "value": true
+                },
+                {
+                  "op": "jump",
+                  "script": "q198.scene.entry"
+                }
+              ]
+            },
+            {
+              "id": "pilgrim",
+              "text": "巡礼者の水場を聞く",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "flags.quest.q198.pilgrim"
+                      },
+                      "right": true
+                    }
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "set",
+                  "target": "flags.quest.q198.pilgrim",
+                  "value": true
+                },
+                {
+                  "op": "jump",
+                  "script": "q198.scene.entry"
+                }
+              ]
+            },
+            {
+              "id": "fast",
+              "text": "短い峠道を実際に歩いて確認する",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "flags.quest.q198.fast"
+                      },
+                      "right": true
+                    }
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "set",
+                  "target": "flags.quest.q198.fast",
+                  "value": true
+                },
+                {
+                  "op": "say",
+                  "text": "短いが足場が狭い。荷車と幼い子には別の道が要ると書き留めた。"
+                },
+                {
+                  "op": "jump",
+                  "script": "q198.scene.entry"
+                }
+              ]
+            },
+            {
+              "id": "safe",
+              "text": "井戸を経る迂回路を歩いて確認する",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "flags.quest.q198.safe"
+                      },
+                      "right": true
+                    }
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "set",
+                  "target": "flags.quest.q198.safe",
+                  "value": true
+                },
+                {
+                  "op": "say",
+                  "text": "井戸と広い道を確認した。遠回りの所要時間も測り、最短とは書かなかった。"
+                },
+                {
+                  "op": "jump",
+                  "script": "q198.scene.entry"
+                }
+              ]
+            },
+            {
+              "id": "many",
+              "text": "確認した用途・時間・危険を並べて刻む",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "flags.quest.q198.trade"
+                    },
+                    "right": true
+                  },
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "flags.quest.q198.refuge"
+                    },
+                    "right": true
+                  },
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "flags.quest.q198.pilgrim"
+                    },
+                    "right": true
+                  },
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "flags.quest.q198.fast"
+                    },
+                    "right": true
+                  },
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "flags.quest.q198.safe"
+                    },
+                    "right": true
+                  }
+                ]
+              },
+              "requirement": "先に関係者との確認が必要",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q198.end.many"
+                }
+              ]
+            },
+            {
+              "id": "short",
+              "text": "確認済みの最短路だけを刻む",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "flags.quest.q198.fast"
+                    },
+                    "right": true
+                  }
+                ]
+              },
+              "requirement": "先に関係者との確認が必要",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q198.end.short"
+                }
+              ]
+            },
+            {
+              "id": "safeonly",
+              "text": "確認済みの安全な迂回路を刻む",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "flags.quest.q198.safe"
+                    },
+                    "right": true
+                  }
+                ]
+              },
+              "requirement": "先に関係者との確認が必要",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q198.end.safe"
+                }
+              ]
+            },
+            {
+              "id": "draft",
+              "text": "未確認の道を断定せず、聞取り用の仮標を置く",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q198.end.draft"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q198.end.many": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q198.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "行先だけでなく用途と時間、危険が並んだ。旅人は自分の荷を見てから、違う矢印の方へ歩き出した。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q198",
+              "outcome": "many"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q198.end.short": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q198.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "短い道と足場の注意を刻んだ。荷車に向くとは書かず、ユノは別の道標を作る余地を残した。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q198",
+              "outcome": "short"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q198.end.safe": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q198.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "水場と広い迂回路を刻んだ。時間がかかることも添え、急ぐ旅人にはその負担が見えるようにした。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q198",
+              "outcome": "safe"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q198.end.draft": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q198.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "推測を通行保証にせず、仮標に聞取り先を書いた。完成を急がないことも職人の仕事になった。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q198",
+              "outcome": "draft"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q198.visit": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q198.stage"
+            },
+            "right": "completed"
+          },
+          "then": [
+            {
+              "op": "switch",
+              "value": {
+                "ref": "quests.q198.outcome"
+              },
+              "cases": [
+                {
+                  "equals": "many",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "行先だけでなく用途と時間、危険が並んだ。旅人は自分の荷を見てから、違う矢印の方へ歩き出した。"
+                    }
+                  ]
+                },
+                {
+                  "equals": "short",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "短い道と足場の注意を刻んだ。荷車に向くとは書かず、ユノは別の道標を作る余地を残した。"
+                    }
+                  ]
+                },
+                {
+                  "equals": "safe",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "水場と広い迂回路を刻んだ。時間がかかることも添え、急ぐ旅人にはその負担が見えるようにした。"
+                    }
+                  ]
+                },
+                {
+                  "equals": "draft",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "推測を通行保証にせず、仮標に聞取り先を書いた。完成を急がないことも職人の仕事になった。"
+                    }
+                  ]
+                }
+              ],
+              "default": []
+            }
+          ],
+          "else": [
+            {
+              "op": "switch",
+              "value": {
+                "ref": "flags.quest.q198.node"
+              },
+              "cases": [
+                {
+                  "equals": "entry",
+                  "commands": [
+                    {
+                      "op": "jump",
+                      "script": "q198.scene.entry"
+                    }
+                  ]
+                }
+              ],
+              "default": [
+                {
+                  "op": "jump",
+                  "script": "q198.scene.entry"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q198.flow.entry": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.flow.q198.node",
+          "value": "entry"
+        },
+        {
+          "op": "say",
+          "text": "商人は短い道、避難民は広い道、巡礼者は水場を求める。ユノはまだ矢印を彫っていない。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "ridge",
+              "text": "商人と峠の短い道を歩く",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q198.flow.ridge"
+                }
+              ]
+            },
+            {
+              "id": "well",
+              "text": "避難民と巡礼者の井戸道を歩く",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q198.flow.well"
+                }
+              ]
+            },
+            {
+              "id": "draft",
+              "text": "確認前の仮標に聞取り先だけ書く",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q198.flow.end.draft"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q198.flow.ridge": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.flow.q198.node",
+          "value": "ridge"
+        },
+        {
+          "op": "say",
+          "text": "商人は速く渡るが、狭い足場で荷車を止めた。徒歩の所要時間と、荷車には不向きな箇所を測った。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "record",
+              "text": "峠道の注意と時間を記録して職人へ戻る",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "set",
+                  "target": "flags.flow.q198.fast",
+                  "value": true
+                },
+                {
+                  "op": "jump",
+                  "script": "q198.flow.carve"
+                }
+              ]
+            },
+            {
+              "id": "water",
+              "text": "先に井戸道も歩いてから戻る",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "set",
+                  "target": "flags.flow.q198.fast",
+                  "value": true
+                },
+                {
+                  "op": "jump",
+                  "script": "q198.flow.well"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q198.flow.well": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.flow.q198.node",
+          "value": "well"
+        },
+        {
+          "op": "say",
+          "text": "井戸で水が汲め、子供と荷車も並んで歩ける。巡礼者の休憩を含む時間は峠より長い。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "record",
+              "text": "水場・広さ・時間を記録して職人へ戻る",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "set",
+                  "target": "flags.flow.q198.safe",
+                  "value": true
+                },
+                {
+                  "op": "jump",
+                  "script": "q198.flow.carve"
+                }
+              ]
+            },
+            {
+              "id": "ridge",
+              "text": "先に峠道も歩いてから戻る",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "set",
+                  "target": "flags.flow.q198.safe",
+                  "value": true
+                },
+                {
+                  "op": "jump",
+                  "script": "q198.flow.ridge"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q198.flow.carve": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.flow.q198.node",
+          "value": "carve"
+        },
+        {
+          "op": "say",
+          "text": "ユノは確認済みの道だけを板へ置いた。両方を刻むなら、速さと荷の違いも並べる。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "many",
+              "text": "二本の用途・時間・危険を並べる",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "flags.flow.q198.fast"
+                    },
+                    "right": true
+                  },
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "flags.flow.q198.safe"
+                    },
+                    "right": true
+                  }
+                ]
+              },
+              "requirement": "先に「峠道の注意と時間を記録して職人へ戻る」・先に「水場・広さ・時間を記録して職人へ戻る」",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q198.flow.end.many"
+                }
+              ]
+            },
+            {
+              "id": "short",
+              "text": "確認した峠道と足場の注意を刻む",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "flags.flow.q198.fast"
+                    },
+                    "right": true
+                  }
+                ]
+              },
+              "requirement": "先に「峠道の注意と時間を記録して職人へ戻る」",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q198.flow.end.short"
+                }
+              ]
+            },
+            {
+              "id": "safe",
+              "text": "確認した井戸道と所要時間を刻む",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "flags.flow.q198.safe"
+                    },
+                    "right": true
+                  }
+                ]
+              },
+              "requirement": "先に「水場・広さ・時間を記録して職人へ戻る」",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q198.flow.end.safe"
+                }
+              ]
+            },
+            {
+              "id": "other",
+              "text": "もう一方の道も確かめに出る",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q198.flow.entry"
+                }
+              ]
+            },
+            {
+              "id": "draft",
+              "text": "確定をやめ、仮標を置く",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q198.flow.end.draft"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q198.flow.end.many": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q198.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "行先だけでなく用途と時間、危険が並んだ。旅人は自分の荷を見てから、違う矢印の方へ歩き出した。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q198",
+              "outcome": "many"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q198.flow.end.short": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q198.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "短い道と足場の注意を刻んだ。荷車に向くとは書かず、ユノは別の道標を作る余地を残した。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q198",
+              "outcome": "short"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q198.flow.end.safe": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q198.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "水場と広い迂回路を刻んだ。時間がかかることも添え、急ぐ旅人にはその負担が見えるようにした。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q198",
+              "outcome": "safe"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q198.flow.end.draft": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q198.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "推測を通行保証にせず、仮標に聞取り先を書いた。完成を急がないことも職人の仕事になった。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q198",
+              "outcome": "draft"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q198.flow.visit": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q198.stage"
+            },
+            "right": "completed"
+          },
+          "then": [
+            {
+              "op": "switch",
+              "value": {
+                "ref": "quests.q198.outcome"
+              },
+              "cases": [
+                {
+                  "equals": "many",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "行先だけでなく用途と時間、危険が並んだ。旅人は自分の荷を見てから、違う矢印の方へ歩き出した。"
+                    }
+                  ]
+                },
+                {
+                  "equals": "short",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "短い道と足場の注意を刻んだ。荷車に向くとは書かず、ユノは別の道標を作る余地を残した。"
+                    }
+                  ]
+                },
+                {
+                  "equals": "safe",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "水場と広い迂回路を刻んだ。時間がかかることも添え、急ぐ旅人にはその負担が見えるようにした。"
+                    }
+                  ]
+                },
+                {
+                  "equals": "draft",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "推測を通行保証にせず、仮標に聞取り先を書いた。完成を急がないことも職人の仕事になった。"
+                    }
+                  ]
+                }
+              ],
+              "default": []
+            }
+          ],
+          "else": [
+            {
+              "op": "if",
+              "condition": {
+                "op": "eq",
+                "left": {
+                  "ref": "flags.legacyQuestRoutes.q198"
+                },
+                "right": true
+              },
+              "then": [
+                {
+                  "op": "jump",
+                  "script": "q198.visit"
+                }
+              ],
+              "else": [
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "flags.flow.q198.node"
+                  },
+                  "cases": [
+                    {
+                      "equals": "entry",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q198.flow.entry"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "ridge",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q198.flow.ridge"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "well",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q198.flow.well"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "carve",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q198.flow.carve"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": [
+                    {
+                      "op": "jump",
+                      "script": "q198.flow.entry"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q198.field.entry": {
+      "storyQuest": "q198",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q198",
+          "scene": "entry"
+        },
+        {
+          "op": "narrate",
+          "text": "商人は短い道、避難民は広い道、巡礼者は水場を求める。ユノはまだ矢印を彫っていない。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "ridge",
+              "text": "商人と峠の短い道を歩く",
+              "storyAction": {
+                "quest": "q198",
+                "action": "entry_ridge"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q198",
+                  "action": "entry_ridge"
+                }
+              ]
+            },
+            {
+              "id": "well",
+              "text": "避難民と巡礼者の井戸道を歩く",
+              "storyAction": {
+                "quest": "q198",
+                "action": "entry_well"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q198",
+                  "action": "entry_well"
+                }
+              ]
+            },
+            {
+              "id": "draft",
+              "text": "確認前の仮標に聞取り先だけ書く",
+              "storyAction": {
+                "quest": "q198",
+                "action": "entry_draft"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q198",
+                  "action": "entry_draft"
+                },
+                {
+                  "op": "jump",
+                  "script": "q198.field.end.draft"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q198.field.ridge": {
+      "storyQuest": "q198",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q198",
+          "scene": "ridge"
+        },
+        {
+          "op": "narrate",
+          "text": "商人は速く渡るが、狭い足場で荷車を止めた。徒歩の所要時間と、荷車には不向きな箇所を測った。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "record",
+              "text": "峠道の注意と時間を記録して職人へ戻る",
+              "storyAction": {
+                "quest": "q198",
+                "action": "ridge_record"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q198",
+                  "action": "ridge_record"
+                }
+              ]
+            },
+            {
+              "id": "water",
+              "text": "先に井戸道も歩いてから戻る",
+              "storyAction": {
+                "quest": "q198",
+                "action": "ridge_water"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q198",
+                  "action": "ridge_water"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q198.field.well": {
+      "storyQuest": "q198",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q198",
+          "scene": "well"
+        },
+        {
+          "op": "narrate",
+          "text": "井戸で水が汲め、子供と荷車も並んで歩ける。巡礼者の休憩を含む時間は峠より長い。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "record",
+              "text": "水場・広さ・時間を記録して職人へ戻る",
+              "storyAction": {
+                "quest": "q198",
+                "action": "well_record"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q198",
+                  "action": "well_record"
+                }
+              ]
+            },
+            {
+              "id": "ridge",
+              "text": "先に峠道も歩いてから戻る",
+              "storyAction": {
+                "quest": "q198",
+                "action": "well_ridge"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q198",
+                  "action": "well_ridge"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q198.field.carve": {
+      "storyQuest": "q198",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q198",
+          "scene": "carve"
+        },
+        {
+          "op": "narrate",
+          "text": "ユノは確認済みの道だけを板へ置いた。両方を刻むなら、速さと荷の違いも並べる。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "many",
+              "text": "二本の用途・時間・危険を並べる",
+              "storyAction": {
+                "quest": "q198",
+                "action": "carve_many"
+              },
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q198.values.fast"
+                    },
+                    "right": true
+                  },
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q198.values.safe"
+                    },
+                    "right": true
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q198",
+                  "action": "carve_many"
+                },
+                {
+                  "op": "jump",
+                  "script": "q198.field.end.many"
+                }
+              ]
+            },
+            {
+              "id": "short",
+              "text": "確認した峠道と足場の注意を刻む",
+              "storyAction": {
+                "quest": "q198",
+                "action": "carve_short"
+              },
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q198.values.fast"
+                    },
+                    "right": true
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q198",
+                  "action": "carve_short"
+                },
+                {
+                  "op": "jump",
+                  "script": "q198.field.end.short"
+                }
+              ]
+            },
+            {
+              "id": "safe",
+              "text": "確認した井戸道と所要時間を刻む",
+              "storyAction": {
+                "quest": "q198",
+                "action": "carve_safe"
+              },
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q198.values.safe"
+                    },
+                    "right": true
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q198",
+                  "action": "carve_safe"
+                },
+                {
+                  "op": "jump",
+                  "script": "q198.field.end.safe"
+                }
+              ]
+            },
+            {
+              "id": "other",
+              "text": "もう一方の道も確かめに出る",
+              "storyAction": {
+                "quest": "q198",
+                "action": "carve_other"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q198",
+                  "action": "carve_other"
+                }
+              ]
+            },
+            {
+              "id": "draft",
+              "text": "確定をやめ、仮標を置く",
+              "storyAction": {
+                "quest": "q198",
+                "action": "carve_draft"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q198",
+                  "action": "carve_draft"
+                },
+                {
+                  "op": "jump",
+                  "script": "q198.field.end.draft"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q198.field.end.many": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q198.flow.end.many"
+        }
+      ]
+    },
+    "q198.field.end.short": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q198.flow.end.short"
+        }
+      ]
+    },
+    "q198.field.end.safe": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q198.flow.end.safe"
+        }
+      ]
+    },
+    "q198.field.end.draft": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q198.flow.end.draft"
+        }
+      ]
+    },
+    "q198.field.visit": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "flags.legacyStoryRoutes.q198"
+            },
+            "right": true
+          },
+          "then": [
+            {
+              "op": "jump",
+              "script": "q198.flow.visit"
+            }
+          ],
+          "else": [
+            {
+              "op": "if",
+              "condition": {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q198.stage"
+                },
+                "right": "completed"
+              },
+              "then": [
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "quests.q198.outcome"
+                  },
+                  "cases": [
+                    {
+                      "equals": "many",
+                      "commands": [
+                        {
+                          "op": "narrate",
+                          "text": "行先だけでなく用途と時間、危険が並んだ。旅人は自分の荷を見てから、違う矢印の方へ歩き出した。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "short",
+                      "commands": [
+                        {
+                          "op": "narrate",
+                          "text": "短い道と足場の注意を刻んだ。荷車に向くとは書かず、ユノは別の道標を作る余地を残した。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "safe",
+                      "commands": [
+                        {
+                          "op": "narrate",
+                          "text": "水場と広い迂回路を刻んだ。時間がかかることも添え、急ぐ旅人にはその負担が見えるようにした。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "draft",
+                      "commands": [
+                        {
+                          "op": "narrate",
+                          "text": "推測を通行保証にせず、仮標に聞取り先を書いた。完成を急がないことも職人の仕事になった。"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": []
+                }
+              ],
+              "else": [
+                {
+                  "op": "story.init",
+                  "quest": "q198"
+                },
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "stories.q198.scene"
+                  },
+                  "cases": [
+                    {
+                      "equals": "entry",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q198.field.entry"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "ridge",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q198.field.ridge"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "well",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q198.field.well"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "carve",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q198.field.carve"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": [
+                    {
+                      "op": "jump",
+                      "script": "q198.field.entry"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "story": {
+    "version": 1,
+    "modelVersion": "1.1",
+    "places": {
+      "entry": "三つ辻の作業場",
+      "ridge": "商人の峠道",
+      "well": "巡礼者の井戸道",
+      "carve": "道標職人の彫台",
+      "transit": "移動中（現在地はワールド状態）"
+    },
+    "connections": [
+      [
+        "transit",
+        "entry"
+      ],
+      [
+        "transit",
+        "ridge"
+      ],
+      [
+        "transit",
+        "well"
+      ],
+      [
+        "transit",
+        "carve"
+      ]
+    ],
+    "registry": {
+      "partyAt": {
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "ridge",
+          "well",
+          "carve",
+          "transit"
+        ],
+        "meaning": "party の所在または保持者"
+      },
+      "ridgeResidentAt": {
+        "type": "enum",
+        "initial": "ridge",
+        "values": [
+          "entry",
+          "ridge",
+          "well",
+          "carve",
+          "transit"
+        ],
+        "meaning": "ridgeResident の所在または保持者"
+      },
+      "wellResidentAt": {
+        "type": "enum",
+        "initial": "well",
+        "values": [
+          "entry",
+          "ridge",
+          "well",
+          "carve",
+          "transit"
+        ],
+        "meaning": "wellResident の所在または保持者"
+      },
+      "guide0At": {
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "ridge",
+          "well",
+          "carve",
+          "transit"
+        ],
+        "meaning": "guide0 の所在または保持者"
+      },
+      "fast": {
+        "type": "boolean",
+        "initial": false,
+        "meaning": "fast"
+      },
+      "safe": {
+        "type": "boolean",
+        "initial": false,
+        "meaning": "safe"
+      },
+      "resolution": {
+        "type": "enum",
+        "initial": "open",
+        "values": [
+          "open",
+          "many",
+          "short",
+          "safe",
+          "draft"
+        ],
+        "meaning": "現場で確定した結末"
+      }
+    },
+    "entities": {
+      "party": {
+        "holder": "partyAt",
+        "kind": "group"
+      },
+      "ridgeResident": {
+        "holder": "ridgeResidentAt",
+        "kind": "person",
+        "character": "e2_q198_ridgeResident"
+      },
+      "wellResident": {
+        "holder": "wellResidentAt",
+        "kind": "person",
+        "character": "e2_q198_wellResident"
+      },
+      "guide0": {
+        "holder": "guide0At",
+        "kind": "person",
+        "character": "e2_q198_guide0"
+      }
+    },
+    "propositions": {},
+    "initialKnowledge": {},
+    "invariants": [],
+    "scenes": {
+      "entry": {
+        "title": "三つ辻の作業場",
+        "place": "entry",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q198.values.guide0At"
+              },
+              "right": "entry"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "ridge": {
+        "title": "商人の峠道",
+        "place": "ridge",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q198.values.guide0At"
+              },
+              "right": "ridge"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "ridgeResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q198.values.ridgeResidentAt"
+              },
+              "right": "ridge"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      },
+      "well": {
+        "title": "巡礼者の井戸道",
+        "place": "well",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q198.values.guide0At"
+              },
+              "right": "well"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "wellResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q198.values.wellResidentAt"
+              },
+              "right": "well"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      },
+      "carve": {
+        "title": "道標職人の彫台",
+        "place": "carve",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q198.values.guide0At"
+              },
+              "right": "carve"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      }
+    },
+    "actions": {
+      "entry_ridge": {
+        "from": [
+          "entry"
+        ],
+        "to": "ridge",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "ridge"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "ridge",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "entry_well": {
+        "from": [
+          "entry"
+        ],
+        "to": "well",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "well"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "well",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "entry_draft": {
+        "from": [
+          "entry"
+        ],
+        "ending": "draft",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "draft"
+          }
+        ],
+        "once": false
+      },
+      "ridge_record": {
+        "from": [
+          "ridge"
+        ],
+        "to": "carve",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "carve"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          },
+          {
+            "op": "set",
+            "key": "fast",
+            "value": true
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "carve",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "ridge_water": {
+        "from": [
+          "ridge"
+        ],
+        "to": "well",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "well"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          },
+          {
+            "op": "set",
+            "key": "fast",
+            "value": true
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "well",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "well_record": {
+        "from": [
+          "well"
+        ],
+        "to": "carve",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "carve"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          },
+          {
+            "op": "set",
+            "key": "safe",
+            "value": true
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "carve",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "well_ridge": {
+        "from": [
+          "well"
+        ],
+        "to": "ridge",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "ridge"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          },
+          {
+            "op": "set",
+            "key": "safe",
+            "value": true
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "ridge",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "carve_many": {
+        "from": [
+          "carve"
+        ],
+        "ending": "many",
+        "requires": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q198.values.fast"
+              },
+              "right": true
+            },
+            {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q198.values.safe"
+              },
+              "right": true
+            }
+          ]
+        },
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "many"
+          }
+        ],
+        "once": false
+      },
+      "carve_short": {
+        "from": [
+          "carve"
+        ],
+        "ending": "short",
+        "requires": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q198.values.fast"
+              },
+              "right": true
+            }
+          ]
+        },
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "short"
+          }
+        ],
+        "once": false
+      },
+      "carve_safe": {
+        "from": [
+          "carve"
+        ],
+        "ending": "safe",
+        "requires": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q198.values.safe"
+              },
+              "right": true
+            }
+          ]
+        },
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "safe"
+          }
+        ],
+        "once": false
+      },
+      "carve_other": {
+        "from": [
+          "carve"
+        ],
+        "to": "entry",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "entry"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "entry",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "carve_draft": {
+        "from": [
+          "carve"
+        ],
+        "ending": "draft",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "draft"
+          }
+        ],
+        "once": false
+      }
+    },
+    "endings": {
+      "many": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q198.values.resolution"
+        },
+        "right": "many"
+      },
+      "short": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q198.values.resolution"
+        },
+        "right": "short"
+      },
+      "safe": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q198.values.resolution"
+        },
+        "right": "safe"
+      },
+      "draft": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q198.values.resolution"
+        },
+        "right": "draft"
+      }
+    },
+    "worldPlaces": {
+      "entry": {
+        "kind": "town",
+        "location": "e2_q198_entry"
+      },
+      "ridge": {
+        "kind": "town",
+        "location": "e2_q198_ridge"
+      },
+      "well": {
+        "kind": "town",
+        "location": "e2_q198_well"
+      },
+      "carve": {
+        "kind": "town",
+        "location": "e2_q198_carve"
+      }
+    },
+    "revision": 1
+  }
+}

@@ -1,0 +1,2363 @@
+{
+  "schemaVersion": 1,
+  "id": "q151",
+  "number": 151,
+  "title": "暗殺者の遅刻",
+  "client": "領主の側近",
+  "brief": "祝宴へ来る暗殺者を警戒してください。",
+  "region": 6,
+  "type": "scene_graph",
+  "recommendedLevel": 6,
+  "requires": null,
+  "unlockHint": "式典前の領主館の領主館の控室へ向かう。",
+  "events": [
+    {
+      "id": "q151_scene",
+      "title": "暗殺者の遅刻：領主の側近",
+      "points": [
+        {
+          "map": "region_6_f1",
+          "x": 3,
+          "y": 1,
+          "dungeon": "region_6"
+        }
+      ],
+      "kind": "decision",
+      "trigger": "interact",
+      "safe": true,
+      "script": "q151.visit",
+      "role": "decision",
+      "visibleWhen": {
+        "op": "and",
+        "args": [
+          {
+            "op": "or",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q151.stage"
+                },
+                "right": "active"
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q151.stage"
+                },
+                "right": "completed"
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "flags.legacyStoryRoutes.q151"
+            },
+            "right": true
+          }
+        ]
+      },
+      "dungeon": "region_6"
+    }
+  ],
+  "locations": [
+    {
+      "map": "region_6_f1",
+      "x": 3,
+      "y": 1,
+      "object": "q151_scene",
+      "role": "decision"
+    }
+  ],
+  "outcomes": {
+    "stop": {
+      "label": "中止した祝宴",
+      "text": "命を守るため宴を止めた。側近の偽装は別に追及され、逃げた役者は後日、誰も倒れない芝居を演じた。",
+      "gold": 117,
+      "xp": 81,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q151.values.resolution"
+        },
+        "right": "stop"
+      }
+    },
+    "decoy": {
+      "label": "危険を承知した囮",
+      "text": "政敵を捕らえた。領主を危険にさらした計画も公になり、勝利宣伝だけでは閉じられない報告になった。",
+      "gold": 117,
+      "xp": 81,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q151.values.resolution"
+        },
+        "right": "decoy"
+      }
+    },
+    "injured": {
+      "label": "負傷後の救援",
+      "text": "警戒の不足を突かれた。負傷者を救援し、偽装を見抜いた功績で被害を上書きしない報告を残した。",
+      "gold": 117,
+      "xp": 81,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q151.values.resolution"
+        },
+        "right": "injured"
+      }
+    }
+  },
+  "model": {
+    "source": "authoring/editions/e2/field-routes/regions.mjs",
+    "sourceDraft": "https://app.notion.com/p/3d7c3c1966b381c5aa9ce9c5bfc093ee",
+    "revision": "scenario-edition-e2-q151-r1",
+    "world": {
+      "truth": "側近は入口より客席の反応を気にし、合図の楽曲を何度も延長させる。衣装部屋の刃のない短剣で芝居の企みを示し、その後、給仕が本物の結界切断具を見つける。偽装を見抜いたから安全、という二度目の思い込みを揺らす。",
+      "fixedPast": "領主の側近が、祝宴へ来る暗殺者の捕縛を依頼する。予告時刻を過ぎても現れない。側近は領主への同情を集めるため、偽の襲撃を仕込んでいた。雇われた役者は直前に危険を悟って逃げ、本物の政敵だけが計画を知って会場に残っている。"
+    },
+    "agents": [
+      {
+        "id": "cast",
+        "name": "領主の側近",
+        "beliefsAndGoals": "領主の側近が、祝宴へ来る暗殺者の捕縛を依頼する。予告時刻を過ぎても現れない。側近は領主への同情を集めるため、偽の襲撃を仕込んでいた。雇われた役者は直前に危険を悟って逃げ、本物の政敵だけが計画を知って会場に残っている。"
+      },
+      {
+        "id": "party",
+        "name": "冒険者の隊",
+        "goal": "祝宴へ来る暗殺者を警戒してください。"
+      }
+    ],
+    "conflict": {
+      "design": "祝宴→舞台裏／役者を追う／給仕を守る→領主へ警告／宴を止める／囮として続行。続行は本人の同意と防衛準備が必要だ。偽装の暴露だけを先行すると混乱が起き、本物を追う経路が変わる。"
+    },
+    "narrative": {
+      "viewpoint": "冒険者の観察と当事者の発言",
+      "units": [
+        {
+          "id": "entry_stop_site",
+          "script": "q151.field.entry_stop_site",
+          "assertion": {
+            "title": "式典会場",
+            "place": "hall",
+            "cast": [],
+            "requires": true
+          }
+        },
+        {
+          "id": "entry",
+          "script": "q151.field.entry",
+          "assertion": {
+            "title": "領主館の控室",
+            "place": "entry",
+            "cast": [
+              {
+                "entity": "entryResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q151.values.entryResidentAt"
+                  },
+                  "right": "entry"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "stage_stop_site",
+          "script": "q151.field.stage_stop_site",
+          "assertion": {
+            "title": "式典会場",
+            "place": "hall",
+            "cast": [],
+            "requires": true
+          }
+        },
+        {
+          "id": "stage",
+          "script": "q151.field.stage",
+          "assertion": {
+            "title": "舞台の袖",
+            "place": "stage",
+            "cast": [
+              {
+                "entity": "stageResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q151.values.stageResidentAt"
+                  },
+                  "right": "stage"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "danger_stop_site",
+          "script": "q151.field.danger_stop_site",
+          "assertion": {
+            "title": "式典会場",
+            "place": "hall",
+            "cast": [],
+            "requires": true
+          }
+        },
+        {
+          "id": "danger",
+          "script": "q151.field.danger",
+          "assertion": {
+            "title": "使用人の通路",
+            "place": "danger",
+            "cast": [
+              {
+                "entity": "dangerResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q151.values.dangerResidentAt"
+                  },
+                  "right": "danger"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        }
+      ]
+    },
+    "audience": {
+      "initialHypothesis": "祝宴へ来る暗殺者を警戒してください。"
+    },
+    "reveal": {
+      "newInformation": "側近は入口より客席の反応を気にし、合図の楽曲を何度も延長させる。衣装部屋の刃のない短剣で芝居の企みを示し、その後、給仕が本物の結界切断具を見つける。偽装を見抜いたから安全、という二度目の思い込みを揺らす。",
+      "retroactiveTargets": [
+        "source.request",
+        "source.disclosure"
+      ],
+      "policy": "各経路で提示した本文だけを後続の選択の根拠とする"
+    },
+    "beats": [
+      {
+        "id": "entry_stop_site",
+        "script": "q151.field.entry_stop_site",
+        "assertion": {
+          "title": "式典会場",
+          "place": "hall",
+          "cast": [],
+          "requires": true
+        }
+      },
+      {
+        "id": "entry",
+        "script": "q151.field.entry",
+        "assertion": {
+          "title": "領主館の控室",
+          "place": "entry",
+          "cast": [
+            {
+              "entity": "entryResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q151.values.entryResidentAt"
+                },
+                "right": "entry"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "stage_stop_site",
+        "script": "q151.field.stage_stop_site",
+        "assertion": {
+          "title": "式典会場",
+          "place": "hall",
+          "cast": [],
+          "requires": true
+        }
+      },
+      {
+        "id": "stage",
+        "script": "q151.field.stage",
+        "assertion": {
+          "title": "舞台の袖",
+          "place": "stage",
+          "cast": [
+            {
+              "entity": "stageResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q151.values.stageResidentAt"
+                },
+                "right": "stage"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "danger_stop_site",
+        "script": "q151.field.danger_stop_site",
+        "assertion": {
+          "title": "式典会場",
+          "place": "hall",
+          "cast": [],
+          "requires": true
+        }
+      },
+      {
+        "id": "danger",
+        "script": "q151.field.danger",
+        "assertion": {
+          "title": "使用人の通路",
+          "place": "danger",
+          "cast": [
+            {
+              "entity": "dangerResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q151.values.dangerResidentAt"
+                },
+                "right": "danger"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      }
+    ],
+    "adaptation": {
+      "setting": "各地域の地下居住区・周辺集落への出張。場面内の移動は文章で表現",
+      "reward": "原稿の修理券・紹介等の報酬は、この版ではギルドの定額金・経験値へ換算。特殊な権利のUIや自動加入は提供しない",
+      "npc": "固有NPCは物語内の同行者。戦闘パーティーへ自動追加しない",
+      "limits": []
+    },
+    "stateRegistry": [
+      {
+        "path": "stories.q151.values.partyAt",
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "stage",
+          "danger",
+          "hall",
+          "transit"
+        ],
+        "meaning": "party の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q151.values.entryResidentAt",
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "stage",
+          "danger",
+          "hall",
+          "transit"
+        ],
+        "meaning": "entryResident の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q151.values.stageResidentAt",
+        "type": "enum",
+        "initial": "stage",
+        "values": [
+          "entry",
+          "stage",
+          "danger",
+          "hall",
+          "transit"
+        ],
+        "meaning": "stageResident の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q151.values.dangerResidentAt",
+        "type": "enum",
+        "initial": "danger",
+        "values": [
+          "entry",
+          "stage",
+          "danger",
+          "hall",
+          "transit"
+        ],
+        "meaning": "dangerResident の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q151.values.fake",
+        "type": "boolean",
+        "initial": false,
+        "meaning": "fake",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q151.values.real",
+        "type": "boolean",
+        "initial": false,
+        "meaning": "real",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q151.values.guard",
+        "type": "boolean",
+        "initial": false,
+        "meaning": "guard",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q151.values.resolution",
+        "type": "enum",
+        "initial": "open",
+        "values": [
+          "open",
+          "stop",
+          "decoy",
+          "injured"
+        ],
+        "meaning": "現場で確定した結末",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      }
+    ],
+    "graph": [
+      {
+        "id": "entry_stop_site",
+        "text": "式を止める連絡と避難の合図を届けられる。",
+        "options": [
+          {
+            "id": "perform",
+            "text": "危険が確定する前に宴の中止を提案する",
+            "to": "@stop",
+            "action": "entry_stop_site_perform",
+            "when": true
+          },
+          {
+            "id": "back",
+            "text": "領主館の控室へ戻る",
+            "to": "entry",
+            "action": "entry_stop_site_back"
+          }
+        ]
+      },
+      {
+        "id": "entry",
+        "text": "予告時刻を過ぎても暗殺者は来ない。側近は入口でなく客席を見て、同じ楽曲を延長させる。",
+        "options": [
+          {
+            "id": "stage",
+            "text": "舞台裏を調べる",
+            "to": "stage",
+            "action": "entry_stage",
+            "when": true
+          },
+          {
+            "id": "servant",
+            "text": "怯えた給仕を守り、話を聞く",
+            "to": "danger",
+            "action": "entry_servant",
+            "when": true
+          },
+          {
+            "id": "stop",
+            "text": "式典会場へ",
+            "to": "entry_stop_site",
+            "action": "entry_stop",
+            "when": true
+          }
+        ]
+      },
+      {
+        "id": "stage_stop_site",
+        "text": "式を止める連絡と避難の合図を届けられる。",
+        "options": [
+          {
+            "id": "perform",
+            "text": "宴を止め、偽装の責任を調べる",
+            "to": "@stop",
+            "action": "stage_stop_site_perform",
+            "when": true
+          },
+          {
+            "id": "back",
+            "text": "舞台の袖へ戻る",
+            "to": "stage",
+            "action": "stage_stop_site_back"
+          }
+        ]
+      },
+      {
+        "id": "stage",
+        "text": "刃のない短剣と役者の台本があった。側近は同情を集める偽の襲撃を企てたが、役者は逃げていた。",
+        "options": [
+          {
+            "id": "servant",
+            "text": "芝居と分かっても給仕の訴えを確かめる",
+            "to": "danger",
+            "action": "stage_servant",
+            "when": true
+          },
+          {
+            "id": "expose",
+            "text": "偽装だけを暴露して、警戒を解いてしまう",
+            "to": "@injured",
+            "action": "stage_expose",
+            "when": true
+          },
+          {
+            "id": "stop",
+            "text": "式典会場へ",
+            "to": "stage_stop_site",
+            "action": "stage_stop",
+            "when": true
+          }
+        ]
+      },
+      {
+        "id": "danger_stop_site",
+        "text": "式を止める連絡と避難の合図を届けられる。",
+        "options": [
+          {
+            "id": "perform",
+            "text": "本人の同意があっても宴は中止する",
+            "to": "@stop",
+            "action": "danger_stop_site_perform",
+            "when": true
+          },
+          {
+            "id": "back",
+            "text": "使用人の通路へ戻る",
+            "to": "danger",
+            "action": "danger_stop_site_back"
+          }
+        ]
+      },
+      {
+        "id": "danger",
+        "text": "給仕は本物の結界切断具を見つけた。計画を知った政敵は会場に残る。領主は危険を聞き、防衛を整えた囮に限り同意した。",
+        "options": [
+          {
+            "id": "prepare",
+            "text": "退路と防衛配置を整える",
+            "to": "danger",
+            "action": "danger_prepare",
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "not",
+                  "arg": {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q151.values.guard"
+                    },
+                    "right": true
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "decoy",
+            "text": "本人の同意と防衛のもと囮を続ける",
+            "to": "@decoy",
+            "action": "danger_decoy",
+            "combat": true,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q151.values.guard"
+                  },
+                  "right": true
+                }
+              ]
+            }
+          },
+          {
+            "id": "stop",
+            "text": "式典会場へ",
+            "to": "danger_stop_site",
+            "action": "danger_stop",
+            "when": true
+          }
+        ]
+      }
+    ],
+    "standard": {
+      "id": "game-scenario-model",
+      "version": "1.1",
+      "source": "https://app.notion.com/p/v1-1-3dac3c1966b38069ab3bf87729e453c4",
+      "adapter": "adv-story-state/1",
+      "scope": "quest-episode"
+    },
+    "edition": {
+      "id": "e2",
+      "revision": 1,
+      "inherits": "e1"
+    },
+    "entryScript": "q151.field.visit",
+    "preserveAcceptedRoute": true,
+    "currentStoryScriptPrefix": "q151.field.",
+    "interruptionRoutes": [],
+    "interruptionEntries": []
+  },
+  "scripts": {
+    "q151.scene.entry": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q151.node",
+          "value": "entry"
+        },
+        {
+          "op": "say",
+          "text": "予告時刻を過ぎても暗殺者は来ない。側近は入口でなく客席を見て、同じ楽曲を延長させる。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "stage",
+              "text": "舞台裏を調べる",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "set",
+                  "target": "flags.quest.q151.fake",
+                  "value": true
+                },
+                {
+                  "op": "jump",
+                  "script": "q151.scene.stage"
+                }
+              ]
+            },
+            {
+              "id": "servant",
+              "text": "怯えた給仕を守り、話を聞く",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "set",
+                  "target": "flags.quest.q151.real",
+                  "value": true
+                },
+                {
+                  "op": "jump",
+                  "script": "q151.scene.danger"
+                }
+              ]
+            },
+            {
+              "id": "stop",
+              "text": "危険が確定する前に宴の中止を提案する",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q151.end.stop"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q151.scene.stage": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q151.node",
+          "value": "stage"
+        },
+        {
+          "op": "say",
+          "text": "刃のない短剣と役者の台本があった。側近は同情を集める偽の襲撃を企てたが、役者は逃げていた。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "servant",
+              "text": "芝居と分かっても給仕の訴えを確かめる",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "set",
+                  "target": "flags.quest.q151.real",
+                  "value": true
+                },
+                {
+                  "op": "jump",
+                  "script": "q151.scene.danger"
+                }
+              ]
+            },
+            {
+              "id": "expose",
+              "text": "偽装だけを暴露して、警戒を解いてしまう",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q151.end.injured"
+                }
+              ]
+            },
+            {
+              "id": "stop",
+              "text": "宴を止め、偽装の責任を調べる",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q151.end.stop"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q151.scene.danger": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q151.node",
+          "value": "danger"
+        },
+        {
+          "op": "say",
+          "text": "給仕は本物の結界切断具を見つけた。計画を知った政敵は会場に残る。領主は危険を聞き、防衛を整えた囮に限り同意した。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "prepare",
+              "text": "退路と防衛配置を整える",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "flags.quest.q151.guard"
+                      },
+                      "right": true
+                    }
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "set",
+                  "target": "flags.quest.q151.guard",
+                  "value": true
+                },
+                {
+                  "op": "jump",
+                  "script": "q151.scene.danger"
+                }
+              ]
+            },
+            {
+              "id": "decoy",
+              "text": "本人の同意と防衛のもと囮を続ける",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "flags.quest.q151.guard"
+                    },
+                    "right": true
+                  }
+                ]
+              },
+              "requirement": "先に関係者との確認が必要・戦闘。勝利時に行為を確定",
+              "commands": [
+                {
+                  "op": "battle.start",
+                  "encounter": "guard_6",
+                  "on_win": [
+                    {
+                      "op": "jump",
+                      "script": "q151.end.decoy"
+                    }
+                  ],
+                  "on_escape": [
+                    {
+                      "op": "say",
+                      "text": "退路へ戻った。作戦は確定していない。"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q151.end.stop"
+                    }
+                  ],
+                  "on_lose": [
+                    {
+                      "op": "say",
+                      "text": "地上の救助班が隊を回収した。依頼の場を訪ねれば相談を再開できる。"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q151.end.injured"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "stop",
+              "text": "本人の同意があっても宴は中止する",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q151.end.stop"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q151.end.stop": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q151.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "命を守るため宴を止めた。側近の偽装は別に追及され、逃げた役者は後日、誰も倒れない芝居を演じた。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q151",
+              "outcome": "stop"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q151.end.decoy": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q151.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "政敵を捕らえた。領主を危険にさらした計画も公になり、勝利宣伝だけでは閉じられない報告になった。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q151",
+              "outcome": "decoy"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q151.end.injured": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q151.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "警戒の不足を突かれた。負傷者を救援し、偽装を見抜いた功績で被害を上書きしない報告を残した。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q151",
+              "outcome": "injured"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q151.visit": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q151.stage"
+            },
+            "right": "completed"
+          },
+          "then": [
+            {
+              "op": "switch",
+              "value": {
+                "ref": "quests.q151.outcome"
+              },
+              "cases": [
+                {
+                  "equals": "stop",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "命を守るため宴を止めた。側近の偽装は別に追及され、逃げた役者は後日、誰も倒れない芝居を演じた。"
+                    }
+                  ]
+                },
+                {
+                  "equals": "decoy",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "政敵を捕らえた。領主を危険にさらした計画も公になり、勝利宣伝だけでは閉じられない報告になった。"
+                    }
+                  ]
+                },
+                {
+                  "equals": "injured",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "警戒の不足を突かれた。負傷者を救援し、偽装を見抜いた功績で被害を上書きしない報告を残した。"
+                    }
+                  ]
+                }
+              ],
+              "default": []
+            }
+          ],
+          "else": [
+            {
+              "op": "switch",
+              "value": {
+                "ref": "flags.quest.q151.node"
+              },
+              "cases": [
+                {
+                  "equals": "entry",
+                  "commands": [
+                    {
+                      "op": "jump",
+                      "script": "q151.scene.entry"
+                    }
+                  ]
+                },
+                {
+                  "equals": "stage",
+                  "commands": [
+                    {
+                      "op": "jump",
+                      "script": "q151.scene.stage"
+                    }
+                  ]
+                },
+                {
+                  "equals": "danger",
+                  "commands": [
+                    {
+                      "op": "jump",
+                      "script": "q151.scene.danger"
+                    }
+                  ]
+                }
+              ],
+              "default": [
+                {
+                  "op": "jump",
+                  "script": "q151.scene.entry"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q151.field.entry_stop_site": {
+      "storyQuest": "q151",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q151",
+          "scene": "entry_stop_site"
+        },
+        {
+          "op": "narrate",
+          "text": "式を止める連絡と避難の合図を届けられる。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "perform",
+              "text": "危険が確定する前に宴の中止を提案する",
+              "storyAction": {
+                "quest": "q151",
+                "action": "entry_stop_site_perform"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q151",
+                  "action": "entry_stop_site_perform"
+                },
+                {
+                  "op": "jump",
+                  "script": "q151.field.end.stop"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "領主館の控室へ戻る",
+              "storyAction": {
+                "quest": "q151",
+                "action": "entry_stop_site_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q151",
+                  "action": "entry_stop_site_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q151.field.entry": {
+      "storyQuest": "q151",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q151",
+          "scene": "entry"
+        },
+        {
+          "op": "narrate",
+          "text": "予告時刻を過ぎても暗殺者は来ない。側近は入口でなく客席を見て、同じ楽曲を延長させる。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "stage",
+              "text": "舞台裏を調べる",
+              "storyAction": {
+                "quest": "q151",
+                "action": "entry_stage"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q151",
+                  "action": "entry_stage"
+                }
+              ]
+            },
+            {
+              "id": "servant",
+              "text": "怯えた給仕を守り、話を聞く",
+              "storyAction": {
+                "quest": "q151",
+                "action": "entry_servant"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q151",
+                  "action": "entry_servant"
+                }
+              ]
+            },
+            {
+              "id": "stop",
+              "text": "式典会場へ",
+              "storyAction": {
+                "quest": "q151",
+                "action": "entry_stop"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q151",
+                  "action": "entry_stop"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q151.field.stage_stop_site": {
+      "storyQuest": "q151",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q151",
+          "scene": "stage_stop_site"
+        },
+        {
+          "op": "narrate",
+          "text": "式を止める連絡と避難の合図を届けられる。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "perform",
+              "text": "宴を止め、偽装の責任を調べる",
+              "storyAction": {
+                "quest": "q151",
+                "action": "stage_stop_site_perform"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q151",
+                  "action": "stage_stop_site_perform"
+                },
+                {
+                  "op": "jump",
+                  "script": "q151.field.end.stop"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "舞台の袖へ戻る",
+              "storyAction": {
+                "quest": "q151",
+                "action": "stage_stop_site_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q151",
+                  "action": "stage_stop_site_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q151.field.stage": {
+      "storyQuest": "q151",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q151",
+          "scene": "stage"
+        },
+        {
+          "op": "narrate",
+          "text": "刃のない短剣と役者の台本があった。側近は同情を集める偽の襲撃を企てたが、役者は逃げていた。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "servant",
+              "text": "芝居と分かっても給仕の訴えを確かめる",
+              "storyAction": {
+                "quest": "q151",
+                "action": "stage_servant"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q151",
+                  "action": "stage_servant"
+                }
+              ]
+            },
+            {
+              "id": "expose",
+              "text": "偽装だけを暴露して、警戒を解いてしまう",
+              "storyAction": {
+                "quest": "q151",
+                "action": "stage_expose"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q151",
+                  "action": "stage_expose"
+                },
+                {
+                  "op": "jump",
+                  "script": "q151.field.end.injured"
+                }
+              ]
+            },
+            {
+              "id": "stop",
+              "text": "式典会場へ",
+              "storyAction": {
+                "quest": "q151",
+                "action": "stage_stop"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q151",
+                  "action": "stage_stop"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q151.field.danger_stop_site": {
+      "storyQuest": "q151",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q151",
+          "scene": "danger_stop_site"
+        },
+        {
+          "op": "narrate",
+          "text": "式を止める連絡と避難の合図を届けられる。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "perform",
+              "text": "本人の同意があっても宴は中止する",
+              "storyAction": {
+                "quest": "q151",
+                "action": "danger_stop_site_perform"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q151",
+                  "action": "danger_stop_site_perform"
+                },
+                {
+                  "op": "jump",
+                  "script": "q151.field.end.stop"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "使用人の通路へ戻る",
+              "storyAction": {
+                "quest": "q151",
+                "action": "danger_stop_site_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q151",
+                  "action": "danger_stop_site_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q151.field.danger": {
+      "storyQuest": "q151",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q151",
+          "scene": "danger"
+        },
+        {
+          "op": "narrate",
+          "text": "給仕は本物の結界切断具を見つけた。計画を知った政敵は会場に残る。領主は危険を聞き、防衛を整えた囮に限り同意した。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "prepare",
+              "text": "退路と防衛配置を整える",
+              "storyAction": {
+                "quest": "q151",
+                "action": "danger_prepare"
+              },
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "stories.q151.values.guard"
+                      },
+                      "right": true
+                    }
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q151",
+                  "action": "danger_prepare"
+                },
+                {
+                  "op": "jump",
+                  "script": "q151.field.danger"
+                }
+              ]
+            },
+            {
+              "id": "decoy",
+              "text": "本人の同意と防衛のもと囮を続ける",
+              "storyAction": {
+                "quest": "q151",
+                "action": "danger_decoy"
+              },
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q151.values.guard"
+                    },
+                    "right": true
+                  }
+                ]
+              },
+              "requirement": "戦闘に勝つと次の場面へ進む。",
+              "commands": [
+                {
+                  "op": "battle.start",
+                  "encounter": "guard_6",
+                  "on_win": [
+                    {
+                      "op": "story.action",
+                      "quest": "q151",
+                      "action": "danger_decoy"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q151.field.end.decoy"
+                    }
+                  ],
+                  "on_escape": [
+                    {
+                      "op": "story.action",
+                      "quest": "q151",
+                      "action": "danger_decoy_escape"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q151.field.end.stop"
+                    }
+                  ],
+                  "on_lose": [
+                    {
+                      "op": "story.action",
+                      "quest": "q151",
+                      "action": "danger_decoy_loss"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q151.field.end.injured"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "stop",
+              "text": "式典会場へ",
+              "storyAction": {
+                "quest": "q151",
+                "action": "danger_stop"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q151",
+                  "action": "danger_stop"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q151.field.end.stop": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q151.end.stop"
+        }
+      ]
+    },
+    "q151.field.end.decoy": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q151.end.decoy"
+        }
+      ]
+    },
+    "q151.field.end.injured": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q151.end.injured"
+        }
+      ]
+    },
+    "q151.field.visit": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "flags.legacyStoryRoutes.q151"
+            },
+            "right": true
+          },
+          "then": [
+            {
+              "op": "jump",
+              "script": "q151.visit"
+            }
+          ],
+          "else": [
+            {
+              "op": "if",
+              "condition": {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q151.stage"
+                },
+                "right": "completed"
+              },
+              "then": [
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "quests.q151.outcome"
+                  },
+                  "cases": [
+                    {
+                      "equals": "stop",
+                      "commands": [
+                        {
+                          "op": "narrate",
+                          "text": "命を守るため宴を止めた。側近の偽装は別に追及され、逃げた役者は後日、誰も倒れない芝居を演じた。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "decoy",
+                      "commands": [
+                        {
+                          "op": "narrate",
+                          "text": "政敵を捕らえた。領主を危険にさらした計画も公になり、勝利宣伝だけでは閉じられない報告になった。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "injured",
+                      "commands": [
+                        {
+                          "op": "narrate",
+                          "text": "警戒の不足を突かれた。負傷者を救援し、偽装を見抜いた功績で被害を上書きしない報告を残した。"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": []
+                }
+              ],
+              "else": [
+                {
+                  "op": "story.init",
+                  "quest": "q151"
+                },
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "stories.q151.scene"
+                  },
+                  "cases": [
+                    {
+                      "equals": "entry_stop_site",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q151.field.entry_stop_site"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "entry",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q151.field.entry"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "stage_stop_site",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q151.field.stage_stop_site"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "stage",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q151.field.stage"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "danger_stop_site",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q151.field.danger_stop_site"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "danger",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q151.field.danger"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": [
+                    {
+                      "op": "jump",
+                      "script": "q151.field.entry"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "story": {
+    "version": 1,
+    "modelVersion": "1.1",
+    "places": {
+      "entry": "領主館の控室",
+      "stage": "舞台の袖",
+      "danger": "使用人の通路",
+      "hall": "式典会場",
+      "transit": "移動中（現在地はワールド状態）"
+    },
+    "connections": [
+      [
+        "transit",
+        "entry"
+      ],
+      [
+        "transit",
+        "stage"
+      ],
+      [
+        "transit",
+        "danger"
+      ],
+      [
+        "transit",
+        "hall"
+      ]
+    ],
+    "registry": {
+      "partyAt": {
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "stage",
+          "danger",
+          "hall",
+          "transit"
+        ],
+        "meaning": "party の所在または保持者"
+      },
+      "entryResidentAt": {
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "stage",
+          "danger",
+          "hall",
+          "transit"
+        ],
+        "meaning": "entryResident の所在または保持者"
+      },
+      "stageResidentAt": {
+        "type": "enum",
+        "initial": "stage",
+        "values": [
+          "entry",
+          "stage",
+          "danger",
+          "hall",
+          "transit"
+        ],
+        "meaning": "stageResident の所在または保持者"
+      },
+      "dangerResidentAt": {
+        "type": "enum",
+        "initial": "danger",
+        "values": [
+          "entry",
+          "stage",
+          "danger",
+          "hall",
+          "transit"
+        ],
+        "meaning": "dangerResident の所在または保持者"
+      },
+      "fake": {
+        "type": "boolean",
+        "initial": false,
+        "meaning": "fake"
+      },
+      "real": {
+        "type": "boolean",
+        "initial": false,
+        "meaning": "real"
+      },
+      "guard": {
+        "type": "boolean",
+        "initial": false,
+        "meaning": "guard"
+      },
+      "resolution": {
+        "type": "enum",
+        "initial": "open",
+        "values": [
+          "open",
+          "stop",
+          "decoy",
+          "injured"
+        ],
+        "meaning": "現場で確定した結末"
+      }
+    },
+    "entities": {
+      "party": {
+        "holder": "partyAt",
+        "kind": "group"
+      },
+      "entryResident": {
+        "holder": "entryResidentAt",
+        "kind": "person",
+        "character": "e2_q151_entryResident"
+      },
+      "stageResident": {
+        "holder": "stageResidentAt",
+        "kind": "person",
+        "character": "e2_q151_stageResident"
+      },
+      "dangerResident": {
+        "holder": "dangerResidentAt",
+        "kind": "person",
+        "character": "e2_q151_dangerResident"
+      }
+    },
+    "propositions": {},
+    "initialKnowledge": {},
+    "invariants": [],
+    "scenes": {
+      "entry_stop_site": {
+        "title": "式典会場",
+        "place": "hall",
+        "cast": [],
+        "requires": true
+      },
+      "entry": {
+        "title": "領主館の控室",
+        "place": "entry",
+        "cast": [
+          {
+            "entity": "entryResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q151.values.entryResidentAt"
+              },
+              "right": "entry"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "stage_stop_site": {
+        "title": "式典会場",
+        "place": "hall",
+        "cast": [],
+        "requires": true
+      },
+      "stage": {
+        "title": "舞台の袖",
+        "place": "stage",
+        "cast": [
+          {
+            "entity": "stageResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q151.values.stageResidentAt"
+              },
+              "right": "stage"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "danger_stop_site": {
+        "title": "式典会場",
+        "place": "hall",
+        "cast": [],
+        "requires": true
+      },
+      "danger": {
+        "title": "使用人の通路",
+        "place": "danger",
+        "cast": [
+          {
+            "entity": "dangerResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q151.values.dangerResidentAt"
+              },
+              "right": "danger"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      }
+    },
+    "actions": {
+      "entry_stop_site_perform": {
+        "from": [
+          "entry_stop_site"
+        ],
+        "ending": "stop",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "stop"
+          }
+        ],
+        "once": false
+      },
+      "entry_stop_site_back": {
+        "from": [
+          "entry_stop_site"
+        ],
+        "to": "entry",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "entry"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "entry",
+          "companions": []
+        },
+        "depart": []
+      },
+      "entry_stage": {
+        "from": [
+          "entry"
+        ],
+        "to": "stage",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "stage"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          },
+          {
+            "op": "set",
+            "key": "fake",
+            "value": true
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "stage",
+          "companions": []
+        },
+        "depart": []
+      },
+      "entry_servant": {
+        "from": [
+          "entry"
+        ],
+        "to": "danger",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "danger"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          },
+          {
+            "op": "set",
+            "key": "real",
+            "value": true
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "danger",
+          "companions": []
+        },
+        "depart": []
+      },
+      "entry_stop": {
+        "from": [
+          "entry"
+        ],
+        "to": "entry_stop_site",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "hall"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "hall",
+          "companions": []
+        },
+        "depart": []
+      },
+      "stage_stop_site_perform": {
+        "from": [
+          "stage_stop_site"
+        ],
+        "ending": "stop",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "stop"
+          }
+        ],
+        "once": false
+      },
+      "stage_stop_site_back": {
+        "from": [
+          "stage_stop_site"
+        ],
+        "to": "stage",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "stage"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "stage",
+          "companions": []
+        },
+        "depart": []
+      },
+      "stage_servant": {
+        "from": [
+          "stage"
+        ],
+        "to": "danger",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "danger"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          },
+          {
+            "op": "set",
+            "key": "real",
+            "value": true
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "danger",
+          "companions": []
+        },
+        "depart": []
+      },
+      "stage_expose": {
+        "from": [
+          "stage"
+        ],
+        "ending": "injured",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "injured"
+          }
+        ],
+        "once": false
+      },
+      "stage_stop": {
+        "from": [
+          "stage"
+        ],
+        "to": "stage_stop_site",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "hall"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "hall",
+          "companions": []
+        },
+        "depart": []
+      },
+      "danger_stop_site_perform": {
+        "from": [
+          "danger_stop_site"
+        ],
+        "ending": "stop",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "stop"
+          }
+        ],
+        "once": false
+      },
+      "danger_stop_site_back": {
+        "from": [
+          "danger_stop_site"
+        ],
+        "to": "danger",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "danger"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "danger",
+          "companions": []
+        },
+        "depart": []
+      },
+      "danger_prepare": {
+        "from": [
+          "danger"
+        ],
+        "to": "danger",
+        "requires": {
+          "op": "and",
+          "args": [
+            {
+              "op": "not",
+              "arg": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q151.values.guard"
+                },
+                "right": true
+              }
+            }
+          ]
+        },
+        "effects": [
+          {
+            "op": "set",
+            "key": "guard",
+            "value": true
+          }
+        ],
+        "once": false
+      },
+      "danger_decoy": {
+        "from": [
+          "danger"
+        ],
+        "ending": "decoy",
+        "requires": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q151.values.guard"
+              },
+              "right": true
+            }
+          ]
+        },
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "decoy"
+          }
+        ],
+        "once": false,
+        "escapeAction": "danger_decoy_escape",
+        "lossAction": "danger_decoy_loss"
+      },
+      "danger_stop": {
+        "from": [
+          "danger"
+        ],
+        "to": "danger_stop_site",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "hall"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "hall",
+          "companions": []
+        },
+        "depart": []
+      },
+      "danger_decoy_escape": {
+        "from": [
+          "danger"
+        ],
+        "ending": "stop",
+        "requires": true,
+        "once": false,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "stop"
+          }
+        ]
+      },
+      "danger_decoy_loss": {
+        "from": [
+          "danger"
+        ],
+        "ending": "injured",
+        "requires": true,
+        "once": false,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "injured"
+          }
+        ]
+      }
+    },
+    "endings": {
+      "stop": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q151.values.resolution"
+        },
+        "right": "stop"
+      },
+      "decoy": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q151.values.resolution"
+        },
+        "right": "decoy"
+      },
+      "injured": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q151.values.resolution"
+        },
+        "right": "injured"
+      }
+    },
+    "worldPlaces": {
+      "entry": {
+        "kind": "town",
+        "location": "e2_q151_entry"
+      },
+      "stage": {
+        "kind": "town",
+        "location": "e2_q151_stage"
+      },
+      "danger": {
+        "kind": "town",
+        "location": "e2_q151_danger"
+      },
+      "hall": {
+        "kind": "town",
+        "location": "e2_q151_hall"
+      }
+    },
+    "revision": 1
+  }
+}

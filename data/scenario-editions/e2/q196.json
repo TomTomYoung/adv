@@ -1,0 +1,2711 @@
+{
+  "schemaVersion": 1,
+  "id": "q196",
+  "number": 196,
+  "title": "英雄の名を消す日",
+  "client": "広場の記録係",
+  "brief": "英雄像の名を変える相談を手伝ってください。",
+  "region": 10,
+  "type": "authored_progression",
+  "recommendedLevel": 10,
+  "requires": null,
+  "unlockHint": "英雄像の広場の英雄像の台座へ向かう。",
+  "events": [
+    {
+      "id": "q196_scene",
+      "title": "英雄の名を消す日：広場の記録係",
+      "points": [
+        {
+          "map": "region_10_f2",
+          "x": 2,
+          "y": 1,
+          "dungeon": "region_10"
+        }
+      ],
+      "kind": "decision",
+      "trigger": "interact",
+      "safe": true,
+      "script": "q196.flow.visit",
+      "role": "decision",
+      "visibleWhen": {
+        "op": "and",
+        "args": [
+          {
+            "op": "or",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q196.stage"
+                },
+                "right": "active"
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q196.stage"
+                },
+                "right": "completed"
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "flags.legacyStoryRoutes.q196"
+            },
+            "right": true
+          }
+        ]
+      },
+      "dungeon": "region_10"
+    }
+  ],
+  "locations": [
+    {
+      "map": "region_10_f2",
+      "x": 2,
+      "y": 1,
+      "object": "q196_scene",
+      "role": "decision"
+    }
+  ],
+  "outcomes": {
+    "common": {
+      "label": "皆の記念物",
+      "text": "共同管理の碑になった。英雄は自分の名より先に、子供が触れられる高さの小さな手形を指した。",
+      "gold": 165,
+      "xp": 105,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q196.values.resolution"
+        },
+        "right": "common"
+      }
+    },
+    "add": {
+      "label": "増えた名前",
+      "text": "英雄の名の下に救助者の名が増えた。有名な名が集める支援と、他の働きを両方残した。",
+      "gold": 165,
+      "xp": 105,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q196.values.resolution"
+        },
+        "right": "add"
+      }
+    },
+    "dual": {
+      "label": "確かな手形の碑",
+      "text": "名前を推測で埋めず、手形と救助の事実を別碑で伝えた。分からない欄は、これから調べる場所として残した。",
+      "gold": 165,
+      "xp": 105,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q196.values.resolution"
+        },
+        "right": "dual"
+      }
+    }
+  },
+  "model": {
+    "source": "authoring/editions/e2/field-routes/regions.mjs",
+    "sourceDraft": "https://app.notion.com/p/3d7c3c1966b381e293decc4199c9ed94",
+    "revision": "scenario-edition-e2-q196-r1",
+    "world": {
+      "truth": "像の台座の下には、多数の手形がある。最初は建設労働者の印に見せ、救助時に手をつないだ者たちの記念と明かす。一人の象徴が人を助けた事実もあり、名を削れば支援が自動的に公平になるわけではない。",
+      "fixedPast": "英雄像の改刻を、石工の娘ハルが依頼する。像には一人の名だけがあり、他の救援者の功績が忘れられている。英雄本人は追加に賛成だが、彼の名で寄付を集める基金は収入減を恐れる。"
+    },
+    "agents": [
+      {
+        "id": "cast",
+        "name": "広場の記録係",
+        "beliefsAndGoals": "英雄像の改刻を、石工の娘ハルが依頼する。像には一人の名だけがあり、他の救援者の功績が忘れられている。英雄本人は追加に賛成だが、彼の名で寄付を集める基金は収入減を恐れる。"
+      },
+      {
+        "id": "party",
+        "name": "冒険者の隊",
+        "goal": "英雄像の名を変える相談を手伝ってください。"
+      }
+    ],
+    "conflict": {
+      "request": "英雄像の名を変える相談を手伝ってください。",
+      "progression": "救助者を訪ねて名前の公開許可を受け、寄付への依存を残すか共同管理へ変える。"
+    },
+    "narrative": {
+      "viewpoint": "冒険者の観察と当事者の発言",
+      "units": [
+        {
+          "id": "entry",
+          "script": "q196.field.entry",
+          "assertion": {
+            "title": "英雄像の台座",
+            "place": "entry",
+            "cast": [
+              {
+                "entity": "entryResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q196.values.entryResidentAt"
+                  },
+                  "right": "entry"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "names_add_site",
+          "script": "q196.field.names_add_site",
+          "assertion": {
+            "title": "英雄像の台座",
+            "place": "entry",
+            "cast": [
+              {
+                "entity": "entryResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q196.values.entryResidentAt"
+                  },
+                  "right": "entry"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "names_unknown_site",
+          "script": "q196.field.names_unknown_site",
+          "assertion": {
+            "title": "英雄像の台座",
+            "place": "entry",
+            "cast": [
+              {
+                "entity": "entryResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q196.values.entryResidentAt"
+                  },
+                  "right": "entry"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "names",
+          "script": "q196.field.names",
+          "assertion": {
+            "title": "救助者の集会所",
+            "place": "names",
+            "cast": [
+              {
+                "entity": "namesResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q196.values.namesResidentAt"
+                  },
+                  "right": "names"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "fund_common_site",
+          "script": "q196.field.fund_common_site",
+          "assertion": {
+            "title": "英雄像の台座",
+            "place": "entry",
+            "cast": [
+              {
+                "entity": "entryResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q196.values.entryResidentAt"
+                  },
+                  "right": "entry"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "fund_add_site",
+          "script": "q196.field.fund_add_site",
+          "assertion": {
+            "title": "英雄像の台座",
+            "place": "entry",
+            "cast": [
+              {
+                "entity": "entryResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q196.values.entryResidentAt"
+                  },
+                  "right": "entry"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "fund",
+          "script": "q196.field.fund",
+          "assertion": {
+            "title": "基金の事務所",
+            "place": "fund",
+            "cast": [
+              {
+                "entity": "fundResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q196.values.fundResidentAt"
+                  },
+                  "right": "fund"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        }
+      ]
+    },
+    "audience": {
+      "initialHypothesis": "英雄像の名を変える相談を手伝ってください。"
+    },
+    "reveal": {
+      "newInformation": "像の台座の下には、多数の手形がある。最初は建設労働者の印に見せ、救助時に手をつないだ者たちの記念と明かす。一人の象徴が人を助けた事実もあり、名を削れば支援が自動的に公平になるわけではない。",
+      "retroactiveTargets": [],
+      "policy": "各経路で提示した本文だけを後続の選択の根拠とする",
+      "gate": null,
+      "window": "個別の場面・行為・当事者の応答に沿って開示する",
+      "earlyDiscovery": "原稿の各選択で定義。二地点の回収は要求しない",
+      "missedProof": "その場で得た情報と選んだ行為が、次の場面を決める"
+    },
+    "beats": [
+      {
+        "id": "entry",
+        "script": "q196.field.entry",
+        "assertion": {
+          "title": "英雄像の台座",
+          "place": "entry",
+          "cast": [
+            {
+              "entity": "entryResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q196.values.entryResidentAt"
+                },
+                "right": "entry"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "names_add_site",
+        "script": "q196.field.names_add_site",
+        "assertion": {
+          "title": "英雄像の台座",
+          "place": "entry",
+          "cast": [
+            {
+              "entity": "entryResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q196.values.entryResidentAt"
+                },
+                "right": "entry"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "names_unknown_site",
+        "script": "q196.field.names_unknown_site",
+        "assertion": {
+          "title": "英雄像の台座",
+          "place": "entry",
+          "cast": [
+            {
+              "entity": "entryResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q196.values.entryResidentAt"
+                },
+                "right": "entry"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "names",
+        "script": "q196.field.names",
+        "assertion": {
+          "title": "救助者の集会所",
+          "place": "names",
+          "cast": [
+            {
+              "entity": "namesResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q196.values.namesResidentAt"
+                },
+                "right": "names"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "fund_common_site",
+        "script": "q196.field.fund_common_site",
+        "assertion": {
+          "title": "英雄像の台座",
+          "place": "entry",
+          "cast": [
+            {
+              "entity": "entryResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q196.values.entryResidentAt"
+                },
+                "right": "entry"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "fund_add_site",
+        "script": "q196.field.fund_add_site",
+        "assertion": {
+          "title": "英雄像の台座",
+          "place": "entry",
+          "cast": [
+            {
+              "entity": "entryResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q196.values.entryResidentAt"
+                },
+                "right": "entry"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "fund",
+        "script": "q196.field.fund",
+        "assertion": {
+          "title": "基金の事務所",
+          "place": "fund",
+          "cast": [
+            {
+              "entity": "fundResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q196.values.fundResidentAt"
+                },
+                "right": "fund"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      }
+    ],
+    "adaptation": {
+      "setting": "各地域の地下居住区・周辺集落への出張。場面内の移動は文章で表現",
+      "reward": "原稿の修理券・紹介等の報酬は、この版ではギルドの定額金・経験値へ換算。特殊な権利のUIや自動加入は提供しない",
+      "npc": "固有NPCは物語内の同行者。戦闘パーティーへ自動追加しない",
+      "limits": []
+    },
+    "stateRegistry": [
+      {
+        "path": "stories.q196.values.partyAt",
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "names",
+          "fund",
+          "transit"
+        ],
+        "meaning": "party の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q196.values.entryResidentAt",
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "names",
+          "fund",
+          "transit"
+        ],
+        "meaning": "entryResident の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q196.values.namesResidentAt",
+        "type": "enum",
+        "initial": "names",
+        "values": [
+          "entry",
+          "names",
+          "fund",
+          "transit"
+        ],
+        "meaning": "namesResident の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q196.values.fundResidentAt",
+        "type": "enum",
+        "initial": "fund",
+        "values": [
+          "entry",
+          "names",
+          "fund",
+          "transit"
+        ],
+        "meaning": "fundResident の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q196.values.resolution",
+        "type": "enum",
+        "initial": "open",
+        "values": [
+          "open",
+          "common",
+          "add",
+          "dual"
+        ],
+        "meaning": "現場で確定した結末",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      }
+    ],
+    "graph": [
+      {
+        "id": "entry",
+        "text": "英雄像の足元に、小さな救助者の手形がある。英雄は名前の追加に賛成だが、寄付者は有名な名を失うことを恐れる。",
+        "options": [
+          {
+            "id": "people",
+            "text": "手形を残した救助者を訪ねる",
+            "to": "names",
+            "action": "entry_people",
+            "when": true
+          },
+          {
+            "id": "dual",
+            "text": "未確認の名を断定せず、手形の別碑を作る",
+            "to": "@dual",
+            "action": "entry_dual",
+            "when": true
+          }
+        ]
+      },
+      {
+        "id": "names_add_site",
+        "text": "石の下に手形がいくつも残る。",
+        "options": [
+          {
+            "id": "perform",
+            "text": "英雄の名を残し、同意した救助者の名を追記する",
+            "to": "@add",
+            "action": "names_add_site_perform",
+            "when": true
+          },
+          {
+            "id": "back",
+            "text": "救助者の集会所へ戻る",
+            "to": "names",
+            "action": "names_add_site_back"
+          }
+        ]
+      },
+      {
+        "id": "names_unknown_site",
+        "text": "石の下に手形がいくつも残る。",
+        "options": [
+          {
+            "id": "perform",
+            "text": "名の掲載は見送り、手形を別碑へ残す",
+            "to": "@dual",
+            "action": "names_unknown_site_perform",
+            "when": true
+          },
+          {
+            "id": "back",
+            "text": "救助者の集会所へ戻る",
+            "to": "names",
+            "action": "names_unknown_site_back"
+          }
+        ]
+      },
+      {
+        "id": "names",
+        "text": "川で助けた人と広場で運んだ人が集まり、互いの役割を確かめた。名を載せることにも同意した。",
+        "options": [
+          {
+            "id": "add",
+            "text": "英雄像の台座へ",
+            "to": "names_add_site",
+            "action": "names_add",
+            "when": true
+          },
+          {
+            "id": "fund",
+            "text": "共同の記念物にするため維持費を相談する",
+            "to": "fund",
+            "action": "names_fund",
+            "when": true
+          },
+          {
+            "id": "unknown",
+            "text": "英雄像の台座へ",
+            "to": "names_unknown_site",
+            "action": "names_unknown",
+            "when": true
+          }
+        ]
+      },
+      {
+        "id": "fund_common_site",
+        "text": "石の下に手形がいくつも残る。",
+        "options": [
+          {
+            "id": "perform",
+            "text": "役割と費用を住民へ分け、共同管理を結ぶ",
+            "to": "@common",
+            "action": "fund_common_site_perform",
+            "when": true
+          },
+          {
+            "id": "back",
+            "text": "基金の事務所へ戻る",
+            "to": "fund",
+            "action": "fund_common_site_back"
+          }
+        ]
+      },
+      {
+        "id": "fund_add_site",
+        "text": "石の下に手形がいくつも残る。",
+        "options": [
+          {
+            "id": "perform",
+            "text": "従来の支援を保ち、救助者を追記する",
+            "to": "@add",
+            "action": "fund_add_site_perform",
+            "when": true
+          },
+          {
+            "id": "back",
+            "text": "基金の事務所へ戻る",
+            "to": "fund",
+            "action": "fund_add_site_back"
+          }
+        ]
+      },
+      {
+        "id": "fund",
+        "text": "寄付者は名が変われば従来の額は出せないと言う。住民は掃除と修理の小口負担を引き受けると申し出た。",
+        "options": [
+          {
+            "id": "common",
+            "text": "英雄像の台座へ",
+            "to": "fund_common_site",
+            "action": "fund_common",
+            "when": true
+          },
+          {
+            "id": "add",
+            "text": "英雄像の台座へ",
+            "to": "fund_add_site",
+            "action": "fund_add",
+            "when": true
+          }
+        ]
+      }
+    ],
+    "progression": "救助者を訪ねて名前の公開許可を受け、寄付への依存を残すか共同管理へ変える。",
+    "flowVersion": 2,
+    "entryScript": "q196.field.visit",
+    "choiceContract": {
+      "progression": "救助者を訪ねて名前の公開許可を受け、寄付への依存を残すか共同管理へ変える。",
+      "resources": "明記した資材・金のみ消費。戦闘付き作業は勝利まで消費しない",
+      "residue": "完了後の結末・各場面で得た合意と行為を保持"
+    },
+    "standard": {
+      "id": "game-scenario-model",
+      "version": "1.1",
+      "source": "https://app.notion.com/p/v1-1-3dac3c1966b38069ab3bf87729e453c4",
+      "adapter": "adv-story-state/1",
+      "scope": "quest-episode"
+    },
+    "edition": {
+      "id": "e2",
+      "revision": 1,
+      "inherits": "e1"
+    },
+    "preserveAcceptedRoute": true,
+    "currentStoryScriptPrefix": "q196.field.",
+    "interruptionRoutes": [],
+    "interruptionEntries": []
+  },
+  "scripts": {
+    "q196.scene.entry": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q196.node",
+          "value": "entry"
+        },
+        {
+          "op": "say",
+          "text": "像の台座に救助者たちの小さな手形がある。名は一人だけだ。英雄本人は賛成したが、支援者は有名な名を失うと寄付が減ると言う。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "witness_a",
+              "text": "川側の救助者へ、名前と役割を確かめる",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "flags.quest.q196.a"
+                      },
+                      "right": true
+                    }
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "set",
+                  "target": "flags.quest.q196.a",
+                  "value": true
+                },
+                {
+                  "op": "jump",
+                  "script": "q196.scene.entry"
+                }
+              ]
+            },
+            {
+              "id": "witness_b",
+              "text": "広場側の記録と照合する",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "flags.quest.q196.b"
+                      },
+                      "right": true
+                    }
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "set",
+                  "target": "flags.quest.q196.b",
+                  "value": true
+                },
+                {
+                  "op": "jump",
+                  "script": "q196.scene.entry"
+                }
+              ]
+            },
+            {
+              "id": "fund",
+              "text": "寄付者と共同管理の費用を相談する",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "flags.quest.q196.fund"
+                      },
+                      "right": true
+                    }
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "set",
+                  "target": "flags.quest.q196.fund",
+                  "value": true
+                },
+                {
+                  "op": "jump",
+                  "script": "q196.scene.entry"
+                }
+              ]
+            },
+            {
+              "id": "common",
+              "text": "確認した名を載せ、共同の記念物へ変える",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "flags.quest.q196.a"
+                    },
+                    "right": true
+                  },
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "flags.quest.q196.b"
+                    },
+                    "right": true
+                  },
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "flags.quest.q196.fund"
+                    },
+                    "right": true
+                  }
+                ]
+              },
+              "requirement": "先に関係者との確認が必要",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q196.end.common"
+                }
+              ]
+            },
+            {
+              "id": "add",
+              "text": "英雄の名を残し、確認した救助者を追記する",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "flags.quest.q196.a"
+                    },
+                    "right": true
+                  },
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "flags.quest.q196.b"
+                    },
+                    "right": true
+                  }
+                ]
+              },
+              "requirement": "先に関係者との確認が必要",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q196.end.add"
+                }
+              ]
+            },
+            {
+              "id": "dual",
+              "text": "未確認の名は断定せず、手形を伝える別碑を建てる",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q196.end.dual"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q196.end.common": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q196.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "共同管理の碑になった。英雄は自分の名より先に、子供が触れられる高さの小さな手形を指した。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q196",
+              "outcome": "common"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q196.end.add": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q196.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "英雄の名の下に救助者の名が増えた。有名な名が集める支援と、他の働きを両方残した。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q196",
+              "outcome": "add"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q196.end.dual": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q196.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "名前を推測で埋めず、手形と救助の事実を別碑で伝えた。分からない欄は、これから調べる場所として残した。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q196",
+              "outcome": "dual"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q196.visit": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q196.stage"
+            },
+            "right": "completed"
+          },
+          "then": [
+            {
+              "op": "switch",
+              "value": {
+                "ref": "quests.q196.outcome"
+              },
+              "cases": [
+                {
+                  "equals": "common",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "共同管理の碑になった。英雄は自分の名より先に、子供が触れられる高さの小さな手形を指した。"
+                    }
+                  ]
+                },
+                {
+                  "equals": "add",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "英雄の名の下に救助者の名が増えた。有名な名が集める支援と、他の働きを両方残した。"
+                    }
+                  ]
+                },
+                {
+                  "equals": "dual",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "名前を推測で埋めず、手形と救助の事実を別碑で伝えた。分からない欄は、これから調べる場所として残した。"
+                    }
+                  ]
+                }
+              ],
+              "default": []
+            }
+          ],
+          "else": [
+            {
+              "op": "switch",
+              "value": {
+                "ref": "flags.quest.q196.node"
+              },
+              "cases": [
+                {
+                  "equals": "entry",
+                  "commands": [
+                    {
+                      "op": "jump",
+                      "script": "q196.scene.entry"
+                    }
+                  ]
+                }
+              ],
+              "default": [
+                {
+                  "op": "jump",
+                  "script": "q196.scene.entry"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q196.flow.entry": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.flow.q196.node",
+          "value": "entry"
+        },
+        {
+          "op": "say",
+          "text": "英雄像の足元に、小さな救助者の手形がある。英雄は名前の追加に賛成だが、寄付者は有名な名を失うことを恐れる。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "people",
+              "text": "手形を残した救助者を訪ねる",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q196.flow.names"
+                }
+              ]
+            },
+            {
+              "id": "dual",
+              "text": "未確認の名を断定せず、手形の別碑を作る",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q196.flow.end.dual"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q196.flow.names": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.flow.q196.node",
+          "value": "names"
+        },
+        {
+          "op": "say",
+          "text": "川で助けた人と広場で運んだ人が集まり、互いの役割を確かめた。名を載せることにも同意した。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "add",
+              "text": "英雄の名を残し、同意した救助者の名を追記する",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q196.flow.end.add"
+                }
+              ]
+            },
+            {
+              "id": "fund",
+              "text": "共同の記念物にするため維持費を相談する",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q196.flow.fund"
+                }
+              ]
+            },
+            {
+              "id": "unknown",
+              "text": "名の掲載は見送り、手形を別碑へ残す",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q196.flow.end.dual"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q196.flow.fund": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.flow.q196.node",
+          "value": "fund"
+        },
+        {
+          "op": "say",
+          "text": "寄付者は名が変われば従来の額は出せないと言う。住民は掃除と修理の小口負担を引き受けると申し出た。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "common",
+              "text": "役割と費用を住民へ分け、共同管理を結ぶ",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q196.flow.end.common"
+                }
+              ]
+            },
+            {
+              "id": "add",
+              "text": "従来の支援を保ち、救助者を追記する",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q196.flow.end.add"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q196.flow.end.common": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q196.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "共同管理の碑になった。英雄は自分の名より先に、子供が触れられる高さの小さな手形を指した。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q196",
+              "outcome": "common"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q196.flow.end.add": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q196.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "英雄の名の下に救助者の名が増えた。有名な名が集める支援と、他の働きを両方残した。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q196",
+              "outcome": "add"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q196.flow.end.dual": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q196.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "名前を推測で埋めず、手形と救助の事実を別碑で伝えた。分からない欄は、これから調べる場所として残した。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q196",
+              "outcome": "dual"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q196.flow.visit": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q196.stage"
+            },
+            "right": "completed"
+          },
+          "then": [
+            {
+              "op": "switch",
+              "value": {
+                "ref": "quests.q196.outcome"
+              },
+              "cases": [
+                {
+                  "equals": "common",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "共同管理の碑になった。英雄は自分の名より先に、子供が触れられる高さの小さな手形を指した。"
+                    }
+                  ]
+                },
+                {
+                  "equals": "add",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "英雄の名の下に救助者の名が増えた。有名な名が集める支援と、他の働きを両方残した。"
+                    }
+                  ]
+                },
+                {
+                  "equals": "dual",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "名前を推測で埋めず、手形と救助の事実を別碑で伝えた。分からない欄は、これから調べる場所として残した。"
+                    }
+                  ]
+                }
+              ],
+              "default": []
+            }
+          ],
+          "else": [
+            {
+              "op": "if",
+              "condition": {
+                "op": "eq",
+                "left": {
+                  "ref": "flags.legacyQuestRoutes.q196"
+                },
+                "right": true
+              },
+              "then": [
+                {
+                  "op": "jump",
+                  "script": "q196.visit"
+                }
+              ],
+              "else": [
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "flags.flow.q196.node"
+                  },
+                  "cases": [
+                    {
+                      "equals": "entry",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q196.flow.entry"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "names",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q196.flow.names"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "fund",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q196.flow.fund"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": [
+                    {
+                      "op": "jump",
+                      "script": "q196.flow.entry"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q196.field.entry": {
+      "storyQuest": "q196",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q196",
+          "scene": "entry"
+        },
+        {
+          "op": "narrate",
+          "text": "英雄像の足元に、小さな救助者の手形がある。英雄は名前の追加に賛成だが、寄付者は有名な名を失うことを恐れる。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "people",
+              "text": "手形を残した救助者を訪ねる",
+              "storyAction": {
+                "quest": "q196",
+                "action": "entry_people"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q196",
+                  "action": "entry_people"
+                }
+              ]
+            },
+            {
+              "id": "dual",
+              "text": "未確認の名を断定せず、手形の別碑を作る",
+              "storyAction": {
+                "quest": "q196",
+                "action": "entry_dual"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q196",
+                  "action": "entry_dual"
+                },
+                {
+                  "op": "jump",
+                  "script": "q196.field.end.dual"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q196.field.names_add_site": {
+      "storyQuest": "q196",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q196",
+          "scene": "names_add_site"
+        },
+        {
+          "op": "narrate",
+          "text": "石の下に手形がいくつも残る。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "perform",
+              "text": "英雄の名を残し、同意した救助者の名を追記する",
+              "storyAction": {
+                "quest": "q196",
+                "action": "names_add_site_perform"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q196",
+                  "action": "names_add_site_perform"
+                },
+                {
+                  "op": "jump",
+                  "script": "q196.field.end.add"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "救助者の集会所へ戻る",
+              "storyAction": {
+                "quest": "q196",
+                "action": "names_add_site_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q196",
+                  "action": "names_add_site_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q196.field.names_unknown_site": {
+      "storyQuest": "q196",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q196",
+          "scene": "names_unknown_site"
+        },
+        {
+          "op": "narrate",
+          "text": "石の下に手形がいくつも残る。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "perform",
+              "text": "名の掲載は見送り、手形を別碑へ残す",
+              "storyAction": {
+                "quest": "q196",
+                "action": "names_unknown_site_perform"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q196",
+                  "action": "names_unknown_site_perform"
+                },
+                {
+                  "op": "jump",
+                  "script": "q196.field.end.dual"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "救助者の集会所へ戻る",
+              "storyAction": {
+                "quest": "q196",
+                "action": "names_unknown_site_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q196",
+                  "action": "names_unknown_site_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q196.field.names": {
+      "storyQuest": "q196",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q196",
+          "scene": "names"
+        },
+        {
+          "op": "narrate",
+          "text": "川で助けた人と広場で運んだ人が集まり、互いの役割を確かめた。名を載せることにも同意した。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "add",
+              "text": "英雄像の台座へ",
+              "storyAction": {
+                "quest": "q196",
+                "action": "names_add"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q196",
+                  "action": "names_add"
+                }
+              ]
+            },
+            {
+              "id": "fund",
+              "text": "共同の記念物にするため維持費を相談する",
+              "storyAction": {
+                "quest": "q196",
+                "action": "names_fund"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q196",
+                  "action": "names_fund"
+                }
+              ]
+            },
+            {
+              "id": "unknown",
+              "text": "英雄像の台座へ",
+              "storyAction": {
+                "quest": "q196",
+                "action": "names_unknown"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q196",
+                  "action": "names_unknown"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q196.field.fund_common_site": {
+      "storyQuest": "q196",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q196",
+          "scene": "fund_common_site"
+        },
+        {
+          "op": "narrate",
+          "text": "石の下に手形がいくつも残る。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "perform",
+              "text": "役割と費用を住民へ分け、共同管理を結ぶ",
+              "storyAction": {
+                "quest": "q196",
+                "action": "fund_common_site_perform"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q196",
+                  "action": "fund_common_site_perform"
+                },
+                {
+                  "op": "jump",
+                  "script": "q196.field.end.common"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "基金の事務所へ戻る",
+              "storyAction": {
+                "quest": "q196",
+                "action": "fund_common_site_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q196",
+                  "action": "fund_common_site_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q196.field.fund_add_site": {
+      "storyQuest": "q196",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q196",
+          "scene": "fund_add_site"
+        },
+        {
+          "op": "narrate",
+          "text": "石の下に手形がいくつも残る。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "perform",
+              "text": "従来の支援を保ち、救助者を追記する",
+              "storyAction": {
+                "quest": "q196",
+                "action": "fund_add_site_perform"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q196",
+                  "action": "fund_add_site_perform"
+                },
+                {
+                  "op": "jump",
+                  "script": "q196.field.end.add"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "基金の事務所へ戻る",
+              "storyAction": {
+                "quest": "q196",
+                "action": "fund_add_site_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q196",
+                  "action": "fund_add_site_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q196.field.fund": {
+      "storyQuest": "q196",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q196",
+          "scene": "fund"
+        },
+        {
+          "op": "narrate",
+          "text": "寄付者は名が変われば従来の額は出せないと言う。住民は掃除と修理の小口負担を引き受けると申し出た。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "common",
+              "text": "英雄像の台座へ",
+              "storyAction": {
+                "quest": "q196",
+                "action": "fund_common"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q196",
+                  "action": "fund_common"
+                }
+              ]
+            },
+            {
+              "id": "add",
+              "text": "英雄像の台座へ",
+              "storyAction": {
+                "quest": "q196",
+                "action": "fund_add"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q196",
+                  "action": "fund_add"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q196.field.end.common": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q196.flow.end.common"
+        }
+      ]
+    },
+    "q196.field.end.add": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q196.flow.end.add"
+        }
+      ]
+    },
+    "q196.field.end.dual": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q196.flow.end.dual"
+        }
+      ]
+    },
+    "q196.field.visit": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "flags.legacyStoryRoutes.q196"
+            },
+            "right": true
+          },
+          "then": [
+            {
+              "op": "jump",
+              "script": "q196.flow.visit"
+            }
+          ],
+          "else": [
+            {
+              "op": "if",
+              "condition": {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q196.stage"
+                },
+                "right": "completed"
+              },
+              "then": [
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "quests.q196.outcome"
+                  },
+                  "cases": [
+                    {
+                      "equals": "common",
+                      "commands": [
+                        {
+                          "op": "narrate",
+                          "text": "共同管理の碑になった。英雄は自分の名より先に、子供が触れられる高さの小さな手形を指した。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "add",
+                      "commands": [
+                        {
+                          "op": "narrate",
+                          "text": "英雄の名の下に救助者の名が増えた。有名な名が集める支援と、他の働きを両方残した。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "dual",
+                      "commands": [
+                        {
+                          "op": "narrate",
+                          "text": "名前を推測で埋めず、手形と救助の事実を別碑で伝えた。分からない欄は、これから調べる場所として残した。"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": []
+                }
+              ],
+              "else": [
+                {
+                  "op": "story.init",
+                  "quest": "q196"
+                },
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "stories.q196.scene"
+                  },
+                  "cases": [
+                    {
+                      "equals": "entry",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q196.field.entry"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "names_add_site",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q196.field.names_add_site"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "names_unknown_site",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q196.field.names_unknown_site"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "names",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q196.field.names"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "fund_common_site",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q196.field.fund_common_site"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "fund_add_site",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q196.field.fund_add_site"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "fund",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q196.field.fund"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": [
+                    {
+                      "op": "jump",
+                      "script": "q196.field.entry"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "story": {
+    "version": 1,
+    "modelVersion": "1.1",
+    "places": {
+      "entry": "英雄像の台座",
+      "names": "救助者の集会所",
+      "fund": "基金の事務所",
+      "transit": "移動中（現在地はワールド状態）"
+    },
+    "connections": [
+      [
+        "transit",
+        "entry"
+      ],
+      [
+        "transit",
+        "names"
+      ],
+      [
+        "transit",
+        "fund"
+      ]
+    ],
+    "registry": {
+      "partyAt": {
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "names",
+          "fund",
+          "transit"
+        ],
+        "meaning": "party の所在または保持者"
+      },
+      "entryResidentAt": {
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "names",
+          "fund",
+          "transit"
+        ],
+        "meaning": "entryResident の所在または保持者"
+      },
+      "namesResidentAt": {
+        "type": "enum",
+        "initial": "names",
+        "values": [
+          "entry",
+          "names",
+          "fund",
+          "transit"
+        ],
+        "meaning": "namesResident の所在または保持者"
+      },
+      "fundResidentAt": {
+        "type": "enum",
+        "initial": "fund",
+        "values": [
+          "entry",
+          "names",
+          "fund",
+          "transit"
+        ],
+        "meaning": "fundResident の所在または保持者"
+      },
+      "resolution": {
+        "type": "enum",
+        "initial": "open",
+        "values": [
+          "open",
+          "common",
+          "add",
+          "dual"
+        ],
+        "meaning": "現場で確定した結末"
+      }
+    },
+    "entities": {
+      "party": {
+        "holder": "partyAt",
+        "kind": "group"
+      },
+      "entryResident": {
+        "holder": "entryResidentAt",
+        "kind": "person",
+        "character": "e2_q196_entryResident"
+      },
+      "namesResident": {
+        "holder": "namesResidentAt",
+        "kind": "person",
+        "character": "e2_q196_namesResident"
+      },
+      "fundResident": {
+        "holder": "fundResidentAt",
+        "kind": "person",
+        "character": "e2_q196_fundResident"
+      }
+    },
+    "propositions": {},
+    "initialKnowledge": {},
+    "invariants": [],
+    "scenes": {
+      "entry": {
+        "title": "英雄像の台座",
+        "place": "entry",
+        "cast": [
+          {
+            "entity": "entryResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q196.values.entryResidentAt"
+              },
+              "right": "entry"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "names_add_site": {
+        "title": "英雄像の台座",
+        "place": "entry",
+        "cast": [
+          {
+            "entity": "entryResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q196.values.entryResidentAt"
+              },
+              "right": "entry"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "names_unknown_site": {
+        "title": "英雄像の台座",
+        "place": "entry",
+        "cast": [
+          {
+            "entity": "entryResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q196.values.entryResidentAt"
+              },
+              "right": "entry"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "names": {
+        "title": "救助者の集会所",
+        "place": "names",
+        "cast": [
+          {
+            "entity": "namesResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q196.values.namesResidentAt"
+              },
+              "right": "names"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "fund_common_site": {
+        "title": "英雄像の台座",
+        "place": "entry",
+        "cast": [
+          {
+            "entity": "entryResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q196.values.entryResidentAt"
+              },
+              "right": "entry"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "fund_add_site": {
+        "title": "英雄像の台座",
+        "place": "entry",
+        "cast": [
+          {
+            "entity": "entryResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q196.values.entryResidentAt"
+              },
+              "right": "entry"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "fund": {
+        "title": "基金の事務所",
+        "place": "fund",
+        "cast": [
+          {
+            "entity": "fundResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q196.values.fundResidentAt"
+              },
+              "right": "fund"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      }
+    },
+    "actions": {
+      "entry_people": {
+        "from": [
+          "entry"
+        ],
+        "to": "names",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "names"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "names",
+          "companions": []
+        },
+        "depart": []
+      },
+      "entry_dual": {
+        "from": [
+          "entry"
+        ],
+        "ending": "dual",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "dual"
+          }
+        ],
+        "once": false
+      },
+      "names_add_site_perform": {
+        "from": [
+          "names_add_site"
+        ],
+        "ending": "add",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "add"
+          }
+        ],
+        "once": false
+      },
+      "names_add_site_back": {
+        "from": [
+          "names_add_site"
+        ],
+        "to": "names",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "names"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "names",
+          "companions": []
+        },
+        "depart": []
+      },
+      "names_unknown_site_perform": {
+        "from": [
+          "names_unknown_site"
+        ],
+        "ending": "dual",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "dual"
+          }
+        ],
+        "once": false
+      },
+      "names_unknown_site_back": {
+        "from": [
+          "names_unknown_site"
+        ],
+        "to": "names",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "names"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "names",
+          "companions": []
+        },
+        "depart": []
+      },
+      "names_add": {
+        "from": [
+          "names"
+        ],
+        "to": "names_add_site",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "entry"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "entry",
+          "companions": []
+        },
+        "depart": []
+      },
+      "names_fund": {
+        "from": [
+          "names"
+        ],
+        "to": "fund",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "fund"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "fund",
+          "companions": []
+        },
+        "depart": []
+      },
+      "names_unknown": {
+        "from": [
+          "names"
+        ],
+        "to": "names_unknown_site",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "entry"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "entry",
+          "companions": []
+        },
+        "depart": []
+      },
+      "fund_common_site_perform": {
+        "from": [
+          "fund_common_site"
+        ],
+        "ending": "common",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "common"
+          }
+        ],
+        "once": false
+      },
+      "fund_common_site_back": {
+        "from": [
+          "fund_common_site"
+        ],
+        "to": "fund",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "fund"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "fund",
+          "companions": []
+        },
+        "depart": []
+      },
+      "fund_add_site_perform": {
+        "from": [
+          "fund_add_site"
+        ],
+        "ending": "add",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "add"
+          }
+        ],
+        "once": false
+      },
+      "fund_add_site_back": {
+        "from": [
+          "fund_add_site"
+        ],
+        "to": "fund",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "fund"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "fund",
+          "companions": []
+        },
+        "depart": []
+      },
+      "fund_common": {
+        "from": [
+          "fund"
+        ],
+        "to": "fund_common_site",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "entry"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "entry",
+          "companions": []
+        },
+        "depart": []
+      },
+      "fund_add": {
+        "from": [
+          "fund"
+        ],
+        "to": "fund_add_site",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "entry"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "entry",
+          "companions": []
+        },
+        "depart": []
+      }
+    },
+    "endings": {
+      "common": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q196.values.resolution"
+        },
+        "right": "common"
+      },
+      "add": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q196.values.resolution"
+        },
+        "right": "add"
+      },
+      "dual": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q196.values.resolution"
+        },
+        "right": "dual"
+      }
+    },
+    "worldPlaces": {
+      "entry": {
+        "kind": "town",
+        "location": "e2_q196_entry"
+      },
+      "names": {
+        "kind": "town",
+        "location": "e2_q196_names"
+      },
+      "fund": {
+        "kind": "town",
+        "location": "e2_q196_fund"
+      }
+    },
+    "revision": 1
+  }
+}

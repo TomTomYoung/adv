@@ -1,0 +1,2290 @@
+{
+  "schemaVersion": 1,
+  "id": "q129",
+  "number": 129,
+  "title": "傷を見せない隊長",
+  "client": "隊長ノエと副官",
+  "brief": "最後の砦への出撃を支援してください。",
+  "region": 3,
+  "type": "scene_graph",
+  "recommendedLevel": 3,
+  "requires": null,
+  "unlockHint": "負傷者の前哨地の前哨地の手当所へ向かう。",
+  "events": [
+    {
+      "id": "q129_scene",
+      "title": "傷を見せない隊長：隊長ノエと副官",
+      "points": [
+        {
+          "map": "region_3_f2",
+          "x": 6,
+          "y": 1,
+          "dungeon": "region_3"
+        }
+      ],
+      "kind": "decision",
+      "trigger": "interact",
+      "safe": true,
+      "script": "q129.visit",
+      "role": "decision",
+      "visibleWhen": {
+        "op": "and",
+        "args": [
+          {
+            "op": "or",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q129.stage"
+                },
+                "right": "active"
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q129.stage"
+                },
+                "right": "completed"
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "flags.legacyStoryRoutes.q129"
+            },
+            "right": true
+          }
+        ]
+      },
+      "dungeon": "region_3"
+    }
+  ],
+  "locations": [
+    {
+      "map": "region_3_f2",
+      "x": 6,
+      "y": 1,
+      "object": "q129_scene",
+      "role": "decision"
+    }
+  ],
+  "outcomes": {
+    "captain": {
+      "label": "隊長の作戦",
+      "text": "砦は確保された。退任を決めるのはノエ自身に残ったが、補給庫の鍵は副官へ預けた。",
+      "gold": 81,
+      "xp": 63,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q129.values.resolution"
+        },
+        "right": "captain"
+      }
+    },
+    "deputy": {
+      "label": "委ねた指揮",
+      "text": "副官の計画として戦果が記録された。ノエは勲章でなく、長年自分だけが持った補給庫の鍵を渡した。",
+      "gold": 81,
+      "xp": 63,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q129.values.resolution"
+        },
+        "right": "deputy"
+      }
+    },
+    "retreat": {
+      "label": "再編の帰還",
+      "text": "作戦は完了しなかった。後退をまとめた仕事は消さず、次の指揮系統を部隊で確認した。",
+      "gold": 81,
+      "xp": 63,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q129.values.resolution"
+        },
+        "right": "retreat"
+      }
+    }
+  },
+  "model": {
+    "source": "authoring/editions/e2/field-routes/regions.mjs",
+    "sourceDraft": "https://app.notion.com/p/3d7c3c1966b38125aeffc8f5049e6960",
+    "revision": "scenario-edition-e2-q129-r1",
+    "world": {
+      "truth": "手袋を外さず地図を押さえる隊長を見せる。高い討伐実績は指揮の根拠だが、現在HPはそれとは別だ。回復前に傷を目撃した者だけが具体的な状態を話せる。回復しても、任せられなかった関係は自動修復しない。",
+      "fixedPast": "隊長ノエは、部下を連れて最後の砦の魔物を討ちたいと言う。彼女は負傷を隠し、退任を弱さと思っている。副官は昇進を望んでいるが、そのために隊長の傷を暴いたと思われたくない。"
+    },
+    "agents": [
+      {
+        "id": "cast",
+        "name": "隊長ノエと副官",
+        "beliefsAndGoals": "隊長ノエは、部下を連れて最後の砦の魔物を討ちたいと言う。彼女は負傷を隠し、退任を弱さと思っている。副官は昇進を望んでいるが、そのために隊長の傷を暴いたと思われたくない。"
+      },
+      {
+        "id": "party",
+        "name": "冒険者の隊",
+        "goal": "最後の砦への出撃を支援してください。"
+      }
+    ],
+    "conflict": {
+      "design": "作戦→治療／偵察／出撃→隊長指揮／副官指揮→帰還。HP不足は出撃前に説明し、治療か指揮変更を選べる。本人の秘密を部下へ公表しなくても、休養を提案できる。敗北・撤退でも副官が後退をまとめた履歴は残す。"
+    },
+    "narrative": {
+      "viewpoint": "冒険者の観察と当事者の発言",
+      "units": [
+        {
+          "id": "entry_treat_done",
+          "script": "q129.field.entry_treat_done",
+          "assertion": {
+            "title": "前哨地の手当所",
+            "place": "entry",
+            "cast": [
+              {
+                "entity": "entryResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q129.values.entryResidentAt"
+                  },
+                  "right": "entry"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "entry",
+          "script": "q129.field.entry",
+          "assertion": {
+            "title": "前哨地の手当所",
+            "place": "entry",
+            "cast": [
+              {
+                "entity": "entryResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q129.values.entryResidentAt"
+                  },
+                  "right": "entry"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "plan_captain_site",
+          "script": "q129.field.plan_captain_site",
+          "assertion": {
+            "title": "防衛線",
+            "place": "front",
+            "cast": [],
+            "requires": true
+          }
+        },
+        {
+          "id": "plan_deputy_site",
+          "script": "q129.field.plan_deputy_site",
+          "assertion": {
+            "title": "防衛線",
+            "place": "front",
+            "cast": [],
+            "requires": true
+          }
+        },
+        {
+          "id": "plan",
+          "script": "q129.field.plan",
+          "assertion": {
+            "title": "作戦卓",
+            "place": "plan",
+            "cast": [
+              {
+                "entity": "planResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q129.values.planResidentAt"
+                  },
+                  "right": "plan"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        }
+      ]
+    },
+    "audience": {
+      "initialHypothesis": "最後の砦への出撃を支援してください。"
+    },
+    "reveal": {
+      "newInformation": "手袋を外さず地図を押さえる隊長を見せる。高い討伐実績は指揮の根拠だが、現在HPはそれとは別だ。回復前に傷を目撃した者だけが具体的な状態を話せる。回復しても、任せられなかった関係は自動修復しない。",
+      "retroactiveTargets": [
+        "source.request",
+        "source.disclosure"
+      ],
+      "policy": "各経路で提示した本文だけを後続の選択の根拠とする"
+    },
+    "beats": [
+      {
+        "id": "entry_treat_done",
+        "script": "q129.field.entry_treat_done",
+        "assertion": {
+          "title": "前哨地の手当所",
+          "place": "entry",
+          "cast": [
+            {
+              "entity": "entryResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q129.values.entryResidentAt"
+                },
+                "right": "entry"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "entry",
+        "script": "q129.field.entry",
+        "assertion": {
+          "title": "前哨地の手当所",
+          "place": "entry",
+          "cast": [
+            {
+              "entity": "entryResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q129.values.entryResidentAt"
+                },
+                "right": "entry"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "plan_captain_site",
+        "script": "q129.field.plan_captain_site",
+        "assertion": {
+          "title": "防衛線",
+          "place": "front",
+          "cast": [],
+          "requires": true
+        }
+      },
+      {
+        "id": "plan_deputy_site",
+        "script": "q129.field.plan_deputy_site",
+        "assertion": {
+          "title": "防衛線",
+          "place": "front",
+          "cast": [],
+          "requires": true
+        }
+      },
+      {
+        "id": "plan",
+        "script": "q129.field.plan",
+        "assertion": {
+          "title": "作戦卓",
+          "place": "plan",
+          "cast": [
+            {
+              "entity": "planResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q129.values.planResidentAt"
+                },
+                "right": "plan"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      }
+    ],
+    "adaptation": {
+      "setting": "各地域の地下居住区・周辺集落への出張。場面内の移動は文章で表現",
+      "reward": "原稿の修理券・紹介等の報酬は、この版ではギルドの定額金・経験値へ換算。特殊な権利のUIや自動加入は提供しない",
+      "npc": "固有NPCは物語内の同行者。戦闘パーティーへ自動追加しない",
+      "limits": [
+        "ノエは出撃パーティーのactorではなく物語NPC。本人の負傷・治療は有限の場面状態で表現。プレイヤーHPから推測しない。"
+      ]
+    },
+    "stateRegistry": [
+      {
+        "path": "stories.q129.values.partyAt",
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "plan",
+          "front",
+          "transit"
+        ],
+        "meaning": "party の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q129.values.entryResidentAt",
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "plan",
+          "front",
+          "transit"
+        ],
+        "meaning": "entryResident の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q129.values.planResidentAt",
+        "type": "enum",
+        "initial": "plan",
+        "values": [
+          "entry",
+          "plan",
+          "front",
+          "transit"
+        ],
+        "meaning": "planResident の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q129.values.wound_seen",
+        "type": "boolean",
+        "initial": false,
+        "meaning": "wound_seen",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q129.values.treated",
+        "type": "boolean",
+        "initial": false,
+        "meaning": "treated",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q129.values.resolution",
+        "type": "enum",
+        "initial": "open",
+        "values": [
+          "open",
+          "captain",
+          "deputy",
+          "retreat"
+        ],
+        "meaning": "現場で確定した結末",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      }
+    ],
+    "graph": [
+      {
+        "id": "entry_treat_done",
+        "text": "包帯を隠したノエが手袋を外すか迷っている。",
+        "options": [
+          {
+            "id": "continue",
+            "text": "作戦卓へ",
+            "to": "plan",
+            "action": "entry_treat_done_continue"
+          }
+        ]
+      },
+      {
+        "id": "entry",
+        "text": "ノエは手袋を外さず地図を押さえる。副官は指揮を望むが、傷を暴いて昇進するのは避けたいと言った。",
+        "options": [
+          {
+            "id": "treat",
+            "text": "本人の許可で治療に立ち会う",
+            "to": "entry_treat_done",
+            "action": "entry_treat",
+            "when": true
+          },
+          {
+            "id": "plan",
+            "text": "負傷の公表を求めず、指揮分担を話す",
+            "to": "plan",
+            "action": "entry_plan",
+            "when": true
+          }
+        ]
+      },
+      {
+        "id": "plan_captain_site",
+        "text": "出撃する隊が持ち場に着く。",
+        "options": [
+          {
+            "id": "perform",
+            "text": "治療を済ませた隊長の作戦で出撃する",
+            "to": "@captain",
+            "action": "plan_captain_site_perform",
+            "combat": true,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q129.values.treated"
+                  },
+                  "right": true
+                }
+              ]
+            }
+          },
+          {
+            "id": "back",
+            "text": "作戦卓へ戻る",
+            "to": "plan",
+            "action": "plan_captain_site_back"
+          }
+        ]
+      },
+      {
+        "id": "plan_deputy_site",
+        "text": "出撃する隊が持ち場に着く。",
+        "options": [
+          {
+            "id": "perform",
+            "text": "本人の承諾で副官へ指揮を渡して出撃する",
+            "to": "@deputy",
+            "action": "plan_deputy_site_perform",
+            "combat": true,
+            "when": true
+          },
+          {
+            "id": "back",
+            "text": "作戦卓へ戻る",
+            "to": "plan",
+            "action": "plan_deputy_site_back"
+          }
+        ]
+      },
+      {
+        "id": "plan",
+        "text": [
+          {
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q129.values.wound_seen"
+              },
+              "right": true
+            },
+            "yes": "治療の場で傷を見た。回復しても、任せられなかった関係まで治るわけではない。",
+            "no": "本人は負傷を認め、未治療では出撃できないと説明した。傷を直接見た証言にはしない。"
+          }
+        ],
+        "options": [
+          {
+            "id": "captain",
+            "text": "防衛線へ",
+            "to": "plan_captain_site",
+            "action": "plan_captain",
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q129.values.treated"
+                  },
+                  "right": true
+                }
+              ]
+            }
+          },
+          {
+            "id": "deputy",
+            "text": "防衛線へ",
+            "to": "plan_deputy_site",
+            "action": "plan_deputy",
+            "when": true
+          },
+          {
+            "id": "treat",
+            "text": "治療の準備へ戻る",
+            "to": "entry",
+            "action": "plan_treat",
+            "when": true
+          },
+          {
+            "id": "retreat",
+            "text": "出撃を見送り部隊を再編する",
+            "to": "@retreat",
+            "action": "plan_retreat",
+            "when": true
+          }
+        ]
+      }
+    ],
+    "standard": {
+      "id": "game-scenario-model",
+      "version": "1.1",
+      "source": "https://app.notion.com/p/v1-1-3dac3c1966b38069ab3bf87729e453c4",
+      "adapter": "adv-story-state/1",
+      "scope": "quest-episode"
+    },
+    "edition": {
+      "id": "e2",
+      "revision": 1,
+      "inherits": "e1"
+    },
+    "entryScript": "q129.field.visit",
+    "preserveAcceptedRoute": true,
+    "currentStoryScriptPrefix": "q129.field.",
+    "interruptionEntries": [
+      "q129.visit",
+      "q129.field.visit"
+    ],
+    "interruptionRoutes": [
+      {
+        "from": "q129.scene.entry",
+        "action": "treat",
+        "option": "treat_supplies",
+        "shortage": "q129.scene.entry.treat.shortage",
+        "resume": "q129.scene.entry.treat.resume",
+        "cost": {
+          "potion": 1
+        }
+      },
+      {
+        "from": "q129.field.entry",
+        "action": "treat",
+        "option": "treat_supplies",
+        "shortage": "q129.field.entry.treat.shortage",
+        "resume": "q129.field.entry.treat.resume",
+        "cost": {
+          "potion": 1
+        }
+      }
+    ]
+  },
+  "scripts": {
+    "q129.scene.entry": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q129.node",
+          "value": "entry"
+        },
+        {
+          "op": "say",
+          "text": "ノエは手袋を外さず地図を押さえる。副官は指揮を望むが、傷を暴いて昇進するのは避けたいと言った。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "treat",
+              "text": "本人の許可で治療に立ち会う",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "has_item",
+                    "item": "potion",
+                    "count": 1
+                  }
+                ]
+              },
+              "requirement": "傷薬 1消費",
+              "commands": [
+                {
+                  "op": "item.take",
+                  "item": "potion",
+                  "count": 1
+                },
+                {
+                  "op": "set",
+                  "target": "flags.quest.q129.wound_seen",
+                  "value": true
+                },
+                {
+                  "op": "set",
+                  "target": "flags.quest.q129.treated",
+                  "value": true
+                },
+                {
+                  "op": "jump",
+                  "script": "q129.scene.plan"
+                }
+              ]
+            },
+            {
+              "id": "plan",
+              "text": "負傷の公表を求めず、指揮分担を話す",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q129.scene.plan"
+                }
+              ]
+            },
+            {
+              "id": "treat_supplies",
+              "text": "傷薬1個を用意しに戻る",
+              "condition": {
+                "op": "not",
+                "arg": {
+                  "op": "has_item",
+                  "item": "potion",
+                  "count": 1
+                }
+              },
+              "visibleWhen": {
+                "op": "not",
+                "arg": {
+                  "op": "has_item",
+                  "item": "potion",
+                  "count": 1
+                }
+              },
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q129.scene.entry.treat.shortage"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q129.scene.plan": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q129.node",
+          "value": "plan"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "flags.quest.q129.wound_seen"
+            },
+            "right": true
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "治療の場で傷を見た。回復しても、任せられなかった関係まで治るわけではない。"
+            }
+          ],
+          "else": [
+            {
+              "op": "say",
+              "text": "本人は負傷を認め、未治療では出撃できないと説明した。傷を直接見た証言にはしない。"
+            }
+          ]
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "captain",
+              "text": "治療を済ませた隊長の作戦で出撃する",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "flags.quest.q129.treated"
+                    },
+                    "right": true
+                  }
+                ]
+              },
+              "requirement": "先に関係者との確認が必要・戦闘。勝利時に行為を確定",
+              "commands": [
+                {
+                  "op": "battle.start",
+                  "encounter": "story_129",
+                  "on_win": [
+                    {
+                      "op": "jump",
+                      "script": "q129.end.captain"
+                    }
+                  ],
+                  "on_escape": [
+                    {
+                      "op": "say",
+                      "text": "退路へ戻った。作戦は確定していない。"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q129.end.retreat"
+                    }
+                  ],
+                  "on_lose": [
+                    {
+                      "op": "say",
+                      "text": "地上の救助班が隊を回収した。依頼の場を訪ねれば相談を再開できる。"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q129.end.retreat"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "deputy",
+              "text": "本人の承諾で副官へ指揮を渡して出撃する",
+              "requirement": "戦闘。勝利時に行為を確定",
+              "commands": [
+                {
+                  "op": "battle.start",
+                  "encounter": "story_129",
+                  "on_win": [
+                    {
+                      "op": "jump",
+                      "script": "q129.end.deputy"
+                    }
+                  ],
+                  "on_escape": [
+                    {
+                      "op": "say",
+                      "text": "退路へ戻った。作戦は確定していない。"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q129.end.retreat"
+                    }
+                  ],
+                  "on_lose": [
+                    {
+                      "op": "say",
+                      "text": "地上の救助班が隊を回収した。依頼の場を訪ねれば相談を再開できる。"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q129.end.retreat"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "treat",
+              "text": "治療の準備へ戻る",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q129.scene.entry"
+                }
+              ]
+            },
+            {
+              "id": "retreat",
+              "text": "出撃を見送り部隊を再編する",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q129.end.retreat"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q129.end.captain": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q129.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "砦は確保された。退任を決めるのはノエ自身に残ったが、補給庫の鍵は副官へ預けた。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q129",
+              "outcome": "captain"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q129.end.deputy": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q129.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "副官の計画として戦果が記録された。ノエは勲章でなく、長年自分だけが持った補給庫の鍵を渡した。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q129",
+              "outcome": "deputy"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q129.end.retreat": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q129.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "作戦は完了しなかった。後退をまとめた仕事は消さず、次の指揮系統を部隊で確認した。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q129",
+              "outcome": "retreat"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q129.visit": {
+      "commands": [
+        {
+          "op": "switch",
+          "value": {
+            "ref": "flags.questResume.q129"
+          },
+          "cases": [
+            {
+              "equals": "q129.scene.entry.treat.resume",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q129.scene.entry.treat.resume"
+                }
+              ]
+            }
+          ],
+          "default": [
+            {
+              "op": "if",
+              "condition": {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q129.stage"
+                },
+                "right": "completed"
+              },
+              "then": [
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "quests.q129.outcome"
+                  },
+                  "cases": [
+                    {
+                      "equals": "captain",
+                      "commands": [
+                        {
+                          "op": "say",
+                          "text": "砦は確保された。退任を決めるのはノエ自身に残ったが、補給庫の鍵は副官へ預けた。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "deputy",
+                      "commands": [
+                        {
+                          "op": "say",
+                          "text": "副官の計画として戦果が記録された。ノエは勲章でなく、長年自分だけが持った補給庫の鍵を渡した。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "retreat",
+                      "commands": [
+                        {
+                          "op": "say",
+                          "text": "作戦は完了しなかった。後退をまとめた仕事は消さず、次の指揮系統を部隊で確認した。"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": []
+                }
+              ],
+              "else": [
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "flags.quest.q129.node"
+                  },
+                  "cases": [
+                    {
+                      "equals": "entry",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q129.scene.entry"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "plan",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q129.scene.plan"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": [
+                    {
+                      "op": "jump",
+                      "script": "q129.scene.entry"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q129.scene.entry.treat.shortage": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q129",
+          "value": "q129.scene.entry.treat.resume"
+        },
+        {
+          "op": "say",
+          "text": "傷薬1個が足りない。この作業はまだ行っていない。必要な品と費用をそろえてから、ここで続けよう。"
+        }
+      ]
+    },
+    "q129.scene.entry.treat.resume": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q129",
+          "value": null
+        },
+        {
+          "op": "say",
+          "text": "傷薬1個を使う作業の続きだ。準備を確かめよう。"
+        },
+        {
+          "op": "jump",
+          "script": "q129.scene.entry"
+        }
+      ]
+    },
+    "q129.field.entry_treat_done": {
+      "storyQuest": "q129",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q129",
+          "scene": "entry_treat_done"
+        },
+        {
+          "op": "narrate",
+          "text": "包帯を隠したノエが手袋を外すか迷っている。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "continue",
+              "text": "作戦卓へ",
+              "storyAction": {
+                "quest": "q129",
+                "action": "entry_treat_done_continue"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q129",
+                  "action": "entry_treat_done_continue"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q129.field.entry": {
+      "storyQuest": "q129",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q129",
+          "scene": "entry"
+        },
+        {
+          "op": "narrate",
+          "text": "ノエは手袋を外さず地図を押さえる。副官は指揮を望むが、傷を暴いて昇進するのは避けたいと言った。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "treat",
+              "text": "本人の許可で治療に立ち会う",
+              "storyAction": {
+                "quest": "q129",
+                "action": "entry_treat"
+              },
+              "condition": true,
+              "requirement": "傷薬1個を使う。",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q129",
+                  "action": "entry_treat"
+                },
+                {
+                  "op": "jump",
+                  "script": "q129.field.entry_treat_done"
+                }
+              ]
+            },
+            {
+              "id": "plan",
+              "text": "負傷の公表を求めず、指揮分担を話す",
+              "storyAction": {
+                "quest": "q129",
+                "action": "entry_plan"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q129",
+                  "action": "entry_plan"
+                }
+              ]
+            },
+            {
+              "id": "treat_supplies",
+              "text": "傷薬1個を用意しに戻る",
+              "condition": {
+                "op": "and",
+                "args": [
+                  true,
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "has_item",
+                      "item": "potion",
+                      "count": 1
+                    }
+                  }
+                ]
+              },
+              "visibleWhen": {
+                "op": "and",
+                "args": [
+                  true,
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "has_item",
+                      "item": "potion",
+                      "count": 1
+                    }
+                  }
+                ]
+              },
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q129.field.entry.treat.shortage"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q129.field.plan_captain_site": {
+      "storyQuest": "q129",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q129",
+          "scene": "plan_captain_site"
+        },
+        {
+          "op": "narrate",
+          "text": "出撃する隊が持ち場に着く。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "perform",
+              "text": "治療を済ませた隊長の作戦で出撃する",
+              "storyAction": {
+                "quest": "q129",
+                "action": "plan_captain_site_perform"
+              },
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q129.values.treated"
+                    },
+                    "right": true
+                  }
+                ]
+              },
+              "requirement": "戦闘に勝つと次の場面へ進む。",
+              "commands": [
+                {
+                  "op": "battle.start",
+                  "encounter": "story_129",
+                  "on_win": [
+                    {
+                      "op": "story.action",
+                      "quest": "q129",
+                      "action": "plan_captain_site_perform"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q129.field.end.captain"
+                    }
+                  ],
+                  "on_escape": [
+                    {
+                      "op": "story.action",
+                      "quest": "q129",
+                      "action": "plan_captain_site_perform_escape"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q129.field.end.retreat"
+                    }
+                  ],
+                  "on_lose": [
+                    {
+                      "op": "story.action",
+                      "quest": "q129",
+                      "action": "plan_captain_site_perform_loss"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q129.field.end.retreat"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "作戦卓へ戻る",
+              "storyAction": {
+                "quest": "q129",
+                "action": "plan_captain_site_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q129",
+                  "action": "plan_captain_site_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q129.field.plan_deputy_site": {
+      "storyQuest": "q129",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q129",
+          "scene": "plan_deputy_site"
+        },
+        {
+          "op": "narrate",
+          "text": "出撃する隊が持ち場に着く。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "perform",
+              "text": "本人の承諾で副官へ指揮を渡して出撃する",
+              "storyAction": {
+                "quest": "q129",
+                "action": "plan_deputy_site_perform"
+              },
+              "condition": true,
+              "requirement": "戦闘に勝つと次の場面へ進む。",
+              "commands": [
+                {
+                  "op": "battle.start",
+                  "encounter": "story_129",
+                  "on_win": [
+                    {
+                      "op": "story.action",
+                      "quest": "q129",
+                      "action": "plan_deputy_site_perform"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q129.field.end.deputy"
+                    }
+                  ],
+                  "on_escape": [
+                    {
+                      "op": "story.action",
+                      "quest": "q129",
+                      "action": "plan_deputy_site_perform_escape"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q129.field.end.retreat"
+                    }
+                  ],
+                  "on_lose": [
+                    {
+                      "op": "story.action",
+                      "quest": "q129",
+                      "action": "plan_deputy_site_perform_loss"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q129.field.end.retreat"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "作戦卓へ戻る",
+              "storyAction": {
+                "quest": "q129",
+                "action": "plan_deputy_site_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q129",
+                  "action": "plan_deputy_site_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q129.field.plan": {
+      "storyQuest": "q129",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q129",
+          "scene": "plan"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q129.values.wound_seen"
+            },
+            "right": true
+          },
+          "then": [
+            {
+              "op": "narrate",
+              "text": "治療の場で傷を見た。回復しても、任せられなかった関係まで治るわけではない。"
+            }
+          ],
+          "else": [
+            {
+              "op": "narrate",
+              "text": "本人は負傷を認め、未治療では出撃できないと説明した。傷を直接見た証言にはしない。"
+            }
+          ]
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "captain",
+              "text": "防衛線へ",
+              "storyAction": {
+                "quest": "q129",
+                "action": "plan_captain"
+              },
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q129.values.treated"
+                    },
+                    "right": true
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q129",
+                  "action": "plan_captain"
+                }
+              ]
+            },
+            {
+              "id": "deputy",
+              "text": "防衛線へ",
+              "storyAction": {
+                "quest": "q129",
+                "action": "plan_deputy"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q129",
+                  "action": "plan_deputy"
+                }
+              ]
+            },
+            {
+              "id": "treat",
+              "text": "治療の準備へ戻る",
+              "storyAction": {
+                "quest": "q129",
+                "action": "plan_treat"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q129",
+                  "action": "plan_treat"
+                }
+              ]
+            },
+            {
+              "id": "retreat",
+              "text": "出撃を見送り部隊を再編する",
+              "storyAction": {
+                "quest": "q129",
+                "action": "plan_retreat"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q129",
+                  "action": "plan_retreat"
+                },
+                {
+                  "op": "jump",
+                  "script": "q129.field.end.retreat"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q129.field.end.captain": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q129.end.captain"
+        }
+      ]
+    },
+    "q129.field.end.deputy": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q129.end.deputy"
+        }
+      ]
+    },
+    "q129.field.end.retreat": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q129.end.retreat"
+        }
+      ]
+    },
+    "q129.field.visit": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "flags.legacyStoryRoutes.q129"
+            },
+            "right": true
+          },
+          "then": [
+            {
+              "op": "jump",
+              "script": "q129.visit"
+            }
+          ],
+          "else": [
+            {
+              "op": "switch",
+              "value": {
+                "ref": "flags.questResume.q129"
+              },
+              "cases": [
+                {
+                  "equals": "q129.field.entry.treat.resume",
+                  "commands": [
+                    {
+                      "op": "jump",
+                      "script": "q129.field.entry.treat.resume"
+                    }
+                  ]
+                }
+              ],
+              "default": [
+                {
+                  "op": "if",
+                  "condition": {
+                    "op": "eq",
+                    "left": {
+                      "ref": "quests.q129.stage"
+                    },
+                    "right": "completed"
+                  },
+                  "then": [
+                    {
+                      "op": "switch",
+                      "value": {
+                        "ref": "quests.q129.outcome"
+                      },
+                      "cases": [
+                        {
+                          "equals": "captain",
+                          "commands": [
+                            {
+                              "op": "narrate",
+                              "text": "砦は確保された。退任を決めるのはノエ自身に残ったが、補給庫の鍵は副官へ預けた。"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "deputy",
+                          "commands": [
+                            {
+                              "op": "narrate",
+                              "text": "副官の計画として戦果が記録された。ノエは勲章でなく、長年自分だけが持った補給庫の鍵を渡した。"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "retreat",
+                          "commands": [
+                            {
+                              "op": "narrate",
+                              "text": "作戦は完了しなかった。後退をまとめた仕事は消さず、次の指揮系統を部隊で確認した。"
+                            }
+                          ]
+                        }
+                      ],
+                      "default": []
+                    }
+                  ],
+                  "else": [
+                    {
+                      "op": "story.init",
+                      "quest": "q129"
+                    },
+                    {
+                      "op": "switch",
+                      "value": {
+                        "ref": "stories.q129.scene"
+                      },
+                      "cases": [
+                        {
+                          "equals": "entry_treat_done",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q129.field.entry_treat_done"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "entry",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q129.field.entry"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "plan_captain_site",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q129.field.plan_captain_site"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "plan_deputy_site",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q129.field.plan_deputy_site"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "plan",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q129.field.plan"
+                            }
+                          ]
+                        }
+                      ],
+                      "default": [
+                        {
+                          "op": "jump",
+                          "script": "q129.field.entry"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q129.field.entry.treat.shortage": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q129",
+          "value": "q129.field.entry.treat.resume"
+        },
+        {
+          "op": "say",
+          "text": "傷薬1個が足りない。この作業はまだ行っていない。必要な品と費用をそろえてから、ここで続けよう。"
+        }
+      ]
+    },
+    "q129.field.entry.treat.resume": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q129",
+          "value": null
+        },
+        {
+          "op": "say",
+          "text": "傷薬1個を使う作業の続きだ。準備を確かめよう。"
+        },
+        {
+          "op": "jump",
+          "script": "q129.field.entry"
+        }
+      ]
+    }
+  },
+  "story": {
+    "version": 1,
+    "modelVersion": "1.1",
+    "places": {
+      "entry": "前哨地の手当所",
+      "plan": "作戦卓",
+      "front": "防衛線",
+      "transit": "移動中（現在地はワールド状態）"
+    },
+    "connections": [
+      [
+        "transit",
+        "entry"
+      ],
+      [
+        "transit",
+        "plan"
+      ],
+      [
+        "transit",
+        "front"
+      ]
+    ],
+    "registry": {
+      "partyAt": {
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "plan",
+          "front",
+          "transit"
+        ],
+        "meaning": "party の所在または保持者"
+      },
+      "entryResidentAt": {
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "plan",
+          "front",
+          "transit"
+        ],
+        "meaning": "entryResident の所在または保持者"
+      },
+      "planResidentAt": {
+        "type": "enum",
+        "initial": "plan",
+        "values": [
+          "entry",
+          "plan",
+          "front",
+          "transit"
+        ],
+        "meaning": "planResident の所在または保持者"
+      },
+      "wound_seen": {
+        "type": "boolean",
+        "initial": false,
+        "meaning": "wound_seen"
+      },
+      "treated": {
+        "type": "boolean",
+        "initial": false,
+        "meaning": "treated"
+      },
+      "resolution": {
+        "type": "enum",
+        "initial": "open",
+        "values": [
+          "open",
+          "captain",
+          "deputy",
+          "retreat"
+        ],
+        "meaning": "現場で確定した結末"
+      }
+    },
+    "entities": {
+      "party": {
+        "holder": "partyAt",
+        "kind": "group"
+      },
+      "entryResident": {
+        "holder": "entryResidentAt",
+        "kind": "person",
+        "character": "e2_q129_entryResident"
+      },
+      "planResident": {
+        "holder": "planResidentAt",
+        "kind": "person",
+        "character": "e2_q129_planResident"
+      }
+    },
+    "propositions": {},
+    "initialKnowledge": {},
+    "invariants": [],
+    "scenes": {
+      "entry_treat_done": {
+        "title": "前哨地の手当所",
+        "place": "entry",
+        "cast": [
+          {
+            "entity": "entryResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q129.values.entryResidentAt"
+              },
+              "right": "entry"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "entry": {
+        "title": "前哨地の手当所",
+        "place": "entry",
+        "cast": [
+          {
+            "entity": "entryResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q129.values.entryResidentAt"
+              },
+              "right": "entry"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "plan_captain_site": {
+        "title": "防衛線",
+        "place": "front",
+        "cast": [],
+        "requires": true
+      },
+      "plan_deputy_site": {
+        "title": "防衛線",
+        "place": "front",
+        "cast": [],
+        "requires": true
+      },
+      "plan": {
+        "title": "作戦卓",
+        "place": "plan",
+        "cast": [
+          {
+            "entity": "planResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q129.values.planResidentAt"
+              },
+              "right": "plan"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      }
+    },
+    "actions": {
+      "entry_treat_done_continue": {
+        "from": [
+          "entry_treat_done"
+        ],
+        "to": "plan",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "plan"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "plan",
+          "companions": []
+        },
+        "depart": []
+      },
+      "entry_treat": {
+        "from": [
+          "entry"
+        ],
+        "to": "entry_treat_done",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "wound_seen",
+            "value": true
+          },
+          {
+            "op": "set",
+            "key": "treated",
+            "value": true
+          }
+        ],
+        "cost": {
+          "potion": 1
+        },
+        "once": false
+      },
+      "entry_plan": {
+        "from": [
+          "entry"
+        ],
+        "to": "plan",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "plan"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "plan",
+          "companions": []
+        },
+        "depart": []
+      },
+      "plan_captain_site_perform": {
+        "from": [
+          "plan_captain_site"
+        ],
+        "ending": "captain",
+        "requires": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q129.values.treated"
+              },
+              "right": true
+            }
+          ]
+        },
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "captain"
+          }
+        ],
+        "once": false,
+        "escapeAction": "plan_captain_site_perform_escape",
+        "lossAction": "plan_captain_site_perform_loss"
+      },
+      "plan_captain_site_back": {
+        "from": [
+          "plan_captain_site"
+        ],
+        "to": "plan",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "plan"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "plan",
+          "companions": []
+        },
+        "depart": []
+      },
+      "plan_deputy_site_perform": {
+        "from": [
+          "plan_deputy_site"
+        ],
+        "ending": "deputy",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "deputy"
+          }
+        ],
+        "once": false,
+        "escapeAction": "plan_deputy_site_perform_escape",
+        "lossAction": "plan_deputy_site_perform_loss"
+      },
+      "plan_deputy_site_back": {
+        "from": [
+          "plan_deputy_site"
+        ],
+        "to": "plan",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "plan"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "plan",
+          "companions": []
+        },
+        "depart": []
+      },
+      "plan_captain": {
+        "from": [
+          "plan"
+        ],
+        "to": "plan_captain_site",
+        "requires": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q129.values.treated"
+              },
+              "right": true
+            }
+          ]
+        },
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "front"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "front",
+          "companions": []
+        },
+        "depart": []
+      },
+      "plan_deputy": {
+        "from": [
+          "plan"
+        ],
+        "to": "plan_deputy_site",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "front"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "front",
+          "companions": []
+        },
+        "depart": []
+      },
+      "plan_treat": {
+        "from": [
+          "plan"
+        ],
+        "to": "entry",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "entry"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "entry",
+          "companions": []
+        },
+        "depart": []
+      },
+      "plan_retreat": {
+        "from": [
+          "plan"
+        ],
+        "ending": "retreat",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "retreat"
+          }
+        ],
+        "once": false
+      },
+      "plan_captain_site_perform_escape": {
+        "from": [
+          "plan_captain_site"
+        ],
+        "ending": "retreat",
+        "requires": true,
+        "once": false,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "retreat"
+          }
+        ]
+      },
+      "plan_captain_site_perform_loss": {
+        "from": [
+          "plan_captain_site"
+        ],
+        "ending": "retreat",
+        "requires": true,
+        "once": false,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "retreat"
+          }
+        ]
+      },
+      "plan_deputy_site_perform_escape": {
+        "from": [
+          "plan_deputy_site"
+        ],
+        "ending": "retreat",
+        "requires": true,
+        "once": false,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "retreat"
+          }
+        ]
+      },
+      "plan_deputy_site_perform_loss": {
+        "from": [
+          "plan_deputy_site"
+        ],
+        "ending": "retreat",
+        "requires": true,
+        "once": false,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "retreat"
+          }
+        ]
+      }
+    },
+    "endings": {
+      "captain": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q129.values.resolution"
+        },
+        "right": "captain"
+      },
+      "deputy": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q129.values.resolution"
+        },
+        "right": "deputy"
+      },
+      "retreat": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q129.values.resolution"
+        },
+        "right": "retreat"
+      }
+    },
+    "worldPlaces": {
+      "entry": {
+        "kind": "town",
+        "location": "e2_q129_entry"
+      },
+      "plan": {
+        "kind": "town",
+        "location": "e2_q129_plan"
+      },
+      "front": {
+        "kind": "town",
+        "location": "e2_q129_front"
+      }
+    },
+    "revision": 1
+  }
+}

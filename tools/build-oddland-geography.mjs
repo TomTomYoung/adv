@@ -1,3 +1,4 @@
+import {addFieldGeography} from './build-field-routes.mjs';
 import ferryQuest, {ferryLanding} from '../authoring/editions/e2/story-q114.mjs';
 import snowQuest, {snowRoad} from '../authoring/editions/e2/story-q113.mjs';
 import {buildRiverside} from '../authoring/editions/e2/hikarigaeri-districts.mjs';
@@ -70,6 +71,7 @@ export async function buildOddlandGeography({check=false}={}){
   extendWeepingPillarGeography(bundle);
   extendTwoGravesGeography(bundle);
   extendCanalQuarter(bundle);
+  addFieldGeography(bundle);
   bundle.additions.locations[pass.id]=pass;
   bundle.additions.locations[snowRoad.id]=snowRoad;
   bundle.additions.locations[ferryLanding.id]=ferryLanding;

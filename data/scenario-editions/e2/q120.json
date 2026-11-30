@@ -1,0 +1,5064 @@
+{
+  "schemaVersion": 1,
+  "id": "q120",
+  "number": 120,
+  "title": "最後尾の旗",
+  "client": "巡礼団の先導役",
+  "brief": "遅れている人々を、聖門まで連れてきてください。",
+  "region": 2,
+  "type": "scene_graph",
+  "recommendedLevel": 2,
+  "requires": null,
+  "unlockHint": "聖門への巡礼路の巡礼団の集会所へ向かう。",
+  "events": [
+    {
+      "id": "q120_scene",
+      "title": "最後尾の旗：巡礼団の先導役",
+      "points": [
+        {
+          "map": "region_2_f2",
+          "x": 8,
+          "y": 1,
+          "dungeon": "region_2"
+        }
+      ],
+      "kind": "decision",
+      "trigger": "interact",
+      "safe": true,
+      "script": "q120.visit",
+      "role": "decision",
+      "visibleWhen": {
+        "op": "and",
+        "args": [
+          {
+            "op": "or",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q120.stage"
+                },
+                "right": "active"
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q120.stage"
+                },
+                "right": "completed"
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "flags.legacyStoryRoutes.q120"
+            },
+            "right": true
+          }
+        ]
+      },
+      "dungeon": "region_2"
+    }
+  ],
+  "locations": [
+    {
+      "map": "region_2_f2",
+      "x": 8,
+      "y": 1,
+      "object": "q120_scene",
+      "role": "decision"
+    }
+  ],
+  "outcomes": {
+    "enter": {
+      "label": "門の内の列",
+      "text": "巡礼団は入場した。先着組も後着組も写真に残した。老婆は若者の旗を取り上げず、持ち方だけを直した。",
+      "gold": 69,
+      "xp": 57,
+      "requires": {
+        "op": "and",
+        "args": [
+          {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q120.values.leg"
+                },
+                "right": 3
+              },
+              {
+                "op": "lte",
+                "left": {
+                  "ref": "stories.q120.values.time"
+                },
+                "right": 4
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q120.values.resolution"
+            },
+            "right": "enter"
+          }
+        ]
+      }
+    },
+    "outside": {
+      "label": "門外の祈り",
+      "text": "門は閉じていた。翌朝の入場券を受け取り、今夜は門外で祈った。写真の背景は違っても、最後尾まで写っていた。",
+      "gold": 69,
+      "xp": 57,
+      "requires": {
+        "op": "and",
+        "args": [
+          {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q120.values.leg"
+                },
+                "right": 3
+              },
+              {
+                "op": "not",
+                "arg": {
+                  "op": "lte",
+                  "left": {
+                    "ref": "stories.q120.values.time"
+                  },
+                  "right": 4
+                }
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q120.values.resolution"
+            },
+            "right": "outside"
+          }
+        ]
+      }
+    }
+  },
+  "model": {
+    "source": "authoring/editions/e2/field-routes/escort.mjs",
+    "sourceDraft": "https://app.notion.com/p/3d7c3c1966b38100aaf9f909757edbf6",
+    "revision": "scenario-edition-e2-q120-r1",
+    "world": {
+      "truth": "最後尾の旗は、脱落者を示す印ではなく、集団がまだ続いていると知らせるものだ。旧写真には毎年、同じ老婆が旗を持っている。彼女は長年の世話役で、今年初めて助けられる側になった。",
+      "fixedPast": "巡礼団の先導役が、遅れている人々を連れてくるよう頼む。団長は全員で聖門をくぐることを誇りにし、最後尾の老婆は足の遅さを隠して皆を先へ行かせる。若い旗持ちは、先頭だけが写真に残る式典で認められたいと思っている。"
+    },
+    "agents": [
+      {
+        "id": "cast",
+        "name": "巡礼団の先導役",
+        "beliefsAndGoals": "巡礼団の先導役が、遅れている人々を連れてくるよう頼む。団長は全員で聖門をくぐることを誇りにし、最後尾の老婆は足の遅さを隠して皆を先へ行かせる。若い旗持ちは、先頭だけが写真に残る式典で認められたいと思っている。"
+      },
+      {
+        "id": "party",
+        "name": "冒険者の隊",
+        "goal": "遅れている人々を、聖門まで連れてきてください。"
+      }
+    ],
+    "conflict": {
+      "design": "先頭→最後尾→歩調統一／二隊分割／車を借りる→聖門。車は費用と本人の承諾が条件だ。分割なら先着組が門番へ延長を頼めるが、確約ではない。間に合わなくても門外で祈りを行う終端がある。"
+    },
+    "narrative": {
+      "viewpoint": "冒険者の観察と当事者の発言",
+      "units": [
+        {
+          "id": "entry",
+          "script": "q120.field.entry",
+          "assertion": {
+            "title": "巡礼団の集会所",
+            "place": "head",
+            "cast": [
+              {
+                "entity": "young",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q120.values.youngAt"
+                  },
+                  "right": "head"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "leg0",
+          "script": "q120.field.leg0",
+          "assertion": {
+            "title": "最後尾の道標",
+            "place": "rear",
+            "cast": [
+              {
+                "entity": "elder",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q120.values.elderAt"
+                  },
+                  "right": "rear"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "young",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q120.values.youngAt"
+                  },
+                  "right": "rear"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "leg0Cart",
+          "script": "q120.field.leg0Cart",
+          "assertion": {
+            "title": "最後尾の道標",
+            "place": "rear",
+            "cast": [
+              {
+                "entity": "elder",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q120.values.elderAt"
+                  },
+                  "right": "rear"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "young",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q120.values.youngAt"
+                  },
+                  "right": "rear"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "leg0Ride",
+          "script": "q120.field.leg0Ride",
+          "assertion": {
+            "title": "最後尾の道標",
+            "place": "rear",
+            "cast": [
+              {
+                "entity": "elder",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q120.values.elderAt"
+                  },
+                  "right": "rear"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "young",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q120.values.youngAt"
+                  },
+                  "right": "rear"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "leg1",
+          "script": "q120.field.leg1",
+          "assertion": {
+            "title": "一里の休み石",
+            "place": "rest",
+            "cast": [
+              {
+                "entity": "elder",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q120.values.elderAt"
+                  },
+                  "right": "rest"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "young",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q120.values.youngAt"
+                  },
+                  "right": "rest"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "leg1Cart",
+          "script": "q120.field.leg1Cart",
+          "assertion": {
+            "title": "一里の休み石",
+            "place": "rest",
+            "cast": [
+              {
+                "entity": "elder",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q120.values.elderAt"
+                  },
+                  "right": "rest"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "young",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q120.values.youngAt"
+                  },
+                  "right": "rest"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "leg1Ride",
+          "script": "q120.field.leg1Ride",
+          "assertion": {
+            "title": "一里の休み石",
+            "place": "rest",
+            "cast": [
+              {
+                "entity": "elder",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q120.values.elderAt"
+                  },
+                  "right": "rest"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "young",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q120.values.youngAt"
+                  },
+                  "right": "rest"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "leg2",
+          "script": "q120.field.leg2",
+          "assertion": {
+            "title": "門前の坂",
+            "place": "rise",
+            "cast": [
+              {
+                "entity": "elder",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q120.values.elderAt"
+                  },
+                  "right": "rise"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "young",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q120.values.youngAt"
+                  },
+                  "right": "rise"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "leg2Cart",
+          "script": "q120.field.leg2Cart",
+          "assertion": {
+            "title": "門前の坂",
+            "place": "rise",
+            "cast": [
+              {
+                "entity": "elder",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q120.values.elderAt"
+                  },
+                  "right": "rise"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "young",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q120.values.youngAt"
+                  },
+                  "right": "rise"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "leg2Ride",
+          "script": "q120.field.leg2Ride",
+          "assertion": {
+            "title": "門前の坂",
+            "place": "rise",
+            "cast": [
+              {
+                "entity": "elder",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q120.values.elderAt"
+                  },
+                  "right": "rise"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "young",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q120.values.youngAt"
+                  },
+                  "right": "rise"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "gate",
+          "script": "q120.field.gate",
+          "assertion": {
+            "title": "山の聖門",
+            "place": "gate",
+            "cast": [
+              {
+                "entity": "elder",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q120.values.elderAt"
+                  },
+                  "right": "gate"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "young",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q120.values.youngAt"
+                  },
+                  "right": "gate"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        }
+      ]
+    },
+    "audience": {
+      "initialHypothesis": "遅れている人々を、聖門まで連れてきてください。"
+    },
+    "reveal": {
+      "newInformation": "最後尾の旗は、脱落者を示す印ではなく、集団がまだ続いていると知らせるものだ。旧写真には毎年、同じ老婆が旗を持っている。彼女は長年の世話役で、今年初めて助けられる側になった。",
+      "retroactiveTargets": [
+        "source.request",
+        "source.disclosure"
+      ],
+      "policy": "各経路で提示した本文だけを後続の選択の根拠とする"
+    },
+    "beats": [
+      {
+        "id": "entry",
+        "script": "q120.field.entry",
+        "assertion": {
+          "title": "巡礼団の集会所",
+          "place": "head",
+          "cast": [
+            {
+              "entity": "young",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q120.values.youngAt"
+                },
+                "right": "head"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "leg0",
+        "script": "q120.field.leg0",
+        "assertion": {
+          "title": "最後尾の道標",
+          "place": "rear",
+          "cast": [
+            {
+              "entity": "elder",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q120.values.elderAt"
+                },
+                "right": "rear"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "young",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q120.values.youngAt"
+                },
+                "right": "rear"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "leg0Cart",
+        "script": "q120.field.leg0Cart",
+        "assertion": {
+          "title": "最後尾の道標",
+          "place": "rear",
+          "cast": [
+            {
+              "entity": "elder",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q120.values.elderAt"
+                },
+                "right": "rear"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "young",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q120.values.youngAt"
+                },
+                "right": "rear"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "leg0Ride",
+        "script": "q120.field.leg0Ride",
+        "assertion": {
+          "title": "最後尾の道標",
+          "place": "rear",
+          "cast": [
+            {
+              "entity": "elder",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q120.values.elderAt"
+                },
+                "right": "rear"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "young",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q120.values.youngAt"
+                },
+                "right": "rear"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "leg1",
+        "script": "q120.field.leg1",
+        "assertion": {
+          "title": "一里の休み石",
+          "place": "rest",
+          "cast": [
+            {
+              "entity": "elder",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q120.values.elderAt"
+                },
+                "right": "rest"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "young",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q120.values.youngAt"
+                },
+                "right": "rest"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "leg1Cart",
+        "script": "q120.field.leg1Cart",
+        "assertion": {
+          "title": "一里の休み石",
+          "place": "rest",
+          "cast": [
+            {
+              "entity": "elder",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q120.values.elderAt"
+                },
+                "right": "rest"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "young",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q120.values.youngAt"
+                },
+                "right": "rest"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "leg1Ride",
+        "script": "q120.field.leg1Ride",
+        "assertion": {
+          "title": "一里の休み石",
+          "place": "rest",
+          "cast": [
+            {
+              "entity": "elder",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q120.values.elderAt"
+                },
+                "right": "rest"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "young",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q120.values.youngAt"
+                },
+                "right": "rest"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "leg2",
+        "script": "q120.field.leg2",
+        "assertion": {
+          "title": "門前の坂",
+          "place": "rise",
+          "cast": [
+            {
+              "entity": "elder",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q120.values.elderAt"
+                },
+                "right": "rise"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "young",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q120.values.youngAt"
+                },
+                "right": "rise"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "leg2Cart",
+        "script": "q120.field.leg2Cart",
+        "assertion": {
+          "title": "門前の坂",
+          "place": "rise",
+          "cast": [
+            {
+              "entity": "elder",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q120.values.elderAt"
+                },
+                "right": "rise"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "young",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q120.values.youngAt"
+                },
+                "right": "rise"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "leg2Ride",
+        "script": "q120.field.leg2Ride",
+        "assertion": {
+          "title": "門前の坂",
+          "place": "rise",
+          "cast": [
+            {
+              "entity": "elder",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q120.values.elderAt"
+                },
+                "right": "rise"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "young",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q120.values.youngAt"
+                },
+                "right": "rise"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "gate",
+        "script": "q120.field.gate",
+        "assertion": {
+          "title": "山の聖門",
+          "place": "gate",
+          "cast": [
+            {
+              "entity": "elder",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q120.values.elderAt"
+                },
+                "right": "gate"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "young",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q120.values.youngAt"
+                },
+                "right": "gate"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      }
+    ],
+    "adaptation": {
+      "setting": "各地域の地下居住区・周辺集落への出張。場面内の移動は文章で表現",
+      "reward": "原稿の修理券・紹介等の報酬は、この版ではギルドの定額金・経験値へ換算。特殊な権利のUIや自動加入は提供しない",
+      "npc": "固有NPCは物語内の同行者。戦闘パーティーへ自動追加しない",
+      "limits": []
+    },
+    "stateRegistry": [
+      {
+        "path": "stories.q120.values.partyAt",
+        "type": "enum",
+        "initial": "head",
+        "values": [
+          "head",
+          "rear",
+          "rest",
+          "rise",
+          "gate",
+          "transit"
+        ],
+        "meaning": "party の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q120.values.elderAt",
+        "type": "enum",
+        "initial": "rear",
+        "values": [
+          "head",
+          "rear",
+          "rest",
+          "rise",
+          "gate",
+          "transit"
+        ],
+        "meaning": "elder の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q120.values.youngAt",
+        "type": "enum",
+        "initial": "head",
+        "values": [
+          "head",
+          "rear",
+          "rest",
+          "rise",
+          "gate",
+          "transit"
+        ],
+        "meaning": "young の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q120.values.leg",
+        "type": "integer",
+        "initial": 0,
+        "min": 0,
+        "max": 3,
+        "meaning": "leg",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q120.values.time",
+        "type": "integer",
+        "initial": 0,
+        "min": 0,
+        "max": 6,
+        "meaning": "time",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q120.values.history",
+        "type": "boolean",
+        "initial": false,
+        "meaning": "history",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q120.values.rearFlag",
+        "type": "boolean",
+        "initial": false,
+        "meaning": "rearFlag",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q120.values.shared",
+        "type": "boolean",
+        "initial": false,
+        "meaning": "shared",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q120.values.split",
+        "type": "boolean",
+        "initial": false,
+        "meaning": "split",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q120.values.cartConsent",
+        "type": "boolean",
+        "initial": false,
+        "meaning": "cartConsent",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q120.values.resolution",
+        "type": "enum",
+        "initial": "open",
+        "values": [
+          "open",
+          "enter",
+          "outside"
+        ],
+        "meaning": "現場で確定した結末",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      }
+    ],
+    "graph": [
+      {
+        "id": "entry",
+        "text": "若い旗持ちは列の先を見ている。宿の壁の古い巡礼写真には、今の旗と同じ継ぎがある。",
+        "options": [
+          {
+            "id": "photo",
+            "text": "古い写真を見る",
+            "to": "entry",
+            "action": "entry_photo",
+            "when": {
+              "op": "not",
+              "arg": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q120.values.history"
+                },
+                "right": true
+              }
+            },
+            "visibleWhen": {
+              "op": "not",
+              "arg": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q120.values.history"
+                },
+                "right": true
+              }
+            }
+          },
+          {
+            "id": "start",
+            "text": "最後尾に会いに行く",
+            "to": "leg0",
+            "action": "entry_start"
+          }
+        ]
+      },
+      {
+        "id": "leg0",
+        "text": "第1区間。全員の歩調なら二刻、二隊か車なら一刻。門が開いているのは四刻までだ。",
+        "options": [
+          {
+            "id": "flag",
+            "text": "若者に最後尾を任せる",
+            "to": "leg0",
+            "action": "leg0_flag",
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q120.values.history"
+                  },
+                  "right": true
+                },
+                {
+                  "op": "not",
+                  "arg": {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q120.values.rearFlag"
+                    },
+                    "right": true
+                  }
+                }
+              ]
+            },
+            "visibleWhen": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q120.values.history"
+                  },
+                  "right": true
+                },
+                {
+                  "op": "not",
+                  "arg": {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q120.values.rearFlag"
+                    },
+                    "right": true
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "slow",
+            "text": "歩調をそろえる（二刻）",
+            "to": "leg1",
+            "action": "leg0_slow"
+          },
+          {
+            "id": "fast",
+            "text": "二隊で進む（一刻）",
+            "to": "leg1",
+            "action": "leg0_fast"
+          },
+          {
+            "id": "ask",
+            "text": "本人に車の利用を相談する",
+            "to": "leg0Cart",
+            "action": "leg0_ask"
+          }
+        ]
+      },
+      {
+        "id": "leg0Cart",
+        "text": "老婆が自分で乗り口を確かめた。「この区間だけなら、ありがたい」。車賃は一区間20Gだ。",
+        "options": [
+          {
+            "id": "cart",
+            "text": "車賃20Gを払う",
+            "to": "leg0Ride",
+            "action": "leg0Cart_cart"
+          },
+          {
+            "id": "back",
+            "text": "歩き方を選び直す",
+            "to": "leg0",
+            "action": "leg0Cart_back"
+          }
+        ]
+      },
+      {
+        "id": "leg0Ride",
+        "text": "車夫が受け取った車賃をしまい、皆が乗るまで手綱を引いて待った。",
+        "options": [
+          {
+            "id": "ride",
+            "text": "車で一区間進む（一刻）",
+            "to": "leg1",
+            "action": "leg0Ride_ride"
+          }
+        ]
+      },
+      {
+        "id": "leg1",
+        "text": "第2区間。全員の歩調なら二刻、二隊か車なら一刻。門が開いているのは四刻までだ。",
+        "options": [
+          {
+            "id": "flag",
+            "text": "若者に最後尾を任せる",
+            "to": "leg1",
+            "action": "leg1_flag",
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q120.values.history"
+                  },
+                  "right": true
+                },
+                {
+                  "op": "not",
+                  "arg": {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q120.values.rearFlag"
+                    },
+                    "right": true
+                  }
+                }
+              ]
+            },
+            "visibleWhen": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q120.values.history"
+                  },
+                  "right": true
+                },
+                {
+                  "op": "not",
+                  "arg": {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q120.values.rearFlag"
+                    },
+                    "right": true
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "slow",
+            "text": "歩調をそろえる（二刻）",
+            "to": "leg2",
+            "action": "leg1_slow"
+          },
+          {
+            "id": "fast",
+            "text": "二隊で進む（一刻）",
+            "to": "leg2",
+            "action": "leg1_fast"
+          },
+          {
+            "id": "ask",
+            "text": "本人に車の利用を相談する",
+            "to": "leg1Cart",
+            "action": "leg1_ask"
+          }
+        ]
+      },
+      {
+        "id": "leg1Cart",
+        "text": "老婆が自分で乗り口を確かめた。「この区間だけなら、ありがたい」。車賃は一区間20Gだ。",
+        "options": [
+          {
+            "id": "cart",
+            "text": "車賃20Gを払う",
+            "to": "leg1Ride",
+            "action": "leg1Cart_cart"
+          },
+          {
+            "id": "back",
+            "text": "歩き方を選び直す",
+            "to": "leg1",
+            "action": "leg1Cart_back"
+          }
+        ]
+      },
+      {
+        "id": "leg1Ride",
+        "text": "車夫が受け取った車賃をしまい、皆が乗るまで手綱を引いて待った。",
+        "options": [
+          {
+            "id": "ride",
+            "text": "車で一区間進む（一刻）",
+            "to": "leg2",
+            "action": "leg1Ride_ride"
+          }
+        ]
+      },
+      {
+        "id": "leg2",
+        "text": "第3区間。全員の歩調なら二刻、二隊か車なら一刻。門が開いているのは四刻までだ。",
+        "options": [
+          {
+            "id": "flag",
+            "text": "若者に最後尾を任せる",
+            "to": "leg2",
+            "action": "leg2_flag",
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q120.values.history"
+                  },
+                  "right": true
+                },
+                {
+                  "op": "not",
+                  "arg": {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q120.values.rearFlag"
+                    },
+                    "right": true
+                  }
+                }
+              ]
+            },
+            "visibleWhen": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q120.values.history"
+                  },
+                  "right": true
+                },
+                {
+                  "op": "not",
+                  "arg": {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q120.values.rearFlag"
+                    },
+                    "right": true
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "slow",
+            "text": "歩調をそろえる（二刻）",
+            "to": "gate",
+            "action": "leg2_slow"
+          },
+          {
+            "id": "fast",
+            "text": "二隊で進む（一刻）",
+            "to": "gate",
+            "action": "leg2_fast"
+          },
+          {
+            "id": "ask",
+            "text": "本人に車の利用を相談する",
+            "to": "leg2Cart",
+            "action": "leg2_ask"
+          }
+        ]
+      },
+      {
+        "id": "leg2Cart",
+        "text": "老婆が自分で乗り口を確かめた。「この区間だけなら、ありがたい」。車賃は一区間20Gだ。",
+        "options": [
+          {
+            "id": "cart",
+            "text": "車賃20Gを払う",
+            "to": "leg2Ride",
+            "action": "leg2Cart_cart"
+          },
+          {
+            "id": "back",
+            "text": "歩き方を選び直す",
+            "to": "leg2",
+            "action": "leg2Cart_back"
+          }
+        ]
+      },
+      {
+        "id": "leg2Ride",
+        "text": "車夫が受け取った車賃をしまい、皆が乗るまで手綱を引いて待った。",
+        "options": [
+          {
+            "id": "ride",
+            "text": "車で一区間進む（一刻）",
+            "to": "gate",
+            "action": "leg2Ride_ride"
+          }
+        ]
+      },
+      {
+        "id": "gate",
+        "text": {
+          "when": {
+            "op": "lte",
+            "left": {
+              "ref": "stories.q120.values.time"
+            },
+            "right": 4
+          },
+          "yes": "三つの区間を終えた。門番はまだ扉を開けて待っている。",
+          "no": "三つの区間を終えた時には閉門の鐘が鳴っていた。門外にも皆で祈れる場所がある。"
+        },
+        "options": [
+          {
+            "id": "enter",
+            "text": "聖門をくぐる",
+            "to": "@enter",
+            "action": "gate_enter",
+            "when": {
+              "op": "lte",
+              "left": {
+                "ref": "stories.q120.values.time"
+              },
+              "right": 4
+            },
+            "visibleWhen": {
+              "op": "lte",
+              "left": {
+                "ref": "stories.q120.values.time"
+              },
+              "right": 4
+            }
+          },
+          {
+            "id": "outside",
+            "text": "門外で祈る",
+            "to": "@outside",
+            "action": "gate_outside",
+            "when": {
+              "op": "not",
+              "arg": {
+                "op": "lte",
+                "left": {
+                  "ref": "stories.q120.values.time"
+                },
+                "right": 4
+              }
+            },
+            "visibleWhen": {
+              "op": "not",
+              "arg": {
+                "op": "lte",
+                "left": {
+                  "ref": "stories.q120.values.time"
+                },
+                "right": 4
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "standard": {
+      "id": "game-scenario-model",
+      "version": "1.1",
+      "source": "https://app.notion.com/p/v1-1-3dac3c1966b38069ab3bf87729e453c4",
+      "adapter": "adv-story-state/1",
+      "scope": "quest-episode"
+    },
+    "edition": {
+      "id": "e2",
+      "revision": 1,
+      "inherits": "e1"
+    },
+    "entryScript": "q120.field.visit",
+    "preserveAcceptedRoute": true,
+    "currentStoryScriptPrefix": "q120.field.",
+    "interruptionEntries": [
+      "q120.visit",
+      "q120.field.visit"
+    ],
+    "interruptionRoutes": [
+      {
+        "from": "q120.scene.road",
+        "action": "cart",
+        "option": "cart_supplies",
+        "shortage": "q120.scene.road.cart.shortage",
+        "resume": "q120.scene.road.cart.resume",
+        "cost": {
+          "gold": 20
+        }
+      },
+      {
+        "from": "q120.field.leg0Cart",
+        "action": "cart",
+        "option": "cart_supplies",
+        "shortage": "q120.field.leg0Cart.cart.shortage",
+        "resume": "q120.field.leg0Cart.cart.resume",
+        "cost": {
+          "gold": 20
+        }
+      },
+      {
+        "from": "q120.field.leg1Cart",
+        "action": "cart",
+        "option": "cart_supplies",
+        "shortage": "q120.field.leg1Cart.cart.shortage",
+        "resume": "q120.field.leg1Cart.cart.resume",
+        "cost": {
+          "gold": 20
+        }
+      },
+      {
+        "from": "q120.field.leg2Cart",
+        "action": "cart",
+        "option": "cart_supplies",
+        "shortage": "q120.field.leg2Cart.cart.shortage",
+        "resume": "q120.field.leg2Cart.cart.resume",
+        "cost": {
+          "gold": 20
+        }
+      }
+    ]
+  },
+  "scripts": {
+    "q120.scene.entry": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q120.node",
+          "value": "entry"
+        },
+        {
+          "op": "say",
+          "text": "三つの山道区間を進む。急ぐ区間は一刻、歩調を揃える区間は二刻。門は四刻まで開く。読む時間では時計は進まない。老婆が持つ最後尾の旗には、古い写真と同じ継ぎがあった。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "start",
+              "text": "三つの区間を歩く準備をする",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "set",
+                  "target": "flags.quest.q120.leg",
+                  "value": 0
+                },
+                {
+                  "op": "set",
+                  "target": "flags.quest.q120.time",
+                  "value": 0
+                },
+                {
+                  "op": "jump",
+                  "script": "q120.scene.road"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q120.scene.road": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q120.node",
+          "value": "road"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "op": "gte",
+            "left": {
+              "ref": "flags.quest.q120.leg"
+            },
+            "right": 3
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "聖門へ着いた。到着した時計で開門を確かめる。"
+            }
+          ],
+          "else": [
+            {
+              "op": "say",
+              "text": "若い旗持ちは先頭に立ちたいと言う。老婆は皆を先へ行かせようとする。旗は、まだ集団が続く印だ。"
+            }
+          ]
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "slow",
+              "text": "全員で歩調を揃える（二刻）",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "lt",
+                    "left": {
+                      "ref": "flags.quest.q120.leg"
+                    },
+                    "right": 3
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "set",
+                  "target": "flags.quest.q120.leg",
+                  "value": {
+                    "op": "add",
+                    "args": [
+                      {
+                        "ref": "flags.quest.q120.leg"
+                      },
+                      1
+                    ]
+                  }
+                },
+                {
+                  "op": "set",
+                  "target": "flags.quest.q120.time",
+                  "value": {
+                    "op": "add",
+                    "args": [
+                      {
+                        "ref": "flags.quest.q120.time"
+                      },
+                      2
+                    ]
+                  }
+                },
+                {
+                  "op": "set",
+                  "target": "flags.quest.q120.rear",
+                  "value": true
+                },
+                {
+                  "op": "jump",
+                  "script": "q120.scene.road"
+                }
+              ]
+            },
+            {
+              "id": "fast",
+              "text": "二隊に分かれ、先着組を門へ送る（一刻）",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "lt",
+                    "left": {
+                      "ref": "flags.quest.q120.leg"
+                    },
+                    "right": 3
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "set",
+                  "target": "flags.quest.q120.leg",
+                  "value": {
+                    "op": "add",
+                    "args": [
+                      {
+                        "ref": "flags.quest.q120.leg"
+                      },
+                      1
+                    ]
+                  }
+                },
+                {
+                  "op": "set",
+                  "target": "flags.quest.q120.time",
+                  "value": {
+                    "op": "add",
+                    "args": [
+                      {
+                        "ref": "flags.quest.q120.time"
+                      },
+                      1
+                    ]
+                  }
+                },
+                {
+                  "op": "set",
+                  "target": "flags.quest.q120.split",
+                  "value": true
+                },
+                {
+                  "op": "jump",
+                  "script": "q120.scene.road"
+                }
+              ]
+            },
+            {
+              "id": "cart",
+              "text": "本人の承諾で車を借り、この区間を一刻で進む（20G）",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "lt",
+                    "left": {
+                      "ref": "flags.quest.q120.leg"
+                    },
+                    "right": 3
+                  },
+                  {
+                    "op": "gte",
+                    "left": {
+                      "ref": "gold"
+                    },
+                    "right": 20
+                  }
+                ]
+              },
+              "requirement": "G 20消費",
+              "commands": [
+                {
+                  "op": "gold.change",
+                  "amount": -20
+                },
+                {
+                  "op": "set",
+                  "target": "flags.quest.q120.leg",
+                  "value": {
+                    "op": "add",
+                    "args": [
+                      {
+                        "ref": "flags.quest.q120.leg"
+                      },
+                      1
+                    ]
+                  }
+                },
+                {
+                  "op": "set",
+                  "target": "flags.quest.q120.time",
+                  "value": {
+                    "op": "add",
+                    "args": [
+                      {
+                        "ref": "flags.quest.q120.time"
+                      },
+                      1
+                    ]
+                  }
+                },
+                {
+                  "op": "jump",
+                  "script": "q120.scene.road"
+                }
+              ]
+            },
+            {
+              "id": "enter",
+              "text": "四刻以内の到着として入場する",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "and",
+                    "args": [
+                      {
+                        "op": "gte",
+                        "left": {
+                          "ref": "flags.quest.q120.leg"
+                        },
+                        "right": 3
+                      },
+                      {
+                        "op": "lte",
+                        "left": {
+                          "ref": "flags.quest.q120.time"
+                        },
+                        "right": 4
+                      }
+                    ]
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q120.end.enter"
+                }
+              ]
+            },
+            {
+              "id": "outside",
+              "text": "閉門後、門外で祈って翌朝を待つ",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "and",
+                    "args": [
+                      {
+                        "op": "gte",
+                        "left": {
+                          "ref": "flags.quest.q120.leg"
+                        },
+                        "right": 3
+                      },
+                      {
+                        "op": "gte",
+                        "left": {
+                          "ref": "flags.quest.q120.time"
+                        },
+                        "right": 5
+                      }
+                    ]
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q120.end.outside"
+                }
+              ]
+            },
+            {
+              "id": "cart_supplies",
+              "text": "20Gを用意しに戻る",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "lt",
+                    "left": {
+                      "ref": "flags.quest.q120.leg"
+                    },
+                    "right": 3
+                  },
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "gte",
+                      "left": {
+                        "ref": "gold"
+                      },
+                      "right": 20
+                    }
+                  }
+                ]
+              },
+              "visibleWhen": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "lt",
+                    "left": {
+                      "ref": "flags.quest.q120.leg"
+                    },
+                    "right": 3
+                  },
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "gte",
+                      "left": {
+                        "ref": "gold"
+                      },
+                      "right": 20
+                    }
+                  }
+                ]
+              },
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q120.scene.road.cart.shortage"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q120.end.enter": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q120.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "巡礼団は入場した。先着組も後着組も写真に残した。老婆は若者の旗を取り上げず、持ち方だけを直した。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q120",
+              "outcome": "enter"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q120.end.outside": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q120.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "門は閉じていた。翌朝の入場券を受け取り、今夜は門外で祈った。写真の背景は違っても、最後尾まで写っていた。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q120",
+              "outcome": "outside"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q120.visit": {
+      "commands": [
+        {
+          "op": "switch",
+          "value": {
+            "ref": "flags.questResume.q120"
+          },
+          "cases": [
+            {
+              "equals": "q120.scene.road.cart.resume",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q120.scene.road.cart.resume"
+                }
+              ]
+            }
+          ],
+          "default": [
+            {
+              "op": "if",
+              "condition": {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q120.stage"
+                },
+                "right": "completed"
+              },
+              "then": [
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "quests.q120.outcome"
+                  },
+                  "cases": [
+                    {
+                      "equals": "enter",
+                      "commands": [
+                        {
+                          "op": "say",
+                          "text": "巡礼団は入場した。先着組も後着組も写真に残した。老婆は若者の旗を取り上げず、持ち方だけを直した。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "outside",
+                      "commands": [
+                        {
+                          "op": "say",
+                          "text": "門は閉じていた。翌朝の入場券を受け取り、今夜は門外で祈った。写真の背景は違っても、最後尾まで写っていた。"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": []
+                }
+              ],
+              "else": [
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "flags.quest.q120.node"
+                  },
+                  "cases": [
+                    {
+                      "equals": "entry",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q120.scene.entry"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "road",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q120.scene.road"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": [
+                    {
+                      "op": "jump",
+                      "script": "q120.scene.entry"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q120.scene.road.cart.shortage": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q120",
+          "value": "q120.scene.road.cart.resume"
+        },
+        {
+          "op": "say",
+          "text": "20Gが足りない。この作業はまだ行っていない。必要な品と費用をそろえてから、ここで続けよう。"
+        }
+      ]
+    },
+    "q120.scene.road.cart.resume": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q120",
+          "value": null
+        },
+        {
+          "op": "say",
+          "text": "20Gを使う作業の続きだ。準備を確かめよう。"
+        },
+        {
+          "op": "jump",
+          "script": "q120.scene.road"
+        }
+      ]
+    },
+    "q120.field.entry": {
+      "storyQuest": "q120",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q120",
+          "scene": "entry"
+        },
+        {
+          "op": "narrate",
+          "text": "若い旗持ちは列の先を見ている。宿の壁の古い巡礼写真には、今の旗と同じ継ぎがある。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "photo",
+              "text": "古い写真を見る",
+              "storyAction": {
+                "quest": "q120",
+                "action": "entry_photo"
+              },
+              "condition": {
+                "op": "not",
+                "arg": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q120.values.history"
+                  },
+                  "right": true
+                }
+              },
+              "visibleWhen": {
+                "op": "not",
+                "arg": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q120.values.history"
+                  },
+                  "right": true
+                }
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q120",
+                  "action": "entry_photo"
+                },
+                {
+                  "op": "jump",
+                  "script": "q120.field.entry"
+                }
+              ]
+            },
+            {
+              "id": "start",
+              "text": "最後尾に会いに行く",
+              "storyAction": {
+                "quest": "q120",
+                "action": "entry_start"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q120",
+                  "action": "entry_start"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q120.field.leg0": {
+      "storyQuest": "q120",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q120",
+          "scene": "leg0"
+        },
+        {
+          "op": "narrate",
+          "text": "第1区間。全員の歩調なら二刻、二隊か車なら一刻。門が開いているのは四刻までだ。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "flag",
+              "text": "若者に最後尾を任せる",
+              "storyAction": {
+                "quest": "q120",
+                "action": "leg0_flag"
+              },
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q120.values.history"
+                    },
+                    "right": true
+                  },
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "stories.q120.values.rearFlag"
+                      },
+                      "right": true
+                    }
+                  }
+                ]
+              },
+              "visibleWhen": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q120.values.history"
+                    },
+                    "right": true
+                  },
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "stories.q120.values.rearFlag"
+                      },
+                      "right": true
+                    }
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q120",
+                  "action": "leg0_flag"
+                },
+                {
+                  "op": "jump",
+                  "script": "q120.field.leg0"
+                }
+              ]
+            },
+            {
+              "id": "slow",
+              "text": "歩調をそろえる（二刻）",
+              "storyAction": {
+                "quest": "q120",
+                "action": "leg0_slow"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q120",
+                  "action": "leg0_slow"
+                }
+              ]
+            },
+            {
+              "id": "fast",
+              "text": "二隊で進む（一刻）",
+              "storyAction": {
+                "quest": "q120",
+                "action": "leg0_fast"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q120",
+                  "action": "leg0_fast"
+                }
+              ]
+            },
+            {
+              "id": "ask",
+              "text": "本人に車の利用を相談する",
+              "storyAction": {
+                "quest": "q120",
+                "action": "leg0_ask"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q120",
+                  "action": "leg0_ask"
+                },
+                {
+                  "op": "jump",
+                  "script": "q120.field.leg0Cart"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q120.field.leg0Cart": {
+      "storyQuest": "q120",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q120",
+          "scene": "leg0Cart"
+        },
+        {
+          "op": "narrate",
+          "text": "老婆が自分で乗り口を確かめた。「この区間だけなら、ありがたい」。車賃は一区間20Gだ。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "cart",
+              "text": "車賃20Gを払う",
+              "storyAction": {
+                "quest": "q120",
+                "action": "leg0Cart_cart"
+              },
+              "requirement": "20Gを支払う。",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q120",
+                  "action": "leg0Cart_cart"
+                },
+                {
+                  "op": "jump",
+                  "script": "q120.field.leg0Ride"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "歩き方を選び直す",
+              "storyAction": {
+                "quest": "q120",
+                "action": "leg0Cart_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q120",
+                  "action": "leg0Cart_back"
+                },
+                {
+                  "op": "jump",
+                  "script": "q120.field.leg0"
+                }
+              ]
+            },
+            {
+              "id": "cart_supplies",
+              "text": "20Gを用意しに戻る",
+              "condition": {
+                "op": "not",
+                "arg": {
+                  "op": "gte",
+                  "left": {
+                    "ref": "gold"
+                  },
+                  "right": 20
+                }
+              },
+              "visibleWhen": {
+                "op": "not",
+                "arg": {
+                  "op": "gte",
+                  "left": {
+                    "ref": "gold"
+                  },
+                  "right": 20
+                }
+              },
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q120.field.leg0Cart.cart.shortage"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q120.field.leg0Ride": {
+      "storyQuest": "q120",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q120",
+          "scene": "leg0Ride"
+        },
+        {
+          "op": "narrate",
+          "text": "車夫が受け取った車賃をしまい、皆が乗るまで手綱を引いて待った。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "ride",
+              "text": "車で一区間進む（一刻）",
+              "storyAction": {
+                "quest": "q120",
+                "action": "leg0Ride_ride"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q120",
+                  "action": "leg0Ride_ride"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q120.field.leg1": {
+      "storyQuest": "q120",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q120",
+          "scene": "leg1"
+        },
+        {
+          "op": "narrate",
+          "text": "第2区間。全員の歩調なら二刻、二隊か車なら一刻。門が開いているのは四刻までだ。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "flag",
+              "text": "若者に最後尾を任せる",
+              "storyAction": {
+                "quest": "q120",
+                "action": "leg1_flag"
+              },
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q120.values.history"
+                    },
+                    "right": true
+                  },
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "stories.q120.values.rearFlag"
+                      },
+                      "right": true
+                    }
+                  }
+                ]
+              },
+              "visibleWhen": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q120.values.history"
+                    },
+                    "right": true
+                  },
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "stories.q120.values.rearFlag"
+                      },
+                      "right": true
+                    }
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q120",
+                  "action": "leg1_flag"
+                },
+                {
+                  "op": "jump",
+                  "script": "q120.field.leg1"
+                }
+              ]
+            },
+            {
+              "id": "slow",
+              "text": "歩調をそろえる（二刻）",
+              "storyAction": {
+                "quest": "q120",
+                "action": "leg1_slow"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q120",
+                  "action": "leg1_slow"
+                }
+              ]
+            },
+            {
+              "id": "fast",
+              "text": "二隊で進む（一刻）",
+              "storyAction": {
+                "quest": "q120",
+                "action": "leg1_fast"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q120",
+                  "action": "leg1_fast"
+                }
+              ]
+            },
+            {
+              "id": "ask",
+              "text": "本人に車の利用を相談する",
+              "storyAction": {
+                "quest": "q120",
+                "action": "leg1_ask"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q120",
+                  "action": "leg1_ask"
+                },
+                {
+                  "op": "jump",
+                  "script": "q120.field.leg1Cart"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q120.field.leg1Cart": {
+      "storyQuest": "q120",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q120",
+          "scene": "leg1Cart"
+        },
+        {
+          "op": "narrate",
+          "text": "老婆が自分で乗り口を確かめた。「この区間だけなら、ありがたい」。車賃は一区間20Gだ。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "cart",
+              "text": "車賃20Gを払う",
+              "storyAction": {
+                "quest": "q120",
+                "action": "leg1Cart_cart"
+              },
+              "requirement": "20Gを支払う。",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q120",
+                  "action": "leg1Cart_cart"
+                },
+                {
+                  "op": "jump",
+                  "script": "q120.field.leg1Ride"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "歩き方を選び直す",
+              "storyAction": {
+                "quest": "q120",
+                "action": "leg1Cart_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q120",
+                  "action": "leg1Cart_back"
+                },
+                {
+                  "op": "jump",
+                  "script": "q120.field.leg1"
+                }
+              ]
+            },
+            {
+              "id": "cart_supplies",
+              "text": "20Gを用意しに戻る",
+              "condition": {
+                "op": "not",
+                "arg": {
+                  "op": "gte",
+                  "left": {
+                    "ref": "gold"
+                  },
+                  "right": 20
+                }
+              },
+              "visibleWhen": {
+                "op": "not",
+                "arg": {
+                  "op": "gte",
+                  "left": {
+                    "ref": "gold"
+                  },
+                  "right": 20
+                }
+              },
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q120.field.leg1Cart.cart.shortage"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q120.field.leg1Ride": {
+      "storyQuest": "q120",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q120",
+          "scene": "leg1Ride"
+        },
+        {
+          "op": "narrate",
+          "text": "車夫が受け取った車賃をしまい、皆が乗るまで手綱を引いて待った。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "ride",
+              "text": "車で一区間進む（一刻）",
+              "storyAction": {
+                "quest": "q120",
+                "action": "leg1Ride_ride"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q120",
+                  "action": "leg1Ride_ride"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q120.field.leg2": {
+      "storyQuest": "q120",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q120",
+          "scene": "leg2"
+        },
+        {
+          "op": "narrate",
+          "text": "第3区間。全員の歩調なら二刻、二隊か車なら一刻。門が開いているのは四刻までだ。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "flag",
+              "text": "若者に最後尾を任せる",
+              "storyAction": {
+                "quest": "q120",
+                "action": "leg2_flag"
+              },
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q120.values.history"
+                    },
+                    "right": true
+                  },
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "stories.q120.values.rearFlag"
+                      },
+                      "right": true
+                    }
+                  }
+                ]
+              },
+              "visibleWhen": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q120.values.history"
+                    },
+                    "right": true
+                  },
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "stories.q120.values.rearFlag"
+                      },
+                      "right": true
+                    }
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q120",
+                  "action": "leg2_flag"
+                },
+                {
+                  "op": "jump",
+                  "script": "q120.field.leg2"
+                }
+              ]
+            },
+            {
+              "id": "slow",
+              "text": "歩調をそろえる（二刻）",
+              "storyAction": {
+                "quest": "q120",
+                "action": "leg2_slow"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q120",
+                  "action": "leg2_slow"
+                }
+              ]
+            },
+            {
+              "id": "fast",
+              "text": "二隊で進む（一刻）",
+              "storyAction": {
+                "quest": "q120",
+                "action": "leg2_fast"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q120",
+                  "action": "leg2_fast"
+                }
+              ]
+            },
+            {
+              "id": "ask",
+              "text": "本人に車の利用を相談する",
+              "storyAction": {
+                "quest": "q120",
+                "action": "leg2_ask"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q120",
+                  "action": "leg2_ask"
+                },
+                {
+                  "op": "jump",
+                  "script": "q120.field.leg2Cart"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q120.field.leg2Cart": {
+      "storyQuest": "q120",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q120",
+          "scene": "leg2Cart"
+        },
+        {
+          "op": "narrate",
+          "text": "老婆が自分で乗り口を確かめた。「この区間だけなら、ありがたい」。車賃は一区間20Gだ。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "cart",
+              "text": "車賃20Gを払う",
+              "storyAction": {
+                "quest": "q120",
+                "action": "leg2Cart_cart"
+              },
+              "requirement": "20Gを支払う。",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q120",
+                  "action": "leg2Cart_cart"
+                },
+                {
+                  "op": "jump",
+                  "script": "q120.field.leg2Ride"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "歩き方を選び直す",
+              "storyAction": {
+                "quest": "q120",
+                "action": "leg2Cart_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q120",
+                  "action": "leg2Cart_back"
+                },
+                {
+                  "op": "jump",
+                  "script": "q120.field.leg2"
+                }
+              ]
+            },
+            {
+              "id": "cart_supplies",
+              "text": "20Gを用意しに戻る",
+              "condition": {
+                "op": "not",
+                "arg": {
+                  "op": "gte",
+                  "left": {
+                    "ref": "gold"
+                  },
+                  "right": 20
+                }
+              },
+              "visibleWhen": {
+                "op": "not",
+                "arg": {
+                  "op": "gte",
+                  "left": {
+                    "ref": "gold"
+                  },
+                  "right": 20
+                }
+              },
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q120.field.leg2Cart.cart.shortage"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q120.field.leg2Ride": {
+      "storyQuest": "q120",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q120",
+          "scene": "leg2Ride"
+        },
+        {
+          "op": "narrate",
+          "text": "車夫が受け取った車賃をしまい、皆が乗るまで手綱を引いて待った。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "ride",
+              "text": "車で一区間進む（一刻）",
+              "storyAction": {
+                "quest": "q120",
+                "action": "leg2Ride_ride"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q120",
+                  "action": "leg2Ride_ride"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q120.field.gate": {
+      "storyQuest": "q120",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q120",
+          "scene": "gate"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "op": "lte",
+            "left": {
+              "ref": "stories.q120.values.time"
+            },
+            "right": 4
+          },
+          "then": [
+            {
+              "op": "narrate",
+              "text": "三つの区間を終えた。門番はまだ扉を開けて待っている。"
+            }
+          ],
+          "else": [
+            {
+              "op": "narrate",
+              "text": "三つの区間を終えた時には閉門の鐘が鳴っていた。門外にも皆で祈れる場所がある。"
+            }
+          ]
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "enter",
+              "text": "聖門をくぐる",
+              "storyAction": {
+                "quest": "q120",
+                "action": "gate_enter"
+              },
+              "condition": {
+                "op": "lte",
+                "left": {
+                  "ref": "stories.q120.values.time"
+                },
+                "right": 4
+              },
+              "visibleWhen": {
+                "op": "lte",
+                "left": {
+                  "ref": "stories.q120.values.time"
+                },
+                "right": 4
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q120",
+                  "action": "gate_enter"
+                },
+                {
+                  "op": "jump",
+                  "script": "q120.field.end.enter"
+                }
+              ]
+            },
+            {
+              "id": "outside",
+              "text": "門外で祈る",
+              "storyAction": {
+                "quest": "q120",
+                "action": "gate_outside"
+              },
+              "condition": {
+                "op": "not",
+                "arg": {
+                  "op": "lte",
+                  "left": {
+                    "ref": "stories.q120.values.time"
+                  },
+                  "right": 4
+                }
+              },
+              "visibleWhen": {
+                "op": "not",
+                "arg": {
+                  "op": "lte",
+                  "left": {
+                    "ref": "stories.q120.values.time"
+                  },
+                  "right": 4
+                }
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q120",
+                  "action": "gate_outside"
+                },
+                {
+                  "op": "jump",
+                  "script": "q120.field.end.outside"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q120.field.end.enter": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q120.end.enter"
+        }
+      ]
+    },
+    "q120.field.end.outside": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q120.end.outside"
+        }
+      ]
+    },
+    "q120.field.visit": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "flags.legacyStoryRoutes.q120"
+            },
+            "right": true
+          },
+          "then": [
+            {
+              "op": "jump",
+              "script": "q120.visit"
+            }
+          ],
+          "else": [
+            {
+              "op": "switch",
+              "value": {
+                "ref": "flags.questResume.q120"
+              },
+              "cases": [
+                {
+                  "equals": "q120.field.leg0Cart.cart.resume",
+                  "commands": [
+                    {
+                      "op": "jump",
+                      "script": "q120.field.leg0Cart.cart.resume"
+                    }
+                  ]
+                },
+                {
+                  "equals": "q120.field.leg1Cart.cart.resume",
+                  "commands": [
+                    {
+                      "op": "jump",
+                      "script": "q120.field.leg1Cart.cart.resume"
+                    }
+                  ]
+                },
+                {
+                  "equals": "q120.field.leg2Cart.cart.resume",
+                  "commands": [
+                    {
+                      "op": "jump",
+                      "script": "q120.field.leg2Cart.cart.resume"
+                    }
+                  ]
+                }
+              ],
+              "default": [
+                {
+                  "op": "if",
+                  "condition": {
+                    "op": "eq",
+                    "left": {
+                      "ref": "quests.q120.stage"
+                    },
+                    "right": "completed"
+                  },
+                  "then": [
+                    {
+                      "op": "switch",
+                      "value": {
+                        "ref": "quests.q120.outcome"
+                      },
+                      "cases": [
+                        {
+                          "equals": "enter",
+                          "commands": [
+                            {
+                              "op": "narrate",
+                              "text": "巡礼団は入場した。先着組も後着組も写真に残した。老婆は若者の旗を取り上げず、持ち方だけを直した。"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "outside",
+                          "commands": [
+                            {
+                              "op": "narrate",
+                              "text": "門は閉じていた。翌朝の入場券を受け取り、今夜は門外で祈った。写真の背景は違っても、最後尾まで写っていた。"
+                            }
+                          ]
+                        }
+                      ],
+                      "default": []
+                    }
+                  ],
+                  "else": [
+                    {
+                      "op": "story.init",
+                      "quest": "q120"
+                    },
+                    {
+                      "op": "switch",
+                      "value": {
+                        "ref": "stories.q120.scene"
+                      },
+                      "cases": [
+                        {
+                          "equals": "entry",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q120.field.entry"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "leg0",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q120.field.leg0"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "leg0Cart",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q120.field.leg0Cart"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "leg0Ride",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q120.field.leg0Ride"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "leg1",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q120.field.leg1"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "leg1Cart",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q120.field.leg1Cart"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "leg1Ride",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q120.field.leg1Ride"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "leg2",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q120.field.leg2"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "leg2Cart",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q120.field.leg2Cart"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "leg2Ride",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q120.field.leg2Ride"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "gate",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q120.field.gate"
+                            }
+                          ]
+                        }
+                      ],
+                      "default": [
+                        {
+                          "op": "jump",
+                          "script": "q120.field.entry"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q120.field.leg0Cart.cart.shortage": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q120",
+          "value": "q120.field.leg0Cart.cart.resume"
+        },
+        {
+          "op": "say",
+          "text": "20Gが足りない。この作業はまだ行っていない。必要な品と費用をそろえてから、ここで続けよう。"
+        }
+      ]
+    },
+    "q120.field.leg0Cart.cart.resume": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q120",
+          "value": null
+        },
+        {
+          "op": "say",
+          "text": "20Gを使う作業の続きだ。準備を確かめよう。"
+        },
+        {
+          "op": "jump",
+          "script": "q120.field.leg0Cart"
+        }
+      ]
+    },
+    "q120.field.leg1Cart.cart.shortage": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q120",
+          "value": "q120.field.leg1Cart.cart.resume"
+        },
+        {
+          "op": "say",
+          "text": "20Gが足りない。この作業はまだ行っていない。必要な品と費用をそろえてから、ここで続けよう。"
+        }
+      ]
+    },
+    "q120.field.leg1Cart.cart.resume": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q120",
+          "value": null
+        },
+        {
+          "op": "say",
+          "text": "20Gを使う作業の続きだ。準備を確かめよう。"
+        },
+        {
+          "op": "jump",
+          "script": "q120.field.leg1Cart"
+        }
+      ]
+    },
+    "q120.field.leg2Cart.cart.shortage": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q120",
+          "value": "q120.field.leg2Cart.cart.resume"
+        },
+        {
+          "op": "say",
+          "text": "20Gが足りない。この作業はまだ行っていない。必要な品と費用をそろえてから、ここで続けよう。"
+        }
+      ]
+    },
+    "q120.field.leg2Cart.cart.resume": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q120",
+          "value": null
+        },
+        {
+          "op": "say",
+          "text": "20Gを使う作業の続きだ。準備を確かめよう。"
+        },
+        {
+          "op": "jump",
+          "script": "q120.field.leg2Cart"
+        }
+      ]
+    }
+  },
+  "story": {
+    "version": 1,
+    "modelVersion": "1.1",
+    "places": {
+      "head": "巡礼団の集会所",
+      "rear": "最後尾の道標",
+      "rest": "一里の休み石",
+      "rise": "門前の坂",
+      "gate": "山の聖門",
+      "transit": "移動中（現在地はワールド状態）"
+    },
+    "connections": [
+      [
+        "transit",
+        "head"
+      ],
+      [
+        "transit",
+        "rear"
+      ],
+      [
+        "transit",
+        "rest"
+      ],
+      [
+        "transit",
+        "rise"
+      ],
+      [
+        "transit",
+        "gate"
+      ]
+    ],
+    "registry": {
+      "partyAt": {
+        "type": "enum",
+        "initial": "head",
+        "values": [
+          "head",
+          "rear",
+          "rest",
+          "rise",
+          "gate",
+          "transit"
+        ],
+        "meaning": "party の所在または保持者"
+      },
+      "elderAt": {
+        "type": "enum",
+        "initial": "rear",
+        "values": [
+          "head",
+          "rear",
+          "rest",
+          "rise",
+          "gate",
+          "transit"
+        ],
+        "meaning": "elder の所在または保持者"
+      },
+      "youngAt": {
+        "type": "enum",
+        "initial": "head",
+        "values": [
+          "head",
+          "rear",
+          "rest",
+          "rise",
+          "gate",
+          "transit"
+        ],
+        "meaning": "young の所在または保持者"
+      },
+      "leg": {
+        "type": "integer",
+        "initial": 0,
+        "min": 0,
+        "max": 3,
+        "meaning": "leg"
+      },
+      "time": {
+        "type": "integer",
+        "initial": 0,
+        "min": 0,
+        "max": 6,
+        "meaning": "time"
+      },
+      "history": {
+        "type": "boolean",
+        "initial": false,
+        "meaning": "history"
+      },
+      "rearFlag": {
+        "type": "boolean",
+        "initial": false,
+        "meaning": "rearFlag"
+      },
+      "shared": {
+        "type": "boolean",
+        "initial": false,
+        "meaning": "shared"
+      },
+      "split": {
+        "type": "boolean",
+        "initial": false,
+        "meaning": "split"
+      },
+      "cartConsent": {
+        "type": "boolean",
+        "initial": false,
+        "meaning": "cartConsent"
+      },
+      "resolution": {
+        "type": "enum",
+        "initial": "open",
+        "values": [
+          "open",
+          "enter",
+          "outside"
+        ],
+        "meaning": "現場で確定した結末"
+      }
+    },
+    "entities": {
+      "party": {
+        "holder": "partyAt",
+        "kind": "group"
+      },
+      "elder": {
+        "holder": "elderAt",
+        "kind": "person",
+        "character": "e2_q120_elder"
+      },
+      "young": {
+        "holder": "youngAt",
+        "kind": "person",
+        "character": "e2_q120_young"
+      }
+    },
+    "propositions": {},
+    "initialKnowledge": {},
+    "invariants": [],
+    "scenes": {
+      "entry": {
+        "title": "巡礼団の集会所",
+        "place": "head",
+        "cast": [
+          {
+            "entity": "young",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q120.values.youngAt"
+              },
+              "right": "head"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "leg0": {
+        "title": "最後尾の道標",
+        "place": "rear",
+        "cast": [
+          {
+            "entity": "elder",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q120.values.elderAt"
+              },
+              "right": "rear"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "young",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q120.values.youngAt"
+              },
+              "right": "rear"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      },
+      "leg0Cart": {
+        "title": "最後尾の道標",
+        "place": "rear",
+        "cast": [
+          {
+            "entity": "elder",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q120.values.elderAt"
+              },
+              "right": "rear"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "young",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q120.values.youngAt"
+              },
+              "right": "rear"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      },
+      "leg0Ride": {
+        "title": "最後尾の道標",
+        "place": "rear",
+        "cast": [
+          {
+            "entity": "elder",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q120.values.elderAt"
+              },
+              "right": "rear"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "young",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q120.values.youngAt"
+              },
+              "right": "rear"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      },
+      "leg1": {
+        "title": "一里の休み石",
+        "place": "rest",
+        "cast": [
+          {
+            "entity": "elder",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q120.values.elderAt"
+              },
+              "right": "rest"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "young",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q120.values.youngAt"
+              },
+              "right": "rest"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      },
+      "leg1Cart": {
+        "title": "一里の休み石",
+        "place": "rest",
+        "cast": [
+          {
+            "entity": "elder",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q120.values.elderAt"
+              },
+              "right": "rest"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "young",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q120.values.youngAt"
+              },
+              "right": "rest"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      },
+      "leg1Ride": {
+        "title": "一里の休み石",
+        "place": "rest",
+        "cast": [
+          {
+            "entity": "elder",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q120.values.elderAt"
+              },
+              "right": "rest"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "young",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q120.values.youngAt"
+              },
+              "right": "rest"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      },
+      "leg2": {
+        "title": "門前の坂",
+        "place": "rise",
+        "cast": [
+          {
+            "entity": "elder",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q120.values.elderAt"
+              },
+              "right": "rise"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "young",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q120.values.youngAt"
+              },
+              "right": "rise"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      },
+      "leg2Cart": {
+        "title": "門前の坂",
+        "place": "rise",
+        "cast": [
+          {
+            "entity": "elder",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q120.values.elderAt"
+              },
+              "right": "rise"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "young",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q120.values.youngAt"
+              },
+              "right": "rise"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      },
+      "leg2Ride": {
+        "title": "門前の坂",
+        "place": "rise",
+        "cast": [
+          {
+            "entity": "elder",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q120.values.elderAt"
+              },
+              "right": "rise"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "young",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q120.values.youngAt"
+              },
+              "right": "rise"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      },
+      "gate": {
+        "title": "山の聖門",
+        "place": "gate",
+        "cast": [
+          {
+            "entity": "elder",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q120.values.elderAt"
+              },
+              "right": "gate"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "young",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q120.values.youngAt"
+              },
+              "right": "gate"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      }
+    },
+    "actions": {
+      "entry_photo": {
+        "from": [
+          "entry"
+        ],
+        "to": "entry",
+        "requires": {
+          "op": "not",
+          "arg": {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q120.values.history"
+            },
+            "right": true
+          }
+        },
+        "effects": [
+          {
+            "op": "set",
+            "key": "history",
+            "value": true
+          }
+        ],
+        "once": true
+      },
+      "entry_start": {
+        "from": [
+          "entry"
+        ],
+        "to": "leg0",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "young"
+            ],
+            "path": [
+              "transit",
+              "rear"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "rear",
+          "companions": [
+            "young"
+          ]
+        },
+        "depart": []
+      },
+      "leg0_flag": {
+        "from": [
+          "leg0"
+        ],
+        "to": "leg0",
+        "requires": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q120.values.history"
+              },
+              "right": true
+            },
+            {
+              "op": "not",
+              "arg": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q120.values.rearFlag"
+                },
+                "right": true
+              }
+            }
+          ]
+        },
+        "effects": [
+          {
+            "op": "set",
+            "key": "rearFlag",
+            "value": true
+          }
+        ],
+        "once": true
+      },
+      "leg0_slow": {
+        "from": [
+          "leg0"
+        ],
+        "to": "leg1",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "elder",
+              "young"
+            ],
+            "path": [
+              "transit",
+              "rest"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          },
+          {
+            "op": "set",
+            "key": "leg",
+            "value": 1
+          },
+          {
+            "op": "set",
+            "key": "time",
+            "value": {
+              "op": "add",
+              "args": [
+                {
+                  "ref": "stories.q120.values.time"
+                },
+                2
+              ]
+            }
+          },
+          {
+            "op": "set",
+            "key": "shared",
+            "value": true
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "rest",
+          "companions": [
+            "elder",
+            "young"
+          ]
+        },
+        "depart": []
+      },
+      "leg0_fast": {
+        "from": [
+          "leg0"
+        ],
+        "to": "leg1",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "elder",
+              "young"
+            ],
+            "path": [
+              "transit",
+              "rest"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          },
+          {
+            "op": "set",
+            "key": "leg",
+            "value": 1
+          },
+          {
+            "op": "set",
+            "key": "time",
+            "value": {
+              "op": "add",
+              "args": [
+                {
+                  "ref": "stories.q120.values.time"
+                },
+                1
+              ]
+            }
+          },
+          {
+            "op": "set",
+            "key": "split",
+            "value": true
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "rest",
+          "companions": [
+            "elder",
+            "young"
+          ]
+        },
+        "depart": []
+      },
+      "leg0_ask": {
+        "from": [
+          "leg0"
+        ],
+        "to": "leg0Cart",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "cartConsent",
+            "value": true
+          }
+        ],
+        "once": true
+      },
+      "leg0Cart_cart": {
+        "from": [
+          "leg0Cart"
+        ],
+        "to": "leg0Ride",
+        "requires": true,
+        "effects": [],
+        "cost": {
+          "gold": 20
+        },
+        "once": true
+      },
+      "leg0Cart_back": {
+        "from": [
+          "leg0Cart"
+        ],
+        "to": "leg0",
+        "requires": true,
+        "effects": [],
+        "once": false
+      },
+      "leg0Ride_ride": {
+        "from": [
+          "leg0Ride"
+        ],
+        "to": "leg1",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "elder",
+              "young"
+            ],
+            "path": [
+              "transit",
+              "rest"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          },
+          {
+            "op": "set",
+            "key": "leg",
+            "value": 1
+          },
+          {
+            "op": "set",
+            "key": "time",
+            "value": {
+              "op": "add",
+              "args": [
+                {
+                  "ref": "stories.q120.values.time"
+                },
+                1
+              ]
+            }
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "rest",
+          "companions": [
+            "elder",
+            "young"
+          ]
+        },
+        "depart": []
+      },
+      "leg1_flag": {
+        "from": [
+          "leg1"
+        ],
+        "to": "leg1",
+        "requires": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q120.values.history"
+              },
+              "right": true
+            },
+            {
+              "op": "not",
+              "arg": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q120.values.rearFlag"
+                },
+                "right": true
+              }
+            }
+          ]
+        },
+        "effects": [
+          {
+            "op": "set",
+            "key": "rearFlag",
+            "value": true
+          }
+        ],
+        "once": true
+      },
+      "leg1_slow": {
+        "from": [
+          "leg1"
+        ],
+        "to": "leg2",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "elder",
+              "young"
+            ],
+            "path": [
+              "transit",
+              "rise"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          },
+          {
+            "op": "set",
+            "key": "leg",
+            "value": 2
+          },
+          {
+            "op": "set",
+            "key": "time",
+            "value": {
+              "op": "add",
+              "args": [
+                {
+                  "ref": "stories.q120.values.time"
+                },
+                2
+              ]
+            }
+          },
+          {
+            "op": "set",
+            "key": "shared",
+            "value": true
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "rise",
+          "companions": [
+            "elder",
+            "young"
+          ]
+        },
+        "depart": []
+      },
+      "leg1_fast": {
+        "from": [
+          "leg1"
+        ],
+        "to": "leg2",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "elder",
+              "young"
+            ],
+            "path": [
+              "transit",
+              "rise"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          },
+          {
+            "op": "set",
+            "key": "leg",
+            "value": 2
+          },
+          {
+            "op": "set",
+            "key": "time",
+            "value": {
+              "op": "add",
+              "args": [
+                {
+                  "ref": "stories.q120.values.time"
+                },
+                1
+              ]
+            }
+          },
+          {
+            "op": "set",
+            "key": "split",
+            "value": true
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "rise",
+          "companions": [
+            "elder",
+            "young"
+          ]
+        },
+        "depart": []
+      },
+      "leg1_ask": {
+        "from": [
+          "leg1"
+        ],
+        "to": "leg1Cart",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "cartConsent",
+            "value": true
+          }
+        ],
+        "once": true
+      },
+      "leg1Cart_cart": {
+        "from": [
+          "leg1Cart"
+        ],
+        "to": "leg1Ride",
+        "requires": true,
+        "effects": [],
+        "cost": {
+          "gold": 20
+        },
+        "once": true
+      },
+      "leg1Cart_back": {
+        "from": [
+          "leg1Cart"
+        ],
+        "to": "leg1",
+        "requires": true,
+        "effects": [],
+        "once": false
+      },
+      "leg1Ride_ride": {
+        "from": [
+          "leg1Ride"
+        ],
+        "to": "leg2",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "elder",
+              "young"
+            ],
+            "path": [
+              "transit",
+              "rise"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          },
+          {
+            "op": "set",
+            "key": "leg",
+            "value": 2
+          },
+          {
+            "op": "set",
+            "key": "time",
+            "value": {
+              "op": "add",
+              "args": [
+                {
+                  "ref": "stories.q120.values.time"
+                },
+                1
+              ]
+            }
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "rise",
+          "companions": [
+            "elder",
+            "young"
+          ]
+        },
+        "depart": []
+      },
+      "leg2_flag": {
+        "from": [
+          "leg2"
+        ],
+        "to": "leg2",
+        "requires": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q120.values.history"
+              },
+              "right": true
+            },
+            {
+              "op": "not",
+              "arg": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q120.values.rearFlag"
+                },
+                "right": true
+              }
+            }
+          ]
+        },
+        "effects": [
+          {
+            "op": "set",
+            "key": "rearFlag",
+            "value": true
+          }
+        ],
+        "once": true
+      },
+      "leg2_slow": {
+        "from": [
+          "leg2"
+        ],
+        "to": "gate",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "elder",
+              "young"
+            ],
+            "path": [
+              "transit",
+              "gate"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          },
+          {
+            "op": "set",
+            "key": "leg",
+            "value": 3
+          },
+          {
+            "op": "set",
+            "key": "time",
+            "value": {
+              "op": "add",
+              "args": [
+                {
+                  "ref": "stories.q120.values.time"
+                },
+                2
+              ]
+            }
+          },
+          {
+            "op": "set",
+            "key": "shared",
+            "value": true
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "gate",
+          "companions": [
+            "elder",
+            "young"
+          ]
+        },
+        "depart": []
+      },
+      "leg2_fast": {
+        "from": [
+          "leg2"
+        ],
+        "to": "gate",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "elder",
+              "young"
+            ],
+            "path": [
+              "transit",
+              "gate"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          },
+          {
+            "op": "set",
+            "key": "leg",
+            "value": 3
+          },
+          {
+            "op": "set",
+            "key": "time",
+            "value": {
+              "op": "add",
+              "args": [
+                {
+                  "ref": "stories.q120.values.time"
+                },
+                1
+              ]
+            }
+          },
+          {
+            "op": "set",
+            "key": "split",
+            "value": true
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "gate",
+          "companions": [
+            "elder",
+            "young"
+          ]
+        },
+        "depart": []
+      },
+      "leg2_ask": {
+        "from": [
+          "leg2"
+        ],
+        "to": "leg2Cart",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "cartConsent",
+            "value": true
+          }
+        ],
+        "once": true
+      },
+      "leg2Cart_cart": {
+        "from": [
+          "leg2Cart"
+        ],
+        "to": "leg2Ride",
+        "requires": true,
+        "effects": [],
+        "cost": {
+          "gold": 20
+        },
+        "once": true
+      },
+      "leg2Cart_back": {
+        "from": [
+          "leg2Cart"
+        ],
+        "to": "leg2",
+        "requires": true,
+        "effects": [],
+        "once": false
+      },
+      "leg2Ride_ride": {
+        "from": [
+          "leg2Ride"
+        ],
+        "to": "gate",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "elder",
+              "young"
+            ],
+            "path": [
+              "transit",
+              "gate"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          },
+          {
+            "op": "set",
+            "key": "leg",
+            "value": 3
+          },
+          {
+            "op": "set",
+            "key": "time",
+            "value": {
+              "op": "add",
+              "args": [
+                {
+                  "ref": "stories.q120.values.time"
+                },
+                1
+              ]
+            }
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "gate",
+          "companions": [
+            "elder",
+            "young"
+          ]
+        },
+        "depart": []
+      },
+      "gate_enter": {
+        "from": [
+          "gate"
+        ],
+        "ending": "enter",
+        "requires": {
+          "op": "lte",
+          "left": {
+            "ref": "stories.q120.values.time"
+          },
+          "right": 4
+        },
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "enter"
+          }
+        ],
+        "once": true
+      },
+      "gate_outside": {
+        "from": [
+          "gate"
+        ],
+        "ending": "outside",
+        "requires": {
+          "op": "not",
+          "arg": {
+            "op": "lte",
+            "left": {
+              "ref": "stories.q120.values.time"
+            },
+            "right": 4
+          }
+        },
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "outside"
+          }
+        ],
+        "once": true
+      }
+    },
+    "endings": {
+      "enter": {
+        "op": "and",
+        "args": [
+          {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q120.values.leg"
+                },
+                "right": 3
+              },
+              {
+                "op": "lte",
+                "left": {
+                  "ref": "stories.q120.values.time"
+                },
+                "right": 4
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q120.values.resolution"
+            },
+            "right": "enter"
+          }
+        ]
+      },
+      "outside": {
+        "op": "and",
+        "args": [
+          {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q120.values.leg"
+                },
+                "right": 3
+              },
+              {
+                "op": "not",
+                "arg": {
+                  "op": "lte",
+                  "left": {
+                    "ref": "stories.q120.values.time"
+                  },
+                  "right": 4
+                }
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q120.values.resolution"
+            },
+            "right": "outside"
+          }
+        ]
+      }
+    },
+    "worldPlaces": {
+      "head": {
+        "kind": "town",
+        "location": "e2_q120_head"
+      },
+      "rear": {
+        "kind": "town",
+        "location": "e2_q120_rear"
+      },
+      "rest": {
+        "kind": "town",
+        "location": "e2_q120_rest"
+      },
+      "rise": {
+        "kind": "town",
+        "location": "e2_q120_rise"
+      },
+      "gate": {
+        "kind": "town",
+        "location": "e2_q120_gate"
+      }
+    },
+    "revision": 1
+  }
+}

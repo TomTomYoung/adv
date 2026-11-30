@@ -1,0 +1,2639 @@
+{
+  "schemaVersion": 1,
+  "id": "q118",
+  "number": 118,
+  "title": "聞こえない救難笛",
+  "client": "川の監視所",
+  "brief": "流された測量隊の救助に協力してください。",
+  "region": 2,
+  "type": "scene_graph",
+  "recommendedLevel": 2,
+  "requires": null,
+  "unlockHint": "測量隊の川筋の川の監視所へ向かう。",
+  "events": [
+    {
+      "id": "q118_scene",
+      "title": "聞こえない救難笛：川の監視所",
+      "points": [
+        {
+          "map": "region_2_f2",
+          "x": 4,
+          "y": 1,
+          "dungeon": "region_2"
+        }
+      ],
+      "kind": "decision",
+      "trigger": "interact",
+      "safe": true,
+      "script": "q118.visit",
+      "role": "decision",
+      "visibleWhen": {
+        "op": "and",
+        "args": [
+          {
+            "op": "or",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q118.stage"
+                },
+                "right": "active"
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q118.stage"
+                },
+                "right": "completed"
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "flags.legacyStoryRoutes.q118"
+            },
+            "right": true
+          }
+        ]
+      },
+      "dungeon": "region_2"
+    }
+  ],
+  "locations": [
+    {
+      "map": "region_2_f2",
+      "x": 4,
+      "y": 1,
+      "object": "q118_scene",
+      "role": "decision"
+    }
+  ],
+  "outcomes": {
+    "rescue": {
+      "label": "互いの合図",
+      "text": "測量隊は戻った。ソラが一度合図を見落とすと、新人は笑わず、もう一度大きく示した。",
+      "gold": 69,
+      "xp": 57,
+      "requires": {
+        "op": "and",
+        "args": [
+          {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q118.values.route"
+                },
+                "right": true
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q118.values.line"
+                },
+                "right": true
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q118.values.signals"
+                },
+                "right": true
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q118.values.resolution"
+            },
+            "right": "rescue"
+          }
+        ]
+      }
+    },
+    "help": {
+      "label": "応援班の救助",
+      "text": "位置情報を使って応援班が救出した。二人は次の訓練で合図を揃える約束をした。",
+      "gold": 69,
+      "xp": 57,
+      "requires": {
+        "op": "and",
+        "args": [
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q118.values.route"
+            },
+            "right": true
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q118.values.resolution"
+            },
+            "right": "help"
+          }
+        ]
+      }
+    },
+    "notes": {
+      "label": "救助の中断",
+      "text": "資料は回収したが、人の救助は後続班に残った。ソラと新人は、できた仕事と残る仕事を別々に報告した。",
+      "gold": 69,
+      "xp": 57,
+      "requires": {
+        "op": "and",
+        "args": [
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q118.values.route"
+            },
+            "right": true
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q118.values.resolution"
+            },
+            "right": "notes"
+          }
+        ]
+      }
+    }
+  },
+  "model": {
+    "source": "authoring/editions/e2/field-routes/escort.mjs",
+    "sourceDraft": "https://app.notion.com/p/3d7c3c1966b38100aaf9f909757edbf6",
+    "revision": "scenario-edition-e2-q118-r1",
+    "world": {
+      "truth": "ソラは笛でなく、水鳥の飛び立ちと旗の動きを見る。ただし死角では役立たない。彼女を万能な感覚の持ち主へ置換せず、新人が音を、彼女が地形を読み、合図の取り決めが救助を可能にする。",
+      "fixedPast": "川の監視所は、流された測量隊を探している。案内できるのは聴力を失った元救助員ソラだ。新人は危険だと同行を拒み、ソラは過去の実績だけで黙らせようとする。互いに安全を望みながら、確認方法を話していない。"
+    },
+    "agents": [
+      {
+        "id": "cast",
+        "name": "川の監視所",
+        "beliefsAndGoals": "川の監視所は、流された測量隊を探している。案内できるのは聴力を失った元救助員ソラだ。新人は危険だと同行を拒み、ソラは過去の実績だけで黙らせようとする。互いに安全を望みながら、確認方法を話していない。"
+      },
+      {
+        "id": "party",
+        "name": "冒険者の隊",
+        "goal": "流された測量隊の救助に協力してください。"
+      }
+    ],
+    "conflict": {
+      "design": "監視所→準備をする／直ちに追う→二つの川筋→救出。準備なしでも岸から位置を見つけて応援を呼べる。直接救出には信号と綱が必要だ。片方を欠けば危険を説明し、応援待ちか準備へ戻す。読了の遅さで漂流者を失わせない。"
+    },
+    "narrative": {
+      "viewpoint": "冒険者の観察と当事者の発言",
+      "units": [
+        {
+          "id": "entry",
+          "script": "q118.field.entry",
+          "assertion": {
+            "title": "川の監視所",
+            "place": "watch",
+            "cast": [
+              {
+                "entity": "sora",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q118.values.soraAt"
+                  },
+                  "right": "watch"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "rookie",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q118.values.rookieAt"
+                  },
+                  "right": "watch"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "rig",
+          "script": "q118.field.rig",
+          "assertion": {
+            "title": "救助綱の杭",
+            "place": "line",
+            "cast": [
+              {
+                "entity": "sora",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q118.values.soraAt"
+                  },
+                  "right": "line"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "rookie",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q118.values.rookieAt"
+                  },
+                  "right": "line"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "ridge",
+          "script": "q118.field.ridge",
+          "assertion": {
+            "title": "川の高岸",
+            "place": "ridge",
+            "cast": [
+              {
+                "entity": "sora",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q118.values.soraAt"
+                  },
+                  "right": "ridge"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "rookie",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q118.values.rookieAt"
+                  },
+                  "right": "ridge"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "river",
+          "script": "q118.field.river",
+          "assertion": {
+            "title": "下流の曲がり角",
+            "place": "bank",
+            "cast": [
+              {
+                "entity": "sora",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q118.values.soraAt"
+                  },
+                  "right": "bank"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "rookie",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q118.values.rookieAt"
+                  },
+                  "right": "bank"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        }
+      ]
+    },
+    "audience": {
+      "initialHypothesis": "流された測量隊の救助に協力してください。"
+    },
+    "reveal": {
+      "newInformation": "ソラは笛でなく、水鳥の飛び立ちと旗の動きを見る。ただし死角では役立たない。彼女を万能な感覚の持ち主へ置換せず、新人が音を、彼女が地形を読み、合図の取り決めが救助を可能にする。",
+      "retroactiveTargets": [
+        "source.request",
+        "source.disclosure"
+      ],
+      "policy": "各経路で提示した本文だけを後続の選択の根拠とする"
+    },
+    "beats": [
+      {
+        "id": "entry",
+        "script": "q118.field.entry",
+        "assertion": {
+          "title": "川の監視所",
+          "place": "watch",
+          "cast": [
+            {
+              "entity": "sora",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q118.values.soraAt"
+                },
+                "right": "watch"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "rookie",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q118.values.rookieAt"
+                },
+                "right": "watch"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "rig",
+        "script": "q118.field.rig",
+        "assertion": {
+          "title": "救助綱の杭",
+          "place": "line",
+          "cast": [
+            {
+              "entity": "sora",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q118.values.soraAt"
+                },
+                "right": "line"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "rookie",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q118.values.rookieAt"
+                },
+                "right": "line"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "ridge",
+        "script": "q118.field.ridge",
+        "assertion": {
+          "title": "川の高岸",
+          "place": "ridge",
+          "cast": [
+            {
+              "entity": "sora",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q118.values.soraAt"
+                },
+                "right": "ridge"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "rookie",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q118.values.rookieAt"
+                },
+                "right": "ridge"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "river",
+        "script": "q118.field.river",
+        "assertion": {
+          "title": "下流の曲がり角",
+          "place": "bank",
+          "cast": [
+            {
+              "entity": "sora",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q118.values.soraAt"
+                },
+                "right": "bank"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "rookie",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q118.values.rookieAt"
+                },
+                "right": "bank"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      }
+    ],
+    "adaptation": {
+      "setting": "各地域の地下居住区・周辺集落への出張。場面内の移動は文章で表現",
+      "reward": "原稿の修理券・紹介等の報酬は、この版ではギルドの定額金・経験値へ換算。特殊な権利のUIや自動加入は提供しない",
+      "npc": "固有NPCは物語内の同行者。戦闘パーティーへ自動追加しない",
+      "limits": []
+    },
+    "stateRegistry": [
+      {
+        "path": "stories.q118.values.partyAt",
+        "type": "enum",
+        "initial": "watch",
+        "values": [
+          "watch",
+          "line",
+          "ridge",
+          "bank",
+          "transit"
+        ],
+        "meaning": "party の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q118.values.soraAt",
+        "type": "enum",
+        "initial": "watch",
+        "values": [
+          "watch",
+          "line",
+          "ridge",
+          "bank",
+          "transit"
+        ],
+        "meaning": "sora の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q118.values.rookieAt",
+        "type": "enum",
+        "initial": "watch",
+        "values": [
+          "watch",
+          "line",
+          "ridge",
+          "bank",
+          "transit"
+        ],
+        "meaning": "rookie の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q118.values.signals",
+        "type": "boolean",
+        "initial": false,
+        "meaning": "signals",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q118.values.line",
+        "type": "boolean",
+        "initial": false,
+        "meaning": "line",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q118.values.route",
+        "type": "boolean",
+        "initial": false,
+        "meaning": "route",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q118.values.resolution",
+        "type": "enum",
+        "initial": "open",
+        "values": [
+          "open",
+          "rescue",
+          "help",
+          "notes"
+        ],
+        "meaning": "現場で確定した結末",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      }
+    ],
+    "graph": [
+      {
+        "id": "entry",
+        "text": "ソラが窓から水鳥を指しても、新人にはどちらへ向かうのか伝わらなかった。「角を曲がる前に、三つだけ合図を決めよう」",
+        "options": [
+          {
+            "id": "signals",
+            "text": "三つの手信号を実演する",
+            "to": "entry",
+            "action": "entry_signals",
+            "when": {
+              "op": "not",
+              "arg": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q118.values.signals"
+                },
+                "right": true
+              }
+            },
+            "visibleWhen": {
+              "op": "not",
+              "arg": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q118.values.signals"
+                },
+                "right": true
+              }
+            }
+          },
+          {
+            "id": "line",
+            "text": "救助綱の杭へ",
+            "to": "rig",
+            "action": "entry_line"
+          },
+          {
+            "id": "river",
+            "text": "高岸へ向かう",
+            "to": "ridge",
+            "action": "entry_river"
+          }
+        ]
+      },
+      {
+        "id": "rig",
+        "text": {
+          "when": {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q118.values.line"
+            },
+            "right": true
+          },
+          "yes": "杭には救助綱が張ってある。",
+          "no": "縄を張る杭はある。まだ綱は掛かっていない。"
+        },
+        "options": [
+          {
+            "id": "tie",
+            "text": "縄を一本使って張る",
+            "to": "rig",
+            "action": "rig_tie",
+            "when": {
+              "op": "not",
+              "arg": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q118.values.line"
+                },
+                "right": true
+              }
+            },
+            "visibleWhen": {
+              "op": "not",
+              "arg": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q118.values.line"
+                },
+                "right": true
+              }
+            }
+          },
+          {
+            "id": "river",
+            "text": "高岸へ向かう",
+            "to": "ridge",
+            "action": "rig_river"
+          },
+          {
+            "id": "back",
+            "text": "監視所へ戻る",
+            "to": "entry",
+            "action": "rig_back"
+          }
+        ]
+      },
+      {
+        "id": "ridge",
+        "text": "水鳥が西の水面から一斉に上がった。新人は東の岩で反響する笛を聞き、ソラはその下流の旗が逆を向くのを見た。",
+        "options": [
+          {
+            "id": "trace",
+            "text": "二つの手掛かりを照合する",
+            "to": "river",
+            "action": "ridge_trace"
+          }
+        ]
+      },
+      {
+        "id": "river",
+        "text": "二人が示した曲がり角で、枝につかまる測量隊を見つけた。",
+        "options": [
+          {
+            "id": "rescue",
+            "text": "用意した綱で救助する",
+            "to": "@rescue",
+            "action": "river_rescue",
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q118.values.signals"
+                  },
+                  "right": true
+                },
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q118.values.line"
+                  },
+                  "right": true
+                }
+              ]
+            }
+          },
+          {
+            "id": "help",
+            "text": "位置を応援班に伝える",
+            "to": "@help",
+            "action": "river_help"
+          },
+          {
+            "id": "notes",
+            "text": "流れ着いた資料を回収する",
+            "to": "@notes",
+            "action": "river_notes"
+          },
+          {
+            "id": "ready",
+            "text": "監視所へ戻る",
+            "to": "entry",
+            "action": "river_ready"
+          }
+        ]
+      }
+    ],
+    "standard": {
+      "id": "game-scenario-model",
+      "version": "1.1",
+      "source": "https://app.notion.com/p/v1-1-3dac3c1966b38069ab3bf87729e453c4",
+      "adapter": "adv-story-state/1",
+      "scope": "quest-episode"
+    },
+    "edition": {
+      "id": "e2",
+      "revision": 1,
+      "inherits": "e1"
+    },
+    "entryScript": "q118.field.visit",
+    "preserveAcceptedRoute": true,
+    "currentStoryScriptPrefix": "q118.field.",
+    "interruptionEntries": [
+      "q118.visit",
+      "q118.field.visit"
+    ],
+    "interruptionRoutes": [
+      {
+        "from": "q118.scene.entry",
+        "action": "line",
+        "option": "line_supplies",
+        "shortage": "q118.scene.entry.line.shortage",
+        "resume": "q118.scene.entry.line.resume",
+        "cost": {
+          "rope": 1
+        }
+      },
+      {
+        "from": "q118.field.rig",
+        "action": "tie",
+        "option": "tie_supplies",
+        "shortage": "q118.field.rig.tie.shortage",
+        "resume": "q118.field.rig.tie.resume",
+        "cost": {
+          "rope": 1
+        }
+      }
+    ]
+  },
+  "scripts": {
+    "q118.scene.entry": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q118.node",
+          "value": "entry"
+        },
+        {
+          "op": "say",
+          "text": "元救助員ソラは聴力を失い、新人は同行を渋る。ソラは水鳥と旗を見るが、曲がり角は死角になる。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "signals",
+              "text": "全員で三つの手信号を実演する",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "flags.quest.q118.signals"
+                      },
+                      "right": true
+                    }
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "set",
+                  "target": "flags.quest.q118.signals",
+                  "value": true
+                },
+                {
+                  "op": "say",
+                  "text": "見落とした時は繰り返す。互いの死角を確認して合意した。"
+                },
+                {
+                  "op": "jump",
+                  "script": "q118.scene.entry"
+                }
+              ]
+            },
+            {
+              "id": "line",
+              "text": "縄一つを使い、救助綱を設置する",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "flags.quest.q118.line"
+                      },
+                      "right": true
+                    }
+                  },
+                  {
+                    "op": "has_item",
+                    "item": "rope",
+                    "count": 1
+                  }
+                ]
+              },
+              "requirement": "縄 1消費",
+              "commands": [
+                {
+                  "op": "item.take",
+                  "item": "rope",
+                  "count": 1
+                },
+                {
+                  "op": "set",
+                  "target": "flags.quest.q118.line",
+                  "value": true
+                },
+                {
+                  "op": "say",
+                  "text": "綱が岸に固定された。袋の中の予備縄とは別に、救助に使える状態になった。"
+                },
+                {
+                  "op": "jump",
+                  "script": "q118.scene.entry"
+                }
+              ]
+            },
+            {
+              "id": "river",
+              "text": "高岸から川筋を探す",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q118.scene.river"
+                }
+              ]
+            },
+            {
+              "id": "line_supplies",
+              "text": "補修用の縄1個を用意しに戻る",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "flags.quest.q118.line"
+                      },
+                      "right": true
+                    }
+                  },
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "has_item",
+                      "item": "rope",
+                      "count": 1
+                    }
+                  }
+                ]
+              },
+              "visibleWhen": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "flags.quest.q118.line"
+                      },
+                      "right": true
+                    }
+                  },
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "has_item",
+                      "item": "rope",
+                      "count": 1
+                    }
+                  }
+                ]
+              },
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q118.scene.entry.line.shortage"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q118.scene.river": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q118.node",
+          "value": "river"
+        },
+        {
+          "op": "say",
+          "text": "測量隊は枝へつかまっている。新人は音を聞き、ソラは足場を見る。直接の救助には、合図と設置済みの綱が必要だ。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "rescue",
+              "text": "合図を交わし、綱で直接救助する",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "flags.quest.q118.signals"
+                    },
+                    "right": true
+                  },
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "flags.quest.q118.line"
+                    },
+                    "right": true
+                  }
+                ]
+              },
+              "requirement": "先に関係者との確認が必要",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q118.end.rescue"
+                }
+              ]
+            },
+            {
+              "id": "ready",
+              "text": "準備地点へ戻る",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q118.scene.entry"
+                }
+              ]
+            },
+            {
+              "id": "help",
+              "text": "位置を伝え、応援班へ委ねる",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q118.end.help"
+                }
+              ]
+            },
+            {
+              "id": "notes",
+              "text": "独断の救助を打ち切り、流れ着いた資料だけ回収する",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q118.end.notes"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q118.end.rescue": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q118.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "測量隊は戻った。ソラが一度合図を見落とすと、新人は笑わず、もう一度大きく示した。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q118",
+              "outcome": "rescue"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q118.end.help": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q118.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "位置情報を使って応援班が救出した。二人は次の訓練で合図を揃える約束をした。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q118",
+              "outcome": "help"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q118.end.notes": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q118.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "資料は回収したが、人の救助は後続班に残った。ソラと新人は、できた仕事と残る仕事を別々に報告した。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q118",
+              "outcome": "notes"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q118.visit": {
+      "commands": [
+        {
+          "op": "switch",
+          "value": {
+            "ref": "flags.questResume.q118"
+          },
+          "cases": [
+            {
+              "equals": "q118.scene.entry.line.resume",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q118.scene.entry.line.resume"
+                }
+              ]
+            }
+          ],
+          "default": [
+            {
+              "op": "if",
+              "condition": {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q118.stage"
+                },
+                "right": "completed"
+              },
+              "then": [
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "quests.q118.outcome"
+                  },
+                  "cases": [
+                    {
+                      "equals": "rescue",
+                      "commands": [
+                        {
+                          "op": "say",
+                          "text": "測量隊は戻った。ソラが一度合図を見落とすと、新人は笑わず、もう一度大きく示した。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "help",
+                      "commands": [
+                        {
+                          "op": "say",
+                          "text": "位置情報を使って応援班が救出した。二人は次の訓練で合図を揃える約束をした。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "notes",
+                      "commands": [
+                        {
+                          "op": "say",
+                          "text": "資料は回収したが、人の救助は後続班に残った。ソラと新人は、できた仕事と残る仕事を別々に報告した。"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": []
+                }
+              ],
+              "else": [
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "flags.quest.q118.node"
+                  },
+                  "cases": [
+                    {
+                      "equals": "entry",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q118.scene.entry"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "river",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q118.scene.river"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": [
+                    {
+                      "op": "jump",
+                      "script": "q118.scene.entry"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q118.scene.entry.line.shortage": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q118",
+          "value": "q118.scene.entry.line.resume"
+        },
+        {
+          "op": "say",
+          "text": "補修用の縄1個が足りない。この作業はまだ行っていない。必要な品と費用をそろえてから、ここで続けよう。"
+        }
+      ]
+    },
+    "q118.scene.entry.line.resume": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q118",
+          "value": null
+        },
+        {
+          "op": "say",
+          "text": "補修用の縄1個を使う作業の続きだ。準備を確かめよう。"
+        },
+        {
+          "op": "jump",
+          "script": "q118.scene.entry"
+        }
+      ]
+    },
+    "q118.field.entry": {
+      "storyQuest": "q118",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q118",
+          "scene": "entry"
+        },
+        {
+          "op": "narrate",
+          "text": "ソラが窓から水鳥を指しても、新人にはどちらへ向かうのか伝わらなかった。「角を曲がる前に、三つだけ合図を決めよう」"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "signals",
+              "text": "三つの手信号を実演する",
+              "storyAction": {
+                "quest": "q118",
+                "action": "entry_signals"
+              },
+              "condition": {
+                "op": "not",
+                "arg": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q118.values.signals"
+                  },
+                  "right": true
+                }
+              },
+              "visibleWhen": {
+                "op": "not",
+                "arg": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q118.values.signals"
+                  },
+                  "right": true
+                }
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q118",
+                  "action": "entry_signals"
+                },
+                {
+                  "op": "jump",
+                  "script": "q118.field.entry"
+                }
+              ]
+            },
+            {
+              "id": "line",
+              "text": "救助綱の杭へ",
+              "storyAction": {
+                "quest": "q118",
+                "action": "entry_line"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q118",
+                  "action": "entry_line"
+                }
+              ]
+            },
+            {
+              "id": "river",
+              "text": "高岸へ向かう",
+              "storyAction": {
+                "quest": "q118",
+                "action": "entry_river"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q118",
+                  "action": "entry_river"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q118.field.rig": {
+      "storyQuest": "q118",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q118",
+          "scene": "rig"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q118.values.line"
+            },
+            "right": true
+          },
+          "then": [
+            {
+              "op": "narrate",
+              "text": "杭には救助綱が張ってある。"
+            }
+          ],
+          "else": [
+            {
+              "op": "narrate",
+              "text": "縄を張る杭はある。まだ綱は掛かっていない。"
+            }
+          ]
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "tie",
+              "text": "縄を一本使って張る",
+              "storyAction": {
+                "quest": "q118",
+                "action": "rig_tie"
+              },
+              "condition": {
+                "op": "not",
+                "arg": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q118.values.line"
+                  },
+                  "right": true
+                }
+              },
+              "visibleWhen": {
+                "op": "not",
+                "arg": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q118.values.line"
+                  },
+                  "right": true
+                }
+              },
+              "requirement": "補修用の縄1個を使う。",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q118",
+                  "action": "rig_tie"
+                },
+                {
+                  "op": "jump",
+                  "script": "q118.field.rig"
+                }
+              ]
+            },
+            {
+              "id": "river",
+              "text": "高岸へ向かう",
+              "storyAction": {
+                "quest": "q118",
+                "action": "rig_river"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q118",
+                  "action": "rig_river"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "監視所へ戻る",
+              "storyAction": {
+                "quest": "q118",
+                "action": "rig_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q118",
+                  "action": "rig_back"
+                }
+              ]
+            },
+            {
+              "id": "tie_supplies",
+              "text": "補修用の縄1個を用意しに戻る",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "stories.q118.values.line"
+                      },
+                      "right": true
+                    }
+                  },
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "has_item",
+                      "item": "rope",
+                      "count": 1
+                    }
+                  }
+                ]
+              },
+              "visibleWhen": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "stories.q118.values.line"
+                      },
+                      "right": true
+                    }
+                  },
+                  {
+                    "op": "and",
+                    "args": [
+                      {
+                        "op": "not",
+                        "arg": {
+                          "op": "eq",
+                          "left": {
+                            "ref": "stories.q118.values.line"
+                          },
+                          "right": true
+                        }
+                      },
+                      {
+                        "op": "not",
+                        "arg": {
+                          "op": "has_item",
+                          "item": "rope",
+                          "count": 1
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q118.field.rig.tie.shortage"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q118.field.ridge": {
+      "storyQuest": "q118",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q118",
+          "scene": "ridge"
+        },
+        {
+          "op": "narrate",
+          "text": "水鳥が西の水面から一斉に上がった。新人は東の岩で反響する笛を聞き、ソラはその下流の旗が逆を向くのを見た。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "trace",
+              "text": "二つの手掛かりを照合する",
+              "storyAction": {
+                "quest": "q118",
+                "action": "ridge_trace"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q118",
+                  "action": "ridge_trace"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q118.field.river": {
+      "storyQuest": "q118",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q118",
+          "scene": "river"
+        },
+        {
+          "op": "narrate",
+          "text": "二人が示した曲がり角で、枝につかまる測量隊を見つけた。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "rescue",
+              "text": "用意した綱で救助する",
+              "storyAction": {
+                "quest": "q118",
+                "action": "river_rescue"
+              },
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q118.values.signals"
+                    },
+                    "right": true
+                  },
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q118.values.line"
+                    },
+                    "right": true
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q118",
+                  "action": "river_rescue"
+                },
+                {
+                  "op": "jump",
+                  "script": "q118.field.end.rescue"
+                }
+              ]
+            },
+            {
+              "id": "help",
+              "text": "位置を応援班に伝える",
+              "storyAction": {
+                "quest": "q118",
+                "action": "river_help"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q118",
+                  "action": "river_help"
+                },
+                {
+                  "op": "jump",
+                  "script": "q118.field.end.help"
+                }
+              ]
+            },
+            {
+              "id": "notes",
+              "text": "流れ着いた資料を回収する",
+              "storyAction": {
+                "quest": "q118",
+                "action": "river_notes"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q118",
+                  "action": "river_notes"
+                },
+                {
+                  "op": "jump",
+                  "script": "q118.field.end.notes"
+                }
+              ]
+            },
+            {
+              "id": "ready",
+              "text": "監視所へ戻る",
+              "storyAction": {
+                "quest": "q118",
+                "action": "river_ready"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q118",
+                  "action": "river_ready"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q118.field.end.rescue": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q118.end.rescue"
+        }
+      ]
+    },
+    "q118.field.end.help": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q118.end.help"
+        }
+      ]
+    },
+    "q118.field.end.notes": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q118.end.notes"
+        }
+      ]
+    },
+    "q118.field.visit": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "flags.legacyStoryRoutes.q118"
+            },
+            "right": true
+          },
+          "then": [
+            {
+              "op": "jump",
+              "script": "q118.visit"
+            }
+          ],
+          "else": [
+            {
+              "op": "switch",
+              "value": {
+                "ref": "flags.questResume.q118"
+              },
+              "cases": [
+                {
+                  "equals": "q118.field.rig.tie.resume",
+                  "commands": [
+                    {
+                      "op": "jump",
+                      "script": "q118.field.rig.tie.resume"
+                    }
+                  ]
+                }
+              ],
+              "default": [
+                {
+                  "op": "if",
+                  "condition": {
+                    "op": "eq",
+                    "left": {
+                      "ref": "quests.q118.stage"
+                    },
+                    "right": "completed"
+                  },
+                  "then": [
+                    {
+                      "op": "switch",
+                      "value": {
+                        "ref": "quests.q118.outcome"
+                      },
+                      "cases": [
+                        {
+                          "equals": "rescue",
+                          "commands": [
+                            {
+                              "op": "narrate",
+                              "text": "測量隊は戻った。ソラが一度合図を見落とすと、新人は笑わず、もう一度大きく示した。"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "help",
+                          "commands": [
+                            {
+                              "op": "narrate",
+                              "text": "位置情報を使って応援班が救出した。二人は次の訓練で合図を揃える約束をした。"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "notes",
+                          "commands": [
+                            {
+                              "op": "narrate",
+                              "text": "資料は回収したが、人の救助は後続班に残った。ソラと新人は、できた仕事と残る仕事を別々に報告した。"
+                            }
+                          ]
+                        }
+                      ],
+                      "default": []
+                    }
+                  ],
+                  "else": [
+                    {
+                      "op": "story.init",
+                      "quest": "q118"
+                    },
+                    {
+                      "op": "switch",
+                      "value": {
+                        "ref": "stories.q118.scene"
+                      },
+                      "cases": [
+                        {
+                          "equals": "entry",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q118.field.entry"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "rig",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q118.field.rig"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "ridge",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q118.field.ridge"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "river",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q118.field.river"
+                            }
+                          ]
+                        }
+                      ],
+                      "default": [
+                        {
+                          "op": "jump",
+                          "script": "q118.field.entry"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q118.field.rig.tie.shortage": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q118",
+          "value": "q118.field.rig.tie.resume"
+        },
+        {
+          "op": "say",
+          "text": "補修用の縄1個が足りない。この作業はまだ行っていない。必要な品と費用をそろえてから、ここで続けよう。"
+        }
+      ]
+    },
+    "q118.field.rig.tie.resume": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q118",
+          "value": null
+        },
+        {
+          "op": "say",
+          "text": "補修用の縄1個を使う作業の続きだ。準備を確かめよう。"
+        },
+        {
+          "op": "jump",
+          "script": "q118.field.rig"
+        }
+      ]
+    }
+  },
+  "story": {
+    "version": 1,
+    "modelVersion": "1.1",
+    "places": {
+      "watch": "川の監視所",
+      "line": "救助綱の杭",
+      "ridge": "川の高岸",
+      "bank": "下流の曲がり角",
+      "transit": "移動中（現在地はワールド状態）"
+    },
+    "connections": [
+      [
+        "transit",
+        "watch"
+      ],
+      [
+        "transit",
+        "line"
+      ],
+      [
+        "transit",
+        "ridge"
+      ],
+      [
+        "transit",
+        "bank"
+      ]
+    ],
+    "registry": {
+      "partyAt": {
+        "type": "enum",
+        "initial": "watch",
+        "values": [
+          "watch",
+          "line",
+          "ridge",
+          "bank",
+          "transit"
+        ],
+        "meaning": "party の所在または保持者"
+      },
+      "soraAt": {
+        "type": "enum",
+        "initial": "watch",
+        "values": [
+          "watch",
+          "line",
+          "ridge",
+          "bank",
+          "transit"
+        ],
+        "meaning": "sora の所在または保持者"
+      },
+      "rookieAt": {
+        "type": "enum",
+        "initial": "watch",
+        "values": [
+          "watch",
+          "line",
+          "ridge",
+          "bank",
+          "transit"
+        ],
+        "meaning": "rookie の所在または保持者"
+      },
+      "signals": {
+        "type": "boolean",
+        "initial": false,
+        "meaning": "signals"
+      },
+      "line": {
+        "type": "boolean",
+        "initial": false,
+        "meaning": "line"
+      },
+      "route": {
+        "type": "boolean",
+        "initial": false,
+        "meaning": "route"
+      },
+      "resolution": {
+        "type": "enum",
+        "initial": "open",
+        "values": [
+          "open",
+          "rescue",
+          "help",
+          "notes"
+        ],
+        "meaning": "現場で確定した結末"
+      }
+    },
+    "entities": {
+      "party": {
+        "holder": "partyAt",
+        "kind": "group"
+      },
+      "sora": {
+        "holder": "soraAt",
+        "kind": "person",
+        "character": "e2_q118_sora"
+      },
+      "rookie": {
+        "holder": "rookieAt",
+        "kind": "person",
+        "character": "e2_q118_rookie"
+      }
+    },
+    "propositions": {},
+    "initialKnowledge": {},
+    "invariants": [],
+    "scenes": {
+      "entry": {
+        "title": "川の監視所",
+        "place": "watch",
+        "cast": [
+          {
+            "entity": "sora",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q118.values.soraAt"
+              },
+              "right": "watch"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "rookie",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q118.values.rookieAt"
+              },
+              "right": "watch"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      },
+      "rig": {
+        "title": "救助綱の杭",
+        "place": "line",
+        "cast": [
+          {
+            "entity": "sora",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q118.values.soraAt"
+              },
+              "right": "line"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "rookie",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q118.values.rookieAt"
+              },
+              "right": "line"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      },
+      "ridge": {
+        "title": "川の高岸",
+        "place": "ridge",
+        "cast": [
+          {
+            "entity": "sora",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q118.values.soraAt"
+              },
+              "right": "ridge"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "rookie",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q118.values.rookieAt"
+              },
+              "right": "ridge"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      },
+      "river": {
+        "title": "下流の曲がり角",
+        "place": "bank",
+        "cast": [
+          {
+            "entity": "sora",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q118.values.soraAt"
+              },
+              "right": "bank"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "rookie",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q118.values.rookieAt"
+              },
+              "right": "bank"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      }
+    },
+    "actions": {
+      "entry_signals": {
+        "from": [
+          "entry"
+        ],
+        "to": "entry",
+        "requires": {
+          "op": "not",
+          "arg": {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q118.values.signals"
+            },
+            "right": true
+          }
+        },
+        "effects": [
+          {
+            "op": "set",
+            "key": "signals",
+            "value": true
+          }
+        ],
+        "once": true
+      },
+      "entry_line": {
+        "from": [
+          "entry"
+        ],
+        "to": "rig",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "sora",
+              "rookie"
+            ],
+            "path": [
+              "transit",
+              "line"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "line",
+          "companions": [
+            "sora",
+            "rookie"
+          ]
+        },
+        "depart": []
+      },
+      "entry_river": {
+        "from": [
+          "entry"
+        ],
+        "to": "ridge",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "sora",
+              "rookie"
+            ],
+            "path": [
+              "transit",
+              "ridge"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "ridge",
+          "companions": [
+            "sora",
+            "rookie"
+          ]
+        },
+        "depart": []
+      },
+      "rig_tie": {
+        "from": [
+          "rig"
+        ],
+        "to": "rig",
+        "requires": {
+          "op": "not",
+          "arg": {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q118.values.line"
+            },
+            "right": true
+          }
+        },
+        "effects": [
+          {
+            "op": "set",
+            "key": "line",
+            "value": true
+          }
+        ],
+        "cost": {
+          "rope": 1
+        },
+        "once": true
+      },
+      "rig_river": {
+        "from": [
+          "rig"
+        ],
+        "to": "ridge",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "sora",
+              "rookie"
+            ],
+            "path": [
+              "transit",
+              "ridge"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "ridge",
+          "companions": [
+            "sora",
+            "rookie"
+          ]
+        },
+        "depart": []
+      },
+      "rig_back": {
+        "from": [
+          "rig"
+        ],
+        "to": "entry",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "sora",
+              "rookie"
+            ],
+            "path": [
+              "transit",
+              "watch"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "watch",
+          "companions": [
+            "sora",
+            "rookie"
+          ]
+        },
+        "depart": []
+      },
+      "ridge_trace": {
+        "from": [
+          "ridge"
+        ],
+        "to": "river",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "sora",
+              "rookie"
+            ],
+            "path": [
+              "transit",
+              "bank"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          },
+          {
+            "op": "set",
+            "key": "route",
+            "value": true
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "bank",
+          "companions": [
+            "sora",
+            "rookie"
+          ]
+        },
+        "depart": []
+      },
+      "river_rescue": {
+        "from": [
+          "river"
+        ],
+        "ending": "rescue",
+        "requires": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q118.values.signals"
+              },
+              "right": true
+            },
+            {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q118.values.line"
+              },
+              "right": true
+            }
+          ]
+        },
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "rescue"
+          }
+        ],
+        "once": true
+      },
+      "river_help": {
+        "from": [
+          "river"
+        ],
+        "ending": "help",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "help"
+          }
+        ],
+        "once": true
+      },
+      "river_notes": {
+        "from": [
+          "river"
+        ],
+        "ending": "notes",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "notes"
+          }
+        ],
+        "once": true
+      },
+      "river_ready": {
+        "from": [
+          "river"
+        ],
+        "to": "entry",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "sora",
+              "rookie"
+            ],
+            "path": [
+              "transit",
+              "watch"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "watch",
+          "companions": [
+            "sora",
+            "rookie"
+          ]
+        },
+        "depart": []
+      }
+    },
+    "endings": {
+      "rescue": {
+        "op": "and",
+        "args": [
+          {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q118.values.route"
+                },
+                "right": true
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q118.values.line"
+                },
+                "right": true
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q118.values.signals"
+                },
+                "right": true
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q118.values.resolution"
+            },
+            "right": "rescue"
+          }
+        ]
+      },
+      "help": {
+        "op": "and",
+        "args": [
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q118.values.route"
+            },
+            "right": true
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q118.values.resolution"
+            },
+            "right": "help"
+          }
+        ]
+      },
+      "notes": {
+        "op": "and",
+        "args": [
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q118.values.route"
+            },
+            "right": true
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q118.values.resolution"
+            },
+            "right": "notes"
+          }
+        ]
+      }
+    },
+    "worldPlaces": {
+      "watch": {
+        "kind": "town",
+        "location": "e2_q118_watch"
+      },
+      "line": {
+        "kind": "town",
+        "location": "e2_q118_line"
+      },
+      "ridge": {
+        "kind": "town",
+        "location": "e2_q118_ridge"
+      },
+      "bank": {
+        "kind": "town",
+        "location": "e2_q118_bank"
+      }
+    },
+    "revision": 1
+  }
+}

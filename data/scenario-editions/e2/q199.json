@@ -1,0 +1,2138 @@
+{
+  "schemaVersion": 1,
+  "id": "q199",
+  "number": 199,
+  "title": "帰らない依頼人",
+  "client": "時計師の娘ミル",
+  "brief": "父が頼んだ部品を受け取りたいので、家まで届けてください。",
+  "region": 10,
+  "type": "scene_graph",
+  "recommendedLevel": 10,
+  "requires": null,
+  "unlockHint": "時計師の町の時計師の作業場へ向かう。",
+  "events": [
+    {
+      "id": "q199_scene",
+      "title": "帰らない依頼人：時計師の娘ミル",
+      "points": [
+        {
+          "map": "region_10_f2",
+          "x": 6,
+          "y": 1,
+          "dungeon": "region_10"
+        }
+      ],
+      "kind": "decision",
+      "trigger": "interact",
+      "safe": true,
+      "script": "q199.visit",
+      "role": "decision",
+      "visibleWhen": {
+        "op": "and",
+        "args": [
+          {
+            "op": "or",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q199.stage"
+                },
+                "right": "active"
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q199.stage"
+                },
+                "right": "completed"
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "flags.legacyStoryRoutes.q199"
+            },
+            "right": true
+          }
+        ]
+      },
+      "dungeon": "region_10"
+    }
+  ],
+  "locations": [
+    {
+      "map": "region_10_f2",
+      "x": 6,
+      "y": 1,
+      "object": "q199_scene",
+      "role": "decision"
+    }
+  ],
+  "outcomes": {
+    "small": {
+      "label": "それぞれの時計",
+      "text": "部品は小時計へ分かれた。窓に返った時計は少しずつ違う時を示し、ミルは次の修理を受け取った。",
+      "gold": 165,
+      "xp": 105,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q199.values.resolution"
+        },
+        "right": "small"
+      }
+    },
+    "store": {
+      "label": "決める日を残す",
+      "text": "配送は精算し、部品はミルへ残した。塔の夢を相続の義務にせず、工房の鍵を本人に返した。",
+      "gold": 165,
+      "xp": 105,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q199.values.resolution"
+        },
+        "right": "store"
+      }
+    },
+    "tower": {
+      "label": "町が引き受ける塔",
+      "text": "町が部品と維持を引き受けて塔を直した。ミルは小時計の工房を続け、塔だけに父の記憶を預けなかった。",
+      "gold": 165,
+      "xp": 105,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q199.values.resolution"
+        },
+        "right": "tower"
+      }
+    }
+  },
+  "model": {
+    "source": "authoring/editions/e2/field-routes/regions.mjs",
+    "sourceDraft": "https://app.notion.com/p/3d7c3c1966b381e293decc4199c9ed94",
+    "revision": "scenario-edition-e2-q199-r1",
+    "world": {
+      "truth": "部品は巨大時計だけでなく、何十個もの小時計にも使える。父の机には、娘へ修理を頼む近所の品が増えている。父は娘の道を知らなかったのでなく、自分の夢を諦めきれなかった。遺言を万能の和解装置にはしない。",
+      "fixedPast": "長い探索を終えて戻ると、依頼した時計師が亡くなっている。探した部品を受け取る娘は、父の巨大時計を完成させるつもりがない。父は町のどこからでも見える時計を望み、娘は小さな修理店で客の顔を見て働きたいのだ。"
+    },
+    "agents": [
+      {
+        "id": "cast",
+        "name": "時計師の娘ミル",
+        "beliefsAndGoals": "長い探索を終えて戻ると、依頼した時計師が亡くなっている。探した部品を受け取る娘は、父の巨大時計を完成させるつもりがない。父は町のどこからでも見える時計を望み、娘は小さな修理店で客の顔を見て働きたいのだ。"
+      },
+      {
+        "id": "party",
+        "name": "冒険者の隊",
+        "goal": "父が頼んだ部品を受け取りたいので、家まで届けてください。"
+      }
+    ],
+    "conflict": {
+      "design": "帰還→訃報→娘と工房を訪問→部品を渡す／町へ共同製作を提案／保管。共同製作なら娘が参加しなくても町が維持を担えるかを確認する。娘が拒めば部品の買上げを別に交渉し、所有を奪わない。"
+    },
+    "narrative": {
+      "viewpoint": "冒険者の観察と当事者の発言",
+      "units": [
+        {
+          "id": "entry",
+          "script": "q199.field.entry",
+          "assertion": {
+            "title": "時計師の作業場",
+            "place": "entry",
+            "cast": [],
+            "requires": true
+          }
+        },
+        {
+          "id": "future_plan_done",
+          "script": "q199.field.future_plan_done",
+          "assertion": {
+            "title": "町の当番会所",
+            "place": "council",
+            "cast": [
+              {
+                "entity": "councilResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q199.values.councilResidentAt"
+                  },
+                  "right": "council"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "future_plan_site",
+          "script": "q199.field.future_plan_site",
+          "assertion": {
+            "title": "町の当番会所",
+            "place": "council",
+            "cast": [
+              {
+                "entity": "councilResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q199.values.councilResidentAt"
+                  },
+                  "right": "council"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "future_tower_site",
+          "script": "q199.field.future_tower_site",
+          "assertion": {
+            "title": "大時計塔",
+            "place": "tower",
+            "cast": [],
+            "requires": true
+          }
+        },
+        {
+          "id": "future",
+          "script": "q199.field.future",
+          "assertion": {
+            "title": "ミルの修理机",
+            "place": "future",
+            "cast": [
+              {
+                "entity": "futureResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q199.values.futureResidentAt"
+                  },
+                  "right": "future"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        }
+      ]
+    },
+    "audience": {
+      "initialHypothesis": "父が頼んだ部品を受け取りたいので、家まで届けてください。"
+    },
+    "reveal": {
+      "newInformation": "部品は巨大時計だけでなく、何十個もの小時計にも使える。父の机には、娘へ修理を頼む近所の品が増えている。父は娘の道を知らなかったのでなく、自分の夢を諦めきれなかった。遺言を万能の和解装置にはしない。",
+      "retroactiveTargets": [
+        "source.request",
+        "source.disclosure"
+      ],
+      "policy": "各経路で提示した本文だけを後続の選択の根拠とする"
+    },
+    "beats": [
+      {
+        "id": "entry",
+        "script": "q199.field.entry",
+        "assertion": {
+          "title": "時計師の作業場",
+          "place": "entry",
+          "cast": [],
+          "requires": true
+        }
+      },
+      {
+        "id": "future_plan_done",
+        "script": "q199.field.future_plan_done",
+        "assertion": {
+          "title": "町の当番会所",
+          "place": "council",
+          "cast": [
+            {
+              "entity": "councilResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q199.values.councilResidentAt"
+                },
+                "right": "council"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "future_plan_site",
+        "script": "q199.field.future_plan_site",
+        "assertion": {
+          "title": "町の当番会所",
+          "place": "council",
+          "cast": [
+            {
+              "entity": "councilResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q199.values.councilResidentAt"
+                },
+                "right": "council"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "future_tower_site",
+        "script": "q199.field.future_tower_site",
+        "assertion": {
+          "title": "大時計塔",
+          "place": "tower",
+          "cast": [],
+          "requires": true
+        }
+      },
+      {
+        "id": "future",
+        "script": "q199.field.future",
+        "assertion": {
+          "title": "ミルの修理机",
+          "place": "future",
+          "cast": [
+            {
+              "entity": "futureResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q199.values.futureResidentAt"
+                },
+                "right": "future"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      }
+    ],
+    "adaptation": {
+      "setting": "各地域の地下居住区・周辺集落への出張。場面内の移動は文章で表現",
+      "reward": "原稿の修理券・紹介等の報酬は、この版ではギルドの定額金・経験値へ換算。特殊な権利のUIや自動加入は提供しない",
+      "npc": "固有NPCは物語内の同行者。戦闘パーティーへ自動追加しない",
+      "limits": []
+    },
+    "stateRegistry": [
+      {
+        "path": "stories.q199.values.partyAt",
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "future",
+          "council",
+          "tower",
+          "transit"
+        ],
+        "meaning": "party の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q199.values.futureResidentAt",
+        "type": "enum",
+        "initial": "future",
+        "values": [
+          "entry",
+          "future",
+          "council",
+          "tower",
+          "transit"
+        ],
+        "meaning": "futureResident の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q199.values.councilResidentAt",
+        "type": "enum",
+        "initial": "council",
+        "values": [
+          "entry",
+          "future",
+          "council",
+          "tower",
+          "transit"
+        ],
+        "meaning": "councilResident の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q199.values.consent",
+        "type": "boolean",
+        "initial": false,
+        "meaning": "consent",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q199.values.resolution",
+        "type": "enum",
+        "initial": "open",
+        "values": [
+          "open",
+          "small",
+          "store",
+          "tower"
+        ],
+        "meaning": "現場で確定した結末",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      }
+    ],
+    "graph": [
+      {
+        "id": "entry",
+        "text": "時計師は部品の到着前に亡くなっていた。ミルは大時計塔の完成より、近所から預かった小時計の修理を望む。配送の仕事は塔を完成させなくても精算される。",
+        "options": [
+          {
+            "id": "handoff",
+            "text": "娘へ部品を渡し、使い道の希望を聞く",
+            "to": "future",
+            "action": "entry_handoff",
+            "when": true
+          }
+        ]
+      },
+      {
+        "id": "future_plan_done",
+        "text": "維持当番が決まり、ミルは40Gでの譲渡なら自分の工房を続けられると同意した。",
+        "options": [
+          {
+            "id": "continue",
+            "text": "ミルの修理机へ",
+            "to": "future",
+            "action": "future_plan_done_continue"
+          }
+        ]
+      },
+      {
+        "id": "future_plan_site",
+        "text": "買い取りと塔の維持当番を相談する。",
+        "options": [
+          {
+            "id": "perform",
+            "text": "町の維持当番を決め、娘へ買い取りを相談する",
+            "to": "future_plan_done",
+            "action": "future_plan_site_perform",
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "not",
+                  "arg": {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q199.values.consent"
+                    },
+                    "right": true
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "back",
+            "text": "ミルの修理机へ戻る",
+            "to": "future",
+            "action": "future_plan_site_back"
+          }
+        ]
+      },
+      {
+        "id": "future_tower_site",
+        "text": "修理に使う部品の受渡しを待つ。",
+        "options": [
+          {
+            "id": "perform",
+            "text": "40Gで部品を買い取り、町の塔へ使う",
+            "to": "@tower",
+            "action": "future_tower_site_perform",
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q199.values.consent"
+                  },
+                  "right": true
+                }
+              ]
+            }
+          },
+          {
+            "id": "back",
+            "text": "ミルの修理机へ戻る",
+            "to": "future",
+            "action": "future_tower_site_back"
+          }
+        ]
+      },
+      {
+        "id": "future",
+        "text": "部品を相続するのはミルだ。町が塔を望むなら部品の買い取りと維持当番を用意し、本人に選んでもらう。",
+        "options": [
+          {
+            "id": "small",
+            "text": "小時計の修理に使う意思を支える",
+            "to": "@small",
+            "action": "future_small",
+            "when": true
+          },
+          {
+            "id": "store",
+            "text": "今は決めず、娘の保管に任せる",
+            "to": "@store",
+            "action": "future_store",
+            "when": true
+          },
+          {
+            "id": "plan",
+            "text": "町の当番会所へ",
+            "to": "future_plan_site",
+            "action": "future_plan",
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "not",
+                  "arg": {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q199.values.consent"
+                    },
+                    "right": true
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "tower",
+            "text": "大時計塔へ",
+            "to": "future_tower_site",
+            "action": "future_tower",
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q199.values.consent"
+                  },
+                  "right": true
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "standard": {
+      "id": "game-scenario-model",
+      "version": "1.1",
+      "source": "https://app.notion.com/p/v1-1-3dac3c1966b38069ab3bf87729e453c4",
+      "adapter": "adv-story-state/1",
+      "scope": "quest-episode"
+    },
+    "edition": {
+      "id": "e2",
+      "revision": 1,
+      "inherits": "e1"
+    },
+    "entryScript": "q199.field.visit",
+    "preserveAcceptedRoute": true,
+    "currentStoryScriptPrefix": "q199.field.",
+    "interruptionEntries": [
+      "q199.visit",
+      "q199.field.visit"
+    ],
+    "interruptionRoutes": [
+      {
+        "from": "q199.scene.future",
+        "action": "tower",
+        "option": "tower_supplies",
+        "shortage": "q199.scene.future.tower.shortage",
+        "resume": "q199.scene.future.tower.resume",
+        "cost": {
+          "gold": 40
+        }
+      },
+      {
+        "from": "q199.field.future_tower_site",
+        "action": "perform",
+        "option": "perform_supplies",
+        "shortage": "q199.field.future_tower_site.perform.shortage",
+        "resume": "q199.field.future_tower_site.perform.resume",
+        "cost": {
+          "gold": 40
+        }
+      }
+    ]
+  },
+  "scripts": {
+    "q199.scene.entry": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q199.node",
+          "value": "entry"
+        },
+        {
+          "op": "say",
+          "text": "時計師は部品の到着前に亡くなっていた。ミルは大時計塔の完成より、近所から預かった小時計の修理を望む。配送の仕事は塔を完成させなくても精算される。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "handoff",
+              "text": "娘へ部品を渡し、使い道の希望を聞く",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q199.scene.future"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q199.scene.future": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q199.node",
+          "value": "future"
+        },
+        {
+          "op": "say",
+          "text": "部品を相続するのはミルだ。町が塔を望むなら部品の買い取りと維持当番を用意し、本人に選んでもらう。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "small",
+              "text": "小時計の修理に使う意思を支える",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q199.end.small"
+                }
+              ]
+            },
+            {
+              "id": "store",
+              "text": "今は決めず、娘の保管に任せる",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q199.end.store"
+                }
+              ]
+            },
+            {
+              "id": "plan",
+              "text": "町の維持当番を決め、娘へ買い取りを相談する",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "flags.quest.q199.consent"
+                      },
+                      "right": true
+                    }
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "set",
+                  "target": "flags.quest.q199.consent",
+                  "value": true
+                },
+                {
+                  "op": "say",
+                  "text": "維持当番が決まり、ミルは40Gでの譲渡なら自分の工房を続けられると同意した。"
+                },
+                {
+                  "op": "jump",
+                  "script": "q199.scene.future"
+                }
+              ]
+            },
+            {
+              "id": "tower",
+              "text": "40Gで部品を買い取り、町の塔へ使う",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "flags.quest.q199.consent"
+                    },
+                    "right": true
+                  },
+                  {
+                    "op": "gte",
+                    "left": {
+                      "ref": "gold"
+                    },
+                    "right": 40
+                  }
+                ]
+              },
+              "requirement": "先に関係者との確認が必要・G 40消費",
+              "commands": [
+                {
+                  "op": "gold.change",
+                  "amount": -40
+                },
+                {
+                  "op": "jump",
+                  "script": "q199.end.tower"
+                }
+              ]
+            },
+            {
+              "id": "tower_supplies",
+              "text": "40Gを用意しに戻る",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "flags.quest.q199.consent"
+                    },
+                    "right": true
+                  },
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "gte",
+                      "left": {
+                        "ref": "gold"
+                      },
+                      "right": 40
+                    }
+                  }
+                ]
+              },
+              "visibleWhen": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "flags.quest.q199.consent"
+                    },
+                    "right": true
+                  },
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "gte",
+                      "left": {
+                        "ref": "gold"
+                      },
+                      "right": 40
+                    }
+                  }
+                ]
+              },
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q199.scene.future.tower.shortage"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q199.end.small": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q199.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "部品は小時計へ分かれた。窓に返った時計は少しずつ違う時を示し、ミルは次の修理を受け取った。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q199",
+              "outcome": "small"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q199.end.store": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q199.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "配送は精算し、部品はミルへ残した。塔の夢を相続の義務にせず、工房の鍵を本人に返した。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q199",
+              "outcome": "store"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q199.end.tower": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q199.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "町が部品と維持を引き受けて塔を直した。ミルは小時計の工房を続け、塔だけに父の記憶を預けなかった。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q199",
+              "outcome": "tower"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q199.visit": {
+      "commands": [
+        {
+          "op": "switch",
+          "value": {
+            "ref": "flags.questResume.q199"
+          },
+          "cases": [
+            {
+              "equals": "q199.scene.future.tower.resume",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q199.scene.future.tower.resume"
+                }
+              ]
+            }
+          ],
+          "default": [
+            {
+              "op": "if",
+              "condition": {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q199.stage"
+                },
+                "right": "completed"
+              },
+              "then": [
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "quests.q199.outcome"
+                  },
+                  "cases": [
+                    {
+                      "equals": "small",
+                      "commands": [
+                        {
+                          "op": "say",
+                          "text": "部品は小時計へ分かれた。窓に返った時計は少しずつ違う時を示し、ミルは次の修理を受け取った。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "store",
+                      "commands": [
+                        {
+                          "op": "say",
+                          "text": "配送は精算し、部品はミルへ残した。塔の夢を相続の義務にせず、工房の鍵を本人に返した。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "tower",
+                      "commands": [
+                        {
+                          "op": "say",
+                          "text": "町が部品と維持を引き受けて塔を直した。ミルは小時計の工房を続け、塔だけに父の記憶を預けなかった。"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": []
+                }
+              ],
+              "else": [
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "flags.quest.q199.node"
+                  },
+                  "cases": [
+                    {
+                      "equals": "entry",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q199.scene.entry"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "future",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q199.scene.future"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": [
+                    {
+                      "op": "jump",
+                      "script": "q199.scene.entry"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q199.scene.future.tower.shortage": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q199",
+          "value": "q199.scene.future.tower.resume"
+        },
+        {
+          "op": "say",
+          "text": "40Gが足りない。この作業はまだ行っていない。必要な品と費用をそろえてから、ここで続けよう。"
+        }
+      ]
+    },
+    "q199.scene.future.tower.resume": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q199",
+          "value": null
+        },
+        {
+          "op": "say",
+          "text": "40Gを使う作業の続きだ。準備を確かめよう。"
+        },
+        {
+          "op": "jump",
+          "script": "q199.scene.future"
+        }
+      ]
+    },
+    "q199.field.entry": {
+      "storyQuest": "q199",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q199",
+          "scene": "entry"
+        },
+        {
+          "op": "narrate",
+          "text": "時計師は部品の到着前に亡くなっていた。ミルは大時計塔の完成より、近所から預かった小時計の修理を望む。配送の仕事は塔を完成させなくても精算される。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "handoff",
+              "text": "娘へ部品を渡し、使い道の希望を聞く",
+              "storyAction": {
+                "quest": "q199",
+                "action": "entry_handoff"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q199",
+                  "action": "entry_handoff"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q199.field.future_plan_done": {
+      "storyQuest": "q199",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q199",
+          "scene": "future_plan_done"
+        },
+        {
+          "op": "narrate",
+          "text": "維持当番が決まり、ミルは40Gでの譲渡なら自分の工房を続けられると同意した。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "continue",
+              "text": "ミルの修理机へ",
+              "storyAction": {
+                "quest": "q199",
+                "action": "future_plan_done_continue"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q199",
+                  "action": "future_plan_done_continue"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q199.field.future_plan_site": {
+      "storyQuest": "q199",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q199",
+          "scene": "future_plan_site"
+        },
+        {
+          "op": "narrate",
+          "text": "買い取りと塔の維持当番を相談する。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "perform",
+              "text": "町の維持当番を決め、娘へ買い取りを相談する",
+              "storyAction": {
+                "quest": "q199",
+                "action": "future_plan_site_perform"
+              },
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "stories.q199.values.consent"
+                      },
+                      "right": true
+                    }
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q199",
+                  "action": "future_plan_site_perform"
+                },
+                {
+                  "op": "jump",
+                  "script": "q199.field.future_plan_done"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "ミルの修理机へ戻る",
+              "storyAction": {
+                "quest": "q199",
+                "action": "future_plan_site_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q199",
+                  "action": "future_plan_site_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q199.field.future_tower_site": {
+      "storyQuest": "q199",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q199",
+          "scene": "future_tower_site"
+        },
+        {
+          "op": "narrate",
+          "text": "修理に使う部品の受渡しを待つ。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "perform",
+              "text": "40Gで部品を買い取り、町の塔へ使う",
+              "storyAction": {
+                "quest": "q199",
+                "action": "future_tower_site_perform"
+              },
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q199.values.consent"
+                    },
+                    "right": true
+                  }
+                ]
+              },
+              "requirement": "40Gを支払う。",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q199",
+                  "action": "future_tower_site_perform"
+                },
+                {
+                  "op": "jump",
+                  "script": "q199.field.end.tower"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "ミルの修理机へ戻る",
+              "storyAction": {
+                "quest": "q199",
+                "action": "future_tower_site_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q199",
+                  "action": "future_tower_site_back"
+                }
+              ]
+            },
+            {
+              "id": "perform_supplies",
+              "text": "40Gを用意しに戻る",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q199.values.consent"
+                    },
+                    "right": true
+                  },
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "gte",
+                      "left": {
+                        "ref": "gold"
+                      },
+                      "right": 40
+                    }
+                  }
+                ]
+              },
+              "visibleWhen": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q199.values.consent"
+                    },
+                    "right": true
+                  },
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "gte",
+                      "left": {
+                        "ref": "gold"
+                      },
+                      "right": 40
+                    }
+                  }
+                ]
+              },
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q199.field.future_tower_site.perform.shortage"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q199.field.future": {
+      "storyQuest": "q199",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q199",
+          "scene": "future"
+        },
+        {
+          "op": "narrate",
+          "text": "部品を相続するのはミルだ。町が塔を望むなら部品の買い取りと維持当番を用意し、本人に選んでもらう。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "small",
+              "text": "小時計の修理に使う意思を支える",
+              "storyAction": {
+                "quest": "q199",
+                "action": "future_small"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q199",
+                  "action": "future_small"
+                },
+                {
+                  "op": "jump",
+                  "script": "q199.field.end.small"
+                }
+              ]
+            },
+            {
+              "id": "store",
+              "text": "今は決めず、娘の保管に任せる",
+              "storyAction": {
+                "quest": "q199",
+                "action": "future_store"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q199",
+                  "action": "future_store"
+                },
+                {
+                  "op": "jump",
+                  "script": "q199.field.end.store"
+                }
+              ]
+            },
+            {
+              "id": "plan",
+              "text": "町の当番会所へ",
+              "storyAction": {
+                "quest": "q199",
+                "action": "future_plan"
+              },
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "stories.q199.values.consent"
+                      },
+                      "right": true
+                    }
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q199",
+                  "action": "future_plan"
+                }
+              ]
+            },
+            {
+              "id": "tower",
+              "text": "大時計塔へ",
+              "storyAction": {
+                "quest": "q199",
+                "action": "future_tower"
+              },
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q199.values.consent"
+                    },
+                    "right": true
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q199",
+                  "action": "future_tower"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q199.field.end.small": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q199.end.small"
+        }
+      ]
+    },
+    "q199.field.end.store": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q199.end.store"
+        }
+      ]
+    },
+    "q199.field.end.tower": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q199.end.tower"
+        }
+      ]
+    },
+    "q199.field.visit": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "flags.legacyStoryRoutes.q199"
+            },
+            "right": true
+          },
+          "then": [
+            {
+              "op": "jump",
+              "script": "q199.visit"
+            }
+          ],
+          "else": [
+            {
+              "op": "switch",
+              "value": {
+                "ref": "flags.questResume.q199"
+              },
+              "cases": [
+                {
+                  "equals": "q199.field.future_tower_site.perform.resume",
+                  "commands": [
+                    {
+                      "op": "jump",
+                      "script": "q199.field.future_tower_site.perform.resume"
+                    }
+                  ]
+                }
+              ],
+              "default": [
+                {
+                  "op": "if",
+                  "condition": {
+                    "op": "eq",
+                    "left": {
+                      "ref": "quests.q199.stage"
+                    },
+                    "right": "completed"
+                  },
+                  "then": [
+                    {
+                      "op": "switch",
+                      "value": {
+                        "ref": "quests.q199.outcome"
+                      },
+                      "cases": [
+                        {
+                          "equals": "small",
+                          "commands": [
+                            {
+                              "op": "narrate",
+                              "text": "部品は小時計へ分かれた。窓に返った時計は少しずつ違う時を示し、ミルは次の修理を受け取った。"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "store",
+                          "commands": [
+                            {
+                              "op": "narrate",
+                              "text": "配送は精算し、部品はミルへ残した。塔の夢を相続の義務にせず、工房の鍵を本人に返した。"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "tower",
+                          "commands": [
+                            {
+                              "op": "narrate",
+                              "text": "町が部品と維持を引き受けて塔を直した。ミルは小時計の工房を続け、塔だけに父の記憶を預けなかった。"
+                            }
+                          ]
+                        }
+                      ],
+                      "default": []
+                    }
+                  ],
+                  "else": [
+                    {
+                      "op": "story.init",
+                      "quest": "q199"
+                    },
+                    {
+                      "op": "switch",
+                      "value": {
+                        "ref": "stories.q199.scene"
+                      },
+                      "cases": [
+                        {
+                          "equals": "entry",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q199.field.entry"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "future_plan_done",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q199.field.future_plan_done"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "future_plan_site",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q199.field.future_plan_site"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "future_tower_site",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q199.field.future_tower_site"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "future",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q199.field.future"
+                            }
+                          ]
+                        }
+                      ],
+                      "default": [
+                        {
+                          "op": "jump",
+                          "script": "q199.field.entry"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q199.field.future_tower_site.perform.shortage": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q199",
+          "value": "q199.field.future_tower_site.perform.resume"
+        },
+        {
+          "op": "say",
+          "text": "40Gが足りない。この作業はまだ行っていない。必要な品と費用をそろえてから、ここで続けよう。"
+        }
+      ]
+    },
+    "q199.field.future_tower_site.perform.resume": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q199",
+          "value": null
+        },
+        {
+          "op": "say",
+          "text": "40Gを使う作業の続きだ。準備を確かめよう。"
+        },
+        {
+          "op": "jump",
+          "script": "q199.field.future_tower_site"
+        }
+      ]
+    }
+  },
+  "story": {
+    "version": 1,
+    "modelVersion": "1.1",
+    "places": {
+      "entry": "時計師の作業場",
+      "future": "ミルの修理机",
+      "council": "町の当番会所",
+      "tower": "大時計塔",
+      "transit": "移動中（現在地はワールド状態）"
+    },
+    "connections": [
+      [
+        "transit",
+        "entry"
+      ],
+      [
+        "transit",
+        "future"
+      ],
+      [
+        "transit",
+        "council"
+      ],
+      [
+        "transit",
+        "tower"
+      ]
+    ],
+    "registry": {
+      "partyAt": {
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "future",
+          "council",
+          "tower",
+          "transit"
+        ],
+        "meaning": "party の所在または保持者"
+      },
+      "futureResidentAt": {
+        "type": "enum",
+        "initial": "future",
+        "values": [
+          "entry",
+          "future",
+          "council",
+          "tower",
+          "transit"
+        ],
+        "meaning": "futureResident の所在または保持者"
+      },
+      "councilResidentAt": {
+        "type": "enum",
+        "initial": "council",
+        "values": [
+          "entry",
+          "future",
+          "council",
+          "tower",
+          "transit"
+        ],
+        "meaning": "councilResident の所在または保持者"
+      },
+      "consent": {
+        "type": "boolean",
+        "initial": false,
+        "meaning": "consent"
+      },
+      "resolution": {
+        "type": "enum",
+        "initial": "open",
+        "values": [
+          "open",
+          "small",
+          "store",
+          "tower"
+        ],
+        "meaning": "現場で確定した結末"
+      }
+    },
+    "entities": {
+      "party": {
+        "holder": "partyAt",
+        "kind": "group"
+      },
+      "futureResident": {
+        "holder": "futureResidentAt",
+        "kind": "person",
+        "character": "e2_q199_futureResident"
+      },
+      "councilResident": {
+        "holder": "councilResidentAt",
+        "kind": "person",
+        "character": "e2_q199_councilResident"
+      }
+    },
+    "propositions": {},
+    "initialKnowledge": {},
+    "invariants": [],
+    "scenes": {
+      "entry": {
+        "title": "時計師の作業場",
+        "place": "entry",
+        "cast": [],
+        "requires": true
+      },
+      "future_plan_done": {
+        "title": "町の当番会所",
+        "place": "council",
+        "cast": [
+          {
+            "entity": "councilResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q199.values.councilResidentAt"
+              },
+              "right": "council"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "future_plan_site": {
+        "title": "町の当番会所",
+        "place": "council",
+        "cast": [
+          {
+            "entity": "councilResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q199.values.councilResidentAt"
+              },
+              "right": "council"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "future_tower_site": {
+        "title": "大時計塔",
+        "place": "tower",
+        "cast": [],
+        "requires": true
+      },
+      "future": {
+        "title": "ミルの修理机",
+        "place": "future",
+        "cast": [
+          {
+            "entity": "futureResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q199.values.futureResidentAt"
+              },
+              "right": "future"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      }
+    },
+    "actions": {
+      "entry_handoff": {
+        "from": [
+          "entry"
+        ],
+        "to": "future",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "future"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "future",
+          "companions": []
+        },
+        "depart": []
+      },
+      "future_plan_done_continue": {
+        "from": [
+          "future_plan_done"
+        ],
+        "to": "future",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "future"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "future",
+          "companions": []
+        },
+        "depart": []
+      },
+      "future_plan_site_perform": {
+        "from": [
+          "future_plan_site"
+        ],
+        "to": "future_plan_done",
+        "requires": {
+          "op": "and",
+          "args": [
+            {
+              "op": "not",
+              "arg": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q199.values.consent"
+                },
+                "right": true
+              }
+            }
+          ]
+        },
+        "effects": [
+          {
+            "op": "set",
+            "key": "consent",
+            "value": true
+          }
+        ],
+        "once": false
+      },
+      "future_plan_site_back": {
+        "from": [
+          "future_plan_site"
+        ],
+        "to": "future",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "future"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "future",
+          "companions": []
+        },
+        "depart": []
+      },
+      "future_tower_site_perform": {
+        "from": [
+          "future_tower_site"
+        ],
+        "ending": "tower",
+        "requires": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q199.values.consent"
+              },
+              "right": true
+            }
+          ]
+        },
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "tower"
+          }
+        ],
+        "cost": {
+          "gold": 40
+        },
+        "once": false
+      },
+      "future_tower_site_back": {
+        "from": [
+          "future_tower_site"
+        ],
+        "to": "future",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "future"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "future",
+          "companions": []
+        },
+        "depart": []
+      },
+      "future_small": {
+        "from": [
+          "future"
+        ],
+        "ending": "small",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "small"
+          }
+        ],
+        "once": false
+      },
+      "future_store": {
+        "from": [
+          "future"
+        ],
+        "ending": "store",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "store"
+          }
+        ],
+        "once": false
+      },
+      "future_plan": {
+        "from": [
+          "future"
+        ],
+        "to": "future_plan_site",
+        "requires": {
+          "op": "and",
+          "args": [
+            {
+              "op": "not",
+              "arg": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q199.values.consent"
+                },
+                "right": true
+              }
+            }
+          ]
+        },
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "council"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "council",
+          "companions": []
+        },
+        "depart": []
+      },
+      "future_tower": {
+        "from": [
+          "future"
+        ],
+        "to": "future_tower_site",
+        "requires": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q199.values.consent"
+              },
+              "right": true
+            }
+          ]
+        },
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "tower"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "tower",
+          "companions": []
+        },
+        "depart": []
+      }
+    },
+    "endings": {
+      "small": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q199.values.resolution"
+        },
+        "right": "small"
+      },
+      "store": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q199.values.resolution"
+        },
+        "right": "store"
+      },
+      "tower": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q199.values.resolution"
+        },
+        "right": "tower"
+      }
+    },
+    "worldPlaces": {
+      "entry": {
+        "kind": "town",
+        "location": "e2_q199_entry"
+      },
+      "future": {
+        "kind": "town",
+        "location": "e2_q199_future"
+      },
+      "council": {
+        "kind": "town",
+        "location": "e2_q199_council"
+      },
+      "tower": {
+        "kind": "town",
+        "location": "e2_q199_tower"
+      }
+    },
+    "revision": 1
+  }
+}

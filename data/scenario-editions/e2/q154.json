@@ -1,0 +1,1603 @@
+{
+  "schemaVersion": 1,
+  "id": "q154",
+  "number": 154,
+  "title": "鍵を盗まない泥棒",
+  "client": "盗賊エノ",
+  "brief": "鍵は盗まず、その持主を一晩足止めしてほしいのだ。",
+  "region": 6,
+  "type": "scene_graph",
+  "recommendedLevel": 6,
+  "requires": null,
+  "unlockHint": "保管庫の鍵の保管庫の裏通りへ向かう。",
+  "events": [
+    {
+      "id": "q154_scene",
+      "title": "鍵を盗まない泥棒：盗賊エノ",
+      "points": [
+        {
+          "map": "region_6_f1",
+          "x": 6,
+          "y": 1,
+          "dungeon": "region_6"
+        }
+      ],
+      "kind": "decision",
+      "trigger": "interact",
+      "safe": true,
+      "script": "q154.visit",
+      "role": "decision",
+      "visibleWhen": {
+        "op": "and",
+        "args": [
+          {
+            "op": "or",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q154.stage"
+                },
+                "right": "active"
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q154.stage"
+                },
+                "right": "completed"
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "flags.legacyStoryRoutes.q154"
+            },
+            "right": true
+          }
+        ]
+      },
+      "dungeon": "region_6"
+    }
+  ],
+  "locations": [
+    {
+      "map": "region_6_f1",
+      "x": 6,
+      "y": 1,
+      "object": "q154_scene",
+      "role": "decision"
+    }
+  ],
+  "outcomes": {
+    "steal": {
+      "label": "奪った札",
+      "text": "利益は得た。庫番が追うのは総額だけでなく、返せなくなった遺品の持主の札だった。",
+      "gold": 117,
+      "xp": 81,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q154.values.resolution"
+        },
+        "right": "steal"
+      }
+    },
+    "capture": {
+      "label": "庫を守る捕縛",
+      "text": "預り品を避難させてエノを捕らえた。庫番は最後に金額でなく、返却先の残った札を数えた。",
+      "gold": 117,
+      "xp": 81,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q154.values.resolution"
+        },
+        "right": "capture"
+      }
+    },
+    "cancel": {
+      "label": "足止めの拒否",
+      "text": "盗みの報酬は受け取らなかった。予告を受けた庫番は、持主に転移具を使わせない手配をした。",
+      "gold": 0,
+      "xp": 81,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q154.values.resolution"
+        },
+        "right": "cancel"
+      }
+    }
+  },
+  "model": {
+    "source": "authoring/editions/e2/field-routes/regions.mjs",
+    "sourceDraft": "https://app.notion.com/p/3d7c3c1966b381c5aa9ce9c5bfc093ee",
+    "revision": "scenario-edition-e2-q154-r1",
+    "world": {
+      "truth": "宴会の招待先が空の倉庫と重なり、鍵穴のない扉が持主の足元にだけ現れる。盗賊は「誰も傷つかない」と説明するが、預り品には取り戻せない遺品もある。財宝を一括の無人格な金として扱わない。",
+      "fixedPast": "盗賊エノが、財宝庫の鍵を盗まずに一晩だけ持ち主を足止めしてほしいと頼む。鍵は持主がいる場所を庫の入口にする転移具だ。エノは鍵を奪うのでなく、持主を自分の倉庫へ誘い込むつもりだ。庫番は中に預けた他人の品まで危険にさらしたくない。"
+    },
+    "agents": [
+      {
+        "id": "cast",
+        "name": "盗賊エノ",
+        "beliefsAndGoals": "盗賊エノが、財宝庫の鍵を盗まずに一晩だけ持ち主を足止めしてほしいと頼む。鍵は持主がいる場所を庫の入口にする転移具だ。エノは鍵を奪うのでなく、持主を自分の倉庫へ誘い込むつもりだ。庫番は中に預けた他人の品まで危険にさらしたくない。"
+      },
+      {
+        "id": "party",
+        "name": "冒険者の隊",
+        "goal": "鍵は盗まず、その持主を一晩足止めしてほしいのだ。"
+      }
+    ],
+    "conflict": {
+      "design": "依頼→会場下見／持主の護衛→仕掛けを知る→盗みに協力／庫番と捕縛を組む／契約を破棄。協力しても個々の所有者を知る機会を残す。捕縛は庫番の同意と預り品を避難させる準備が必要だ。失敗すれば脱出か自首で終結する。"
+    },
+    "narrative": {
+      "viewpoint": "冒険者の観察と当事者の発言",
+      "units": [
+        {
+          "id": "entry_steal_site",
+          "script": "q154.field.entry_steal_site",
+          "assertion": {
+            "title": "保管庫の戸口",
+            "place": "vault",
+            "cast": [],
+            "requires": true
+          }
+        },
+        {
+          "id": "entry",
+          "script": "q154.field.entry",
+          "assertion": {
+            "title": "保管庫の裏通り",
+            "place": "entry",
+            "cast": [
+              {
+                "entity": "entryResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q154.values.entryResidentAt"
+                  },
+                  "right": "entry"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "keeper_secure_site",
+          "script": "q154.field.keeper_secure_site",
+          "assertion": {
+            "title": "保管庫の戸口",
+            "place": "vault",
+            "cast": [],
+            "requires": true
+          }
+        },
+        {
+          "id": "keeper",
+          "script": "q154.field.keeper",
+          "assertion": {
+            "title": "鍵番の詰所",
+            "place": "keeper",
+            "cast": [
+              {
+                "entity": "keeperResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q154.values.keeperResidentAt"
+                  },
+                  "right": "keeper"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        }
+      ]
+    },
+    "audience": {
+      "initialHypothesis": "鍵は盗まず、その持主を一晩足止めしてほしいのだ。"
+    },
+    "reveal": {
+      "newInformation": "宴会の招待先が空の倉庫と重なり、鍵穴のない扉が持主の足元にだけ現れる。盗賊は「誰も傷つかない」と説明するが、預り品には取り戻せない遺品もある。財宝を一括の無人格な金として扱わない。",
+      "retroactiveTargets": [
+        "source.request",
+        "source.disclosure"
+      ],
+      "policy": "各経路で提示した本文だけを後続の選択の根拠とする"
+    },
+    "beats": [
+      {
+        "id": "entry_steal_site",
+        "script": "q154.field.entry_steal_site",
+        "assertion": {
+          "title": "保管庫の戸口",
+          "place": "vault",
+          "cast": [],
+          "requires": true
+        }
+      },
+      {
+        "id": "entry",
+        "script": "q154.field.entry",
+        "assertion": {
+          "title": "保管庫の裏通り",
+          "place": "entry",
+          "cast": [
+            {
+              "entity": "entryResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q154.values.entryResidentAt"
+                },
+                "right": "entry"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "keeper_secure_site",
+        "script": "q154.field.keeper_secure_site",
+        "assertion": {
+          "title": "保管庫の戸口",
+          "place": "vault",
+          "cast": [],
+          "requires": true
+        }
+      },
+      {
+        "id": "keeper",
+        "script": "q154.field.keeper",
+        "assertion": {
+          "title": "鍵番の詰所",
+          "place": "keeper",
+          "cast": [
+            {
+              "entity": "keeperResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q154.values.keeperResidentAt"
+                },
+                "right": "keeper"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      }
+    ],
+    "adaptation": {
+      "setting": "各地域の地下居住区・周辺集落への出張。場面内の移動は文章で表現",
+      "reward": "原稿の修理券・紹介等の報酬は、この版ではギルドの定額金・経験値へ換算。特殊な権利のUIや自動加入は提供しない",
+      "npc": "固有NPCは物語内の同行者。戦闘パーティーへ自動追加しない",
+      "limits": []
+    },
+    "stateRegistry": [
+      {
+        "path": "stories.q154.values.partyAt",
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "keeper",
+          "vault",
+          "transit"
+        ],
+        "meaning": "party の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q154.values.entryResidentAt",
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "keeper",
+          "vault",
+          "transit"
+        ],
+        "meaning": "entryResident の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q154.values.keeperResidentAt",
+        "type": "enum",
+        "initial": "keeper",
+        "values": [
+          "entry",
+          "keeper",
+          "vault",
+          "transit"
+        ],
+        "meaning": "keeperResident の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q154.values.resolution",
+        "type": "enum",
+        "initial": "open",
+        "values": [
+          "open",
+          "steal",
+          "capture",
+          "cancel"
+        ],
+        "meaning": "現場で確定した結末",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      }
+    ],
+    "graph": [
+      {
+        "id": "entry_steal_site",
+        "text": "扉の外で人の出入りを見届ける。",
+        "options": [
+          {
+            "id": "perform",
+            "text": "預り品も含まれると知って盗みに協力する",
+            "to": "@steal",
+            "action": "entry_steal_site_perform",
+            "when": true
+          },
+          {
+            "id": "back",
+            "text": "保管庫の裏通りへ戻る",
+            "to": "entry",
+            "action": "entry_steal_site_back"
+          }
+        ]
+      },
+      {
+        "id": "entry",
+        "text": "招待先は空の倉庫だった。鍵穴のない入口が持主の足元にだけ現れる。鍵は持主のいる場所を財宝庫へつなぐ道具だ。",
+        "options": [
+          {
+            "id": "steal",
+            "text": "保管庫の戸口へ",
+            "to": "entry_steal_site",
+            "action": "entry_steal",
+            "when": true
+          },
+          {
+            "id": "keeper",
+            "text": "庫番へ計画を知らせる",
+            "to": "keeper",
+            "action": "entry_keeper",
+            "when": true
+          },
+          {
+            "id": "cancel",
+            "text": "契約を破棄し、被害の予告だけ残す",
+            "to": "@cancel",
+            "action": "entry_cancel",
+            "when": true
+          }
+        ]
+      },
+      {
+        "id": "keeper_secure_site",
+        "text": "扉の外で人の出入りを見届ける。",
+        "options": [
+          {
+            "id": "perform",
+            "text": "預り品を避難させてから捕縛を組む",
+            "to": "@capture",
+            "action": "keeper_secure_site_perform",
+            "combat": true,
+            "when": true
+          },
+          {
+            "id": "back",
+            "text": "鍵番の詰所へ戻る",
+            "to": "keeper",
+            "action": "keeper_secure_site_back"
+          }
+        ]
+      },
+      {
+        "id": "keeper",
+        "text": "庫番は捕縛に同意したが、まず他人の遺品を安全な場所へ移したいと言う。エノを誘う前に、持主の札を照合する。",
+        "options": [
+          {
+            "id": "secure",
+            "text": "保管庫の戸口へ",
+            "to": "keeper_secure_site",
+            "action": "keeper_secure",
+            "when": true
+          },
+          {
+            "id": "cancel",
+            "text": "捕縛を引き受けず、契約を破棄する",
+            "to": "@cancel",
+            "action": "keeper_cancel",
+            "when": true
+          }
+        ]
+      }
+    ],
+    "standard": {
+      "id": "game-scenario-model",
+      "version": "1.1",
+      "source": "https://app.notion.com/p/v1-1-3dac3c1966b38069ab3bf87729e453c4",
+      "adapter": "adv-story-state/1",
+      "scope": "quest-episode"
+    },
+    "edition": {
+      "id": "e2",
+      "revision": 1,
+      "inherits": "e1"
+    },
+    "entryScript": "q154.field.visit",
+    "preserveAcceptedRoute": true,
+    "currentStoryScriptPrefix": "q154.field.",
+    "interruptionRoutes": [],
+    "interruptionEntries": []
+  },
+  "scripts": {
+    "q154.scene.entry": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q154.node",
+          "value": "entry"
+        },
+        {
+          "op": "say",
+          "text": "招待先は空の倉庫だった。鍵穴のない入口が持主の足元にだけ現れる。鍵は持主のいる場所を財宝庫へつなぐ道具だ。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "steal",
+              "text": "預り品も含まれると知って盗みに協力する",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q154.end.steal"
+                }
+              ]
+            },
+            {
+              "id": "keeper",
+              "text": "庫番へ計画を知らせる",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q154.scene.keeper"
+                }
+              ]
+            },
+            {
+              "id": "cancel",
+              "text": "契約を破棄し、被害の予告だけ残す",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q154.end.cancel"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q154.scene.keeper": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q154.node",
+          "value": "keeper"
+        },
+        {
+          "op": "say",
+          "text": "庫番は捕縛に同意したが、まず他人の遺品を安全な場所へ移したいと言う。エノを誘う前に、持主の札を照合する。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "secure",
+              "text": "預り品を避難させてから捕縛を組む",
+              "requirement": "戦闘。勝利時に行為を確定",
+              "commands": [
+                {
+                  "op": "battle.start",
+                  "encounter": "guard_6",
+                  "on_win": [
+                    {
+                      "op": "jump",
+                      "script": "q154.end.capture"
+                    }
+                  ],
+                  "on_escape": [
+                    {
+                      "op": "say",
+                      "text": "退路へ戻った。作戦は確定していない。"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q154.end.cancel"
+                    }
+                  ],
+                  "on_lose": [
+                    {
+                      "op": "say",
+                      "text": "地上の救助班が隊を回収した。依頼の場を訪ねれば相談を再開できる。"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q154.end.cancel"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "cancel",
+              "text": "捕縛を引き受けず、契約を破棄する",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q154.end.cancel"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q154.end.steal": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q154.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "利益は得た。庫番が追うのは総額だけでなく、返せなくなった遺品の持主の札だった。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q154",
+              "outcome": "steal"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q154.end.capture": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q154.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "預り品を避難させてエノを捕らえた。庫番は最後に金額でなく、返却先の残った札を数えた。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q154",
+              "outcome": "capture"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q154.end.cancel": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q154.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "盗みの報酬は受け取らなかった。予告を受けた庫番は、持主に転移具を使わせない手配をした。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q154",
+              "outcome": "cancel"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q154.visit": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q154.stage"
+            },
+            "right": "completed"
+          },
+          "then": [
+            {
+              "op": "switch",
+              "value": {
+                "ref": "quests.q154.outcome"
+              },
+              "cases": [
+                {
+                  "equals": "steal",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "利益は得た。庫番が追うのは総額だけでなく、返せなくなった遺品の持主の札だった。"
+                    }
+                  ]
+                },
+                {
+                  "equals": "capture",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "預り品を避難させてエノを捕らえた。庫番は最後に金額でなく、返却先の残った札を数えた。"
+                    }
+                  ]
+                },
+                {
+                  "equals": "cancel",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "盗みの報酬は受け取らなかった。予告を受けた庫番は、持主に転移具を使わせない手配をした。"
+                    }
+                  ]
+                }
+              ],
+              "default": []
+            }
+          ],
+          "else": [
+            {
+              "op": "switch",
+              "value": {
+                "ref": "flags.quest.q154.node"
+              },
+              "cases": [
+                {
+                  "equals": "entry",
+                  "commands": [
+                    {
+                      "op": "jump",
+                      "script": "q154.scene.entry"
+                    }
+                  ]
+                },
+                {
+                  "equals": "keeper",
+                  "commands": [
+                    {
+                      "op": "jump",
+                      "script": "q154.scene.keeper"
+                    }
+                  ]
+                }
+              ],
+              "default": [
+                {
+                  "op": "jump",
+                  "script": "q154.scene.entry"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q154.field.entry_steal_site": {
+      "storyQuest": "q154",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q154",
+          "scene": "entry_steal_site"
+        },
+        {
+          "op": "narrate",
+          "text": "扉の外で人の出入りを見届ける。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "perform",
+              "text": "預り品も含まれると知って盗みに協力する",
+              "storyAction": {
+                "quest": "q154",
+                "action": "entry_steal_site_perform"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q154",
+                  "action": "entry_steal_site_perform"
+                },
+                {
+                  "op": "jump",
+                  "script": "q154.field.end.steal"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "保管庫の裏通りへ戻る",
+              "storyAction": {
+                "quest": "q154",
+                "action": "entry_steal_site_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q154",
+                  "action": "entry_steal_site_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q154.field.entry": {
+      "storyQuest": "q154",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q154",
+          "scene": "entry"
+        },
+        {
+          "op": "narrate",
+          "text": "招待先は空の倉庫だった。鍵穴のない入口が持主の足元にだけ現れる。鍵は持主のいる場所を財宝庫へつなぐ道具だ。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "steal",
+              "text": "保管庫の戸口へ",
+              "storyAction": {
+                "quest": "q154",
+                "action": "entry_steal"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q154",
+                  "action": "entry_steal"
+                }
+              ]
+            },
+            {
+              "id": "keeper",
+              "text": "庫番へ計画を知らせる",
+              "storyAction": {
+                "quest": "q154",
+                "action": "entry_keeper"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q154",
+                  "action": "entry_keeper"
+                }
+              ]
+            },
+            {
+              "id": "cancel",
+              "text": "契約を破棄し、被害の予告だけ残す",
+              "storyAction": {
+                "quest": "q154",
+                "action": "entry_cancel"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q154",
+                  "action": "entry_cancel"
+                },
+                {
+                  "op": "jump",
+                  "script": "q154.field.end.cancel"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q154.field.keeper_secure_site": {
+      "storyQuest": "q154",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q154",
+          "scene": "keeper_secure_site"
+        },
+        {
+          "op": "narrate",
+          "text": "扉の外で人の出入りを見届ける。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "perform",
+              "text": "預り品を避難させてから捕縛を組む",
+              "storyAction": {
+                "quest": "q154",
+                "action": "keeper_secure_site_perform"
+              },
+              "condition": true,
+              "requirement": "戦闘に勝つと次の場面へ進む。",
+              "commands": [
+                {
+                  "op": "battle.start",
+                  "encounter": "guard_6",
+                  "on_win": [
+                    {
+                      "op": "story.action",
+                      "quest": "q154",
+                      "action": "keeper_secure_site_perform"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q154.field.end.capture"
+                    }
+                  ],
+                  "on_escape": [
+                    {
+                      "op": "story.action",
+                      "quest": "q154",
+                      "action": "keeper_secure_site_perform_escape"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q154.field.end.cancel"
+                    }
+                  ],
+                  "on_lose": [
+                    {
+                      "op": "story.action",
+                      "quest": "q154",
+                      "action": "keeper_secure_site_perform_loss"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q154.field.end.cancel"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "鍵番の詰所へ戻る",
+              "storyAction": {
+                "quest": "q154",
+                "action": "keeper_secure_site_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q154",
+                  "action": "keeper_secure_site_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q154.field.keeper": {
+      "storyQuest": "q154",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q154",
+          "scene": "keeper"
+        },
+        {
+          "op": "narrate",
+          "text": "庫番は捕縛に同意したが、まず他人の遺品を安全な場所へ移したいと言う。エノを誘う前に、持主の札を照合する。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "secure",
+              "text": "保管庫の戸口へ",
+              "storyAction": {
+                "quest": "q154",
+                "action": "keeper_secure"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q154",
+                  "action": "keeper_secure"
+                }
+              ]
+            },
+            {
+              "id": "cancel",
+              "text": "捕縛を引き受けず、契約を破棄する",
+              "storyAction": {
+                "quest": "q154",
+                "action": "keeper_cancel"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q154",
+                  "action": "keeper_cancel"
+                },
+                {
+                  "op": "jump",
+                  "script": "q154.field.end.cancel"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q154.field.end.steal": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q154.end.steal"
+        }
+      ]
+    },
+    "q154.field.end.capture": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q154.end.capture"
+        }
+      ]
+    },
+    "q154.field.end.cancel": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q154.end.cancel"
+        }
+      ]
+    },
+    "q154.field.visit": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "flags.legacyStoryRoutes.q154"
+            },
+            "right": true
+          },
+          "then": [
+            {
+              "op": "jump",
+              "script": "q154.visit"
+            }
+          ],
+          "else": [
+            {
+              "op": "if",
+              "condition": {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q154.stage"
+                },
+                "right": "completed"
+              },
+              "then": [
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "quests.q154.outcome"
+                  },
+                  "cases": [
+                    {
+                      "equals": "steal",
+                      "commands": [
+                        {
+                          "op": "narrate",
+                          "text": "利益は得た。庫番が追うのは総額だけでなく、返せなくなった遺品の持主の札だった。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "capture",
+                      "commands": [
+                        {
+                          "op": "narrate",
+                          "text": "預り品を避難させてエノを捕らえた。庫番は最後に金額でなく、返却先の残った札を数えた。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "cancel",
+                      "commands": [
+                        {
+                          "op": "narrate",
+                          "text": "盗みの報酬は受け取らなかった。予告を受けた庫番は、持主に転移具を使わせない手配をした。"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": []
+                }
+              ],
+              "else": [
+                {
+                  "op": "story.init",
+                  "quest": "q154"
+                },
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "stories.q154.scene"
+                  },
+                  "cases": [
+                    {
+                      "equals": "entry_steal_site",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q154.field.entry_steal_site"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "entry",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q154.field.entry"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "keeper_secure_site",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q154.field.keeper_secure_site"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "keeper",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q154.field.keeper"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": [
+                    {
+                      "op": "jump",
+                      "script": "q154.field.entry"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "story": {
+    "version": 1,
+    "modelVersion": "1.1",
+    "places": {
+      "entry": "保管庫の裏通り",
+      "keeper": "鍵番の詰所",
+      "vault": "保管庫の戸口",
+      "transit": "移動中（現在地はワールド状態）"
+    },
+    "connections": [
+      [
+        "transit",
+        "entry"
+      ],
+      [
+        "transit",
+        "keeper"
+      ],
+      [
+        "transit",
+        "vault"
+      ]
+    ],
+    "registry": {
+      "partyAt": {
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "keeper",
+          "vault",
+          "transit"
+        ],
+        "meaning": "party の所在または保持者"
+      },
+      "entryResidentAt": {
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "keeper",
+          "vault",
+          "transit"
+        ],
+        "meaning": "entryResident の所在または保持者"
+      },
+      "keeperResidentAt": {
+        "type": "enum",
+        "initial": "keeper",
+        "values": [
+          "entry",
+          "keeper",
+          "vault",
+          "transit"
+        ],
+        "meaning": "keeperResident の所在または保持者"
+      },
+      "resolution": {
+        "type": "enum",
+        "initial": "open",
+        "values": [
+          "open",
+          "steal",
+          "capture",
+          "cancel"
+        ],
+        "meaning": "現場で確定した結末"
+      }
+    },
+    "entities": {
+      "party": {
+        "holder": "partyAt",
+        "kind": "group"
+      },
+      "entryResident": {
+        "holder": "entryResidentAt",
+        "kind": "person",
+        "character": "e2_q154_entryResident"
+      },
+      "keeperResident": {
+        "holder": "keeperResidentAt",
+        "kind": "person",
+        "character": "e2_q154_keeperResident"
+      }
+    },
+    "propositions": {},
+    "initialKnowledge": {},
+    "invariants": [],
+    "scenes": {
+      "entry_steal_site": {
+        "title": "保管庫の戸口",
+        "place": "vault",
+        "cast": [],
+        "requires": true
+      },
+      "entry": {
+        "title": "保管庫の裏通り",
+        "place": "entry",
+        "cast": [
+          {
+            "entity": "entryResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q154.values.entryResidentAt"
+              },
+              "right": "entry"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "keeper_secure_site": {
+        "title": "保管庫の戸口",
+        "place": "vault",
+        "cast": [],
+        "requires": true
+      },
+      "keeper": {
+        "title": "鍵番の詰所",
+        "place": "keeper",
+        "cast": [
+          {
+            "entity": "keeperResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q154.values.keeperResidentAt"
+              },
+              "right": "keeper"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      }
+    },
+    "actions": {
+      "entry_steal_site_perform": {
+        "from": [
+          "entry_steal_site"
+        ],
+        "ending": "steal",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "steal"
+          }
+        ],
+        "once": false
+      },
+      "entry_steal_site_back": {
+        "from": [
+          "entry_steal_site"
+        ],
+        "to": "entry",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "entry"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "entry",
+          "companions": []
+        },
+        "depart": []
+      },
+      "entry_steal": {
+        "from": [
+          "entry"
+        ],
+        "to": "entry_steal_site",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "vault"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "vault",
+          "companions": []
+        },
+        "depart": []
+      },
+      "entry_keeper": {
+        "from": [
+          "entry"
+        ],
+        "to": "keeper",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "keeper"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "keeper",
+          "companions": []
+        },
+        "depart": []
+      },
+      "entry_cancel": {
+        "from": [
+          "entry"
+        ],
+        "ending": "cancel",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "cancel"
+          }
+        ],
+        "once": false
+      },
+      "keeper_secure_site_perform": {
+        "from": [
+          "keeper_secure_site"
+        ],
+        "ending": "capture",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "capture"
+          }
+        ],
+        "once": false,
+        "escapeAction": "keeper_secure_site_perform_escape",
+        "lossAction": "keeper_secure_site_perform_loss"
+      },
+      "keeper_secure_site_back": {
+        "from": [
+          "keeper_secure_site"
+        ],
+        "to": "keeper",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "keeper"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "keeper",
+          "companions": []
+        },
+        "depart": []
+      },
+      "keeper_secure": {
+        "from": [
+          "keeper"
+        ],
+        "to": "keeper_secure_site",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "vault"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "vault",
+          "companions": []
+        },
+        "depart": []
+      },
+      "keeper_cancel": {
+        "from": [
+          "keeper"
+        ],
+        "ending": "cancel",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "cancel"
+          }
+        ],
+        "once": false
+      },
+      "keeper_secure_site_perform_escape": {
+        "from": [
+          "keeper_secure_site"
+        ],
+        "ending": "cancel",
+        "requires": true,
+        "once": false,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "cancel"
+          }
+        ]
+      },
+      "keeper_secure_site_perform_loss": {
+        "from": [
+          "keeper_secure_site"
+        ],
+        "ending": "cancel",
+        "requires": true,
+        "once": false,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "cancel"
+          }
+        ]
+      }
+    },
+    "endings": {
+      "steal": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q154.values.resolution"
+        },
+        "right": "steal"
+      },
+      "capture": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q154.values.resolution"
+        },
+        "right": "capture"
+      },
+      "cancel": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q154.values.resolution"
+        },
+        "right": "cancel"
+      }
+    },
+    "worldPlaces": {
+      "entry": {
+        "kind": "town",
+        "location": "e2_q154_entry"
+      },
+      "keeper": {
+        "kind": "town",
+        "location": "e2_q154_keeper"
+      },
+      "vault": {
+        "kind": "town",
+        "location": "e2_q154_vault"
+      }
+    },
+    "revision": 1
+  }
+}

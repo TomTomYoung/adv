@@ -1,0 +1,1516 @@
+{
+  "schemaVersion": 1,
+  "id": "q157",
+  "number": 157,
+  "title": "影武者の休日",
+  "client": "影武者アリ",
+  "brief": "一日だけ自由に過ごし、町の彫刻教室へ行きたいのだ。",
+  "region": 6,
+  "type": "scene_graph",
+  "recommendedLevel": 6,
+  "requires": null,
+  "unlockHint": "影武者の休日の王宮の支度部屋へ向かう。",
+  "events": [
+    {
+      "id": "q157_scene",
+      "title": "影武者の休日：影武者アリ",
+      "points": [
+        {
+          "map": "region_6_f2",
+          "x": 4,
+          "y": 1,
+          "dungeon": "region_6"
+        }
+      ],
+      "kind": "decision",
+      "trigger": "interact",
+      "safe": true,
+      "script": "q157.visit",
+      "role": "decision",
+      "visibleWhen": {
+        "op": "and",
+        "args": [
+          {
+            "op": "or",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q157.stage"
+                },
+                "right": "active"
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q157.stage"
+                },
+                "right": "completed"
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "flags.legacyStoryRoutes.q157"
+            },
+            "right": true
+          }
+        ]
+      },
+      "dungeon": "region_6"
+    }
+  ],
+  "locations": [
+    {
+      "map": "region_6_f2",
+      "x": 4,
+      "y": 1,
+      "object": "q157_scene",
+      "role": "decision"
+    }
+  ],
+  "outcomes": {
+    "fake": {
+      "label": "偽装した休日",
+      "text": "一日の自由は得た。後日の説明はアリとあなたが負い、侍女へ押し付けなかった。",
+      "gold": 117,
+      "xp": 81,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q157.values.resolution"
+        },
+        "right": "fake"
+      }
+    },
+    "exchange": {
+      "label": "本人の代行",
+      "text": "王女は影武者の仕事を務めた。アリの作品は王女に似ておらず、王女はそれを自室に置いた。",
+      "gold": 117,
+      "xp": 81,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q157.values.resolution"
+        },
+        "right": "exchange"
+      }
+    },
+    "form": {
+      "label": "休める役割",
+      "text": "今後も交代で休める式になった。アリは胸像ではない顔を一つ、教室で完成させた。",
+      "gold": 117,
+      "xp": 81,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q157.values.resolution"
+        },
+        "right": "form"
+      }
+    }
+  },
+  "model": {
+    "source": "authoring/editions/e2/field-routes/regions.mjs",
+    "sourceDraft": "https://app.notion.com/p/3d7c3c1966b381c5aa9ce9c5bfc093ee",
+    "revision": "scenario-edition-e2-q157-r1",
+    "world": {
+      "truth": "アリが行きたいのは恋人の家でなく、町の彫刻教室だ。王女の胸像ばかりモデルを務め、自分で別の顔を作りたい。王女の予定表には、アリの休暇を捻出しようとして消した案が残っている。秘密の陰謀より、役割の固定を扱う。",
+      "fixedPast": "王女の影武者アリは、一日だけ本人と入れ替わらず自由に過ごしたいと頼む。王女は祝典の代理を必要とし、侍女は双方の健康を案じる。王女にも休日はなく、二人は同じ顔で互いを楽だと思っている。"
+    },
+    "agents": [
+      {
+        "id": "cast",
+        "name": "影武者アリ",
+        "beliefsAndGoals": "王女の影武者アリは、一日だけ本人と入れ替わらず自由に過ごしたいと頼む。王女は祝典の代理を必要とし、侍女は双方の健康を案じる。王女にも休日はなく、二人は同じ顔で互いを楽だと思っている。"
+      },
+      {
+        "id": "party",
+        "name": "冒険者の隊",
+        "goal": "一日だけ自由に過ごし、町の彫刻教室へ行きたいのだ。"
+      }
+    ],
+    "conflict": {
+      "design": "依頼→教室の予約／王女へ相談→休暇の偽装／本人が代わる／式の形式変更。偽装は発覚時の責任を予告し、侍女を無断で共犯にしない。形式変更なら挨拶を文書でなく別の出席者へ託す調整が必要だ。"
+    },
+    "narrative": {
+      "viewpoint": "冒険者の観察と当事者の発言",
+      "units": [
+        {
+          "id": "entry_fake_site",
+          "script": "q157.field.entry_fake_site",
+          "assertion": {
+            "title": "謁見の広間",
+            "place": "court",
+            "cast": [],
+            "requires": true
+          }
+        },
+        {
+          "id": "entry",
+          "script": "q157.field.entry",
+          "assertion": {
+            "title": "王宮の支度部屋",
+            "place": "entry",
+            "cast": [
+              {
+                "entity": "entryResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q157.values.entryResidentAt"
+                  },
+                  "right": "entry"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "form_exchange_site",
+          "script": "q157.field.form_exchange_site",
+          "assertion": {
+            "title": "謁見の広間",
+            "place": "court",
+            "cast": [],
+            "requires": true
+          }
+        },
+        {
+          "id": "form",
+          "script": "q157.field.form",
+          "assertion": {
+            "title": "代理の記録室",
+            "place": "form",
+            "cast": [
+              {
+                "entity": "formResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q157.values.formResidentAt"
+                  },
+                  "right": "form"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        }
+      ]
+    },
+    "audience": {
+      "initialHypothesis": "一日だけ自由に過ごし、町の彫刻教室へ行きたいのだ。"
+    },
+    "reveal": {
+      "newInformation": "アリが行きたいのは恋人の家でなく、町の彫刻教室だ。王女の胸像ばかりモデルを務め、自分で別の顔を作りたい。王女の予定表には、アリの休暇を捻出しようとして消した案が残っている。秘密の陰謀より、役割の固定を扱う。",
+      "retroactiveTargets": [
+        "source.request",
+        "source.disclosure"
+      ],
+      "policy": "各経路で提示した本文だけを後続の選択の根拠とする"
+    },
+    "beats": [
+      {
+        "id": "entry_fake_site",
+        "script": "q157.field.entry_fake_site",
+        "assertion": {
+          "title": "謁見の広間",
+          "place": "court",
+          "cast": [],
+          "requires": true
+        }
+      },
+      {
+        "id": "entry",
+        "script": "q157.field.entry",
+        "assertion": {
+          "title": "王宮の支度部屋",
+          "place": "entry",
+          "cast": [
+            {
+              "entity": "entryResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q157.values.entryResidentAt"
+                },
+                "right": "entry"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "form_exchange_site",
+        "script": "q157.field.form_exchange_site",
+        "assertion": {
+          "title": "謁見の広間",
+          "place": "court",
+          "cast": [],
+          "requires": true
+        }
+      },
+      {
+        "id": "form",
+        "script": "q157.field.form",
+        "assertion": {
+          "title": "代理の記録室",
+          "place": "form",
+          "cast": [
+            {
+              "entity": "formResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q157.values.formResidentAt"
+                },
+                "right": "form"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      }
+    ],
+    "adaptation": {
+      "setting": "各地域の地下居住区・周辺集落への出張。場面内の移動は文章で表現",
+      "reward": "原稿の修理券・紹介等の報酬は、この版ではギルドの定額金・経験値へ換算。特殊な権利のUIや自動加入は提供しない",
+      "npc": "固有NPCは物語内の同行者。戦闘パーティーへ自動追加しない",
+      "limits": []
+    },
+    "stateRegistry": [
+      {
+        "path": "stories.q157.values.partyAt",
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "form",
+          "court",
+          "transit"
+        ],
+        "meaning": "party の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q157.values.entryResidentAt",
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "form",
+          "court",
+          "transit"
+        ],
+        "meaning": "entryResident の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q157.values.formResidentAt",
+        "type": "enum",
+        "initial": "form",
+        "values": [
+          "entry",
+          "form",
+          "court",
+          "transit"
+        ],
+        "meaning": "formResident の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q157.values.resolution",
+        "type": "enum",
+        "initial": "open",
+        "values": [
+          "open",
+          "fake",
+          "exchange",
+          "form"
+        ],
+        "meaning": "現場で確定した結末",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      }
+    ],
+    "graph": [
+      {
+        "id": "entry_fake_site",
+        "text": "約束した役割を引き受ける時刻になった。",
+        "options": [
+          {
+            "id": "perform",
+            "text": "責任を自分たちで負い、休暇を偽装する",
+            "to": "@fake",
+            "action": "entry_fake_site_perform",
+            "when": true
+          },
+          {
+            "id": "back",
+            "text": "王宮の支度部屋へ戻る",
+            "to": "entry",
+            "action": "entry_fake_site_back"
+          }
+        ]
+      },
+      {
+        "id": "entry",
+        "text": "王女の胸像を作るモデルばかりだったアリは、自分で別の顔を作りたいという。王女の予定表には、休暇を作ろうとして消した跡があった。",
+        "options": [
+          {
+            "id": "fake",
+            "text": "謁見の広間へ",
+            "to": "entry_fake_site",
+            "action": "entry_fake",
+            "when": true
+          },
+          {
+            "id": "ask",
+            "text": "王女本人に一日の交代を相談する",
+            "to": "@exchange",
+            "action": "entry_ask",
+            "when": true
+          },
+          {
+            "id": "form",
+            "text": "別の出席者へ挨拶を頼み、式の形式を変える",
+            "to": "form",
+            "action": "entry_form",
+            "when": true
+          }
+        ]
+      },
+      {
+        "id": "form_exchange_site",
+        "text": "約束した役割を引き受ける時刻になった。",
+        "options": [
+          {
+            "id": "perform",
+            "text": "今年だけ本人の交代で対処する",
+            "to": "@exchange",
+            "action": "form_exchange_site_perform",
+            "when": true
+          },
+          {
+            "id": "back",
+            "text": "代理の記録室へ戻る",
+            "to": "form",
+            "action": "form_exchange_site_back"
+          }
+        ]
+      },
+      {
+        "id": "form",
+        "text": "別の出席者は挨拶を引き受け、王女は代理の顔ではなく役割として告知すると承諾した。侍女へ秘密の共犯を求める必要もない。",
+        "options": [
+          {
+            "id": "agree",
+            "text": "式の形式変更を正式に告知する",
+            "to": "@form",
+            "action": "form_agree",
+            "when": true
+          },
+          {
+            "id": "exchange",
+            "text": "謁見の広間へ",
+            "to": "form_exchange_site",
+            "action": "form_exchange",
+            "when": true
+          }
+        ]
+      }
+    ],
+    "standard": {
+      "id": "game-scenario-model",
+      "version": "1.1",
+      "source": "https://app.notion.com/p/v1-1-3dac3c1966b38069ab3bf87729e453c4",
+      "adapter": "adv-story-state/1",
+      "scope": "quest-episode"
+    },
+    "edition": {
+      "id": "e2",
+      "revision": 1,
+      "inherits": "e1"
+    },
+    "entryScript": "q157.field.visit",
+    "preserveAcceptedRoute": true,
+    "currentStoryScriptPrefix": "q157.field.",
+    "interruptionRoutes": [],
+    "interruptionEntries": []
+  },
+  "scripts": {
+    "q157.scene.entry": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q157.node",
+          "value": "entry"
+        },
+        {
+          "op": "say",
+          "text": "王女の胸像を作るモデルばかりだったアリは、自分で別の顔を作りたいという。王女の予定表には、休暇を作ろうとして消した跡があった。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "fake",
+              "text": "責任を自分たちで負い、休暇を偽装する",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q157.end.fake"
+                }
+              ]
+            },
+            {
+              "id": "ask",
+              "text": "王女本人に一日の交代を相談する",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q157.end.exchange"
+                }
+              ]
+            },
+            {
+              "id": "form",
+              "text": "別の出席者へ挨拶を頼み、式の形式を変える",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q157.scene.form"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q157.scene.form": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q157.node",
+          "value": "form"
+        },
+        {
+          "op": "say",
+          "text": "別の出席者は挨拶を引き受け、王女は代理の顔ではなく役割として告知すると承諾した。侍女へ秘密の共犯を求める必要もない。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "agree",
+              "text": "式の形式変更を正式に告知する",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q157.end.form"
+                }
+              ]
+            },
+            {
+              "id": "exchange",
+              "text": "今年だけ本人の交代で対処する",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q157.end.exchange"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q157.end.fake": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q157.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "一日の自由は得た。後日の説明はアリとあなたが負い、侍女へ押し付けなかった。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q157",
+              "outcome": "fake"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q157.end.exchange": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q157.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "王女は影武者の仕事を務めた。アリの作品は王女に似ておらず、王女はそれを自室に置いた。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q157",
+              "outcome": "exchange"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q157.end.form": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q157.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "今後も交代で休める式になった。アリは胸像ではない顔を一つ、教室で完成させた。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q157",
+              "outcome": "form"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q157.visit": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q157.stage"
+            },
+            "right": "completed"
+          },
+          "then": [
+            {
+              "op": "switch",
+              "value": {
+                "ref": "quests.q157.outcome"
+              },
+              "cases": [
+                {
+                  "equals": "fake",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "一日の自由は得た。後日の説明はアリとあなたが負い、侍女へ押し付けなかった。"
+                    }
+                  ]
+                },
+                {
+                  "equals": "exchange",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "王女は影武者の仕事を務めた。アリの作品は王女に似ておらず、王女はそれを自室に置いた。"
+                    }
+                  ]
+                },
+                {
+                  "equals": "form",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "今後も交代で休める式になった。アリは胸像ではない顔を一つ、教室で完成させた。"
+                    }
+                  ]
+                }
+              ],
+              "default": []
+            }
+          ],
+          "else": [
+            {
+              "op": "switch",
+              "value": {
+                "ref": "flags.quest.q157.node"
+              },
+              "cases": [
+                {
+                  "equals": "entry",
+                  "commands": [
+                    {
+                      "op": "jump",
+                      "script": "q157.scene.entry"
+                    }
+                  ]
+                },
+                {
+                  "equals": "form",
+                  "commands": [
+                    {
+                      "op": "jump",
+                      "script": "q157.scene.form"
+                    }
+                  ]
+                }
+              ],
+              "default": [
+                {
+                  "op": "jump",
+                  "script": "q157.scene.entry"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q157.field.entry_fake_site": {
+      "storyQuest": "q157",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q157",
+          "scene": "entry_fake_site"
+        },
+        {
+          "op": "narrate",
+          "text": "約束した役割を引き受ける時刻になった。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "perform",
+              "text": "責任を自分たちで負い、休暇を偽装する",
+              "storyAction": {
+                "quest": "q157",
+                "action": "entry_fake_site_perform"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q157",
+                  "action": "entry_fake_site_perform"
+                },
+                {
+                  "op": "jump",
+                  "script": "q157.field.end.fake"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "王宮の支度部屋へ戻る",
+              "storyAction": {
+                "quest": "q157",
+                "action": "entry_fake_site_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q157",
+                  "action": "entry_fake_site_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q157.field.entry": {
+      "storyQuest": "q157",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q157",
+          "scene": "entry"
+        },
+        {
+          "op": "narrate",
+          "text": "王女の胸像を作るモデルばかりだったアリは、自分で別の顔を作りたいという。王女の予定表には、休暇を作ろうとして消した跡があった。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "fake",
+              "text": "謁見の広間へ",
+              "storyAction": {
+                "quest": "q157",
+                "action": "entry_fake"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q157",
+                  "action": "entry_fake"
+                }
+              ]
+            },
+            {
+              "id": "ask",
+              "text": "王女本人に一日の交代を相談する",
+              "storyAction": {
+                "quest": "q157",
+                "action": "entry_ask"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q157",
+                  "action": "entry_ask"
+                },
+                {
+                  "op": "jump",
+                  "script": "q157.field.end.exchange"
+                }
+              ]
+            },
+            {
+              "id": "form",
+              "text": "別の出席者へ挨拶を頼み、式の形式を変える",
+              "storyAction": {
+                "quest": "q157",
+                "action": "entry_form"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q157",
+                  "action": "entry_form"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q157.field.form_exchange_site": {
+      "storyQuest": "q157",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q157",
+          "scene": "form_exchange_site"
+        },
+        {
+          "op": "narrate",
+          "text": "約束した役割を引き受ける時刻になった。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "perform",
+              "text": "今年だけ本人の交代で対処する",
+              "storyAction": {
+                "quest": "q157",
+                "action": "form_exchange_site_perform"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q157",
+                  "action": "form_exchange_site_perform"
+                },
+                {
+                  "op": "jump",
+                  "script": "q157.field.end.exchange"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "代理の記録室へ戻る",
+              "storyAction": {
+                "quest": "q157",
+                "action": "form_exchange_site_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q157",
+                  "action": "form_exchange_site_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q157.field.form": {
+      "storyQuest": "q157",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q157",
+          "scene": "form"
+        },
+        {
+          "op": "narrate",
+          "text": "別の出席者は挨拶を引き受け、王女は代理の顔ではなく役割として告知すると承諾した。侍女へ秘密の共犯を求める必要もない。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "agree",
+              "text": "式の形式変更を正式に告知する",
+              "storyAction": {
+                "quest": "q157",
+                "action": "form_agree"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q157",
+                  "action": "form_agree"
+                },
+                {
+                  "op": "jump",
+                  "script": "q157.field.end.form"
+                }
+              ]
+            },
+            {
+              "id": "exchange",
+              "text": "謁見の広間へ",
+              "storyAction": {
+                "quest": "q157",
+                "action": "form_exchange"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q157",
+                  "action": "form_exchange"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q157.field.end.fake": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q157.end.fake"
+        }
+      ]
+    },
+    "q157.field.end.exchange": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q157.end.exchange"
+        }
+      ]
+    },
+    "q157.field.end.form": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q157.end.form"
+        }
+      ]
+    },
+    "q157.field.visit": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "flags.legacyStoryRoutes.q157"
+            },
+            "right": true
+          },
+          "then": [
+            {
+              "op": "jump",
+              "script": "q157.visit"
+            }
+          ],
+          "else": [
+            {
+              "op": "if",
+              "condition": {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q157.stage"
+                },
+                "right": "completed"
+              },
+              "then": [
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "quests.q157.outcome"
+                  },
+                  "cases": [
+                    {
+                      "equals": "fake",
+                      "commands": [
+                        {
+                          "op": "narrate",
+                          "text": "一日の自由は得た。後日の説明はアリとあなたが負い、侍女へ押し付けなかった。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "exchange",
+                      "commands": [
+                        {
+                          "op": "narrate",
+                          "text": "王女は影武者の仕事を務めた。アリの作品は王女に似ておらず、王女はそれを自室に置いた。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "form",
+                      "commands": [
+                        {
+                          "op": "narrate",
+                          "text": "今後も交代で休める式になった。アリは胸像ではない顔を一つ、教室で完成させた。"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": []
+                }
+              ],
+              "else": [
+                {
+                  "op": "story.init",
+                  "quest": "q157"
+                },
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "stories.q157.scene"
+                  },
+                  "cases": [
+                    {
+                      "equals": "entry_fake_site",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q157.field.entry_fake_site"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "entry",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q157.field.entry"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "form_exchange_site",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q157.field.form_exchange_site"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "form",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q157.field.form"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": [
+                    {
+                      "op": "jump",
+                      "script": "q157.field.entry"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "story": {
+    "version": 1,
+    "modelVersion": "1.1",
+    "places": {
+      "entry": "王宮の支度部屋",
+      "form": "代理の記録室",
+      "court": "謁見の広間",
+      "transit": "移動中（現在地はワールド状態）"
+    },
+    "connections": [
+      [
+        "transit",
+        "entry"
+      ],
+      [
+        "transit",
+        "form"
+      ],
+      [
+        "transit",
+        "court"
+      ]
+    ],
+    "registry": {
+      "partyAt": {
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "form",
+          "court",
+          "transit"
+        ],
+        "meaning": "party の所在または保持者"
+      },
+      "entryResidentAt": {
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "form",
+          "court",
+          "transit"
+        ],
+        "meaning": "entryResident の所在または保持者"
+      },
+      "formResidentAt": {
+        "type": "enum",
+        "initial": "form",
+        "values": [
+          "entry",
+          "form",
+          "court",
+          "transit"
+        ],
+        "meaning": "formResident の所在または保持者"
+      },
+      "resolution": {
+        "type": "enum",
+        "initial": "open",
+        "values": [
+          "open",
+          "fake",
+          "exchange",
+          "form"
+        ],
+        "meaning": "現場で確定した結末"
+      }
+    },
+    "entities": {
+      "party": {
+        "holder": "partyAt",
+        "kind": "group"
+      },
+      "entryResident": {
+        "holder": "entryResidentAt",
+        "kind": "person",
+        "character": "e2_q157_entryResident"
+      },
+      "formResident": {
+        "holder": "formResidentAt",
+        "kind": "person",
+        "character": "e2_q157_formResident"
+      }
+    },
+    "propositions": {},
+    "initialKnowledge": {},
+    "invariants": [],
+    "scenes": {
+      "entry_fake_site": {
+        "title": "謁見の広間",
+        "place": "court",
+        "cast": [],
+        "requires": true
+      },
+      "entry": {
+        "title": "王宮の支度部屋",
+        "place": "entry",
+        "cast": [
+          {
+            "entity": "entryResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q157.values.entryResidentAt"
+              },
+              "right": "entry"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "form_exchange_site": {
+        "title": "謁見の広間",
+        "place": "court",
+        "cast": [],
+        "requires": true
+      },
+      "form": {
+        "title": "代理の記録室",
+        "place": "form",
+        "cast": [
+          {
+            "entity": "formResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q157.values.formResidentAt"
+              },
+              "right": "form"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      }
+    },
+    "actions": {
+      "entry_fake_site_perform": {
+        "from": [
+          "entry_fake_site"
+        ],
+        "ending": "fake",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "fake"
+          }
+        ],
+        "once": false
+      },
+      "entry_fake_site_back": {
+        "from": [
+          "entry_fake_site"
+        ],
+        "to": "entry",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "entry"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "entry",
+          "companions": []
+        },
+        "depart": []
+      },
+      "entry_fake": {
+        "from": [
+          "entry"
+        ],
+        "to": "entry_fake_site",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "court"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "court",
+          "companions": []
+        },
+        "depart": []
+      },
+      "entry_ask": {
+        "from": [
+          "entry"
+        ],
+        "ending": "exchange",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "exchange"
+          }
+        ],
+        "once": false
+      },
+      "entry_form": {
+        "from": [
+          "entry"
+        ],
+        "to": "form",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "form"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "form",
+          "companions": []
+        },
+        "depart": []
+      },
+      "form_exchange_site_perform": {
+        "from": [
+          "form_exchange_site"
+        ],
+        "ending": "exchange",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "exchange"
+          }
+        ],
+        "once": false
+      },
+      "form_exchange_site_back": {
+        "from": [
+          "form_exchange_site"
+        ],
+        "to": "form",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "form"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "form",
+          "companions": []
+        },
+        "depart": []
+      },
+      "form_agree": {
+        "from": [
+          "form"
+        ],
+        "ending": "form",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "form"
+          }
+        ],
+        "once": false
+      },
+      "form_exchange": {
+        "from": [
+          "form"
+        ],
+        "to": "form_exchange_site",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "court"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "court",
+          "companions": []
+        },
+        "depart": []
+      }
+    },
+    "endings": {
+      "fake": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q157.values.resolution"
+        },
+        "right": "fake"
+      },
+      "exchange": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q157.values.resolution"
+        },
+        "right": "exchange"
+      },
+      "form": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q157.values.resolution"
+        },
+        "right": "form"
+      }
+    },
+    "worldPlaces": {
+      "entry": {
+        "kind": "town",
+        "location": "e2_q157_entry"
+      },
+      "form": {
+        "kind": "town",
+        "location": "e2_q157_form"
+      },
+      "court": {
+        "kind": "town",
+        "location": "e2_q157_court"
+      }
+    },
+    "revision": 1
+  }
+}

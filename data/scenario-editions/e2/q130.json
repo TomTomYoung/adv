@@ -1,0 +1,2463 @@
+{
+  "schemaVersion": 1,
+  "id": "q130",
+  "number": 130,
+  "title": "最弱の王",
+  "client": "案内役の新米テオ",
+  "brief": "苔冠王の群れから村を守ってください。",
+  "region": 3,
+  "type": "scene_graph",
+  "recommendedLevel": 3,
+  "requires": null,
+  "unlockHint": "苔冠の洞道の坑道の分岐へ向かう。",
+  "events": [
+    {
+      "id": "q130_scene",
+      "title": "最弱の王：案内役の新米テオ",
+      "points": [
+        {
+          "map": "region_3_f2",
+          "x": 8,
+          "y": 1,
+          "dungeon": "region_3"
+        }
+      ],
+      "kind": "decision",
+      "trigger": "interact",
+      "safe": true,
+      "script": "q130.visit",
+      "role": "decision",
+      "visibleWhen": {
+        "op": "and",
+        "args": [
+          {
+            "op": "or",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q130.stage"
+                },
+                "right": "active"
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q130.stage"
+                },
+                "right": "completed"
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "flags.legacyStoryRoutes.q130"
+            },
+            "right": true
+          }
+        ]
+      },
+      "dungeon": "region_3"
+    }
+  ],
+  "locations": [
+    {
+      "map": "region_3_f2",
+      "x": 8,
+      "y": 1,
+      "object": "q130_scene",
+      "role": "decision"
+    }
+  ],
+  "outcomes": {
+    "holes": {
+      "label": "境界の管理",
+      "text": "穴を塞いで住居を守った。群れは外に残り、テオは次の点検当番を頼んだ。",
+      "gold": 81,
+      "xp": 63,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q130.values.resolution"
+        },
+        "right": "holes"
+      }
+    },
+    "seal": {
+      "label": "王冠の封印",
+      "text": "冠を封じると群れは散った。テオの武勇談は王の大きさでなく、見落としかけた三つ目の穴から始まった。",
+      "gold": 81,
+      "xp": 63,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q130.values.resolution"
+        },
+        "right": "seal"
+      }
+    },
+    "study": {
+      "label": "冠の護送",
+      "text": "冠は研究者へ届いた。討伐数と冠の受渡しは別々に記録され、テオは運ぶ方にも仕事があると知った。",
+      "gold": 81,
+      "xp": 63,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q130.values.resolution"
+        },
+        "right": "study"
+      }
+    }
+  },
+  "model": {
+    "source": "authoring/editions/e2/field-routes/regions.mjs",
+    "sourceDraft": "https://app.notion.com/p/3d7c3c1966b38125aeffc8f5049e6960",
+    "revision": "scenario-edition-e2-q130-r1",
+    "world": {
+      "truth": "王を倒すと別の小型個体が苔冠を拾い、同じ侵入が続く。王という呼称から単独の支配者を想像させ、実際は王冠が誘導具だと分かる。テオは見栄を捨てるだけでなく、弱い相手にも観察が必要だと学ぶ。",
+      "fixedPast": "冒険者組合は、低級魔物を束ねる苔冠王の討伐を依頼する。熟練者は弱い敵に時間を使いたがらない。案内役の新米テオは大物を倒したいと焦るが、村を困らせるのは王の強さではなく、細かな通路を使う群れの連携だ。"
+    },
+    "agents": [
+      {
+        "id": "cast",
+        "name": "案内役の新米テオ",
+        "beliefsAndGoals": "冒険者組合は、低級魔物を束ねる苔冠王の討伐を依頼する。熟練者は弱い敵に時間を使いたがらない。案内役の新米テオは大物を倒したいと焦るが、村を困らせるのは王の強さではなく、細かな通路を使う群れの連携だ。"
+      },
+      {
+        "id": "party",
+        "name": "冒険者の隊",
+        "goal": "苔冠王の群れから村を守ってください。"
+      }
+    ],
+    "conflict": {
+      "design": "襲撃防衛→王を倒す／通路を調べる→冠の処理。冠を封印すれば群れは散る。穴を塞げば居住地だけ守れる。冠を研究者へ預けるなら運搬中の護衛が追加される。討伐だけを続ける道も回数上限で再相談へ戻し、無限報酬にしない。"
+    },
+    "narrative": {
+      "viewpoint": "冒険者の観察と当事者の発言",
+      "units": [
+        {
+          "id": "entry_king_site",
+          "script": "q130.field.entry_king_site",
+          "assertion": {
+            "title": "苔冠の間",
+            "place": "crown",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q130.values.guide0At"
+                  },
+                  "right": "crown"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "entry_holes_site",
+          "script": "q130.field.entry_holes_site",
+          "assertion": {
+            "title": "巣穴の出口",
+            "place": "holes",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q130.values.guide0At"
+                  },
+                  "right": "holes"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "entry",
+          "script": "q130.field.entry",
+          "assertion": {
+            "title": "坑道の分岐",
+            "place": "entry",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q130.values.guide0At"
+                  },
+                  "right": "entry"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "crown_holes_site",
+          "script": "q130.field.crown_holes_site",
+          "assertion": {
+            "title": "巣穴の出口",
+            "place": "holes",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q130.values.guide0At"
+                  },
+                  "right": "holes"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "crown",
+          "script": "q130.field.crown",
+          "assertion": {
+            "title": "苔冠の間",
+            "place": "crown",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q130.values.guide0At"
+                  },
+                  "right": "crown"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "entry_king_site_perform_escape_return",
+          "script": "q130.field.entry_king_site_perform_escape_return",
+          "assertion": {
+            "title": "苔冠の間",
+            "place": "crown",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q130.values.guide0At"
+                  },
+                  "right": "crown"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        }
+      ]
+    },
+    "audience": {
+      "initialHypothesis": "苔冠王の群れから村を守ってください。"
+    },
+    "reveal": {
+      "newInformation": "王を倒すと別の小型個体が苔冠を拾い、同じ侵入が続く。王という呼称から単独の支配者を想像させ、実際は王冠が誘導具だと分かる。テオは見栄を捨てるだけでなく、弱い相手にも観察が必要だと学ぶ。",
+      "retroactiveTargets": [
+        "source.request",
+        "source.disclosure"
+      ],
+      "policy": "各経路で提示した本文だけを後続の選択の根拠とする"
+    },
+    "beats": [
+      {
+        "id": "entry_king_site",
+        "script": "q130.field.entry_king_site",
+        "assertion": {
+          "title": "苔冠の間",
+          "place": "crown",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q130.values.guide0At"
+                },
+                "right": "crown"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "entry_holes_site",
+        "script": "q130.field.entry_holes_site",
+        "assertion": {
+          "title": "巣穴の出口",
+          "place": "holes",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q130.values.guide0At"
+                },
+                "right": "holes"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "entry",
+        "script": "q130.field.entry",
+        "assertion": {
+          "title": "坑道の分岐",
+          "place": "entry",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q130.values.guide0At"
+                },
+                "right": "entry"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "crown_holes_site",
+        "script": "q130.field.crown_holes_site",
+        "assertion": {
+          "title": "巣穴の出口",
+          "place": "holes",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q130.values.guide0At"
+                },
+                "right": "holes"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "crown",
+        "script": "q130.field.crown",
+        "assertion": {
+          "title": "苔冠の間",
+          "place": "crown",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q130.values.guide0At"
+                },
+                "right": "crown"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "entry_king_site_perform_escape_return",
+        "script": "q130.field.entry_king_site_perform_escape_return",
+        "assertion": {
+          "title": "苔冠の間",
+          "place": "crown",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q130.values.guide0At"
+                },
+                "right": "crown"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      }
+    ],
+    "adaptation": {
+      "setting": "各地域の地下居住区・周辺集落への出張。場面内の移動は文章で表現",
+      "reward": "原稿の修理券・紹介等の報酬は、この版ではギルドの定額金・経験値へ換算。特殊な権利のUIや自動加入は提供しない",
+      "npc": "固有NPCは物語内の同行者。戦闘パーティーへ自動追加しない",
+      "limits": []
+    },
+    "stateRegistry": [
+      {
+        "path": "stories.q130.values.partyAt",
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "crown",
+          "holes",
+          "transit"
+        ],
+        "meaning": "party の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q130.values.guide0At",
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "crown",
+          "holes",
+          "transit"
+        ],
+        "meaning": "guide0 の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q130.values.resolution",
+        "type": "enum",
+        "initial": "open",
+        "values": [
+          "open",
+          "holes",
+          "seal",
+          "study"
+        ],
+        "meaning": "現場で確定した結末",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      }
+    ],
+    "graph": [
+      {
+        "id": "entry_king_site",
+        "text": "小さな王の冠と巣の広がりを調べる。",
+        "options": [
+          {
+            "id": "perform",
+            "text": "王と呼ばれる個体を倒す",
+            "to": "crown",
+            "action": "entry_king_site_perform",
+            "combat": true,
+            "when": true
+          },
+          {
+            "id": "back",
+            "text": "坑道の分岐へ戻る",
+            "to": "entry",
+            "action": "entry_king_site_back"
+          }
+        ]
+      },
+      {
+        "id": "entry_holes_site",
+        "text": "外へ通じる穴を塞ぐための支柱がある。",
+        "options": [
+          {
+            "id": "perform",
+            "text": "三つの抜け道を塞ぐ",
+            "to": "@holes",
+            "action": "entry_holes_site_perform",
+            "when": true
+          },
+          {
+            "id": "back",
+            "text": "坑道の分岐へ戻る",
+            "to": "entry",
+            "action": "entry_holes_site_back"
+          }
+        ]
+      },
+      {
+        "id": "entry",
+        "text": "弱い王を倒せば終わる、とテオは槍を回す。通路の奥では三つの小穴から別々の物音がした。",
+        "options": [
+          {
+            "id": "king",
+            "text": "苔冠の間へ",
+            "to": "entry_king_site",
+            "action": "entry_king",
+            "when": true
+          },
+          {
+            "id": "holes",
+            "text": "巣穴の出口へ",
+            "to": "entry_holes_site",
+            "action": "entry_holes",
+            "when": true
+          }
+        ]
+      },
+      {
+        "id": "crown_holes_site",
+        "text": "外へ通じる穴を塞ぐための支柱がある。",
+        "options": [
+          {
+            "id": "perform",
+            "text": "冠は残し、住居への穴を塞ぐ",
+            "to": "@holes",
+            "action": "crown_holes_site_perform",
+            "when": true
+          },
+          {
+            "id": "back",
+            "text": "苔冠の間へ戻る",
+            "to": "crown",
+            "action": "crown_holes_site_back"
+          }
+        ]
+      },
+      {
+        "id": "crown",
+        "text": "倒れた王の苔冠を別の小型個体が拾い、群れがまた同じ方向を向いた。冠が誘導具なのだ。",
+        "options": [
+          {
+            "id": "seal",
+            "text": "冠を封じて群れを散らす",
+            "to": "@seal",
+            "action": "crown_seal",
+            "when": true
+          },
+          {
+            "id": "study",
+            "text": "研究者へ運ぶ道を護衛する",
+            "to": "@study",
+            "action": "crown_study",
+            "combat": true,
+            "when": true
+          },
+          {
+            "id": "holes",
+            "text": "巣穴の出口へ",
+            "to": "crown_holes_site",
+            "action": "crown_holes",
+            "when": true
+          }
+        ]
+      },
+      {
+        "id": "entry_king_site_perform_escape_return",
+        "text": "作戦を切り上げた。次の相談先は坑道の分岐だ。",
+        "options": [
+          {
+            "id": "return",
+            "text": "坑道の分岐へ",
+            "to": "entry",
+            "action": "entry_king_site_perform_escape_return_return"
+          }
+        ]
+      }
+    ],
+    "standard": {
+      "id": "game-scenario-model",
+      "version": "1.1",
+      "source": "https://app.notion.com/p/v1-1-3dac3c1966b38069ab3bf87729e453c4",
+      "adapter": "adv-story-state/1",
+      "scope": "quest-episode"
+    },
+    "edition": {
+      "id": "e2",
+      "revision": 1,
+      "inherits": "e1"
+    },
+    "entryScript": "q130.field.visit",
+    "preserveAcceptedRoute": true,
+    "currentStoryScriptPrefix": "q130.field.",
+    "interruptionEntries": [
+      "q130.visit",
+      "q130.field.visit"
+    ],
+    "interruptionRoutes": [
+      {
+        "from": "q130.scene.entry",
+        "action": "holes",
+        "option": "holes_supplies",
+        "shortage": "q130.scene.entry.holes.shortage",
+        "resume": "q130.scene.entry.holes.resume",
+        "cost": {
+          "rope": 1
+        }
+      },
+      {
+        "from": "q130.scene.crown",
+        "action": "holes",
+        "option": "holes_supplies",
+        "shortage": "q130.scene.crown.holes.shortage",
+        "resume": "q130.scene.crown.holes.resume",
+        "cost": {
+          "rope": 1
+        }
+      },
+      {
+        "from": "q130.field.entry_holes_site",
+        "action": "perform",
+        "option": "perform_supplies",
+        "shortage": "q130.field.entry_holes_site.perform.shortage",
+        "resume": "q130.field.entry_holes_site.perform.resume",
+        "cost": {
+          "rope": 1
+        }
+      },
+      {
+        "from": "q130.field.crown_holes_site",
+        "action": "perform",
+        "option": "perform_supplies",
+        "shortage": "q130.field.crown_holes_site.perform.shortage",
+        "resume": "q130.field.crown_holes_site.perform.resume",
+        "cost": {
+          "rope": 1
+        }
+      }
+    ]
+  },
+  "scripts": {
+    "q130.scene.entry": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q130.node",
+          "value": "entry"
+        },
+        {
+          "op": "say",
+          "text": "弱い王を倒せば終わる、とテオは槍を回す。通路の奥では三つの小穴から別々の物音がした。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "king",
+              "text": "王と呼ばれる個体を倒す",
+              "requirement": "戦闘。勝利時に行為を確定",
+              "commands": [
+                {
+                  "op": "battle.start",
+                  "encounter": "story_130",
+                  "on_win": [
+                    {
+                      "op": "jump",
+                      "script": "q130.scene.crown"
+                    }
+                  ],
+                  "on_escape": [
+                    {
+                      "op": "say",
+                      "text": "退路へ戻った。作戦は確定していない。"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q130.scene.entry"
+                    }
+                  ],
+                  "on_lose": [
+                    {
+                      "op": "say",
+                      "text": "地上の救助班が隊を回収した。依頼の場を訪ねれば相談を再開できる。"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "holes",
+              "text": "三つの抜け道を塞ぐ",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "has_item",
+                    "item": "rope",
+                    "count": 1
+                  }
+                ]
+              },
+              "requirement": "縄 1消費",
+              "commands": [
+                {
+                  "op": "item.take",
+                  "item": "rope",
+                  "count": 1
+                },
+                {
+                  "op": "jump",
+                  "script": "q130.end.holes"
+                }
+              ]
+            },
+            {
+              "id": "holes_supplies",
+              "text": "補修用の縄1個を用意しに戻る",
+              "condition": {
+                "op": "not",
+                "arg": {
+                  "op": "has_item",
+                  "item": "rope",
+                  "count": 1
+                }
+              },
+              "visibleWhen": {
+                "op": "not",
+                "arg": {
+                  "op": "has_item",
+                  "item": "rope",
+                  "count": 1
+                }
+              },
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q130.scene.entry.holes.shortage"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q130.scene.crown": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q130.node",
+          "value": "crown"
+        },
+        {
+          "op": "say",
+          "text": "倒れた王の苔冠を別の小型個体が拾い、群れがまた同じ方向を向いた。冠が誘導具なのだ。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "seal",
+              "text": "冠を封じて群れを散らす",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q130.end.seal"
+                }
+              ]
+            },
+            {
+              "id": "study",
+              "text": "研究者へ運ぶ道を護衛する",
+              "requirement": "戦闘。勝利時に行為を確定",
+              "commands": [
+                {
+                  "op": "battle.start",
+                  "encounter": "story_130",
+                  "on_win": [
+                    {
+                      "op": "jump",
+                      "script": "q130.end.study"
+                    }
+                  ],
+                  "on_escape": [
+                    {
+                      "op": "say",
+                      "text": "退路へ戻った。作戦は確定していない。"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q130.scene.crown"
+                    }
+                  ],
+                  "on_lose": [
+                    {
+                      "op": "say",
+                      "text": "地上の救助班が隊を回収した。依頼の場を訪ねれば相談を再開できる。"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "holes",
+              "text": "冠は残し、住居への穴を塞ぐ",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "has_item",
+                    "item": "rope",
+                    "count": 1
+                  }
+                ]
+              },
+              "requirement": "縄 1消費",
+              "commands": [
+                {
+                  "op": "item.take",
+                  "item": "rope",
+                  "count": 1
+                },
+                {
+                  "op": "jump",
+                  "script": "q130.end.holes"
+                }
+              ]
+            },
+            {
+              "id": "holes_supplies",
+              "text": "補修用の縄1個を用意しに戻る",
+              "condition": {
+                "op": "not",
+                "arg": {
+                  "op": "has_item",
+                  "item": "rope",
+                  "count": 1
+                }
+              },
+              "visibleWhen": {
+                "op": "not",
+                "arg": {
+                  "op": "has_item",
+                  "item": "rope",
+                  "count": 1
+                }
+              },
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q130.scene.crown.holes.shortage"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q130.end.holes": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q130.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "穴を塞いで住居を守った。群れは外に残り、テオは次の点検当番を頼んだ。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q130",
+              "outcome": "holes"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q130.end.seal": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q130.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "冠を封じると群れは散った。テオの武勇談は王の大きさでなく、見落としかけた三つ目の穴から始まった。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q130",
+              "outcome": "seal"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q130.end.study": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q130.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "冠は研究者へ届いた。討伐数と冠の受渡しは別々に記録され、テオは運ぶ方にも仕事があると知った。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q130",
+              "outcome": "study"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q130.visit": {
+      "commands": [
+        {
+          "op": "switch",
+          "value": {
+            "ref": "flags.questResume.q130"
+          },
+          "cases": [
+            {
+              "equals": "q130.scene.entry.holes.resume",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q130.scene.entry.holes.resume"
+                }
+              ]
+            },
+            {
+              "equals": "q130.scene.crown.holes.resume",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q130.scene.crown.holes.resume"
+                }
+              ]
+            }
+          ],
+          "default": [
+            {
+              "op": "if",
+              "condition": {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q130.stage"
+                },
+                "right": "completed"
+              },
+              "then": [
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "quests.q130.outcome"
+                  },
+                  "cases": [
+                    {
+                      "equals": "holes",
+                      "commands": [
+                        {
+                          "op": "say",
+                          "text": "穴を塞いで住居を守った。群れは外に残り、テオは次の点検当番を頼んだ。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "seal",
+                      "commands": [
+                        {
+                          "op": "say",
+                          "text": "冠を封じると群れは散った。テオの武勇談は王の大きさでなく、見落としかけた三つ目の穴から始まった。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "study",
+                      "commands": [
+                        {
+                          "op": "say",
+                          "text": "冠は研究者へ届いた。討伐数と冠の受渡しは別々に記録され、テオは運ぶ方にも仕事があると知った。"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": []
+                }
+              ],
+              "else": [
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "flags.quest.q130.node"
+                  },
+                  "cases": [
+                    {
+                      "equals": "entry",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q130.scene.entry"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "crown",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q130.scene.crown"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": [
+                    {
+                      "op": "jump",
+                      "script": "q130.scene.entry"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q130.scene.entry.holes.shortage": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q130",
+          "value": "q130.scene.entry.holes.resume"
+        },
+        {
+          "op": "say",
+          "text": "補修用の縄1個が足りない。この作業はまだ行っていない。必要な品と費用をそろえてから、ここで続けよう。"
+        }
+      ]
+    },
+    "q130.scene.entry.holes.resume": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q130",
+          "value": null
+        },
+        {
+          "op": "say",
+          "text": "補修用の縄1個を使う作業の続きだ。準備を確かめよう。"
+        },
+        {
+          "op": "jump",
+          "script": "q130.scene.entry"
+        }
+      ]
+    },
+    "q130.scene.crown.holes.shortage": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q130",
+          "value": "q130.scene.crown.holes.resume"
+        },
+        {
+          "op": "say",
+          "text": "補修用の縄1個が足りない。この作業はまだ行っていない。必要な品と費用をそろえてから、ここで続けよう。"
+        }
+      ]
+    },
+    "q130.scene.crown.holes.resume": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q130",
+          "value": null
+        },
+        {
+          "op": "say",
+          "text": "補修用の縄1個を使う作業の続きだ。準備を確かめよう。"
+        },
+        {
+          "op": "jump",
+          "script": "q130.scene.crown"
+        }
+      ]
+    },
+    "q130.field.entry_king_site": {
+      "storyQuest": "q130",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q130",
+          "scene": "entry_king_site"
+        },
+        {
+          "op": "narrate",
+          "text": "小さな王の冠と巣の広がりを調べる。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "perform",
+              "text": "王と呼ばれる個体を倒す",
+              "storyAction": {
+                "quest": "q130",
+                "action": "entry_king_site_perform"
+              },
+              "condition": true,
+              "requirement": "戦闘に勝つと次の場面へ進む。",
+              "commands": [
+                {
+                  "op": "battle.start",
+                  "encounter": "story_130",
+                  "on_win": [
+                    {
+                      "op": "story.action",
+                      "quest": "q130",
+                      "action": "entry_king_site_perform"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q130.field.crown"
+                    }
+                  ],
+                  "on_escape": [
+                    {
+                      "op": "story.action",
+                      "quest": "q130",
+                      "action": "entry_king_site_perform_escape"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q130.field.entry_king_site_perform_escape_return"
+                    }
+                  ],
+                  "on_lose": []
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "坑道の分岐へ戻る",
+              "storyAction": {
+                "quest": "q130",
+                "action": "entry_king_site_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q130",
+                  "action": "entry_king_site_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q130.field.entry_holes_site": {
+      "storyQuest": "q130",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q130",
+          "scene": "entry_holes_site"
+        },
+        {
+          "op": "narrate",
+          "text": "外へ通じる穴を塞ぐための支柱がある。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "perform",
+              "text": "三つの抜け道を塞ぐ",
+              "storyAction": {
+                "quest": "q130",
+                "action": "entry_holes_site_perform"
+              },
+              "condition": true,
+              "requirement": "補修用の縄1個を使う。",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q130",
+                  "action": "entry_holes_site_perform"
+                },
+                {
+                  "op": "jump",
+                  "script": "q130.field.end.holes"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "坑道の分岐へ戻る",
+              "storyAction": {
+                "quest": "q130",
+                "action": "entry_holes_site_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q130",
+                  "action": "entry_holes_site_back"
+                }
+              ]
+            },
+            {
+              "id": "perform_supplies",
+              "text": "補修用の縄1個を用意しに戻る",
+              "condition": {
+                "op": "and",
+                "args": [
+                  true,
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "has_item",
+                      "item": "rope",
+                      "count": 1
+                    }
+                  }
+                ]
+              },
+              "visibleWhen": {
+                "op": "and",
+                "args": [
+                  true,
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "has_item",
+                      "item": "rope",
+                      "count": 1
+                    }
+                  }
+                ]
+              },
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q130.field.entry_holes_site.perform.shortage"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q130.field.entry": {
+      "storyQuest": "q130",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q130",
+          "scene": "entry"
+        },
+        {
+          "op": "narrate",
+          "text": "弱い王を倒せば終わる、とテオは槍を回す。通路の奥では三つの小穴から別々の物音がした。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "king",
+              "text": "苔冠の間へ",
+              "storyAction": {
+                "quest": "q130",
+                "action": "entry_king"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q130",
+                  "action": "entry_king"
+                }
+              ]
+            },
+            {
+              "id": "holes",
+              "text": "巣穴の出口へ",
+              "storyAction": {
+                "quest": "q130",
+                "action": "entry_holes"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q130",
+                  "action": "entry_holes"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q130.field.crown_holes_site": {
+      "storyQuest": "q130",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q130",
+          "scene": "crown_holes_site"
+        },
+        {
+          "op": "narrate",
+          "text": "外へ通じる穴を塞ぐための支柱がある。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "perform",
+              "text": "冠は残し、住居への穴を塞ぐ",
+              "storyAction": {
+                "quest": "q130",
+                "action": "crown_holes_site_perform"
+              },
+              "condition": true,
+              "requirement": "補修用の縄1個を使う。",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q130",
+                  "action": "crown_holes_site_perform"
+                },
+                {
+                  "op": "jump",
+                  "script": "q130.field.end.holes"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "苔冠の間へ戻る",
+              "storyAction": {
+                "quest": "q130",
+                "action": "crown_holes_site_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q130",
+                  "action": "crown_holes_site_back"
+                }
+              ]
+            },
+            {
+              "id": "perform_supplies",
+              "text": "補修用の縄1個を用意しに戻る",
+              "condition": {
+                "op": "and",
+                "args": [
+                  true,
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "has_item",
+                      "item": "rope",
+                      "count": 1
+                    }
+                  }
+                ]
+              },
+              "visibleWhen": {
+                "op": "and",
+                "args": [
+                  true,
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "has_item",
+                      "item": "rope",
+                      "count": 1
+                    }
+                  }
+                ]
+              },
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q130.field.crown_holes_site.perform.shortage"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q130.field.crown": {
+      "storyQuest": "q130",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q130",
+          "scene": "crown"
+        },
+        {
+          "op": "narrate",
+          "text": "倒れた王の苔冠を別の小型個体が拾い、群れがまた同じ方向を向いた。冠が誘導具なのだ。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "seal",
+              "text": "冠を封じて群れを散らす",
+              "storyAction": {
+                "quest": "q130",
+                "action": "crown_seal"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q130",
+                  "action": "crown_seal"
+                },
+                {
+                  "op": "jump",
+                  "script": "q130.field.end.seal"
+                }
+              ]
+            },
+            {
+              "id": "study",
+              "text": "研究者へ運ぶ道を護衛する",
+              "storyAction": {
+                "quest": "q130",
+                "action": "crown_study"
+              },
+              "condition": true,
+              "requirement": "戦闘に勝つと次の場面へ進む。",
+              "commands": [
+                {
+                  "op": "battle.start",
+                  "encounter": "story_130",
+                  "on_win": [
+                    {
+                      "op": "story.action",
+                      "quest": "q130",
+                      "action": "crown_study"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q130.field.end.study"
+                    }
+                  ],
+                  "on_escape": [
+                    {
+                      "op": "story.action",
+                      "quest": "q130",
+                      "action": "crown_study_escape"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q130.field.crown"
+                    }
+                  ],
+                  "on_lose": []
+                }
+              ]
+            },
+            {
+              "id": "holes",
+              "text": "巣穴の出口へ",
+              "storyAction": {
+                "quest": "q130",
+                "action": "crown_holes"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q130",
+                  "action": "crown_holes"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q130.field.entry_king_site_perform_escape_return": {
+      "storyQuest": "q130",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q130",
+          "scene": "entry_king_site_perform_escape_return"
+        },
+        {
+          "op": "narrate",
+          "text": "作戦を切り上げた。次の相談先は坑道の分岐だ。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "return",
+              "text": "坑道の分岐へ",
+              "storyAction": {
+                "quest": "q130",
+                "action": "entry_king_site_perform_escape_return_return"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q130",
+                  "action": "entry_king_site_perform_escape_return_return"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q130.field.end.holes": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q130.end.holes"
+        }
+      ]
+    },
+    "q130.field.end.seal": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q130.end.seal"
+        }
+      ]
+    },
+    "q130.field.end.study": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q130.end.study"
+        }
+      ]
+    },
+    "q130.field.visit": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "flags.legacyStoryRoutes.q130"
+            },
+            "right": true
+          },
+          "then": [
+            {
+              "op": "jump",
+              "script": "q130.visit"
+            }
+          ],
+          "else": [
+            {
+              "op": "switch",
+              "value": {
+                "ref": "flags.questResume.q130"
+              },
+              "cases": [
+                {
+                  "equals": "q130.field.entry_holes_site.perform.resume",
+                  "commands": [
+                    {
+                      "op": "jump",
+                      "script": "q130.field.entry_holes_site.perform.resume"
+                    }
+                  ]
+                },
+                {
+                  "equals": "q130.field.crown_holes_site.perform.resume",
+                  "commands": [
+                    {
+                      "op": "jump",
+                      "script": "q130.field.crown_holes_site.perform.resume"
+                    }
+                  ]
+                }
+              ],
+              "default": [
+                {
+                  "op": "if",
+                  "condition": {
+                    "op": "eq",
+                    "left": {
+                      "ref": "quests.q130.stage"
+                    },
+                    "right": "completed"
+                  },
+                  "then": [
+                    {
+                      "op": "switch",
+                      "value": {
+                        "ref": "quests.q130.outcome"
+                      },
+                      "cases": [
+                        {
+                          "equals": "holes",
+                          "commands": [
+                            {
+                              "op": "narrate",
+                              "text": "穴を塞いで住居を守った。群れは外に残り、テオは次の点検当番を頼んだ。"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "seal",
+                          "commands": [
+                            {
+                              "op": "narrate",
+                              "text": "冠を封じると群れは散った。テオの武勇談は王の大きさでなく、見落としかけた三つ目の穴から始まった。"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "study",
+                          "commands": [
+                            {
+                              "op": "narrate",
+                              "text": "冠は研究者へ届いた。討伐数と冠の受渡しは別々に記録され、テオは運ぶ方にも仕事があると知った。"
+                            }
+                          ]
+                        }
+                      ],
+                      "default": []
+                    }
+                  ],
+                  "else": [
+                    {
+                      "op": "story.init",
+                      "quest": "q130"
+                    },
+                    {
+                      "op": "switch",
+                      "value": {
+                        "ref": "stories.q130.scene"
+                      },
+                      "cases": [
+                        {
+                          "equals": "entry_king_site",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q130.field.entry_king_site"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "entry_holes_site",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q130.field.entry_holes_site"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "entry",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q130.field.entry"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "crown_holes_site",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q130.field.crown_holes_site"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "crown",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q130.field.crown"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "entry_king_site_perform_escape_return",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q130.field.entry_king_site_perform_escape_return"
+                            }
+                          ]
+                        }
+                      ],
+                      "default": [
+                        {
+                          "op": "jump",
+                          "script": "q130.field.entry"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q130.field.entry_holes_site.perform.shortage": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q130",
+          "value": "q130.field.entry_holes_site.perform.resume"
+        },
+        {
+          "op": "say",
+          "text": "補修用の縄1個が足りない。この作業はまだ行っていない。必要な品と費用をそろえてから、ここで続けよう。"
+        }
+      ]
+    },
+    "q130.field.entry_holes_site.perform.resume": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q130",
+          "value": null
+        },
+        {
+          "op": "say",
+          "text": "補修用の縄1個を使う作業の続きだ。準備を確かめよう。"
+        },
+        {
+          "op": "jump",
+          "script": "q130.field.entry_holes_site"
+        }
+      ]
+    },
+    "q130.field.crown_holes_site.perform.shortage": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q130",
+          "value": "q130.field.crown_holes_site.perform.resume"
+        },
+        {
+          "op": "say",
+          "text": "補修用の縄1個が足りない。この作業はまだ行っていない。必要な品と費用をそろえてから、ここで続けよう。"
+        }
+      ]
+    },
+    "q130.field.crown_holes_site.perform.resume": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q130",
+          "value": null
+        },
+        {
+          "op": "say",
+          "text": "補修用の縄1個を使う作業の続きだ。準備を確かめよう。"
+        },
+        {
+          "op": "jump",
+          "script": "q130.field.crown_holes_site"
+        }
+      ]
+    }
+  },
+  "story": {
+    "version": 1,
+    "modelVersion": "1.1",
+    "places": {
+      "entry": "坑道の分岐",
+      "crown": "苔冠の間",
+      "holes": "巣穴の出口",
+      "transit": "移動中（現在地はワールド状態）"
+    },
+    "connections": [
+      [
+        "transit",
+        "entry"
+      ],
+      [
+        "transit",
+        "crown"
+      ],
+      [
+        "transit",
+        "holes"
+      ]
+    ],
+    "registry": {
+      "partyAt": {
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "crown",
+          "holes",
+          "transit"
+        ],
+        "meaning": "party の所在または保持者"
+      },
+      "guide0At": {
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "crown",
+          "holes",
+          "transit"
+        ],
+        "meaning": "guide0 の所在または保持者"
+      },
+      "resolution": {
+        "type": "enum",
+        "initial": "open",
+        "values": [
+          "open",
+          "holes",
+          "seal",
+          "study"
+        ],
+        "meaning": "現場で確定した結末"
+      }
+    },
+    "entities": {
+      "party": {
+        "holder": "partyAt",
+        "kind": "group"
+      },
+      "guide0": {
+        "holder": "guide0At",
+        "kind": "person",
+        "character": "e2_q130_guide0"
+      }
+    },
+    "propositions": {},
+    "initialKnowledge": {},
+    "invariants": [],
+    "scenes": {
+      "entry_king_site": {
+        "title": "苔冠の間",
+        "place": "crown",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q130.values.guide0At"
+              },
+              "right": "crown"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "entry_holes_site": {
+        "title": "巣穴の出口",
+        "place": "holes",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q130.values.guide0At"
+              },
+              "right": "holes"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "entry": {
+        "title": "坑道の分岐",
+        "place": "entry",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q130.values.guide0At"
+              },
+              "right": "entry"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "crown_holes_site": {
+        "title": "巣穴の出口",
+        "place": "holes",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q130.values.guide0At"
+              },
+              "right": "holes"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "crown": {
+        "title": "苔冠の間",
+        "place": "crown",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q130.values.guide0At"
+              },
+              "right": "crown"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "entry_king_site_perform_escape_return": {
+        "title": "苔冠の間",
+        "place": "crown",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q130.values.guide0At"
+              },
+              "right": "crown"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      }
+    },
+    "actions": {
+      "entry_king_site_perform": {
+        "from": [
+          "entry_king_site"
+        ],
+        "to": "crown",
+        "requires": true,
+        "effects": [],
+        "once": false,
+        "escapeAction": "entry_king_site_perform_escape"
+      },
+      "entry_king_site_back": {
+        "from": [
+          "entry_king_site"
+        ],
+        "to": "entry",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "entry"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "entry",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "entry_holes_site_perform": {
+        "from": [
+          "entry_holes_site"
+        ],
+        "ending": "holes",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "holes"
+          }
+        ],
+        "cost": {
+          "rope": 1
+        },
+        "once": false
+      },
+      "entry_holes_site_back": {
+        "from": [
+          "entry_holes_site"
+        ],
+        "to": "entry",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "entry"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "entry",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "entry_king": {
+        "from": [
+          "entry"
+        ],
+        "to": "entry_king_site",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "crown"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "crown",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "entry_holes": {
+        "from": [
+          "entry"
+        ],
+        "to": "entry_holes_site",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "holes"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "holes",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "crown_holes_site_perform": {
+        "from": [
+          "crown_holes_site"
+        ],
+        "ending": "holes",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "holes"
+          }
+        ],
+        "cost": {
+          "rope": 1
+        },
+        "once": false
+      },
+      "crown_holes_site_back": {
+        "from": [
+          "crown_holes_site"
+        ],
+        "to": "crown",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "crown"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "crown",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "crown_seal": {
+        "from": [
+          "crown"
+        ],
+        "ending": "seal",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "seal"
+          }
+        ],
+        "once": false
+      },
+      "crown_study": {
+        "from": [
+          "crown"
+        ],
+        "ending": "study",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "study"
+          }
+        ],
+        "once": false,
+        "escapeAction": "crown_study_escape"
+      },
+      "crown_holes": {
+        "from": [
+          "crown"
+        ],
+        "to": "crown_holes_site",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "holes"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "holes",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "entry_king_site_perform_escape_return_return": {
+        "from": [
+          "entry_king_site_perform_escape_return"
+        ],
+        "to": "entry",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "entry"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "entry",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "entry_king_site_perform_escape": {
+        "from": [
+          "entry_king_site"
+        ],
+        "to": "entry_king_site_perform_escape_return",
+        "requires": true,
+        "once": false,
+        "effects": []
+      },
+      "crown_study_escape": {
+        "from": [
+          "crown"
+        ],
+        "to": "crown",
+        "requires": true,
+        "once": false,
+        "effects": []
+      }
+    },
+    "endings": {
+      "holes": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q130.values.resolution"
+        },
+        "right": "holes"
+      },
+      "seal": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q130.values.resolution"
+        },
+        "right": "seal"
+      },
+      "study": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q130.values.resolution"
+        },
+        "right": "study"
+      }
+    },
+    "worldPlaces": {
+      "entry": {
+        "kind": "town",
+        "location": "e2_q130_entry"
+      },
+      "crown": {
+        "kind": "town",
+        "location": "e2_q130_crown"
+      },
+      "holes": {
+        "kind": "town",
+        "location": "e2_q130_holes"
+      }
+    },
+    "revision": 1
+  }
+}

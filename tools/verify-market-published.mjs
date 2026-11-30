@@ -7,15 +7,17 @@ import {createQuestTrial,questTrialReport} from '../src/application/quest-playte
 import {drain,fight} from '../tests/helpers.mjs';
 
 const suite=process.argv[2]??'market';
-const suites={'--q114':()=>import('../tests/q114-world-helpers.mjs'),'--q113':()=>import('../tests/q113-world-helpers.mjs'),'--q112':()=>import('../tests/q112-world-helpers.mjs'),'--q111':()=>import('../tests/q111-world-helpers.mjs'),'--canal':()=>import('../tests/canal-world-helpers.mjs'),market:()=>import('../tests/market-world-helpers.mjs'),'--deep-abyss':()=>import('../tests/deep-abyss-helpers.mjs'),'--q091':()=>import('../tests/q091-helpers.mjs'),'--q092':()=>import('../tests/q092-helpers.mjs'),'--q093':()=>import('../tests/q093-helpers.mjs'),'--q094':()=>import('../tests/q094-helpers.mjs'),'--q095':()=>import('../tests/q095-helpers.mjs')};
+const suites={'--field':()=>import('../tests/field-route-helpers.mjs'),'--q114':()=>import('../tests/q114-world-helpers.mjs'),'--q113':()=>import('../tests/q113-world-helpers.mjs'),'--q112':()=>import('../tests/q112-world-helpers.mjs'),'--q111':()=>import('../tests/q111-world-helpers.mjs'),'--canal':()=>import('../tests/canal-world-helpers.mjs'),market:()=>import('../tests/market-world-helpers.mjs'),'--deep-abyss':()=>import('../tests/deep-abyss-helpers.mjs'),'--q091':()=>import('../tests/q091-helpers.mjs'),'--q092':()=>import('../tests/q092-helpers.mjs'),'--q093':()=>import('../tests/q093-helpers.mjs'),'--q094':()=>import('../tests/q094-helpers.mjs'),'--q095':()=>import('../tests/q095-helpers.mjs')};
 assert.ok(Object.hasOwn(suites,suite),'Unknown published trial suite');
 const {data,catalog,routes,arrive,expectedValues,setupRoute,settleBattle=fight}=await suites[suite]();
-const level=['--q111','--q112','--q113','--q114'].includes(suite)?2:suite==='--canal'?1:suite==='market'?6:10;
-const checkEachChoice=['--deep-abyss','--canal','--q111','--q112','--q113','--q114'].includes(suite);
+const level=suite==='--field'?catalog.quests.e2[process.argv[3].split(',')[0]].level.standard:['--q111','--q112','--q113','--q114'].includes(suite)?2:suite==='--canal'?1:suite==='market'?6:10;
+const checkEachChoice=['--field','--deep-abyss','--canal','--q111','--q112','--q113','--q114'].includes(suite);
 const base=process.env.ADV_TRIAL_BASE_URL??'https://tomtomyoung.github.io/adv/',hash=b=>createHash('sha256').update(b).digest('hex');
 const filterQuest=process.argv[3];
-if(filterQuest)assert.ok(Object.hasOwn(routes,filterQuest),'Unknown quest in published trial suite');
-const quests=filterQuest?[filterQuest]:Object.keys(routes),files=['runtime.json','data/scenario-editions.json','data/scenario-editions/e2/geography.json',
+const quests=filterQuest?filterQuest.split(','):Object.keys(routes);
+assert.ok(quests.every(q=>Object.hasOwn(routes,q)),'Unknown quest in published trial suite');
+if(suite==='--field')assert.ok(quests.every(q=>catalog.quests.e2[q].level.standard===level));
+const files=['runtime.json','data/scenario-editions.json','data/scenario-editions/e2/geography.json',
   'data/scenario-editions/e2/companions.json','playtests/quest-parties.json',...quests.flatMap(q=>['data/quests/'+q+'.json','data/scenario-editions/e2/'+q+'.json'])];
 async function verifyFile(path){
   const expected=hash(await readFile(path)),until=Date.now()+8*60_000;
@@ -202,6 +204,11 @@ if(suite==='--q095'){
     console.log('PUBLIC_LEGACY_BATTLE_SAVE',q,'guard_10','contract');
   }
   if(suite==='--deep-abyss')await (await import('./verify-deep-abyss-saves.mjs')).verifyDeepAbyssSaves(page);
+  if(suite==='--field'){
+    const {previous,legacyCase}=await suites[suite]();
+    const {verifyPublishedSaves}=await import('./verify-published-saves.mjs');
+    await verifyPublishedSaves(page,{previous,catalog,level,cases:quests.map(legacyCase)});
+  }
   if(suite==='--q114'){
     const {previous}=await suites[suite]();
     const {verifyPublishedSaves}=await import('./verify-published-saves.mjs');

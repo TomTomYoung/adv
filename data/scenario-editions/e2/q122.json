@@ -1,0 +1,3883 @@
+{
+  "schemaVersion": 1,
+  "id": "q122",
+  "number": 122,
+  "title": "逃げた竜殺し",
+  "client": "竜狩りのレク",
+  "brief": "谷の飛竜へ向かう。帰る道の準備も手伝ってください。",
+  "region": 3,
+  "type": "scene_graph",
+  "recommendedLevel": 3,
+  "requires": null,
+  "unlockHint": "飛竜の谷の谷口の野営地へ向かう。",
+  "events": [
+    {
+      "id": "q122_scene",
+      "title": "逃げた竜殺し：竜狩りのレク",
+      "points": [
+        {
+          "map": "region_3_f1",
+          "x": 3,
+          "y": 1,
+          "dungeon": "region_3"
+        }
+      ],
+      "kind": "decision",
+      "trigger": "interact",
+      "safe": true,
+      "script": "q122.visit",
+      "role": "decision",
+      "visibleWhen": {
+        "op": "and",
+        "args": [
+          {
+            "op": "or",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q122.stage"
+                },
+                "right": "active"
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q122.stage"
+                },
+                "right": "completed"
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "flags.legacyStoryRoutes.q122"
+            },
+            "right": true
+          }
+        ]
+      },
+      "dungeon": "region_3"
+    }
+  ],
+  "locations": [
+    {
+      "map": "region_3_f1",
+      "x": 3,
+      "y": 1,
+      "object": "q122_scene",
+      "role": "decision"
+    }
+  ],
+  "outcomes": {
+    "kill": {
+      "label": "谷の討伐",
+      "text": "槍兵は戦利品を持ち帰った。レクは武勇を遮らず、卓の端へ退路の地図を置いた。",
+      "gold": 81,
+      "xp": 63,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q122.values.resolution"
+        },
+        "right": "kill"
+      }
+    },
+    "guide": {
+      "label": "飛竜の移動",
+      "text": "谷は空いた。移転先を見張る仕事が残り、槍兵は地図の余白に次の当番を書いた。",
+      "gold": 81,
+      "xp": 63,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q122.values.resolution"
+        },
+        "right": "guide"
+      }
+    },
+    "cancel": {
+      "label": "作戦を降りる",
+      "text": "レクは別隊を募ると決めた。あなたが確かめたことと、まだ試していないことを分けて伝えた。",
+      "gold": 81,
+      "xp": 63,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q122.values.resolution"
+        },
+        "right": "cancel"
+      }
+    }
+  },
+  "model": {
+    "source": "authoring/editions/e2/field-routes/regions.mjs",
+    "sourceDraft": "https://app.notion.com/p/3d7c3c1966b38125aeffc8f5049e6960",
+    "revision": "scenario-edition-e2-q122-r1",
+    "world": {
+      "truth": "出発前、彼が逃走経路を三度確認するため、臆病さを疑わせる。巣では親竜が見えず、出口に突然帰ってくる。予告した退路が、そのまま反撃の位置へ変わる。退く判断が攻略の一部であることを、演説でなく空間で示す。",
+      "fixedPast": "竜殺しと呼ばれるレクが、谷の飛竜の巣へ同行者を募る。若い槍兵は名声を欲し、レクは討伐より、餌場を動かして谷から追い出すことを考えている。彼はかつて仲間を失い、勝つまで退けない作戦を信用していない。"
+    },
+    "agents": [
+      {
+        "id": "cast",
+        "name": "竜狩りのレク",
+        "beliefsAndGoals": "竜殺しと呼ばれるレクが、谷の飛竜の巣へ同行者を募る。若い槍兵は名声を欲し、レクは討伐より、餌場を動かして谷から追い出すことを考えている。彼はかつて仲間を失い、勝つまで退けない作戦を信用していない。"
+      },
+      {
+        "id": "party",
+        "name": "冒険者の隊",
+        "goal": "谷の飛竜へ向かう。帰る道の準備も手伝ってください。"
+      }
+    ],
+    "conflict": {
+      "design": "準備→巣への進入→討伐戦／誘導退避→帰還。誘導は退路と餌場が必要だ。戦闘から逃げても用意した餌場へ接続できる。準備なしの逃走は安全な麓へ戻り、次の出撃を組み直す。"
+    },
+    "narrative": {
+      "viewpoint": "冒険者の観察と当事者の発言",
+      "units": [
+        {
+          "id": "entry_route_done",
+          "script": "q122.field.entry_route_done",
+          "assertion": {
+            "title": "退路の曲がり角",
+            "place": "route",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q122.values.guide0At"
+                  },
+                  "right": "route"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "entry_route_site",
+          "script": "q122.field.entry_route_site",
+          "assertion": {
+            "title": "退路の曲がり角",
+            "place": "route",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q122.values.guide0At"
+                  },
+                  "right": "route"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "entry_lure_done",
+          "script": "q122.field.entry_lure_done",
+          "assertion": {
+            "title": "谷外の餌場",
+            "place": "lure",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q122.values.guide0At"
+                  },
+                  "right": "lure"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "entry_lure_site",
+          "script": "q122.field.entry_lure_site",
+          "assertion": {
+            "title": "谷外の餌場",
+            "place": "lure",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q122.values.guide0At"
+                  },
+                  "right": "lure"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "entry",
+          "script": "q122.field.entry",
+          "assertion": {
+            "title": "谷口の野営地",
+            "place": "entry",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q122.values.guide0At"
+                  },
+                  "right": "entry"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "entryResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q122.values.entryResidentAt"
+                  },
+                  "right": "entry"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "nest_guide_site",
+          "script": "q122.field.nest_guide_site",
+          "assertion": {
+            "title": "谷外の餌場",
+            "place": "lure",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q122.values.guide0At"
+                  },
+                  "right": "lure"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "nest",
+          "script": "q122.field.nest",
+          "assertion": {
+            "title": "親竜の巣",
+            "place": "nest",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q122.values.guide0At"
+                  },
+                  "right": "nest"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "escape_guide_site",
+          "script": "q122.field.escape_guide_site",
+          "assertion": {
+            "title": "谷外の餌場",
+            "place": "lure",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q122.values.guide0At"
+                  },
+                  "right": "lure"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "escape",
+          "script": "q122.field.escape",
+          "assertion": {
+            "title": "退路の岩陰",
+            "place": "escape",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q122.values.guide0At"
+                  },
+                  "right": "escape"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "nest_battle_escape_return",
+          "script": "q122.field.nest_battle_escape_return",
+          "assertion": {
+            "title": "親竜の巣",
+            "place": "nest",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q122.values.guide0At"
+                  },
+                  "right": "nest"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        }
+      ]
+    },
+    "audience": {
+      "initialHypothesis": "谷の飛竜へ向かう。帰る道の準備も手伝ってください。"
+    },
+    "reveal": {
+      "newInformation": "出発前、彼が逃走経路を三度確認するため、臆病さを疑わせる。巣では親竜が見えず、出口に突然帰ってくる。予告した退路が、そのまま反撃の位置へ変わる。退く判断が攻略の一部であることを、演説でなく空間で示す。",
+      "retroactiveTargets": [
+        "source.request",
+        "source.disclosure"
+      ],
+      "policy": "各経路で提示した本文だけを後続の選択の根拠とする"
+    },
+    "beats": [
+      {
+        "id": "entry_route_done",
+        "script": "q122.field.entry_route_done",
+        "assertion": {
+          "title": "退路の曲がり角",
+          "place": "route",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q122.values.guide0At"
+                },
+                "right": "route"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "entry_route_site",
+        "script": "q122.field.entry_route_site",
+        "assertion": {
+          "title": "退路の曲がり角",
+          "place": "route",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q122.values.guide0At"
+                },
+                "right": "route"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "entry_lure_done",
+        "script": "q122.field.entry_lure_done",
+        "assertion": {
+          "title": "谷外の餌場",
+          "place": "lure",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q122.values.guide0At"
+                },
+                "right": "lure"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "entry_lure_site",
+        "script": "q122.field.entry_lure_site",
+        "assertion": {
+          "title": "谷外の餌場",
+          "place": "lure",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q122.values.guide0At"
+                },
+                "right": "lure"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "entry",
+        "script": "q122.field.entry",
+        "assertion": {
+          "title": "谷口の野営地",
+          "place": "entry",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q122.values.guide0At"
+                },
+                "right": "entry"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "entryResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q122.values.entryResidentAt"
+                },
+                "right": "entry"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "nest_guide_site",
+        "script": "q122.field.nest_guide_site",
+        "assertion": {
+          "title": "谷外の餌場",
+          "place": "lure",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q122.values.guide0At"
+                },
+                "right": "lure"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "nest",
+        "script": "q122.field.nest",
+        "assertion": {
+          "title": "親竜の巣",
+          "place": "nest",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q122.values.guide0At"
+                },
+                "right": "nest"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "escape_guide_site",
+        "script": "q122.field.escape_guide_site",
+        "assertion": {
+          "title": "谷外の餌場",
+          "place": "lure",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q122.values.guide0At"
+                },
+                "right": "lure"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "escape",
+        "script": "q122.field.escape",
+        "assertion": {
+          "title": "退路の岩陰",
+          "place": "escape",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q122.values.guide0At"
+                },
+                "right": "escape"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "nest_battle_escape_return",
+        "script": "q122.field.nest_battle_escape_return",
+        "assertion": {
+          "title": "親竜の巣",
+          "place": "nest",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q122.values.guide0At"
+                },
+                "right": "nest"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      }
+    ],
+    "adaptation": {
+      "setting": "各地域の地下居住区・周辺集落への出張。場面内の移動は文章で表現",
+      "reward": "原稿の修理券・紹介等の報酬は、この版ではギルドの定額金・経験値へ換算。特殊な権利のUIや自動加入は提供しない",
+      "npc": "固有NPCは物語内の同行者。戦闘パーティーへ自動追加しない",
+      "limits": []
+    },
+    "stateRegistry": [
+      {
+        "path": "stories.q122.values.partyAt",
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "route",
+          "lure",
+          "nest",
+          "escape",
+          "transit"
+        ],
+        "meaning": "party の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q122.values.entryResidentAt",
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "route",
+          "lure",
+          "nest",
+          "escape",
+          "transit"
+        ],
+        "meaning": "entryResident の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q122.values.guide0At",
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "route",
+          "lure",
+          "nest",
+          "escape",
+          "transit"
+        ],
+        "meaning": "guide0 の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q122.values.route",
+        "type": "boolean",
+        "initial": false,
+        "meaning": "route",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q122.values.lure",
+        "type": "boolean",
+        "initial": false,
+        "meaning": "lure",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q122.values.resolution",
+        "type": "enum",
+        "initial": "open",
+        "values": [
+          "open",
+          "kill",
+          "guide",
+          "cancel"
+        ],
+        "meaning": "現場で確定した結末",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      }
+    ],
+    "graph": [
+      {
+        "id": "entry_route_done",
+        "text": "麓への道と、誘導先へ分かれる角を確かめた。",
+        "options": [
+          {
+            "id": "continue",
+            "text": "谷口の野営地へ",
+            "to": "entry",
+            "action": "entry_route_done_continue"
+          }
+        ]
+      },
+      {
+        "id": "entry_route_site",
+        "text": "尾根から谷口まで見渡せる。",
+        "options": [
+          {
+            "id": "perform",
+            "text": "退路を踏査する",
+            "to": "entry_route_done",
+            "action": "entry_route_site_perform",
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "not",
+                  "arg": {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q122.values.route"
+                    },
+                    "right": true
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "back",
+            "text": "谷口の野営地へ戻る",
+            "to": "entry",
+            "action": "entry_route_site_back"
+          }
+        ]
+      },
+      {
+        "id": "entry_lure_done",
+        "text": "巣から離れた窪地に餌を置ける。",
+        "options": [
+          {
+            "id": "continue",
+            "text": "谷口の野営地へ",
+            "to": "entry",
+            "action": "entry_lure_done_continue"
+          }
+        ]
+      },
+      {
+        "id": "entry_lure_site",
+        "text": "巣から離れた窪地に餌を置ける。",
+        "options": [
+          {
+            "id": "perform",
+            "text": "糧食一つを使い、谷外の餌場を準備する",
+            "to": "entry_lure_done",
+            "action": "entry_lure_site_perform",
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "not",
+                  "arg": {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q122.values.lure"
+                    },
+                    "right": true
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "back",
+            "text": "谷口の野営地へ戻る",
+            "to": "entry",
+            "action": "entry_lure_site_back"
+          }
+        ]
+      },
+      {
+        "id": "entry",
+        "text": "レクは退路を三度確認した。槍兵が焦れて槍を鳴らす。討伐だけでなく、餌場を移す作戦もあるという。",
+        "options": [
+          {
+            "id": "route",
+            "text": "退路の曲がり角へ",
+            "to": "entry_route_site",
+            "action": "entry_route",
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "not",
+                  "arg": {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q122.values.route"
+                    },
+                    "right": true
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "lure",
+            "text": "谷外の餌場へ",
+            "to": "entry_lure_site",
+            "action": "entry_lure",
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "not",
+                  "arg": {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q122.values.lure"
+                    },
+                    "right": true
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "nest",
+            "text": "巣へ進む",
+            "to": "nest",
+            "action": "entry_nest",
+            "when": true
+          }
+        ]
+      },
+      {
+        "id": "nest_guide_site",
+        "text": "巣から離れた窪地に餌を置ける。",
+        "options": [
+          {
+            "id": "perform",
+            "text": "確認した道と餌場へ誘導して退く",
+            "to": "@guide",
+            "action": "nest_guide_site_perform",
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q122.values.route"
+                  },
+                  "right": true
+                },
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q122.values.lure"
+                  },
+                  "right": true
+                }
+              ]
+            }
+          },
+          {
+            "id": "back",
+            "text": "親竜の巣へ戻る",
+            "to": "nest",
+            "action": "nest_guide_site_back"
+          }
+        ]
+      },
+      {
+        "id": "nest",
+        "text": "空だった巣の出口へ親竜が帰ってきた。レクは確認した角を指す。退くか、戦い抜くか。",
+        "options": [
+          {
+            "id": "battle",
+            "text": "討伐を試みる。逃走時は退路の準備に従う",
+            "to": "@kill",
+            "action": "nest_battle",
+            "combat": true,
+            "when": true
+          },
+          {
+            "id": "guide",
+            "text": "谷外の餌場へ",
+            "to": "nest_guide_site",
+            "action": "nest_guide",
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q122.values.route"
+                  },
+                  "right": true
+                },
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q122.values.lure"
+                  },
+                  "right": true
+                }
+              ]
+            }
+          },
+          {
+            "id": "withdraw",
+            "text": "麓へ退いて作戦を組み直す",
+            "to": "entry",
+            "action": "nest_withdraw",
+            "when": true
+          },
+          {
+            "id": "cancel",
+            "text": "今回の作戦から降りる",
+            "to": "@cancel",
+            "action": "nest_cancel",
+            "when": true
+          }
+        ]
+      },
+      {
+        "id": "escape_guide_site",
+        "text": "巣から離れた窪地に餌を置ける。",
+        "options": [
+          {
+            "id": "perform",
+            "text": "餌場まで誘導を続ける",
+            "to": "@guide",
+            "action": "escape_guide_site_perform",
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q122.values.route"
+                  },
+                  "right": true
+                },
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q122.values.lure"
+                  },
+                  "right": true
+                }
+              ]
+            }
+          },
+          {
+            "id": "back",
+            "text": "退路の岩陰へ戻る",
+            "to": "escape",
+            "action": "escape_guide_site_back"
+          }
+        ]
+      },
+      {
+        "id": "escape",
+        "text": "戦闘から離脱した。逃走の記録は消さない。餌場と退路の両方を用意した時だけ、誘導を続けられる。",
+        "options": [
+          {
+            "id": "guide",
+            "text": "谷外の餌場へ",
+            "to": "escape_guide_site",
+            "action": "escape_guide",
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q122.values.route"
+                  },
+                  "right": true
+                },
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q122.values.lure"
+                  },
+                  "right": true
+                }
+              ]
+            }
+          },
+          {
+            "id": "retry",
+            "text": "麓で再準備する",
+            "to": "entry",
+            "action": "escape_retry",
+            "when": true
+          },
+          {
+            "id": "cancel",
+            "text": "再挑戦を断る",
+            "to": "@cancel",
+            "action": "escape_cancel",
+            "when": true
+          }
+        ]
+      },
+      {
+        "id": "nest_battle_escape_return",
+        "text": "作戦を切り上げた。次の相談先は退路の岩陰だ。",
+        "options": [
+          {
+            "id": "return",
+            "text": "退路の岩陰へ",
+            "to": "escape",
+            "action": "nest_battle_escape_return_return"
+          }
+        ]
+      }
+    ],
+    "standard": {
+      "id": "game-scenario-model",
+      "version": "1.1",
+      "source": "https://app.notion.com/p/v1-1-3dac3c1966b38069ab3bf87729e453c4",
+      "adapter": "adv-story-state/1",
+      "scope": "quest-episode"
+    },
+    "edition": {
+      "id": "e2",
+      "revision": 1,
+      "inherits": "e1"
+    },
+    "entryScript": "q122.field.visit",
+    "preserveAcceptedRoute": true,
+    "currentStoryScriptPrefix": "q122.field.",
+    "interruptionEntries": [
+      "q122.visit",
+      "q122.field.visit"
+    ],
+    "interruptionRoutes": [
+      {
+        "from": "q122.scene.entry",
+        "action": "lure",
+        "option": "lure_supplies",
+        "shortage": "q122.scene.entry.lure.shortage",
+        "resume": "q122.scene.entry.lure.resume",
+        "cost": {
+          "ration": 1
+        }
+      },
+      {
+        "from": "q122.field.entry_lure_site",
+        "action": "perform",
+        "option": "perform_supplies",
+        "shortage": "q122.field.entry_lure_site.perform.shortage",
+        "resume": "q122.field.entry_lure_site.perform.resume",
+        "cost": {
+          "ration": 1
+        }
+      }
+    ]
+  },
+  "scripts": {
+    "q122.scene.entry": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q122.node",
+          "value": "entry"
+        },
+        {
+          "op": "say",
+          "text": "レクは退路を三度確認した。槍兵が焦れて槍を鳴らす。討伐だけでなく、餌場を移す作戦もあるという。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "route",
+              "text": "退路を踏査する",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "flags.quest.q122.route"
+                      },
+                      "right": true
+                    }
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "set",
+                  "target": "flags.quest.q122.route",
+                  "value": true
+                },
+                {
+                  "op": "say",
+                  "text": "麓への道と、誘導先へ分かれる角を確かめた。"
+                },
+                {
+                  "op": "jump",
+                  "script": "q122.scene.entry"
+                }
+              ]
+            },
+            {
+              "id": "lure",
+              "text": "糧食一つを使い、谷外の餌場を準備する",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "flags.quest.q122.lure"
+                      },
+                      "right": true
+                    }
+                  },
+                  {
+                    "op": "has_item",
+                    "item": "ration",
+                    "count": 1
+                  }
+                ]
+              },
+              "requirement": "野営糧食 1消費",
+              "commands": [
+                {
+                  "op": "item.take",
+                  "item": "ration",
+                  "count": 1
+                },
+                {
+                  "op": "set",
+                  "target": "flags.quest.q122.lure",
+                  "value": true
+                },
+                {
+                  "op": "jump",
+                  "script": "q122.scene.entry"
+                }
+              ]
+            },
+            {
+              "id": "nest",
+              "text": "巣へ進む",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q122.scene.nest"
+                }
+              ]
+            },
+            {
+              "id": "lure_supplies",
+              "text": "野営糧食1個を用意しに戻る",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "flags.quest.q122.lure"
+                      },
+                      "right": true
+                    }
+                  },
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "has_item",
+                      "item": "ration",
+                      "count": 1
+                    }
+                  }
+                ]
+              },
+              "visibleWhen": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "flags.quest.q122.lure"
+                      },
+                      "right": true
+                    }
+                  },
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "has_item",
+                      "item": "ration",
+                      "count": 1
+                    }
+                  }
+                ]
+              },
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q122.scene.entry.lure.shortage"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q122.scene.nest": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q122.node",
+          "value": "nest"
+        },
+        {
+          "op": "say",
+          "text": "空だった巣の出口へ親竜が帰ってきた。レクは確認した角を指す。退くか、戦い抜くか。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "battle",
+              "text": "討伐を試みる。逃走時は退路の準備に従う",
+              "requirement": "戦闘。勝利時に行為を確定",
+              "commands": [
+                {
+                  "op": "battle.start",
+                  "encounter": "story_122",
+                  "on_win": [
+                    {
+                      "op": "jump",
+                      "script": "q122.end.kill"
+                    }
+                  ],
+                  "on_escape": [
+                    {
+                      "op": "say",
+                      "text": "退路へ戻った。作戦は確定していない。"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q122.scene.escape"
+                    }
+                  ],
+                  "on_lose": [
+                    {
+                      "op": "say",
+                      "text": "地上の救助班が隊を回収した。依頼の場を訪ねれば相談を再開できる。"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "guide",
+              "text": "確認した道と餌場へ誘導して退く",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "flags.quest.q122.route"
+                    },
+                    "right": true
+                  },
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "flags.quest.q122.lure"
+                    },
+                    "right": true
+                  }
+                ]
+              },
+              "requirement": "先に関係者との確認が必要",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q122.end.guide"
+                }
+              ]
+            },
+            {
+              "id": "withdraw",
+              "text": "麓へ退いて作戦を組み直す",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q122.scene.entry"
+                }
+              ]
+            },
+            {
+              "id": "cancel",
+              "text": "今回の作戦から降りる",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q122.end.cancel"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q122.scene.escape": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q122.node",
+          "value": "escape"
+        },
+        {
+          "op": "say",
+          "text": "戦闘から離脱した。逃走の記録は消さない。餌場と退路の両方を用意した時だけ、誘導を続けられる。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "guide",
+              "text": "餌場まで誘導を続ける",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "flags.quest.q122.route"
+                    },
+                    "right": true
+                  },
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "flags.quest.q122.lure"
+                    },
+                    "right": true
+                  }
+                ]
+              },
+              "requirement": "先に関係者との確認が必要",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q122.end.guide"
+                }
+              ]
+            },
+            {
+              "id": "retry",
+              "text": "麓で再準備する",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q122.scene.entry"
+                }
+              ]
+            },
+            {
+              "id": "cancel",
+              "text": "再挑戦を断る",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q122.end.cancel"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q122.end.kill": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q122.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "槍兵は戦利品を持ち帰った。レクは武勇を遮らず、卓の端へ退路の地図を置いた。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q122",
+              "outcome": "kill"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q122.end.guide": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q122.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "谷は空いた。移転先を見張る仕事が残り、槍兵は地図の余白に次の当番を書いた。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q122",
+              "outcome": "guide"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q122.end.cancel": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q122.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "レクは別隊を募ると決めた。あなたが確かめたことと、まだ試していないことを分けて伝えた。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q122",
+              "outcome": "cancel"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q122.visit": {
+      "commands": [
+        {
+          "op": "switch",
+          "value": {
+            "ref": "flags.questResume.q122"
+          },
+          "cases": [
+            {
+              "equals": "q122.scene.entry.lure.resume",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q122.scene.entry.lure.resume"
+                }
+              ]
+            }
+          ],
+          "default": [
+            {
+              "op": "if",
+              "condition": {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q122.stage"
+                },
+                "right": "completed"
+              },
+              "then": [
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "quests.q122.outcome"
+                  },
+                  "cases": [
+                    {
+                      "equals": "kill",
+                      "commands": [
+                        {
+                          "op": "say",
+                          "text": "槍兵は戦利品を持ち帰った。レクは武勇を遮らず、卓の端へ退路の地図を置いた。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "guide",
+                      "commands": [
+                        {
+                          "op": "say",
+                          "text": "谷は空いた。移転先を見張る仕事が残り、槍兵は地図の余白に次の当番を書いた。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "cancel",
+                      "commands": [
+                        {
+                          "op": "say",
+                          "text": "レクは別隊を募ると決めた。あなたが確かめたことと、まだ試していないことを分けて伝えた。"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": []
+                }
+              ],
+              "else": [
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "flags.quest.q122.node"
+                  },
+                  "cases": [
+                    {
+                      "equals": "entry",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q122.scene.entry"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "nest",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q122.scene.nest"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "escape",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q122.scene.escape"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": [
+                    {
+                      "op": "jump",
+                      "script": "q122.scene.entry"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q122.scene.entry.lure.shortage": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q122",
+          "value": "q122.scene.entry.lure.resume"
+        },
+        {
+          "op": "say",
+          "text": "野営糧食1個が足りない。この作業はまだ行っていない。必要な品と費用をそろえてから、ここで続けよう。"
+        }
+      ]
+    },
+    "q122.scene.entry.lure.resume": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q122",
+          "value": null
+        },
+        {
+          "op": "say",
+          "text": "野営糧食1個を使う作業の続きだ。準備を確かめよう。"
+        },
+        {
+          "op": "jump",
+          "script": "q122.scene.entry"
+        }
+      ]
+    },
+    "q122.field.entry_route_done": {
+      "storyQuest": "q122",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q122",
+          "scene": "entry_route_done"
+        },
+        {
+          "op": "narrate",
+          "text": "麓への道と、誘導先へ分かれる角を確かめた。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "continue",
+              "text": "谷口の野営地へ",
+              "storyAction": {
+                "quest": "q122",
+                "action": "entry_route_done_continue"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q122",
+                  "action": "entry_route_done_continue"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q122.field.entry_route_site": {
+      "storyQuest": "q122",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q122",
+          "scene": "entry_route_site"
+        },
+        {
+          "op": "narrate",
+          "text": "尾根から谷口まで見渡せる。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "perform",
+              "text": "退路を踏査する",
+              "storyAction": {
+                "quest": "q122",
+                "action": "entry_route_site_perform"
+              },
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "stories.q122.values.route"
+                      },
+                      "right": true
+                    }
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q122",
+                  "action": "entry_route_site_perform"
+                },
+                {
+                  "op": "jump",
+                  "script": "q122.field.entry_route_done"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "谷口の野営地へ戻る",
+              "storyAction": {
+                "quest": "q122",
+                "action": "entry_route_site_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q122",
+                  "action": "entry_route_site_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q122.field.entry_lure_done": {
+      "storyQuest": "q122",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q122",
+          "scene": "entry_lure_done"
+        },
+        {
+          "op": "narrate",
+          "text": "巣から離れた窪地に餌を置ける。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "continue",
+              "text": "谷口の野営地へ",
+              "storyAction": {
+                "quest": "q122",
+                "action": "entry_lure_done_continue"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q122",
+                  "action": "entry_lure_done_continue"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q122.field.entry_lure_site": {
+      "storyQuest": "q122",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q122",
+          "scene": "entry_lure_site"
+        },
+        {
+          "op": "narrate",
+          "text": "巣から離れた窪地に餌を置ける。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "perform",
+              "text": "糧食一つを使い、谷外の餌場を準備する",
+              "storyAction": {
+                "quest": "q122",
+                "action": "entry_lure_site_perform"
+              },
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "stories.q122.values.lure"
+                      },
+                      "right": true
+                    }
+                  }
+                ]
+              },
+              "requirement": "野営糧食1個を使う。",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q122",
+                  "action": "entry_lure_site_perform"
+                },
+                {
+                  "op": "jump",
+                  "script": "q122.field.entry_lure_done"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "谷口の野営地へ戻る",
+              "storyAction": {
+                "quest": "q122",
+                "action": "entry_lure_site_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q122",
+                  "action": "entry_lure_site_back"
+                }
+              ]
+            },
+            {
+              "id": "perform_supplies",
+              "text": "野営糧食1個を用意しに戻る",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "stories.q122.values.lure"
+                      },
+                      "right": true
+                    }
+                  },
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "has_item",
+                      "item": "ration",
+                      "count": 1
+                    }
+                  }
+                ]
+              },
+              "visibleWhen": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "stories.q122.values.lure"
+                      },
+                      "right": true
+                    }
+                  },
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "has_item",
+                      "item": "ration",
+                      "count": 1
+                    }
+                  }
+                ]
+              },
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q122.field.entry_lure_site.perform.shortage"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q122.field.entry": {
+      "storyQuest": "q122",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q122",
+          "scene": "entry"
+        },
+        {
+          "op": "narrate",
+          "text": "レクは退路を三度確認した。槍兵が焦れて槍を鳴らす。討伐だけでなく、餌場を移す作戦もあるという。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "route",
+              "text": "退路の曲がり角へ",
+              "storyAction": {
+                "quest": "q122",
+                "action": "entry_route"
+              },
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "stories.q122.values.route"
+                      },
+                      "right": true
+                    }
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q122",
+                  "action": "entry_route"
+                }
+              ]
+            },
+            {
+              "id": "lure",
+              "text": "谷外の餌場へ",
+              "storyAction": {
+                "quest": "q122",
+                "action": "entry_lure"
+              },
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "stories.q122.values.lure"
+                      },
+                      "right": true
+                    }
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q122",
+                  "action": "entry_lure"
+                }
+              ]
+            },
+            {
+              "id": "nest",
+              "text": "巣へ進む",
+              "storyAction": {
+                "quest": "q122",
+                "action": "entry_nest"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q122",
+                  "action": "entry_nest"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q122.field.nest_guide_site": {
+      "storyQuest": "q122",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q122",
+          "scene": "nest_guide_site"
+        },
+        {
+          "op": "narrate",
+          "text": "巣から離れた窪地に餌を置ける。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "perform",
+              "text": "確認した道と餌場へ誘導して退く",
+              "storyAction": {
+                "quest": "q122",
+                "action": "nest_guide_site_perform"
+              },
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q122.values.route"
+                    },
+                    "right": true
+                  },
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q122.values.lure"
+                    },
+                    "right": true
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q122",
+                  "action": "nest_guide_site_perform"
+                },
+                {
+                  "op": "jump",
+                  "script": "q122.field.end.guide"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "親竜の巣へ戻る",
+              "storyAction": {
+                "quest": "q122",
+                "action": "nest_guide_site_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q122",
+                  "action": "nest_guide_site_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q122.field.nest": {
+      "storyQuest": "q122",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q122",
+          "scene": "nest"
+        },
+        {
+          "op": "narrate",
+          "text": "空だった巣の出口へ親竜が帰ってきた。レクは確認した角を指す。退くか、戦い抜くか。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "battle",
+              "text": "討伐を試みる。逃走時は退路の準備に従う",
+              "storyAction": {
+                "quest": "q122",
+                "action": "nest_battle"
+              },
+              "condition": true,
+              "requirement": "戦闘に勝つと次の場面へ進む。",
+              "commands": [
+                {
+                  "op": "battle.start",
+                  "encounter": "story_122",
+                  "on_win": [
+                    {
+                      "op": "story.action",
+                      "quest": "q122",
+                      "action": "nest_battle"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q122.field.end.kill"
+                    }
+                  ],
+                  "on_escape": [
+                    {
+                      "op": "story.action",
+                      "quest": "q122",
+                      "action": "nest_battle_escape"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q122.field.nest_battle_escape_return"
+                    }
+                  ],
+                  "on_lose": []
+                }
+              ]
+            },
+            {
+              "id": "guide",
+              "text": "谷外の餌場へ",
+              "storyAction": {
+                "quest": "q122",
+                "action": "nest_guide"
+              },
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q122.values.route"
+                    },
+                    "right": true
+                  },
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q122.values.lure"
+                    },
+                    "right": true
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q122",
+                  "action": "nest_guide"
+                }
+              ]
+            },
+            {
+              "id": "withdraw",
+              "text": "麓へ退いて作戦を組み直す",
+              "storyAction": {
+                "quest": "q122",
+                "action": "nest_withdraw"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q122",
+                  "action": "nest_withdraw"
+                }
+              ]
+            },
+            {
+              "id": "cancel",
+              "text": "今回の作戦から降りる",
+              "storyAction": {
+                "quest": "q122",
+                "action": "nest_cancel"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q122",
+                  "action": "nest_cancel"
+                },
+                {
+                  "op": "jump",
+                  "script": "q122.field.end.cancel"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q122.field.escape_guide_site": {
+      "storyQuest": "q122",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q122",
+          "scene": "escape_guide_site"
+        },
+        {
+          "op": "narrate",
+          "text": "巣から離れた窪地に餌を置ける。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "perform",
+              "text": "餌場まで誘導を続ける",
+              "storyAction": {
+                "quest": "q122",
+                "action": "escape_guide_site_perform"
+              },
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q122.values.route"
+                    },
+                    "right": true
+                  },
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q122.values.lure"
+                    },
+                    "right": true
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q122",
+                  "action": "escape_guide_site_perform"
+                },
+                {
+                  "op": "jump",
+                  "script": "q122.field.end.guide"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "退路の岩陰へ戻る",
+              "storyAction": {
+                "quest": "q122",
+                "action": "escape_guide_site_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q122",
+                  "action": "escape_guide_site_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q122.field.escape": {
+      "storyQuest": "q122",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q122",
+          "scene": "escape"
+        },
+        {
+          "op": "narrate",
+          "text": "戦闘から離脱した。逃走の記録は消さない。餌場と退路の両方を用意した時だけ、誘導を続けられる。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "guide",
+              "text": "谷外の餌場へ",
+              "storyAction": {
+                "quest": "q122",
+                "action": "escape_guide"
+              },
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q122.values.route"
+                    },
+                    "right": true
+                  },
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q122.values.lure"
+                    },
+                    "right": true
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q122",
+                  "action": "escape_guide"
+                }
+              ]
+            },
+            {
+              "id": "retry",
+              "text": "麓で再準備する",
+              "storyAction": {
+                "quest": "q122",
+                "action": "escape_retry"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q122",
+                  "action": "escape_retry"
+                }
+              ]
+            },
+            {
+              "id": "cancel",
+              "text": "再挑戦を断る",
+              "storyAction": {
+                "quest": "q122",
+                "action": "escape_cancel"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q122",
+                  "action": "escape_cancel"
+                },
+                {
+                  "op": "jump",
+                  "script": "q122.field.end.cancel"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q122.field.nest_battle_escape_return": {
+      "storyQuest": "q122",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q122",
+          "scene": "nest_battle_escape_return"
+        },
+        {
+          "op": "narrate",
+          "text": "作戦を切り上げた。次の相談先は退路の岩陰だ。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "return",
+              "text": "退路の岩陰へ",
+              "storyAction": {
+                "quest": "q122",
+                "action": "nest_battle_escape_return_return"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q122",
+                  "action": "nest_battle_escape_return_return"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q122.field.end.kill": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q122.end.kill"
+        }
+      ]
+    },
+    "q122.field.end.guide": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q122.end.guide"
+        }
+      ]
+    },
+    "q122.field.end.cancel": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q122.end.cancel"
+        }
+      ]
+    },
+    "q122.field.visit": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "flags.legacyStoryRoutes.q122"
+            },
+            "right": true
+          },
+          "then": [
+            {
+              "op": "jump",
+              "script": "q122.visit"
+            }
+          ],
+          "else": [
+            {
+              "op": "switch",
+              "value": {
+                "ref": "flags.questResume.q122"
+              },
+              "cases": [
+                {
+                  "equals": "q122.field.entry_lure_site.perform.resume",
+                  "commands": [
+                    {
+                      "op": "jump",
+                      "script": "q122.field.entry_lure_site.perform.resume"
+                    }
+                  ]
+                }
+              ],
+              "default": [
+                {
+                  "op": "if",
+                  "condition": {
+                    "op": "eq",
+                    "left": {
+                      "ref": "quests.q122.stage"
+                    },
+                    "right": "completed"
+                  },
+                  "then": [
+                    {
+                      "op": "switch",
+                      "value": {
+                        "ref": "quests.q122.outcome"
+                      },
+                      "cases": [
+                        {
+                          "equals": "kill",
+                          "commands": [
+                            {
+                              "op": "narrate",
+                              "text": "槍兵は戦利品を持ち帰った。レクは武勇を遮らず、卓の端へ退路の地図を置いた。"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "guide",
+                          "commands": [
+                            {
+                              "op": "narrate",
+                              "text": "谷は空いた。移転先を見張る仕事が残り、槍兵は地図の余白に次の当番を書いた。"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "cancel",
+                          "commands": [
+                            {
+                              "op": "narrate",
+                              "text": "レクは別隊を募ると決めた。あなたが確かめたことと、まだ試していないことを分けて伝えた。"
+                            }
+                          ]
+                        }
+                      ],
+                      "default": []
+                    }
+                  ],
+                  "else": [
+                    {
+                      "op": "story.init",
+                      "quest": "q122"
+                    },
+                    {
+                      "op": "switch",
+                      "value": {
+                        "ref": "stories.q122.scene"
+                      },
+                      "cases": [
+                        {
+                          "equals": "entry_route_done",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q122.field.entry_route_done"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "entry_route_site",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q122.field.entry_route_site"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "entry_lure_done",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q122.field.entry_lure_done"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "entry_lure_site",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q122.field.entry_lure_site"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "entry",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q122.field.entry"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "nest_guide_site",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q122.field.nest_guide_site"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "nest",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q122.field.nest"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "escape_guide_site",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q122.field.escape_guide_site"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "escape",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q122.field.escape"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "nest_battle_escape_return",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q122.field.nest_battle_escape_return"
+                            }
+                          ]
+                        }
+                      ],
+                      "default": [
+                        {
+                          "op": "jump",
+                          "script": "q122.field.entry"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q122.field.entry_lure_site.perform.shortage": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q122",
+          "value": "q122.field.entry_lure_site.perform.resume"
+        },
+        {
+          "op": "say",
+          "text": "野営糧食1個が足りない。この作業はまだ行っていない。必要な品と費用をそろえてから、ここで続けよう。"
+        }
+      ]
+    },
+    "q122.field.entry_lure_site.perform.resume": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q122",
+          "value": null
+        },
+        {
+          "op": "say",
+          "text": "野営糧食1個を使う作業の続きだ。準備を確かめよう。"
+        },
+        {
+          "op": "jump",
+          "script": "q122.field.entry_lure_site"
+        }
+      ]
+    }
+  },
+  "story": {
+    "version": 1,
+    "modelVersion": "1.1",
+    "places": {
+      "entry": "谷口の野営地",
+      "route": "退路の曲がり角",
+      "lure": "谷外の餌場",
+      "nest": "親竜の巣",
+      "escape": "退路の岩陰",
+      "transit": "移動中（現在地はワールド状態）"
+    },
+    "connections": [
+      [
+        "transit",
+        "entry"
+      ],
+      [
+        "transit",
+        "route"
+      ],
+      [
+        "transit",
+        "lure"
+      ],
+      [
+        "transit",
+        "nest"
+      ],
+      [
+        "transit",
+        "escape"
+      ]
+    ],
+    "registry": {
+      "partyAt": {
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "route",
+          "lure",
+          "nest",
+          "escape",
+          "transit"
+        ],
+        "meaning": "party の所在または保持者"
+      },
+      "entryResidentAt": {
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "route",
+          "lure",
+          "nest",
+          "escape",
+          "transit"
+        ],
+        "meaning": "entryResident の所在または保持者"
+      },
+      "guide0At": {
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "route",
+          "lure",
+          "nest",
+          "escape",
+          "transit"
+        ],
+        "meaning": "guide0 の所在または保持者"
+      },
+      "route": {
+        "type": "boolean",
+        "initial": false,
+        "meaning": "route"
+      },
+      "lure": {
+        "type": "boolean",
+        "initial": false,
+        "meaning": "lure"
+      },
+      "resolution": {
+        "type": "enum",
+        "initial": "open",
+        "values": [
+          "open",
+          "kill",
+          "guide",
+          "cancel"
+        ],
+        "meaning": "現場で確定した結末"
+      }
+    },
+    "entities": {
+      "party": {
+        "holder": "partyAt",
+        "kind": "group"
+      },
+      "entryResident": {
+        "holder": "entryResidentAt",
+        "kind": "person",
+        "character": "e2_q122_entryResident"
+      },
+      "guide0": {
+        "holder": "guide0At",
+        "kind": "person",
+        "character": "e2_q122_guide0"
+      }
+    },
+    "propositions": {},
+    "initialKnowledge": {},
+    "invariants": [],
+    "scenes": {
+      "entry_route_done": {
+        "title": "退路の曲がり角",
+        "place": "route",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q122.values.guide0At"
+              },
+              "right": "route"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "entry_route_site": {
+        "title": "退路の曲がり角",
+        "place": "route",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q122.values.guide0At"
+              },
+              "right": "route"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "entry_lure_done": {
+        "title": "谷外の餌場",
+        "place": "lure",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q122.values.guide0At"
+              },
+              "right": "lure"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "entry_lure_site": {
+        "title": "谷外の餌場",
+        "place": "lure",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q122.values.guide0At"
+              },
+              "right": "lure"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "entry": {
+        "title": "谷口の野営地",
+        "place": "entry",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q122.values.guide0At"
+              },
+              "right": "entry"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "entryResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q122.values.entryResidentAt"
+              },
+              "right": "entry"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      },
+      "nest_guide_site": {
+        "title": "谷外の餌場",
+        "place": "lure",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q122.values.guide0At"
+              },
+              "right": "lure"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "nest": {
+        "title": "親竜の巣",
+        "place": "nest",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q122.values.guide0At"
+              },
+              "right": "nest"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "escape_guide_site": {
+        "title": "谷外の餌場",
+        "place": "lure",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q122.values.guide0At"
+              },
+              "right": "lure"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "escape": {
+        "title": "退路の岩陰",
+        "place": "escape",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q122.values.guide0At"
+              },
+              "right": "escape"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "nest_battle_escape_return": {
+        "title": "親竜の巣",
+        "place": "nest",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q122.values.guide0At"
+              },
+              "right": "nest"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      }
+    },
+    "actions": {
+      "entry_route_done_continue": {
+        "from": [
+          "entry_route_done"
+        ],
+        "to": "entry",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "entry"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "entry",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "entry_route_site_perform": {
+        "from": [
+          "entry_route_site"
+        ],
+        "to": "entry_route_done",
+        "requires": {
+          "op": "and",
+          "args": [
+            {
+              "op": "not",
+              "arg": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q122.values.route"
+                },
+                "right": true
+              }
+            }
+          ]
+        },
+        "effects": [
+          {
+            "op": "set",
+            "key": "route",
+            "value": true
+          }
+        ],
+        "once": false
+      },
+      "entry_route_site_back": {
+        "from": [
+          "entry_route_site"
+        ],
+        "to": "entry",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "entry"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "entry",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "entry_lure_done_continue": {
+        "from": [
+          "entry_lure_done"
+        ],
+        "to": "entry",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "entry"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "entry",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "entry_lure_site_perform": {
+        "from": [
+          "entry_lure_site"
+        ],
+        "to": "entry_lure_done",
+        "requires": {
+          "op": "and",
+          "args": [
+            {
+              "op": "not",
+              "arg": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q122.values.lure"
+                },
+                "right": true
+              }
+            }
+          ]
+        },
+        "effects": [
+          {
+            "op": "set",
+            "key": "lure",
+            "value": true
+          }
+        ],
+        "cost": {
+          "ration": 1
+        },
+        "once": false
+      },
+      "entry_lure_site_back": {
+        "from": [
+          "entry_lure_site"
+        ],
+        "to": "entry",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "entry"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "entry",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "entry_route": {
+        "from": [
+          "entry"
+        ],
+        "to": "entry_route_site",
+        "requires": {
+          "op": "and",
+          "args": [
+            {
+              "op": "not",
+              "arg": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q122.values.route"
+                },
+                "right": true
+              }
+            }
+          ]
+        },
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "route"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "route",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "entry_lure": {
+        "from": [
+          "entry"
+        ],
+        "to": "entry_lure_site",
+        "requires": {
+          "op": "and",
+          "args": [
+            {
+              "op": "not",
+              "arg": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q122.values.lure"
+                },
+                "right": true
+              }
+            }
+          ]
+        },
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "lure"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "lure",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "entry_nest": {
+        "from": [
+          "entry"
+        ],
+        "to": "nest",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "nest"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "nest",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "nest_guide_site_perform": {
+        "from": [
+          "nest_guide_site"
+        ],
+        "ending": "guide",
+        "requires": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q122.values.route"
+              },
+              "right": true
+            },
+            {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q122.values.lure"
+              },
+              "right": true
+            }
+          ]
+        },
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "guide"
+          }
+        ],
+        "once": false
+      },
+      "nest_guide_site_back": {
+        "from": [
+          "nest_guide_site"
+        ],
+        "to": "nest",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "nest"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "nest",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "nest_battle": {
+        "from": [
+          "nest"
+        ],
+        "ending": "kill",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "kill"
+          }
+        ],
+        "once": false,
+        "escapeAction": "nest_battle_escape"
+      },
+      "nest_guide": {
+        "from": [
+          "nest"
+        ],
+        "to": "nest_guide_site",
+        "requires": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q122.values.route"
+              },
+              "right": true
+            },
+            {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q122.values.lure"
+              },
+              "right": true
+            }
+          ]
+        },
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "lure"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "lure",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "nest_withdraw": {
+        "from": [
+          "nest"
+        ],
+        "to": "entry",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "entry"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "entry",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "nest_cancel": {
+        "from": [
+          "nest"
+        ],
+        "ending": "cancel",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "cancel"
+          }
+        ],
+        "once": false
+      },
+      "escape_guide_site_perform": {
+        "from": [
+          "escape_guide_site"
+        ],
+        "ending": "guide",
+        "requires": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q122.values.route"
+              },
+              "right": true
+            },
+            {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q122.values.lure"
+              },
+              "right": true
+            }
+          ]
+        },
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "guide"
+          }
+        ],
+        "once": false
+      },
+      "escape_guide_site_back": {
+        "from": [
+          "escape_guide_site"
+        ],
+        "to": "escape",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "escape"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "escape",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "escape_guide": {
+        "from": [
+          "escape"
+        ],
+        "to": "escape_guide_site",
+        "requires": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q122.values.route"
+              },
+              "right": true
+            },
+            {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q122.values.lure"
+              },
+              "right": true
+            }
+          ]
+        },
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "lure"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "lure",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "escape_retry": {
+        "from": [
+          "escape"
+        ],
+        "to": "entry",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "entry"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "entry",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "escape_cancel": {
+        "from": [
+          "escape"
+        ],
+        "ending": "cancel",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "cancel"
+          }
+        ],
+        "once": false
+      },
+      "nest_battle_escape_return_return": {
+        "from": [
+          "nest_battle_escape_return"
+        ],
+        "to": "escape",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "escape"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "escape",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "nest_battle_escape": {
+        "from": [
+          "nest"
+        ],
+        "to": "nest_battle_escape_return",
+        "requires": true,
+        "once": false,
+        "effects": []
+      }
+    },
+    "endings": {
+      "kill": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q122.values.resolution"
+        },
+        "right": "kill"
+      },
+      "guide": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q122.values.resolution"
+        },
+        "right": "guide"
+      },
+      "cancel": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q122.values.resolution"
+        },
+        "right": "cancel"
+      }
+    },
+    "worldPlaces": {
+      "entry": {
+        "kind": "town",
+        "location": "e2_q122_entry"
+      },
+      "route": {
+        "kind": "town",
+        "location": "e2_q122_route"
+      },
+      "lure": {
+        "kind": "town",
+        "location": "e2_q122_lure"
+      },
+      "nest": {
+        "kind": "town",
+        "location": "e2_q122_nest"
+      },
+      "escape": {
+        "kind": "town",
+        "location": "e2_q122_escape"
+      }
+    },
+    "revision": 1
+  }
+}

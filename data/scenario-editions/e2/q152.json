@@ -1,0 +1,1984 @@
+{
+  "schemaVersion": 1,
+  "id": "q152",
+  "number": 152,
+  "title": "密書を読ませる仕事",
+  "client": "密偵カナ",
+  "brief": "目立つ封の密書を、敵の目を避けて運んでください。",
+  "region": 6,
+  "type": "scene_graph",
+  "recommendedLevel": 6,
+  "requires": null,
+  "unlockHint": "密書の配達路の密使の発着所へ向かう。",
+  "events": [
+    {
+      "id": "q152_scene",
+      "title": "密書を読ませる仕事：密偵カナ",
+      "points": [
+        {
+          "map": "region_6_f1",
+          "x": 4,
+          "y": 1,
+          "dungeon": "region_6"
+        }
+      ],
+      "kind": "decision",
+      "trigger": "interact",
+      "safe": true,
+      "script": "q152.visit",
+      "role": "decision",
+      "visibleWhen": {
+        "op": "and",
+        "args": [
+          {
+            "op": "or",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q152.stage"
+                },
+                "right": "active"
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q152.stage"
+                },
+                "right": "completed"
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "flags.legacyStoryRoutes.q152"
+            },
+            "right": true
+          }
+        ]
+      },
+      "dungeon": "region_6"
+    }
+  ],
+  "locations": [
+    {
+      "map": "region_6_f1",
+      "x": 4,
+      "y": 1,
+      "object": "q152_scene",
+      "role": "decision"
+    }
+  ],
+  "outcomes": {
+    "sealed": {
+      "label": "密封した配達",
+      "text": "密書は読まれず届いた。表面の命令は守ったが、包囲を解く別案が必要になった。",
+      "gold": 117,
+      "xp": 81,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q152.values.resolution"
+        },
+        "right": "sealed"
+      }
+    },
+    "decoy": {
+      "label": "承知した囮",
+      "text": "敵に偽計画が渡った。伝令は新しい封を押す前に、今度は何を守るのか尋ねた。",
+      "gold": 117,
+      "xp": 81,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q152.values.resolution"
+        },
+        "right": "decoy"
+      }
+    },
+    "betray": {
+      "label": "知らされなかった役",
+      "text": "密書は読まれた。救出の時間を稼いでも、伝令を無断で失敗役にした裏切りは関係に残った。",
+      "gold": 117,
+      "xp": 81,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q152.values.resolution"
+        },
+        "right": "betray"
+      }
+    },
+    "revise": {
+      "label": "計画の撤回",
+      "text": "救出計画は遅れた。誰が何を知るかを決め直し、伝令を勝手に囮へ戻さなかった。",
+      "gold": 117,
+      "xp": 81,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q152.values.resolution"
+        },
+        "right": "revise"
+      }
+    }
+  },
+  "model": {
+    "source": "authoring/editions/e2/field-routes/regions.mjs",
+    "sourceDraft": "https://app.notion.com/p/3d7c3c1966b381c5aa9ce9c5bfc093ee",
+    "revision": "scenario-edition-e2-q152-r1",
+    "world": {
+      "truth": "カナは安全な道を提案されるたび理由を変えて反対する。封の模様と別の捨て文書が一致し、漏洩が予定されていると分かる。伝令は囮になること自体より、知らされず失敗者にされることへ怒る。",
+      "fixedPast": "密偵カナは、敵の目を避けて密書を運べと頼む。しかし彼女は敵に読ませることを狙い、わざと目立つ封をしている。書かれた偽の移動計画で敵兵を空の谷へ引き、包囲された味方を逃がすためだ。同行の若い伝令は、秘密を守る仕事に誇りを持っている。"
+    },
+    "agents": [
+      {
+        "id": "cast",
+        "name": "密偵カナ",
+        "beliefsAndGoals": "密偵カナは、敵の目を避けて密書を運べと頼む。しかし彼女は敵に読ませることを狙い、わざと目立つ封をしている。書かれた偽の移動計画で敵兵を空の谷へ引き、包囲された味方を逃がすためだ。同行の若い伝令は、秘密を守る仕事に誇りを持っている。"
+      },
+      {
+        "id": "party",
+        "name": "冒険者の隊",
+        "goal": "目立つ封の密書を、敵の目を避けて運んでください。"
+      }
+    ],
+    "conflict": {
+      "design": "密書受領→尾行の確認→密封を守って届ける／計画を承知して奪わせる／別の偽情報を交渉。囮戦で逃げても、密書を残したかで結果が違う。本人の同意なく囮を続ける道は選べるが、その裏切りを関係へ残す。"
+    },
+    "narrative": {
+      "viewpoint": "冒険者の観察と当事者の発言",
+      "units": [
+        {
+          "id": "entry_deliver_site",
+          "script": "q152.field.entry_deliver_site",
+          "assertion": {
+            "title": "宛先の詰所",
+            "place": "delivery",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q152.values.guide0At"
+                  },
+                  "right": "delivery"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "deliveryResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q152.values.deliveryResidentAt"
+                  },
+                  "right": "delivery"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "entry",
+          "script": "q152.field.entry",
+          "assertion": {
+            "title": "密使の発着所",
+            "place": "entry",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q152.values.guide0At"
+                  },
+                  "right": "entry"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "plan",
+          "script": "q152.field.plan",
+          "assertion": {
+            "title": "差出人の控所",
+            "place": "plan",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q152.values.guide0At"
+                  },
+                  "right": "plan"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "planResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q152.values.planResidentAt"
+                  },
+                  "right": "plan"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "decoy",
+          "script": "q152.field.decoy",
+          "assertion": {
+            "title": "囮文書の受渡所",
+            "place": "decoy",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q152.values.guide0At"
+                  },
+                  "right": "decoy"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        }
+      ]
+    },
+    "audience": {
+      "initialHypothesis": "目立つ封の密書を、敵の目を避けて運んでください。"
+    },
+    "reveal": {
+      "newInformation": "カナは安全な道を提案されるたび理由を変えて反対する。封の模様と別の捨て文書が一致し、漏洩が予定されていると分かる。伝令は囮になること自体より、知らされず失敗者にされることへ怒る。",
+      "retroactiveTargets": [
+        "source.request",
+        "source.disclosure"
+      ],
+      "policy": "各経路で提示した本文だけを後続の選択の根拠とする"
+    },
+    "beats": [
+      {
+        "id": "entry_deliver_site",
+        "script": "q152.field.entry_deliver_site",
+        "assertion": {
+          "title": "宛先の詰所",
+          "place": "delivery",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q152.values.guide0At"
+                },
+                "right": "delivery"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "deliveryResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q152.values.deliveryResidentAt"
+                },
+                "right": "delivery"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "entry",
+        "script": "q152.field.entry",
+        "assertion": {
+          "title": "密使の発着所",
+          "place": "entry",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q152.values.guide0At"
+                },
+                "right": "entry"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "plan",
+        "script": "q152.field.plan",
+        "assertion": {
+          "title": "差出人の控所",
+          "place": "plan",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q152.values.guide0At"
+                },
+                "right": "plan"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "planResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q152.values.planResidentAt"
+                },
+                "right": "plan"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "decoy",
+        "script": "q152.field.decoy",
+        "assertion": {
+          "title": "囮文書の受渡所",
+          "place": "decoy",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q152.values.guide0At"
+                },
+                "right": "decoy"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      }
+    ],
+    "adaptation": {
+      "setting": "各地域の地下居住区・周辺集落への出張。場面内の移動は文章で表現",
+      "reward": "原稿の修理券・紹介等の報酬は、この版ではギルドの定額金・経験値へ換算。特殊な権利のUIや自動加入は提供しない",
+      "npc": "固有NPCは物語内の同行者。戦闘パーティーへ自動追加しない",
+      "limits": []
+    },
+    "stateRegistry": [
+      {
+        "path": "stories.q152.values.partyAt",
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "plan",
+          "decoy",
+          "delivery",
+          "transit"
+        ],
+        "meaning": "party の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q152.values.planResidentAt",
+        "type": "enum",
+        "initial": "plan",
+        "values": [
+          "entry",
+          "plan",
+          "decoy",
+          "delivery",
+          "transit"
+        ],
+        "meaning": "planResident の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q152.values.deliveryResidentAt",
+        "type": "enum",
+        "initial": "delivery",
+        "values": [
+          "entry",
+          "plan",
+          "decoy",
+          "delivery",
+          "transit"
+        ],
+        "meaning": "deliveryResident の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q152.values.guide0At",
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "plan",
+          "decoy",
+          "delivery",
+          "transit"
+        ],
+        "meaning": "guide0 の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q152.values.consent",
+        "type": "boolean",
+        "initial": false,
+        "meaning": "consent",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q152.values.resolution",
+        "type": "enum",
+        "initial": "open",
+        "values": [
+          "open",
+          "sealed",
+          "decoy",
+          "betray",
+          "revise"
+        ],
+        "meaning": "現場で確定した結末",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      }
+    ],
+    "graph": [
+      {
+        "id": "entry_deliver_site",
+        "text": "受領係が封の状態を確かめる。",
+        "options": [
+          {
+            "id": "perform",
+            "text": "密封を守り、そのまま届ける",
+            "to": "@sealed",
+            "action": "entry_deliver_site_perform",
+            "when": true
+          },
+          {
+            "id": "back",
+            "text": "密使の発着所へ戻る",
+            "to": "entry",
+            "action": "entry_deliver_site_back"
+          }
+        ]
+      },
+      {
+        "id": "entry",
+        "text": "カナは安全な道を勧めるたび反対する。同じ封の捨て文書には、兵を空の谷へ誘う偽の計画があった。",
+        "options": [
+          {
+            "id": "deliver",
+            "text": "宛先の詰所へ",
+            "to": "entry_deliver_site",
+            "action": "entry_deliver",
+            "when": true
+          },
+          {
+            "id": "ask",
+            "text": "漏洩を狙っているのか本人へ聞く",
+            "to": "plan",
+            "action": "entry_ask",
+            "when": true
+          }
+        ]
+      },
+      {
+        "id": "plan",
+        "text": "包囲された味方を逃がすため敵に読ませたいという。若い伝令は「囮より、知らずに失敗者にされるのが嫌だ」と怒った。",
+        "options": [
+          {
+            "id": "consent",
+            "text": "伝令へ計画と報告の扱いを説明して同意を得る",
+            "to": "decoy",
+            "action": "plan_consent",
+            "when": true
+          },
+          {
+            "id": "secret",
+            "text": "伝令に知らせず密書を奪わせる",
+            "to": "@betray",
+            "action": "plan_secret",
+            "when": true
+          },
+          {
+            "id": "revise",
+            "text": "漏洩役を含めた別計画へ交渉し直す",
+            "to": "@revise",
+            "action": "plan_revise",
+            "when": true
+          }
+        ]
+      },
+      {
+        "id": "decoy",
+        "text": "伝令は失敗報告にも本人の条件を添えることに同意した。囮の場で密書を残すか、守って退くかは明示して選べる。",
+        "options": [
+          {
+            "id": "leave",
+            "text": "密書を残して離脱する",
+            "to": "@decoy",
+            "action": "decoy_leave",
+            "when": true
+          },
+          {
+            "id": "fight",
+            "text": "密書を守って突破する。逃走でも封を保持する",
+            "to": "@sealed",
+            "action": "decoy_fight",
+            "combat": true,
+            "when": true
+          }
+        ]
+      }
+    ],
+    "standard": {
+      "id": "game-scenario-model",
+      "version": "1.1",
+      "source": "https://app.notion.com/p/v1-1-3dac3c1966b38069ab3bf87729e453c4",
+      "adapter": "adv-story-state/1",
+      "scope": "quest-episode"
+    },
+    "edition": {
+      "id": "e2",
+      "revision": 1,
+      "inherits": "e1"
+    },
+    "entryScript": "q152.field.visit",
+    "preserveAcceptedRoute": true,
+    "currentStoryScriptPrefix": "q152.field.",
+    "interruptionRoutes": [],
+    "interruptionEntries": []
+  },
+  "scripts": {
+    "q152.scene.entry": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q152.node",
+          "value": "entry"
+        },
+        {
+          "op": "say",
+          "text": "カナは安全な道を勧めるたび反対する。同じ封の捨て文書には、兵を空の谷へ誘う偽の計画があった。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "deliver",
+              "text": "密封を守り、そのまま届ける",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q152.end.sealed"
+                }
+              ]
+            },
+            {
+              "id": "ask",
+              "text": "漏洩を狙っているのか本人へ聞く",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q152.scene.plan"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q152.scene.plan": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q152.node",
+          "value": "plan"
+        },
+        {
+          "op": "say",
+          "text": "包囲された味方を逃がすため敵に読ませたいという。若い伝令は「囮より、知らずに失敗者にされるのが嫌だ」と怒った。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "consent",
+              "text": "伝令へ計画と報告の扱いを説明して同意を得る",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "set",
+                  "target": "flags.quest.q152.consent",
+                  "value": true
+                },
+                {
+                  "op": "jump",
+                  "script": "q152.scene.decoy"
+                }
+              ]
+            },
+            {
+              "id": "secret",
+              "text": "伝令に知らせず密書を奪わせる",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q152.end.betray"
+                }
+              ]
+            },
+            {
+              "id": "revise",
+              "text": "漏洩役を含めた別計画へ交渉し直す",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q152.end.revise"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q152.scene.decoy": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q152.node",
+          "value": "decoy"
+        },
+        {
+          "op": "say",
+          "text": "伝令は失敗報告にも本人の条件を添えることに同意した。囮の場で密書を残すか、守って退くかは明示して選べる。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "leave",
+              "text": "密書を残して離脱する",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q152.end.decoy"
+                }
+              ]
+            },
+            {
+              "id": "fight",
+              "text": "密書を守って突破する。逃走でも封を保持する",
+              "requirement": "戦闘。勝利時に行為を確定",
+              "commands": [
+                {
+                  "op": "battle.start",
+                  "encounter": "guard_6",
+                  "on_win": [
+                    {
+                      "op": "jump",
+                      "script": "q152.end.sealed"
+                    }
+                  ],
+                  "on_escape": [
+                    {
+                      "op": "say",
+                      "text": "退路へ戻った。作戦は確定していない。"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q152.end.sealed"
+                    }
+                  ],
+                  "on_lose": [
+                    {
+                      "op": "say",
+                      "text": "地上の救助班が隊を回収した。依頼の場を訪ねれば相談を再開できる。"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q152.end.sealed": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q152.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "密書は読まれず届いた。表面の命令は守ったが、包囲を解く別案が必要になった。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q152",
+              "outcome": "sealed"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q152.end.decoy": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q152.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "敵に偽計画が渡った。伝令は新しい封を押す前に、今度は何を守るのか尋ねた。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q152",
+              "outcome": "decoy"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q152.end.betray": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q152.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "密書は読まれた。救出の時間を稼いでも、伝令を無断で失敗役にした裏切りは関係に残った。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q152",
+              "outcome": "betray"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q152.end.revise": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q152.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "救出計画は遅れた。誰が何を知るかを決め直し、伝令を勝手に囮へ戻さなかった。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q152",
+              "outcome": "revise"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q152.visit": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q152.stage"
+            },
+            "right": "completed"
+          },
+          "then": [
+            {
+              "op": "switch",
+              "value": {
+                "ref": "quests.q152.outcome"
+              },
+              "cases": [
+                {
+                  "equals": "sealed",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "密書は読まれず届いた。表面の命令は守ったが、包囲を解く別案が必要になった。"
+                    }
+                  ]
+                },
+                {
+                  "equals": "decoy",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "敵に偽計画が渡った。伝令は新しい封を押す前に、今度は何を守るのか尋ねた。"
+                    }
+                  ]
+                },
+                {
+                  "equals": "betray",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "密書は読まれた。救出の時間を稼いでも、伝令を無断で失敗役にした裏切りは関係に残った。"
+                    }
+                  ]
+                },
+                {
+                  "equals": "revise",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "救出計画は遅れた。誰が何を知るかを決め直し、伝令を勝手に囮へ戻さなかった。"
+                    }
+                  ]
+                }
+              ],
+              "default": []
+            }
+          ],
+          "else": [
+            {
+              "op": "switch",
+              "value": {
+                "ref": "flags.quest.q152.node"
+              },
+              "cases": [
+                {
+                  "equals": "entry",
+                  "commands": [
+                    {
+                      "op": "jump",
+                      "script": "q152.scene.entry"
+                    }
+                  ]
+                },
+                {
+                  "equals": "plan",
+                  "commands": [
+                    {
+                      "op": "jump",
+                      "script": "q152.scene.plan"
+                    }
+                  ]
+                },
+                {
+                  "equals": "decoy",
+                  "commands": [
+                    {
+                      "op": "jump",
+                      "script": "q152.scene.decoy"
+                    }
+                  ]
+                }
+              ],
+              "default": [
+                {
+                  "op": "jump",
+                  "script": "q152.scene.entry"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q152.field.entry_deliver_site": {
+      "storyQuest": "q152",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q152",
+          "scene": "entry_deliver_site"
+        },
+        {
+          "op": "narrate",
+          "text": "受領係が封の状態を確かめる。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "perform",
+              "text": "密封を守り、そのまま届ける",
+              "storyAction": {
+                "quest": "q152",
+                "action": "entry_deliver_site_perform"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q152",
+                  "action": "entry_deliver_site_perform"
+                },
+                {
+                  "op": "jump",
+                  "script": "q152.field.end.sealed"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "密使の発着所へ戻る",
+              "storyAction": {
+                "quest": "q152",
+                "action": "entry_deliver_site_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q152",
+                  "action": "entry_deliver_site_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q152.field.entry": {
+      "storyQuest": "q152",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q152",
+          "scene": "entry"
+        },
+        {
+          "op": "narrate",
+          "text": "カナは安全な道を勧めるたび反対する。同じ封の捨て文書には、兵を空の谷へ誘う偽の計画があった。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "deliver",
+              "text": "宛先の詰所へ",
+              "storyAction": {
+                "quest": "q152",
+                "action": "entry_deliver"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q152",
+                  "action": "entry_deliver"
+                }
+              ]
+            },
+            {
+              "id": "ask",
+              "text": "漏洩を狙っているのか本人へ聞く",
+              "storyAction": {
+                "quest": "q152",
+                "action": "entry_ask"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q152",
+                  "action": "entry_ask"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q152.field.plan": {
+      "storyQuest": "q152",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q152",
+          "scene": "plan"
+        },
+        {
+          "op": "narrate",
+          "text": "包囲された味方を逃がすため敵に読ませたいという。若い伝令は「囮より、知らずに失敗者にされるのが嫌だ」と怒った。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "consent",
+              "text": "伝令へ計画と報告の扱いを説明して同意を得る",
+              "storyAction": {
+                "quest": "q152",
+                "action": "plan_consent"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q152",
+                  "action": "plan_consent"
+                }
+              ]
+            },
+            {
+              "id": "secret",
+              "text": "伝令に知らせず密書を奪わせる",
+              "storyAction": {
+                "quest": "q152",
+                "action": "plan_secret"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q152",
+                  "action": "plan_secret"
+                },
+                {
+                  "op": "jump",
+                  "script": "q152.field.end.betray"
+                }
+              ]
+            },
+            {
+              "id": "revise",
+              "text": "漏洩役を含めた別計画へ交渉し直す",
+              "storyAction": {
+                "quest": "q152",
+                "action": "plan_revise"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q152",
+                  "action": "plan_revise"
+                },
+                {
+                  "op": "jump",
+                  "script": "q152.field.end.revise"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q152.field.decoy": {
+      "storyQuest": "q152",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q152",
+          "scene": "decoy"
+        },
+        {
+          "op": "narrate",
+          "text": "伝令は失敗報告にも本人の条件を添えることに同意した。囮の場で密書を残すか、守って退くかは明示して選べる。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "leave",
+              "text": "密書を残して離脱する",
+              "storyAction": {
+                "quest": "q152",
+                "action": "decoy_leave"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q152",
+                  "action": "decoy_leave"
+                },
+                {
+                  "op": "jump",
+                  "script": "q152.field.end.decoy"
+                }
+              ]
+            },
+            {
+              "id": "fight",
+              "text": "密書を守って突破する。逃走でも封を保持する",
+              "storyAction": {
+                "quest": "q152",
+                "action": "decoy_fight"
+              },
+              "condition": true,
+              "requirement": "戦闘に勝つと次の場面へ進む。",
+              "commands": [
+                {
+                  "op": "battle.start",
+                  "encounter": "guard_6",
+                  "on_win": [
+                    {
+                      "op": "story.action",
+                      "quest": "q152",
+                      "action": "decoy_fight"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q152.field.end.sealed"
+                    }
+                  ],
+                  "on_escape": [
+                    {
+                      "op": "story.action",
+                      "quest": "q152",
+                      "action": "decoy_fight_escape"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q152.field.end.sealed"
+                    }
+                  ],
+                  "on_lose": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q152.field.end.sealed": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q152.end.sealed"
+        }
+      ]
+    },
+    "q152.field.end.decoy": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q152.end.decoy"
+        }
+      ]
+    },
+    "q152.field.end.betray": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q152.end.betray"
+        }
+      ]
+    },
+    "q152.field.end.revise": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q152.end.revise"
+        }
+      ]
+    },
+    "q152.field.visit": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "flags.legacyStoryRoutes.q152"
+            },
+            "right": true
+          },
+          "then": [
+            {
+              "op": "jump",
+              "script": "q152.visit"
+            }
+          ],
+          "else": [
+            {
+              "op": "if",
+              "condition": {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q152.stage"
+                },
+                "right": "completed"
+              },
+              "then": [
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "quests.q152.outcome"
+                  },
+                  "cases": [
+                    {
+                      "equals": "sealed",
+                      "commands": [
+                        {
+                          "op": "narrate",
+                          "text": "密書は読まれず届いた。表面の命令は守ったが、包囲を解く別案が必要になった。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "decoy",
+                      "commands": [
+                        {
+                          "op": "narrate",
+                          "text": "敵に偽計画が渡った。伝令は新しい封を押す前に、今度は何を守るのか尋ねた。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "betray",
+                      "commands": [
+                        {
+                          "op": "narrate",
+                          "text": "密書は読まれた。救出の時間を稼いでも、伝令を無断で失敗役にした裏切りは関係に残った。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "revise",
+                      "commands": [
+                        {
+                          "op": "narrate",
+                          "text": "救出計画は遅れた。誰が何を知るかを決め直し、伝令を勝手に囮へ戻さなかった。"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": []
+                }
+              ],
+              "else": [
+                {
+                  "op": "story.init",
+                  "quest": "q152"
+                },
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "stories.q152.scene"
+                  },
+                  "cases": [
+                    {
+                      "equals": "entry_deliver_site",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q152.field.entry_deliver_site"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "entry",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q152.field.entry"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "plan",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q152.field.plan"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "decoy",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q152.field.decoy"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": [
+                    {
+                      "op": "jump",
+                      "script": "q152.field.entry"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "story": {
+    "version": 1,
+    "modelVersion": "1.1",
+    "places": {
+      "entry": "密使の発着所",
+      "plan": "差出人の控所",
+      "decoy": "囮文書の受渡所",
+      "delivery": "宛先の詰所",
+      "transit": "移動中（現在地はワールド状態）"
+    },
+    "connections": [
+      [
+        "transit",
+        "entry"
+      ],
+      [
+        "transit",
+        "plan"
+      ],
+      [
+        "transit",
+        "decoy"
+      ],
+      [
+        "transit",
+        "delivery"
+      ]
+    ],
+    "registry": {
+      "partyAt": {
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "plan",
+          "decoy",
+          "delivery",
+          "transit"
+        ],
+        "meaning": "party の所在または保持者"
+      },
+      "planResidentAt": {
+        "type": "enum",
+        "initial": "plan",
+        "values": [
+          "entry",
+          "plan",
+          "decoy",
+          "delivery",
+          "transit"
+        ],
+        "meaning": "planResident の所在または保持者"
+      },
+      "deliveryResidentAt": {
+        "type": "enum",
+        "initial": "delivery",
+        "values": [
+          "entry",
+          "plan",
+          "decoy",
+          "delivery",
+          "transit"
+        ],
+        "meaning": "deliveryResident の所在または保持者"
+      },
+      "guide0At": {
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "plan",
+          "decoy",
+          "delivery",
+          "transit"
+        ],
+        "meaning": "guide0 の所在または保持者"
+      },
+      "consent": {
+        "type": "boolean",
+        "initial": false,
+        "meaning": "consent"
+      },
+      "resolution": {
+        "type": "enum",
+        "initial": "open",
+        "values": [
+          "open",
+          "sealed",
+          "decoy",
+          "betray",
+          "revise"
+        ],
+        "meaning": "現場で確定した結末"
+      }
+    },
+    "entities": {
+      "party": {
+        "holder": "partyAt",
+        "kind": "group"
+      },
+      "planResident": {
+        "holder": "planResidentAt",
+        "kind": "person",
+        "character": "e2_q152_planResident"
+      },
+      "deliveryResident": {
+        "holder": "deliveryResidentAt",
+        "kind": "person",
+        "character": "e2_q152_deliveryResident"
+      },
+      "guide0": {
+        "holder": "guide0At",
+        "kind": "person",
+        "character": "e2_q152_guide0"
+      }
+    },
+    "propositions": {},
+    "initialKnowledge": {},
+    "invariants": [],
+    "scenes": {
+      "entry_deliver_site": {
+        "title": "宛先の詰所",
+        "place": "delivery",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q152.values.guide0At"
+              },
+              "right": "delivery"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "deliveryResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q152.values.deliveryResidentAt"
+              },
+              "right": "delivery"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      },
+      "entry": {
+        "title": "密使の発着所",
+        "place": "entry",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q152.values.guide0At"
+              },
+              "right": "entry"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "plan": {
+        "title": "差出人の控所",
+        "place": "plan",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q152.values.guide0At"
+              },
+              "right": "plan"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "planResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q152.values.planResidentAt"
+              },
+              "right": "plan"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      },
+      "decoy": {
+        "title": "囮文書の受渡所",
+        "place": "decoy",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q152.values.guide0At"
+              },
+              "right": "decoy"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      }
+    },
+    "actions": {
+      "entry_deliver_site_perform": {
+        "from": [
+          "entry_deliver_site"
+        ],
+        "ending": "sealed",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "sealed"
+          }
+        ],
+        "once": false
+      },
+      "entry_deliver_site_back": {
+        "from": [
+          "entry_deliver_site"
+        ],
+        "to": "entry",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "entry"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "entry",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "entry_deliver": {
+        "from": [
+          "entry"
+        ],
+        "to": "entry_deliver_site",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "delivery"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "delivery",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "entry_ask": {
+        "from": [
+          "entry"
+        ],
+        "to": "plan",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "plan"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "plan",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "plan_consent": {
+        "from": [
+          "plan"
+        ],
+        "to": "decoy",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "decoy"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          },
+          {
+            "op": "set",
+            "key": "consent",
+            "value": true
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "decoy",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "plan_secret": {
+        "from": [
+          "plan"
+        ],
+        "ending": "betray",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "betray"
+          }
+        ],
+        "once": false
+      },
+      "plan_revise": {
+        "from": [
+          "plan"
+        ],
+        "ending": "revise",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "revise"
+          }
+        ],
+        "once": false
+      },
+      "decoy_leave": {
+        "from": [
+          "decoy"
+        ],
+        "ending": "decoy",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "decoy"
+          }
+        ],
+        "once": false
+      },
+      "decoy_fight": {
+        "from": [
+          "decoy"
+        ],
+        "ending": "sealed",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "sealed"
+          }
+        ],
+        "once": false,
+        "escapeAction": "decoy_fight_escape"
+      },
+      "decoy_fight_escape": {
+        "from": [
+          "decoy"
+        ],
+        "ending": "sealed",
+        "requires": true,
+        "once": false,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "sealed"
+          }
+        ]
+      }
+    },
+    "endings": {
+      "sealed": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q152.values.resolution"
+        },
+        "right": "sealed"
+      },
+      "decoy": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q152.values.resolution"
+        },
+        "right": "decoy"
+      },
+      "betray": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q152.values.resolution"
+        },
+        "right": "betray"
+      },
+      "revise": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q152.values.resolution"
+        },
+        "right": "revise"
+      }
+    },
+    "worldPlaces": {
+      "entry": {
+        "kind": "town",
+        "location": "e2_q152_entry"
+      },
+      "plan": {
+        "kind": "town",
+        "location": "e2_q152_plan"
+      },
+      "decoy": {
+        "kind": "town",
+        "location": "e2_q152_decoy"
+      },
+      "delivery": {
+        "kind": "town",
+        "location": "e2_q152_delivery"
+      }
+    },
+    "revision": 1
+  }
+}

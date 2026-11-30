@@ -1,3 +1,4 @@
+import {addFieldCast} from './build-field-routes.mjs';
 import ferryQuest from '../authoring/editions/e2/story-q114.mjs';
 import snowQuest from '../authoring/editions/e2/story-q113.mjs';
 import {rescueCharacters} from '../authoring/editions/e2/story-q112.mjs';
@@ -64,6 +65,7 @@ export async function companionBundle(){
  characters[shelteredCrew.id]=shelteredCrew;
  Object.assign(characters,innCharacters,taxCharacters,memorialCharacters);
  Object.assign(characters,saltBrideCharacters,threePicksCharacters,breathingVeinCharacters,returnCartCharacters,weepingPillarCharacters,silentBlastCharacters,twoGravesCharacters,whiteDebtCharacters,mineScaleCharacters,crownCharacters,seedBirdCharacters,greenSleepCharacters,motherRingCharacters,edibleMapCharacters,rainSongCharacters,orchardPromiseCharacters,pollenRansomCharacters,gardenersSeatCharacters,redHoneyCharacters,rootMorningCharacters,changeCounterCharacters,auctionCharacters,foodCharacters,dreamCharacters,shadowCharacters);
+ addFieldCast(characters);
  Object.assign(characters,wagonQuest.characters,rescueCharacters,snowQuest.characters,ferryQuest.characters);
  for(const {characters:cast} of canalQuests)Object.assign(characters,cast);
  for(const cast of [...deepAbyssCasts,theatreCharacters,stallCharacters,exchangeCharacters,feastCharacters,wakingCharacters]){

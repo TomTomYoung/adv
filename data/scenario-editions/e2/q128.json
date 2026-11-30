@@ -1,0 +1,2707 @@
+{
+  "schemaVersion": 1,
+  "id": "q128",
+  "number": 128,
+  "title": "鎧を食う蛾",
+  "client": "武器商ベル",
+  "brief": "武具庫の鉄喰い蛾を退治してください。",
+  "region": 3,
+  "type": "scene_graph",
+  "recommendedLevel": 3,
+  "requires": null,
+  "unlockHint": "鎧商の工房の鎧の展示室へ向かう。",
+  "events": [
+    {
+      "id": "q128_scene",
+      "title": "鎧を食う蛾：武器商ベル",
+      "points": [
+        {
+          "map": "region_3_f2",
+          "x": 5,
+          "y": 1,
+          "dungeon": "region_3"
+        }
+      ],
+      "kind": "decision",
+      "trigger": "interact",
+      "safe": true,
+      "script": "q128.visit",
+      "role": "decision",
+      "visibleWhen": {
+        "op": "and",
+        "args": [
+          {
+            "op": "or",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q128.stage"
+                },
+                "right": "active"
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q128.stage"
+                },
+                "right": "completed"
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "flags.legacyStoryRoutes.q128"
+            },
+            "right": true
+          }
+        ]
+      },
+      "dungeon": "region_3"
+    }
+  ],
+  "locations": [
+    {
+      "map": "region_3_f2",
+      "x": 5,
+      "y": 1,
+      "object": "q128_scene",
+      "role": "decision"
+    }
+  ],
+  "outcomes": {
+    "fight": {
+      "label": "武具庫の掃討",
+      "text": "蛾と巣の核を除いた。薬の原因までは解明されず、ベルは次の入荷を隔離して調べることになった。",
+      "gold": 81,
+      "xp": 63,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q128.values.resolution"
+        },
+        "right": "fight"
+      }
+    },
+    "replica": {
+      "label": "複製の餌鎧",
+      "text": "出費で祖伝の鎧と庫内品を守った。ベルは薬の回収を始め、下働きは謝る手を止めた。",
+      "gold": 81,
+      "xp": 63,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q128.values.resolution"
+        },
+        "right": "replica"
+      }
+    },
+    "heirloom": {
+      "label": "歯形の鎧",
+      "text": "巣の核を除いた。下働きが鎧の歯形を見て初めて笑い、当主もそれを咎めなかった。",
+      "gold": 81,
+      "xp": 63,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q128.values.resolution"
+        },
+        "right": "heirloom"
+      }
+    }
+  },
+  "model": {
+    "source": "authoring/editions/e2/field-routes/regions.mjs",
+    "sourceDraft": "https://app.notion.com/p/3d7c3c1966b38125aeffc8f5049e6960",
+    "revision": "scenario-edition-e2-q128-r1",
+    "world": {
+      "truth": "古い錆びた鍋だけが無傷で残っている。最初に手入れ不足の笑い話として見せ、蛾が磨いた金属ではなく薬の布へ集まる実演で意味を変える。ベルは自分が売った薬だと知り、返品より高価な退治道具を勧めてしまう。",
+      "fixedPast": "武具庫を襲う鉄喰い蛾の退治を、武器商ベルが求める。騎士家の当主は祖伝の鎧を守りたい。下働きの少女は、自分が磨きすぎて蛾を寄せたと思い込む。実際には、最近の防錆薬に含まれる魔鉱が誘引物だ。"
+    },
+    "agents": [
+      {
+        "id": "cast",
+        "name": "武器商ベル",
+        "beliefsAndGoals": "武具庫を襲う鉄喰い蛾の退治を、武器商ベルが求める。騎士家の当主は祖伝の鎧を守りたい。下働きの少女は、自分が磨きすぎて蛾を寄せたと思い込む。実際には、最近の防錆薬に含まれる魔鉱が誘引物だ。"
+      },
+      {
+        "id": "party",
+        "name": "冒険者の隊",
+        "goal": "武具庫の鉄喰い蛾を退治してください。"
+      }
+    ],
+    "conflict": {
+      "design": "武具庫→捕虫／薬の試験→餌鎧を選ぶ→巣の処理。複製鎧は費用、祖伝の鎧は当主の同意が必要だ。餌を使わない場合は難しい固定戦闘で核へ到達する。途中退却なら倉庫の隔離を維持し再挑戦できる。"
+    },
+    "narrative": {
+      "viewpoint": "冒険者の観察と当事者の発言",
+      "units": [
+        {
+          "id": "entry_fight_site",
+          "script": "q128.field.entry_fight_site",
+          "assertion": {
+            "title": "蛾の集まる倉",
+            "place": "swarm",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q128.values.guide0At"
+                  },
+                  "right": "swarm"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "entry",
+          "script": "q128.field.entry",
+          "assertion": {
+            "title": "鎧の展示室",
+            "place": "entry",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q128.values.guide0At"
+                  },
+                  "right": "entry"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "test_fight_site",
+          "script": "q128.field.test_fight_site",
+          "assertion": {
+            "title": "蛾の集まる倉",
+            "place": "swarm",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q128.values.guide0At"
+                  },
+                  "right": "swarm"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "test",
+          "script": "q128.field.test",
+          "assertion": {
+            "title": "磨き薬の作業台",
+            "place": "test",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q128.values.guide0At"
+                  },
+                  "right": "test"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "testResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q128.values.testResidentAt"
+                  },
+                  "right": "test"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "heirloom",
+          "script": "q128.field.heirloom",
+          "assertion": {
+            "title": "家宝の保管室",
+            "place": "heirloom",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q128.values.guide0At"
+                  },
+                  "right": "heirloom"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "heirloomResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q128.values.heirloomResidentAt"
+                  },
+                  "right": "heirloom"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "entry_fight_site_perform_escape_return",
+          "script": "q128.field.entry_fight_site_perform_escape_return",
+          "assertion": {
+            "title": "蛾の集まる倉",
+            "place": "swarm",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q128.values.guide0At"
+                  },
+                  "right": "swarm"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "test_fight_site_perform_escape_return",
+          "script": "q128.field.test_fight_site_perform_escape_return",
+          "assertion": {
+            "title": "蛾の集まる倉",
+            "place": "swarm",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q128.values.guide0At"
+                  },
+                  "right": "swarm"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        }
+      ]
+    },
+    "audience": {
+      "initialHypothesis": "武具庫の鉄喰い蛾を退治してください。"
+    },
+    "reveal": {
+      "newInformation": "古い錆びた鍋だけが無傷で残っている。最初に手入れ不足の笑い話として見せ、蛾が磨いた金属ではなく薬の布へ集まる実演で意味を変える。ベルは自分が売った薬だと知り、返品より高価な退治道具を勧めてしまう。",
+      "retroactiveTargets": [
+        "source.request",
+        "source.disclosure"
+      ],
+      "policy": "各経路で提示した本文だけを後続の選択の根拠とする"
+    },
+    "beats": [
+      {
+        "id": "entry_fight_site",
+        "script": "q128.field.entry_fight_site",
+        "assertion": {
+          "title": "蛾の集まる倉",
+          "place": "swarm",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q128.values.guide0At"
+                },
+                "right": "swarm"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "entry",
+        "script": "q128.field.entry",
+        "assertion": {
+          "title": "鎧の展示室",
+          "place": "entry",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q128.values.guide0At"
+                },
+                "right": "entry"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "test_fight_site",
+        "script": "q128.field.test_fight_site",
+        "assertion": {
+          "title": "蛾の集まる倉",
+          "place": "swarm",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q128.values.guide0At"
+                },
+                "right": "swarm"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "test",
+        "script": "q128.field.test",
+        "assertion": {
+          "title": "磨き薬の作業台",
+          "place": "test",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q128.values.guide0At"
+                },
+                "right": "test"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "testResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q128.values.testResidentAt"
+                },
+                "right": "test"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "heirloom",
+        "script": "q128.field.heirloom",
+        "assertion": {
+          "title": "家宝の保管室",
+          "place": "heirloom",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q128.values.guide0At"
+                },
+                "right": "heirloom"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "heirloomResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q128.values.heirloomResidentAt"
+                },
+                "right": "heirloom"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "entry_fight_site_perform_escape_return",
+        "script": "q128.field.entry_fight_site_perform_escape_return",
+        "assertion": {
+          "title": "蛾の集まる倉",
+          "place": "swarm",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q128.values.guide0At"
+                },
+                "right": "swarm"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "test_fight_site_perform_escape_return",
+        "script": "q128.field.test_fight_site_perform_escape_return",
+        "assertion": {
+          "title": "蛾の集まる倉",
+          "place": "swarm",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q128.values.guide0At"
+                },
+                "right": "swarm"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      }
+    ],
+    "adaptation": {
+      "setting": "各地域の地下居住区・周辺集落への出張。場面内の移動は文章で表現",
+      "reward": "原稿の修理券・紹介等の報酬は、この版ではギルドの定額金・経験値へ換算。特殊な権利のUIや自動加入は提供しない",
+      "npc": "固有NPCは物語内の同行者。戦闘パーティーへ自動追加しない",
+      "limits": []
+    },
+    "stateRegistry": [
+      {
+        "path": "stories.q128.values.partyAt",
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "test",
+          "heirloom",
+          "swarm",
+          "transit"
+        ],
+        "meaning": "party の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q128.values.testResidentAt",
+        "type": "enum",
+        "initial": "test",
+        "values": [
+          "entry",
+          "test",
+          "heirloom",
+          "swarm",
+          "transit"
+        ],
+        "meaning": "testResident の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q128.values.heirloomResidentAt",
+        "type": "enum",
+        "initial": "heirloom",
+        "values": [
+          "entry",
+          "test",
+          "heirloom",
+          "swarm",
+          "transit"
+        ],
+        "meaning": "heirloomResident の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q128.values.guide0At",
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "test",
+          "heirloom",
+          "swarm",
+          "transit"
+        ],
+        "meaning": "guide0 の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q128.values.resolution",
+        "type": "enum",
+        "initial": "open",
+        "values": [
+          "open",
+          "fight",
+          "replica",
+          "heirloom"
+        ],
+        "meaning": "現場で確定した結末",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      }
+    ],
+    "graph": [
+      {
+        "id": "entry_fight_site",
+        "text": "蛾の群れが薬品の残った棚へ集まる。",
+        "options": [
+          {
+            "id": "perform",
+            "text": "餌を使わず巣へ進み、核を除く",
+            "to": "@fight",
+            "action": "entry_fight_site_perform",
+            "combat": true,
+            "when": true
+          },
+          {
+            "id": "back",
+            "text": "鎧の展示室へ戻る",
+            "to": "entry",
+            "action": "entry_fight_site_back"
+          }
+        ]
+      },
+      {
+        "id": "entry",
+        "text": "磨かれた鎧に穴があり、錆びた鍋だけ無傷だ。下働きは磨きすぎたせいだと謝る。",
+        "options": [
+          {
+            "id": "test",
+            "text": "防錆薬を染ませた布で誘引を試す",
+            "to": "test",
+            "action": "entry_test",
+            "when": true
+          },
+          {
+            "id": "fight",
+            "text": "蛾の集まる倉へ",
+            "to": "entry_fight_site",
+            "action": "entry_fight",
+            "when": true
+          }
+        ]
+      },
+      {
+        "id": "test_fight_site",
+        "text": "蛾の群れが薬品の残った棚へ集まる。",
+        "options": [
+          {
+            "id": "perform",
+            "text": "餌を使わない討伐へ戻る",
+            "to": "@fight",
+            "action": "test_fight_site_perform",
+            "combat": true,
+            "when": true
+          },
+          {
+            "id": "back",
+            "text": "磨き薬の作業台へ戻る",
+            "to": "test",
+            "action": "test_fight_site_back"
+          }
+        ]
+      },
+      {
+        "id": "test",
+        "text": "蛾は金属でなく薬の布へ集まる。ベルは自分が売った薬だと認めた。餌にする鎧を選ぶ。",
+        "options": [
+          {
+            "id": "replica",
+            "text": "40Gで複製鎧を用意し、巣の核を除く",
+            "to": "@replica",
+            "action": "test_replica",
+            "when": true
+          },
+          {
+            "id": "ask",
+            "text": "祖伝の鎧を餌にする意思を当主へ確かめる",
+            "to": "heirloom",
+            "action": "test_ask",
+            "when": true
+          },
+          {
+            "id": "fight",
+            "text": "蛾の集まる倉へ",
+            "to": "test_fight_site",
+            "action": "test_fight",
+            "when": true
+          }
+        ]
+      },
+      {
+        "id": "heirloom",
+        "text": "「中身のない名誉より、使える道具を守る」当主は歯形が残ることを承知し、鎧の使用に同意した。",
+        "options": [
+          {
+            "id": "use",
+            "text": "鎧を餌にして巣の核を除く",
+            "to": "@heirloom",
+            "action": "heirloom_use",
+            "when": true
+          },
+          {
+            "id": "back",
+            "text": "犠牲を確定せず別の方法を選ぶ",
+            "to": "test",
+            "action": "heirloom_back",
+            "when": true
+          }
+        ]
+      },
+      {
+        "id": "entry_fight_site_perform_escape_return",
+        "text": "作戦を切り上げた。次の相談先は鎧の展示室だ。",
+        "options": [
+          {
+            "id": "return",
+            "text": "鎧の展示室へ",
+            "to": "entry",
+            "action": "entry_fight_site_perform_escape_return_return"
+          }
+        ]
+      },
+      {
+        "id": "test_fight_site_perform_escape_return",
+        "text": "作戦を切り上げた。次の相談先は鎧の展示室だ。",
+        "options": [
+          {
+            "id": "return",
+            "text": "鎧の展示室へ",
+            "to": "entry",
+            "action": "test_fight_site_perform_escape_return_return"
+          }
+        ]
+      }
+    ],
+    "standard": {
+      "id": "game-scenario-model",
+      "version": "1.1",
+      "source": "https://app.notion.com/p/v1-1-3dac3c1966b38069ab3bf87729e453c4",
+      "adapter": "adv-story-state/1",
+      "scope": "quest-episode"
+    },
+    "edition": {
+      "id": "e2",
+      "revision": 1,
+      "inherits": "e1"
+    },
+    "entryScript": "q128.field.visit",
+    "preserveAcceptedRoute": true,
+    "currentStoryScriptPrefix": "q128.field.",
+    "interruptionEntries": [
+      "q128.visit",
+      "q128.field.visit"
+    ],
+    "interruptionRoutes": [
+      {
+        "from": "q128.scene.test",
+        "action": "replica",
+        "option": "replica_supplies",
+        "shortage": "q128.scene.test.replica.shortage",
+        "resume": "q128.scene.test.replica.resume",
+        "cost": {
+          "gold": 40
+        }
+      },
+      {
+        "from": "q128.field.test",
+        "action": "replica",
+        "option": "replica_supplies",
+        "shortage": "q128.field.test.replica.shortage",
+        "resume": "q128.field.test.replica.resume",
+        "cost": {
+          "gold": 40
+        }
+      }
+    ]
+  },
+  "scripts": {
+    "q128.scene.entry": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q128.node",
+          "value": "entry"
+        },
+        {
+          "op": "say",
+          "text": "磨かれた鎧に穴があり、錆びた鍋だけ無傷だ。下働きは磨きすぎたせいだと謝る。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "test",
+              "text": "防錆薬を染ませた布で誘引を試す",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q128.scene.test"
+                }
+              ]
+            },
+            {
+              "id": "fight",
+              "text": "餌を使わず巣へ進み、核を除く",
+              "requirement": "戦闘。勝利時に行為を確定",
+              "commands": [
+                {
+                  "op": "battle.start",
+                  "encounter": "story_128",
+                  "on_win": [
+                    {
+                      "op": "jump",
+                      "script": "q128.end.fight"
+                    }
+                  ],
+                  "on_escape": [
+                    {
+                      "op": "say",
+                      "text": "退路へ戻った。作戦は確定していない。"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q128.scene.entry"
+                    }
+                  ],
+                  "on_lose": [
+                    {
+                      "op": "say",
+                      "text": "地上の救助班が隊を回収した。依頼の場を訪ねれば相談を再開できる。"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q128.scene.test": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q128.node",
+          "value": "test"
+        },
+        {
+          "op": "say",
+          "text": "蛾は金属でなく薬の布へ集まる。ベルは自分が売った薬だと認めた。餌にする鎧を選ぶ。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "replica",
+              "text": "40Gで複製鎧を用意し、巣の核を除く",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "gte",
+                    "left": {
+                      "ref": "gold"
+                    },
+                    "right": 40
+                  }
+                ]
+              },
+              "requirement": "G 40消費",
+              "commands": [
+                {
+                  "op": "gold.change",
+                  "amount": -40
+                },
+                {
+                  "op": "jump",
+                  "script": "q128.end.replica"
+                }
+              ]
+            },
+            {
+              "id": "ask",
+              "text": "祖伝の鎧を餌にする意思を当主へ確かめる",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q128.scene.heirloom"
+                }
+              ]
+            },
+            {
+              "id": "fight",
+              "text": "餌を使わない討伐へ戻る",
+              "requirement": "戦闘。勝利時に行為を確定",
+              "commands": [
+                {
+                  "op": "battle.start",
+                  "encounter": "story_128",
+                  "on_win": [
+                    {
+                      "op": "jump",
+                      "script": "q128.end.fight"
+                    }
+                  ],
+                  "on_escape": [
+                    {
+                      "op": "say",
+                      "text": "退路へ戻った。作戦は確定していない。"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q128.scene.entry"
+                    }
+                  ],
+                  "on_lose": [
+                    {
+                      "op": "say",
+                      "text": "地上の救助班が隊を回収した。依頼の場を訪ねれば相談を再開できる。"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "replica_supplies",
+              "text": "40Gを用意しに戻る",
+              "condition": {
+                "op": "not",
+                "arg": {
+                  "op": "gte",
+                  "left": {
+                    "ref": "gold"
+                  },
+                  "right": 40
+                }
+              },
+              "visibleWhen": {
+                "op": "not",
+                "arg": {
+                  "op": "gte",
+                  "left": {
+                    "ref": "gold"
+                  },
+                  "right": 40
+                }
+              },
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q128.scene.test.replica.shortage"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q128.scene.heirloom": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q128.node",
+          "value": "heirloom"
+        },
+        {
+          "op": "say",
+          "text": "「中身のない名誉より、使える道具を守る」当主は歯形が残ることを承知し、鎧の使用に同意した。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "use",
+              "text": "鎧を餌にして巣の核を除く",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q128.end.heirloom"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "犠牲を確定せず別の方法を選ぶ",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q128.scene.test"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q128.end.fight": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q128.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "蛾と巣の核を除いた。薬の原因までは解明されず、ベルは次の入荷を隔離して調べることになった。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q128",
+              "outcome": "fight"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q128.end.replica": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q128.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "出費で祖伝の鎧と庫内品を守った。ベルは薬の回収を始め、下働きは謝る手を止めた。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q128",
+              "outcome": "replica"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q128.end.heirloom": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q128.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "巣の核を除いた。下働きが鎧の歯形を見て初めて笑い、当主もそれを咎めなかった。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q128",
+              "outcome": "heirloom"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q128.visit": {
+      "commands": [
+        {
+          "op": "switch",
+          "value": {
+            "ref": "flags.questResume.q128"
+          },
+          "cases": [
+            {
+              "equals": "q128.scene.test.replica.resume",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q128.scene.test.replica.resume"
+                }
+              ]
+            }
+          ],
+          "default": [
+            {
+              "op": "if",
+              "condition": {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q128.stage"
+                },
+                "right": "completed"
+              },
+              "then": [
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "quests.q128.outcome"
+                  },
+                  "cases": [
+                    {
+                      "equals": "fight",
+                      "commands": [
+                        {
+                          "op": "say",
+                          "text": "蛾と巣の核を除いた。薬の原因までは解明されず、ベルは次の入荷を隔離して調べることになった。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "replica",
+                      "commands": [
+                        {
+                          "op": "say",
+                          "text": "出費で祖伝の鎧と庫内品を守った。ベルは薬の回収を始め、下働きは謝る手を止めた。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "heirloom",
+                      "commands": [
+                        {
+                          "op": "say",
+                          "text": "巣の核を除いた。下働きが鎧の歯形を見て初めて笑い、当主もそれを咎めなかった。"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": []
+                }
+              ],
+              "else": [
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "flags.quest.q128.node"
+                  },
+                  "cases": [
+                    {
+                      "equals": "entry",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q128.scene.entry"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "test",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q128.scene.test"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "heirloom",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q128.scene.heirloom"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": [
+                    {
+                      "op": "jump",
+                      "script": "q128.scene.entry"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q128.scene.test.replica.shortage": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q128",
+          "value": "q128.scene.test.replica.resume"
+        },
+        {
+          "op": "say",
+          "text": "40Gが足りない。この作業はまだ行っていない。必要な品と費用をそろえてから、ここで続けよう。"
+        }
+      ]
+    },
+    "q128.scene.test.replica.resume": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q128",
+          "value": null
+        },
+        {
+          "op": "say",
+          "text": "40Gを使う作業の続きだ。準備を確かめよう。"
+        },
+        {
+          "op": "jump",
+          "script": "q128.scene.test"
+        }
+      ]
+    },
+    "q128.field.entry_fight_site": {
+      "storyQuest": "q128",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q128",
+          "scene": "entry_fight_site"
+        },
+        {
+          "op": "narrate",
+          "text": "蛾の群れが薬品の残った棚へ集まる。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "perform",
+              "text": "餌を使わず巣へ進み、核を除く",
+              "storyAction": {
+                "quest": "q128",
+                "action": "entry_fight_site_perform"
+              },
+              "condition": true,
+              "requirement": "戦闘に勝つと次の場面へ進む。",
+              "commands": [
+                {
+                  "op": "battle.start",
+                  "encounter": "story_128",
+                  "on_win": [
+                    {
+                      "op": "story.action",
+                      "quest": "q128",
+                      "action": "entry_fight_site_perform"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q128.field.end.fight"
+                    }
+                  ],
+                  "on_escape": [
+                    {
+                      "op": "story.action",
+                      "quest": "q128",
+                      "action": "entry_fight_site_perform_escape"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q128.field.entry_fight_site_perform_escape_return"
+                    }
+                  ],
+                  "on_lose": []
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "鎧の展示室へ戻る",
+              "storyAction": {
+                "quest": "q128",
+                "action": "entry_fight_site_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q128",
+                  "action": "entry_fight_site_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q128.field.entry": {
+      "storyQuest": "q128",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q128",
+          "scene": "entry"
+        },
+        {
+          "op": "narrate",
+          "text": "磨かれた鎧に穴があり、錆びた鍋だけ無傷だ。下働きは磨きすぎたせいだと謝る。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "test",
+              "text": "防錆薬を染ませた布で誘引を試す",
+              "storyAction": {
+                "quest": "q128",
+                "action": "entry_test"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q128",
+                  "action": "entry_test"
+                }
+              ]
+            },
+            {
+              "id": "fight",
+              "text": "蛾の集まる倉へ",
+              "storyAction": {
+                "quest": "q128",
+                "action": "entry_fight"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q128",
+                  "action": "entry_fight"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q128.field.test_fight_site": {
+      "storyQuest": "q128",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q128",
+          "scene": "test_fight_site"
+        },
+        {
+          "op": "narrate",
+          "text": "蛾の群れが薬品の残った棚へ集まる。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "perform",
+              "text": "餌を使わない討伐へ戻る",
+              "storyAction": {
+                "quest": "q128",
+                "action": "test_fight_site_perform"
+              },
+              "condition": true,
+              "requirement": "戦闘に勝つと次の場面へ進む。",
+              "commands": [
+                {
+                  "op": "battle.start",
+                  "encounter": "story_128",
+                  "on_win": [
+                    {
+                      "op": "story.action",
+                      "quest": "q128",
+                      "action": "test_fight_site_perform"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q128.field.end.fight"
+                    }
+                  ],
+                  "on_escape": [
+                    {
+                      "op": "story.action",
+                      "quest": "q128",
+                      "action": "test_fight_site_perform_escape"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q128.field.test_fight_site_perform_escape_return"
+                    }
+                  ],
+                  "on_lose": []
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "磨き薬の作業台へ戻る",
+              "storyAction": {
+                "quest": "q128",
+                "action": "test_fight_site_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q128",
+                  "action": "test_fight_site_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q128.field.test": {
+      "storyQuest": "q128",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q128",
+          "scene": "test"
+        },
+        {
+          "op": "narrate",
+          "text": "蛾は金属でなく薬の布へ集まる。ベルは自分が売った薬だと認めた。餌にする鎧を選ぶ。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "replica",
+              "text": "40Gで複製鎧を用意し、巣の核を除く",
+              "storyAction": {
+                "quest": "q128",
+                "action": "test_replica"
+              },
+              "condition": true,
+              "requirement": "40Gを支払う。",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q128",
+                  "action": "test_replica"
+                },
+                {
+                  "op": "jump",
+                  "script": "q128.field.end.replica"
+                }
+              ]
+            },
+            {
+              "id": "ask",
+              "text": "祖伝の鎧を餌にする意思を当主へ確かめる",
+              "storyAction": {
+                "quest": "q128",
+                "action": "test_ask"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q128",
+                  "action": "test_ask"
+                }
+              ]
+            },
+            {
+              "id": "fight",
+              "text": "蛾の集まる倉へ",
+              "storyAction": {
+                "quest": "q128",
+                "action": "test_fight"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q128",
+                  "action": "test_fight"
+                }
+              ]
+            },
+            {
+              "id": "replica_supplies",
+              "text": "40Gを用意しに戻る",
+              "condition": {
+                "op": "and",
+                "args": [
+                  true,
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "gte",
+                      "left": {
+                        "ref": "gold"
+                      },
+                      "right": 40
+                    }
+                  }
+                ]
+              },
+              "visibleWhen": {
+                "op": "and",
+                "args": [
+                  true,
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "gte",
+                      "left": {
+                        "ref": "gold"
+                      },
+                      "right": 40
+                    }
+                  }
+                ]
+              },
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q128.field.test.replica.shortage"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q128.field.heirloom": {
+      "storyQuest": "q128",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q128",
+          "scene": "heirloom"
+        },
+        {
+          "op": "narrate",
+          "text": "「中身のない名誉より、使える道具を守る」当主は歯形が残ることを承知し、鎧の使用に同意した。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "use",
+              "text": "鎧を餌にして巣の核を除く",
+              "storyAction": {
+                "quest": "q128",
+                "action": "heirloom_use"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q128",
+                  "action": "heirloom_use"
+                },
+                {
+                  "op": "jump",
+                  "script": "q128.field.end.heirloom"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "犠牲を確定せず別の方法を選ぶ",
+              "storyAction": {
+                "quest": "q128",
+                "action": "heirloom_back"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q128",
+                  "action": "heirloom_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q128.field.entry_fight_site_perform_escape_return": {
+      "storyQuest": "q128",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q128",
+          "scene": "entry_fight_site_perform_escape_return"
+        },
+        {
+          "op": "narrate",
+          "text": "作戦を切り上げた。次の相談先は鎧の展示室だ。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "return",
+              "text": "鎧の展示室へ",
+              "storyAction": {
+                "quest": "q128",
+                "action": "entry_fight_site_perform_escape_return_return"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q128",
+                  "action": "entry_fight_site_perform_escape_return_return"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q128.field.test_fight_site_perform_escape_return": {
+      "storyQuest": "q128",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q128",
+          "scene": "test_fight_site_perform_escape_return"
+        },
+        {
+          "op": "narrate",
+          "text": "作戦を切り上げた。次の相談先は鎧の展示室だ。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "return",
+              "text": "鎧の展示室へ",
+              "storyAction": {
+                "quest": "q128",
+                "action": "test_fight_site_perform_escape_return_return"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q128",
+                  "action": "test_fight_site_perform_escape_return_return"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q128.field.end.fight": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q128.end.fight"
+        }
+      ]
+    },
+    "q128.field.end.replica": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q128.end.replica"
+        }
+      ]
+    },
+    "q128.field.end.heirloom": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q128.end.heirloom"
+        }
+      ]
+    },
+    "q128.field.visit": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "flags.legacyStoryRoutes.q128"
+            },
+            "right": true
+          },
+          "then": [
+            {
+              "op": "jump",
+              "script": "q128.visit"
+            }
+          ],
+          "else": [
+            {
+              "op": "switch",
+              "value": {
+                "ref": "flags.questResume.q128"
+              },
+              "cases": [
+                {
+                  "equals": "q128.field.test.replica.resume",
+                  "commands": [
+                    {
+                      "op": "jump",
+                      "script": "q128.field.test.replica.resume"
+                    }
+                  ]
+                }
+              ],
+              "default": [
+                {
+                  "op": "if",
+                  "condition": {
+                    "op": "eq",
+                    "left": {
+                      "ref": "quests.q128.stage"
+                    },
+                    "right": "completed"
+                  },
+                  "then": [
+                    {
+                      "op": "switch",
+                      "value": {
+                        "ref": "quests.q128.outcome"
+                      },
+                      "cases": [
+                        {
+                          "equals": "fight",
+                          "commands": [
+                            {
+                              "op": "narrate",
+                              "text": "蛾と巣の核を除いた。薬の原因までは解明されず、ベルは次の入荷を隔離して調べることになった。"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "replica",
+                          "commands": [
+                            {
+                              "op": "narrate",
+                              "text": "出費で祖伝の鎧と庫内品を守った。ベルは薬の回収を始め、下働きは謝る手を止めた。"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "heirloom",
+                          "commands": [
+                            {
+                              "op": "narrate",
+                              "text": "巣の核を除いた。下働きが鎧の歯形を見て初めて笑い、当主もそれを咎めなかった。"
+                            }
+                          ]
+                        }
+                      ],
+                      "default": []
+                    }
+                  ],
+                  "else": [
+                    {
+                      "op": "story.init",
+                      "quest": "q128"
+                    },
+                    {
+                      "op": "switch",
+                      "value": {
+                        "ref": "stories.q128.scene"
+                      },
+                      "cases": [
+                        {
+                          "equals": "entry_fight_site",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q128.field.entry_fight_site"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "entry",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q128.field.entry"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "test_fight_site",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q128.field.test_fight_site"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "test",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q128.field.test"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "heirloom",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q128.field.heirloom"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "entry_fight_site_perform_escape_return",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q128.field.entry_fight_site_perform_escape_return"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "test_fight_site_perform_escape_return",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q128.field.test_fight_site_perform_escape_return"
+                            }
+                          ]
+                        }
+                      ],
+                      "default": [
+                        {
+                          "op": "jump",
+                          "script": "q128.field.entry"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q128.field.test.replica.shortage": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q128",
+          "value": "q128.field.test.replica.resume"
+        },
+        {
+          "op": "say",
+          "text": "40Gが足りない。この作業はまだ行っていない。必要な品と費用をそろえてから、ここで続けよう。"
+        }
+      ]
+    },
+    "q128.field.test.replica.resume": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q128",
+          "value": null
+        },
+        {
+          "op": "say",
+          "text": "40Gを使う作業の続きだ。準備を確かめよう。"
+        },
+        {
+          "op": "jump",
+          "script": "q128.field.test"
+        }
+      ]
+    }
+  },
+  "story": {
+    "version": 1,
+    "modelVersion": "1.1",
+    "places": {
+      "entry": "鎧の展示室",
+      "test": "磨き薬の作業台",
+      "heirloom": "家宝の保管室",
+      "swarm": "蛾の集まる倉",
+      "transit": "移動中（現在地はワールド状態）"
+    },
+    "connections": [
+      [
+        "transit",
+        "entry"
+      ],
+      [
+        "transit",
+        "test"
+      ],
+      [
+        "transit",
+        "heirloom"
+      ],
+      [
+        "transit",
+        "swarm"
+      ]
+    ],
+    "registry": {
+      "partyAt": {
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "test",
+          "heirloom",
+          "swarm",
+          "transit"
+        ],
+        "meaning": "party の所在または保持者"
+      },
+      "testResidentAt": {
+        "type": "enum",
+        "initial": "test",
+        "values": [
+          "entry",
+          "test",
+          "heirloom",
+          "swarm",
+          "transit"
+        ],
+        "meaning": "testResident の所在または保持者"
+      },
+      "heirloomResidentAt": {
+        "type": "enum",
+        "initial": "heirloom",
+        "values": [
+          "entry",
+          "test",
+          "heirloom",
+          "swarm",
+          "transit"
+        ],
+        "meaning": "heirloomResident の所在または保持者"
+      },
+      "guide0At": {
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "test",
+          "heirloom",
+          "swarm",
+          "transit"
+        ],
+        "meaning": "guide0 の所在または保持者"
+      },
+      "resolution": {
+        "type": "enum",
+        "initial": "open",
+        "values": [
+          "open",
+          "fight",
+          "replica",
+          "heirloom"
+        ],
+        "meaning": "現場で確定した結末"
+      }
+    },
+    "entities": {
+      "party": {
+        "holder": "partyAt",
+        "kind": "group"
+      },
+      "testResident": {
+        "holder": "testResidentAt",
+        "kind": "person",
+        "character": "e2_q128_testResident"
+      },
+      "heirloomResident": {
+        "holder": "heirloomResidentAt",
+        "kind": "person",
+        "character": "e2_q128_heirloomResident"
+      },
+      "guide0": {
+        "holder": "guide0At",
+        "kind": "person",
+        "character": "e2_q128_guide0"
+      }
+    },
+    "propositions": {},
+    "initialKnowledge": {},
+    "invariants": [],
+    "scenes": {
+      "entry_fight_site": {
+        "title": "蛾の集まる倉",
+        "place": "swarm",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q128.values.guide0At"
+              },
+              "right": "swarm"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "entry": {
+        "title": "鎧の展示室",
+        "place": "entry",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q128.values.guide0At"
+              },
+              "right": "entry"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "test_fight_site": {
+        "title": "蛾の集まる倉",
+        "place": "swarm",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q128.values.guide0At"
+              },
+              "right": "swarm"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "test": {
+        "title": "磨き薬の作業台",
+        "place": "test",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q128.values.guide0At"
+              },
+              "right": "test"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "testResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q128.values.testResidentAt"
+              },
+              "right": "test"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      },
+      "heirloom": {
+        "title": "家宝の保管室",
+        "place": "heirloom",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q128.values.guide0At"
+              },
+              "right": "heirloom"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "heirloomResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q128.values.heirloomResidentAt"
+              },
+              "right": "heirloom"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      },
+      "entry_fight_site_perform_escape_return": {
+        "title": "蛾の集まる倉",
+        "place": "swarm",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q128.values.guide0At"
+              },
+              "right": "swarm"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "test_fight_site_perform_escape_return": {
+        "title": "蛾の集まる倉",
+        "place": "swarm",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q128.values.guide0At"
+              },
+              "right": "swarm"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      }
+    },
+    "actions": {
+      "entry_fight_site_perform": {
+        "from": [
+          "entry_fight_site"
+        ],
+        "ending": "fight",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "fight"
+          }
+        ],
+        "once": false,
+        "escapeAction": "entry_fight_site_perform_escape"
+      },
+      "entry_fight_site_back": {
+        "from": [
+          "entry_fight_site"
+        ],
+        "to": "entry",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "entry"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "entry",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "entry_test": {
+        "from": [
+          "entry"
+        ],
+        "to": "test",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "test"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "test",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "entry_fight": {
+        "from": [
+          "entry"
+        ],
+        "to": "entry_fight_site",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "swarm"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "swarm",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "test_fight_site_perform": {
+        "from": [
+          "test_fight_site"
+        ],
+        "ending": "fight",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "fight"
+          }
+        ],
+        "once": false,
+        "escapeAction": "test_fight_site_perform_escape"
+      },
+      "test_fight_site_back": {
+        "from": [
+          "test_fight_site"
+        ],
+        "to": "test",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "test"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "test",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "test_replica": {
+        "from": [
+          "test"
+        ],
+        "ending": "replica",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "replica"
+          }
+        ],
+        "cost": {
+          "gold": 40
+        },
+        "once": false
+      },
+      "test_ask": {
+        "from": [
+          "test"
+        ],
+        "to": "heirloom",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "heirloom"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "heirloom",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "test_fight": {
+        "from": [
+          "test"
+        ],
+        "to": "test_fight_site",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "swarm"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "swarm",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "heirloom_use": {
+        "from": [
+          "heirloom"
+        ],
+        "ending": "heirloom",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "heirloom"
+          }
+        ],
+        "once": false
+      },
+      "heirloom_back": {
+        "from": [
+          "heirloom"
+        ],
+        "to": "test",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "test"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "test",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "entry_fight_site_perform_escape_return_return": {
+        "from": [
+          "entry_fight_site_perform_escape_return"
+        ],
+        "to": "entry",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "entry"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "entry",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "entry_fight_site_perform_escape": {
+        "from": [
+          "entry_fight_site"
+        ],
+        "to": "entry_fight_site_perform_escape_return",
+        "requires": true,
+        "once": false,
+        "effects": []
+      },
+      "test_fight_site_perform_escape_return_return": {
+        "from": [
+          "test_fight_site_perform_escape_return"
+        ],
+        "to": "entry",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "entry"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "entry",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "test_fight_site_perform_escape": {
+        "from": [
+          "test_fight_site"
+        ],
+        "to": "test_fight_site_perform_escape_return",
+        "requires": true,
+        "once": false,
+        "effects": []
+      }
+    },
+    "endings": {
+      "fight": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q128.values.resolution"
+        },
+        "right": "fight"
+      },
+      "replica": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q128.values.resolution"
+        },
+        "right": "replica"
+      },
+      "heirloom": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q128.values.resolution"
+        },
+        "right": "heirloom"
+      }
+    },
+    "worldPlaces": {
+      "entry": {
+        "kind": "town",
+        "location": "e2_q128_entry"
+      },
+      "test": {
+        "kind": "town",
+        "location": "e2_q128_test"
+      },
+      "heirloom": {
+        "kind": "town",
+        "location": "e2_q128_heirloom"
+      },
+      "swarm": {
+        "kind": "town",
+        "location": "e2_q128_swarm"
+      }
+    },
+    "revision": 1
+  }
+}
