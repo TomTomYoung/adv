@@ -1,0 +1,2485 @@
+{
+  "schemaVersion": 1,
+  "id": "q119",
+  "number": 119,
+  "title": "寝返りの見張り",
+  "client": "商隊長デク",
+  "brief": "見張り番ラナが夜ごと抜け出す。事情を確かめてください。",
+  "region": 2,
+  "type": "scene_graph",
+  "recommendedLevel": 2,
+  "requires": null,
+  "unlockHint": "商隊の夜営路の商隊の夜営地へ向かう。",
+  "events": [
+    {
+      "id": "q119_scene",
+      "title": "寝返りの見張り：商隊長デク",
+      "points": [
+        {
+          "map": "region_2_f2",
+          "x": 5,
+          "y": 1,
+          "dungeon": "region_2"
+        }
+      ],
+      "kind": "decision",
+      "trigger": "interact",
+      "safe": true,
+      "script": "q119.visit",
+      "role": "decision",
+      "visibleWhen": {
+        "op": "and",
+        "args": [
+          {
+            "op": "or",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q119.stage"
+                },
+                "right": "active"
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q119.stage"
+                },
+                "right": "completed"
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "flags.legacyStoryRoutes.q119"
+            },
+            "right": true
+          }
+        ]
+      },
+      "dungeon": "region_2"
+    }
+  ],
+  "locations": [
+    {
+      "map": "region_2_f2",
+      "x": 5,
+      "y": 1,
+      "object": "q119_scene",
+      "role": "decision"
+    }
+  ],
+  "outcomes": {
+    "guard": {
+      "label": "商隊の防衛",
+      "text": "荷は通った。弟は逃れ、姉弟は離れたままだった。丘には豆を除いた包みが残っていなかった。",
+      "gold": 69,
+      "xp": 57,
+      "requires": {
+        "op": "and",
+        "args": [
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q119.values.warned"
+            },
+            "right": true
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q119.values.resolution"
+            },
+            "right": "guard"
+          }
+        ]
+      }
+    },
+    "parley": {
+      "label": "身元を引き受ける",
+      "text": "弟は団を離れた。ラナは返済と住居を相談し始め、商隊長は進路を教えた責任の話を後日へ残した。",
+      "gold": 69,
+      "xp": 57,
+      "requires": {
+        "op": "and",
+        "args": [
+          {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q119.values.warned"
+                },
+                "right": true
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q119.values.agreement"
+                },
+                "right": true
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q119.values.resolution"
+            },
+            "right": "parley"
+          }
+        ]
+      }
+    },
+    "detour": {
+      "label": "迂回の護衛",
+      "text": "荷の到着は遅れた。野盗問題は残り、弟が豆のない包みを持ち帰ったことだけは分かった。",
+      "gold": 69,
+      "xp": 57,
+      "requires": {
+        "op": "and",
+        "args": [
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q119.values.dekuAt"
+            },
+            "right": "detour"
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q119.values.resolution"
+            },
+            "right": "detour"
+          }
+        ]
+      }
+    }
+  },
+  "model": {
+    "source": "authoring/editions/e2/field-routes/escort.mjs",
+    "sourceDraft": "https://app.notion.com/p/3d7c3c1966b38100aaf9f909757edbf6",
+    "revision": "scenario-edition-e2-q119-r1",
+    "world": {
+      "truth": "盗賊の接近は本物だ。ラナを善意だけで免罪せず、無断で商隊の進路を教えた失策を明かす。弟は約束した交渉相手だけを連れず、別の団員も来ている。最初に姉が弟の食べられない豆を避けて包む手つきを置く。",
+      "fixedPast": "商隊長デクは、見張り番ラナが夜ごと丘へ抜けるので内通を疑っている。ラナは野盗の弟と接触し、襲撃をやめさせようとしている。弟は姉を戻したいのではなく、仲間を捨てて安全な側へ移った姉への怒りを持っている。"
+    },
+    "agents": [
+      {
+        "id": "cast",
+        "name": "商隊長デク",
+        "beliefsAndGoals": "商隊長デクは、見張り番ラナが夜ごと丘へ抜けるので内通を疑っている。ラナは野盗の弟と接触し、襲撃をやめさせようとしている。弟は姉を戻したいのではなく、仲間を捨てて安全な側へ移った姉への怒りを持っている。"
+      },
+      {
+        "id": "party",
+        "name": "冒険者の隊",
+        "goal": "見張り番ラナが夜ごと抜け出す。事情を確かめてください。"
+      }
+    ],
+    "conflict": {
+      "design": "夜番→尾行／直接質問→商隊へ報告→警戒戦／会談／道変更。会談は警戒を解かずに行える。弟が要求する通行料を拒めば戦闘か迂回だ。ラナを拘束しても自動的に敵の位置を知ることにはならない。"
+    },
+    "narrative": {
+      "viewpoint": "冒険者の観察と当事者の発言",
+      "units": [
+        {
+          "id": "entry",
+          "script": "q119.field.entry",
+          "assertion": {
+            "title": "商隊の夜営地",
+            "place": "camp",
+            "cast": [
+              {
+                "entity": "rana",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q119.values.ranaAt"
+                  },
+                  "right": "camp"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "hill",
+          "script": "q119.field.hill",
+          "assertion": {
+            "title": "見張りの丘",
+            "place": "hill",
+            "cast": [
+              {
+                "entity": "rana",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q119.values.ranaAt"
+                  },
+                  "right": "hill"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "sister",
+          "script": "q119.field.sister",
+          "assertion": {
+            "title": "見張りの丘",
+            "place": "hill",
+            "cast": [
+              {
+                "entity": "rana",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q119.values.ranaAt"
+                  },
+                  "right": "hill"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "guard",
+          "script": "q119.field.guard",
+          "assertion": {
+            "title": "荷馬車の守り場",
+            "place": "guard",
+            "cast": [
+              {
+                "entity": "deku",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q119.values.dekuAt"
+                  },
+                  "right": "guard"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "rana",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q119.values.ranaAt"
+                  },
+                  "right": "guard"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "parley",
+          "script": "q119.field.parley",
+          "assertion": {
+            "title": "会談の道標",
+            "place": "parley",
+            "cast": [
+              {
+                "entity": "rana",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q119.values.ranaAt"
+                  },
+                  "right": "parley"
+                },
+                "display": {
+                  "x": 17,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "brother",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q119.values.brotherAt"
+                  },
+                  "right": "parley"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              },
+              {
+                "entity": "deku",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q119.values.dekuAt"
+                  },
+                  "right": "parley"
+                },
+                "display": {
+                  "x": 83,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 2
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "delay",
+          "script": "q119.field.delay",
+          "assertion": {
+            "title": "迂回路の峠",
+            "place": "detour",
+            "cast": [
+              {
+                "entity": "deku",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q119.values.dekuAt"
+                  },
+                  "right": "detour"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "rana",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q119.values.ranaAt"
+                  },
+                  "right": "detour"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        }
+      ]
+    },
+    "audience": {
+      "initialHypothesis": "見張り番ラナが夜ごと抜け出す。事情を確かめてください。"
+    },
+    "reveal": {
+      "newInformation": "盗賊の接近は本物だ。ラナを善意だけで免罪せず、無断で商隊の進路を教えた失策を明かす。弟は約束した交渉相手だけを連れず、別の団員も来ている。最初に姉が弟の食べられない豆を避けて包む手つきを置く。",
+      "retroactiveTargets": [
+        "source.request",
+        "source.disclosure"
+      ],
+      "policy": "各経路で提示した本文だけを後続の選択の根拠とする"
+    },
+    "beats": [
+      {
+        "id": "entry",
+        "script": "q119.field.entry",
+        "assertion": {
+          "title": "商隊の夜営地",
+          "place": "camp",
+          "cast": [
+            {
+              "entity": "rana",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q119.values.ranaAt"
+                },
+                "right": "camp"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "hill",
+        "script": "q119.field.hill",
+        "assertion": {
+          "title": "見張りの丘",
+          "place": "hill",
+          "cast": [
+            {
+              "entity": "rana",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q119.values.ranaAt"
+                },
+                "right": "hill"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "sister",
+        "script": "q119.field.sister",
+        "assertion": {
+          "title": "見張りの丘",
+          "place": "hill",
+          "cast": [
+            {
+              "entity": "rana",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q119.values.ranaAt"
+                },
+                "right": "hill"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "guard",
+        "script": "q119.field.guard",
+        "assertion": {
+          "title": "荷馬車の守り場",
+          "place": "guard",
+          "cast": [
+            {
+              "entity": "deku",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q119.values.dekuAt"
+                },
+                "right": "guard"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "rana",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q119.values.ranaAt"
+                },
+                "right": "guard"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "parley",
+        "script": "q119.field.parley",
+        "assertion": {
+          "title": "会談の道標",
+          "place": "parley",
+          "cast": [
+            {
+              "entity": "rana",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q119.values.ranaAt"
+                },
+                "right": "parley"
+              },
+              "display": {
+                "x": 17,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "brother",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q119.values.brotherAt"
+                },
+                "right": "parley"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            },
+            {
+              "entity": "deku",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q119.values.dekuAt"
+                },
+                "right": "parley"
+              },
+              "display": {
+                "x": 83,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 2
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "delay",
+        "script": "q119.field.delay",
+        "assertion": {
+          "title": "迂回路の峠",
+          "place": "detour",
+          "cast": [
+            {
+              "entity": "deku",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q119.values.dekuAt"
+                },
+                "right": "detour"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "rana",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q119.values.ranaAt"
+                },
+                "right": "detour"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      }
+    ],
+    "adaptation": {
+      "setting": "各地域の地下居住区・周辺集落への出張。場面内の移動は文章で表現",
+      "reward": "原稿の修理券・紹介等の報酬は、この版ではギルドの定額金・経験値へ換算。特殊な権利のUIや自動加入は提供しない",
+      "npc": "固有NPCは物語内の同行者。戦闘パーティーへ自動追加しない",
+      "limits": []
+    },
+    "stateRegistry": [
+      {
+        "path": "stories.q119.values.partyAt",
+        "type": "enum",
+        "initial": "camp",
+        "values": [
+          "camp",
+          "hill",
+          "guard",
+          "parley",
+          "detour",
+          "transit"
+        ],
+        "meaning": "party の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q119.values.ranaAt",
+        "type": "enum",
+        "initial": "camp",
+        "values": [
+          "camp",
+          "hill",
+          "guard",
+          "parley",
+          "detour",
+          "transit"
+        ],
+        "meaning": "rana の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q119.values.dekuAt",
+        "type": "enum",
+        "initial": "guard",
+        "values": [
+          "camp",
+          "hill",
+          "guard",
+          "parley",
+          "detour",
+          "transit"
+        ],
+        "meaning": "deku の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q119.values.brotherAt",
+        "type": "enum",
+        "initial": "parley",
+        "values": [
+          "camp",
+          "hill",
+          "guard",
+          "parley",
+          "detour",
+          "transit"
+        ],
+        "meaning": "brother の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q119.values.contact",
+        "type": "boolean",
+        "initial": false,
+        "meaning": "contact",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q119.values.leak",
+        "type": "boolean",
+        "initial": false,
+        "meaning": "leak",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q119.values.warned",
+        "type": "boolean",
+        "initial": false,
+        "meaning": "warned",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q119.values.agreement",
+        "type": "boolean",
+        "initial": false,
+        "meaning": "agreement",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q119.values.resolution",
+        "type": "enum",
+        "initial": "open",
+        "values": [
+          "open",
+          "guard",
+          "parley",
+          "detour"
+        ],
+        "meaning": "現場で確定した結末",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      }
+    ],
+    "graph": [
+      {
+        "id": "entry",
+        "text": "夜番のラナは豆だけをよけ、食事を包んだ。見張り交代の後、丘へ向かっていく。",
+        "options": [
+          {
+            "id": "follow",
+            "text": "ラナを見届ける",
+            "to": "hill",
+            "action": "entry_follow"
+          }
+        ]
+      },
+      {
+        "id": "hill",
+        "text": "食事を受け取った男の後ろに数人が残っている。ラナひとりの説明だけでは商隊の安全は決まらない。",
+        "options": [
+          {
+            "id": "ask",
+            "text": "ラナに直接尋ねる",
+            "to": "sister",
+            "action": "hill_ask"
+          },
+          {
+            "id": "warn",
+            "text": "商隊へ報告する",
+            "to": "guard",
+            "action": "hill_warn"
+          }
+        ]
+      },
+      {
+        "id": "sister",
+        "text": "「弟には道を教えた。襲わないと約束したのに、あんなに連れてきて」。ラナは包みを置いた手を握りしめた。",
+        "options": [
+          {
+            "id": "warn",
+            "text": "商隊へ報告する",
+            "to": "guard",
+            "action": "sister_warn"
+          }
+        ]
+      },
+      {
+        "id": "guard",
+        "text": "デクは荷馬車の並びを変え、見張りを残したまま返事を待った。",
+        "options": [
+          {
+            "id": "fight",
+            "text": "野盗を退ける",
+            "to": "@guard",
+            "action": "guard_fight",
+            "combat": true
+          },
+          {
+            "id": "parley",
+            "text": "警戒したまま会談へ",
+            "to": "parley",
+            "action": "guard_parley"
+          },
+          {
+            "id": "detour",
+            "text": "商隊を迂回路へ",
+            "to": "delay",
+            "action": "guard_detour"
+          }
+        ]
+      },
+      {
+        "id": "parley",
+        "text": "「抜けるなら身元を引き受けてくれ」。ラナは弟の借りと働き口の話まで聞く。商隊の見張りはまだ持ち場にいる。",
+        "options": [
+          {
+            "id": "agree",
+            "text": "姉弟の合意を確かめる",
+            "to": "@parley",
+            "action": "parley_agree"
+          },
+          {
+            "id": "detour",
+            "text": "商隊を迂回路へ",
+            "to": "delay",
+            "action": "parley_detour"
+          }
+        ]
+      },
+      {
+        "id": "delay",
+        "text": "荷車が最後の曲がりを越えるのをデクが数えた。「納め先には、遅れると正直に言おう」",
+        "options": [
+          {
+            "id": "pass",
+            "text": "商隊の通過を見届ける",
+            "to": "@detour",
+            "action": "delay_pass"
+          }
+        ]
+      }
+    ],
+    "standard": {
+      "id": "game-scenario-model",
+      "version": "1.1",
+      "source": "https://app.notion.com/p/v1-1-3dac3c1966b38069ab3bf87729e453c4",
+      "adapter": "adv-story-state/1",
+      "scope": "quest-episode"
+    },
+    "edition": {
+      "id": "e2",
+      "revision": 1,
+      "inherits": "e1"
+    },
+    "entryScript": "q119.field.visit",
+    "preserveAcceptedRoute": true,
+    "currentStoryScriptPrefix": "q119.field.",
+    "interruptionRoutes": [],
+    "interruptionEntries": []
+  },
+  "scripts": {
+    "q119.scene.entry": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q119.node",
+          "value": "entry"
+        },
+        {
+          "op": "say",
+          "text": "ラナは豆を避けて包んだ食事を持って丘へ行く。受け取った男の背後に、武装した仲間が見えた。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "ask",
+              "text": "ラナへ直接尋ねる",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q119.scene.sister"
+                }
+              ]
+            },
+            {
+              "id": "warn",
+              "text": "見た武装集団を商隊へ報告する",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "set",
+                  "target": "flags.quest.q119.warned",
+                  "value": true
+                },
+                {
+                  "op": "jump",
+                  "script": "q119.scene.guard"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q119.scene.sister": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q119.node",
+          "value": "sister"
+        },
+        {
+          "op": "say",
+          "text": "相手は野盗の弟だった。ラナは襲撃を止めたくて進路を教えたという。弟は約束した人数より多く連れてきた。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "warn",
+              "text": "商隊へ進路漏洩を知らせる",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "set",
+                  "target": "flags.quest.q119.warned",
+                  "value": true
+                },
+                {
+                  "op": "jump",
+                  "script": "q119.scene.guard"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q119.scene.guard": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q119.node",
+          "value": "guard"
+        },
+        {
+          "op": "say",
+          "text": "警戒は整った。会談をしても武装と見張りは解かない。ラナの善意だけで危険が消えた扱いにはできない。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "fight",
+              "text": "野盗を退け、商隊を通す",
+              "requirement": "戦闘。勝利時に行為を確定",
+              "commands": [
+                {
+                  "op": "battle.start",
+                  "encounter": "guard_2",
+                  "on_win": [
+                    {
+                      "op": "jump",
+                      "script": "q119.end.guard"
+                    }
+                  ],
+                  "on_escape": [
+                    {
+                      "op": "say",
+                      "text": "退路へ戻った。作戦は確定していない。"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q119.scene.guard"
+                    }
+                  ],
+                  "on_lose": [
+                    {
+                      "op": "say",
+                      "text": "地上の救助班が隊を回収した。依頼の場を訪ねれば相談を再開できる。"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "parley",
+              "text": "警戒を保った会談で弟へ離脱を提案する",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q119.scene.parley"
+                }
+              ]
+            },
+            {
+              "id": "detour",
+              "text": "到着の遅れを承知して道を変える",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q119.end.detour"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q119.scene.parley": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q119.node",
+          "value": "parley"
+        },
+        {
+          "op": "say",
+          "text": "弟は離脱するならラナに身元を引き受けてほしいと言う。ラナは負担を聞き、それでも承諾した。通行料は商隊へ要求しないと約束する。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "agree",
+              "text": "二人の合意を見届け、隊を安全に通す",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q119.end.parley"
+                }
+              ]
+            },
+            {
+              "id": "detour",
+              "text": "約束に商隊を委ねず迂回する",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q119.end.detour"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q119.end.guard": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q119.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "荷は通った。弟は逃れ、姉弟は離れたままだった。丘には豆を除いた包みが残っていなかった。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q119",
+              "outcome": "guard"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q119.end.parley": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q119.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "弟は団を離れた。ラナは返済と住居を相談し始め、商隊長は進路を教えた責任の話を後日へ残した。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q119",
+              "outcome": "parley"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q119.end.detour": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q119.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "荷の到着は遅れた。野盗問題は残り、弟が豆のない包みを持ち帰ったことだけは分かった。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q119",
+              "outcome": "detour"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q119.visit": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q119.stage"
+            },
+            "right": "completed"
+          },
+          "then": [
+            {
+              "op": "switch",
+              "value": {
+                "ref": "quests.q119.outcome"
+              },
+              "cases": [
+                {
+                  "equals": "guard",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "荷は通った。弟は逃れ、姉弟は離れたままだった。丘には豆を除いた包みが残っていなかった。"
+                    }
+                  ]
+                },
+                {
+                  "equals": "parley",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "弟は団を離れた。ラナは返済と住居を相談し始め、商隊長は進路を教えた責任の話を後日へ残した。"
+                    }
+                  ]
+                },
+                {
+                  "equals": "detour",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "荷の到着は遅れた。野盗問題は残り、弟が豆のない包みを持ち帰ったことだけは分かった。"
+                    }
+                  ]
+                }
+              ],
+              "default": []
+            }
+          ],
+          "else": [
+            {
+              "op": "switch",
+              "value": {
+                "ref": "flags.quest.q119.node"
+              },
+              "cases": [
+                {
+                  "equals": "entry",
+                  "commands": [
+                    {
+                      "op": "jump",
+                      "script": "q119.scene.entry"
+                    }
+                  ]
+                },
+                {
+                  "equals": "sister",
+                  "commands": [
+                    {
+                      "op": "jump",
+                      "script": "q119.scene.sister"
+                    }
+                  ]
+                },
+                {
+                  "equals": "guard",
+                  "commands": [
+                    {
+                      "op": "jump",
+                      "script": "q119.scene.guard"
+                    }
+                  ]
+                },
+                {
+                  "equals": "parley",
+                  "commands": [
+                    {
+                      "op": "jump",
+                      "script": "q119.scene.parley"
+                    }
+                  ]
+                }
+              ],
+              "default": [
+                {
+                  "op": "jump",
+                  "script": "q119.scene.entry"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q119.field.entry": {
+      "storyQuest": "q119",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q119",
+          "scene": "entry"
+        },
+        {
+          "op": "narrate",
+          "text": "夜番のラナは豆だけをよけ、食事を包んだ。見張り交代の後、丘へ向かっていく。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "follow",
+              "text": "ラナを見届ける",
+              "storyAction": {
+                "quest": "q119",
+                "action": "entry_follow"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q119",
+                  "action": "entry_follow"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q119.field.hill": {
+      "storyQuest": "q119",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q119",
+          "scene": "hill"
+        },
+        {
+          "op": "narrate",
+          "text": "食事を受け取った男の後ろに数人が残っている。ラナひとりの説明だけでは商隊の安全は決まらない。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "ask",
+              "text": "ラナに直接尋ねる",
+              "storyAction": {
+                "quest": "q119",
+                "action": "hill_ask"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q119",
+                  "action": "hill_ask"
+                },
+                {
+                  "op": "jump",
+                  "script": "q119.field.sister"
+                }
+              ]
+            },
+            {
+              "id": "warn",
+              "text": "商隊へ報告する",
+              "storyAction": {
+                "quest": "q119",
+                "action": "hill_warn"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q119",
+                  "action": "hill_warn"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q119.field.sister": {
+      "storyQuest": "q119",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q119",
+          "scene": "sister"
+        },
+        {
+          "op": "narrate",
+          "text": "「弟には道を教えた。襲わないと約束したのに、あんなに連れてきて」。ラナは包みを置いた手を握りしめた。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "warn",
+              "text": "商隊へ報告する",
+              "storyAction": {
+                "quest": "q119",
+                "action": "sister_warn"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q119",
+                  "action": "sister_warn"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q119.field.guard": {
+      "storyQuest": "q119",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q119",
+          "scene": "guard"
+        },
+        {
+          "op": "narrate",
+          "text": "デクは荷馬車の並びを変え、見張りを残したまま返事を待った。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "fight",
+              "text": "野盗を退ける",
+              "storyAction": {
+                "quest": "q119",
+                "action": "guard_fight"
+              },
+              "requirement": "戦闘に勝つと次の場面へ進む。",
+              "commands": [
+                {
+                  "op": "battle.start",
+                  "encounter": "guard_2",
+                  "on_win": [
+                    {
+                      "op": "story.action",
+                      "quest": "q119",
+                      "action": "guard_fight"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q119.field.end.guard"
+                    }
+                  ],
+                  "on_escape": [
+                    {
+                      "op": "narrate",
+                      "text": "退路へ戻った。戦闘後に予定していた作業は、まだ成立していない。"
+                    }
+                  ],
+                  "on_lose": []
+                }
+              ]
+            },
+            {
+              "id": "parley",
+              "text": "警戒したまま会談へ",
+              "storyAction": {
+                "quest": "q119",
+                "action": "guard_parley"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q119",
+                  "action": "guard_parley"
+                }
+              ]
+            },
+            {
+              "id": "detour",
+              "text": "商隊を迂回路へ",
+              "storyAction": {
+                "quest": "q119",
+                "action": "guard_detour"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q119",
+                  "action": "guard_detour"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q119.field.parley": {
+      "storyQuest": "q119",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q119",
+          "scene": "parley"
+        },
+        {
+          "op": "narrate",
+          "text": "「抜けるなら身元を引き受けてくれ」。ラナは弟の借りと働き口の話まで聞く。商隊の見張りはまだ持ち場にいる。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "agree",
+              "text": "姉弟の合意を確かめる",
+              "storyAction": {
+                "quest": "q119",
+                "action": "parley_agree"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q119",
+                  "action": "parley_agree"
+                },
+                {
+                  "op": "jump",
+                  "script": "q119.field.end.parley"
+                }
+              ]
+            },
+            {
+              "id": "detour",
+              "text": "商隊を迂回路へ",
+              "storyAction": {
+                "quest": "q119",
+                "action": "parley_detour"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q119",
+                  "action": "parley_detour"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q119.field.delay": {
+      "storyQuest": "q119",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q119",
+          "scene": "delay"
+        },
+        {
+          "op": "narrate",
+          "text": "荷車が最後の曲がりを越えるのをデクが数えた。「納め先には、遅れると正直に言おう」"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "pass",
+              "text": "商隊の通過を見届ける",
+              "storyAction": {
+                "quest": "q119",
+                "action": "delay_pass"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q119",
+                  "action": "delay_pass"
+                },
+                {
+                  "op": "jump",
+                  "script": "q119.field.end.detour"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q119.field.end.guard": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q119.end.guard"
+        }
+      ]
+    },
+    "q119.field.end.parley": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q119.end.parley"
+        }
+      ]
+    },
+    "q119.field.end.detour": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q119.end.detour"
+        }
+      ]
+    },
+    "q119.field.visit": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "flags.legacyStoryRoutes.q119"
+            },
+            "right": true
+          },
+          "then": [
+            {
+              "op": "jump",
+              "script": "q119.visit"
+            }
+          ],
+          "else": [
+            {
+              "op": "if",
+              "condition": {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q119.stage"
+                },
+                "right": "completed"
+              },
+              "then": [
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "quests.q119.outcome"
+                  },
+                  "cases": [
+                    {
+                      "equals": "guard",
+                      "commands": [
+                        {
+                          "op": "narrate",
+                          "text": "荷は通った。弟は逃れ、姉弟は離れたままだった。丘には豆を除いた包みが残っていなかった。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "parley",
+                      "commands": [
+                        {
+                          "op": "narrate",
+                          "text": "弟は団を離れた。ラナは返済と住居を相談し始め、商隊長は進路を教えた責任の話を後日へ残した。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "detour",
+                      "commands": [
+                        {
+                          "op": "narrate",
+                          "text": "荷の到着は遅れた。野盗問題は残り、弟が豆のない包みを持ち帰ったことだけは分かった。"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": []
+                }
+              ],
+              "else": [
+                {
+                  "op": "story.init",
+                  "quest": "q119"
+                },
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "stories.q119.scene"
+                  },
+                  "cases": [
+                    {
+                      "equals": "entry",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q119.field.entry"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "hill",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q119.field.hill"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "sister",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q119.field.sister"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "guard",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q119.field.guard"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "parley",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q119.field.parley"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "delay",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q119.field.delay"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": [
+                    {
+                      "op": "jump",
+                      "script": "q119.field.entry"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "story": {
+    "version": 1,
+    "modelVersion": "1.1",
+    "places": {
+      "camp": "商隊の夜営地",
+      "hill": "見張りの丘",
+      "guard": "荷馬車の守り場",
+      "parley": "会談の道標",
+      "detour": "迂回路の峠",
+      "transit": "移動中（現在地はワールド状態）"
+    },
+    "connections": [
+      [
+        "transit",
+        "camp"
+      ],
+      [
+        "transit",
+        "hill"
+      ],
+      [
+        "transit",
+        "guard"
+      ],
+      [
+        "transit",
+        "parley"
+      ],
+      [
+        "transit",
+        "detour"
+      ]
+    ],
+    "registry": {
+      "partyAt": {
+        "type": "enum",
+        "initial": "camp",
+        "values": [
+          "camp",
+          "hill",
+          "guard",
+          "parley",
+          "detour",
+          "transit"
+        ],
+        "meaning": "party の所在または保持者"
+      },
+      "ranaAt": {
+        "type": "enum",
+        "initial": "camp",
+        "values": [
+          "camp",
+          "hill",
+          "guard",
+          "parley",
+          "detour",
+          "transit"
+        ],
+        "meaning": "rana の所在または保持者"
+      },
+      "dekuAt": {
+        "type": "enum",
+        "initial": "guard",
+        "values": [
+          "camp",
+          "hill",
+          "guard",
+          "parley",
+          "detour",
+          "transit"
+        ],
+        "meaning": "deku の所在または保持者"
+      },
+      "brotherAt": {
+        "type": "enum",
+        "initial": "parley",
+        "values": [
+          "camp",
+          "hill",
+          "guard",
+          "parley",
+          "detour",
+          "transit"
+        ],
+        "meaning": "brother の所在または保持者"
+      },
+      "contact": {
+        "type": "boolean",
+        "initial": false,
+        "meaning": "contact"
+      },
+      "leak": {
+        "type": "boolean",
+        "initial": false,
+        "meaning": "leak"
+      },
+      "warned": {
+        "type": "boolean",
+        "initial": false,
+        "meaning": "warned"
+      },
+      "agreement": {
+        "type": "boolean",
+        "initial": false,
+        "meaning": "agreement"
+      },
+      "resolution": {
+        "type": "enum",
+        "initial": "open",
+        "values": [
+          "open",
+          "guard",
+          "parley",
+          "detour"
+        ],
+        "meaning": "現場で確定した結末"
+      }
+    },
+    "entities": {
+      "party": {
+        "holder": "partyAt",
+        "kind": "group"
+      },
+      "rana": {
+        "holder": "ranaAt",
+        "kind": "person",
+        "character": "e2_q119_rana"
+      },
+      "deku": {
+        "holder": "dekuAt",
+        "kind": "person",
+        "character": "e2_q119_deku"
+      },
+      "brother": {
+        "holder": "brotherAt",
+        "kind": "person",
+        "character": "e2_q119_brother"
+      }
+    },
+    "propositions": {},
+    "initialKnowledge": {},
+    "invariants": [],
+    "scenes": {
+      "entry": {
+        "title": "商隊の夜営地",
+        "place": "camp",
+        "cast": [
+          {
+            "entity": "rana",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q119.values.ranaAt"
+              },
+              "right": "camp"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "hill": {
+        "title": "見張りの丘",
+        "place": "hill",
+        "cast": [
+          {
+            "entity": "rana",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q119.values.ranaAt"
+              },
+              "right": "hill"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "sister": {
+        "title": "見張りの丘",
+        "place": "hill",
+        "cast": [
+          {
+            "entity": "rana",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q119.values.ranaAt"
+              },
+              "right": "hill"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "guard": {
+        "title": "荷馬車の守り場",
+        "place": "guard",
+        "cast": [
+          {
+            "entity": "deku",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q119.values.dekuAt"
+              },
+              "right": "guard"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "rana",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q119.values.ranaAt"
+              },
+              "right": "guard"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      },
+      "parley": {
+        "title": "会談の道標",
+        "place": "parley",
+        "cast": [
+          {
+            "entity": "rana",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q119.values.ranaAt"
+              },
+              "right": "parley"
+            },
+            "display": {
+              "x": 17,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "brother",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q119.values.brotherAt"
+              },
+              "right": "parley"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          },
+          {
+            "entity": "deku",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q119.values.dekuAt"
+              },
+              "right": "parley"
+            },
+            "display": {
+              "x": 83,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 2
+            }
+          }
+        ],
+        "requires": true
+      },
+      "delay": {
+        "title": "迂回路の峠",
+        "place": "detour",
+        "cast": [
+          {
+            "entity": "deku",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q119.values.dekuAt"
+              },
+              "right": "detour"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "rana",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q119.values.ranaAt"
+              },
+              "right": "detour"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      }
+    },
+    "actions": {
+      "entry_follow": {
+        "from": [
+          "entry"
+        ],
+        "to": "hill",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "rana"
+            ],
+            "path": [
+              "transit",
+              "hill"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          },
+          {
+            "op": "set",
+            "key": "contact",
+            "value": true
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "hill",
+          "companions": [
+            "rana"
+          ]
+        },
+        "depart": []
+      },
+      "hill_ask": {
+        "from": [
+          "hill"
+        ],
+        "to": "sister",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "leak",
+            "value": true
+          }
+        ],
+        "once": true
+      },
+      "hill_warn": {
+        "from": [
+          "hill"
+        ],
+        "to": "guard",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "rana"
+            ],
+            "path": [
+              "transit",
+              "guard"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          },
+          {
+            "op": "set",
+            "key": "warned",
+            "value": true
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "guard",
+          "companions": [
+            "rana"
+          ]
+        },
+        "depart": []
+      },
+      "sister_warn": {
+        "from": [
+          "sister"
+        ],
+        "to": "guard",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "rana"
+            ],
+            "path": [
+              "transit",
+              "guard"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          },
+          {
+            "op": "set",
+            "key": "warned",
+            "value": true
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "guard",
+          "companions": [
+            "rana"
+          ]
+        },
+        "depart": []
+      },
+      "guard_fight": {
+        "from": [
+          "guard"
+        ],
+        "ending": "guard",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "guard"
+          }
+        ],
+        "once": true
+      },
+      "guard_parley": {
+        "from": [
+          "guard"
+        ],
+        "to": "parley",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "deku",
+              "rana"
+            ],
+            "path": [
+              "transit",
+              "parley"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "parley",
+          "companions": [
+            "deku",
+            "rana"
+          ]
+        },
+        "depart": []
+      },
+      "guard_detour": {
+        "from": [
+          "guard"
+        ],
+        "to": "delay",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "deku",
+              "rana"
+            ],
+            "path": [
+              "transit",
+              "detour"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "detour",
+          "companions": [
+            "deku",
+            "rana"
+          ]
+        },
+        "depart": []
+      },
+      "parley_agree": {
+        "from": [
+          "parley"
+        ],
+        "ending": "parley",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "agreement",
+            "value": true
+          },
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "parley"
+          }
+        ],
+        "once": true
+      },
+      "parley_detour": {
+        "from": [
+          "parley"
+        ],
+        "to": "delay",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "deku",
+              "rana"
+            ],
+            "path": [
+              "transit",
+              "detour"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "detour",
+          "companions": [
+            "deku",
+            "rana"
+          ]
+        },
+        "depart": []
+      },
+      "delay_pass": {
+        "from": [
+          "delay"
+        ],
+        "ending": "detour",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "detour"
+          }
+        ],
+        "once": true
+      }
+    },
+    "endings": {
+      "guard": {
+        "op": "and",
+        "args": [
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q119.values.warned"
+            },
+            "right": true
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q119.values.resolution"
+            },
+            "right": "guard"
+          }
+        ]
+      },
+      "parley": {
+        "op": "and",
+        "args": [
+          {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q119.values.warned"
+                },
+                "right": true
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q119.values.agreement"
+                },
+                "right": true
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q119.values.resolution"
+            },
+            "right": "parley"
+          }
+        ]
+      },
+      "detour": {
+        "op": "and",
+        "args": [
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q119.values.dekuAt"
+            },
+            "right": "detour"
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q119.values.resolution"
+            },
+            "right": "detour"
+          }
+        ]
+      }
+    },
+    "worldPlaces": {
+      "camp": {
+        "kind": "town",
+        "location": "e2_q119_camp"
+      },
+      "hill": {
+        "kind": "town",
+        "location": "e2_q119_hill"
+      },
+      "guard": {
+        "kind": "town",
+        "location": "e2_q119_guard"
+      },
+      "parley": {
+        "kind": "town",
+        "location": "e2_q119_parley"
+      },
+      "detour": {
+        "kind": "town",
+        "location": "e2_q119_detour"
+      }
+    },
+    "revision": 1
+  }
+}

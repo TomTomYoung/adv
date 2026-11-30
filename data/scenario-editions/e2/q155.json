@@ -1,0 +1,1848 @@
+{
+  "schemaVersion": 1,
+  "id": "q155",
+  "number": 155,
+  "title": "味方の密告",
+  "client": "反乱軍のベルナ",
+  "brief": "襲撃予定を漏らした者を調べてください。",
+  "region": 6,
+  "type": "scene_graph",
+  "recommendedLevel": 6,
+  "requires": null,
+  "unlockHint": "反乱軍の連絡所のベルナの連絡所へ向かう。",
+  "events": [
+    {
+      "id": "q155_scene",
+      "title": "味方の密告：反乱軍のベルナ",
+      "points": [
+        {
+          "map": "region_6_f1",
+          "x": 8,
+          "y": 1,
+          "dungeon": "region_6"
+        }
+      ],
+      "kind": "decision",
+      "trigger": "interact",
+      "safe": true,
+      "script": "q155.visit",
+      "role": "decision",
+      "visibleWhen": {
+        "op": "and",
+        "args": [
+          {
+            "op": "or",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q155.stage"
+                },
+                "right": "active"
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q155.stage"
+                },
+                "right": "completed"
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "flags.legacyStoryRoutes.q155"
+            },
+            "right": true
+          }
+        ]
+      },
+      "dungeon": "region_6"
+    }
+  ],
+  "locations": [
+    {
+      "map": "region_6_f1",
+      "x": 8,
+      "y": 1,
+      "object": "q155_scene",
+      "role": "decision"
+    }
+  ],
+  "outcomes": {
+    "internal": {
+      "label": "承認手順の変更",
+      "text": "作戦の承認手順を変えた。ベルナは次の会議で、市民がいる時刻を最初に尋ねた。",
+      "gold": 117,
+      "xp": 81,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q155.values.resolution"
+        },
+        "right": "internal"
+      }
+    },
+    "public": {
+      "label": "割れた組織と告知",
+      "text": "組織は割れ、市民は計画されていた危険を知った。漏洩した兵にも仲間を危険にした責任が残った。",
+      "gold": 117,
+      "xp": 81,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q155.values.resolution"
+        },
+        "right": "public"
+      }
+    },
+    "hidden": {
+      "label": "秘匿した団結",
+      "text": "その場の分裂は避けた。同じ問題を防ぐ手順はできず、ベルナは次の作戦の説明に迷った。",
+      "gold": 117,
+      "xp": 81,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q155.values.resolution"
+        },
+        "right": "hidden"
+      }
+    }
+  },
+  "model": {
+    "source": "authoring/editions/e2/field-routes/regions.mjs",
+    "sourceDraft": "https://app.notion.com/p/3d7c3c1966b381c5aa9ce9c5bfc093ee",
+    "revision": "scenario-edition-e2-q155-r1",
+    "world": {
+      "truth": "密告文は標的の位置を省き、市民の集まる時刻だけを強調している。正義の密告として一方的に許さず、何を知り何を予測できなかったかを分ける。ベルナは裏切り者を裁くより先に、捕虜を取り戻したいと途中で目的を切り替える。",
+      "fixedPast": "反乱軍の連絡係ベルナは、仲間を密告した者を探している。密告者は穏健派の兵で、襲撃予定を漏らして市民の巻き添えを防いだ。しかしその情報で別の仲間が捕まり、本人はそこまで予測していない。"
+    },
+    "agents": [
+      {
+        "id": "cast",
+        "name": "反乱軍のベルナ",
+        "beliefsAndGoals": "反乱軍の連絡係ベルナは、仲間を密告した者を探している。密告者は穏健派の兵で、襲撃予定を漏らして市民の巻き添えを防いだ。しかしその情報で別の仲間が捕まり、本人はそこまで予測していない。"
+      },
+      {
+        "id": "party",
+        "name": "冒険者の隊",
+        "goal": "襲撃予定を漏らした者を調べてください。"
+      }
+    ],
+    "conflict": {
+      "design": "文書調査→密告者との面談→救出を先行／内部審議／公開告発。密告者を協力者にするなら本人の同意で移送情報を使える。救出に失敗しても責任の判断へ戻れる。真相を知らず疑わしい者を処罰する道では誤判定が後日判明する。"
+    },
+    "narrative": {
+      "viewpoint": "冒険者の観察と当事者の発言",
+      "units": [
+        {
+          "id": "entry_rescue_done",
+          "script": "q155.field.entry_rescue_done",
+          "assertion": {
+            "title": "捕虜の移送場",
+            "place": "rescue",
+            "cast": [],
+            "requires": true
+          }
+        },
+        {
+          "id": "entry_rescue_site",
+          "script": "q155.field.entry_rescue_site",
+          "assertion": {
+            "title": "捕虜の移送場",
+            "place": "rescue",
+            "cast": [],
+            "requires": true
+          }
+        },
+        {
+          "id": "entry",
+          "script": "q155.field.entry",
+          "assertion": {
+            "title": "ベルナの連絡所",
+            "place": "entry",
+            "cast": [
+              {
+                "entity": "entryResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q155.values.entryResidentAt"
+                  },
+                  "right": "entry"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "judge",
+          "script": "q155.field.judge",
+          "assertion": {
+            "title": "責任審議の会所",
+            "place": "judge",
+            "cast": [
+              {
+                "entity": "judgeResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q155.values.judgeResidentAt"
+                  },
+                  "right": "judge"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "entry_rescue_site_perform_escape_return",
+          "script": "q155.field.entry_rescue_site_perform_escape_return",
+          "assertion": {
+            "title": "捕虜の移送場",
+            "place": "rescue",
+            "cast": [],
+            "requires": true
+          }
+        },
+        {
+          "id": "entry_rescue_site_perform_loss_return",
+          "script": "q155.field.entry_rescue_site_perform_loss_return",
+          "assertion": {
+            "title": "捕虜の移送場",
+            "place": "rescue",
+            "cast": [],
+            "requires": true
+          }
+        }
+      ]
+    },
+    "audience": {
+      "initialHypothesis": "襲撃予定を漏らした者を調べてください。"
+    },
+    "reveal": {
+      "newInformation": "密告文は標的の位置を省き、市民の集まる時刻だけを強調している。正義の密告として一方的に許さず、何を知り何を予測できなかったかを分ける。ベルナは裏切り者を裁くより先に、捕虜を取り戻したいと途中で目的を切り替える。",
+      "retroactiveTargets": [
+        "source.request",
+        "source.disclosure"
+      ],
+      "policy": "各経路で提示した本文だけを後続の選択の根拠とする"
+    },
+    "beats": [
+      {
+        "id": "entry_rescue_done",
+        "script": "q155.field.entry_rescue_done",
+        "assertion": {
+          "title": "捕虜の移送場",
+          "place": "rescue",
+          "cast": [],
+          "requires": true
+        }
+      },
+      {
+        "id": "entry_rescue_site",
+        "script": "q155.field.entry_rescue_site",
+        "assertion": {
+          "title": "捕虜の移送場",
+          "place": "rescue",
+          "cast": [],
+          "requires": true
+        }
+      },
+      {
+        "id": "entry",
+        "script": "q155.field.entry",
+        "assertion": {
+          "title": "ベルナの連絡所",
+          "place": "entry",
+          "cast": [
+            {
+              "entity": "entryResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q155.values.entryResidentAt"
+                },
+                "right": "entry"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "judge",
+        "script": "q155.field.judge",
+        "assertion": {
+          "title": "責任審議の会所",
+          "place": "judge",
+          "cast": [
+            {
+              "entity": "judgeResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q155.values.judgeResidentAt"
+                },
+                "right": "judge"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "entry_rescue_site_perform_escape_return",
+        "script": "q155.field.entry_rescue_site_perform_escape_return",
+        "assertion": {
+          "title": "捕虜の移送場",
+          "place": "rescue",
+          "cast": [],
+          "requires": true
+        }
+      },
+      {
+        "id": "entry_rescue_site_perform_loss_return",
+        "script": "q155.field.entry_rescue_site_perform_loss_return",
+        "assertion": {
+          "title": "捕虜の移送場",
+          "place": "rescue",
+          "cast": [],
+          "requires": true
+        }
+      }
+    ],
+    "adaptation": {
+      "setting": "各地域の地下居住区・周辺集落への出張。場面内の移動は文章で表現",
+      "reward": "原稿の修理券・紹介等の報酬は、この版ではギルドの定額金・経験値へ換算。特殊な権利のUIや自動加入は提供しない",
+      "npc": "固有NPCは物語内の同行者。戦闘パーティーへ自動追加しない",
+      "limits": []
+    },
+    "stateRegistry": [
+      {
+        "path": "stories.q155.values.partyAt",
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "judge",
+          "rescue",
+          "transit"
+        ],
+        "meaning": "party の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q155.values.entryResidentAt",
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "judge",
+          "rescue",
+          "transit"
+        ],
+        "meaning": "entryResident の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q155.values.judgeResidentAt",
+        "type": "enum",
+        "initial": "judge",
+        "values": [
+          "entry",
+          "judge",
+          "rescue",
+          "transit"
+        ],
+        "meaning": "judgeResident の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q155.values.rescued",
+        "type": "boolean",
+        "initial": false,
+        "meaning": "rescued",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q155.values.resolution",
+        "type": "enum",
+        "initial": "open",
+        "values": [
+          "open",
+          "internal",
+          "public",
+          "hidden"
+        ],
+        "meaning": "現場で確定した結末",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      }
+    ],
+    "graph": [
+      {
+        "id": "entry_rescue_done",
+        "text": "捕虜を乗せた車列の到着を確認する。",
+        "options": [
+          {
+            "id": "continue",
+            "text": "責任審議の会所へ",
+            "to": "judge",
+            "action": "entry_rescue_done_continue"
+          }
+        ]
+      },
+      {
+        "id": "entry_rescue_site",
+        "text": "捕虜を乗せた車列の到着を確認する。",
+        "options": [
+          {
+            "id": "perform",
+            "text": "本人の同意した移送情報を使い、救出を先に試みる",
+            "to": "entry_rescue_done",
+            "action": "entry_rescue_site_perform",
+            "combat": true,
+            "when": true
+          },
+          {
+            "id": "back",
+            "text": "ベルナの連絡所へ戻る",
+            "to": "entry",
+            "action": "entry_rescue_site_back"
+          }
+        ]
+      },
+      {
+        "id": "entry",
+        "text": "密告文は標的の位置を省き、市民の集まる時刻を強調する。穏健派の兵は巻き添えを止めたかったが、その情報で仲間が捕まった。",
+        "options": [
+          {
+            "id": "rescue",
+            "text": "捕虜の移送場へ",
+            "to": "entry_rescue_site",
+            "action": "entry_rescue",
+            "when": true
+          },
+          {
+            "id": "judge",
+            "text": "責任をどう扱うか先に話す",
+            "to": "judge",
+            "action": "entry_judge",
+            "when": true
+          }
+        ]
+      },
+      {
+        "id": "judge",
+        "text": [
+          {
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q155.values.rescued"
+              },
+              "right": true
+            },
+            "yes": "捕虜を取り戻した。救出できたことは、漏洩の判断をすべて正当化しない。",
+            "no": "捕虜の救出は確認できていない。責任審議と救援の手配を分けて進める。"
+          }
+        ],
+        "options": [
+          {
+            "id": "internal",
+            "text": "市民被害と漏洩の責任を内部審議へ",
+            "to": "@internal",
+            "action": "judge_internal",
+            "when": true
+          },
+          {
+            "id": "public",
+            "text": "市民へ作戦と密告の両方を公表する",
+            "to": "@public",
+            "action": "judge_public",
+            "when": true
+          },
+          {
+            "id": "hidden",
+            "text": "短期の団結を優先し、組織内でも伏せる",
+            "to": "@hidden",
+            "action": "judge_hidden",
+            "when": true
+          }
+        ]
+      },
+      {
+        "id": "entry_rescue_site_perform_escape_return",
+        "text": "作戦を切り上げた。次の相談先は責任審議の会所だ。",
+        "options": [
+          {
+            "id": "return",
+            "text": "責任審議の会所へ",
+            "to": "judge",
+            "action": "entry_rescue_site_perform_escape_return_return"
+          }
+        ]
+      },
+      {
+        "id": "entry_rescue_site_perform_loss_return",
+        "text": "作戦を切り上げた。次の相談先は責任審議の会所だ。",
+        "options": [
+          {
+            "id": "return",
+            "text": "責任審議の会所へ",
+            "to": "judge",
+            "action": "entry_rescue_site_perform_loss_return_return"
+          }
+        ]
+      }
+    ],
+    "standard": {
+      "id": "game-scenario-model",
+      "version": "1.1",
+      "source": "https://app.notion.com/p/v1-1-3dac3c1966b38069ab3bf87729e453c4",
+      "adapter": "adv-story-state/1",
+      "scope": "quest-episode"
+    },
+    "edition": {
+      "id": "e2",
+      "revision": 1,
+      "inherits": "e1"
+    },
+    "entryScript": "q155.field.visit",
+    "preserveAcceptedRoute": true,
+    "currentStoryScriptPrefix": "q155.field.",
+    "interruptionRoutes": [],
+    "interruptionEntries": []
+  },
+  "scripts": {
+    "q155.scene.entry": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q155.node",
+          "value": "entry"
+        },
+        {
+          "op": "say",
+          "text": "密告文は標的の位置を省き、市民の集まる時刻を強調する。穏健派の兵は巻き添えを止めたかったが、その情報で仲間が捕まった。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "rescue",
+              "text": "本人の同意した移送情報を使い、救出を先に試みる",
+              "requirement": "戦闘。勝利時に行為を確定",
+              "commands": [
+                {
+                  "op": "battle.start",
+                  "encounter": "guard_6",
+                  "on_win": [
+                    {
+                      "op": "set",
+                      "target": "flags.quest.q155.rescued",
+                      "value": true
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q155.scene.judge"
+                    }
+                  ],
+                  "on_escape": [
+                    {
+                      "op": "say",
+                      "text": "退路へ戻った。作戦は確定していない。"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q155.scene.judge"
+                    }
+                  ],
+                  "on_lose": [
+                    {
+                      "op": "say",
+                      "text": "地上の救助班が隊を回収した。依頼の場を訪ねれば相談を再開できる。"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q155.scene.judge"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "judge",
+              "text": "責任をどう扱うか先に話す",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q155.scene.judge"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q155.scene.judge": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q155.node",
+          "value": "judge"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "flags.quest.q155.rescued"
+            },
+            "right": true
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "捕虜を取り戻した。救出できたことは、漏洩の判断をすべて正当化しない。"
+            }
+          ],
+          "else": [
+            {
+              "op": "say",
+              "text": "捕虜の救出は確認できていない。責任審議と救援の手配を分けて進める。"
+            }
+          ]
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "internal",
+              "text": "市民被害と漏洩の責任を内部審議へ",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q155.end.internal"
+                }
+              ]
+            },
+            {
+              "id": "public",
+              "text": "市民へ作戦と密告の両方を公表する",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q155.end.public"
+                }
+              ]
+            },
+            {
+              "id": "hidden",
+              "text": "短期の団結を優先し、組織内でも伏せる",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q155.end.hidden"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q155.end.internal": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q155.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "作戦の承認手順を変えた。ベルナは次の会議で、市民がいる時刻を最初に尋ねた。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q155",
+              "outcome": "internal"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q155.end.public": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q155.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "組織は割れ、市民は計画されていた危険を知った。漏洩した兵にも仲間を危険にした責任が残った。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q155",
+              "outcome": "public"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q155.end.hidden": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q155.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "その場の分裂は避けた。同じ問題を防ぐ手順はできず、ベルナは次の作戦の説明に迷った。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q155",
+              "outcome": "hidden"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q155.visit": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q155.stage"
+            },
+            "right": "completed"
+          },
+          "then": [
+            {
+              "op": "switch",
+              "value": {
+                "ref": "quests.q155.outcome"
+              },
+              "cases": [
+                {
+                  "equals": "internal",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "作戦の承認手順を変えた。ベルナは次の会議で、市民がいる時刻を最初に尋ねた。"
+                    }
+                  ]
+                },
+                {
+                  "equals": "public",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "組織は割れ、市民は計画されていた危険を知った。漏洩した兵にも仲間を危険にした責任が残った。"
+                    }
+                  ]
+                },
+                {
+                  "equals": "hidden",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "その場の分裂は避けた。同じ問題を防ぐ手順はできず、ベルナは次の作戦の説明に迷った。"
+                    }
+                  ]
+                }
+              ],
+              "default": []
+            }
+          ],
+          "else": [
+            {
+              "op": "switch",
+              "value": {
+                "ref": "flags.quest.q155.node"
+              },
+              "cases": [
+                {
+                  "equals": "entry",
+                  "commands": [
+                    {
+                      "op": "jump",
+                      "script": "q155.scene.entry"
+                    }
+                  ]
+                },
+                {
+                  "equals": "judge",
+                  "commands": [
+                    {
+                      "op": "jump",
+                      "script": "q155.scene.judge"
+                    }
+                  ]
+                }
+              ],
+              "default": [
+                {
+                  "op": "jump",
+                  "script": "q155.scene.entry"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q155.field.entry_rescue_done": {
+      "storyQuest": "q155",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q155",
+          "scene": "entry_rescue_done"
+        },
+        {
+          "op": "narrate",
+          "text": "捕虜を乗せた車列の到着を確認する。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "continue",
+              "text": "責任審議の会所へ",
+              "storyAction": {
+                "quest": "q155",
+                "action": "entry_rescue_done_continue"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q155",
+                  "action": "entry_rescue_done_continue"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q155.field.entry_rescue_site": {
+      "storyQuest": "q155",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q155",
+          "scene": "entry_rescue_site"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "flags.fieldRescue.q155"
+            },
+            "right": "entry_rescue_site_perform_loss"
+          },
+          "then": [
+            {
+              "op": "story.action",
+              "quest": "q155",
+              "action": "entry_rescue_site_perform_loss"
+            },
+            {
+              "op": "set",
+              "target": "flags.fieldRescue.q155",
+              "value": null
+            },
+            {
+              "op": "jump",
+              "script": "q155.field.entry_rescue_site_perform_loss_return"
+            }
+          ],
+          "else": []
+        },
+        {
+          "op": "narrate",
+          "text": "捕虜を乗せた車列の到着を確認する。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "perform",
+              "text": "本人の同意した移送情報を使い、救出を先に試みる",
+              "storyAction": {
+                "quest": "q155",
+                "action": "entry_rescue_site_perform"
+              },
+              "condition": true,
+              "requirement": "戦闘に勝つと次の場面へ進む。",
+              "commands": [
+                {
+                  "op": "battle.start",
+                  "encounter": "guard_6",
+                  "on_win": [
+                    {
+                      "op": "story.action",
+                      "quest": "q155",
+                      "action": "entry_rescue_site_perform"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q155.field.entry_rescue_done"
+                    }
+                  ],
+                  "on_escape": [
+                    {
+                      "op": "story.action",
+                      "quest": "q155",
+                      "action": "entry_rescue_site_perform_escape"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q155.field.entry_rescue_site_perform_escape_return"
+                    }
+                  ],
+                  "on_lose": [
+                    {
+                      "op": "set",
+                      "target": "flags.fieldRescue.q155",
+                      "value": "entry_rescue_site_perform_loss"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "ベルナの連絡所へ戻る",
+              "storyAction": {
+                "quest": "q155",
+                "action": "entry_rescue_site_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q155",
+                  "action": "entry_rescue_site_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q155.field.entry": {
+      "storyQuest": "q155",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q155",
+          "scene": "entry"
+        },
+        {
+          "op": "narrate",
+          "text": "密告文は標的の位置を省き、市民の集まる時刻を強調する。穏健派の兵は巻き添えを止めたかったが、その情報で仲間が捕まった。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "rescue",
+              "text": "捕虜の移送場へ",
+              "storyAction": {
+                "quest": "q155",
+                "action": "entry_rescue"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q155",
+                  "action": "entry_rescue"
+                }
+              ]
+            },
+            {
+              "id": "judge",
+              "text": "責任をどう扱うか先に話す",
+              "storyAction": {
+                "quest": "q155",
+                "action": "entry_judge"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q155",
+                  "action": "entry_judge"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q155.field.judge": {
+      "storyQuest": "q155",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q155",
+          "scene": "judge"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q155.values.rescued"
+            },
+            "right": true
+          },
+          "then": [
+            {
+              "op": "narrate",
+              "text": "捕虜を取り戻した。救出できたことは、漏洩の判断をすべて正当化しない。"
+            }
+          ],
+          "else": [
+            {
+              "op": "narrate",
+              "text": "捕虜の救出は確認できていない。責任審議と救援の手配を分けて進める。"
+            }
+          ]
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "internal",
+              "text": "市民被害と漏洩の責任を内部審議へ",
+              "storyAction": {
+                "quest": "q155",
+                "action": "judge_internal"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q155",
+                  "action": "judge_internal"
+                },
+                {
+                  "op": "jump",
+                  "script": "q155.field.end.internal"
+                }
+              ]
+            },
+            {
+              "id": "public",
+              "text": "市民へ作戦と密告の両方を公表する",
+              "storyAction": {
+                "quest": "q155",
+                "action": "judge_public"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q155",
+                  "action": "judge_public"
+                },
+                {
+                  "op": "jump",
+                  "script": "q155.field.end.public"
+                }
+              ]
+            },
+            {
+              "id": "hidden",
+              "text": "短期の団結を優先し、組織内でも伏せる",
+              "storyAction": {
+                "quest": "q155",
+                "action": "judge_hidden"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q155",
+                  "action": "judge_hidden"
+                },
+                {
+                  "op": "jump",
+                  "script": "q155.field.end.hidden"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q155.field.entry_rescue_site_perform_escape_return": {
+      "storyQuest": "q155",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q155",
+          "scene": "entry_rescue_site_perform_escape_return"
+        },
+        {
+          "op": "narrate",
+          "text": "作戦を切り上げた。次の相談先は責任審議の会所だ。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "return",
+              "text": "責任審議の会所へ",
+              "storyAction": {
+                "quest": "q155",
+                "action": "entry_rescue_site_perform_escape_return_return"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q155",
+                  "action": "entry_rescue_site_perform_escape_return_return"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q155.field.entry_rescue_site_perform_loss_return": {
+      "storyQuest": "q155",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q155",
+          "scene": "entry_rescue_site_perform_loss_return"
+        },
+        {
+          "op": "narrate",
+          "text": "作戦を切り上げた。次の相談先は責任審議の会所だ。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "return",
+              "text": "責任審議の会所へ",
+              "storyAction": {
+                "quest": "q155",
+                "action": "entry_rescue_site_perform_loss_return_return"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q155",
+                  "action": "entry_rescue_site_perform_loss_return_return"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q155.field.end.internal": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q155.end.internal"
+        }
+      ]
+    },
+    "q155.field.end.public": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q155.end.public"
+        }
+      ]
+    },
+    "q155.field.end.hidden": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q155.end.hidden"
+        }
+      ]
+    },
+    "q155.field.visit": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "flags.legacyStoryRoutes.q155"
+            },
+            "right": true
+          },
+          "then": [
+            {
+              "op": "jump",
+              "script": "q155.visit"
+            }
+          ],
+          "else": [
+            {
+              "op": "if",
+              "condition": {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q155.stage"
+                },
+                "right": "completed"
+              },
+              "then": [
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "quests.q155.outcome"
+                  },
+                  "cases": [
+                    {
+                      "equals": "internal",
+                      "commands": [
+                        {
+                          "op": "narrate",
+                          "text": "作戦の承認手順を変えた。ベルナは次の会議で、市民がいる時刻を最初に尋ねた。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "public",
+                      "commands": [
+                        {
+                          "op": "narrate",
+                          "text": "組織は割れ、市民は計画されていた危険を知った。漏洩した兵にも仲間を危険にした責任が残った。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "hidden",
+                      "commands": [
+                        {
+                          "op": "narrate",
+                          "text": "その場の分裂は避けた。同じ問題を防ぐ手順はできず、ベルナは次の作戦の説明に迷った。"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": []
+                }
+              ],
+              "else": [
+                {
+                  "op": "story.init",
+                  "quest": "q155"
+                },
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "stories.q155.scene"
+                  },
+                  "cases": [
+                    {
+                      "equals": "entry_rescue_done",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q155.field.entry_rescue_done"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "entry_rescue_site",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q155.field.entry_rescue_site"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "entry",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q155.field.entry"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "judge",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q155.field.judge"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "entry_rescue_site_perform_escape_return",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q155.field.entry_rescue_site_perform_escape_return"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "entry_rescue_site_perform_loss_return",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q155.field.entry_rescue_site_perform_loss_return"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": [
+                    {
+                      "op": "jump",
+                      "script": "q155.field.entry"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "story": {
+    "version": 1,
+    "modelVersion": "1.1",
+    "places": {
+      "entry": "ベルナの連絡所",
+      "judge": "責任審議の会所",
+      "rescue": "捕虜の移送場",
+      "transit": "移動中（現在地はワールド状態）"
+    },
+    "connections": [
+      [
+        "transit",
+        "entry"
+      ],
+      [
+        "transit",
+        "judge"
+      ],
+      [
+        "transit",
+        "rescue"
+      ]
+    ],
+    "registry": {
+      "partyAt": {
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "judge",
+          "rescue",
+          "transit"
+        ],
+        "meaning": "party の所在または保持者"
+      },
+      "entryResidentAt": {
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "judge",
+          "rescue",
+          "transit"
+        ],
+        "meaning": "entryResident の所在または保持者"
+      },
+      "judgeResidentAt": {
+        "type": "enum",
+        "initial": "judge",
+        "values": [
+          "entry",
+          "judge",
+          "rescue",
+          "transit"
+        ],
+        "meaning": "judgeResident の所在または保持者"
+      },
+      "rescued": {
+        "type": "boolean",
+        "initial": false,
+        "meaning": "rescued"
+      },
+      "resolution": {
+        "type": "enum",
+        "initial": "open",
+        "values": [
+          "open",
+          "internal",
+          "public",
+          "hidden"
+        ],
+        "meaning": "現場で確定した結末"
+      }
+    },
+    "entities": {
+      "party": {
+        "holder": "partyAt",
+        "kind": "group"
+      },
+      "entryResident": {
+        "holder": "entryResidentAt",
+        "kind": "person",
+        "character": "e2_q155_entryResident"
+      },
+      "judgeResident": {
+        "holder": "judgeResidentAt",
+        "kind": "person",
+        "character": "e2_q155_judgeResident"
+      }
+    },
+    "propositions": {},
+    "initialKnowledge": {},
+    "invariants": [],
+    "scenes": {
+      "entry_rescue_done": {
+        "title": "捕虜の移送場",
+        "place": "rescue",
+        "cast": [],
+        "requires": true
+      },
+      "entry_rescue_site": {
+        "title": "捕虜の移送場",
+        "place": "rescue",
+        "cast": [],
+        "requires": true
+      },
+      "entry": {
+        "title": "ベルナの連絡所",
+        "place": "entry",
+        "cast": [
+          {
+            "entity": "entryResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q155.values.entryResidentAt"
+              },
+              "right": "entry"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "judge": {
+        "title": "責任審議の会所",
+        "place": "judge",
+        "cast": [
+          {
+            "entity": "judgeResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q155.values.judgeResidentAt"
+              },
+              "right": "judge"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "entry_rescue_site_perform_escape_return": {
+        "title": "捕虜の移送場",
+        "place": "rescue",
+        "cast": [],
+        "requires": true
+      },
+      "entry_rescue_site_perform_loss_return": {
+        "title": "捕虜の移送場",
+        "place": "rescue",
+        "cast": [],
+        "requires": true
+      }
+    },
+    "actions": {
+      "entry_rescue_done_continue": {
+        "from": [
+          "entry_rescue_done"
+        ],
+        "to": "judge",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "judge"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "judge",
+          "companions": []
+        },
+        "depart": []
+      },
+      "entry_rescue_site_perform": {
+        "from": [
+          "entry_rescue_site"
+        ],
+        "to": "entry_rescue_done",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "rescued",
+            "value": true
+          }
+        ],
+        "once": false,
+        "escapeAction": "entry_rescue_site_perform_escape",
+        "lossAction": "entry_rescue_site_perform_loss"
+      },
+      "entry_rescue_site_back": {
+        "from": [
+          "entry_rescue_site"
+        ],
+        "to": "entry",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "entry"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "entry",
+          "companions": []
+        },
+        "depart": []
+      },
+      "entry_rescue": {
+        "from": [
+          "entry"
+        ],
+        "to": "entry_rescue_site",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "rescue"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "rescue",
+          "companions": []
+        },
+        "depart": []
+      },
+      "entry_judge": {
+        "from": [
+          "entry"
+        ],
+        "to": "judge",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "judge"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "judge",
+          "companions": []
+        },
+        "depart": []
+      },
+      "judge_internal": {
+        "from": [
+          "judge"
+        ],
+        "ending": "internal",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "internal"
+          }
+        ],
+        "once": false
+      },
+      "judge_public": {
+        "from": [
+          "judge"
+        ],
+        "ending": "public",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "public"
+          }
+        ],
+        "once": false
+      },
+      "judge_hidden": {
+        "from": [
+          "judge"
+        ],
+        "ending": "hidden",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "hidden"
+          }
+        ],
+        "once": false
+      },
+      "entry_rescue_site_perform_escape_return_return": {
+        "from": [
+          "entry_rescue_site_perform_escape_return"
+        ],
+        "to": "judge",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "judge"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "judge",
+          "companions": []
+        },
+        "depart": []
+      },
+      "entry_rescue_site_perform_escape": {
+        "from": [
+          "entry_rescue_site"
+        ],
+        "to": "entry_rescue_site_perform_escape_return",
+        "requires": true,
+        "once": false,
+        "effects": []
+      },
+      "entry_rescue_site_perform_loss_return_return": {
+        "from": [
+          "entry_rescue_site_perform_loss_return"
+        ],
+        "to": "judge",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "judge"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "judge",
+          "companions": []
+        },
+        "depart": []
+      },
+      "entry_rescue_site_perform_loss": {
+        "from": [
+          "entry_rescue_site"
+        ],
+        "to": "entry_rescue_site_perform_loss_return",
+        "requires": true,
+        "once": false,
+        "effects": []
+      }
+    },
+    "endings": {
+      "internal": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q155.values.resolution"
+        },
+        "right": "internal"
+      },
+      "public": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q155.values.resolution"
+        },
+        "right": "public"
+      },
+      "hidden": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q155.values.resolution"
+        },
+        "right": "hidden"
+      }
+    },
+    "worldPlaces": {
+      "entry": {
+        "kind": "town",
+        "location": "e2_q155_entry"
+      },
+      "judge": {
+        "kind": "town",
+        "location": "e2_q155_judge"
+      },
+      "rescue": {
+        "kind": "town",
+        "location": "e2_q155_rescue"
+      }
+    },
+    "revision": 1
+  }
+}

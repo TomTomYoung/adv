@@ -1,0 +1,91 @@
+name: Verify remaining field routes
+on:
+  pull_request:
+    paths:
+      - 'authoring/editions/e2/field-routes/**'
+      - 'tools/build-field-routes.mjs'
+      - 'tools/browser-field-routes.mjs'
+      - 'tests/field-route*.mjs'
+      - 'src/core/**'
+      - 'src/application/quest-playtest.js'
+      - 'authoring/editions/e2/facility-quest.mjs'
+      - 'tools/preserved-world-quest.mjs'
+      - 'tools/verify-market-published.mjs'
+      - 'tools/verify-published-saves.mjs'
+      - 'data/scenario-editions/e2/q11[5-9].json'
+      - 'data/scenario-editions/e2/q12?.json'
+      - 'data/scenario-editions/e2/q130.json'
+      - 'data/scenario-editions/e2/q15[1-9].json'
+      - 'data/scenario-editions/e2/q160.json'
+      - 'data/scenario-editions/e2/q19[1-9].json'
+      - 'data/scenario-editions/e2/q200.json'
+      - '.github/workflows/remaining-field-routes.yml'
+  push:
+    branches: [master]
+    paths:
+      - 'authoring/editions/e2/field-routes/**'
+      - 'tools/build-field-routes.mjs'
+      - 'tools/browser-field-routes.mjs'
+      - 'tests/field-route*.mjs'
+      - '.github/workflows/remaining-field-routes.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: remaining-field-routes-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  field:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    container:
+      image: mcr.microsoft.com/playwright:v1.58.2-noble
+      options: --ipc=host
+    strategy:
+      fail-fast: false
+      matrix:
+        quests:
+          - q115,q116,q117
+          - q118,q119,q120
+          - q121,q122,q123,q124,q125
+          - q126,q127,q128,q129,q130
+          - q151,q152,q153,q154,q155
+          - q156,q157,q158,q159,q160
+          - q191,q192,q193,q194,q195
+          - q196,q197,q198,q199,q200
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false playwright@1.58.2
+      - if: github.event_name != 'push'
+        name: Play parties and verify saved screens
+        shell: bash
+        run: |
+          IFS=, read -ra quests <<< "$QUESTS"
+          node tools/browser-field-routes.mjs "${quests[@]}"
+        env:
+          QUESTS: ${{ matrix.quests }}
+      - if: github.event_name != 'push'
+        name: Play served revision and resume earlier acceptances
+        shell: bash
+        run: |
+          python3 -m http.server 8000 --bind 127.0.0.1 >/tmp/field-http.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid"' EXIT
+          node tools/verify-market-published.mjs --field "$QUESTS"
+        env:
+          ADV_TRIAL_BASE_URL: http://127.0.0.1:8000/
+          QUESTS: ${{ matrix.quests }}
+      - if: github.event_name == 'push'
+        name: Play deployed revision and resume earlier acceptances
+        run: node tools/verify-market-published.mjs --field "$QUESTS"
+        env:
+          QUESTS: ${{ matrix.quests }}
+      - if: github.event_name != 'push' && always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: field-${{ matrix.quests }}
+          path: /tmp/field-routes/*/normal-trials.json
+          retention-days: 7

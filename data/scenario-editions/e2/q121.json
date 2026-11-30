@@ -1,0 +1,3764 @@
+{
+  "schemaVersion": 1,
+  "id": "q121",
+  "number": 121,
+  "title": "百匹目の狼",
+  "client": "牧場主と老猟師バスク",
+  "brief": "羊を襲う狼への対処をお願いする。老猟師が最後の一頭を望んでいる。",
+  "region": 3,
+  "type": "scene_graph",
+  "recommendedLevel": 3,
+  "requires": null,
+  "unlockHint": "羊牧場と狼の通り道の牧場の母屋へ向かう。",
+  "events": [
+    {
+      "id": "q121_scene",
+      "title": "百匹目の狼：牧場主と老猟師バスク",
+      "points": [
+        {
+          "map": "region_3_f1",
+          "x": 2,
+          "y": 1,
+          "dungeon": "region_3"
+        }
+      ],
+      "kind": "decision",
+      "trigger": "interact",
+      "safe": true,
+      "script": "q121.visit",
+      "role": "decision",
+      "visibleWhen": {
+        "op": "and",
+        "args": [
+          {
+            "op": "or",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q121.stage"
+                },
+                "right": "active"
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q121.stage"
+                },
+                "right": "completed"
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "flags.legacyStoryRoutes.q121"
+            },
+            "right": true
+          }
+        ]
+      },
+      "dungeon": "region_3"
+    }
+  ],
+  "locations": [
+    {
+      "map": "region_3_f1",
+      "x": 2,
+      "y": 1,
+      "object": "q121_scene",
+      "role": "decision"
+    }
+  ],
+  "outcomes": {
+    "together": {
+      "label": "共猟の報告",
+      "text": "狼の被害は止まった。最後の一撃を誰の功績にするか、バスクが自分で娘へ話した。猟帳の次の頁には兄の名を書いた。",
+      "gold": 81,
+      "xp": 63,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q121.values.resolution"
+        },
+        "right": "together"
+      }
+    },
+    "alone": {
+      "label": "誓いに加えない討伐",
+      "text": "あなたの隊が倒した狼を、猟師の百頭目とは呼ばなかった。羊は囲いへ戻り、誓いの扱いはバスクに残った。",
+      "gold": 81,
+      "xp": 63,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q121.values.resolution"
+        },
+        "right": "alone"
+      }
+    },
+    "retire": {
+      "label": "猟帳を閉じる",
+      "text": "今夜は囲いが羊を守る。狼は残り、次の防衛当番が必要だ。娘は閉じた猟帳を本棚へ戻した。",
+      "gold": 81,
+      "xp": 63,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q121.values.resolution"
+        },
+        "right": "retire"
+      }
+    }
+  },
+  "model": {
+    "source": "authoring/editions/e2/field-routes/regions.mjs",
+    "sourceDraft": "https://app.notion.com/p/3d7c3c1966b38125aeffc8f5049e6960",
+    "revision": "scenario-edition-e2-q121-r1",
+    "world": {
+      "truth": "父の猟帳には九十九の印があるが、最後の印だけ何度も書き直されている。百頭を達成できないのではなく、達成すれば兄を忘れるのではないかと恐れている。狼は実際に羊を襲っており、猟師の事情を知っても防衛の必要は消えない。",
+      "fixedPast": "牧場主の依頼で狼を追うと、老猟師バスクが最後の一頭だけ譲れと言う。彼は百頭倒せば亡き兄への弔いが済むと誓い、今は九十九頭だ。牧場主は数字より今夜の羊を守ってほしく、バスクの娘は誓いが終わった後の父を心配している。"
+    },
+    "agents": [
+      {
+        "id": "cast",
+        "name": "牧場主と老猟師バスク",
+        "beliefsAndGoals": "牧場主の依頼で狼を追うと、老猟師バスクが最後の一頭だけ譲れと言う。彼は百頭倒せば亡き兄への弔いが済むと誓い、今は九十九頭だ。牧場主は数字より今夜の羊を守ってほしく、バスクの娘は誓いが終わった後の父を心配している。"
+      },
+      {
+        "id": "party",
+        "name": "冒険者の隊",
+        "goal": "羊を襲う狼への対処をお願いする。老猟師が最後の一頭を望んでいる。"
+      }
+    ],
+    "conflict": {
+      "design": "牧場→巣の追跡／囲い修繕→バスクとの対話→共猟／単独討伐／防衛と引退。共猟は生存して同行する本人が必要だ。退却なら囲いへ戻れる。修繕のみでも今夜の防衛を達成できるが、狼は後日の地域危険として残る。"
+    },
+    "narrative": {
+      "viewpoint": "冒険者の観察と当事者の発言",
+      "units": [
+        {
+          "id": "entry_fence_done",
+          "script": "q121.field.entry_fence_done",
+          "assertion": {
+            "title": "壊れた羊囲い",
+            "place": "fence",
+            "cast": [
+              {
+                "entity": "hunter",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q121.values.hunterAt"
+                  },
+                  "right": "fence"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "entry_fence_site",
+          "script": "q121.field.entry_fence_site",
+          "assertion": {
+            "title": "壊れた羊囲い",
+            "place": "fence",
+            "cast": [
+              {
+                "entity": "hunter",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q121.values.hunterAt"
+                  },
+                  "right": "fence"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "entry",
+          "script": "q121.field.entry",
+          "assertion": {
+            "title": "牧場の母屋",
+            "place": "entry",
+            "cast": [
+              {
+                "entity": "hunter",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q121.values.hunterAt"
+                  },
+                  "right": "entry"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "entryResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q121.values.entryResidentAt"
+                  },
+                  "right": "entry"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "talk_hunt_done",
+          "script": "q121.field.talk_hunt_done",
+          "assertion": {
+            "title": "狼の通り道",
+            "place": "hunt",
+            "cast": [
+              {
+                "entity": "hunter",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q121.values.hunterAt"
+                  },
+                  "right": "hunt"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "talk_hunt_site",
+          "script": "q121.field.talk_hunt_site",
+          "assertion": {
+            "title": "狼の通り道",
+            "place": "hunt",
+            "cast": [
+              {
+                "entity": "hunter",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q121.values.hunterAt"
+                  },
+                  "right": "hunt"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "talk_alone_done",
+          "script": "q121.field.talk_alone_done",
+          "assertion": {
+            "title": "狼の通り道",
+            "place": "hunt",
+            "cast": [
+              {
+                "entity": "hunter",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q121.values.hunterAt"
+                  },
+                  "right": "hunt"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "talk_alone_site",
+          "script": "q121.field.talk_alone_site",
+          "assertion": {
+            "title": "狼の通り道",
+            "place": "hunt",
+            "cast": [
+              {
+                "entity": "hunter",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q121.values.hunterAt"
+                  },
+                  "right": "hunt"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "talk",
+          "script": "q121.field.talk",
+          "assertion": {
+            "title": "囲いの番小屋",
+            "place": "talk",
+            "cast": [
+              {
+                "entity": "hunter",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q121.values.hunterAt"
+                  },
+                  "right": "talk"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "report",
+          "script": "q121.field.report",
+          "assertion": {
+            "title": "牧場主の帳場",
+            "place": "report",
+            "cast": [
+              {
+                "entity": "hunter",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q121.values.hunterAt"
+                  },
+                  "right": "report"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "reportResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q121.values.reportResidentAt"
+                  },
+                  "right": "report"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "talk_hunt_site_perform_escape_return",
+          "script": "q121.field.talk_hunt_site_perform_escape_return",
+          "assertion": {
+            "title": "狼の通り道",
+            "place": "hunt",
+            "cast": [
+              {
+                "entity": "hunter",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q121.values.hunterAt"
+                  },
+                  "right": "hunt"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "talk_alone_site_perform_escape_return",
+          "script": "q121.field.talk_alone_site_perform_escape_return",
+          "assertion": {
+            "title": "狼の通り道",
+            "place": "hunt",
+            "cast": [
+              {
+                "entity": "hunter",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q121.values.hunterAt"
+                  },
+                  "right": "hunt"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        }
+      ]
+    },
+    "audience": {
+      "initialHypothesis": "羊を襲う狼への対処をお願いする。老猟師が最後の一頭を望んでいる。"
+    },
+    "reveal": {
+      "newInformation": "父の猟帳には九十九の印があるが、最後の印だけ何度も書き直されている。百頭を達成できないのではなく、達成すれば兄を忘れるのではないかと恐れている。狼は実際に羊を襲っており、猟師の事情を知っても防衛の必要は消えない。",
+      "retroactiveTargets": [
+        "source.request",
+        "source.disclosure"
+      ],
+      "policy": "各経路で提示した本文だけを後続の選択の根拠とする"
+    },
+    "beats": [
+      {
+        "id": "entry_fence_done",
+        "script": "q121.field.entry_fence_done",
+        "assertion": {
+          "title": "壊れた羊囲い",
+          "place": "fence",
+          "cast": [
+            {
+              "entity": "hunter",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q121.values.hunterAt"
+                },
+                "right": "fence"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "entry_fence_site",
+        "script": "q121.field.entry_fence_site",
+        "assertion": {
+          "title": "壊れた羊囲い",
+          "place": "fence",
+          "cast": [
+            {
+              "entity": "hunter",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q121.values.hunterAt"
+                },
+                "right": "fence"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "entry",
+        "script": "q121.field.entry",
+        "assertion": {
+          "title": "牧場の母屋",
+          "place": "entry",
+          "cast": [
+            {
+              "entity": "hunter",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q121.values.hunterAt"
+                },
+                "right": "entry"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "entryResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q121.values.entryResidentAt"
+                },
+                "right": "entry"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "talk_hunt_done",
+        "script": "q121.field.talk_hunt_done",
+        "assertion": {
+          "title": "狼の通り道",
+          "place": "hunt",
+          "cast": [
+            {
+              "entity": "hunter",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q121.values.hunterAt"
+                },
+                "right": "hunt"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "talk_hunt_site",
+        "script": "q121.field.talk_hunt_site",
+        "assertion": {
+          "title": "狼の通り道",
+          "place": "hunt",
+          "cast": [
+            {
+              "entity": "hunter",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q121.values.hunterAt"
+                },
+                "right": "hunt"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "talk_alone_done",
+        "script": "q121.field.talk_alone_done",
+        "assertion": {
+          "title": "狼の通り道",
+          "place": "hunt",
+          "cast": [
+            {
+              "entity": "hunter",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q121.values.hunterAt"
+                },
+                "right": "hunt"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "talk_alone_site",
+        "script": "q121.field.talk_alone_site",
+        "assertion": {
+          "title": "狼の通り道",
+          "place": "hunt",
+          "cast": [
+            {
+              "entity": "hunter",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q121.values.hunterAt"
+                },
+                "right": "hunt"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "talk",
+        "script": "q121.field.talk",
+        "assertion": {
+          "title": "囲いの番小屋",
+          "place": "talk",
+          "cast": [
+            {
+              "entity": "hunter",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q121.values.hunterAt"
+                },
+                "right": "talk"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "report",
+        "script": "q121.field.report",
+        "assertion": {
+          "title": "牧場主の帳場",
+          "place": "report",
+          "cast": [
+            {
+              "entity": "hunter",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q121.values.hunterAt"
+                },
+                "right": "report"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "reportResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q121.values.reportResidentAt"
+                },
+                "right": "report"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "talk_hunt_site_perform_escape_return",
+        "script": "q121.field.talk_hunt_site_perform_escape_return",
+        "assertion": {
+          "title": "狼の通り道",
+          "place": "hunt",
+          "cast": [
+            {
+              "entity": "hunter",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q121.values.hunterAt"
+                },
+                "right": "hunt"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "talk_alone_site_perform_escape_return",
+        "script": "q121.field.talk_alone_site_perform_escape_return",
+        "assertion": {
+          "title": "狼の通り道",
+          "place": "hunt",
+          "cast": [
+            {
+              "entity": "hunter",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q121.values.hunterAt"
+                },
+                "right": "hunt"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      }
+    ],
+    "adaptation": {
+      "setting": "各地域の地下居住区・周辺集落への出張。場面内の移動は文章で表現",
+      "reward": "原稿の修理券・紹介等の報酬は、この版ではギルドの定額金・経験値へ換算。特殊な権利のUIや自動加入は提供しない",
+      "npc": "固有NPCは物語内の同行者。戦闘パーティーへ自動追加しない",
+      "limits": []
+    },
+    "stateRegistry": [
+      {
+        "path": "stories.q121.values.partyAt",
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "talk",
+          "fence",
+          "hunt",
+          "report",
+          "transit"
+        ],
+        "meaning": "party の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q121.values.entryResidentAt",
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "talk",
+          "fence",
+          "hunt",
+          "report",
+          "transit"
+        ],
+        "meaning": "entryResident の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q121.values.reportResidentAt",
+        "type": "enum",
+        "initial": "report",
+        "values": [
+          "entry",
+          "talk",
+          "fence",
+          "hunt",
+          "report",
+          "transit"
+        ],
+        "meaning": "reportResident の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q121.values.hunterAt",
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "talk",
+          "fence",
+          "hunt",
+          "report",
+          "transit"
+        ],
+        "meaning": "hunter の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q121.values.fence",
+        "type": "boolean",
+        "initial": false,
+        "meaning": "fence",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q121.values.method",
+        "type": "enum",
+        "initial": "unset",
+        "values": [
+          "unset",
+          "together",
+          "alone"
+        ],
+        "meaning": "method",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q121.values.resolution",
+        "type": "enum",
+        "initial": "open",
+        "values": [
+          "open",
+          "together",
+          "alone",
+          "retire"
+        ],
+        "meaning": "現場で確定した結末",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      }
+    ],
+    "graph": [
+      {
+        "id": "entry_fence_done",
+        "text": "柵の縄が切れ、杭が傾いている。",
+        "options": [
+          {
+            "id": "continue",
+            "text": "囲いの番小屋へ",
+            "to": "talk",
+            "action": "entry_fence_done_continue"
+          }
+        ]
+      },
+      {
+        "id": "entry_fence_site",
+        "text": "柵の縄が切れ、杭が傾いている。",
+        "options": [
+          {
+            "id": "perform",
+            "text": "縄一つで囲いを修繕し、今夜の防衛を作る",
+            "to": "entry_fence_done",
+            "action": "entry_fence_site_perform",
+            "when": true
+          },
+          {
+            "id": "back",
+            "text": "牧場の母屋へ戻る",
+            "to": "entry",
+            "action": "entry_fence_site_back"
+          }
+        ]
+      },
+      {
+        "id": "entry",
+        "text": "バスクの猟帳には九十九の印がある。最後の印だけ、何度も消してある。「百にしたら、兄を忘れそうでな」娘は帳面を捨てようとはしなかった。",
+        "options": [
+          {
+            "id": "fence",
+            "text": "壊れた羊囲いへ",
+            "to": "entry_fence_site",
+            "action": "entry_fence",
+            "when": true
+          },
+          {
+            "id": "talk",
+            "text": "猟師と次の一頭について話す",
+            "to": "talk",
+            "action": "entry_talk",
+            "when": true
+          }
+        ]
+      },
+      {
+        "id": "talk_hunt_done",
+        "text": "足跡は牧柵から外の草原へ延びている。",
+        "options": [
+          {
+            "id": "continue",
+            "text": "牧場主の帳場へ",
+            "to": "report",
+            "action": "talk_hunt_done_continue"
+          }
+        ]
+      },
+      {
+        "id": "talk_hunt_site",
+        "text": "足跡は牧柵から外の草原へ延びている。",
+        "options": [
+          {
+            "id": "perform",
+            "text": "バスクと現場へ行き、功績の語り方は本人に委ねる",
+            "to": "talk_hunt_done",
+            "action": "talk_hunt_site_perform",
+            "combat": true,
+            "when": true
+          },
+          {
+            "id": "back",
+            "text": "囲いの番小屋へ戻る",
+            "to": "talk",
+            "action": "talk_hunt_site_back"
+          }
+        ]
+      },
+      {
+        "id": "talk_alone_done",
+        "text": "足跡は牧柵から外の草原へ延びている。",
+        "options": [
+          {
+            "id": "continue",
+            "text": "牧場主の帳場へ",
+            "to": "report",
+            "action": "talk_alone_done_continue"
+          }
+        ]
+      },
+      {
+        "id": "talk_alone_site",
+        "text": "足跡は牧柵から外の草原へ延びている。",
+        "options": [
+          {
+            "id": "perform",
+            "text": "自分の隊だけで討伐する",
+            "to": "talk_alone_done",
+            "action": "talk_alone_site_perform",
+            "combat": true,
+            "when": true
+          },
+          {
+            "id": "back",
+            "text": "囲いの番小屋へ戻る",
+            "to": "talk",
+            "action": "talk_alone_site_back"
+          }
+        ]
+      },
+      {
+        "id": "talk",
+        "text": [
+          {
+            "when": {
+              "op": "gte",
+              "left": {
+                "op": "record_count",
+                "metric": "kills",
+                "id": "moor_wolf",
+                "sinceQuest": "q121"
+              },
+              "right": 1
+            },
+            "yes": "今回あなたの隊が倒した狼は記録に残っている。猟師の過去九十九頭には加えない。",
+            "no": "牧場への危険はまだ残る。共猟ではバスクは現場を案内し、戦闘はあなたの隊が担当する。"
+          }
+        ],
+        "options": [
+          {
+            "id": "hunt",
+            "text": "狼の通り道へ",
+            "to": "talk_hunt_site",
+            "action": "talk_hunt",
+            "when": true
+          },
+          {
+            "id": "alone",
+            "text": "狼の通り道へ",
+            "to": "talk_alone_site",
+            "action": "talk_alone",
+            "when": true
+          },
+          {
+            "id": "retire",
+            "text": "囲いで今夜を守り、引退の意思を尊重する",
+            "to": "@retire",
+            "action": "talk_retire",
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q121.values.fence"
+                  },
+                  "right": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "report",
+        "text": "今回の隊の撃破記録に狼が一頭加わった。牧場の被害への対処と、猟師本人の誓いは別々に報告する。",
+        "options": [
+          {
+            "id": "together",
+            "text": "共猟での各人の役割を報告する",
+            "to": "@together",
+            "action": "report_together",
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "eq",
+                      "left": {
+                        "ref": "stories.q121.values.method"
+                      },
+                      "right": "together"
+                    },
+                    {
+                      "op": "gte",
+                      "left": {
+                        "op": "record_count",
+                        "metric": "kills",
+                        "id": "moor_wolf",
+                        "sinceQuest": "q121"
+                      },
+                      "right": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "alone",
+            "text": "隊による討伐として報告する",
+            "to": "@alone",
+            "action": "report_alone",
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "eq",
+                      "left": {
+                        "ref": "stories.q121.values.method"
+                      },
+                      "right": "alone"
+                    },
+                    {
+                      "op": "gte",
+                      "left": {
+                        "op": "record_count",
+                        "metric": "kills",
+                        "id": "moor_wolf",
+                        "sinceQuest": "q121"
+                      },
+                      "right": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "talk_hunt_site_perform_escape_return",
+        "text": "作戦を切り上げた。次の相談先は囲いの番小屋だ。",
+        "options": [
+          {
+            "id": "return",
+            "text": "囲いの番小屋へ",
+            "to": "talk",
+            "action": "talk_hunt_site_perform_escape_return_return"
+          }
+        ]
+      },
+      {
+        "id": "talk_alone_site_perform_escape_return",
+        "text": "作戦を切り上げた。次の相談先は囲いの番小屋だ。",
+        "options": [
+          {
+            "id": "return",
+            "text": "囲いの番小屋へ",
+            "to": "talk",
+            "action": "talk_alone_site_perform_escape_return_return"
+          }
+        ]
+      }
+    ],
+    "standard": {
+      "id": "game-scenario-model",
+      "version": "1.1",
+      "source": "https://app.notion.com/p/v1-1-3dac3c1966b38069ab3bf87729e453c4",
+      "adapter": "adv-story-state/1",
+      "scope": "quest-episode"
+    },
+    "edition": {
+      "id": "e2",
+      "revision": 1,
+      "inherits": "e1"
+    },
+    "entryScript": "q121.field.visit",
+    "preserveAcceptedRoute": true,
+    "currentStoryScriptPrefix": "q121.field.",
+    "interruptionEntries": [
+      "q121.visit",
+      "q121.field.visit"
+    ],
+    "interruptionRoutes": [
+      {
+        "from": "q121.scene.entry",
+        "action": "fence",
+        "option": "fence_supplies",
+        "shortage": "q121.scene.entry.fence.shortage",
+        "resume": "q121.scene.entry.fence.resume",
+        "cost": {
+          "rope": 1
+        }
+      },
+      {
+        "from": "q121.field.entry_fence_site",
+        "action": "perform",
+        "option": "perform_supplies",
+        "shortage": "q121.field.entry_fence_site.perform.shortage",
+        "resume": "q121.field.entry_fence_site.perform.resume",
+        "cost": {
+          "rope": 1
+        }
+      }
+    ]
+  },
+  "scripts": {
+    "q121.scene.entry": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q121.node",
+          "value": "entry"
+        },
+        {
+          "op": "say",
+          "text": "バスクの猟帳には九十九の印がある。最後の印だけ、何度も消してある。「百にしたら、兄を忘れそうでな」娘は帳面を捨てようとはしなかった。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "fence",
+              "text": "縄一つで囲いを修繕し、今夜の防衛を作る",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "has_item",
+                    "item": "rope",
+                    "count": 1
+                  }
+                ]
+              },
+              "requirement": "縄 1消費",
+              "commands": [
+                {
+                  "op": "item.take",
+                  "item": "rope",
+                  "count": 1
+                },
+                {
+                  "op": "set",
+                  "target": "flags.quest.q121.fence",
+                  "value": true
+                },
+                {
+                  "op": "jump",
+                  "script": "q121.scene.talk"
+                }
+              ]
+            },
+            {
+              "id": "talk",
+              "text": "猟師と次の一頭について話す",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q121.scene.talk"
+                }
+              ]
+            },
+            {
+              "id": "fence_supplies",
+              "text": "補修用の縄1個を用意しに戻る",
+              "condition": {
+                "op": "not",
+                "arg": {
+                  "op": "has_item",
+                  "item": "rope",
+                  "count": 1
+                }
+              },
+              "visibleWhen": {
+                "op": "not",
+                "arg": {
+                  "op": "has_item",
+                  "item": "rope",
+                  "count": 1
+                }
+              },
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q121.scene.entry.fence.shortage"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q121.scene.talk": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q121.node",
+          "value": "talk"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "op": "gte",
+            "left": {
+              "op": "record_count",
+              "metric": "kills",
+              "id": "moor_wolf",
+              "sinceQuest": "q121"
+            },
+            "right": 1
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "今回あなたの隊が倒した狼は記録に残っている。猟師の過去九十九頭には加えない。"
+            }
+          ],
+          "else": [
+            {
+              "op": "say",
+              "text": "牧場への危険はまだ残る。共猟ではバスクは現場を案内し、戦闘はあなたの隊が担当する。"
+            }
+          ]
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "hunt",
+              "text": "バスクと現場へ行き、功績の語り方は本人に委ねる",
+              "requirement": "戦闘。勝利時に行為を確定",
+              "commands": [
+                {
+                  "op": "battle.start",
+                  "encounter": "story_121",
+                  "on_win": [
+                    {
+                      "op": "set",
+                      "target": "flags.quest.q121.method",
+                      "value": "together"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q121.scene.report"
+                    }
+                  ],
+                  "on_escape": [
+                    {
+                      "op": "say",
+                      "text": "退路へ戻った。作戦は確定していない。"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q121.scene.talk"
+                    }
+                  ],
+                  "on_lose": [
+                    {
+                      "op": "say",
+                      "text": "地上の救助班が隊を回収した。依頼の場を訪ねれば相談を再開できる。"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "alone",
+              "text": "自分の隊だけで討伐する",
+              "requirement": "戦闘。勝利時に行為を確定",
+              "commands": [
+                {
+                  "op": "battle.start",
+                  "encounter": "story_121",
+                  "on_win": [
+                    {
+                      "op": "set",
+                      "target": "flags.quest.q121.method",
+                      "value": "alone"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q121.scene.report"
+                    }
+                  ],
+                  "on_escape": [
+                    {
+                      "op": "say",
+                      "text": "退路へ戻った。作戦は確定していない。"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q121.scene.talk"
+                    }
+                  ],
+                  "on_lose": [
+                    {
+                      "op": "say",
+                      "text": "地上の救助班が隊を回収した。依頼の場を訪ねれば相談を再開できる。"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "retire",
+              "text": "囲いで今夜を守り、引退の意思を尊重する",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "flags.quest.q121.fence"
+                    },
+                    "right": true
+                  }
+                ]
+              },
+              "requirement": "先に関係者との確認が必要",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q121.end.retire"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q121.scene.report": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q121.node",
+          "value": "report"
+        },
+        {
+          "op": "say",
+          "text": "今回の隊の撃破記録に狼が一頭加わった。牧場の被害への対処と、猟師本人の誓いは別々に報告する。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "together",
+              "text": "共猟での各人の役割を報告する",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "and",
+                    "args": [
+                      {
+                        "op": "eq",
+                        "left": {
+                          "ref": "flags.quest.q121.method"
+                        },
+                        "right": "together"
+                      },
+                      {
+                        "op": "gte",
+                        "left": {
+                          "op": "record_count",
+                          "metric": "kills",
+                          "id": "moor_wolf",
+                          "sinceQuest": "q121"
+                        },
+                        "right": 1
+                      }
+                    ]
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q121.end.together"
+                }
+              ]
+            },
+            {
+              "id": "alone",
+              "text": "隊による討伐として報告する",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "and",
+                    "args": [
+                      {
+                        "op": "eq",
+                        "left": {
+                          "ref": "flags.quest.q121.method"
+                        },
+                        "right": "alone"
+                      },
+                      {
+                        "op": "gte",
+                        "left": {
+                          "op": "record_count",
+                          "metric": "kills",
+                          "id": "moor_wolf",
+                          "sinceQuest": "q121"
+                        },
+                        "right": 1
+                      }
+                    ]
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q121.end.alone"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q121.end.together": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q121.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "狼の被害は止まった。最後の一撃を誰の功績にするか、バスクが自分で娘へ話した。猟帳の次の頁には兄の名を書いた。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q121",
+              "outcome": "together"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q121.end.alone": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q121.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "あなたの隊が倒した狼を、猟師の百頭目とは呼ばなかった。羊は囲いへ戻り、誓いの扱いはバスクに残った。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q121",
+              "outcome": "alone"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q121.end.retire": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q121.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "今夜は囲いが羊を守る。狼は残り、次の防衛当番が必要だ。娘は閉じた猟帳を本棚へ戻した。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q121",
+              "outcome": "retire"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q121.visit": {
+      "commands": [
+        {
+          "op": "switch",
+          "value": {
+            "ref": "flags.questResume.q121"
+          },
+          "cases": [
+            {
+              "equals": "q121.scene.entry.fence.resume",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q121.scene.entry.fence.resume"
+                }
+              ]
+            }
+          ],
+          "default": [
+            {
+              "op": "if",
+              "condition": {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q121.stage"
+                },
+                "right": "completed"
+              },
+              "then": [
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "quests.q121.outcome"
+                  },
+                  "cases": [
+                    {
+                      "equals": "together",
+                      "commands": [
+                        {
+                          "op": "say",
+                          "text": "狼の被害は止まった。最後の一撃を誰の功績にするか、バスクが自分で娘へ話した。猟帳の次の頁には兄の名を書いた。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "alone",
+                      "commands": [
+                        {
+                          "op": "say",
+                          "text": "あなたの隊が倒した狼を、猟師の百頭目とは呼ばなかった。羊は囲いへ戻り、誓いの扱いはバスクに残った。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "retire",
+                      "commands": [
+                        {
+                          "op": "say",
+                          "text": "今夜は囲いが羊を守る。狼は残り、次の防衛当番が必要だ。娘は閉じた猟帳を本棚へ戻した。"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": []
+                }
+              ],
+              "else": [
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "flags.quest.q121.node"
+                  },
+                  "cases": [
+                    {
+                      "equals": "entry",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q121.scene.entry"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "talk",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q121.scene.talk"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "report",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q121.scene.report"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": [
+                    {
+                      "op": "jump",
+                      "script": "q121.scene.entry"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q121.scene.entry.fence.shortage": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q121",
+          "value": "q121.scene.entry.fence.resume"
+        },
+        {
+          "op": "say",
+          "text": "補修用の縄1個が足りない。この作業はまだ行っていない。必要な品と費用をそろえてから、ここで続けよう。"
+        }
+      ]
+    },
+    "q121.scene.entry.fence.resume": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q121",
+          "value": null
+        },
+        {
+          "op": "say",
+          "text": "補修用の縄1個を使う作業の続きだ。準備を確かめよう。"
+        },
+        {
+          "op": "jump",
+          "script": "q121.scene.entry"
+        }
+      ]
+    },
+    "q121.field.entry_fence_done": {
+      "storyQuest": "q121",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q121",
+          "scene": "entry_fence_done"
+        },
+        {
+          "op": "narrate",
+          "text": "柵の縄が切れ、杭が傾いている。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "continue",
+              "text": "囲いの番小屋へ",
+              "storyAction": {
+                "quest": "q121",
+                "action": "entry_fence_done_continue"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q121",
+                  "action": "entry_fence_done_continue"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q121.field.entry_fence_site": {
+      "storyQuest": "q121",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q121",
+          "scene": "entry_fence_site"
+        },
+        {
+          "op": "narrate",
+          "text": "柵の縄が切れ、杭が傾いている。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "perform",
+              "text": "縄一つで囲いを修繕し、今夜の防衛を作る",
+              "storyAction": {
+                "quest": "q121",
+                "action": "entry_fence_site_perform"
+              },
+              "condition": true,
+              "requirement": "補修用の縄1個を使う。",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q121",
+                  "action": "entry_fence_site_perform"
+                },
+                {
+                  "op": "jump",
+                  "script": "q121.field.entry_fence_done"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "牧場の母屋へ戻る",
+              "storyAction": {
+                "quest": "q121",
+                "action": "entry_fence_site_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q121",
+                  "action": "entry_fence_site_back"
+                }
+              ]
+            },
+            {
+              "id": "perform_supplies",
+              "text": "補修用の縄1個を用意しに戻る",
+              "condition": {
+                "op": "and",
+                "args": [
+                  true,
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "has_item",
+                      "item": "rope",
+                      "count": 1
+                    }
+                  }
+                ]
+              },
+              "visibleWhen": {
+                "op": "and",
+                "args": [
+                  true,
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "has_item",
+                      "item": "rope",
+                      "count": 1
+                    }
+                  }
+                ]
+              },
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q121.field.entry_fence_site.perform.shortage"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q121.field.entry": {
+      "storyQuest": "q121",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q121",
+          "scene": "entry"
+        },
+        {
+          "op": "narrate",
+          "text": "バスクの猟帳には九十九の印がある。最後の印だけ、何度も消してある。「百にしたら、兄を忘れそうでな」娘は帳面を捨てようとはしなかった。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "fence",
+              "text": "壊れた羊囲いへ",
+              "storyAction": {
+                "quest": "q121",
+                "action": "entry_fence"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q121",
+                  "action": "entry_fence"
+                }
+              ]
+            },
+            {
+              "id": "talk",
+              "text": "猟師と次の一頭について話す",
+              "storyAction": {
+                "quest": "q121",
+                "action": "entry_talk"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q121",
+                  "action": "entry_talk"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q121.field.talk_hunt_done": {
+      "storyQuest": "q121",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q121",
+          "scene": "talk_hunt_done"
+        },
+        {
+          "op": "narrate",
+          "text": "足跡は牧柵から外の草原へ延びている。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "continue",
+              "text": "牧場主の帳場へ",
+              "storyAction": {
+                "quest": "q121",
+                "action": "talk_hunt_done_continue"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q121",
+                  "action": "talk_hunt_done_continue"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q121.field.talk_hunt_site": {
+      "storyQuest": "q121",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q121",
+          "scene": "talk_hunt_site"
+        },
+        {
+          "op": "narrate",
+          "text": "足跡は牧柵から外の草原へ延びている。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "perform",
+              "text": "バスクと現場へ行き、功績の語り方は本人に委ねる",
+              "storyAction": {
+                "quest": "q121",
+                "action": "talk_hunt_site_perform"
+              },
+              "condition": true,
+              "requirement": "戦闘に勝つと次の場面へ進む。",
+              "commands": [
+                {
+                  "op": "battle.start",
+                  "encounter": "story_121",
+                  "on_win": [
+                    {
+                      "op": "story.action",
+                      "quest": "q121",
+                      "action": "talk_hunt_site_perform"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q121.field.talk_hunt_done"
+                    }
+                  ],
+                  "on_escape": [
+                    {
+                      "op": "story.action",
+                      "quest": "q121",
+                      "action": "talk_hunt_site_perform_escape"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q121.field.talk_hunt_site_perform_escape_return"
+                    }
+                  ],
+                  "on_lose": []
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "囲いの番小屋へ戻る",
+              "storyAction": {
+                "quest": "q121",
+                "action": "talk_hunt_site_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q121",
+                  "action": "talk_hunt_site_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q121.field.talk_alone_done": {
+      "storyQuest": "q121",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q121",
+          "scene": "talk_alone_done"
+        },
+        {
+          "op": "narrate",
+          "text": "足跡は牧柵から外の草原へ延びている。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "continue",
+              "text": "牧場主の帳場へ",
+              "storyAction": {
+                "quest": "q121",
+                "action": "talk_alone_done_continue"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q121",
+                  "action": "talk_alone_done_continue"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q121.field.talk_alone_site": {
+      "storyQuest": "q121",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q121",
+          "scene": "talk_alone_site"
+        },
+        {
+          "op": "narrate",
+          "text": "足跡は牧柵から外の草原へ延びている。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "perform",
+              "text": "自分の隊だけで討伐する",
+              "storyAction": {
+                "quest": "q121",
+                "action": "talk_alone_site_perform"
+              },
+              "condition": true,
+              "requirement": "戦闘に勝つと次の場面へ進む。",
+              "commands": [
+                {
+                  "op": "battle.start",
+                  "encounter": "story_121",
+                  "on_win": [
+                    {
+                      "op": "story.action",
+                      "quest": "q121",
+                      "action": "talk_alone_site_perform"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q121.field.talk_alone_done"
+                    }
+                  ],
+                  "on_escape": [
+                    {
+                      "op": "story.action",
+                      "quest": "q121",
+                      "action": "talk_alone_site_perform_escape"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q121.field.talk_alone_site_perform_escape_return"
+                    }
+                  ],
+                  "on_lose": []
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "囲いの番小屋へ戻る",
+              "storyAction": {
+                "quest": "q121",
+                "action": "talk_alone_site_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q121",
+                  "action": "talk_alone_site_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q121.field.talk": {
+      "storyQuest": "q121",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q121",
+          "scene": "talk"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "op": "gte",
+            "left": {
+              "op": "record_count",
+              "metric": "kills",
+              "id": "moor_wolf",
+              "sinceQuest": "q121"
+            },
+            "right": 1
+          },
+          "then": [
+            {
+              "op": "narrate",
+              "text": "今回あなたの隊が倒した狼は記録に残っている。猟師の過去九十九頭には加えない。"
+            }
+          ],
+          "else": [
+            {
+              "op": "narrate",
+              "text": "牧場への危険はまだ残る。共猟ではバスクは現場を案内し、戦闘はあなたの隊が担当する。"
+            }
+          ]
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "hunt",
+              "text": "狼の通り道へ",
+              "storyAction": {
+                "quest": "q121",
+                "action": "talk_hunt"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q121",
+                  "action": "talk_hunt"
+                }
+              ]
+            },
+            {
+              "id": "alone",
+              "text": "狼の通り道へ",
+              "storyAction": {
+                "quest": "q121",
+                "action": "talk_alone"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q121",
+                  "action": "talk_alone"
+                }
+              ]
+            },
+            {
+              "id": "retire",
+              "text": "囲いで今夜を守り、引退の意思を尊重する",
+              "storyAction": {
+                "quest": "q121",
+                "action": "talk_retire"
+              },
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q121.values.fence"
+                    },
+                    "right": true
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q121",
+                  "action": "talk_retire"
+                },
+                {
+                  "op": "jump",
+                  "script": "q121.field.end.retire"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q121.field.report": {
+      "storyQuest": "q121",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q121",
+          "scene": "report"
+        },
+        {
+          "op": "narrate",
+          "text": "今回の隊の撃破記録に狼が一頭加わった。牧場の被害への対処と、猟師本人の誓いは別々に報告する。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "together",
+              "text": "共猟での各人の役割を報告する",
+              "storyAction": {
+                "quest": "q121",
+                "action": "report_together"
+              },
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "and",
+                    "args": [
+                      {
+                        "op": "eq",
+                        "left": {
+                          "ref": "stories.q121.values.method"
+                        },
+                        "right": "together"
+                      },
+                      {
+                        "op": "gte",
+                        "left": {
+                          "op": "record_count",
+                          "metric": "kills",
+                          "id": "moor_wolf",
+                          "sinceQuest": "q121"
+                        },
+                        "right": 1
+                      }
+                    ]
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q121",
+                  "action": "report_together"
+                },
+                {
+                  "op": "jump",
+                  "script": "q121.field.end.together"
+                }
+              ]
+            },
+            {
+              "id": "alone",
+              "text": "隊による討伐として報告する",
+              "storyAction": {
+                "quest": "q121",
+                "action": "report_alone"
+              },
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "and",
+                    "args": [
+                      {
+                        "op": "eq",
+                        "left": {
+                          "ref": "stories.q121.values.method"
+                        },
+                        "right": "alone"
+                      },
+                      {
+                        "op": "gte",
+                        "left": {
+                          "op": "record_count",
+                          "metric": "kills",
+                          "id": "moor_wolf",
+                          "sinceQuest": "q121"
+                        },
+                        "right": 1
+                      }
+                    ]
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q121",
+                  "action": "report_alone"
+                },
+                {
+                  "op": "jump",
+                  "script": "q121.field.end.alone"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q121.field.talk_hunt_site_perform_escape_return": {
+      "storyQuest": "q121",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q121",
+          "scene": "talk_hunt_site_perform_escape_return"
+        },
+        {
+          "op": "narrate",
+          "text": "作戦を切り上げた。次の相談先は囲いの番小屋だ。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "return",
+              "text": "囲いの番小屋へ",
+              "storyAction": {
+                "quest": "q121",
+                "action": "talk_hunt_site_perform_escape_return_return"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q121",
+                  "action": "talk_hunt_site_perform_escape_return_return"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q121.field.talk_alone_site_perform_escape_return": {
+      "storyQuest": "q121",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q121",
+          "scene": "talk_alone_site_perform_escape_return"
+        },
+        {
+          "op": "narrate",
+          "text": "作戦を切り上げた。次の相談先は囲いの番小屋だ。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "return",
+              "text": "囲いの番小屋へ",
+              "storyAction": {
+                "quest": "q121",
+                "action": "talk_alone_site_perform_escape_return_return"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q121",
+                  "action": "talk_alone_site_perform_escape_return_return"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q121.field.end.together": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q121.end.together"
+        }
+      ]
+    },
+    "q121.field.end.alone": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q121.end.alone"
+        }
+      ]
+    },
+    "q121.field.end.retire": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q121.end.retire"
+        }
+      ]
+    },
+    "q121.field.visit": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "flags.legacyStoryRoutes.q121"
+            },
+            "right": true
+          },
+          "then": [
+            {
+              "op": "jump",
+              "script": "q121.visit"
+            }
+          ],
+          "else": [
+            {
+              "op": "switch",
+              "value": {
+                "ref": "flags.questResume.q121"
+              },
+              "cases": [
+                {
+                  "equals": "q121.field.entry_fence_site.perform.resume",
+                  "commands": [
+                    {
+                      "op": "jump",
+                      "script": "q121.field.entry_fence_site.perform.resume"
+                    }
+                  ]
+                }
+              ],
+              "default": [
+                {
+                  "op": "if",
+                  "condition": {
+                    "op": "eq",
+                    "left": {
+                      "ref": "quests.q121.stage"
+                    },
+                    "right": "completed"
+                  },
+                  "then": [
+                    {
+                      "op": "switch",
+                      "value": {
+                        "ref": "quests.q121.outcome"
+                      },
+                      "cases": [
+                        {
+                          "equals": "together",
+                          "commands": [
+                            {
+                              "op": "narrate",
+                              "text": "狼の被害は止まった。最後の一撃を誰の功績にするか、バスクが自分で娘へ話した。猟帳の次の頁には兄の名を書いた。"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "alone",
+                          "commands": [
+                            {
+                              "op": "narrate",
+                              "text": "あなたの隊が倒した狼を、猟師の百頭目とは呼ばなかった。羊は囲いへ戻り、誓いの扱いはバスクに残った。"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "retire",
+                          "commands": [
+                            {
+                              "op": "narrate",
+                              "text": "今夜は囲いが羊を守る。狼は残り、次の防衛当番が必要だ。娘は閉じた猟帳を本棚へ戻した。"
+                            }
+                          ]
+                        }
+                      ],
+                      "default": []
+                    }
+                  ],
+                  "else": [
+                    {
+                      "op": "story.init",
+                      "quest": "q121"
+                    },
+                    {
+                      "op": "switch",
+                      "value": {
+                        "ref": "stories.q121.scene"
+                      },
+                      "cases": [
+                        {
+                          "equals": "entry_fence_done",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q121.field.entry_fence_done"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "entry_fence_site",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q121.field.entry_fence_site"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "entry",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q121.field.entry"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "talk_hunt_done",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q121.field.talk_hunt_done"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "talk_hunt_site",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q121.field.talk_hunt_site"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "talk_alone_done",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q121.field.talk_alone_done"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "talk_alone_site",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q121.field.talk_alone_site"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "talk",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q121.field.talk"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "report",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q121.field.report"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "talk_hunt_site_perform_escape_return",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q121.field.talk_hunt_site_perform_escape_return"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "talk_alone_site_perform_escape_return",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q121.field.talk_alone_site_perform_escape_return"
+                            }
+                          ]
+                        }
+                      ],
+                      "default": [
+                        {
+                          "op": "jump",
+                          "script": "q121.field.entry"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q121.field.entry_fence_site.perform.shortage": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q121",
+          "value": "q121.field.entry_fence_site.perform.resume"
+        },
+        {
+          "op": "say",
+          "text": "補修用の縄1個が足りない。この作業はまだ行っていない。必要な品と費用をそろえてから、ここで続けよう。"
+        }
+      ]
+    },
+    "q121.field.entry_fence_site.perform.resume": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q121",
+          "value": null
+        },
+        {
+          "op": "say",
+          "text": "補修用の縄1個を使う作業の続きだ。準備を確かめよう。"
+        },
+        {
+          "op": "jump",
+          "script": "q121.field.entry_fence_site"
+        }
+      ]
+    }
+  },
+  "story": {
+    "version": 1,
+    "modelVersion": "1.1",
+    "places": {
+      "entry": "牧場の母屋",
+      "talk": "囲いの番小屋",
+      "fence": "壊れた羊囲い",
+      "hunt": "狼の通り道",
+      "report": "牧場主の帳場",
+      "transit": "移動中（現在地はワールド状態）"
+    },
+    "connections": [
+      [
+        "transit",
+        "entry"
+      ],
+      [
+        "transit",
+        "talk"
+      ],
+      [
+        "transit",
+        "fence"
+      ],
+      [
+        "transit",
+        "hunt"
+      ],
+      [
+        "transit",
+        "report"
+      ]
+    ],
+    "registry": {
+      "partyAt": {
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "talk",
+          "fence",
+          "hunt",
+          "report",
+          "transit"
+        ],
+        "meaning": "party の所在または保持者"
+      },
+      "entryResidentAt": {
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "talk",
+          "fence",
+          "hunt",
+          "report",
+          "transit"
+        ],
+        "meaning": "entryResident の所在または保持者"
+      },
+      "reportResidentAt": {
+        "type": "enum",
+        "initial": "report",
+        "values": [
+          "entry",
+          "talk",
+          "fence",
+          "hunt",
+          "report",
+          "transit"
+        ],
+        "meaning": "reportResident の所在または保持者"
+      },
+      "hunterAt": {
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "talk",
+          "fence",
+          "hunt",
+          "report",
+          "transit"
+        ],
+        "meaning": "hunter の所在または保持者"
+      },
+      "fence": {
+        "type": "boolean",
+        "initial": false,
+        "meaning": "fence"
+      },
+      "method": {
+        "type": "enum",
+        "initial": "unset",
+        "values": [
+          "unset",
+          "together",
+          "alone"
+        ],
+        "meaning": "method"
+      },
+      "resolution": {
+        "type": "enum",
+        "initial": "open",
+        "values": [
+          "open",
+          "together",
+          "alone",
+          "retire"
+        ],
+        "meaning": "現場で確定した結末"
+      }
+    },
+    "entities": {
+      "party": {
+        "holder": "partyAt",
+        "kind": "group"
+      },
+      "entryResident": {
+        "holder": "entryResidentAt",
+        "kind": "person",
+        "character": "e2_q121_entryResident"
+      },
+      "reportResident": {
+        "holder": "reportResidentAt",
+        "kind": "person",
+        "character": "e2_q121_reportResident"
+      },
+      "hunter": {
+        "holder": "hunterAt",
+        "kind": "person",
+        "character": "e2_q121_hunter"
+      }
+    },
+    "propositions": {},
+    "initialKnowledge": {},
+    "invariants": [],
+    "scenes": {
+      "entry_fence_done": {
+        "title": "壊れた羊囲い",
+        "place": "fence",
+        "cast": [
+          {
+            "entity": "hunter",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q121.values.hunterAt"
+              },
+              "right": "fence"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "entry_fence_site": {
+        "title": "壊れた羊囲い",
+        "place": "fence",
+        "cast": [
+          {
+            "entity": "hunter",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q121.values.hunterAt"
+              },
+              "right": "fence"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "entry": {
+        "title": "牧場の母屋",
+        "place": "entry",
+        "cast": [
+          {
+            "entity": "hunter",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q121.values.hunterAt"
+              },
+              "right": "entry"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "entryResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q121.values.entryResidentAt"
+              },
+              "right": "entry"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      },
+      "talk_hunt_done": {
+        "title": "狼の通り道",
+        "place": "hunt",
+        "cast": [
+          {
+            "entity": "hunter",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q121.values.hunterAt"
+              },
+              "right": "hunt"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "talk_hunt_site": {
+        "title": "狼の通り道",
+        "place": "hunt",
+        "cast": [
+          {
+            "entity": "hunter",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q121.values.hunterAt"
+              },
+              "right": "hunt"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "talk_alone_done": {
+        "title": "狼の通り道",
+        "place": "hunt",
+        "cast": [
+          {
+            "entity": "hunter",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q121.values.hunterAt"
+              },
+              "right": "hunt"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "talk_alone_site": {
+        "title": "狼の通り道",
+        "place": "hunt",
+        "cast": [
+          {
+            "entity": "hunter",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q121.values.hunterAt"
+              },
+              "right": "hunt"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "talk": {
+        "title": "囲いの番小屋",
+        "place": "talk",
+        "cast": [
+          {
+            "entity": "hunter",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q121.values.hunterAt"
+              },
+              "right": "talk"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "report": {
+        "title": "牧場主の帳場",
+        "place": "report",
+        "cast": [
+          {
+            "entity": "hunter",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q121.values.hunterAt"
+              },
+              "right": "report"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "reportResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q121.values.reportResidentAt"
+              },
+              "right": "report"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      },
+      "talk_hunt_site_perform_escape_return": {
+        "title": "狼の通り道",
+        "place": "hunt",
+        "cast": [
+          {
+            "entity": "hunter",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q121.values.hunterAt"
+              },
+              "right": "hunt"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "talk_alone_site_perform_escape_return": {
+        "title": "狼の通り道",
+        "place": "hunt",
+        "cast": [
+          {
+            "entity": "hunter",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q121.values.hunterAt"
+              },
+              "right": "hunt"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      }
+    },
+    "actions": {
+      "entry_fence_done_continue": {
+        "from": [
+          "entry_fence_done"
+        ],
+        "to": "talk",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "hunter"
+            ],
+            "path": [
+              "transit",
+              "talk"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "talk",
+          "companions": [
+            "hunter"
+          ]
+        },
+        "depart": []
+      },
+      "entry_fence_site_perform": {
+        "from": [
+          "entry_fence_site"
+        ],
+        "to": "entry_fence_done",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "fence",
+            "value": true
+          }
+        ],
+        "cost": {
+          "rope": 1
+        },
+        "once": false
+      },
+      "entry_fence_site_back": {
+        "from": [
+          "entry_fence_site"
+        ],
+        "to": "entry",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "hunter"
+            ],
+            "path": [
+              "transit",
+              "entry"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "entry",
+          "companions": [
+            "hunter"
+          ]
+        },
+        "depart": []
+      },
+      "entry_fence": {
+        "from": [
+          "entry"
+        ],
+        "to": "entry_fence_site",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "hunter"
+            ],
+            "path": [
+              "transit",
+              "fence"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "fence",
+          "companions": [
+            "hunter"
+          ]
+        },
+        "depart": []
+      },
+      "entry_talk": {
+        "from": [
+          "entry"
+        ],
+        "to": "talk",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "hunter"
+            ],
+            "path": [
+              "transit",
+              "talk"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "talk",
+          "companions": [
+            "hunter"
+          ]
+        },
+        "depart": []
+      },
+      "talk_hunt_done_continue": {
+        "from": [
+          "talk_hunt_done"
+        ],
+        "to": "report",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "hunter"
+            ],
+            "path": [
+              "transit",
+              "report"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "report",
+          "companions": [
+            "hunter"
+          ]
+        },
+        "depart": []
+      },
+      "talk_hunt_site_perform": {
+        "from": [
+          "talk_hunt_site"
+        ],
+        "to": "talk_hunt_done",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "method",
+            "value": "together"
+          }
+        ],
+        "once": false,
+        "escapeAction": "talk_hunt_site_perform_escape"
+      },
+      "talk_hunt_site_back": {
+        "from": [
+          "talk_hunt_site"
+        ],
+        "to": "talk",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "hunter"
+            ],
+            "path": [
+              "transit",
+              "talk"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "talk",
+          "companions": [
+            "hunter"
+          ]
+        },
+        "depart": []
+      },
+      "talk_alone_done_continue": {
+        "from": [
+          "talk_alone_done"
+        ],
+        "to": "report",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "report"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "report",
+          "companions": []
+        },
+        "depart": []
+      },
+      "talk_alone_site_perform": {
+        "from": [
+          "talk_alone_site"
+        ],
+        "to": "talk_alone_done",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "method",
+            "value": "alone"
+          }
+        ],
+        "once": false,
+        "escapeAction": "talk_alone_site_perform_escape"
+      },
+      "talk_alone_site_back": {
+        "from": [
+          "talk_alone_site"
+        ],
+        "to": "talk",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "talk"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "talk",
+          "companions": []
+        },
+        "depart": []
+      },
+      "talk_hunt": {
+        "from": [
+          "talk"
+        ],
+        "to": "talk_hunt_site",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "hunter"
+            ],
+            "path": [
+              "transit",
+              "hunt"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "hunt",
+          "companions": [
+            "hunter"
+          ]
+        },
+        "depart": []
+      },
+      "talk_alone": {
+        "from": [
+          "talk"
+        ],
+        "to": "talk_alone_site",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "hunt"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "hunt",
+          "companions": []
+        },
+        "depart": []
+      },
+      "talk_retire": {
+        "from": [
+          "talk"
+        ],
+        "ending": "retire",
+        "requires": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q121.values.fence"
+              },
+              "right": true
+            }
+          ]
+        },
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "retire"
+          }
+        ],
+        "once": false
+      },
+      "report_together": {
+        "from": [
+          "report"
+        ],
+        "ending": "together",
+        "requires": {
+          "op": "and",
+          "args": [
+            {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q121.values.method"
+                  },
+                  "right": "together"
+                },
+                {
+                  "op": "gte",
+                  "left": {
+                    "op": "record_count",
+                    "metric": "kills",
+                    "id": "moor_wolf",
+                    "sinceQuest": "q121"
+                  },
+                  "right": 1
+                }
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "together"
+          }
+        ],
+        "once": false
+      },
+      "report_alone": {
+        "from": [
+          "report"
+        ],
+        "ending": "alone",
+        "requires": {
+          "op": "and",
+          "args": [
+            {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q121.values.method"
+                  },
+                  "right": "alone"
+                },
+                {
+                  "op": "gte",
+                  "left": {
+                    "op": "record_count",
+                    "metric": "kills",
+                    "id": "moor_wolf",
+                    "sinceQuest": "q121"
+                  },
+                  "right": 1
+                }
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "alone"
+          }
+        ],
+        "once": false
+      },
+      "talk_hunt_site_perform_escape_return_return": {
+        "from": [
+          "talk_hunt_site_perform_escape_return"
+        ],
+        "to": "talk",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "hunter"
+            ],
+            "path": [
+              "transit",
+              "talk"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "talk",
+          "companions": [
+            "hunter"
+          ]
+        },
+        "depart": []
+      },
+      "talk_hunt_site_perform_escape": {
+        "from": [
+          "talk_hunt_site"
+        ],
+        "to": "talk_hunt_site_perform_escape_return",
+        "requires": true,
+        "once": false,
+        "effects": []
+      },
+      "talk_alone_site_perform_escape_return_return": {
+        "from": [
+          "talk_alone_site_perform_escape_return"
+        ],
+        "to": "talk",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "talk"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "talk",
+          "companions": []
+        },
+        "depart": []
+      },
+      "talk_alone_site_perform_escape": {
+        "from": [
+          "talk_alone_site"
+        ],
+        "to": "talk_alone_site_perform_escape_return",
+        "requires": true,
+        "once": false,
+        "effects": []
+      }
+    },
+    "endings": {
+      "together": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q121.values.resolution"
+        },
+        "right": "together"
+      },
+      "alone": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q121.values.resolution"
+        },
+        "right": "alone"
+      },
+      "retire": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q121.values.resolution"
+        },
+        "right": "retire"
+      }
+    },
+    "worldPlaces": {
+      "entry": {
+        "kind": "town",
+        "location": "e2_q121_entry"
+      },
+      "talk": {
+        "kind": "town",
+        "location": "e2_q121_talk"
+      },
+      "fence": {
+        "kind": "town",
+        "location": "e2_q121_fence"
+      },
+      "hunt": {
+        "kind": "town",
+        "location": "e2_q121_hunt"
+      },
+      "report": {
+        "kind": "town",
+        "location": "e2_q121_report"
+      }
+    },
+    "revision": 1
+  }
+}

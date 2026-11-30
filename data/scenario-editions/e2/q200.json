@@ -1,0 +1,4526 @@
+{
+  "schemaVersion": 1,
+  "id": "q200",
+  "number": 200,
+  "title": "帰還印の向こう側",
+  "client": "帰還印の修理師トワ",
+  "brief": "買った場所へ戻らない帰還印の行先を確かめてください。",
+  "region": 10,
+  "type": "authored_progression",
+  "recommendedLevel": 10,
+  "requires": null,
+  "unlockHint": "帰還印が結ぶ灯の帰還印の修理所へ向かう。",
+  "events": [
+    {
+      "id": "q200_scene",
+      "title": "帰還印の向こう側：帰還印の修理師トワ",
+      "points": [
+        {
+          "map": "region_10_f2",
+          "x": 8,
+          "y": 1,
+          "dungeon": "region_10"
+        }
+      ],
+      "kind": "decision",
+      "trigger": "interact",
+      "safe": true,
+      "script": "q200.flow.visit",
+      "role": "decision",
+      "visibleWhen": {
+        "op": "and",
+        "args": [
+          {
+            "op": "or",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q200.stage"
+                },
+                "right": "active"
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q200.stage"
+                },
+                "right": "completed"
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "flags.legacyStoryRoutes.q200"
+            },
+            "right": true
+          }
+        ]
+      },
+      "dungeon": "region_10"
+    }
+  ],
+  "locations": [
+    {
+      "map": "region_10_f2",
+      "x": 8,
+      "y": 1,
+      "object": "q200_scene",
+      "role": "decision"
+    }
+  ],
+  "outcomes": {
+    "home": {
+      "label": "選んだ帰る家",
+      "text": "川の家にも返事をし、灯台で暮らす合意を結んだ。帰還印は玄関へ導いた。扉を叩くと、中から椅子を引く音がした。",
+      "gold": 165,
+      "xp": 105,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q200.values.resolution"
+        },
+        "right": "home"
+      }
+    },
+    "visits": {
+      "label": "訪ねる約束",
+      "text": "住む家を決めるのでなく、訪ねる約束を結び直した。次の旅の帰り、印の先で扉を叩く音がした。",
+      "gold": 165,
+      "xp": 105,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q200.values.resolution"
+        },
+        "right": "visits"
+      }
+    },
+    "release": {
+      "label": "印を離れた帰還",
+      "text": "二人の了承を得て印の約束を解いた。関係を消したわけではない。歩いて辿り着いた扉を、自分の手で叩いた。",
+      "gold": 165,
+      "xp": 105,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q200.values.resolution"
+        },
+        "right": "release"
+      }
+    },
+    "pending": {
+      "label": "返事までの旅",
+      "text": "行先は決めなかった。待たせ続けるのでなく保留の伝言を残し、返事を書く紙を荷の上へ入れた。",
+      "gold": 165,
+      "xp": 105,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q200.values.resolution"
+        },
+        "right": "pending"
+      }
+    }
+  },
+  "model": {
+    "source": "authoring/editions/e2/field-routes/regions.mjs",
+    "sourceDraft": "https://app.notion.com/p/3d7c3c1966b381e293decc4199c9ed94",
+    "revision": "scenario-edition-e2-q200-r1",
+    "world": {
+      "truth": "行先の家では、どこも帰還を待つため灯を残している。装置の故障に見せた複数の行先が、積み重なった関係の存在を示す。全員が一緒に暮らす解決にせず、待たせた相手へどんな約束を更新するかを問う。来訪者を待たない家へ無断で飛ぶ能力にはしない。",
+      "fixedPast": "古い帰還印を使った冒険者が、知らない家の前へ戻るようになる。印職人レナは行先の調査を頼む。帰還印が結ぶのは購入地ではなく、使用者が帰ると約束した相手の灯だ。長い旅で約束が増え、どこへ帰るかを印だけでは決められなくなっている。"
+    },
+    "agents": [
+      {
+        "id": "cast",
+        "name": "帰還印の修理師トワ",
+        "beliefsAndGoals": "古い帰還印を使った冒険者が、知らない家の前へ戻るようになる。印職人レナは行先の調査を頼む。帰還印が結ぶのは購入地ではなく、使用者が帰ると約束した相手の灯だ。長い旅で約束が増え、どこへ帰るかを印だけでは決められなくなっている。"
+      },
+      {
+        "id": "party",
+        "name": "冒険者の隊",
+        "goal": "買った場所へ戻らない帰還印の行先を確かめてください。"
+      }
+    ],
+    "conflict": {
+      "request": "買った場所へ戻らない帰還印の行先を確かめてください。",
+      "progression": "帰還印に導かれて一方を訪ねると、もう一方への返事が生じる。転居は灯台の同意まで取り付ける。"
+    },
+    "narrative": {
+      "viewpoint": "冒険者の観察と当事者の発言",
+      "units": [
+        {
+          "id": "entry",
+          "script": "q200.field.entry",
+          "assertion": {
+            "title": "帰還印の修理所",
+            "place": "entry",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q200.values.guide0At"
+                  },
+                  "right": "entry"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "lighthouse",
+          "script": "q200.field.lighthouse",
+          "assertion": {
+            "title": "岸の灯台",
+            "place": "lighthouse",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q200.values.guide0At"
+                  },
+                  "right": "lighthouse"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "lighthouseResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q200.values.lighthouseResidentAt"
+                  },
+                  "right": "lighthouse"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "river",
+          "script": "q200.field.river",
+          "assertion": {
+            "title": "夕飯を約束した家",
+            "place": "river",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q200.values.guide0At"
+                  },
+                  "right": "river"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "riverResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q200.values.riverResidentAt"
+                  },
+                  "right": "river"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "household_accept_site",
+          "script": "q200.field.household_accept_site",
+          "assertion": {
+            "title": "夕飯を約束した家",
+            "place": "river",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q200.values.guide0At"
+                  },
+                  "right": "river"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "riverResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q200.values.riverResidentAt"
+                  },
+                  "right": "river"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "household",
+          "script": "q200.field.household",
+          "assertion": {
+            "title": "灯台の当番部屋",
+            "place": "household",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q200.values.guide0At"
+                  },
+                  "right": "household"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "householdResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q200.values.householdResidentAt"
+                  },
+                  "right": "household"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "reply_lighthouse",
+          "script": "q200.field.reply_lighthouse",
+          "assertion": {
+            "title": "岸の灯台",
+            "place": "lighthouse",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q200.values.guide0At"
+                  },
+                  "right": "lighthouse"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "lighthouseResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q200.values.lighthouseResidentAt"
+                  },
+                  "right": "lighthouse"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "reply_river",
+          "script": "q200.field.reply_river",
+          "assertion": {
+            "title": "夕飯を約束した家",
+            "place": "river",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q200.values.guide0At"
+                  },
+                  "right": "river"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "riverResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q200.values.riverResidentAt"
+                  },
+                  "right": "river"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "reply",
+          "script": "q200.field.reply",
+          "assertion": {
+            "title": "便りの取次所",
+            "place": "reply",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q200.values.guide0At"
+                  },
+                  "right": "reply"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        }
+      ]
+    },
+    "audience": {
+      "initialHypothesis": "買った場所へ戻らない帰還印の行先を確かめてください。"
+    },
+    "reveal": {
+      "newInformation": "行先の家では、どこも帰還を待つため灯を残している。装置の故障に見せた複数の行先が、積み重なった関係の存在を示す。全員が一緒に暮らす解決にせず、待たせた相手へどんな約束を更新するかを問う。来訪者を待たない家へ無断で飛ぶ能力にはしない。",
+      "retroactiveTargets": [],
+      "policy": "各経路で提示した本文だけを後続の選択の根拠とする",
+      "gate": null,
+      "window": "個別の場面・行為・当事者の応答に沿って開示する",
+      "earlyDiscovery": "原稿の各選択で定義。二地点の回収は要求しない",
+      "missedProof": "その場で得た情報と選んだ行為が、次の場面を決める"
+    },
+    "beats": [
+      {
+        "id": "entry",
+        "script": "q200.field.entry",
+        "assertion": {
+          "title": "帰還印の修理所",
+          "place": "entry",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q200.values.guide0At"
+                },
+                "right": "entry"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "lighthouse",
+        "script": "q200.field.lighthouse",
+        "assertion": {
+          "title": "岸の灯台",
+          "place": "lighthouse",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q200.values.guide0At"
+                },
+                "right": "lighthouse"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "lighthouseResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q200.values.lighthouseResidentAt"
+                },
+                "right": "lighthouse"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "river",
+        "script": "q200.field.river",
+        "assertion": {
+          "title": "夕飯を約束した家",
+          "place": "river",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q200.values.guide0At"
+                },
+                "right": "river"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "riverResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q200.values.riverResidentAt"
+                },
+                "right": "river"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "household_accept_site",
+        "script": "q200.field.household_accept_site",
+        "assertion": {
+          "title": "夕飯を約束した家",
+          "place": "river",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q200.values.guide0At"
+                },
+                "right": "river"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "riverResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q200.values.riverResidentAt"
+                },
+                "right": "river"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "household",
+        "script": "q200.field.household",
+        "assertion": {
+          "title": "灯台の当番部屋",
+          "place": "household",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q200.values.guide0At"
+                },
+                "right": "household"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "householdResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q200.values.householdResidentAt"
+                },
+                "right": "household"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "reply_lighthouse",
+        "script": "q200.field.reply_lighthouse",
+        "assertion": {
+          "title": "岸の灯台",
+          "place": "lighthouse",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q200.values.guide0At"
+                },
+                "right": "lighthouse"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "lighthouseResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q200.values.lighthouseResidentAt"
+                },
+                "right": "lighthouse"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "reply_river",
+        "script": "q200.field.reply_river",
+        "assertion": {
+          "title": "夕飯を約束した家",
+          "place": "river",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q200.values.guide0At"
+                },
+                "right": "river"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "riverResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q200.values.riverResidentAt"
+                },
+                "right": "river"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "reply",
+        "script": "q200.field.reply",
+        "assertion": {
+          "title": "便りの取次所",
+          "place": "reply",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q200.values.guide0At"
+                },
+                "right": "reply"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      }
+    ],
+    "adaptation": {
+      "setting": "各地域の地下居住区・周辺集落への出張。場面内の移動は文章で表現",
+      "reward": "原稿の修理券・紹介等の報酬は、この版ではギルドの定額金・経験値へ換算。特殊な権利のUIや自動加入は提供しない",
+      "npc": "固有NPCは物語内の同行者。戦闘パーティーへ自動追加しない",
+      "limits": "導入の二つの約束はこの依頼内の出来事。通常の帰還印アイテムの転送先や本編の終了条件は変更しない。"
+    },
+    "stateRegistry": [
+      {
+        "path": "stories.q200.values.partyAt",
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "lighthouse",
+          "river",
+          "household",
+          "reply",
+          "transit"
+        ],
+        "meaning": "party の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q200.values.lighthouseResidentAt",
+        "type": "enum",
+        "initial": "lighthouse",
+        "values": [
+          "entry",
+          "lighthouse",
+          "river",
+          "household",
+          "reply",
+          "transit"
+        ],
+        "meaning": "lighthouseResident の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q200.values.riverResidentAt",
+        "type": "enum",
+        "initial": "river",
+        "values": [
+          "entry",
+          "lighthouse",
+          "river",
+          "household",
+          "reply",
+          "transit"
+        ],
+        "meaning": "riverResident の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q200.values.householdResidentAt",
+        "type": "enum",
+        "initial": "household",
+        "values": [
+          "entry",
+          "lighthouse",
+          "river",
+          "household",
+          "reply",
+          "transit"
+        ],
+        "meaning": "householdResident の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q200.values.guide0At",
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "lighthouse",
+          "river",
+          "household",
+          "reply",
+          "transit"
+        ],
+        "meaning": "guide0 の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q200.values.a",
+        "type": "boolean",
+        "initial": false,
+        "meaning": "a",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q200.values.intent",
+        "type": "enum",
+        "initial": "unset",
+        "values": [
+          "unset",
+          "visits",
+          "release"
+        ],
+        "meaning": "intent",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q200.values.b",
+        "type": "boolean",
+        "initial": false,
+        "meaning": "b",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q200.values.homeConsent",
+        "type": "boolean",
+        "initial": false,
+        "meaning": "homeConsent",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q200.values.resolution",
+        "type": "enum",
+        "initial": "open",
+        "values": [
+          "open",
+          "home",
+          "visits",
+          "release",
+          "pending"
+        ],
+        "meaning": "現場で確定した結末",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      }
+    ],
+    "graph": [
+      {
+        "id": "entry",
+        "text": "今回の道中、灯台で「修理後に顔を出す」、川の家で「夕飯の返事をする」と約束した。二人とも了承した短い約束だ。印は買った売店へ戻らない。",
+        "options": [
+          {
+            "id": "lighthouse",
+            "text": "印の灯台側をたどる",
+            "to": "lighthouse",
+            "action": "entry_lighthouse",
+            "when": true
+          },
+          {
+            "id": "river",
+            "text": "印の川側をたどる",
+            "to": "river",
+            "action": "entry_river",
+            "when": true
+          },
+          {
+            "id": "pending",
+            "text": "両者へ返事を保留する伝言を出す",
+            "to": "@pending",
+            "action": "entry_pending",
+            "when": true
+          }
+        ]
+      },
+      {
+        "id": "lighthouse",
+        "text": "灯台守は新しい相棒と働いていた。「訪ねるのは歓迎だよ。暮らす話なら、相棒にも川の家にも話そう」",
+        "options": [
+          {
+            "id": "river",
+            "text": "灯台での返事を残して川の家へ",
+            "to": "river",
+            "action": "lighthouse_river",
+            "when": true
+          },
+          {
+            "id": "visits",
+            "text": "灯台守へ訪問の約束を提案する",
+            "to": "reply",
+            "action": "lighthouse_visits",
+            "when": true
+          },
+          {
+            "id": "home",
+            "text": "暮らす希望を灯台守と相棒へ相談する",
+            "to": "household",
+            "action": "lighthouse_home",
+            "when": true
+          },
+          {
+            "id": "release",
+            "text": "灯台での約束を解く相談をする",
+            "to": "reply",
+            "action": "lighthouse_release",
+            "when": true
+          }
+        ]
+      },
+      {
+        "id": "river",
+        "text": "川の家では次の旅の支度が始まっていた。主は「待ち続ける約束にはしなくていい」と夕飯の鍋を閉じた。",
+        "options": [
+          {
+            "id": "lighthouse",
+            "text": "川の家へ返事をして灯台へ向かう",
+            "to": "lighthouse",
+            "action": "river_lighthouse",
+            "when": true
+          },
+          {
+            "id": "visits",
+            "text": "住まずに訪ねる約束へ結び直したいと伝える",
+            "to": "reply",
+            "action": "river_visits",
+            "when": true
+          },
+          {
+            "id": "release",
+            "text": "印に結んだ約束を解きたいと伝える",
+            "to": "reply",
+            "action": "river_release",
+            "when": true
+          },
+          {
+            "id": "pending",
+            "text": "今は返事の保留を両者へ伝える",
+            "to": "@pending",
+            "action": "river_pending",
+            "when": true
+          }
+        ]
+      },
+      {
+        "id": "household_accept_site",
+        "text": "川の家では鍋を火から下ろして待っている。",
+        "options": [
+          {
+            "id": "perform",
+            "text": "保守当番に同意し、川の家へ転居の返事を届ける",
+            "to": "@home",
+            "action": "household_accept_site_perform",
+            "when": true
+          },
+          {
+            "id": "back",
+            "text": "灯台の当番部屋へ戻る",
+            "to": "household",
+            "action": "household_accept_site_back"
+          }
+        ]
+      },
+      {
+        "id": "household",
+        "text": "灯台守と相棒は、保守当番を分けるなら一緒に暮らせると答えた。川の家には夕飯の返事が残っている。",
+        "options": [
+          {
+            "id": "accept",
+            "text": "夕飯を約束した家へ",
+            "to": "household_accept_site",
+            "action": "household_accept",
+            "when": true
+          },
+          {
+            "id": "visit",
+            "text": "転居を断り、訪問だけの関係を提案する",
+            "to": "reply",
+            "action": "household_visit",
+            "when": true
+          }
+        ]
+      },
+      {
+        "id": "reply_lighthouse",
+        "text": "修理師トワが先方の返事を伝えた。ここでも条件を読み合わせ、本人がうなずくのを待つ。",
+        "options": [
+          {
+            "id": "reply",
+            "text": "本人の返事を届ける",
+            "to": "reply",
+            "action": "reply_lighthouse_reply"
+          }
+        ]
+      },
+      {
+        "id": "reply_river",
+        "text": "修理師トワが先方の返事を伝えた。ここでも条件を読み合わせ、本人がうなずくのを待つ。",
+        "options": [
+          {
+            "id": "reply",
+            "text": "本人の返事を届ける",
+            "to": "reply",
+            "action": "reply_river_reply"
+          }
+        ]
+      },
+      {
+        "id": "reply",
+        "text": [
+          {
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q200.values.intent"
+              },
+              "right": "visits"
+            },
+            "yes": "訪問する日を相手任せにせず、その都度便りで決めると提案した。",
+            "no": "印の約束を解いても、便りや訪問を禁じるものではないと説明した。"
+          },
+          {
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q200.values.a"
+                  },
+                  "right": true
+                },
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q200.values.b"
+                  },
+                  "right": true
+                }
+              ]
+            },
+            "yes": "二人に会って話した。修理師トワが双方の返事をもう一度確かめる。",
+            "no": "まだ会えていない側へも、修理師トワと返事を届けて了承を受け取る。"
+          }
+        ],
+        "options": [
+          {
+            "id": "visit_river",
+            "text": "夕飯を約束した家へ",
+            "to": "reply_river",
+            "action": "reply_visit_river",
+            "when": {
+              "op": "not",
+              "arg": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q200.values.b"
+                },
+                "right": true
+              }
+            },
+            "visibleWhen": {
+              "op": "not",
+              "arg": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q200.values.b"
+                },
+                "right": true
+              }
+            }
+          },
+          {
+            "id": "visit_lighthouse",
+            "text": "岸の灯台へ",
+            "to": "reply_lighthouse",
+            "action": "reply_visit_lighthouse",
+            "when": {
+              "op": "not",
+              "arg": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q200.values.a"
+                },
+                "right": true
+              }
+            },
+            "visibleWhen": {
+              "op": "not",
+              "arg": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q200.values.a"
+                },
+                "right": true
+              }
+            }
+          },
+          {
+            "id": "visits",
+            "text": "二人の了承を受け、訪ねる約束へ結び直す",
+            "to": "@visits",
+            "action": "reply_visits",
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q200.values.intent"
+                  },
+                  "right": "visits"
+                },
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q200.values.a"
+                  },
+                  "right": true
+                },
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q200.values.b"
+                  },
+                  "right": true
+                }
+              ]
+            }
+          },
+          {
+            "id": "release",
+            "text": "二人の了承を受け、印に結んだ約束を解く",
+            "to": "@release",
+            "action": "reply_release",
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q200.values.intent"
+                  },
+                  "right": "release"
+                },
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q200.values.a"
+                  },
+                  "right": true
+                },
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q200.values.b"
+                  },
+                  "right": true
+                }
+              ]
+            }
+          },
+          {
+            "id": "pending",
+            "text": "合意の確定を保留し、両者へ伝言を残す",
+            "to": "@pending",
+            "action": "reply_pending",
+            "when": true
+          }
+        ]
+      }
+    ],
+    "progression": "帰還印に導かれて一方を訪ねると、もう一方への返事が生じる。転居は灯台の同意まで取り付ける。",
+    "flowVersion": 2,
+    "entryScript": "q200.field.visit",
+    "choiceContract": {
+      "progression": "帰還印に導かれて一方を訪ねると、もう一方への返事が生じる。転居は灯台の同意まで取り付ける。",
+      "resources": "明記した資材・金のみ消費。戦闘付き作業は勝利まで消費しない",
+      "residue": "完了後の結末・各場面で得た合意と行為を保持"
+    },
+    "standard": {
+      "id": "game-scenario-model",
+      "version": "1.1",
+      "source": "https://app.notion.com/p/v1-1-3dac3c1966b38069ab3bf87729e453c4",
+      "adapter": "adv-story-state/1",
+      "scope": "quest-episode"
+    },
+    "edition": {
+      "id": "e2",
+      "revision": 1,
+      "inherits": "e1"
+    },
+    "preserveAcceptedRoute": true,
+    "currentStoryScriptPrefix": "q200.field.",
+    "interruptionRoutes": [],
+    "interruptionEntries": []
+  },
+  "scripts": {
+    "q200.scene.entry": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q200.node",
+          "value": "entry"
+        },
+        {
+          "op": "say",
+          "text": "印が映したのは売店ではない。今回の道中、あなたは灯台で「修理のあと顔を出す」と、川の家で「夕飯の返事をする」と約束した。二人が了承して結んだ短い約束だ。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "lighthouse",
+              "text": "灯台へ行き、今の暮らしと約束を確かめる",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "flags.quest.q200.a"
+                      },
+                      "right": true
+                    }
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "set",
+                  "target": "flags.quest.q200.a",
+                  "value": true
+                },
+                {
+                  "op": "say",
+                  "text": "灯台守は新しい相棒と働いていた。訪ねるのは歓迎だが、一緒に住む話なら川の家にも返事をしてほしいと言う。"
+                },
+                {
+                  "op": "jump",
+                  "script": "q200.scene.entry"
+                }
+              ]
+            },
+            {
+              "id": "river",
+              "text": "川の家へ行き、今の暮らしと約束を確かめる",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "flags.quest.q200.b"
+                      },
+                      "right": true
+                    }
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "set",
+                  "target": "flags.quest.q200.b",
+                  "value": true
+                },
+                {
+                  "op": "say",
+                  "text": "家では次の旅の仕度が始まっていた。帰還印は場所の所有でなく、相手との約束を辿るのだとトワは確かめた。"
+                },
+                {
+                  "op": "jump",
+                  "script": "q200.scene.entry"
+                }
+              ]
+            },
+            {
+              "id": "home",
+              "text": "両者へ返事をし、灯台を帰る家に選ぶ",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "flags.quest.q200.a"
+                    },
+                    "right": true
+                  },
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "flags.quest.q200.b"
+                    },
+                    "right": true
+                  }
+                ]
+              },
+              "requirement": "先に関係者との確認が必要",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q200.end.home"
+                }
+              ]
+            },
+            {
+              "id": "visits",
+              "text": "両者と、住まずに訪ねる約束へ結び直す",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "flags.quest.q200.a"
+                    },
+                    "right": true
+                  },
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "flags.quest.q200.b"
+                    },
+                    "right": true
+                  }
+                ]
+              },
+              "requirement": "先に関係者との確認が必要",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q200.end.visits"
+                }
+              ]
+            },
+            {
+              "id": "release",
+              "text": "両者に話し、二つの帰還の約束を解く",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "flags.quest.q200.a"
+                    },
+                    "right": true
+                  },
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "flags.quest.q200.b"
+                    },
+                    "right": true
+                  }
+                ]
+              },
+              "requirement": "先に関係者との確認が必要",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q200.end.release"
+                }
+              ]
+            },
+            {
+              "id": "pending",
+              "text": "今は行先を決めず、返事を保留する伝言を残す",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q200.end.pending"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q200.end.home": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q200.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "川の家にも返事をし、灯台で暮らす合意を結んだ。帰還印は玄関へ導いた。扉を叩くと、中から椅子を引く音がした。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q200",
+              "outcome": "home"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q200.end.visits": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q200.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "住む家を決めるのでなく、訪ねる約束を結び直した。次の旅の帰り、印の先で扉を叩く音がした。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q200",
+              "outcome": "visits"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q200.end.release": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q200.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "二人の了承を得て印の約束を解いた。関係を消したわけではない。歩いて辿り着いた扉を、自分の手で叩いた。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q200",
+              "outcome": "release"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q200.end.pending": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q200.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "行先は決めなかった。待たせ続けるのでなく保留の伝言を残し、返事を書く紙を荷の上へ入れた。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q200",
+              "outcome": "pending"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q200.visit": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q200.stage"
+            },
+            "right": "completed"
+          },
+          "then": [
+            {
+              "op": "switch",
+              "value": {
+                "ref": "quests.q200.outcome"
+              },
+              "cases": [
+                {
+                  "equals": "home",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "川の家にも返事をし、灯台で暮らす合意を結んだ。帰還印は玄関へ導いた。扉を叩くと、中から椅子を引く音がした。"
+                    }
+                  ]
+                },
+                {
+                  "equals": "visits",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "住む家を決めるのでなく、訪ねる約束を結び直した。次の旅の帰り、印の先で扉を叩く音がした。"
+                    }
+                  ]
+                },
+                {
+                  "equals": "release",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "二人の了承を得て印の約束を解いた。関係を消したわけではない。歩いて辿り着いた扉を、自分の手で叩いた。"
+                    }
+                  ]
+                },
+                {
+                  "equals": "pending",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "行先は決めなかった。待たせ続けるのでなく保留の伝言を残し、返事を書く紙を荷の上へ入れた。"
+                    }
+                  ]
+                }
+              ],
+              "default": []
+            }
+          ],
+          "else": [
+            {
+              "op": "switch",
+              "value": {
+                "ref": "flags.quest.q200.node"
+              },
+              "cases": [
+                {
+                  "equals": "entry",
+                  "commands": [
+                    {
+                      "op": "jump",
+                      "script": "q200.scene.entry"
+                    }
+                  ]
+                }
+              ],
+              "default": [
+                {
+                  "op": "jump",
+                  "script": "q200.scene.entry"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q200.flow.entry": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.flow.q200.node",
+          "value": "entry"
+        },
+        {
+          "op": "say",
+          "text": "今回の道中、灯台で「修理後に顔を出す」、川の家で「夕飯の返事をする」と約束した。二人とも了承した短い約束だ。印は買った売店へ戻らない。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "lighthouse",
+              "text": "印の灯台側をたどる",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q200.flow.lighthouse"
+                }
+              ]
+            },
+            {
+              "id": "river",
+              "text": "印の川側をたどる",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q200.flow.river"
+                }
+              ]
+            },
+            {
+              "id": "pending",
+              "text": "両者へ返事を保留する伝言を出す",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q200.flow.end.pending"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q200.flow.lighthouse": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.flow.q200.node",
+          "value": "lighthouse"
+        },
+        {
+          "op": "say",
+          "text": "灯台守は新しい相棒と働いていた。「訪ねるのは歓迎だよ。暮らす話なら、相棒にも川の家にも話そう」"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "river",
+              "text": "灯台での返事を残して川の家へ",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "set",
+                  "target": "flags.flow.q200.a",
+                  "value": true
+                },
+                {
+                  "op": "jump",
+                  "script": "q200.flow.river"
+                }
+              ]
+            },
+            {
+              "id": "visits",
+              "text": "灯台守へ訪問の約束を提案する",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "set",
+                  "target": "flags.flow.q200.a",
+                  "value": true
+                },
+                {
+                  "op": "set",
+                  "target": "flags.flow.q200.intent",
+                  "value": "visits"
+                },
+                {
+                  "op": "jump",
+                  "script": "q200.flow.reply"
+                }
+              ]
+            },
+            {
+              "id": "home",
+              "text": "暮らす希望を灯台守と相棒へ相談する",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "set",
+                  "target": "flags.flow.q200.a",
+                  "value": true
+                },
+                {
+                  "op": "jump",
+                  "script": "q200.flow.household"
+                }
+              ]
+            },
+            {
+              "id": "release",
+              "text": "灯台での約束を解く相談をする",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "set",
+                  "target": "flags.flow.q200.a",
+                  "value": true
+                },
+                {
+                  "op": "set",
+                  "target": "flags.flow.q200.intent",
+                  "value": "release"
+                },
+                {
+                  "op": "jump",
+                  "script": "q200.flow.reply"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q200.flow.river": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.flow.q200.node",
+          "value": "river"
+        },
+        {
+          "op": "say",
+          "text": "川の家では次の旅の支度が始まっていた。主は「待ち続ける約束にはしなくていい」と夕飯の鍋を閉じた。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "lighthouse",
+              "text": "川の家へ返事をして灯台へ向かう",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "set",
+                  "target": "flags.flow.q200.b",
+                  "value": true
+                },
+                {
+                  "op": "jump",
+                  "script": "q200.flow.lighthouse"
+                }
+              ]
+            },
+            {
+              "id": "visits",
+              "text": "住まずに訪ねる約束へ結び直したいと伝える",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "set",
+                  "target": "flags.flow.q200.b",
+                  "value": true
+                },
+                {
+                  "op": "set",
+                  "target": "flags.flow.q200.intent",
+                  "value": "visits"
+                },
+                {
+                  "op": "jump",
+                  "script": "q200.flow.reply"
+                }
+              ]
+            },
+            {
+              "id": "release",
+              "text": "印に結んだ約束を解きたいと伝える",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "set",
+                  "target": "flags.flow.q200.b",
+                  "value": true
+                },
+                {
+                  "op": "set",
+                  "target": "flags.flow.q200.intent",
+                  "value": "release"
+                },
+                {
+                  "op": "jump",
+                  "script": "q200.flow.reply"
+                }
+              ]
+            },
+            {
+              "id": "pending",
+              "text": "今は返事の保留を両者へ伝える",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q200.flow.end.pending"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q200.flow.household": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.flow.q200.node",
+          "value": "household"
+        },
+        {
+          "op": "say",
+          "text": "灯台守と相棒は、保守当番を分けるなら一緒に暮らせると答えた。川の家には夕飯の返事が残っている。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "accept",
+              "text": "保守当番に同意し、川の家へ転居の返事を届ける",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "set",
+                  "target": "flags.flow.q200.b",
+                  "value": true
+                },
+                {
+                  "op": "set",
+                  "target": "flags.flow.q200.homeConsent",
+                  "value": true
+                },
+                {
+                  "op": "jump",
+                  "script": "q200.flow.end.home"
+                }
+              ]
+            },
+            {
+              "id": "visit",
+              "text": "転居を断り、訪問だけの関係を提案する",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "set",
+                  "target": "flags.flow.q200.intent",
+                  "value": "visits"
+                },
+                {
+                  "op": "jump",
+                  "script": "q200.flow.reply"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q200.flow.reply": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.flow.q200.node",
+          "value": "reply"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "flags.flow.q200.intent"
+            },
+            "right": "visits"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "訪問する日を相手任せにせず、その都度便りで決めると提案した。"
+            }
+          ],
+          "else": [
+            {
+              "op": "say",
+              "text": "印の約束を解いても、便りや訪問を禁じるものではないと説明した。"
+            }
+          ]
+        },
+        {
+          "op": "if",
+          "condition": {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "flags.flow.q200.a"
+                },
+                "right": true
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "flags.flow.q200.b"
+                },
+                "right": true
+              }
+            ]
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "二人に会って話した。修理師トワが双方の返事をもう一度確かめる。"
+            }
+          ],
+          "else": [
+            {
+              "op": "say",
+              "text": "まだ会えていない側へも、修理師トワと返事を届けて了承を受け取る。"
+            }
+          ]
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "visits",
+              "text": "二人の了承を受け、訪ねる約束へ結び直す",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "flags.flow.q200.intent"
+                    },
+                    "right": "visits"
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "set",
+                  "target": "flags.flow.q200.a",
+                  "value": true
+                },
+                {
+                  "op": "set",
+                  "target": "flags.flow.q200.b",
+                  "value": true
+                },
+                {
+                  "op": "jump",
+                  "script": "q200.flow.end.visits"
+                }
+              ]
+            },
+            {
+              "id": "release",
+              "text": "二人の了承を受け、印に結んだ約束を解く",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "flags.flow.q200.intent"
+                    },
+                    "right": "release"
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "set",
+                  "target": "flags.flow.q200.a",
+                  "value": true
+                },
+                {
+                  "op": "set",
+                  "target": "flags.flow.q200.b",
+                  "value": true
+                },
+                {
+                  "op": "jump",
+                  "script": "q200.flow.end.release"
+                }
+              ]
+            },
+            {
+              "id": "pending",
+              "text": "合意の確定を保留し、両者へ伝言を残す",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q200.flow.end.pending"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q200.flow.end.home": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q200.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "川の家にも返事をし、灯台で暮らす合意を結んだ。帰還印は玄関へ導いた。扉を叩くと、中から椅子を引く音がした。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q200",
+              "outcome": "home"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q200.flow.end.visits": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q200.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "住む家を決めるのでなく、訪ねる約束を結び直した。次の旅の帰り、印の先で扉を叩く音がした。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q200",
+              "outcome": "visits"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q200.flow.end.release": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q200.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "二人の了承を得て印の約束を解いた。関係を消したわけではない。歩いて辿り着いた扉を、自分の手で叩いた。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q200",
+              "outcome": "release"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q200.flow.end.pending": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q200.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "行先は決めなかった。待たせ続けるのでなく保留の伝言を残し、返事を書く紙を荷の上へ入れた。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q200",
+              "outcome": "pending"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q200.flow.visit": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q200.stage"
+            },
+            "right": "completed"
+          },
+          "then": [
+            {
+              "op": "switch",
+              "value": {
+                "ref": "quests.q200.outcome"
+              },
+              "cases": [
+                {
+                  "equals": "home",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "川の家にも返事をし、灯台で暮らす合意を結んだ。帰還印は玄関へ導いた。扉を叩くと、中から椅子を引く音がした。"
+                    }
+                  ]
+                },
+                {
+                  "equals": "visits",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "住む家を決めるのでなく、訪ねる約束を結び直した。次の旅の帰り、印の先で扉を叩く音がした。"
+                    }
+                  ]
+                },
+                {
+                  "equals": "release",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "二人の了承を得て印の約束を解いた。関係を消したわけではない。歩いて辿り着いた扉を、自分の手で叩いた。"
+                    }
+                  ]
+                },
+                {
+                  "equals": "pending",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "行先は決めなかった。待たせ続けるのでなく保留の伝言を残し、返事を書く紙を荷の上へ入れた。"
+                    }
+                  ]
+                }
+              ],
+              "default": []
+            }
+          ],
+          "else": [
+            {
+              "op": "if",
+              "condition": {
+                "op": "eq",
+                "left": {
+                  "ref": "flags.legacyQuestRoutes.q200"
+                },
+                "right": true
+              },
+              "then": [
+                {
+                  "op": "jump",
+                  "script": "q200.visit"
+                }
+              ],
+              "else": [
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "flags.flow.q200.node"
+                  },
+                  "cases": [
+                    {
+                      "equals": "entry",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q200.flow.entry"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "lighthouse",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q200.flow.lighthouse"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "river",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q200.flow.river"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "household",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q200.flow.household"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "reply",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q200.flow.reply"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": [
+                    {
+                      "op": "jump",
+                      "script": "q200.flow.entry"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q200.field.entry": {
+      "storyQuest": "q200",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q200",
+          "scene": "entry"
+        },
+        {
+          "op": "narrate",
+          "text": "今回の道中、灯台で「修理後に顔を出す」、川の家で「夕飯の返事をする」と約束した。二人とも了承した短い約束だ。印は買った売店へ戻らない。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "lighthouse",
+              "text": "印の灯台側をたどる",
+              "storyAction": {
+                "quest": "q200",
+                "action": "entry_lighthouse"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q200",
+                  "action": "entry_lighthouse"
+                }
+              ]
+            },
+            {
+              "id": "river",
+              "text": "印の川側をたどる",
+              "storyAction": {
+                "quest": "q200",
+                "action": "entry_river"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q200",
+                  "action": "entry_river"
+                }
+              ]
+            },
+            {
+              "id": "pending",
+              "text": "両者へ返事を保留する伝言を出す",
+              "storyAction": {
+                "quest": "q200",
+                "action": "entry_pending"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q200",
+                  "action": "entry_pending"
+                },
+                {
+                  "op": "jump",
+                  "script": "q200.field.end.pending"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q200.field.lighthouse": {
+      "storyQuest": "q200",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q200",
+          "scene": "lighthouse"
+        },
+        {
+          "op": "narrate",
+          "text": "灯台守は新しい相棒と働いていた。「訪ねるのは歓迎だよ。暮らす話なら、相棒にも川の家にも話そう」"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "river",
+              "text": "灯台での返事を残して川の家へ",
+              "storyAction": {
+                "quest": "q200",
+                "action": "lighthouse_river"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q200",
+                  "action": "lighthouse_river"
+                }
+              ]
+            },
+            {
+              "id": "visits",
+              "text": "灯台守へ訪問の約束を提案する",
+              "storyAction": {
+                "quest": "q200",
+                "action": "lighthouse_visits"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q200",
+                  "action": "lighthouse_visits"
+                }
+              ]
+            },
+            {
+              "id": "home",
+              "text": "暮らす希望を灯台守と相棒へ相談する",
+              "storyAction": {
+                "quest": "q200",
+                "action": "lighthouse_home"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q200",
+                  "action": "lighthouse_home"
+                }
+              ]
+            },
+            {
+              "id": "release",
+              "text": "灯台での約束を解く相談をする",
+              "storyAction": {
+                "quest": "q200",
+                "action": "lighthouse_release"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q200",
+                  "action": "lighthouse_release"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q200.field.river": {
+      "storyQuest": "q200",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q200",
+          "scene": "river"
+        },
+        {
+          "op": "narrate",
+          "text": "川の家では次の旅の支度が始まっていた。主は「待ち続ける約束にはしなくていい」と夕飯の鍋を閉じた。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "lighthouse",
+              "text": "川の家へ返事をして灯台へ向かう",
+              "storyAction": {
+                "quest": "q200",
+                "action": "river_lighthouse"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q200",
+                  "action": "river_lighthouse"
+                }
+              ]
+            },
+            {
+              "id": "visits",
+              "text": "住まずに訪ねる約束へ結び直したいと伝える",
+              "storyAction": {
+                "quest": "q200",
+                "action": "river_visits"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q200",
+                  "action": "river_visits"
+                }
+              ]
+            },
+            {
+              "id": "release",
+              "text": "印に結んだ約束を解きたいと伝える",
+              "storyAction": {
+                "quest": "q200",
+                "action": "river_release"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q200",
+                  "action": "river_release"
+                }
+              ]
+            },
+            {
+              "id": "pending",
+              "text": "今は返事の保留を両者へ伝える",
+              "storyAction": {
+                "quest": "q200",
+                "action": "river_pending"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q200",
+                  "action": "river_pending"
+                },
+                {
+                  "op": "jump",
+                  "script": "q200.field.end.pending"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q200.field.household_accept_site": {
+      "storyQuest": "q200",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q200",
+          "scene": "household_accept_site"
+        },
+        {
+          "op": "narrate",
+          "text": "川の家では鍋を火から下ろして待っている。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "perform",
+              "text": "保守当番に同意し、川の家へ転居の返事を届ける",
+              "storyAction": {
+                "quest": "q200",
+                "action": "household_accept_site_perform"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q200",
+                  "action": "household_accept_site_perform"
+                },
+                {
+                  "op": "jump",
+                  "script": "q200.field.end.home"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "灯台の当番部屋へ戻る",
+              "storyAction": {
+                "quest": "q200",
+                "action": "household_accept_site_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q200",
+                  "action": "household_accept_site_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q200.field.household": {
+      "storyQuest": "q200",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q200",
+          "scene": "household"
+        },
+        {
+          "op": "narrate",
+          "text": "灯台守と相棒は、保守当番を分けるなら一緒に暮らせると答えた。川の家には夕飯の返事が残っている。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "accept",
+              "text": "夕飯を約束した家へ",
+              "storyAction": {
+                "quest": "q200",
+                "action": "household_accept"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q200",
+                  "action": "household_accept"
+                }
+              ]
+            },
+            {
+              "id": "visit",
+              "text": "転居を断り、訪問だけの関係を提案する",
+              "storyAction": {
+                "quest": "q200",
+                "action": "household_visit"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q200",
+                  "action": "household_visit"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q200.field.reply_lighthouse": {
+      "storyQuest": "q200",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q200",
+          "scene": "reply_lighthouse"
+        },
+        {
+          "op": "narrate",
+          "text": "修理師トワが先方の返事を伝えた。ここでも条件を読み合わせ、本人がうなずくのを待つ。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "reply",
+              "text": "本人の返事を届ける",
+              "storyAction": {
+                "quest": "q200",
+                "action": "reply_lighthouse_reply"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q200",
+                  "action": "reply_lighthouse_reply"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q200.field.reply_river": {
+      "storyQuest": "q200",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q200",
+          "scene": "reply_river"
+        },
+        {
+          "op": "narrate",
+          "text": "修理師トワが先方の返事を伝えた。ここでも条件を読み合わせ、本人がうなずくのを待つ。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "reply",
+              "text": "本人の返事を届ける",
+              "storyAction": {
+                "quest": "q200",
+                "action": "reply_river_reply"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q200",
+                  "action": "reply_river_reply"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q200.field.reply": {
+      "storyQuest": "q200",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q200",
+          "scene": "reply"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q200.values.intent"
+            },
+            "right": "visits"
+          },
+          "then": [
+            {
+              "op": "narrate",
+              "text": "訪問する日を相手任せにせず、その都度便りで決めると提案した。"
+            }
+          ],
+          "else": [
+            {
+              "op": "narrate",
+              "text": "印の約束を解いても、便りや訪問を禁じるものではないと説明した。"
+            }
+          ]
+        },
+        {
+          "op": "if",
+          "condition": {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q200.values.a"
+                },
+                "right": true
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q200.values.b"
+                },
+                "right": true
+              }
+            ]
+          },
+          "then": [
+            {
+              "op": "narrate",
+              "text": "二人に会って話した。修理師トワが双方の返事をもう一度確かめる。"
+            }
+          ],
+          "else": [
+            {
+              "op": "narrate",
+              "text": "まだ会えていない側へも、修理師トワと返事を届けて了承を受け取る。"
+            }
+          ]
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "visit_river",
+              "text": "夕飯を約束した家へ",
+              "storyAction": {
+                "quest": "q200",
+                "action": "reply_visit_river"
+              },
+              "condition": {
+                "op": "not",
+                "arg": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q200.values.b"
+                  },
+                  "right": true
+                }
+              },
+              "visibleWhen": {
+                "op": "not",
+                "arg": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q200.values.b"
+                  },
+                  "right": true
+                }
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q200",
+                  "action": "reply_visit_river"
+                }
+              ]
+            },
+            {
+              "id": "visit_lighthouse",
+              "text": "岸の灯台へ",
+              "storyAction": {
+                "quest": "q200",
+                "action": "reply_visit_lighthouse"
+              },
+              "condition": {
+                "op": "not",
+                "arg": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q200.values.a"
+                  },
+                  "right": true
+                }
+              },
+              "visibleWhen": {
+                "op": "not",
+                "arg": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q200.values.a"
+                  },
+                  "right": true
+                }
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q200",
+                  "action": "reply_visit_lighthouse"
+                }
+              ]
+            },
+            {
+              "id": "visits",
+              "text": "二人の了承を受け、訪ねる約束へ結び直す",
+              "storyAction": {
+                "quest": "q200",
+                "action": "reply_visits"
+              },
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q200.values.intent"
+                    },
+                    "right": "visits"
+                  },
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q200.values.a"
+                    },
+                    "right": true
+                  },
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q200.values.b"
+                    },
+                    "right": true
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q200",
+                  "action": "reply_visits"
+                },
+                {
+                  "op": "jump",
+                  "script": "q200.field.end.visits"
+                }
+              ]
+            },
+            {
+              "id": "release",
+              "text": "二人の了承を受け、印に結んだ約束を解く",
+              "storyAction": {
+                "quest": "q200",
+                "action": "reply_release"
+              },
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q200.values.intent"
+                    },
+                    "right": "release"
+                  },
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q200.values.a"
+                    },
+                    "right": true
+                  },
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q200.values.b"
+                    },
+                    "right": true
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q200",
+                  "action": "reply_release"
+                },
+                {
+                  "op": "jump",
+                  "script": "q200.field.end.release"
+                }
+              ]
+            },
+            {
+              "id": "pending",
+              "text": "合意の確定を保留し、両者へ伝言を残す",
+              "storyAction": {
+                "quest": "q200",
+                "action": "reply_pending"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q200",
+                  "action": "reply_pending"
+                },
+                {
+                  "op": "jump",
+                  "script": "q200.field.end.pending"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q200.field.end.home": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q200.flow.end.home"
+        }
+      ]
+    },
+    "q200.field.end.visits": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q200.flow.end.visits"
+        }
+      ]
+    },
+    "q200.field.end.release": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q200.flow.end.release"
+        }
+      ]
+    },
+    "q200.field.end.pending": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q200.flow.end.pending"
+        }
+      ]
+    },
+    "q200.field.visit": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "flags.legacyStoryRoutes.q200"
+            },
+            "right": true
+          },
+          "then": [
+            {
+              "op": "jump",
+              "script": "q200.flow.visit"
+            }
+          ],
+          "else": [
+            {
+              "op": "if",
+              "condition": {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q200.stage"
+                },
+                "right": "completed"
+              },
+              "then": [
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "quests.q200.outcome"
+                  },
+                  "cases": [
+                    {
+                      "equals": "home",
+                      "commands": [
+                        {
+                          "op": "narrate",
+                          "text": "川の家にも返事をし、灯台で暮らす合意を結んだ。帰還印は玄関へ導いた。扉を叩くと、中から椅子を引く音がした。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "visits",
+                      "commands": [
+                        {
+                          "op": "narrate",
+                          "text": "住む家を決めるのでなく、訪ねる約束を結び直した。次の旅の帰り、印の先で扉を叩く音がした。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "release",
+                      "commands": [
+                        {
+                          "op": "narrate",
+                          "text": "二人の了承を得て印の約束を解いた。関係を消したわけではない。歩いて辿り着いた扉を、自分の手で叩いた。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "pending",
+                      "commands": [
+                        {
+                          "op": "narrate",
+                          "text": "行先は決めなかった。待たせ続けるのでなく保留の伝言を残し、返事を書く紙を荷の上へ入れた。"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": []
+                }
+              ],
+              "else": [
+                {
+                  "op": "story.init",
+                  "quest": "q200"
+                },
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "stories.q200.scene"
+                  },
+                  "cases": [
+                    {
+                      "equals": "entry",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q200.field.entry"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "lighthouse",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q200.field.lighthouse"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "river",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q200.field.river"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "household_accept_site",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q200.field.household_accept_site"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "household",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q200.field.household"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "reply_lighthouse",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q200.field.reply_lighthouse"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "reply_river",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q200.field.reply_river"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "reply",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q200.field.reply"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": [
+                    {
+                      "op": "jump",
+                      "script": "q200.field.entry"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "story": {
+    "version": 1,
+    "modelVersion": "1.1",
+    "places": {
+      "entry": "帰還印の修理所",
+      "lighthouse": "岸の灯台",
+      "river": "夕飯を約束した家",
+      "household": "灯台の当番部屋",
+      "reply": "便りの取次所",
+      "transit": "移動中（現在地はワールド状態）"
+    },
+    "connections": [
+      [
+        "transit",
+        "entry"
+      ],
+      [
+        "transit",
+        "lighthouse"
+      ],
+      [
+        "transit",
+        "river"
+      ],
+      [
+        "transit",
+        "household"
+      ],
+      [
+        "transit",
+        "reply"
+      ]
+    ],
+    "registry": {
+      "partyAt": {
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "lighthouse",
+          "river",
+          "household",
+          "reply",
+          "transit"
+        ],
+        "meaning": "party の所在または保持者"
+      },
+      "lighthouseResidentAt": {
+        "type": "enum",
+        "initial": "lighthouse",
+        "values": [
+          "entry",
+          "lighthouse",
+          "river",
+          "household",
+          "reply",
+          "transit"
+        ],
+        "meaning": "lighthouseResident の所在または保持者"
+      },
+      "riverResidentAt": {
+        "type": "enum",
+        "initial": "river",
+        "values": [
+          "entry",
+          "lighthouse",
+          "river",
+          "household",
+          "reply",
+          "transit"
+        ],
+        "meaning": "riverResident の所在または保持者"
+      },
+      "householdResidentAt": {
+        "type": "enum",
+        "initial": "household",
+        "values": [
+          "entry",
+          "lighthouse",
+          "river",
+          "household",
+          "reply",
+          "transit"
+        ],
+        "meaning": "householdResident の所在または保持者"
+      },
+      "guide0At": {
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "lighthouse",
+          "river",
+          "household",
+          "reply",
+          "transit"
+        ],
+        "meaning": "guide0 の所在または保持者"
+      },
+      "a": {
+        "type": "boolean",
+        "initial": false,
+        "meaning": "a"
+      },
+      "intent": {
+        "type": "enum",
+        "initial": "unset",
+        "values": [
+          "unset",
+          "visits",
+          "release"
+        ],
+        "meaning": "intent"
+      },
+      "b": {
+        "type": "boolean",
+        "initial": false,
+        "meaning": "b"
+      },
+      "homeConsent": {
+        "type": "boolean",
+        "initial": false,
+        "meaning": "homeConsent"
+      },
+      "resolution": {
+        "type": "enum",
+        "initial": "open",
+        "values": [
+          "open",
+          "home",
+          "visits",
+          "release",
+          "pending"
+        ],
+        "meaning": "現場で確定した結末"
+      }
+    },
+    "entities": {
+      "party": {
+        "holder": "partyAt",
+        "kind": "group"
+      },
+      "lighthouseResident": {
+        "holder": "lighthouseResidentAt",
+        "kind": "person",
+        "character": "e2_q200_lighthouseResident"
+      },
+      "riverResident": {
+        "holder": "riverResidentAt",
+        "kind": "person",
+        "character": "e2_q200_riverResident"
+      },
+      "householdResident": {
+        "holder": "householdResidentAt",
+        "kind": "person",
+        "character": "e2_q200_householdResident"
+      },
+      "guide0": {
+        "holder": "guide0At",
+        "kind": "person",
+        "character": "e2_q200_guide0"
+      }
+    },
+    "propositions": {},
+    "initialKnowledge": {},
+    "invariants": [],
+    "scenes": {
+      "entry": {
+        "title": "帰還印の修理所",
+        "place": "entry",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q200.values.guide0At"
+              },
+              "right": "entry"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "lighthouse": {
+        "title": "岸の灯台",
+        "place": "lighthouse",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q200.values.guide0At"
+              },
+              "right": "lighthouse"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "lighthouseResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q200.values.lighthouseResidentAt"
+              },
+              "right": "lighthouse"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      },
+      "river": {
+        "title": "夕飯を約束した家",
+        "place": "river",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q200.values.guide0At"
+              },
+              "right": "river"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "riverResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q200.values.riverResidentAt"
+              },
+              "right": "river"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      },
+      "household_accept_site": {
+        "title": "夕飯を約束した家",
+        "place": "river",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q200.values.guide0At"
+              },
+              "right": "river"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "riverResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q200.values.riverResidentAt"
+              },
+              "right": "river"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      },
+      "household": {
+        "title": "灯台の当番部屋",
+        "place": "household",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q200.values.guide0At"
+              },
+              "right": "household"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "householdResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q200.values.householdResidentAt"
+              },
+              "right": "household"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      },
+      "reply_lighthouse": {
+        "title": "岸の灯台",
+        "place": "lighthouse",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q200.values.guide0At"
+              },
+              "right": "lighthouse"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "lighthouseResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q200.values.lighthouseResidentAt"
+              },
+              "right": "lighthouse"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      },
+      "reply_river": {
+        "title": "夕飯を約束した家",
+        "place": "river",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q200.values.guide0At"
+              },
+              "right": "river"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "riverResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q200.values.riverResidentAt"
+              },
+              "right": "river"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      },
+      "reply": {
+        "title": "便りの取次所",
+        "place": "reply",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q200.values.guide0At"
+              },
+              "right": "reply"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      }
+    },
+    "actions": {
+      "entry_lighthouse": {
+        "from": [
+          "entry"
+        ],
+        "to": "lighthouse",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "lighthouse"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "lighthouse",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "entry_river": {
+        "from": [
+          "entry"
+        ],
+        "to": "river",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "river"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "river",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "entry_pending": {
+        "from": [
+          "entry"
+        ],
+        "ending": "pending",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "pending"
+          }
+        ],
+        "once": false
+      },
+      "lighthouse_river": {
+        "from": [
+          "lighthouse"
+        ],
+        "to": "river",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "river"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          },
+          {
+            "op": "set",
+            "key": "a",
+            "value": true
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "river",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "lighthouse_visits": {
+        "from": [
+          "lighthouse"
+        ],
+        "to": "reply",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "reply"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          },
+          {
+            "op": "set",
+            "key": "a",
+            "value": true
+          },
+          {
+            "op": "set",
+            "key": "intent",
+            "value": "visits"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "reply",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "lighthouse_home": {
+        "from": [
+          "lighthouse"
+        ],
+        "to": "household",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "household"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          },
+          {
+            "op": "set",
+            "key": "a",
+            "value": true
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "household",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "lighthouse_release": {
+        "from": [
+          "lighthouse"
+        ],
+        "to": "reply",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "reply"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          },
+          {
+            "op": "set",
+            "key": "a",
+            "value": true
+          },
+          {
+            "op": "set",
+            "key": "intent",
+            "value": "release"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "reply",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "river_lighthouse": {
+        "from": [
+          "river"
+        ],
+        "to": "lighthouse",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "lighthouse"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          },
+          {
+            "op": "set",
+            "key": "b",
+            "value": true
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "lighthouse",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "river_visits": {
+        "from": [
+          "river"
+        ],
+        "to": "reply",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "reply"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          },
+          {
+            "op": "set",
+            "key": "b",
+            "value": true
+          },
+          {
+            "op": "set",
+            "key": "intent",
+            "value": "visits"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "reply",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "river_release": {
+        "from": [
+          "river"
+        ],
+        "to": "reply",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "reply"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          },
+          {
+            "op": "set",
+            "key": "b",
+            "value": true
+          },
+          {
+            "op": "set",
+            "key": "intent",
+            "value": "release"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "reply",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "river_pending": {
+        "from": [
+          "river"
+        ],
+        "ending": "pending",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "pending"
+          }
+        ],
+        "once": false
+      },
+      "household_accept_site_perform": {
+        "from": [
+          "household_accept_site"
+        ],
+        "ending": "home",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "b",
+            "value": true
+          },
+          {
+            "op": "set",
+            "key": "homeConsent",
+            "value": true
+          },
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "home"
+          }
+        ],
+        "once": false
+      },
+      "household_accept_site_back": {
+        "from": [
+          "household_accept_site"
+        ],
+        "to": "household",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "household"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "household",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "household_accept": {
+        "from": [
+          "household"
+        ],
+        "to": "household_accept_site",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "river"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "river",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "household_visit": {
+        "from": [
+          "household"
+        ],
+        "to": "reply",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "reply"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          },
+          {
+            "op": "set",
+            "key": "intent",
+            "value": "visits"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "reply",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "reply_lighthouse_reply": {
+        "from": [
+          "reply_lighthouse"
+        ],
+        "to": "reply",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "reply"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "reply",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": [
+          {
+            "op": "set",
+            "key": "a",
+            "value": true
+          }
+        ]
+      },
+      "reply_river_reply": {
+        "from": [
+          "reply_river"
+        ],
+        "to": "reply",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "reply"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "reply",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": [
+          {
+            "op": "set",
+            "key": "b",
+            "value": true
+          }
+        ]
+      },
+      "reply_visit_river": {
+        "from": [
+          "reply"
+        ],
+        "to": "reply_river",
+        "requires": {
+          "op": "not",
+          "arg": {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q200.values.b"
+            },
+            "right": true
+          }
+        },
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "river"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "river",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "reply_visit_lighthouse": {
+        "from": [
+          "reply"
+        ],
+        "to": "reply_lighthouse",
+        "requires": {
+          "op": "not",
+          "arg": {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q200.values.a"
+            },
+            "right": true
+          }
+        },
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "lighthouse"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "lighthouse",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "reply_visits": {
+        "from": [
+          "reply"
+        ],
+        "ending": "visits",
+        "requires": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q200.values.intent"
+              },
+              "right": "visits"
+            },
+            {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q200.values.a"
+              },
+              "right": true
+            },
+            {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q200.values.b"
+              },
+              "right": true
+            }
+          ]
+        },
+        "effects": [
+          {
+            "op": "set",
+            "key": "a",
+            "value": true
+          },
+          {
+            "op": "set",
+            "key": "b",
+            "value": true
+          },
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "visits"
+          }
+        ],
+        "once": false
+      },
+      "reply_release": {
+        "from": [
+          "reply"
+        ],
+        "ending": "release",
+        "requires": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q200.values.intent"
+              },
+              "right": "release"
+            },
+            {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q200.values.a"
+              },
+              "right": true
+            },
+            {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q200.values.b"
+              },
+              "right": true
+            }
+          ]
+        },
+        "effects": [
+          {
+            "op": "set",
+            "key": "a",
+            "value": true
+          },
+          {
+            "op": "set",
+            "key": "b",
+            "value": true
+          },
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "release"
+          }
+        ],
+        "once": false
+      },
+      "reply_pending": {
+        "from": [
+          "reply"
+        ],
+        "ending": "pending",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "pending"
+          }
+        ],
+        "once": false
+      }
+    },
+    "endings": {
+      "home": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q200.values.resolution"
+        },
+        "right": "home"
+      },
+      "visits": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q200.values.resolution"
+        },
+        "right": "visits"
+      },
+      "release": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q200.values.resolution"
+        },
+        "right": "release"
+      },
+      "pending": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q200.values.resolution"
+        },
+        "right": "pending"
+      }
+    },
+    "worldPlaces": {
+      "entry": {
+        "kind": "town",
+        "location": "e2_q200_entry"
+      },
+      "lighthouse": {
+        "kind": "town",
+        "location": "e2_q200_lighthouse"
+      },
+      "river": {
+        "kind": "town",
+        "location": "e2_q200_river"
+      },
+      "household": {
+        "kind": "town",
+        "location": "e2_q200_household"
+      },
+      "reply": {
+        "kind": "town",
+        "location": "e2_q200_reply"
+      }
+    },
+    "revision": 1
+  }
+}

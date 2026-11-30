@@ -1,0 +1,3173 @@
+{
+  "schemaVersion": 1,
+  "id": "q194",
+  "number": 194,
+  "title": "売れた故郷",
+  "client": "移動集落の住人サナ",
+  "brief": "売られた故郷の契約を調べてください。",
+  "region": 10,
+  "type": "scene_graph",
+  "recommendedLevel": 10,
+  "requires": null,
+  "unlockHint": "巨獣の背の集落の動く家並みへ向かう。",
+  "events": [
+    {
+      "id": "q194_scene",
+      "title": "売れた故郷：移動集落の住人サナ",
+      "points": [
+        {
+          "map": "region_10_f1",
+          "x": 6,
+          "y": 1,
+          "dungeon": "region_10"
+        },
+        {
+          "map": "moving_village_f1",
+          "x": 9,
+          "y": 7,
+          "dungeon": "moving_village"
+        }
+      ],
+      "kind": "decision",
+      "trigger": "interact",
+      "safe": true,
+      "script": "q194.visit",
+      "role": "decision",
+      "visibleWhen": {
+        "op": "and",
+        "args": [
+          {
+            "op": "or",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q194.stage"
+                },
+                "right": "active"
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q194.stage"
+                },
+                "right": "completed"
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "flags.legacyStoryRoutes.q194"
+            },
+            "right": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "moving_village",
+      "title": "暮らしを揺らす足場",
+      "dungeon": "moving_village",
+      "points": [
+        {
+          "map": "moving_village_f1",
+          "x": 1,
+          "y": 1,
+          "dungeon": "moving_village"
+        }
+      ],
+      "trigger": "action",
+      "script": "dungeon.scene.moving_village.v1",
+      "condition": {
+        "op": "in",
+        "left": {
+          "ref": "quests.q194.stage"
+        },
+        "right": [
+          "active",
+          "completed"
+        ]
+      },
+      "requirement": "関連する依頼を受けると調査できる。",
+      "note": {
+        "text": "巨獣の姿勢によって通路が変わることを確認した。故郷の契約を調べる際は、固定された土地の条件だけでなく、移動し続ける生活も確かめる。",
+        "when": {
+          "op": "eq",
+          "left": {
+            "ref": "flags.dungeonNotes.moving_village"
+          },
+          "right": true
+        }
+      }
+    }
+  ],
+  "locations": [
+    {
+      "map": "region_10_f1",
+      "x": 6,
+      "y": 1,
+      "object": "q194_scene",
+      "role": "decision"
+    },
+    {
+      "map": "moving_village_f1",
+      "x": 9,
+      "y": 7,
+      "object": "q194_scene",
+      "role": "decision"
+    }
+  ],
+  "outcomes": {
+    "season": {
+      "label": "巡る観光地",
+      "text": "季節ごとに巡る契約へ変えた。降りる家は別の暮らしを選び、移動する窓の灯りが遠ざかった。",
+      "gold": 165,
+      "xp": 105,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q194.values.resolution"
+        },
+        "right": "season"
+      }
+    },
+    "buy": {
+      "label": "住人の共同所有",
+      "text": "建物を共同所有へ戻した。住人は維持費も引き受け、次の塩場までの当番を決めた。",
+      "gold": 165,
+      "xp": 105,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q194.values.resolution"
+        },
+        "right": "buy"
+      }
+    },
+    "move": {
+      "label": "離れた故郷",
+      "text": "希望者は降りた。建物が売られたことと人の行先を分け、動く故郷の灯りを陸から見送った。",
+      "gold": 165,
+      "xp": 105,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q194.values.resolution"
+        },
+        "right": "move"
+      }
+    }
+  },
+  "model": {
+    "source": "authoring/editions/e2/field-routes/regions.mjs",
+    "sourceDraft": "https://app.notion.com/p/3d7c3c1966b381e293decc4199c9ed94",
+    "revision": "scenario-edition-e2-q194-r1",
+    "world": {
+      "truth": "村人は「いつもの揺れ」が変わったことで、進路変更を知る。商会は観光地へ固定したいが、巨獣は定期的に塩地へ行かなければ衰弱する。伝承として聞いた巡回が、生存の条件だったと分かる。",
+      "fixedPast": "巨獣の背に建つ移動村が、獣ごと商会へ売却される。村の代表は借金を返して住民を救いたい。一方、獣使いは巨獣の行きたい季節の道を守りたいと、移動路の調査を頼む。売買は建物の権利でも、獣や住民の意思の所有ではない。"
+    },
+    "agents": [
+      {
+        "id": "cast",
+        "name": "移動集落の住人サナ",
+        "beliefsAndGoals": "巨獣の背に建つ移動村が、獣ごと商会へ売却される。村の代表は借金を返して住民を救いたい。一方、獣使いは巨獣の行きたい季節の道を守りたいと、移動路の調査を頼む。売買は建物の権利でも、獣や住民の意思の所有ではない。"
+      },
+      {
+        "id": "party",
+        "name": "冒険者の隊",
+        "goal": "売られた故郷の契約を調べてください。"
+      }
+    ],
+    "conflict": {
+      "design": "売却後の護衛→路の調査→商会の計画提示→季節巡回を契約へ加える／住民が下りる／買戻し。買戻しは十分な資金と住民の承認が必要だ。資金がなくても巡回権や退去費用を交渉できる。"
+    },
+    "narrative": {
+      "viewpoint": "冒険者の観察と当事者の発言",
+      "units": [
+        {
+          "id": "entry_survey_done",
+          "script": "q194.field.entry_survey_done",
+          "assertion": {
+            "title": "巡回路の塩場",
+            "place": "salt",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q194.values.guide0At"
+                  },
+                  "right": "salt"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "saltResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q194.values.saltResidentAt"
+                  },
+                  "right": "salt"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "entry_survey_site",
+          "script": "q194.field.entry_survey_site",
+          "assertion": {
+            "title": "巡回路の塩場",
+            "place": "salt",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q194.values.guide0At"
+                  },
+                  "right": "salt"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "saltResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q194.values.saltResidentAt"
+                  },
+                  "right": "salt"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "entry",
+          "script": "q194.field.entry",
+          "assertion": {
+            "title": "動く家並み",
+            "place": "entry",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q194.values.guide0At"
+                  },
+                  "right": "entry"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "talk_survey_done",
+          "script": "q194.field.talk_survey_done",
+          "assertion": {
+            "title": "巡回路の塩場",
+            "place": "salt",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q194.values.guide0At"
+                  },
+                  "right": "salt"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "saltResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q194.values.saltResidentAt"
+                  },
+                  "right": "salt"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "talk_survey_site",
+          "script": "q194.field.talk_survey_site",
+          "assertion": {
+            "title": "巡回路の塩場",
+            "place": "salt",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q194.values.guide0At"
+                  },
+                  "right": "salt"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "saltResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q194.values.saltResidentAt"
+                  },
+                  "right": "salt"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "talk_move_site",
+          "script": "q194.field.talk_move_site",
+          "assertion": {
+            "title": "移住者の降り場",
+            "place": "landing",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q194.values.guide0At"
+                  },
+                  "right": "landing"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "talk",
+          "script": "q194.field.talk",
+          "assertion": {
+            "title": "商会の契約所",
+            "place": "talk",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q194.values.guide0At"
+                  },
+                  "right": "talk"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "talkResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q194.values.talkResidentAt"
+                  },
+                  "right": "talk"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        }
+      ]
+    },
+    "audience": {
+      "initialHypothesis": "売られた故郷の契約を調べてください。"
+    },
+    "reveal": {
+      "newInformation": "村人は「いつもの揺れ」が変わったことで、進路変更を知る。商会は観光地へ固定したいが、巨獣は定期的に塩地へ行かなければ衰弱する。伝承として聞いた巡回が、生存の条件だったと分かる。",
+      "retroactiveTargets": [
+        "source.request",
+        "source.disclosure"
+      ],
+      "policy": "各経路で提示した本文だけを後続の選択の根拠とする"
+    },
+    "beats": [
+      {
+        "id": "entry_survey_done",
+        "script": "q194.field.entry_survey_done",
+        "assertion": {
+          "title": "巡回路の塩場",
+          "place": "salt",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q194.values.guide0At"
+                },
+                "right": "salt"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "saltResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q194.values.saltResidentAt"
+                },
+                "right": "salt"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "entry_survey_site",
+        "script": "q194.field.entry_survey_site",
+        "assertion": {
+          "title": "巡回路の塩場",
+          "place": "salt",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q194.values.guide0At"
+                },
+                "right": "salt"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "saltResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q194.values.saltResidentAt"
+                },
+                "right": "salt"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "entry",
+        "script": "q194.field.entry",
+        "assertion": {
+          "title": "動く家並み",
+          "place": "entry",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q194.values.guide0At"
+                },
+                "right": "entry"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "talk_survey_done",
+        "script": "q194.field.talk_survey_done",
+        "assertion": {
+          "title": "巡回路の塩場",
+          "place": "salt",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q194.values.guide0At"
+                },
+                "right": "salt"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "saltResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q194.values.saltResidentAt"
+                },
+                "right": "salt"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "talk_survey_site",
+        "script": "q194.field.talk_survey_site",
+        "assertion": {
+          "title": "巡回路の塩場",
+          "place": "salt",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q194.values.guide0At"
+                },
+                "right": "salt"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "saltResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q194.values.saltResidentAt"
+                },
+                "right": "salt"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "talk_move_site",
+        "script": "q194.field.talk_move_site",
+        "assertion": {
+          "title": "移住者の降り場",
+          "place": "landing",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q194.values.guide0At"
+                },
+                "right": "landing"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "talk",
+        "script": "q194.field.talk",
+        "assertion": {
+          "title": "商会の契約所",
+          "place": "talk",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q194.values.guide0At"
+                },
+                "right": "talk"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "talkResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q194.values.talkResidentAt"
+                },
+                "right": "talk"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      }
+    ],
+    "adaptation": {
+      "setting": "各地域の地下居住区・周辺集落への出張。場面内の移動は文章で表現",
+      "reward": "原稿の修理券・紹介等の報酬は、この版ではギルドの定額金・経験値へ換算。特殊な権利のUIや自動加入は提供しない",
+      "npc": "固有NPCは物語内の同行者。戦闘パーティーへ自動追加しない",
+      "limits": []
+    },
+    "stateRegistry": [
+      {
+        "path": "stories.q194.values.partyAt",
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "talk",
+          "salt",
+          "landing",
+          "transit"
+        ],
+        "meaning": "party の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q194.values.talkResidentAt",
+        "type": "enum",
+        "initial": "talk",
+        "values": [
+          "entry",
+          "talk",
+          "salt",
+          "landing",
+          "transit"
+        ],
+        "meaning": "talkResident の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q194.values.saltResidentAt",
+        "type": "enum",
+        "initial": "salt",
+        "values": [
+          "entry",
+          "talk",
+          "salt",
+          "landing",
+          "transit"
+        ],
+        "meaning": "saltResident の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q194.values.guide0At",
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "talk",
+          "salt",
+          "landing",
+          "transit"
+        ],
+        "meaning": "guide0 の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q194.values.survey",
+        "type": "boolean",
+        "initial": false,
+        "meaning": "survey",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q194.values.resolution",
+        "type": "enum",
+        "initial": "open",
+        "values": [
+          "open",
+          "season",
+          "buy",
+          "move"
+        ],
+        "meaning": "現場で確定した結末",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      }
+    ],
+    "graph": [
+      {
+        "id": "entry_survey_done",
+        "text": "獣の足跡と塩を舐めた跡が続く。",
+        "options": [
+          {
+            "id": "continue",
+            "text": "商会の契約所へ",
+            "to": "talk",
+            "action": "entry_survey_done_continue"
+          }
+        ]
+      },
+      {
+        "id": "entry_survey_site",
+        "text": "獣の足跡と塩を舐めた跡が続く。",
+        "options": [
+          {
+            "id": "perform",
+            "text": "獣の通る塩場と契約書を照合する",
+            "to": "entry_survey_done",
+            "action": "entry_survey_site_perform",
+            "when": true
+          },
+          {
+            "id": "back",
+            "text": "動く家並みへ戻る",
+            "to": "entry",
+            "action": "entry_survey_site_back"
+          }
+        ]
+      },
+      {
+        "id": "entry",
+        "text": "巨大獣の背の家々を商人が買った。売られたのは建物で、人ではない。獣は塩の道を巡る必要があるのに、観光地として固定する計画だった。",
+        "options": [
+          {
+            "id": "survey",
+            "text": "巡回路の塩場へ",
+            "to": "entry_survey_site",
+            "action": "entry_survey",
+            "when": true
+          },
+          {
+            "id": "leave",
+            "text": "住人の希望を聞き、移住を相談する",
+            "to": "talk",
+            "action": "entry_leave",
+            "when": true
+          }
+        ]
+      },
+      {
+        "id": "talk_survey_done",
+        "text": "獣の足跡と塩を舐めた跡が続く。",
+        "options": [
+          {
+            "id": "continue",
+            "text": "商会の契約所へ",
+            "to": "talk",
+            "action": "talk_survey_done_continue"
+          }
+        ]
+      },
+      {
+        "id": "talk_survey_site",
+        "text": "獣の足跡と塩を舐めた跡が続く。",
+        "options": [
+          {
+            "id": "perform",
+            "text": "獣の通る塩場を実地調査する",
+            "to": "talk_survey_done",
+            "action": "talk_survey_site_perform",
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "not",
+                  "arg": {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q194.values.survey"
+                    },
+                    "right": true
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "back",
+            "text": "商会の契約所へ戻る",
+            "to": "talk",
+            "action": "talk_survey_site_back"
+          }
+        ]
+      },
+      {
+        "id": "talk_move_site",
+        "text": "自分で下りることを選んだ人を待つ。",
+        "options": [
+          {
+            "id": "perform",
+            "text": "希望する住人の移住を助ける",
+            "to": "@move",
+            "action": "talk_move_site_perform",
+            "when": true
+          },
+          {
+            "id": "back",
+            "text": "商会の契約所へ戻る",
+            "to": "talk",
+            "action": "talk_move_site_back"
+          }
+        ]
+      },
+      {
+        "id": "talk",
+        "text": [
+          "サナたちは移動を続けたい。降りたい家もあり、その人たちまで拘束する契約には同意しない。",
+          {
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q194.values.survey"
+              },
+              "right": true
+            },
+            "yes": "塩場の調査を示すと、商人も固定すれば獣を弱らせると認めた。",
+            "no": "固定が可能かはまだ調べていない。契約の修正には巡回の根拠が必要だ。"
+          }
+        ],
+        "options": [
+          {
+            "id": "survey",
+            "text": "巡回路の塩場へ",
+            "to": "talk_survey_site",
+            "action": "talk_survey",
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "not",
+                  "arg": {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q194.values.survey"
+                    },
+                    "right": true
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "season",
+            "text": "季節巡回と希望者の下船を条件に契約を直す",
+            "to": "@season",
+            "action": "talk_season",
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q194.values.survey"
+                  },
+                  "right": true
+                }
+              ]
+            }
+          },
+          {
+            "id": "buy",
+            "text": "120Gを負担し、住人の共同所有へ買い戻す",
+            "to": "@buy",
+            "action": "talk_buy",
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q194.values.survey"
+                  },
+                  "right": true
+                }
+              ]
+            }
+          },
+          {
+            "id": "move",
+            "text": "移住者の降り場へ",
+            "to": "talk_move_site",
+            "action": "talk_move",
+            "when": true
+          }
+        ]
+      }
+    ],
+    "standard": {
+      "id": "game-scenario-model",
+      "version": "1.1",
+      "source": "https://app.notion.com/p/v1-1-3dac3c1966b38069ab3bf87729e453c4",
+      "adapter": "adv-story-state/1",
+      "scope": "quest-episode"
+    },
+    "edition": {
+      "id": "e2",
+      "revision": 1,
+      "inherits": "e1"
+    },
+    "entryScript": "q194.field.visit",
+    "preserveAcceptedRoute": true,
+    "currentStoryScriptPrefix": "q194.field.",
+    "interruptionEntries": [
+      "q194.visit",
+      "q194.field.visit"
+    ],
+    "interruptionRoutes": [
+      {
+        "from": "q194.scene.talk",
+        "action": "buy",
+        "option": "buy_supplies",
+        "shortage": "q194.scene.talk.buy.shortage",
+        "resume": "q194.scene.talk.buy.resume",
+        "cost": {
+          "gold": 120
+        }
+      },
+      {
+        "from": "q194.field.talk",
+        "action": "buy",
+        "option": "buy_supplies",
+        "shortage": "q194.field.talk.buy.shortage",
+        "resume": "q194.field.talk.buy.resume",
+        "cost": {
+          "gold": 120
+        }
+      }
+    ]
+  },
+  "scripts": {
+    "q194.scene.entry": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q194.node",
+          "value": "entry"
+        },
+        {
+          "op": "say",
+          "text": "巨大獣の背の家々を商人が買った。売られたのは建物で、人ではない。獣は塩の道を巡る必要があるのに、観光地として固定する計画だった。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "survey",
+              "text": "獣の通る塩場と契約書を照合する",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "set",
+                  "target": "flags.quest.q194.survey",
+                  "value": true
+                },
+                {
+                  "op": "jump",
+                  "script": "q194.scene.talk"
+                }
+              ]
+            },
+            {
+              "id": "leave",
+              "text": "住人の希望を聞き、移住を相談する",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q194.scene.talk"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q194.scene.talk": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q194.node",
+          "value": "talk"
+        },
+        {
+          "op": "say",
+          "text": "サナたちは移動を続けたい。降りたい家もあり、その人たちまで拘束する契約には同意しない。"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "flags.quest.q194.survey"
+            },
+            "right": true
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "塩場の調査を示すと、商人も固定すれば獣を弱らせると認めた。"
+            }
+          ],
+          "else": [
+            {
+              "op": "say",
+              "text": "固定が可能かはまだ調べていない。契約の修正には巡回の根拠が必要だ。"
+            }
+          ]
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "survey",
+              "text": "獣の通る塩場を実地調査する",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "flags.quest.q194.survey"
+                      },
+                      "right": true
+                    }
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "set",
+                  "target": "flags.quest.q194.survey",
+                  "value": true
+                },
+                {
+                  "op": "jump",
+                  "script": "q194.scene.talk"
+                }
+              ]
+            },
+            {
+              "id": "season",
+              "text": "季節巡回と希望者の下船を条件に契約を直す",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "flags.quest.q194.survey"
+                    },
+                    "right": true
+                  }
+                ]
+              },
+              "requirement": "先に関係者との確認が必要",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q194.end.season"
+                }
+              ]
+            },
+            {
+              "id": "buy",
+              "text": "120Gを負担し、住人の共同所有へ買い戻す",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "flags.quest.q194.survey"
+                    },
+                    "right": true
+                  },
+                  {
+                    "op": "gte",
+                    "left": {
+                      "ref": "gold"
+                    },
+                    "right": 120
+                  }
+                ]
+              },
+              "requirement": "先に関係者との確認が必要・G 120消費",
+              "commands": [
+                {
+                  "op": "gold.change",
+                  "amount": -120
+                },
+                {
+                  "op": "jump",
+                  "script": "q194.end.buy"
+                }
+              ]
+            },
+            {
+              "id": "move",
+              "text": "希望する住人の移住を助ける",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q194.end.move"
+                }
+              ]
+            },
+            {
+              "id": "buy_supplies",
+              "text": "120Gを用意しに戻る",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "flags.quest.q194.survey"
+                    },
+                    "right": true
+                  },
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "gte",
+                      "left": {
+                        "ref": "gold"
+                      },
+                      "right": 120
+                    }
+                  }
+                ]
+              },
+              "visibleWhen": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "flags.quest.q194.survey"
+                    },
+                    "right": true
+                  },
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "gte",
+                      "left": {
+                        "ref": "gold"
+                      },
+                      "right": 120
+                    }
+                  }
+                ]
+              },
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q194.scene.talk.buy.shortage"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q194.end.season": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q194.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "季節ごとに巡る契約へ変えた。降りる家は別の暮らしを選び、移動する窓の灯りが遠ざかった。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q194",
+              "outcome": "season"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q194.end.buy": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q194.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "建物を共同所有へ戻した。住人は維持費も引き受け、次の塩場までの当番を決めた。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q194",
+              "outcome": "buy"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q194.end.move": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q194.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "希望者は降りた。建物が売られたことと人の行先を分け、動く故郷の灯りを陸から見送った。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q194",
+              "outcome": "move"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q194.visit": {
+      "commands": [
+        {
+          "op": "switch",
+          "value": {
+            "ref": "flags.questResume.q194"
+          },
+          "cases": [
+            {
+              "equals": "q194.scene.talk.buy.resume",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q194.scene.talk.buy.resume"
+                }
+              ]
+            }
+          ],
+          "default": [
+            {
+              "op": "if",
+              "condition": {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q194.stage"
+                },
+                "right": "completed"
+              },
+              "then": [
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "quests.q194.outcome"
+                  },
+                  "cases": [
+                    {
+                      "equals": "season",
+                      "commands": [
+                        {
+                          "op": "say",
+                          "text": "季節ごとに巡る契約へ変えた。降りる家は別の暮らしを選び、移動する窓の灯りが遠ざかった。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "buy",
+                      "commands": [
+                        {
+                          "op": "say",
+                          "text": "建物を共同所有へ戻した。住人は維持費も引き受け、次の塩場までの当番を決めた。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "move",
+                      "commands": [
+                        {
+                          "op": "say",
+                          "text": "希望者は降りた。建物が売られたことと人の行先を分け、動く故郷の灯りを陸から見送った。"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": []
+                }
+              ],
+              "else": [
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "flags.quest.q194.node"
+                  },
+                  "cases": [
+                    {
+                      "equals": "entry",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q194.scene.entry"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "talk",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q194.scene.talk"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": [
+                    {
+                      "op": "jump",
+                      "script": "q194.scene.entry"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "dungeon.scene.moving_village.v1": {
+      "dungeonScene": "moving_village",
+      "commands": [
+        {
+          "op": "narrate",
+          "text": "入口の安全な足場から、建物をつなぐ道を見渡す。契約に記された土地が動くとき、住民の暮らしに何が起きるかを確かめる。"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "op": "gte",
+            "left": {
+              "ref": "dungeons.active.systems.terrain.changes"
+            },
+            "right": 1
+          },
+          "then": [
+            {
+              "op": "narrate",
+              "text": "今回の滞在中に巨獣の姿勢が変わり、通路の配置が変化した。隊の操作で時刻を選ぶことはできない。巡回の理由は、住民の話と巨獣の状態を照合して確かめる。"
+            },
+            {
+              "op": "choice",
+              "options": [
+                {
+                  "id": "record",
+                  "text": "確認した事実を依頼の手帳へ記す",
+                  "condition": {
+                    "op": "ne",
+                    "left": {
+                      "ref": "flags.dungeonNotes.moving_village"
+                    },
+                    "right": true
+                  },
+                  "commands": [
+                    {
+                      "op": "set",
+                      "target": "flags.dungeonNotes.moving_village",
+                      "value": true
+                    },
+                    {
+                      "op": "narrate",
+                      "text": "現地の観察を手帳に記した。"
+                    }
+                  ]
+                },
+                {
+                  "id": "leave",
+                  "text": "探索へ戻る",
+                  "commands": []
+                }
+              ]
+            }
+          ],
+          "else": [
+            {
+              "op": "narrate",
+              "text": "今回の滞在では、まだ足場の変化を見ていない。安全な場所で様子を見るか、探索を続けてから戻って調べよう。"
+            }
+          ]
+        }
+      ]
+    },
+    "q194.scene.talk.buy.shortage": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q194",
+          "value": "q194.scene.talk.buy.resume"
+        },
+        {
+          "op": "say",
+          "text": "120Gが足りない。この作業はまだ行っていない。必要な品と費用をそろえてから、ここで続けよう。"
+        }
+      ]
+    },
+    "q194.scene.talk.buy.resume": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q194",
+          "value": null
+        },
+        {
+          "op": "say",
+          "text": "120Gを使う作業の続きだ。準備を確かめよう。"
+        },
+        {
+          "op": "jump",
+          "script": "q194.scene.talk"
+        }
+      ]
+    },
+    "q194.field.entry_survey_done": {
+      "storyQuest": "q194",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q194",
+          "scene": "entry_survey_done"
+        },
+        {
+          "op": "narrate",
+          "text": "獣の足跡と塩を舐めた跡が続く。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "continue",
+              "text": "商会の契約所へ",
+              "storyAction": {
+                "quest": "q194",
+                "action": "entry_survey_done_continue"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q194",
+                  "action": "entry_survey_done_continue"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q194.field.entry_survey_site": {
+      "storyQuest": "q194",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q194",
+          "scene": "entry_survey_site"
+        },
+        {
+          "op": "narrate",
+          "text": "獣の足跡と塩を舐めた跡が続く。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "perform",
+              "text": "獣の通る塩場と契約書を照合する",
+              "storyAction": {
+                "quest": "q194",
+                "action": "entry_survey_site_perform"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q194",
+                  "action": "entry_survey_site_perform"
+                },
+                {
+                  "op": "jump",
+                  "script": "q194.field.entry_survey_done"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "動く家並みへ戻る",
+              "storyAction": {
+                "quest": "q194",
+                "action": "entry_survey_site_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q194",
+                  "action": "entry_survey_site_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q194.field.entry": {
+      "storyQuest": "q194",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q194",
+          "scene": "entry"
+        },
+        {
+          "op": "narrate",
+          "text": "巨大獣の背の家々を商人が買った。売られたのは建物で、人ではない。獣は塩の道を巡る必要があるのに、観光地として固定する計画だった。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "survey",
+              "text": "巡回路の塩場へ",
+              "storyAction": {
+                "quest": "q194",
+                "action": "entry_survey"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q194",
+                  "action": "entry_survey"
+                }
+              ]
+            },
+            {
+              "id": "leave",
+              "text": "住人の希望を聞き、移住を相談する",
+              "storyAction": {
+                "quest": "q194",
+                "action": "entry_leave"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q194",
+                  "action": "entry_leave"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q194.field.talk_survey_done": {
+      "storyQuest": "q194",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q194",
+          "scene": "talk_survey_done"
+        },
+        {
+          "op": "narrate",
+          "text": "獣の足跡と塩を舐めた跡が続く。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "continue",
+              "text": "商会の契約所へ",
+              "storyAction": {
+                "quest": "q194",
+                "action": "talk_survey_done_continue"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q194",
+                  "action": "talk_survey_done_continue"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q194.field.talk_survey_site": {
+      "storyQuest": "q194",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q194",
+          "scene": "talk_survey_site"
+        },
+        {
+          "op": "narrate",
+          "text": "獣の足跡と塩を舐めた跡が続く。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "perform",
+              "text": "獣の通る塩場を実地調査する",
+              "storyAction": {
+                "quest": "q194",
+                "action": "talk_survey_site_perform"
+              },
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "stories.q194.values.survey"
+                      },
+                      "right": true
+                    }
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q194",
+                  "action": "talk_survey_site_perform"
+                },
+                {
+                  "op": "jump",
+                  "script": "q194.field.talk_survey_done"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "商会の契約所へ戻る",
+              "storyAction": {
+                "quest": "q194",
+                "action": "talk_survey_site_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q194",
+                  "action": "talk_survey_site_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q194.field.talk_move_site": {
+      "storyQuest": "q194",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q194",
+          "scene": "talk_move_site"
+        },
+        {
+          "op": "narrate",
+          "text": "自分で下りることを選んだ人を待つ。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "perform",
+              "text": "希望する住人の移住を助ける",
+              "storyAction": {
+                "quest": "q194",
+                "action": "talk_move_site_perform"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q194",
+                  "action": "talk_move_site_perform"
+                },
+                {
+                  "op": "jump",
+                  "script": "q194.field.end.move"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "商会の契約所へ戻る",
+              "storyAction": {
+                "quest": "q194",
+                "action": "talk_move_site_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q194",
+                  "action": "talk_move_site_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q194.field.talk": {
+      "storyQuest": "q194",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q194",
+          "scene": "talk"
+        },
+        {
+          "op": "narrate",
+          "text": "サナたちは移動を続けたい。降りたい家もあり、その人たちまで拘束する契約には同意しない。"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q194.values.survey"
+            },
+            "right": true
+          },
+          "then": [
+            {
+              "op": "narrate",
+              "text": "塩場の調査を示すと、商人も固定すれば獣を弱らせると認めた。"
+            }
+          ],
+          "else": [
+            {
+              "op": "narrate",
+              "text": "固定が可能かはまだ調べていない。契約の修正には巡回の根拠が必要だ。"
+            }
+          ]
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "survey",
+              "text": "巡回路の塩場へ",
+              "storyAction": {
+                "quest": "q194",
+                "action": "talk_survey"
+              },
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "stories.q194.values.survey"
+                      },
+                      "right": true
+                    }
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q194",
+                  "action": "talk_survey"
+                }
+              ]
+            },
+            {
+              "id": "season",
+              "text": "季節巡回と希望者の下船を条件に契約を直す",
+              "storyAction": {
+                "quest": "q194",
+                "action": "talk_season"
+              },
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q194.values.survey"
+                    },
+                    "right": true
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q194",
+                  "action": "talk_season"
+                },
+                {
+                  "op": "jump",
+                  "script": "q194.field.end.season"
+                }
+              ]
+            },
+            {
+              "id": "buy",
+              "text": "120Gを負担し、住人の共同所有へ買い戻す",
+              "storyAction": {
+                "quest": "q194",
+                "action": "talk_buy"
+              },
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q194.values.survey"
+                    },
+                    "right": true
+                  }
+                ]
+              },
+              "requirement": "120Gを支払う。",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q194",
+                  "action": "talk_buy"
+                },
+                {
+                  "op": "jump",
+                  "script": "q194.field.end.buy"
+                }
+              ]
+            },
+            {
+              "id": "move",
+              "text": "移住者の降り場へ",
+              "storyAction": {
+                "quest": "q194",
+                "action": "talk_move"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q194",
+                  "action": "talk_move"
+                }
+              ]
+            },
+            {
+              "id": "buy_supplies",
+              "text": "120Gを用意しに戻る",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q194.values.survey"
+                    },
+                    "right": true
+                  },
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "gte",
+                      "left": {
+                        "ref": "gold"
+                      },
+                      "right": 120
+                    }
+                  }
+                ]
+              },
+              "visibleWhen": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q194.values.survey"
+                    },
+                    "right": true
+                  },
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "gte",
+                      "left": {
+                        "ref": "gold"
+                      },
+                      "right": 120
+                    }
+                  }
+                ]
+              },
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q194.field.talk.buy.shortage"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q194.field.end.season": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q194.end.season"
+        }
+      ]
+    },
+    "q194.field.end.buy": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q194.end.buy"
+        }
+      ]
+    },
+    "q194.field.end.move": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q194.end.move"
+        }
+      ]
+    },
+    "q194.field.visit": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "flags.legacyStoryRoutes.q194"
+            },
+            "right": true
+          },
+          "then": [
+            {
+              "op": "jump",
+              "script": "q194.visit"
+            }
+          ],
+          "else": [
+            {
+              "op": "switch",
+              "value": {
+                "ref": "flags.questResume.q194"
+              },
+              "cases": [
+                {
+                  "equals": "q194.field.talk.buy.resume",
+                  "commands": [
+                    {
+                      "op": "jump",
+                      "script": "q194.field.talk.buy.resume"
+                    }
+                  ]
+                }
+              ],
+              "default": [
+                {
+                  "op": "if",
+                  "condition": {
+                    "op": "eq",
+                    "left": {
+                      "ref": "quests.q194.stage"
+                    },
+                    "right": "completed"
+                  },
+                  "then": [
+                    {
+                      "op": "switch",
+                      "value": {
+                        "ref": "quests.q194.outcome"
+                      },
+                      "cases": [
+                        {
+                          "equals": "season",
+                          "commands": [
+                            {
+                              "op": "narrate",
+                              "text": "季節ごとに巡る契約へ変えた。降りる家は別の暮らしを選び、移動する窓の灯りが遠ざかった。"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "buy",
+                          "commands": [
+                            {
+                              "op": "narrate",
+                              "text": "建物を共同所有へ戻した。住人は維持費も引き受け、次の塩場までの当番を決めた。"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "move",
+                          "commands": [
+                            {
+                              "op": "narrate",
+                              "text": "希望者は降りた。建物が売られたことと人の行先を分け、動く故郷の灯りを陸から見送った。"
+                            }
+                          ]
+                        }
+                      ],
+                      "default": []
+                    }
+                  ],
+                  "else": [
+                    {
+                      "op": "story.init",
+                      "quest": "q194"
+                    },
+                    {
+                      "op": "switch",
+                      "value": {
+                        "ref": "stories.q194.scene"
+                      },
+                      "cases": [
+                        {
+                          "equals": "entry_survey_done",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q194.field.entry_survey_done"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "entry_survey_site",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q194.field.entry_survey_site"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "entry",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q194.field.entry"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "talk_survey_done",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q194.field.talk_survey_done"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "talk_survey_site",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q194.field.talk_survey_site"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "talk_move_site",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q194.field.talk_move_site"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "talk",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q194.field.talk"
+                            }
+                          ]
+                        }
+                      ],
+                      "default": [
+                        {
+                          "op": "jump",
+                          "script": "q194.field.entry"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q194.field.talk.buy.shortage": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q194",
+          "value": "q194.field.talk.buy.resume"
+        },
+        {
+          "op": "say",
+          "text": "120Gが足りない。この作業はまだ行っていない。必要な品と費用をそろえてから、ここで続けよう。"
+        }
+      ]
+    },
+    "q194.field.talk.buy.resume": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.questResume.q194",
+          "value": null
+        },
+        {
+          "op": "say",
+          "text": "120Gを使う作業の続きだ。準備を確かめよう。"
+        },
+        {
+          "op": "jump",
+          "script": "q194.field.talk"
+        }
+      ]
+    }
+  },
+  "story": {
+    "version": 1,
+    "modelVersion": "1.1",
+    "places": {
+      "entry": "動く家並み",
+      "talk": "商会の契約所",
+      "salt": "巡回路の塩場",
+      "landing": "移住者の降り場",
+      "transit": "移動中（現在地はワールド状態）"
+    },
+    "connections": [
+      [
+        "transit",
+        "entry"
+      ],
+      [
+        "transit",
+        "talk"
+      ],
+      [
+        "transit",
+        "salt"
+      ],
+      [
+        "transit",
+        "landing"
+      ]
+    ],
+    "registry": {
+      "partyAt": {
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "talk",
+          "salt",
+          "landing",
+          "transit"
+        ],
+        "meaning": "party の所在または保持者"
+      },
+      "talkResidentAt": {
+        "type": "enum",
+        "initial": "talk",
+        "values": [
+          "entry",
+          "talk",
+          "salt",
+          "landing",
+          "transit"
+        ],
+        "meaning": "talkResident の所在または保持者"
+      },
+      "saltResidentAt": {
+        "type": "enum",
+        "initial": "salt",
+        "values": [
+          "entry",
+          "talk",
+          "salt",
+          "landing",
+          "transit"
+        ],
+        "meaning": "saltResident の所在または保持者"
+      },
+      "guide0At": {
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "talk",
+          "salt",
+          "landing",
+          "transit"
+        ],
+        "meaning": "guide0 の所在または保持者"
+      },
+      "survey": {
+        "type": "boolean",
+        "initial": false,
+        "meaning": "survey"
+      },
+      "resolution": {
+        "type": "enum",
+        "initial": "open",
+        "values": [
+          "open",
+          "season",
+          "buy",
+          "move"
+        ],
+        "meaning": "現場で確定した結末"
+      }
+    },
+    "entities": {
+      "party": {
+        "holder": "partyAt",
+        "kind": "group"
+      },
+      "talkResident": {
+        "holder": "talkResidentAt",
+        "kind": "person",
+        "character": "e2_q194_talkResident"
+      },
+      "saltResident": {
+        "holder": "saltResidentAt",
+        "kind": "person",
+        "character": "e2_q194_saltResident"
+      },
+      "guide0": {
+        "holder": "guide0At",
+        "kind": "person",
+        "character": "e2_q194_guide0"
+      }
+    },
+    "propositions": {},
+    "initialKnowledge": {},
+    "invariants": [],
+    "scenes": {
+      "entry_survey_done": {
+        "title": "巡回路の塩場",
+        "place": "salt",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q194.values.guide0At"
+              },
+              "right": "salt"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "saltResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q194.values.saltResidentAt"
+              },
+              "right": "salt"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      },
+      "entry_survey_site": {
+        "title": "巡回路の塩場",
+        "place": "salt",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q194.values.guide0At"
+              },
+              "right": "salt"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "saltResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q194.values.saltResidentAt"
+              },
+              "right": "salt"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      },
+      "entry": {
+        "title": "動く家並み",
+        "place": "entry",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q194.values.guide0At"
+              },
+              "right": "entry"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "talk_survey_done": {
+        "title": "巡回路の塩場",
+        "place": "salt",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q194.values.guide0At"
+              },
+              "right": "salt"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "saltResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q194.values.saltResidentAt"
+              },
+              "right": "salt"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      },
+      "talk_survey_site": {
+        "title": "巡回路の塩場",
+        "place": "salt",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q194.values.guide0At"
+              },
+              "right": "salt"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "saltResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q194.values.saltResidentAt"
+              },
+              "right": "salt"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      },
+      "talk_move_site": {
+        "title": "移住者の降り場",
+        "place": "landing",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q194.values.guide0At"
+              },
+              "right": "landing"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "talk": {
+        "title": "商会の契約所",
+        "place": "talk",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q194.values.guide0At"
+              },
+              "right": "talk"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "talkResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q194.values.talkResidentAt"
+              },
+              "right": "talk"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      }
+    },
+    "actions": {
+      "entry_survey_done_continue": {
+        "from": [
+          "entry_survey_done"
+        ],
+        "to": "talk",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "talk"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "talk",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "entry_survey_site_perform": {
+        "from": [
+          "entry_survey_site"
+        ],
+        "to": "entry_survey_done",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "survey",
+            "value": true
+          }
+        ],
+        "once": false
+      },
+      "entry_survey_site_back": {
+        "from": [
+          "entry_survey_site"
+        ],
+        "to": "entry",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "entry"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "entry",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "entry_survey": {
+        "from": [
+          "entry"
+        ],
+        "to": "entry_survey_site",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "salt"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "salt",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "entry_leave": {
+        "from": [
+          "entry"
+        ],
+        "to": "talk",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "talk"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "talk",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "talk_survey_done_continue": {
+        "from": [
+          "talk_survey_done"
+        ],
+        "to": "talk",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "talk"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "talk",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "talk_survey_site_perform": {
+        "from": [
+          "talk_survey_site"
+        ],
+        "to": "talk_survey_done",
+        "requires": {
+          "op": "and",
+          "args": [
+            {
+              "op": "not",
+              "arg": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q194.values.survey"
+                },
+                "right": true
+              }
+            }
+          ]
+        },
+        "effects": [
+          {
+            "op": "set",
+            "key": "survey",
+            "value": true
+          }
+        ],
+        "once": false
+      },
+      "talk_survey_site_back": {
+        "from": [
+          "talk_survey_site"
+        ],
+        "to": "talk",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "talk"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "talk",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "talk_move_site_perform": {
+        "from": [
+          "talk_move_site"
+        ],
+        "ending": "move",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "move"
+          }
+        ],
+        "once": false
+      },
+      "talk_move_site_back": {
+        "from": [
+          "talk_move_site"
+        ],
+        "to": "talk",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "talk"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "talk",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "talk_survey": {
+        "from": [
+          "talk"
+        ],
+        "to": "talk_survey_site",
+        "requires": {
+          "op": "and",
+          "args": [
+            {
+              "op": "not",
+              "arg": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q194.values.survey"
+                },
+                "right": true
+              }
+            }
+          ]
+        },
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "salt"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "salt",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "talk_season": {
+        "from": [
+          "talk"
+        ],
+        "ending": "season",
+        "requires": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q194.values.survey"
+              },
+              "right": true
+            }
+          ]
+        },
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "season"
+          }
+        ],
+        "once": false
+      },
+      "talk_buy": {
+        "from": [
+          "talk"
+        ],
+        "ending": "buy",
+        "requires": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q194.values.survey"
+              },
+              "right": true
+            }
+          ]
+        },
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "buy"
+          }
+        ],
+        "cost": {
+          "gold": 120
+        },
+        "once": false
+      },
+      "talk_move": {
+        "from": [
+          "talk"
+        ],
+        "to": "talk_move_site",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "landing"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "landing",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      }
+    },
+    "endings": {
+      "season": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q194.values.resolution"
+        },
+        "right": "season"
+      },
+      "buy": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q194.values.resolution"
+        },
+        "right": "buy"
+      },
+      "move": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q194.values.resolution"
+        },
+        "right": "move"
+      }
+    },
+    "worldPlaces": {
+      "entry": {
+        "kind": "town",
+        "location": "e2_q194_entry"
+      },
+      "talk": {
+        "kind": "town",
+        "location": "e2_q194_talk"
+      },
+      "salt": {
+        "kind": "town",
+        "location": "e2_q194_salt"
+      },
+      "landing": {
+        "kind": "town",
+        "location": "e2_q194_landing"
+      }
+    },
+    "revision": 1
+  }
+}

@@ -1,0 +1,1655 @@
+{
+  "schemaVersion": 1,
+  "id": "q158",
+  "number": 158,
+  "title": "成功させてはいけない救出",
+  "client": "商会員トルの兄",
+  "brief": "秘密監獄にいる弟を助け出してください。",
+  "region": 6,
+  "type": "scene_graph",
+  "recommendedLevel": 6,
+  "requires": null,
+  "unlockHint": "商会の引継所の商会の面会室へ向かう。",
+  "events": [
+    {
+      "id": "q158_scene",
+      "title": "成功させてはいけない救出：商会員トルの兄",
+      "points": [
+        {
+          "map": "region_6_f2",
+          "x": 5,
+          "y": 1,
+          "dungeon": "region_6"
+        }
+      ],
+      "kind": "decision",
+      "trigger": "interact",
+      "safe": true,
+      "script": "q158.visit",
+      "role": "decision",
+      "visibleWhen": {
+        "op": "and",
+        "args": [
+          {
+            "op": "or",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q158.stage"
+                },
+                "right": "active"
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q158.stage"
+                },
+                "right": "completed"
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "flags.legacyStoryRoutes.q158"
+            },
+            "right": true
+          }
+        ]
+      },
+      "dungeon": "region_6"
+    }
+  ],
+  "locations": [
+    {
+      "map": "region_6_f2",
+      "x": 5,
+      "y": 1,
+      "object": "q158_scene",
+      "role": "decision"
+    }
+  ],
+  "outcomes": {
+    "now": {
+      "label": "兄弟を先に守る",
+      "text": "トルは説得を受けて退出した。兄弟は再会したが、囚人の支援に空いた穴は別の救援へ残った。",
+      "gold": 117,
+      "xp": 81,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q158.values.resolution"
+        },
+        "right": "now"
+      }
+    },
+    "handoff": {
+      "label": "渡して出る",
+      "text": "連絡網を引き継いで帰った。トルは誰の配分も数えず食べ始めるまで、少し時間がかかった。",
+      "gold": 117,
+      "xp": 81,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q158.values.resolution"
+        },
+        "right": "handoff"
+      }
+    },
+    "remain": {
+      "label": "残留の返事",
+      "text": "兄は反対した。弟の意思だけで疲労の危険まで消したことにはせず、次の引継ぎ案を作る約束をした。",
+      "gold": 117,
+      "xp": 81,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q158.values.resolution"
+        },
+        "right": "remain"
+      }
+    }
+  },
+  "model": {
+    "source": "authoring/editions/e2/field-routes/regions.mjs",
+    "sourceDraft": "https://app.notion.com/p/3d7c3c1966b381c5aa9ce9c5bfc093ee",
+    "revision": "scenario-edition-e2-q158-r1",
+    "world": {
+      "truth": "トルがわざと錠を閉め直す姿を先に見せ、洗脳や裏切りを疑わせる。次に、壁へ刻んだ印が囚人ごとの薬の配分だと分かる。本人の使命感を美化せず、疲労と判断の限界も示す。",
+      "fixedPast": "商会員を秘密監獄から救う依頼を受ける。捕われたトルは、自分が解放されると残る囚人の連絡網が失われるため、今日の救出を拒む。依頼人は兄で、組織の利益のため弟を残すことを許せない。"
+    },
+    "agents": [
+      {
+        "id": "cast",
+        "name": "商会員トルの兄",
+        "beliefsAndGoals": "商会員を秘密監獄から救う依頼を受ける。捕われたトルは、自分が解放されると残る囚人の連絡網が失われるため、今日の救出を拒む。依頼人は兄で、組織の利益のため弟を残すことを許せない。"
+      },
+      {
+        "id": "party",
+        "name": "冒険者の隊",
+        "goal": "秘密監獄にいる弟を助け出してください。"
+      }
+    ],
+    "conflict": {
+      "design": "潜入→独房→即時救出の説得／引継ぎ準備／外へ戻って再交渉。引継ぎと連絡が整えば本人は退去できる。準備不足でも救出を強行する道はあるが、他の囚人の支援を失うと先に伝える。発見されたら脱出戦となり、再潜入は別日に持ち越す。"
+    },
+    "narrative": {
+      "viewpoint": "冒険者の観察と当事者の発言",
+      "units": [
+        {
+          "id": "entry_now_site",
+          "script": "q158.field.entry_now_site",
+          "assertion": {
+            "title": "商館の外門",
+            "place": "exit",
+            "cast": [
+              {
+                "entity": "exitResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q158.values.exitResidentAt"
+                  },
+                  "right": "exit"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "entry",
+          "script": "q158.field.entry",
+          "assertion": {
+            "title": "商会の面会室",
+            "place": "entry",
+            "cast": [
+              {
+                "entity": "entryResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q158.values.entryResidentAt"
+                  },
+                  "right": "entry"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "handoff_leave_site",
+          "script": "q158.field.handoff_leave_site",
+          "assertion": {
+            "title": "商館の外門",
+            "place": "exit",
+            "cast": [
+              {
+                "entity": "exitResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q158.values.exitResidentAt"
+                  },
+                  "right": "exit"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "handoff",
+          "script": "q158.field.handoff",
+          "assertion": {
+            "title": "交代者の詰所",
+            "place": "handoff",
+            "cast": [
+              {
+                "entity": "handoffResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q158.values.handoffResidentAt"
+                  },
+                  "right": "handoff"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        }
+      ]
+    },
+    "audience": {
+      "initialHypothesis": "秘密監獄にいる弟を助け出してください。"
+    },
+    "reveal": {
+      "newInformation": "トルがわざと錠を閉め直す姿を先に見せ、洗脳や裏切りを疑わせる。次に、壁へ刻んだ印が囚人ごとの薬の配分だと分かる。本人の使命感を美化せず、疲労と判断の限界も示す。",
+      "retroactiveTargets": [
+        "source.request",
+        "source.disclosure"
+      ],
+      "policy": "各経路で提示した本文だけを後続の選択の根拠とする"
+    },
+    "beats": [
+      {
+        "id": "entry_now_site",
+        "script": "q158.field.entry_now_site",
+        "assertion": {
+          "title": "商館の外門",
+          "place": "exit",
+          "cast": [
+            {
+              "entity": "exitResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q158.values.exitResidentAt"
+                },
+                "right": "exit"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "entry",
+        "script": "q158.field.entry",
+        "assertion": {
+          "title": "商会の面会室",
+          "place": "entry",
+          "cast": [
+            {
+              "entity": "entryResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q158.values.entryResidentAt"
+                },
+                "right": "entry"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "handoff_leave_site",
+        "script": "q158.field.handoff_leave_site",
+        "assertion": {
+          "title": "商館の外門",
+          "place": "exit",
+          "cast": [
+            {
+              "entity": "exitResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q158.values.exitResidentAt"
+                },
+                "right": "exit"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "handoff",
+        "script": "q158.field.handoff",
+        "assertion": {
+          "title": "交代者の詰所",
+          "place": "handoff",
+          "cast": [
+            {
+              "entity": "handoffResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q158.values.handoffResidentAt"
+                },
+                "right": "handoff"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      }
+    ],
+    "adaptation": {
+      "setting": "各地域の地下居住区・周辺集落への出張。場面内の移動は文章で表現",
+      "reward": "原稿の修理券・紹介等の報酬は、この版ではギルドの定額金・経験値へ換算。特殊な権利のUIや自動加入は提供しない",
+      "npc": "固有NPCは物語内の同行者。戦闘パーティーへ自動追加しない",
+      "limits": []
+    },
+    "stateRegistry": [
+      {
+        "path": "stories.q158.values.partyAt",
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "handoff",
+          "exit",
+          "transit"
+        ],
+        "meaning": "party の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q158.values.entryResidentAt",
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "handoff",
+          "exit",
+          "transit"
+        ],
+        "meaning": "entryResident の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q158.values.handoffResidentAt",
+        "type": "enum",
+        "initial": "handoff",
+        "values": [
+          "entry",
+          "handoff",
+          "exit",
+          "transit"
+        ],
+        "meaning": "handoffResident の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q158.values.exitResidentAt",
+        "type": "enum",
+        "initial": "exit",
+        "values": [
+          "entry",
+          "handoff",
+          "exit",
+          "transit"
+        ],
+        "meaning": "exitResident の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q158.values.resolution",
+        "type": "enum",
+        "initial": "open",
+        "values": [
+          "open",
+          "now",
+          "handoff",
+          "remain"
+        ],
+        "meaning": "現場で確定した結末",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      }
+    ],
+    "graph": [
+      {
+        "id": "entry_now_site",
+        "text": "外へ出る本人と迎えを引き合わせる。",
+        "options": [
+          {
+            "id": "perform",
+            "text": "支援の後任がいなくなることを承知して、即時退去を説得する",
+            "to": "@now",
+            "action": "entry_now_site_perform",
+            "when": true
+          },
+          {
+            "id": "back",
+            "text": "商会の面会室へ戻る",
+            "to": "entry",
+            "action": "entry_now_site_back"
+          }
+        ]
+      },
+      {
+        "id": "entry",
+        "text": "トルが自分で錠を閉め直した。壁の印は囚人への薬の配分で、本人がいなくなると連絡網が途切れるという。顔には疲れが出ていた。",
+        "options": [
+          {
+            "id": "now",
+            "text": "商館の外門へ",
+            "to": "entry_now_site",
+            "action": "entry_now",
+            "when": true
+          },
+          {
+            "id": "handoff",
+            "text": "後任と外部連絡を準備する",
+            "to": "handoff",
+            "action": "entry_handoff",
+            "when": true
+          },
+          {
+            "id": "remain",
+            "text": "今日の残留を尊重し、兄と再交渉する",
+            "to": "@remain",
+            "action": "entry_remain",
+            "when": true
+          }
+        ]
+      },
+      {
+        "id": "handoff_leave_site",
+        "text": "外へ出る本人と迎えを引き合わせる。",
+        "options": [
+          {
+            "id": "perform",
+            "text": "引継ぎを終えて本人を連れ出す",
+            "to": "@handoff",
+            "action": "handoff_leave_site_perform",
+            "when": true
+          },
+          {
+            "id": "back",
+            "text": "交代者の詰所へ戻る",
+            "to": "handoff",
+            "action": "handoff_leave_site_back"
+          }
+        ]
+      },
+      {
+        "id": "handoff",
+        "text": "別の囚人が配分を引き受け、外部との合図も試した。二人が手順を再現できたことをトルが見届ける。",
+        "options": [
+          {
+            "id": "leave",
+            "text": "商館の外門へ",
+            "to": "handoff_leave_site",
+            "action": "handoff_leave",
+            "when": true
+          },
+          {
+            "id": "remain",
+            "text": "今は退出を保留する",
+            "to": "@remain",
+            "action": "handoff_remain",
+            "when": true
+          }
+        ]
+      }
+    ],
+    "standard": {
+      "id": "game-scenario-model",
+      "version": "1.1",
+      "source": "https://app.notion.com/p/v1-1-3dac3c1966b38069ab3bf87729e453c4",
+      "adapter": "adv-story-state/1",
+      "scope": "quest-episode"
+    },
+    "edition": {
+      "id": "e2",
+      "revision": 1,
+      "inherits": "e1"
+    },
+    "entryScript": "q158.field.visit",
+    "preserveAcceptedRoute": true,
+    "currentStoryScriptPrefix": "q158.field.",
+    "interruptionRoutes": [],
+    "interruptionEntries": []
+  },
+  "scripts": {
+    "q158.scene.entry": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q158.node",
+          "value": "entry"
+        },
+        {
+          "op": "say",
+          "text": "トルが自分で錠を閉め直した。壁の印は囚人への薬の配分で、本人がいなくなると連絡網が途切れるという。顔には疲れが出ていた。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "now",
+              "text": "支援の後任がいなくなることを承知して、即時退去を説得する",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q158.end.now"
+                }
+              ]
+            },
+            {
+              "id": "handoff",
+              "text": "後任と外部連絡を準備する",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q158.scene.handoff"
+                }
+              ]
+            },
+            {
+              "id": "remain",
+              "text": "今日の残留を尊重し、兄と再交渉する",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q158.end.remain"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q158.scene.handoff": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q158.node",
+          "value": "handoff"
+        },
+        {
+          "op": "say",
+          "text": "別の囚人が配分を引き受け、外部との合図も試した。二人が手順を再現できたことをトルが見届ける。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "leave",
+              "text": "引継ぎを終えて本人を連れ出す",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q158.end.handoff"
+                }
+              ]
+            },
+            {
+              "id": "remain",
+              "text": "今は退出を保留する",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q158.end.remain"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q158.end.now": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q158.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "トルは説得を受けて退出した。兄弟は再会したが、囚人の支援に空いた穴は別の救援へ残った。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q158",
+              "outcome": "now"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q158.end.handoff": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q158.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "連絡網を引き継いで帰った。トルは誰の配分も数えず食べ始めるまで、少し時間がかかった。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q158",
+              "outcome": "handoff"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q158.end.remain": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q158.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "兄は反対した。弟の意思だけで疲労の危険まで消したことにはせず、次の引継ぎ案を作る約束をした。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q158",
+              "outcome": "remain"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q158.visit": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q158.stage"
+            },
+            "right": "completed"
+          },
+          "then": [
+            {
+              "op": "switch",
+              "value": {
+                "ref": "quests.q158.outcome"
+              },
+              "cases": [
+                {
+                  "equals": "now",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "トルは説得を受けて退出した。兄弟は再会したが、囚人の支援に空いた穴は別の救援へ残った。"
+                    }
+                  ]
+                },
+                {
+                  "equals": "handoff",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "連絡網を引き継いで帰った。トルは誰の配分も数えず食べ始めるまで、少し時間がかかった。"
+                    }
+                  ]
+                },
+                {
+                  "equals": "remain",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "兄は反対した。弟の意思だけで疲労の危険まで消したことにはせず、次の引継ぎ案を作る約束をした。"
+                    }
+                  ]
+                }
+              ],
+              "default": []
+            }
+          ],
+          "else": [
+            {
+              "op": "switch",
+              "value": {
+                "ref": "flags.quest.q158.node"
+              },
+              "cases": [
+                {
+                  "equals": "entry",
+                  "commands": [
+                    {
+                      "op": "jump",
+                      "script": "q158.scene.entry"
+                    }
+                  ]
+                },
+                {
+                  "equals": "handoff",
+                  "commands": [
+                    {
+                      "op": "jump",
+                      "script": "q158.scene.handoff"
+                    }
+                  ]
+                }
+              ],
+              "default": [
+                {
+                  "op": "jump",
+                  "script": "q158.scene.entry"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q158.field.entry_now_site": {
+      "storyQuest": "q158",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q158",
+          "scene": "entry_now_site"
+        },
+        {
+          "op": "narrate",
+          "text": "外へ出る本人と迎えを引き合わせる。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "perform",
+              "text": "支援の後任がいなくなることを承知して、即時退去を説得する",
+              "storyAction": {
+                "quest": "q158",
+                "action": "entry_now_site_perform"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q158",
+                  "action": "entry_now_site_perform"
+                },
+                {
+                  "op": "jump",
+                  "script": "q158.field.end.now"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "商会の面会室へ戻る",
+              "storyAction": {
+                "quest": "q158",
+                "action": "entry_now_site_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q158",
+                  "action": "entry_now_site_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q158.field.entry": {
+      "storyQuest": "q158",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q158",
+          "scene": "entry"
+        },
+        {
+          "op": "narrate",
+          "text": "トルが自分で錠を閉め直した。壁の印は囚人への薬の配分で、本人がいなくなると連絡網が途切れるという。顔には疲れが出ていた。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "now",
+              "text": "商館の外門へ",
+              "storyAction": {
+                "quest": "q158",
+                "action": "entry_now"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q158",
+                  "action": "entry_now"
+                }
+              ]
+            },
+            {
+              "id": "handoff",
+              "text": "後任と外部連絡を準備する",
+              "storyAction": {
+                "quest": "q158",
+                "action": "entry_handoff"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q158",
+                  "action": "entry_handoff"
+                }
+              ]
+            },
+            {
+              "id": "remain",
+              "text": "今日の残留を尊重し、兄と再交渉する",
+              "storyAction": {
+                "quest": "q158",
+                "action": "entry_remain"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q158",
+                  "action": "entry_remain"
+                },
+                {
+                  "op": "jump",
+                  "script": "q158.field.end.remain"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q158.field.handoff_leave_site": {
+      "storyQuest": "q158",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q158",
+          "scene": "handoff_leave_site"
+        },
+        {
+          "op": "narrate",
+          "text": "外へ出る本人と迎えを引き合わせる。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "perform",
+              "text": "引継ぎを終えて本人を連れ出す",
+              "storyAction": {
+                "quest": "q158",
+                "action": "handoff_leave_site_perform"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q158",
+                  "action": "handoff_leave_site_perform"
+                },
+                {
+                  "op": "jump",
+                  "script": "q158.field.end.handoff"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "交代者の詰所へ戻る",
+              "storyAction": {
+                "quest": "q158",
+                "action": "handoff_leave_site_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q158",
+                  "action": "handoff_leave_site_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q158.field.handoff": {
+      "storyQuest": "q158",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q158",
+          "scene": "handoff"
+        },
+        {
+          "op": "narrate",
+          "text": "別の囚人が配分を引き受け、外部との合図も試した。二人が手順を再現できたことをトルが見届ける。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "leave",
+              "text": "商館の外門へ",
+              "storyAction": {
+                "quest": "q158",
+                "action": "handoff_leave"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q158",
+                  "action": "handoff_leave"
+                }
+              ]
+            },
+            {
+              "id": "remain",
+              "text": "今は退出を保留する",
+              "storyAction": {
+                "quest": "q158",
+                "action": "handoff_remain"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q158",
+                  "action": "handoff_remain"
+                },
+                {
+                  "op": "jump",
+                  "script": "q158.field.end.remain"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q158.field.end.now": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q158.end.now"
+        }
+      ]
+    },
+    "q158.field.end.handoff": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q158.end.handoff"
+        }
+      ]
+    },
+    "q158.field.end.remain": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q158.end.remain"
+        }
+      ]
+    },
+    "q158.field.visit": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "flags.legacyStoryRoutes.q158"
+            },
+            "right": true
+          },
+          "then": [
+            {
+              "op": "jump",
+              "script": "q158.visit"
+            }
+          ],
+          "else": [
+            {
+              "op": "if",
+              "condition": {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q158.stage"
+                },
+                "right": "completed"
+              },
+              "then": [
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "quests.q158.outcome"
+                  },
+                  "cases": [
+                    {
+                      "equals": "now",
+                      "commands": [
+                        {
+                          "op": "narrate",
+                          "text": "トルは説得を受けて退出した。兄弟は再会したが、囚人の支援に空いた穴は別の救援へ残った。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "handoff",
+                      "commands": [
+                        {
+                          "op": "narrate",
+                          "text": "連絡網を引き継いで帰った。トルは誰の配分も数えず食べ始めるまで、少し時間がかかった。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "remain",
+                      "commands": [
+                        {
+                          "op": "narrate",
+                          "text": "兄は反対した。弟の意思だけで疲労の危険まで消したことにはせず、次の引継ぎ案を作る約束をした。"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": []
+                }
+              ],
+              "else": [
+                {
+                  "op": "story.init",
+                  "quest": "q158"
+                },
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "stories.q158.scene"
+                  },
+                  "cases": [
+                    {
+                      "equals": "entry_now_site",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q158.field.entry_now_site"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "entry",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q158.field.entry"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "handoff_leave_site",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q158.field.handoff_leave_site"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "handoff",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q158.field.handoff"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": [
+                    {
+                      "op": "jump",
+                      "script": "q158.field.entry"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "story": {
+    "version": 1,
+    "modelVersion": "1.1",
+    "places": {
+      "entry": "商会の面会室",
+      "handoff": "交代者の詰所",
+      "exit": "商館の外門",
+      "transit": "移動中（現在地はワールド状態）"
+    },
+    "connections": [
+      [
+        "transit",
+        "entry"
+      ],
+      [
+        "transit",
+        "handoff"
+      ],
+      [
+        "transit",
+        "exit"
+      ]
+    ],
+    "registry": {
+      "partyAt": {
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "handoff",
+          "exit",
+          "transit"
+        ],
+        "meaning": "party の所在または保持者"
+      },
+      "entryResidentAt": {
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "handoff",
+          "exit",
+          "transit"
+        ],
+        "meaning": "entryResident の所在または保持者"
+      },
+      "handoffResidentAt": {
+        "type": "enum",
+        "initial": "handoff",
+        "values": [
+          "entry",
+          "handoff",
+          "exit",
+          "transit"
+        ],
+        "meaning": "handoffResident の所在または保持者"
+      },
+      "exitResidentAt": {
+        "type": "enum",
+        "initial": "exit",
+        "values": [
+          "entry",
+          "handoff",
+          "exit",
+          "transit"
+        ],
+        "meaning": "exitResident の所在または保持者"
+      },
+      "resolution": {
+        "type": "enum",
+        "initial": "open",
+        "values": [
+          "open",
+          "now",
+          "handoff",
+          "remain"
+        ],
+        "meaning": "現場で確定した結末"
+      }
+    },
+    "entities": {
+      "party": {
+        "holder": "partyAt",
+        "kind": "group"
+      },
+      "entryResident": {
+        "holder": "entryResidentAt",
+        "kind": "person",
+        "character": "e2_q158_entryResident"
+      },
+      "handoffResident": {
+        "holder": "handoffResidentAt",
+        "kind": "person",
+        "character": "e2_q158_handoffResident"
+      },
+      "exitResident": {
+        "holder": "exitResidentAt",
+        "kind": "person",
+        "character": "e2_q158_exitResident"
+      }
+    },
+    "propositions": {},
+    "initialKnowledge": {},
+    "invariants": [],
+    "scenes": {
+      "entry_now_site": {
+        "title": "商館の外門",
+        "place": "exit",
+        "cast": [
+          {
+            "entity": "exitResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q158.values.exitResidentAt"
+              },
+              "right": "exit"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "entry": {
+        "title": "商会の面会室",
+        "place": "entry",
+        "cast": [
+          {
+            "entity": "entryResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q158.values.entryResidentAt"
+              },
+              "right": "entry"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "handoff_leave_site": {
+        "title": "商館の外門",
+        "place": "exit",
+        "cast": [
+          {
+            "entity": "exitResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q158.values.exitResidentAt"
+              },
+              "right": "exit"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "handoff": {
+        "title": "交代者の詰所",
+        "place": "handoff",
+        "cast": [
+          {
+            "entity": "handoffResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q158.values.handoffResidentAt"
+              },
+              "right": "handoff"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      }
+    },
+    "actions": {
+      "entry_now_site_perform": {
+        "from": [
+          "entry_now_site"
+        ],
+        "ending": "now",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "now"
+          }
+        ],
+        "once": false
+      },
+      "entry_now_site_back": {
+        "from": [
+          "entry_now_site"
+        ],
+        "to": "entry",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "entry"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "entry",
+          "companions": []
+        },
+        "depart": []
+      },
+      "entry_now": {
+        "from": [
+          "entry"
+        ],
+        "to": "entry_now_site",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "exit"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "exit",
+          "companions": []
+        },
+        "depart": []
+      },
+      "entry_handoff": {
+        "from": [
+          "entry"
+        ],
+        "to": "handoff",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "handoff"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "handoff",
+          "companions": []
+        },
+        "depart": []
+      },
+      "entry_remain": {
+        "from": [
+          "entry"
+        ],
+        "ending": "remain",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "remain"
+          }
+        ],
+        "once": false
+      },
+      "handoff_leave_site_perform": {
+        "from": [
+          "handoff_leave_site"
+        ],
+        "ending": "handoff",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "handoff"
+          }
+        ],
+        "once": false
+      },
+      "handoff_leave_site_back": {
+        "from": [
+          "handoff_leave_site"
+        ],
+        "to": "handoff",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "handoff"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "handoff",
+          "companions": []
+        },
+        "depart": []
+      },
+      "handoff_leave": {
+        "from": [
+          "handoff"
+        ],
+        "to": "handoff_leave_site",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "exit"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "exit",
+          "companions": []
+        },
+        "depart": []
+      },
+      "handoff_remain": {
+        "from": [
+          "handoff"
+        ],
+        "ending": "remain",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "remain"
+          }
+        ],
+        "once": false
+      }
+    },
+    "endings": {
+      "now": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q158.values.resolution"
+        },
+        "right": "now"
+      },
+      "handoff": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q158.values.resolution"
+        },
+        "right": "handoff"
+      },
+      "remain": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q158.values.resolution"
+        },
+        "right": "remain"
+      }
+    },
+    "worldPlaces": {
+      "entry": {
+        "kind": "town",
+        "location": "e2_q158_entry"
+      },
+      "handoff": {
+        "kind": "town",
+        "location": "e2_q158_handoff"
+      },
+      "exit": {
+        "kind": "town",
+        "location": "e2_q158_exit"
+      }
+    },
+    "revision": 1
+  }
+}

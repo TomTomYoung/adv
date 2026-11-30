@@ -1,0 +1,1998 @@
+{
+  "schemaVersion": 1,
+  "id": "q160",
+  "number": 160,
+  "title": "拍手する裏切り者",
+  "client": "密偵長",
+  "brief": "演説会の連絡役を見つけてください。",
+  "region": 6,
+  "type": "scene_graph",
+  "recommendedLevel": 6,
+  "requires": null,
+  "unlockHint": "密偵の尋問所の密偵長の机へ向かう。",
+  "events": [
+    {
+      "id": "q160_scene",
+      "title": "拍手する裏切り者：密偵長",
+      "points": [
+        {
+          "map": "region_6_f2",
+          "x": 8,
+          "y": 1,
+          "dungeon": "region_6"
+        }
+      ],
+      "kind": "decision",
+      "trigger": "interact",
+      "safe": true,
+      "script": "q160.visit",
+      "role": "decision",
+      "visibleWhen": {
+        "op": "and",
+        "args": [
+          {
+            "op": "or",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q160.stage"
+                },
+                "right": "active"
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q160.stage"
+                },
+                "right": "completed"
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "flags.legacyStoryRoutes.q160"
+            },
+            "right": true
+          }
+        ]
+      },
+      "dungeon": "region_6"
+    }
+  ],
+  "locations": [
+    {
+      "map": "region_6_f2",
+      "x": 8,
+      "y": 1,
+      "object": "q160_scene",
+      "role": "decision"
+    }
+  ],
+  "outcomes": {
+    "hold": {
+      "label": "拘束と救援を分ける",
+      "text": "連絡役を止めた。家族の安全まで解決した報告にはせず、救援の手配を続けた。",
+      "gold": 117,
+      "xp": 81,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q160.values.resolution"
+        },
+        "right": "hold"
+      }
+    },
+    "deal": {
+      "label": "安全を先にした交換",
+      "text": "家族を退避させ、脅迫者を追う経路を得た。後の演説でセルは拍手をせず、最後まで言葉を聞いた。",
+      "gold": 117,
+      "xp": 81,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q160.values.resolution"
+        },
+        "right": "deal"
+      }
+    },
+    "escape": {
+      "label": "祝辞から消える人",
+      "text": "連絡手段を遮断し、セルは会場を離れた。組織は漏洩の説明を求め続け、本人の名は祝辞から消えた。",
+      "gold": 117,
+      "xp": 81,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q160.values.resolution"
+        },
+        "right": "escape"
+      }
+    }
+  },
+  "model": {
+    "source": "authoring/editions/e2/field-routes/regions.mjs",
+    "sourceDraft": "https://app.notion.com/p/3d7c3c1966b381c5aa9ce9c5bfc093ee",
+    "revision": "scenario-edition-e2-q160-r1",
+    "world": {
+      "truth": "最初は拍手の熱狂を信念の強さに見せる。無音になる一拍に、裏方の短い要求が聞こえる。プレイヤーだけへ密会側の幕間を先に見せる場合も、主人公が告発するには現場の聞き取りか証拠が必要だ。",
+      "fixedPast": "革命を祝う演説会で、密偵長が裏切り者の発見を頼む。最も大きく拍手する書記セルが連絡役だ。拍手の間だけ密会相手の声が聞き取りにくくなるためだ。だがセルの目的は敵軍へ情報を売ることではなく、拘束された家族を返してもらうことだ。"
+    },
+    "agents": [
+      {
+        "id": "cast",
+        "name": "密偵長",
+        "beliefsAndGoals": "革命を祝う演説会で、密偵長が裏切り者の発見を頼む。最も大きく拍手する書記セルが連絡役だ。拍手の間だけ密会相手の声が聞き取りにくくなるためだ。だがセルの目的は敵軍へ情報を売ることではなく、拘束された家族を返してもらうことだ。"
+      },
+      {
+        "id": "party",
+        "name": "冒険者の隊",
+        "goal": "演説会の連絡役を見つけてください。"
+      }
+    ],
+    "conflict": {
+      "design": "演説会→聴衆／裏方を観察→セルとの対面→捕縛／脅迫者との逆取引／逃亡支援。逆取引は家族保護か安全な交換条件が必要だ。条件不足なら秘密を保った一時拘束へ切り替える。逃亡支援では情報漏洩を止める手段を別に確保する。"
+    },
+    "narrative": {
+      "viewpoint": "冒険者の観察と当事者の発言",
+      "units": [
+        {
+          "id": "entry",
+          "script": "q160.field.entry",
+          "assertion": {
+            "title": "密偵長の机",
+            "place": "entry",
+            "cast": [
+              {
+                "entity": "entryResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q160.values.entryResidentAt"
+                  },
+                  "right": "entry"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "cell_safe_done",
+          "script": "q160.field.cell_safe_done",
+          "assertion": {
+            "title": "証人の待機所",
+            "place": "safe",
+            "cast": [
+              {
+                "entity": "safeResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q160.values.safeResidentAt"
+                  },
+                  "right": "safe"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "cell_safe_site",
+          "script": "q160.field.cell_safe_site",
+          "assertion": {
+            "title": "証人の待機所",
+            "place": "safe",
+            "cast": [
+              {
+                "entity": "safeResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q160.values.safeResidentAt"
+                  },
+                  "right": "safe"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "cell_escape_site",
+          "script": "q160.field.cell_escape_site",
+          "assertion": {
+            "title": "拘置所の外門",
+            "place": "exit",
+            "cast": [],
+            "requires": true
+          }
+        },
+        {
+          "id": "cell",
+          "script": "q160.field.cell",
+          "assertion": {
+            "title": "面会の房",
+            "place": "cell",
+            "cast": [
+              {
+                "entity": "cellResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q160.values.cellResidentAt"
+                  },
+                  "right": "cell"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        }
+      ]
+    },
+    "audience": {
+      "initialHypothesis": "演説会の連絡役を見つけてください。"
+    },
+    "reveal": {
+      "newInformation": "最初は拍手の熱狂を信念の強さに見せる。無音になる一拍に、裏方の短い要求が聞こえる。プレイヤーだけへ密会側の幕間を先に見せる場合も、主人公が告発するには現場の聞き取りか証拠が必要だ。",
+      "retroactiveTargets": [
+        "source.request",
+        "source.disclosure"
+      ],
+      "policy": "各経路で提示した本文だけを後続の選択の根拠とする"
+    },
+    "beats": [
+      {
+        "id": "entry",
+        "script": "q160.field.entry",
+        "assertion": {
+          "title": "密偵長の机",
+          "place": "entry",
+          "cast": [
+            {
+              "entity": "entryResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q160.values.entryResidentAt"
+                },
+                "right": "entry"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "cell_safe_done",
+        "script": "q160.field.cell_safe_done",
+        "assertion": {
+          "title": "証人の待機所",
+          "place": "safe",
+          "cast": [
+            {
+              "entity": "safeResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q160.values.safeResidentAt"
+                },
+                "right": "safe"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "cell_safe_site",
+        "script": "q160.field.cell_safe_site",
+        "assertion": {
+          "title": "証人の待機所",
+          "place": "safe",
+          "cast": [
+            {
+              "entity": "safeResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q160.values.safeResidentAt"
+                },
+                "right": "safe"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "cell_escape_site",
+        "script": "q160.field.cell_escape_site",
+        "assertion": {
+          "title": "拘置所の外門",
+          "place": "exit",
+          "cast": [],
+          "requires": true
+        }
+      },
+      {
+        "id": "cell",
+        "script": "q160.field.cell",
+        "assertion": {
+          "title": "面会の房",
+          "place": "cell",
+          "cast": [
+            {
+              "entity": "cellResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q160.values.cellResidentAt"
+                },
+                "right": "cell"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      }
+    ],
+    "adaptation": {
+      "setting": "各地域の地下居住区・周辺集落への出張。場面内の移動は文章で表現",
+      "reward": "原稿の修理券・紹介等の報酬は、この版ではギルドの定額金・経験値へ換算。特殊な権利のUIや自動加入は提供しない",
+      "npc": "固有NPCは物語内の同行者。戦闘パーティーへ自動追加しない",
+      "limits": []
+    },
+    "stateRegistry": [
+      {
+        "path": "stories.q160.values.partyAt",
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "cell",
+          "safe",
+          "exit",
+          "transit"
+        ],
+        "meaning": "party の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q160.values.entryResidentAt",
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "cell",
+          "safe",
+          "exit",
+          "transit"
+        ],
+        "meaning": "entryResident の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q160.values.cellResidentAt",
+        "type": "enum",
+        "initial": "cell",
+        "values": [
+          "entry",
+          "cell",
+          "safe",
+          "exit",
+          "transit"
+        ],
+        "meaning": "cellResident の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q160.values.safeResidentAt",
+        "type": "enum",
+        "initial": "safe",
+        "values": [
+          "entry",
+          "cell",
+          "safe",
+          "exit",
+          "transit"
+        ],
+        "meaning": "safeResident の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q160.values.safe",
+        "type": "boolean",
+        "initial": false,
+        "meaning": "safe",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q160.values.resolution",
+        "type": "enum",
+        "initial": "open",
+        "values": [
+          "open",
+          "hold",
+          "deal",
+          "escape"
+        ],
+        "meaning": "現場で確定した結末",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      }
+    ],
+    "graph": [
+      {
+        "id": "entry",
+        "text": "書記セルの拍手だけが大きい。拍手が途切れた一拍に、舞台裏から「家族を返してほしければ」と声がした。",
+        "options": [
+          {
+            "id": "listen",
+            "text": "裏方の要求を現場で確かめる",
+            "to": "cell",
+            "action": "entry_listen",
+            "when": true
+          },
+          {
+            "id": "hold",
+            "text": "断定せず、秘密を保った一時拘束にする",
+            "to": "@hold",
+            "action": "entry_hold",
+            "when": true
+          }
+        ]
+      },
+      {
+        "id": "cell_safe_done",
+        "text": "証言を引き受ける人々の安全を確かめる。",
+        "options": [
+          {
+            "id": "continue",
+            "text": "面会の房へ",
+            "to": "cell",
+            "action": "cell_safe_done_continue"
+          }
+        ]
+      },
+      {
+        "id": "cell_safe_site",
+        "text": "証言を引き受ける人々の安全を確かめる。",
+        "options": [
+          {
+            "id": "perform",
+            "text": "交換場所と家族の退避を先に確保する",
+            "to": "cell_safe_done",
+            "action": "cell_safe_site_perform",
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "not",
+                  "arg": {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q160.values.safe"
+                    },
+                    "right": true
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "back",
+            "text": "面会の房へ戻る",
+            "to": "cell",
+            "action": "cell_safe_site_back"
+          }
+        ]
+      },
+      {
+        "id": "cell_escape_site",
+        "text": "引渡しと退去を扱う門がある。",
+        "options": [
+          {
+            "id": "perform",
+            "text": "漏洩経路を封じてセルの逃亡を手伝う",
+            "to": "@escape",
+            "action": "cell_escape_site_perform",
+            "when": true
+          },
+          {
+            "id": "back",
+            "text": "面会の房へ戻る",
+            "to": "cell",
+            "action": "cell_escape_site_back"
+          }
+        ]
+      },
+      {
+        "id": "cell",
+        "text": "セルは情報を売るためでなく家族を取り戻すために連絡したと話す。漏洩は本物だ。逆取引なら先に家族の安全な交換条件が必要になる。",
+        "options": [
+          {
+            "id": "safe",
+            "text": "証人の待機所へ",
+            "to": "cell_safe_site",
+            "action": "cell_safe",
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "not",
+                  "arg": {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q160.values.safe"
+                    },
+                    "right": true
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "deal",
+            "text": "確保した交換条件で脅迫者へ逆取引する",
+            "to": "@deal",
+            "action": "cell_deal",
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q160.values.safe"
+                  },
+                  "right": true
+                }
+              ]
+            }
+          },
+          {
+            "id": "escape",
+            "text": "拘置所の外門へ",
+            "to": "cell_escape_site",
+            "action": "cell_escape",
+            "when": true
+          },
+          {
+            "id": "hold",
+            "text": "セルを拘束し、家族の救援は別に続ける",
+            "to": "@hold",
+            "action": "cell_hold",
+            "when": true
+          }
+        ]
+      }
+    ],
+    "standard": {
+      "id": "game-scenario-model",
+      "version": "1.1",
+      "source": "https://app.notion.com/p/v1-1-3dac3c1966b38069ab3bf87729e453c4",
+      "adapter": "adv-story-state/1",
+      "scope": "quest-episode"
+    },
+    "edition": {
+      "id": "e2",
+      "revision": 1,
+      "inherits": "e1"
+    },
+    "entryScript": "q160.field.visit",
+    "preserveAcceptedRoute": true,
+    "currentStoryScriptPrefix": "q160.field.",
+    "interruptionRoutes": [],
+    "interruptionEntries": []
+  },
+  "scripts": {
+    "q160.scene.entry": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q160.node",
+          "value": "entry"
+        },
+        {
+          "op": "say",
+          "text": "書記セルの拍手だけが大きい。拍手が途切れた一拍に、舞台裏から「家族を返してほしければ」と声がした。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "listen",
+              "text": "裏方の要求を現場で確かめる",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q160.scene.cell"
+                }
+              ]
+            },
+            {
+              "id": "hold",
+              "text": "断定せず、秘密を保った一時拘束にする",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q160.end.hold"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q160.scene.cell": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q160.node",
+          "value": "cell"
+        },
+        {
+          "op": "say",
+          "text": "セルは情報を売るためでなく家族を取り戻すために連絡したと話す。漏洩は本物だ。逆取引なら先に家族の安全な交換条件が必要になる。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "safe",
+              "text": "交換場所と家族の退避を先に確保する",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "flags.quest.q160.safe"
+                      },
+                      "right": true
+                    }
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "set",
+                  "target": "flags.quest.q160.safe",
+                  "value": true
+                },
+                {
+                  "op": "jump",
+                  "script": "q160.scene.cell"
+                }
+              ]
+            },
+            {
+              "id": "deal",
+              "text": "確保した交換条件で脅迫者へ逆取引する",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "flags.quest.q160.safe"
+                    },
+                    "right": true
+                  }
+                ]
+              },
+              "requirement": "先に関係者との確認が必要",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q160.end.deal"
+                }
+              ]
+            },
+            {
+              "id": "escape",
+              "text": "漏洩経路を封じてセルの逃亡を手伝う",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q160.end.escape"
+                }
+              ]
+            },
+            {
+              "id": "hold",
+              "text": "セルを拘束し、家族の救援は別に続ける",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q160.end.hold"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q160.end.hold": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q160.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "連絡役を止めた。家族の安全まで解決した報告にはせず、救援の手配を続けた。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q160",
+              "outcome": "hold"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q160.end.deal": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q160.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "家族を退避させ、脅迫者を追う経路を得た。後の演説でセルは拍手をせず、最後まで言葉を聞いた。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q160",
+              "outcome": "deal"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q160.end.escape": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q160.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "連絡手段を遮断し、セルは会場を離れた。組織は漏洩の説明を求め続け、本人の名は祝辞から消えた。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q160",
+              "outcome": "escape"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q160.visit": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q160.stage"
+            },
+            "right": "completed"
+          },
+          "then": [
+            {
+              "op": "switch",
+              "value": {
+                "ref": "quests.q160.outcome"
+              },
+              "cases": [
+                {
+                  "equals": "hold",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "連絡役を止めた。家族の安全まで解決した報告にはせず、救援の手配を続けた。"
+                    }
+                  ]
+                },
+                {
+                  "equals": "deal",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "家族を退避させ、脅迫者を追う経路を得た。後の演説でセルは拍手をせず、最後まで言葉を聞いた。"
+                    }
+                  ]
+                },
+                {
+                  "equals": "escape",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "連絡手段を遮断し、セルは会場を離れた。組織は漏洩の説明を求め続け、本人の名は祝辞から消えた。"
+                    }
+                  ]
+                }
+              ],
+              "default": []
+            }
+          ],
+          "else": [
+            {
+              "op": "switch",
+              "value": {
+                "ref": "flags.quest.q160.node"
+              },
+              "cases": [
+                {
+                  "equals": "entry",
+                  "commands": [
+                    {
+                      "op": "jump",
+                      "script": "q160.scene.entry"
+                    }
+                  ]
+                },
+                {
+                  "equals": "cell",
+                  "commands": [
+                    {
+                      "op": "jump",
+                      "script": "q160.scene.cell"
+                    }
+                  ]
+                }
+              ],
+              "default": [
+                {
+                  "op": "jump",
+                  "script": "q160.scene.entry"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q160.field.entry": {
+      "storyQuest": "q160",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q160",
+          "scene": "entry"
+        },
+        {
+          "op": "narrate",
+          "text": "書記セルの拍手だけが大きい。拍手が途切れた一拍に、舞台裏から「家族を返してほしければ」と声がした。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "listen",
+              "text": "裏方の要求を現場で確かめる",
+              "storyAction": {
+                "quest": "q160",
+                "action": "entry_listen"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q160",
+                  "action": "entry_listen"
+                }
+              ]
+            },
+            {
+              "id": "hold",
+              "text": "断定せず、秘密を保った一時拘束にする",
+              "storyAction": {
+                "quest": "q160",
+                "action": "entry_hold"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q160",
+                  "action": "entry_hold"
+                },
+                {
+                  "op": "jump",
+                  "script": "q160.field.end.hold"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q160.field.cell_safe_done": {
+      "storyQuest": "q160",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q160",
+          "scene": "cell_safe_done"
+        },
+        {
+          "op": "narrate",
+          "text": "証言を引き受ける人々の安全を確かめる。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "continue",
+              "text": "面会の房へ",
+              "storyAction": {
+                "quest": "q160",
+                "action": "cell_safe_done_continue"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q160",
+                  "action": "cell_safe_done_continue"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q160.field.cell_safe_site": {
+      "storyQuest": "q160",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q160",
+          "scene": "cell_safe_site"
+        },
+        {
+          "op": "narrate",
+          "text": "証言を引き受ける人々の安全を確かめる。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "perform",
+              "text": "交換場所と家族の退避を先に確保する",
+              "storyAction": {
+                "quest": "q160",
+                "action": "cell_safe_site_perform"
+              },
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "stories.q160.values.safe"
+                      },
+                      "right": true
+                    }
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q160",
+                  "action": "cell_safe_site_perform"
+                },
+                {
+                  "op": "jump",
+                  "script": "q160.field.cell_safe_done"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "面会の房へ戻る",
+              "storyAction": {
+                "quest": "q160",
+                "action": "cell_safe_site_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q160",
+                  "action": "cell_safe_site_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q160.field.cell_escape_site": {
+      "storyQuest": "q160",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q160",
+          "scene": "cell_escape_site"
+        },
+        {
+          "op": "narrate",
+          "text": "引渡しと退去を扱う門がある。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "perform",
+              "text": "漏洩経路を封じてセルの逃亡を手伝う",
+              "storyAction": {
+                "quest": "q160",
+                "action": "cell_escape_site_perform"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q160",
+                  "action": "cell_escape_site_perform"
+                },
+                {
+                  "op": "jump",
+                  "script": "q160.field.end.escape"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "面会の房へ戻る",
+              "storyAction": {
+                "quest": "q160",
+                "action": "cell_escape_site_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q160",
+                  "action": "cell_escape_site_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q160.field.cell": {
+      "storyQuest": "q160",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q160",
+          "scene": "cell"
+        },
+        {
+          "op": "narrate",
+          "text": "セルは情報を売るためでなく家族を取り戻すために連絡したと話す。漏洩は本物だ。逆取引なら先に家族の安全な交換条件が必要になる。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "safe",
+              "text": "証人の待機所へ",
+              "storyAction": {
+                "quest": "q160",
+                "action": "cell_safe"
+              },
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "stories.q160.values.safe"
+                      },
+                      "right": true
+                    }
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q160",
+                  "action": "cell_safe"
+                }
+              ]
+            },
+            {
+              "id": "deal",
+              "text": "確保した交換条件で脅迫者へ逆取引する",
+              "storyAction": {
+                "quest": "q160",
+                "action": "cell_deal"
+              },
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q160.values.safe"
+                    },
+                    "right": true
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q160",
+                  "action": "cell_deal"
+                },
+                {
+                  "op": "jump",
+                  "script": "q160.field.end.deal"
+                }
+              ]
+            },
+            {
+              "id": "escape",
+              "text": "拘置所の外門へ",
+              "storyAction": {
+                "quest": "q160",
+                "action": "cell_escape"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q160",
+                  "action": "cell_escape"
+                }
+              ]
+            },
+            {
+              "id": "hold",
+              "text": "セルを拘束し、家族の救援は別に続ける",
+              "storyAction": {
+                "quest": "q160",
+                "action": "cell_hold"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q160",
+                  "action": "cell_hold"
+                },
+                {
+                  "op": "jump",
+                  "script": "q160.field.end.hold"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q160.field.end.hold": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q160.end.hold"
+        }
+      ]
+    },
+    "q160.field.end.deal": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q160.end.deal"
+        }
+      ]
+    },
+    "q160.field.end.escape": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q160.end.escape"
+        }
+      ]
+    },
+    "q160.field.visit": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "flags.legacyStoryRoutes.q160"
+            },
+            "right": true
+          },
+          "then": [
+            {
+              "op": "jump",
+              "script": "q160.visit"
+            }
+          ],
+          "else": [
+            {
+              "op": "if",
+              "condition": {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q160.stage"
+                },
+                "right": "completed"
+              },
+              "then": [
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "quests.q160.outcome"
+                  },
+                  "cases": [
+                    {
+                      "equals": "hold",
+                      "commands": [
+                        {
+                          "op": "narrate",
+                          "text": "連絡役を止めた。家族の安全まで解決した報告にはせず、救援の手配を続けた。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "deal",
+                      "commands": [
+                        {
+                          "op": "narrate",
+                          "text": "家族を退避させ、脅迫者を追う経路を得た。後の演説でセルは拍手をせず、最後まで言葉を聞いた。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "escape",
+                      "commands": [
+                        {
+                          "op": "narrate",
+                          "text": "連絡手段を遮断し、セルは会場を離れた。組織は漏洩の説明を求め続け、本人の名は祝辞から消えた。"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": []
+                }
+              ],
+              "else": [
+                {
+                  "op": "story.init",
+                  "quest": "q160"
+                },
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "stories.q160.scene"
+                  },
+                  "cases": [
+                    {
+                      "equals": "entry",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q160.field.entry"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "cell_safe_done",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q160.field.cell_safe_done"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "cell_safe_site",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q160.field.cell_safe_site"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "cell_escape_site",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q160.field.cell_escape_site"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "cell",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q160.field.cell"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": [
+                    {
+                      "op": "jump",
+                      "script": "q160.field.entry"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "story": {
+    "version": 1,
+    "modelVersion": "1.1",
+    "places": {
+      "entry": "密偵長の机",
+      "cell": "面会の房",
+      "safe": "証人の待機所",
+      "exit": "拘置所の外門",
+      "transit": "移動中（現在地はワールド状態）"
+    },
+    "connections": [
+      [
+        "transit",
+        "entry"
+      ],
+      [
+        "transit",
+        "cell"
+      ],
+      [
+        "transit",
+        "safe"
+      ],
+      [
+        "transit",
+        "exit"
+      ]
+    ],
+    "registry": {
+      "partyAt": {
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "cell",
+          "safe",
+          "exit",
+          "transit"
+        ],
+        "meaning": "party の所在または保持者"
+      },
+      "entryResidentAt": {
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "cell",
+          "safe",
+          "exit",
+          "transit"
+        ],
+        "meaning": "entryResident の所在または保持者"
+      },
+      "cellResidentAt": {
+        "type": "enum",
+        "initial": "cell",
+        "values": [
+          "entry",
+          "cell",
+          "safe",
+          "exit",
+          "transit"
+        ],
+        "meaning": "cellResident の所在または保持者"
+      },
+      "safeResidentAt": {
+        "type": "enum",
+        "initial": "safe",
+        "values": [
+          "entry",
+          "cell",
+          "safe",
+          "exit",
+          "transit"
+        ],
+        "meaning": "safeResident の所在または保持者"
+      },
+      "safe": {
+        "type": "boolean",
+        "initial": false,
+        "meaning": "safe"
+      },
+      "resolution": {
+        "type": "enum",
+        "initial": "open",
+        "values": [
+          "open",
+          "hold",
+          "deal",
+          "escape"
+        ],
+        "meaning": "現場で確定した結末"
+      }
+    },
+    "entities": {
+      "party": {
+        "holder": "partyAt",
+        "kind": "group"
+      },
+      "entryResident": {
+        "holder": "entryResidentAt",
+        "kind": "person",
+        "character": "e2_q160_entryResident"
+      },
+      "cellResident": {
+        "holder": "cellResidentAt",
+        "kind": "person",
+        "character": "e2_q160_cellResident"
+      },
+      "safeResident": {
+        "holder": "safeResidentAt",
+        "kind": "person",
+        "character": "e2_q160_safeResident"
+      }
+    },
+    "propositions": {},
+    "initialKnowledge": {},
+    "invariants": [],
+    "scenes": {
+      "entry": {
+        "title": "密偵長の机",
+        "place": "entry",
+        "cast": [
+          {
+            "entity": "entryResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q160.values.entryResidentAt"
+              },
+              "right": "entry"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "cell_safe_done": {
+        "title": "証人の待機所",
+        "place": "safe",
+        "cast": [
+          {
+            "entity": "safeResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q160.values.safeResidentAt"
+              },
+              "right": "safe"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "cell_safe_site": {
+        "title": "証人の待機所",
+        "place": "safe",
+        "cast": [
+          {
+            "entity": "safeResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q160.values.safeResidentAt"
+              },
+              "right": "safe"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "cell_escape_site": {
+        "title": "拘置所の外門",
+        "place": "exit",
+        "cast": [],
+        "requires": true
+      },
+      "cell": {
+        "title": "面会の房",
+        "place": "cell",
+        "cast": [
+          {
+            "entity": "cellResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q160.values.cellResidentAt"
+              },
+              "right": "cell"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      }
+    },
+    "actions": {
+      "entry_listen": {
+        "from": [
+          "entry"
+        ],
+        "to": "cell",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "cell"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "cell",
+          "companions": []
+        },
+        "depart": []
+      },
+      "entry_hold": {
+        "from": [
+          "entry"
+        ],
+        "ending": "hold",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "hold"
+          }
+        ],
+        "once": false
+      },
+      "cell_safe_done_continue": {
+        "from": [
+          "cell_safe_done"
+        ],
+        "to": "cell",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "cell"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "cell",
+          "companions": []
+        },
+        "depart": []
+      },
+      "cell_safe_site_perform": {
+        "from": [
+          "cell_safe_site"
+        ],
+        "to": "cell_safe_done",
+        "requires": {
+          "op": "and",
+          "args": [
+            {
+              "op": "not",
+              "arg": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q160.values.safe"
+                },
+                "right": true
+              }
+            }
+          ]
+        },
+        "effects": [
+          {
+            "op": "set",
+            "key": "safe",
+            "value": true
+          }
+        ],
+        "once": false
+      },
+      "cell_safe_site_back": {
+        "from": [
+          "cell_safe_site"
+        ],
+        "to": "cell",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "cell"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "cell",
+          "companions": []
+        },
+        "depart": []
+      },
+      "cell_escape_site_perform": {
+        "from": [
+          "cell_escape_site"
+        ],
+        "ending": "escape",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "escape"
+          }
+        ],
+        "once": false
+      },
+      "cell_escape_site_back": {
+        "from": [
+          "cell_escape_site"
+        ],
+        "to": "cell",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "cell"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "cell",
+          "companions": []
+        },
+        "depart": []
+      },
+      "cell_safe": {
+        "from": [
+          "cell"
+        ],
+        "to": "cell_safe_site",
+        "requires": {
+          "op": "and",
+          "args": [
+            {
+              "op": "not",
+              "arg": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q160.values.safe"
+                },
+                "right": true
+              }
+            }
+          ]
+        },
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "safe"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "safe",
+          "companions": []
+        },
+        "depart": []
+      },
+      "cell_deal": {
+        "from": [
+          "cell"
+        ],
+        "ending": "deal",
+        "requires": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q160.values.safe"
+              },
+              "right": true
+            }
+          ]
+        },
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "deal"
+          }
+        ],
+        "once": false
+      },
+      "cell_escape": {
+        "from": [
+          "cell"
+        ],
+        "to": "cell_escape_site",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "exit"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "exit",
+          "companions": []
+        },
+        "depart": []
+      },
+      "cell_hold": {
+        "from": [
+          "cell"
+        ],
+        "ending": "hold",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "hold"
+          }
+        ],
+        "once": false
+      }
+    },
+    "endings": {
+      "hold": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q160.values.resolution"
+        },
+        "right": "hold"
+      },
+      "deal": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q160.values.resolution"
+        },
+        "right": "deal"
+      },
+      "escape": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q160.values.resolution"
+        },
+        "right": "escape"
+      }
+    },
+    "worldPlaces": {
+      "entry": {
+        "kind": "town",
+        "location": "e2_q160_entry"
+      },
+      "cell": {
+        "kind": "town",
+        "location": "e2_q160_cell"
+      },
+      "safe": {
+        "kind": "town",
+        "location": "e2_q160_safe"
+      },
+      "exit": {
+        "kind": "town",
+        "location": "e2_q160_exit"
+      }
+    },
+    "revision": 1
+  }
+}

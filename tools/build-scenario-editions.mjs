@@ -1,3 +1,4 @@
+import {buildFieldRoutes} from './build-field-routes.mjs';
 import ferryQuest from '../authoring/editions/e2/story-q114.mjs';
 import snowQuest from '../authoring/editions/e2/story-q113.mjs';
 import {buildRescueRoute} from './build-q112-world-route.mjs';
@@ -206,6 +207,7 @@ export async function buildScenarioEditions({check=false}={}){
    return q;
   },{check});
  }
+ await buildFieldRoutes({check});
  await buildRescueRoute({check});
  await buildCompanionEdition({check});
  const geography=await buildOddlandGeography({check});

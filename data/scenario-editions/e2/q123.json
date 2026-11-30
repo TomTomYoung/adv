@@ -1,0 +1,2685 @@
+{
+  "schemaVersion": 1,
+  "id": "q123",
+  "number": 123,
+  "title": "討伐数ゼロの勲章",
+  "client": "城門の守備隊長",
+  "brief": "避難者三組が通る間、門を守ってください。",
+  "region": 3,
+  "type": "scene_graph",
+  "recommendedLevel": 3,
+  "requires": null,
+  "unlockHint": "避難橋の城門の守備隊の詰所へ向かう。",
+  "events": [
+    {
+      "id": "q123_scene",
+      "title": "討伐数ゼロの勲章：城門の守備隊長",
+      "points": [
+        {
+          "map": "region_3_f1",
+          "x": 4,
+          "y": 1,
+          "dungeon": "region_3"
+        }
+      ],
+      "kind": "decision",
+      "trigger": "interact",
+      "safe": true,
+      "script": "q123.visit",
+      "role": "decision",
+      "visibleWhen": {
+        "op": "and",
+        "args": [
+          {
+            "op": "or",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q123.stage"
+                },
+                "right": "active"
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q123.stage"
+                },
+                "right": "completed"
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "flags.legacyStoryRoutes.q123"
+            },
+            "right": true
+          }
+        ]
+      },
+      "dungeon": "region_3"
+    }
+  ],
+  "locations": [
+    {
+      "map": "region_3_f1",
+      "x": 4,
+      "y": 1,
+      "object": "q123_scene",
+      "role": "decision"
+    }
+  ],
+  "outcomes": {
+    "all": {
+      "label": "門を通った家々",
+      "text": "三組とも帰った。アムの勲章の裏には敵の名でなく家々の名が彫られた。倒した敵の記録は、別の戦果欄へ残された。",
+      "gold": 81,
+      "xp": 63,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q123.values.resolution"
+        },
+        "right": "all"
+      }
+    },
+    "partial": {
+      "label": "救援の継続",
+      "text": "通せた組とまだ橋の向こうにいる組を分けて報告した。アムは功績を隠さず、不足も隠さず後続へ旗を渡した。",
+      "gold": 81,
+      "xp": 63,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q123.values.resolution"
+        },
+        "right": "partial"
+      }
+    }
+  },
+  "model": {
+    "source": "authoring/editions/e2/field-routes/regions.mjs",
+    "sourceDraft": "https://app.notion.com/p/3d7c3c1966b38125aeffc8f5049e6960",
+    "revision": "scenario-edition-e2-q123-r1",
+    "world": {
+      "truth": "敵は橋の腐肉鬼で、追撃すれば勝利と引き換えに門の守りが薄くなる。アムは最初、敵の数を数えている。避難の途中から、手を離してはぐれた人の数を数え始める。危険を生むのは善意の不足ではなく、異なる達成指標だ。",
+      "fixedPast": "城門の守備隊長が、避難者を通す間の足止めを頼む。義勇兵アムは一頭も倒せなければ臆病者と思われると焦る。医師は戦闘の腕より、戻って来る担架の少なさを評価する。"
+    },
+    "agents": [
+      {
+        "id": "cast",
+        "name": "城門の守備隊長",
+        "beliefsAndGoals": "城門の守備隊長が、避難者を通す間の足止めを頼む。義勇兵アムは一頭も倒せなければ臆病者と思われると焦る。医師は戦闘の腕より、戻って来る担架の少なさを評価する。"
+      },
+      {
+        "id": "party",
+        "name": "冒険者の隊",
+        "goal": "避難者三組が通る間、門を守ってください。"
+      }
+    ],
+    "conflict": {
+      "design": "城門→第一組→第二組→最後の組→門閉鎖。各区間で防衛、誘導障害物、追撃を選ぶ。追撃した区間は避難が一段遅れ、次区間の応援を呼べる。三組を運べなくても救えた人数を確定し、救援継続へ移る終端がある。"
+    },
+    "narrative": {
+      "viewpoint": "冒険者の観察と当事者の発言",
+      "units": [
+        {
+          "id": "entry",
+          "script": "q123.field.entry",
+          "assertion": {
+            "title": "守備隊の詰所",
+            "place": "entry",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q123.values.guide0At"
+                  },
+                  "right": "entry"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "entryResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q123.values.entryResidentAt"
+                  },
+                  "right": "entry"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "gate_escort_done",
+          "script": "q123.field.gate_escort_done",
+          "assertion": {
+            "title": "橋のたもと",
+            "place": "bridge",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q123.values.guide0At"
+                  },
+                  "right": "bridge"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "gate_escort_site",
+          "script": "q123.field.gate_escort_site",
+          "assertion": {
+            "title": "橋のたもと",
+            "place": "bridge",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q123.values.guide0At"
+                  },
+                  "right": "bridge"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "gate_chase_done",
+          "script": "q123.field.gate_chase_done",
+          "assertion": {
+            "title": "橋の外側",
+            "place": "chase",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q123.values.guide0At"
+                  },
+                  "right": "chase"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "gate_chase_site",
+          "script": "q123.field.gate_chase_site",
+          "assertion": {
+            "title": "橋の外側",
+            "place": "chase",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q123.values.guide0At"
+                  },
+                  "right": "chase"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "gate",
+          "script": "q123.field.gate",
+          "assertion": {
+            "title": "避難門",
+            "place": "gate",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q123.values.guide0At"
+                  },
+                  "right": "gate"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "gateResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q123.values.gateResidentAt"
+                  },
+                  "right": "gate"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "gate_chase_site_perform_escape_return",
+          "script": "q123.field.gate_chase_site_perform_escape_return",
+          "assertion": {
+            "title": "橋の外側",
+            "place": "chase",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q123.values.guide0At"
+                  },
+                  "right": "chase"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        }
+      ]
+    },
+    "audience": {
+      "initialHypothesis": "避難者三組が通る間、門を守ってください。"
+    },
+    "reveal": {
+      "newInformation": "敵は橋の腐肉鬼で、追撃すれば勝利と引き換えに門の守りが薄くなる。アムは最初、敵の数を数えている。避難の途中から、手を離してはぐれた人の数を数え始める。危険を生むのは善意の不足ではなく、異なる達成指標だ。",
+      "retroactiveTargets": [
+        "source.request",
+        "source.disclosure"
+      ],
+      "policy": "各経路で提示した本文だけを後続の選択の根拠とする"
+    },
+    "beats": [
+      {
+        "id": "entry",
+        "script": "q123.field.entry",
+        "assertion": {
+          "title": "守備隊の詰所",
+          "place": "entry",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q123.values.guide0At"
+                },
+                "right": "entry"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "entryResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q123.values.entryResidentAt"
+                },
+                "right": "entry"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "gate_escort_done",
+        "script": "q123.field.gate_escort_done",
+        "assertion": {
+          "title": "橋のたもと",
+          "place": "bridge",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q123.values.guide0At"
+                },
+                "right": "bridge"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "gate_escort_site",
+        "script": "q123.field.gate_escort_site",
+        "assertion": {
+          "title": "橋のたもと",
+          "place": "bridge",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q123.values.guide0At"
+                },
+                "right": "bridge"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "gate_chase_done",
+        "script": "q123.field.gate_chase_done",
+        "assertion": {
+          "title": "橋の外側",
+          "place": "chase",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q123.values.guide0At"
+                },
+                "right": "chase"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "gate_chase_site",
+        "script": "q123.field.gate_chase_site",
+        "assertion": {
+          "title": "橋の外側",
+          "place": "chase",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q123.values.guide0At"
+                },
+                "right": "chase"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "gate",
+        "script": "q123.field.gate",
+        "assertion": {
+          "title": "避難門",
+          "place": "gate",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q123.values.guide0At"
+                },
+                "right": "gate"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "gateResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q123.values.gateResidentAt"
+                },
+                "right": "gate"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "gate_chase_site_perform_escape_return",
+        "script": "q123.field.gate_chase_site_perform_escape_return",
+        "assertion": {
+          "title": "橋の外側",
+          "place": "chase",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q123.values.guide0At"
+                },
+                "right": "chase"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      }
+    ],
+    "adaptation": {
+      "setting": "各地域の地下居住区・周辺集落への出張。場面内の移動は文章で表現",
+      "reward": "原稿の修理券・紹介等の報酬は、この版ではギルドの定額金・経験値へ換算。特殊な権利のUIや自動加入は提供しない",
+      "npc": "固有NPCは物語内の同行者。戦闘パーティーへ自動追加しない",
+      "limits": []
+    },
+    "stateRegistry": [
+      {
+        "path": "stories.q123.values.partyAt",
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "gate",
+          "bridge",
+          "chase",
+          "transit"
+        ],
+        "meaning": "party の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q123.values.entryResidentAt",
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "gate",
+          "bridge",
+          "chase",
+          "transit"
+        ],
+        "meaning": "entryResident の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q123.values.gateResidentAt",
+        "type": "enum",
+        "initial": "gate",
+        "values": [
+          "entry",
+          "gate",
+          "bridge",
+          "chase",
+          "transit"
+        ],
+        "meaning": "gateResident の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q123.values.guide0At",
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "gate",
+          "bridge",
+          "chase",
+          "transit"
+        ],
+        "meaning": "guide0 の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q123.values.groups",
+        "type": "integer",
+        "initial": 0,
+        "min": 0,
+        "max": 3,
+        "meaning": "groups",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q123.values.chased",
+        "type": "boolean",
+        "initial": false,
+        "meaning": "chased",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q123.values.resolution",
+        "type": "enum",
+        "initial": "open",
+        "values": [
+          "open",
+          "all",
+          "partial"
+        ],
+        "meaning": "現場で確定した結末",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      }
+    ],
+    "graph": [
+      {
+        "id": "entry",
+        "text": "義勇兵アムは敵を数える。医師は担架の空きを数える。三組の避難者を通す仕事で、討伐数は達成条件ではない。",
+        "options": [
+          {
+            "id": "start",
+            "text": "三組の避難を始める",
+            "to": "gate",
+            "action": "entry_start",
+            "when": true
+          }
+        ]
+      },
+      {
+        "id": "gate_escort_done",
+        "text": "避難者を待ち、最後の一人まで城門へ送る。",
+        "options": [
+          {
+            "id": "continue",
+            "text": "避難門へ",
+            "to": "gate",
+            "action": "gate_escort_done_continue"
+          }
+        ]
+      },
+      {
+        "id": "gate_escort_site",
+        "text": "避難者を待ち、最後の一人まで城門へ送る。",
+        "options": [
+          {
+            "id": "perform",
+            "text": "敵を障害物で止め、一組を門へ導く",
+            "to": "gate_escort_done",
+            "action": "gate_escort_site_perform",
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "lt",
+                  "left": {
+                    "ref": "stories.q123.values.groups"
+                  },
+                  "right": 3
+                }
+              ]
+            }
+          },
+          {
+            "id": "back",
+            "text": "避難門へ戻る",
+            "to": "gate",
+            "action": "gate_escort_site_back"
+          }
+        ]
+      },
+      {
+        "id": "gate_chase_done",
+        "text": "門の外で腐肉鬼が道を塞いでいる。",
+        "options": [
+          {
+            "id": "continue",
+            "text": "避難門へ",
+            "to": "gate",
+            "action": "gate_chase_done_continue"
+          }
+        ]
+      },
+      {
+        "id": "gate_chase_site",
+        "text": "門の外で腐肉鬼が道を塞いでいる。",
+        "options": [
+          {
+            "id": "perform",
+            "text": "敵を追撃する。今回は避難が進まない",
+            "to": "gate_chase_done",
+            "action": "gate_chase_site_perform",
+            "combat": true,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "lt",
+                      "left": {
+                        "ref": "stories.q123.values.groups"
+                      },
+                      "right": 3
+                    },
+                    {
+                      "op": "not",
+                      "arg": {
+                        "op": "eq",
+                        "left": {
+                          "ref": "stories.q123.values.chased"
+                        },
+                        "right": true
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "back",
+            "text": "避難門へ戻る",
+            "to": "gate",
+            "action": "gate_chase_site_back"
+          }
+        ]
+      },
+      {
+        "id": "gate",
+        "text": [
+          {
+            "when": {
+              "op": "gte",
+              "left": {
+                "ref": "stories.q123.values.groups"
+              },
+              "right": 3
+            },
+            "yes": "三組とも門を通った。追撃に出る必要はない。",
+            "no": "次の避難組が橋に近づく。追撃を選んだ区間では避難は進まない。"
+          }
+        ],
+        "options": [
+          {
+            "id": "escort",
+            "text": "橋のたもとへ",
+            "to": "gate_escort_site",
+            "action": "gate_escort",
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "lt",
+                  "left": {
+                    "ref": "stories.q123.values.groups"
+                  },
+                  "right": 3
+                }
+              ]
+            }
+          },
+          {
+            "id": "chase",
+            "text": "橋の外側へ",
+            "to": "gate_chase_site",
+            "action": "gate_chase",
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "lt",
+                      "left": {
+                        "ref": "stories.q123.values.groups"
+                      },
+                      "right": 3
+                    },
+                    {
+                      "op": "not",
+                      "arg": {
+                        "op": "eq",
+                        "left": {
+                          "ref": "stories.q123.values.chased"
+                        },
+                        "right": true
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "close",
+            "text": "全三組を確認し、橋を閉ざす",
+            "to": "@all",
+            "action": "gate_close",
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "gte",
+                  "left": {
+                    "ref": "stories.q123.values.groups"
+                  },
+                  "right": 3
+                }
+              ]
+            }
+          },
+          {
+            "id": "help",
+            "text": "ここまでの避難を報告し、後続の救援へ委ねる",
+            "to": "@partial",
+            "action": "gate_help",
+            "when": true
+          }
+        ]
+      },
+      {
+        "id": "gate_chase_site_perform_escape_return",
+        "text": "作戦を切り上げた。次の相談先は避難門だ。",
+        "options": [
+          {
+            "id": "return",
+            "text": "避難門へ",
+            "to": "gate",
+            "action": "gate_chase_site_perform_escape_return_return"
+          }
+        ]
+      }
+    ],
+    "standard": {
+      "id": "game-scenario-model",
+      "version": "1.1",
+      "source": "https://app.notion.com/p/v1-1-3dac3c1966b38069ab3bf87729e453c4",
+      "adapter": "adv-story-state/1",
+      "scope": "quest-episode"
+    },
+    "edition": {
+      "id": "e2",
+      "revision": 1,
+      "inherits": "e1"
+    },
+    "entryScript": "q123.field.visit",
+    "preserveAcceptedRoute": true,
+    "currentStoryScriptPrefix": "q123.field.",
+    "interruptionRoutes": [],
+    "interruptionEntries": []
+  },
+  "scripts": {
+    "q123.scene.entry": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q123.node",
+          "value": "entry"
+        },
+        {
+          "op": "say",
+          "text": "義勇兵アムは敵を数える。医師は担架の空きを数える。三組の避難者を通す仕事で、討伐数は達成条件ではない。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "start",
+              "text": "三組の避難を始める",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "set",
+                  "target": "flags.quest.q123.groups",
+                  "value": 0
+                },
+                {
+                  "op": "jump",
+                  "script": "q123.scene.gate"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q123.scene.gate": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q123.node",
+          "value": "gate"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "op": "gte",
+            "left": {
+              "ref": "flags.quest.q123.groups"
+            },
+            "right": 3
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "三組とも門を通った。追撃に出る必要はない。"
+            }
+          ],
+          "else": [
+            {
+              "op": "say",
+              "text": "次の避難組が橋に近づく。追撃を選んだ区間では避難は進まない。"
+            }
+          ]
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "escort",
+              "text": "敵を障害物で止め、一組を門へ導く",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "lt",
+                    "left": {
+                      "ref": "flags.quest.q123.groups"
+                    },
+                    "right": 3
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "set",
+                  "target": "flags.quest.q123.groups",
+                  "value": {
+                    "op": "add",
+                    "args": [
+                      {
+                        "ref": "flags.quest.q123.groups"
+                      },
+                      1
+                    ]
+                  }
+                },
+                {
+                  "op": "jump",
+                  "script": "q123.scene.gate"
+                }
+              ]
+            },
+            {
+              "id": "chase",
+              "text": "敵を追撃する。今回は避難が進まない",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "and",
+                    "args": [
+                      {
+                        "op": "lt",
+                        "left": {
+                          "ref": "flags.quest.q123.groups"
+                        },
+                        "right": 3
+                      },
+                      {
+                        "op": "not",
+                        "arg": {
+                          "op": "eq",
+                          "left": {
+                            "ref": "flags.quest.q123.chased"
+                          },
+                          "right": true
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              "requirement": "戦闘。勝利時に行為を確定",
+              "commands": [
+                {
+                  "op": "battle.start",
+                  "encounter": "story_123",
+                  "on_win": [
+                    {
+                      "op": "set",
+                      "target": "flags.quest.q123.chased",
+                      "value": true
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q123.scene.gate"
+                    }
+                  ],
+                  "on_escape": [
+                    {
+                      "op": "say",
+                      "text": "退路へ戻った。作戦は確定していない。"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q123.scene.gate"
+                    }
+                  ],
+                  "on_lose": [
+                    {
+                      "op": "say",
+                      "text": "地上の救助班が隊を回収した。依頼の場を訪ねれば相談を再開できる。"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "close",
+              "text": "全三組を確認し、橋を閉ざす",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "gte",
+                    "left": {
+                      "ref": "flags.quest.q123.groups"
+                    },
+                    "right": 3
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q123.end.all"
+                }
+              ]
+            },
+            {
+              "id": "help",
+              "text": "ここまでの避難を報告し、後続の救援へ委ねる",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q123.end.partial"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q123.end.all": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q123.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "三組とも帰った。アムの勲章の裏には敵の名でなく家々の名が彫られた。倒した敵の記録は、別の戦果欄へ残された。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q123",
+              "outcome": "all"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q123.end.partial": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q123.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "通せた組とまだ橋の向こうにいる組を分けて報告した。アムは功績を隠さず、不足も隠さず後続へ旗を渡した。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q123",
+              "outcome": "partial"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q123.visit": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q123.stage"
+            },
+            "right": "completed"
+          },
+          "then": [
+            {
+              "op": "switch",
+              "value": {
+                "ref": "quests.q123.outcome"
+              },
+              "cases": [
+                {
+                  "equals": "all",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "三組とも帰った。アムの勲章の裏には敵の名でなく家々の名が彫られた。倒した敵の記録は、別の戦果欄へ残された。"
+                    }
+                  ]
+                },
+                {
+                  "equals": "partial",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "通せた組とまだ橋の向こうにいる組を分けて報告した。アムは功績を隠さず、不足も隠さず後続へ旗を渡した。"
+                    }
+                  ]
+                }
+              ],
+              "default": []
+            }
+          ],
+          "else": [
+            {
+              "op": "switch",
+              "value": {
+                "ref": "flags.quest.q123.node"
+              },
+              "cases": [
+                {
+                  "equals": "entry",
+                  "commands": [
+                    {
+                      "op": "jump",
+                      "script": "q123.scene.entry"
+                    }
+                  ]
+                },
+                {
+                  "equals": "gate",
+                  "commands": [
+                    {
+                      "op": "jump",
+                      "script": "q123.scene.gate"
+                    }
+                  ]
+                }
+              ],
+              "default": [
+                {
+                  "op": "jump",
+                  "script": "q123.scene.entry"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q123.field.entry": {
+      "storyQuest": "q123",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q123",
+          "scene": "entry"
+        },
+        {
+          "op": "narrate",
+          "text": "義勇兵アムは敵を数える。医師は担架の空きを数える。三組の避難者を通す仕事で、討伐数は達成条件ではない。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "start",
+              "text": "三組の避難を始める",
+              "storyAction": {
+                "quest": "q123",
+                "action": "entry_start"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q123",
+                  "action": "entry_start"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q123.field.gate_escort_done": {
+      "storyQuest": "q123",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q123",
+          "scene": "gate_escort_done"
+        },
+        {
+          "op": "narrate",
+          "text": "避難者を待ち、最後の一人まで城門へ送る。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "continue",
+              "text": "避難門へ",
+              "storyAction": {
+                "quest": "q123",
+                "action": "gate_escort_done_continue"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q123",
+                  "action": "gate_escort_done_continue"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q123.field.gate_escort_site": {
+      "storyQuest": "q123",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q123",
+          "scene": "gate_escort_site"
+        },
+        {
+          "op": "narrate",
+          "text": "避難者を待ち、最後の一人まで城門へ送る。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "perform",
+              "text": "敵を障害物で止め、一組を門へ導く",
+              "storyAction": {
+                "quest": "q123",
+                "action": "gate_escort_site_perform"
+              },
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "lt",
+                    "left": {
+                      "ref": "stories.q123.values.groups"
+                    },
+                    "right": 3
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q123",
+                  "action": "gate_escort_site_perform"
+                },
+                {
+                  "op": "jump",
+                  "script": "q123.field.gate_escort_done"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "避難門へ戻る",
+              "storyAction": {
+                "quest": "q123",
+                "action": "gate_escort_site_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q123",
+                  "action": "gate_escort_site_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q123.field.gate_chase_done": {
+      "storyQuest": "q123",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q123",
+          "scene": "gate_chase_done"
+        },
+        {
+          "op": "narrate",
+          "text": "門の外で腐肉鬼が道を塞いでいる。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "continue",
+              "text": "避難門へ",
+              "storyAction": {
+                "quest": "q123",
+                "action": "gate_chase_done_continue"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q123",
+                  "action": "gate_chase_done_continue"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q123.field.gate_chase_site": {
+      "storyQuest": "q123",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q123",
+          "scene": "gate_chase_site"
+        },
+        {
+          "op": "narrate",
+          "text": "門の外で腐肉鬼が道を塞いでいる。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "perform",
+              "text": "敵を追撃する。今回は避難が進まない",
+              "storyAction": {
+                "quest": "q123",
+                "action": "gate_chase_site_perform"
+              },
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "and",
+                    "args": [
+                      {
+                        "op": "lt",
+                        "left": {
+                          "ref": "stories.q123.values.groups"
+                        },
+                        "right": 3
+                      },
+                      {
+                        "op": "not",
+                        "arg": {
+                          "op": "eq",
+                          "left": {
+                            "ref": "stories.q123.values.chased"
+                          },
+                          "right": true
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              "requirement": "戦闘に勝つと次の場面へ進む。",
+              "commands": [
+                {
+                  "op": "battle.start",
+                  "encounter": "story_123",
+                  "on_win": [
+                    {
+                      "op": "story.action",
+                      "quest": "q123",
+                      "action": "gate_chase_site_perform"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q123.field.gate_chase_done"
+                    }
+                  ],
+                  "on_escape": [
+                    {
+                      "op": "story.action",
+                      "quest": "q123",
+                      "action": "gate_chase_site_perform_escape"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q123.field.gate_chase_site_perform_escape_return"
+                    }
+                  ],
+                  "on_lose": []
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "避難門へ戻る",
+              "storyAction": {
+                "quest": "q123",
+                "action": "gate_chase_site_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q123",
+                  "action": "gate_chase_site_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q123.field.gate": {
+      "storyQuest": "q123",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q123",
+          "scene": "gate"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "op": "gte",
+            "left": {
+              "ref": "stories.q123.values.groups"
+            },
+            "right": 3
+          },
+          "then": [
+            {
+              "op": "narrate",
+              "text": "三組とも門を通った。追撃に出る必要はない。"
+            }
+          ],
+          "else": [
+            {
+              "op": "narrate",
+              "text": "次の避難組が橋に近づく。追撃を選んだ区間では避難は進まない。"
+            }
+          ]
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "escort",
+              "text": "橋のたもとへ",
+              "storyAction": {
+                "quest": "q123",
+                "action": "gate_escort"
+              },
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "lt",
+                    "left": {
+                      "ref": "stories.q123.values.groups"
+                    },
+                    "right": 3
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q123",
+                  "action": "gate_escort"
+                }
+              ]
+            },
+            {
+              "id": "chase",
+              "text": "橋の外側へ",
+              "storyAction": {
+                "quest": "q123",
+                "action": "gate_chase"
+              },
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "and",
+                    "args": [
+                      {
+                        "op": "lt",
+                        "left": {
+                          "ref": "stories.q123.values.groups"
+                        },
+                        "right": 3
+                      },
+                      {
+                        "op": "not",
+                        "arg": {
+                          "op": "eq",
+                          "left": {
+                            "ref": "stories.q123.values.chased"
+                          },
+                          "right": true
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q123",
+                  "action": "gate_chase"
+                }
+              ]
+            },
+            {
+              "id": "close",
+              "text": "全三組を確認し、橋を閉ざす",
+              "storyAction": {
+                "quest": "q123",
+                "action": "gate_close"
+              },
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "gte",
+                    "left": {
+                      "ref": "stories.q123.values.groups"
+                    },
+                    "right": 3
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q123",
+                  "action": "gate_close"
+                },
+                {
+                  "op": "jump",
+                  "script": "q123.field.end.all"
+                }
+              ]
+            },
+            {
+              "id": "help",
+              "text": "ここまでの避難を報告し、後続の救援へ委ねる",
+              "storyAction": {
+                "quest": "q123",
+                "action": "gate_help"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q123",
+                  "action": "gate_help"
+                },
+                {
+                  "op": "jump",
+                  "script": "q123.field.end.partial"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q123.field.gate_chase_site_perform_escape_return": {
+      "storyQuest": "q123",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q123",
+          "scene": "gate_chase_site_perform_escape_return"
+        },
+        {
+          "op": "narrate",
+          "text": "作戦を切り上げた。次の相談先は避難門だ。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "return",
+              "text": "避難門へ",
+              "storyAction": {
+                "quest": "q123",
+                "action": "gate_chase_site_perform_escape_return_return"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q123",
+                  "action": "gate_chase_site_perform_escape_return_return"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q123.field.end.all": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q123.end.all"
+        }
+      ]
+    },
+    "q123.field.end.partial": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q123.end.partial"
+        }
+      ]
+    },
+    "q123.field.visit": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "flags.legacyStoryRoutes.q123"
+            },
+            "right": true
+          },
+          "then": [
+            {
+              "op": "jump",
+              "script": "q123.visit"
+            }
+          ],
+          "else": [
+            {
+              "op": "if",
+              "condition": {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q123.stage"
+                },
+                "right": "completed"
+              },
+              "then": [
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "quests.q123.outcome"
+                  },
+                  "cases": [
+                    {
+                      "equals": "all",
+                      "commands": [
+                        {
+                          "op": "narrate",
+                          "text": "三組とも帰った。アムの勲章の裏には敵の名でなく家々の名が彫られた。倒した敵の記録は、別の戦果欄へ残された。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "partial",
+                      "commands": [
+                        {
+                          "op": "narrate",
+                          "text": "通せた組とまだ橋の向こうにいる組を分けて報告した。アムは功績を隠さず、不足も隠さず後続へ旗を渡した。"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": []
+                }
+              ],
+              "else": [
+                {
+                  "op": "story.init",
+                  "quest": "q123"
+                },
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "stories.q123.scene"
+                  },
+                  "cases": [
+                    {
+                      "equals": "entry",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q123.field.entry"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "gate_escort_done",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q123.field.gate_escort_done"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "gate_escort_site",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q123.field.gate_escort_site"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "gate_chase_done",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q123.field.gate_chase_done"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "gate_chase_site",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q123.field.gate_chase_site"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "gate",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q123.field.gate"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "gate_chase_site_perform_escape_return",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q123.field.gate_chase_site_perform_escape_return"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": [
+                    {
+                      "op": "jump",
+                      "script": "q123.field.entry"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "story": {
+    "version": 1,
+    "modelVersion": "1.1",
+    "places": {
+      "entry": "守備隊の詰所",
+      "gate": "避難門",
+      "bridge": "橋のたもと",
+      "chase": "橋の外側",
+      "transit": "移動中（現在地はワールド状態）"
+    },
+    "connections": [
+      [
+        "transit",
+        "entry"
+      ],
+      [
+        "transit",
+        "gate"
+      ],
+      [
+        "transit",
+        "bridge"
+      ],
+      [
+        "transit",
+        "chase"
+      ]
+    ],
+    "registry": {
+      "partyAt": {
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "gate",
+          "bridge",
+          "chase",
+          "transit"
+        ],
+        "meaning": "party の所在または保持者"
+      },
+      "entryResidentAt": {
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "gate",
+          "bridge",
+          "chase",
+          "transit"
+        ],
+        "meaning": "entryResident の所在または保持者"
+      },
+      "gateResidentAt": {
+        "type": "enum",
+        "initial": "gate",
+        "values": [
+          "entry",
+          "gate",
+          "bridge",
+          "chase",
+          "transit"
+        ],
+        "meaning": "gateResident の所在または保持者"
+      },
+      "guide0At": {
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "gate",
+          "bridge",
+          "chase",
+          "transit"
+        ],
+        "meaning": "guide0 の所在または保持者"
+      },
+      "groups": {
+        "type": "integer",
+        "initial": 0,
+        "min": 0,
+        "max": 3,
+        "meaning": "groups"
+      },
+      "chased": {
+        "type": "boolean",
+        "initial": false,
+        "meaning": "chased"
+      },
+      "resolution": {
+        "type": "enum",
+        "initial": "open",
+        "values": [
+          "open",
+          "all",
+          "partial"
+        ],
+        "meaning": "現場で確定した結末"
+      }
+    },
+    "entities": {
+      "party": {
+        "holder": "partyAt",
+        "kind": "group"
+      },
+      "entryResident": {
+        "holder": "entryResidentAt",
+        "kind": "person",
+        "character": "e2_q123_entryResident"
+      },
+      "gateResident": {
+        "holder": "gateResidentAt",
+        "kind": "person",
+        "character": "e2_q123_gateResident"
+      },
+      "guide0": {
+        "holder": "guide0At",
+        "kind": "person",
+        "character": "e2_q123_guide0"
+      }
+    },
+    "propositions": {},
+    "initialKnowledge": {},
+    "invariants": [],
+    "scenes": {
+      "entry": {
+        "title": "守備隊の詰所",
+        "place": "entry",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q123.values.guide0At"
+              },
+              "right": "entry"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "entryResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q123.values.entryResidentAt"
+              },
+              "right": "entry"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      },
+      "gate_escort_done": {
+        "title": "橋のたもと",
+        "place": "bridge",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q123.values.guide0At"
+              },
+              "right": "bridge"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "gate_escort_site": {
+        "title": "橋のたもと",
+        "place": "bridge",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q123.values.guide0At"
+              },
+              "right": "bridge"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "gate_chase_done": {
+        "title": "橋の外側",
+        "place": "chase",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q123.values.guide0At"
+              },
+              "right": "chase"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "gate_chase_site": {
+        "title": "橋の外側",
+        "place": "chase",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q123.values.guide0At"
+              },
+              "right": "chase"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "gate": {
+        "title": "避難門",
+        "place": "gate",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q123.values.guide0At"
+              },
+              "right": "gate"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "gateResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q123.values.gateResidentAt"
+              },
+              "right": "gate"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      },
+      "gate_chase_site_perform_escape_return": {
+        "title": "橋の外側",
+        "place": "chase",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q123.values.guide0At"
+              },
+              "right": "chase"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      }
+    },
+    "actions": {
+      "entry_start": {
+        "from": [
+          "entry"
+        ],
+        "to": "gate",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "gate"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          },
+          {
+            "op": "set",
+            "key": "groups",
+            "value": 0
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "gate",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "gate_escort_done_continue": {
+        "from": [
+          "gate_escort_done"
+        ],
+        "to": "gate",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "gate"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          },
+          {
+            "op": "set",
+            "key": "groups",
+            "value": {
+              "op": "add",
+              "args": [
+                {
+                  "ref": "stories.q123.values.groups"
+                },
+                1
+              ]
+            }
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "gate",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "gate_escort_site_perform": {
+        "from": [
+          "gate_escort_site"
+        ],
+        "to": "gate_escort_done",
+        "requires": {
+          "op": "and",
+          "args": [
+            {
+              "op": "lt",
+              "left": {
+                "ref": "stories.q123.values.groups"
+              },
+              "right": 3
+            }
+          ]
+        },
+        "effects": [],
+        "once": false
+      },
+      "gate_escort_site_back": {
+        "from": [
+          "gate_escort_site"
+        ],
+        "to": "gate",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "gate"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "gate",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "gate_chase_done_continue": {
+        "from": [
+          "gate_chase_done"
+        ],
+        "to": "gate",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "gate"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "gate",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "gate_chase_site_perform": {
+        "from": [
+          "gate_chase_site"
+        ],
+        "to": "gate_chase_done",
+        "requires": {
+          "op": "and",
+          "args": [
+            {
+              "op": "and",
+              "args": [
+                {
+                  "op": "lt",
+                  "left": {
+                    "ref": "stories.q123.values.groups"
+                  },
+                  "right": 3
+                },
+                {
+                  "op": "not",
+                  "arg": {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q123.values.chased"
+                    },
+                    "right": true
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "op": "set",
+            "key": "chased",
+            "value": true
+          }
+        ],
+        "once": false,
+        "escapeAction": "gate_chase_site_perform_escape"
+      },
+      "gate_chase_site_back": {
+        "from": [
+          "gate_chase_site"
+        ],
+        "to": "gate",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "gate"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "gate",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "gate_escort": {
+        "from": [
+          "gate"
+        ],
+        "to": "gate_escort_site",
+        "requires": {
+          "op": "and",
+          "args": [
+            {
+              "op": "lt",
+              "left": {
+                "ref": "stories.q123.values.groups"
+              },
+              "right": 3
+            }
+          ]
+        },
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "bridge"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "bridge",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "gate_chase": {
+        "from": [
+          "gate"
+        ],
+        "to": "gate_chase_site",
+        "requires": {
+          "op": "and",
+          "args": [
+            {
+              "op": "and",
+              "args": [
+                {
+                  "op": "lt",
+                  "left": {
+                    "ref": "stories.q123.values.groups"
+                  },
+                  "right": 3
+                },
+                {
+                  "op": "not",
+                  "arg": {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q123.values.chased"
+                    },
+                    "right": true
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "chase"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "chase",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "gate_close": {
+        "from": [
+          "gate"
+        ],
+        "ending": "all",
+        "requires": {
+          "op": "and",
+          "args": [
+            {
+              "op": "gte",
+              "left": {
+                "ref": "stories.q123.values.groups"
+              },
+              "right": 3
+            }
+          ]
+        },
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "all"
+          }
+        ],
+        "once": false
+      },
+      "gate_help": {
+        "from": [
+          "gate"
+        ],
+        "ending": "partial",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "partial"
+          }
+        ],
+        "once": false
+      },
+      "gate_chase_site_perform_escape_return_return": {
+        "from": [
+          "gate_chase_site_perform_escape_return"
+        ],
+        "to": "gate",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "gate"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "gate",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "gate_chase_site_perform_escape": {
+        "from": [
+          "gate_chase_site"
+        ],
+        "to": "gate_chase_site_perform_escape_return",
+        "requires": true,
+        "once": false,
+        "effects": []
+      }
+    },
+    "endings": {
+      "all": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q123.values.resolution"
+        },
+        "right": "all"
+      },
+      "partial": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q123.values.resolution"
+        },
+        "right": "partial"
+      }
+    },
+    "worldPlaces": {
+      "entry": {
+        "kind": "town",
+        "location": "e2_q123_entry"
+      },
+      "gate": {
+        "kind": "town",
+        "location": "e2_q123_gate"
+      },
+      "bridge": {
+        "kind": "town",
+        "location": "e2_q123_bridge"
+      },
+      "chase": {
+        "kind": "town",
+        "location": "e2_q123_chase"
+      }
+    },
+    "revision": 1
+  }
+}

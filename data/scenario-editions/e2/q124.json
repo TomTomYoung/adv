@@ -1,0 +1,2875 @@
+{
+  "schemaVersion": 1,
+  "id": "q124",
+  "number": 124,
+  "title": "二度死んだ大猪",
+  "client": "村の鍛冶屋",
+  "brief": "同じ大猪の討伐報告が二度届いた。比較してください。",
+  "region": 3,
+  "type": "scene_graph",
+  "recommendedLevel": 3,
+  "requires": null,
+  "unlockHint": "双子猪の村の村の鍛冶場へ向かう。",
+  "events": [
+    {
+      "id": "q124_scene",
+      "title": "二度死んだ大猪：村の鍛冶屋",
+      "points": [
+        {
+          "map": "region_3_f1",
+          "x": 5,
+          "y": 1,
+          "dungeon": "region_3"
+        }
+      ],
+      "kind": "decision",
+      "trigger": "interact",
+      "safe": true,
+      "script": "q124.visit",
+      "role": "decision",
+      "visibleWhen": {
+        "op": "and",
+        "args": [
+          {
+            "op": "or",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q124.stage"
+                },
+                "right": "active"
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q124.stage"
+                },
+                "right": "completed"
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "flags.legacyStoryRoutes.q124"
+            },
+            "right": true
+          }
+        ]
+      },
+      "dungeon": "region_3"
+    }
+  ],
+  "locations": [
+    {
+      "map": "region_3_f1",
+      "x": 5,
+      "y": 1,
+      "object": "q124_scene",
+      "role": "decision"
+    }
+  ],
+  "outcomes": {
+    "twins": {
+      "label": "二頭分の報告",
+      "text": "二人に討伐報酬が認められた。飼主への請求は別に残り、猟師たちは牙を左右揃えて飾った。",
+      "gold": 81,
+      "xp": 63,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q124.values.resolution"
+        },
+        "right": "twins"
+      }
+    },
+    "fraud": {
+      "label": "訂正を求められる報告",
+      "text": "告発の後、左右の牙を並べた訂正要求が届いた。調査料の精算と、誤った名指しの責任は別に残った。",
+      "gold": 81,
+      "xp": 63,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q124.values.resolution"
+        },
+        "right": "fraud"
+      }
+    },
+    "unknown": {
+      "label": "留保した報告",
+      "text": "支払いは保留となった。鍛冶屋は二本の牙を預かり、次の比較ができるよう別々の札を付けた。",
+      "gold": 81,
+      "xp": 63,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q124.values.resolution"
+        },
+        "right": "unknown"
+      }
+    }
+  },
+  "model": {
+    "source": "authoring/editions/e2/field-routes/regions.mjs",
+    "sourceDraft": "https://app.notion.com/p/3d7c3c1966b38125aeffc8f5049e6960",
+    "revision": "scenario-edition-e2-q124-r1",
+    "world": {
+      "truth": "牙の欠け方は似ているが、左右が反対だ。最初の報告だけで片方を嘘つきにできない証拠を見せる。飼主が二頭分の餌桶を一つずつ隠す姿を置き、復活怪異の仮説から、同一視された二個体へ読みを変える。",
+      "fixedPast": "村の鍛冶屋は、大猪の討伐報告が二度届いたので調査を求める。二人の猟師は互いを詐欺師と呼んでいる。しかし猪は双子で、同じ焼印を付けられた家畜が野生化したものだった。元の飼主は被害弁償を恐れ、名乗らない。"
+    },
+    "agents": [
+      {
+        "id": "cast",
+        "name": "村の鍛冶屋",
+        "beliefsAndGoals": "村の鍛冶屋は、大猪の討伐報告が二度届いたので調査を求める。二人の猟師は互いを詐欺師と呼んでいる。しかし猪は双子で、同じ焼印を付けられた家畜が野生化したものだった。元の飼主は被害弁償を恐れ、名乗らない。"
+      },
+      {
+        "id": "party",
+        "name": "冒険者の隊",
+        "goal": "同じ大猪の討伐報告が二度届いた。比較してください。"
+      }
+    ],
+    "conflict": {
+      "design": "報告の比較→猟師二人／飼主の納屋→残る被害の確認→結論。二つの牙を比較すれば飼主を知らなくても双子説を確定できる。納屋へ入る許可が得られなければ公開の家畜市記録で代替できる。確信がなければ保留報告も可能だ。"
+    },
+    "narrative": {
+      "viewpoint": "冒険者の観察と当事者の発言",
+      "units": [
+        {
+          "id": "entry_left_done",
+          "script": "q124.field.entry_left_done",
+          "assertion": {
+            "title": "第一の猟師の作業台",
+            "place": "left",
+            "cast": [
+              {
+                "entity": "leftResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q124.values.leftResidentAt"
+                  },
+                  "right": "left"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "entry_left_site",
+          "script": "q124.field.entry_left_site",
+          "assertion": {
+            "title": "第一の猟師の作業台",
+            "place": "left",
+            "cast": [
+              {
+                "entity": "leftResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q124.values.leftResidentAt"
+                  },
+                  "right": "left"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "entry_right_done",
+          "script": "q124.field.entry_right_done",
+          "assertion": {
+            "title": "第二の猟師の作業台",
+            "place": "right",
+            "cast": [
+              {
+                "entity": "rightResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q124.values.rightResidentAt"
+                  },
+                  "right": "right"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "entry_right_site",
+          "script": "q124.field.entry_right_site",
+          "assertion": {
+            "title": "第二の猟師の作業台",
+            "place": "right",
+            "cast": [
+              {
+                "entity": "rightResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q124.values.rightResidentAt"
+                  },
+                  "right": "right"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "entry",
+          "script": "q124.field.entry",
+          "assertion": {
+            "title": "村の鍛冶場",
+            "place": "entry",
+            "cast": [
+              {
+                "entity": "entryResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q124.values.entryResidentAt"
+                  },
+                  "right": "entry"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "owner",
+          "script": "q124.field.owner",
+          "assertion": {
+            "title": "飼主の納屋",
+            "place": "owner",
+            "cast": [
+              {
+                "entity": "ownerResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q124.values.ownerResidentAt"
+                  },
+                  "right": "owner"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "report",
+          "script": "q124.field.report",
+          "assertion": {
+            "title": "村の精算所",
+            "place": "report",
+            "cast": [
+              {
+                "entity": "reportResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q124.values.reportResidentAt"
+                  },
+                  "right": "report"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        }
+      ]
+    },
+    "audience": {
+      "initialHypothesis": "同じ大猪の討伐報告が二度届いた。比較してください。"
+    },
+    "reveal": {
+      "newInformation": "牙の欠け方は似ているが、左右が反対だ。最初の報告だけで片方を嘘つきにできない証拠を見せる。飼主が二頭分の餌桶を一つずつ隠す姿を置き、復活怪異の仮説から、同一視された二個体へ読みを変える。",
+      "retroactiveTargets": [
+        "source.request",
+        "source.disclosure"
+      ],
+      "policy": "各経路で提示した本文だけを後続の選択の根拠とする"
+    },
+    "beats": [
+      {
+        "id": "entry_left_done",
+        "script": "q124.field.entry_left_done",
+        "assertion": {
+          "title": "第一の猟師の作業台",
+          "place": "left",
+          "cast": [
+            {
+              "entity": "leftResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q124.values.leftResidentAt"
+                },
+                "right": "left"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "entry_left_site",
+        "script": "q124.field.entry_left_site",
+        "assertion": {
+          "title": "第一の猟師の作業台",
+          "place": "left",
+          "cast": [
+            {
+              "entity": "leftResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q124.values.leftResidentAt"
+                },
+                "right": "left"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "entry_right_done",
+        "script": "q124.field.entry_right_done",
+        "assertion": {
+          "title": "第二の猟師の作業台",
+          "place": "right",
+          "cast": [
+            {
+              "entity": "rightResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q124.values.rightResidentAt"
+                },
+                "right": "right"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "entry_right_site",
+        "script": "q124.field.entry_right_site",
+        "assertion": {
+          "title": "第二の猟師の作業台",
+          "place": "right",
+          "cast": [
+            {
+              "entity": "rightResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q124.values.rightResidentAt"
+                },
+                "right": "right"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "entry",
+        "script": "q124.field.entry",
+        "assertion": {
+          "title": "村の鍛冶場",
+          "place": "entry",
+          "cast": [
+            {
+              "entity": "entryResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q124.values.entryResidentAt"
+                },
+                "right": "entry"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "owner",
+        "script": "q124.field.owner",
+        "assertion": {
+          "title": "飼主の納屋",
+          "place": "owner",
+          "cast": [
+            {
+              "entity": "ownerResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q124.values.ownerResidentAt"
+                },
+                "right": "owner"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "report",
+        "script": "q124.field.report",
+        "assertion": {
+          "title": "村の精算所",
+          "place": "report",
+          "cast": [
+            {
+              "entity": "reportResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q124.values.reportResidentAt"
+                },
+                "right": "report"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      }
+    ],
+    "adaptation": {
+      "setting": "各地域の地下居住区・周辺集落への出張。場面内の移動は文章で表現",
+      "reward": "原稿の修理券・紹介等の報酬は、この版ではギルドの定額金・経験値へ換算。特殊な権利のUIや自動加入は提供しない",
+      "npc": "固有NPCは物語内の同行者。戦闘パーティーへ自動追加しない",
+      "limits": []
+    },
+    "stateRegistry": [
+      {
+        "path": "stories.q124.values.partyAt",
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "left",
+          "right",
+          "owner",
+          "report",
+          "transit"
+        ],
+        "meaning": "party の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q124.values.entryResidentAt",
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "left",
+          "right",
+          "owner",
+          "report",
+          "transit"
+        ],
+        "meaning": "entryResident の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q124.values.leftResidentAt",
+        "type": "enum",
+        "initial": "left",
+        "values": [
+          "entry",
+          "left",
+          "right",
+          "owner",
+          "report",
+          "transit"
+        ],
+        "meaning": "leftResident の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q124.values.rightResidentAt",
+        "type": "enum",
+        "initial": "right",
+        "values": [
+          "entry",
+          "left",
+          "right",
+          "owner",
+          "report",
+          "transit"
+        ],
+        "meaning": "rightResident の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q124.values.ownerResidentAt",
+        "type": "enum",
+        "initial": "owner",
+        "values": [
+          "entry",
+          "left",
+          "right",
+          "owner",
+          "report",
+          "transit"
+        ],
+        "meaning": "ownerResident の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q124.values.reportResidentAt",
+        "type": "enum",
+        "initial": "report",
+        "values": [
+          "entry",
+          "left",
+          "right",
+          "owner",
+          "report",
+          "transit"
+        ],
+        "meaning": "reportResident の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q124.values.left",
+        "type": "boolean",
+        "initial": false,
+        "meaning": "left",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q124.values.right",
+        "type": "boolean",
+        "initial": false,
+        "meaning": "right",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q124.values.owner",
+        "type": "boolean",
+        "initial": false,
+        "meaning": "owner",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q124.values.resolution",
+        "type": "enum",
+        "initial": "open",
+        "values": [
+          "open",
+          "twins",
+          "fraud",
+          "unknown"
+        ],
+        "meaning": "現場で確定した結末",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      }
+    ],
+    "graph": [
+      {
+        "id": "entry_left_done",
+        "text": "左側の先端に古い欠けがある。",
+        "options": [
+          {
+            "id": "continue",
+            "text": "村の鍛冶場へ",
+            "to": "entry",
+            "action": "entry_left_done_continue"
+          }
+        ]
+      },
+      {
+        "id": "entry_left_site",
+        "text": "左側の牙を毛皮と照合する。",
+        "options": [
+          {
+            "id": "perform",
+            "text": "一人目の左牙を調べる",
+            "to": "entry_left_done",
+            "action": "entry_left_site_perform",
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "not",
+                  "arg": {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q124.values.left"
+                    },
+                    "right": true
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "back",
+            "text": "村の鍛冶場へ戻る",
+            "to": "entry",
+            "action": "entry_left_site_back"
+          }
+        ]
+      },
+      {
+        "id": "entry_right_done",
+        "text": "同じ形の欠けが右側にある。同じ一本ではない。",
+        "options": [
+          {
+            "id": "continue",
+            "text": "村の鍛冶場へ",
+            "to": "entry",
+            "action": "entry_right_done_continue"
+          }
+        ]
+      },
+      {
+        "id": "entry_right_site",
+        "text": "右側の牙を毛皮と照合する。",
+        "options": [
+          {
+            "id": "perform",
+            "text": "二人目の右牙を調べる",
+            "to": "entry_right_done",
+            "action": "entry_right_site_perform",
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "not",
+                  "arg": {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q124.values.right"
+                    },
+                    "right": true
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "back",
+            "text": "村の鍛冶場へ戻る",
+            "to": "entry",
+            "action": "entry_right_site_back"
+          }
+        ]
+      },
+      {
+        "id": "entry",
+        "text": "二人の猟師が互いを詐欺師と呼ぶ。似た牙が並ぶが、欠けた側が違う。",
+        "options": [
+          {
+            "id": "left",
+            "text": "第一の猟師の作業台へ",
+            "to": "entry_left_site",
+            "action": "entry_left",
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "not",
+                  "arg": {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q124.values.left"
+                    },
+                    "right": true
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "right",
+            "text": "第二の猟師の作業台へ",
+            "to": "entry_right_site",
+            "action": "entry_right",
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "not",
+                  "arg": {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q124.values.right"
+                    },
+                    "right": true
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "owner",
+            "text": "公開の家畜市記録を照合する",
+            "to": "owner",
+            "action": "entry_owner",
+            "when": true
+          },
+          {
+            "id": "report",
+            "text": "現在の証拠で報告する",
+            "to": "report",
+            "action": "entry_report",
+            "when": true
+          }
+        ]
+      },
+      {
+        "id": "owner",
+        "text": "同じ焼印の双子が二頭売られていた。元の飼主は弁償を恐れ、餌桶を一つずつ納屋へ隠していた。",
+        "options": [
+          {
+            "id": "record",
+            "text": "記録を持ち帰る",
+            "to": "report",
+            "action": "owner_record",
+            "when": true
+          }
+        ]
+      },
+      {
+        "id": "report",
+        "text": "報告は猟師への支払いと飼主の弁償を左右する。分からない点を保留することもできる。",
+        "options": [
+          {
+            "id": "twins",
+            "text": "二つの牙、または市の記録を根拠に二頭と報告する",
+            "to": "@twins",
+            "action": "report_twins",
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "op": "and",
+                      "args": [
+                        {
+                          "op": "eq",
+                          "left": {
+                            "ref": "stories.q124.values.left"
+                          },
+                          "right": true
+                        },
+                        {
+                          "op": "eq",
+                          "left": {
+                            "ref": "stories.q124.values.right"
+                          },
+                          "right": true
+                        }
+                      ]
+                    },
+                    {
+                      "op": "eq",
+                      "left": {
+                        "ref": "stories.q124.values.owner"
+                      },
+                      "right": true
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "id": "fraud",
+            "text": "比較を十分にせず、一人を詐欺師として告発する",
+            "to": "@fraud",
+            "action": "report_fraud",
+            "when": true
+          },
+          {
+            "id": "unknown",
+            "text": "同一個体か不明として保留報告する",
+            "to": "@unknown",
+            "action": "report_unknown",
+            "when": true
+          },
+          {
+            "id": "back",
+            "text": "比較へ戻る",
+            "to": "entry",
+            "action": "report_back",
+            "when": true
+          }
+        ]
+      }
+    ],
+    "standard": {
+      "id": "game-scenario-model",
+      "version": "1.1",
+      "source": "https://app.notion.com/p/v1-1-3dac3c1966b38069ab3bf87729e453c4",
+      "adapter": "adv-story-state/1",
+      "scope": "quest-episode"
+    },
+    "edition": {
+      "id": "e2",
+      "revision": 1,
+      "inherits": "e1"
+    },
+    "entryScript": "q124.field.visit",
+    "preserveAcceptedRoute": true,
+    "currentStoryScriptPrefix": "q124.field.",
+    "interruptionRoutes": [],
+    "interruptionEntries": []
+  },
+  "scripts": {
+    "q124.scene.entry": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q124.node",
+          "value": "entry"
+        },
+        {
+          "op": "say",
+          "text": "二人の猟師が互いを詐欺師と呼ぶ。似た牙が並ぶが、欠けた側が違う。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "left",
+              "text": "一人目の左牙を調べる",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "flags.quest.q124.left"
+                      },
+                      "right": true
+                    }
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "set",
+                  "target": "flags.quest.q124.left",
+                  "value": true
+                },
+                {
+                  "op": "say",
+                  "text": "左側の先端に古い欠けがある。"
+                },
+                {
+                  "op": "jump",
+                  "script": "q124.scene.entry"
+                }
+              ]
+            },
+            {
+              "id": "right",
+              "text": "二人目の右牙を調べる",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "flags.quest.q124.right"
+                      },
+                      "right": true
+                    }
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "set",
+                  "target": "flags.quest.q124.right",
+                  "value": true
+                },
+                {
+                  "op": "say",
+                  "text": "同じ形の欠けが右側にある。同じ一本ではない。"
+                },
+                {
+                  "op": "jump",
+                  "script": "q124.scene.entry"
+                }
+              ]
+            },
+            {
+              "id": "owner",
+              "text": "公開の家畜市記録を照合する",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q124.scene.owner"
+                }
+              ]
+            },
+            {
+              "id": "report",
+              "text": "現在の証拠で報告する",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q124.scene.report"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q124.scene.owner": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q124.node",
+          "value": "owner"
+        },
+        {
+          "op": "say",
+          "text": "同じ焼印の双子が二頭売られていた。元の飼主は弁償を恐れ、餌桶を一つずつ納屋へ隠していた。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "record",
+              "text": "記録を持ち帰る",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "set",
+                  "target": "flags.quest.q124.owner",
+                  "value": true
+                },
+                {
+                  "op": "jump",
+                  "script": "q124.scene.report"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q124.scene.report": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q124.node",
+          "value": "report"
+        },
+        {
+          "op": "say",
+          "text": "報告は猟師への支払いと飼主の弁償を左右する。分からない点を保留することもできる。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "twins",
+              "text": "二つの牙、または市の記録を根拠に二頭と報告する",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "or",
+                    "args": [
+                      {
+                        "op": "and",
+                        "args": [
+                          {
+                            "op": "eq",
+                            "left": {
+                              "ref": "flags.quest.q124.left"
+                            },
+                            "right": true
+                          },
+                          {
+                            "op": "eq",
+                            "left": {
+                              "ref": "flags.quest.q124.right"
+                            },
+                            "right": true
+                          }
+                        ]
+                      },
+                      {
+                        "op": "eq",
+                        "left": {
+                          "ref": "flags.quest.q124.owner"
+                        },
+                        "right": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q124.end.twins"
+                }
+              ]
+            },
+            {
+              "id": "fraud",
+              "text": "比較を十分にせず、一人を詐欺師として告発する",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q124.end.fraud"
+                }
+              ]
+            },
+            {
+              "id": "unknown",
+              "text": "同一個体か不明として保留報告する",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q124.end.unknown"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "比較へ戻る",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q124.scene.entry"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q124.end.twins": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q124.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "二人に討伐報酬が認められた。飼主への請求は別に残り、猟師たちは牙を左右揃えて飾った。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q124",
+              "outcome": "twins"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q124.end.fraud": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q124.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "告発の後、左右の牙を並べた訂正要求が届いた。調査料の精算と、誤った名指しの責任は別に残った。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q124",
+              "outcome": "fraud"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q124.end.unknown": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q124.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "支払いは保留となった。鍛冶屋は二本の牙を預かり、次の比較ができるよう別々の札を付けた。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q124",
+              "outcome": "unknown"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q124.visit": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q124.stage"
+            },
+            "right": "completed"
+          },
+          "then": [
+            {
+              "op": "switch",
+              "value": {
+                "ref": "quests.q124.outcome"
+              },
+              "cases": [
+                {
+                  "equals": "twins",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "二人に討伐報酬が認められた。飼主への請求は別に残り、猟師たちは牙を左右揃えて飾った。"
+                    }
+                  ]
+                },
+                {
+                  "equals": "fraud",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "告発の後、左右の牙を並べた訂正要求が届いた。調査料の精算と、誤った名指しの責任は別に残った。"
+                    }
+                  ]
+                },
+                {
+                  "equals": "unknown",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "支払いは保留となった。鍛冶屋は二本の牙を預かり、次の比較ができるよう別々の札を付けた。"
+                    }
+                  ]
+                }
+              ],
+              "default": []
+            }
+          ],
+          "else": [
+            {
+              "op": "switch",
+              "value": {
+                "ref": "flags.quest.q124.node"
+              },
+              "cases": [
+                {
+                  "equals": "entry",
+                  "commands": [
+                    {
+                      "op": "jump",
+                      "script": "q124.scene.entry"
+                    }
+                  ]
+                },
+                {
+                  "equals": "owner",
+                  "commands": [
+                    {
+                      "op": "jump",
+                      "script": "q124.scene.owner"
+                    }
+                  ]
+                },
+                {
+                  "equals": "report",
+                  "commands": [
+                    {
+                      "op": "jump",
+                      "script": "q124.scene.report"
+                    }
+                  ]
+                }
+              ],
+              "default": [
+                {
+                  "op": "jump",
+                  "script": "q124.scene.entry"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q124.field.entry_left_done": {
+      "storyQuest": "q124",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q124",
+          "scene": "entry_left_done"
+        },
+        {
+          "op": "narrate",
+          "text": "左側の先端に古い欠けがある。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "continue",
+              "text": "村の鍛冶場へ",
+              "storyAction": {
+                "quest": "q124",
+                "action": "entry_left_done_continue"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q124",
+                  "action": "entry_left_done_continue"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q124.field.entry_left_site": {
+      "storyQuest": "q124",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q124",
+          "scene": "entry_left_site"
+        },
+        {
+          "op": "narrate",
+          "text": "左側の牙を毛皮と照合する。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "perform",
+              "text": "一人目の左牙を調べる",
+              "storyAction": {
+                "quest": "q124",
+                "action": "entry_left_site_perform"
+              },
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "stories.q124.values.left"
+                      },
+                      "right": true
+                    }
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q124",
+                  "action": "entry_left_site_perform"
+                },
+                {
+                  "op": "jump",
+                  "script": "q124.field.entry_left_done"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "村の鍛冶場へ戻る",
+              "storyAction": {
+                "quest": "q124",
+                "action": "entry_left_site_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q124",
+                  "action": "entry_left_site_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q124.field.entry_right_done": {
+      "storyQuest": "q124",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q124",
+          "scene": "entry_right_done"
+        },
+        {
+          "op": "narrate",
+          "text": "同じ形の欠けが右側にある。同じ一本ではない。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "continue",
+              "text": "村の鍛冶場へ",
+              "storyAction": {
+                "quest": "q124",
+                "action": "entry_right_done_continue"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q124",
+                  "action": "entry_right_done_continue"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q124.field.entry_right_site": {
+      "storyQuest": "q124",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q124",
+          "scene": "entry_right_site"
+        },
+        {
+          "op": "narrate",
+          "text": "右側の牙を毛皮と照合する。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "perform",
+              "text": "二人目の右牙を調べる",
+              "storyAction": {
+                "quest": "q124",
+                "action": "entry_right_site_perform"
+              },
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "stories.q124.values.right"
+                      },
+                      "right": true
+                    }
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q124",
+                  "action": "entry_right_site_perform"
+                },
+                {
+                  "op": "jump",
+                  "script": "q124.field.entry_right_done"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "村の鍛冶場へ戻る",
+              "storyAction": {
+                "quest": "q124",
+                "action": "entry_right_site_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q124",
+                  "action": "entry_right_site_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q124.field.entry": {
+      "storyQuest": "q124",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q124",
+          "scene": "entry"
+        },
+        {
+          "op": "narrate",
+          "text": "二人の猟師が互いを詐欺師と呼ぶ。似た牙が並ぶが、欠けた側が違う。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "left",
+              "text": "第一の猟師の作業台へ",
+              "storyAction": {
+                "quest": "q124",
+                "action": "entry_left"
+              },
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "stories.q124.values.left"
+                      },
+                      "right": true
+                    }
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q124",
+                  "action": "entry_left"
+                }
+              ]
+            },
+            {
+              "id": "right",
+              "text": "第二の猟師の作業台へ",
+              "storyAction": {
+                "quest": "q124",
+                "action": "entry_right"
+              },
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "stories.q124.values.right"
+                      },
+                      "right": true
+                    }
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q124",
+                  "action": "entry_right"
+                }
+              ]
+            },
+            {
+              "id": "owner",
+              "text": "公開の家畜市記録を照合する",
+              "storyAction": {
+                "quest": "q124",
+                "action": "entry_owner"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q124",
+                  "action": "entry_owner"
+                }
+              ]
+            },
+            {
+              "id": "report",
+              "text": "現在の証拠で報告する",
+              "storyAction": {
+                "quest": "q124",
+                "action": "entry_report"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q124",
+                  "action": "entry_report"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q124.field.owner": {
+      "storyQuest": "q124",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q124",
+          "scene": "owner"
+        },
+        {
+          "op": "narrate",
+          "text": "同じ焼印の双子が二頭売られていた。元の飼主は弁償を恐れ、餌桶を一つずつ納屋へ隠していた。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "record",
+              "text": "記録を持ち帰る",
+              "storyAction": {
+                "quest": "q124",
+                "action": "owner_record"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q124",
+                  "action": "owner_record"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q124.field.report": {
+      "storyQuest": "q124",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q124",
+          "scene": "report"
+        },
+        {
+          "op": "narrate",
+          "text": "報告は猟師への支払いと飼主の弁償を左右する。分からない点を保留することもできる。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "twins",
+              "text": "二つの牙、または市の記録を根拠に二頭と報告する",
+              "storyAction": {
+                "quest": "q124",
+                "action": "report_twins"
+              },
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "or",
+                    "args": [
+                      {
+                        "op": "and",
+                        "args": [
+                          {
+                            "op": "eq",
+                            "left": {
+                              "ref": "stories.q124.values.left"
+                            },
+                            "right": true
+                          },
+                          {
+                            "op": "eq",
+                            "left": {
+                              "ref": "stories.q124.values.right"
+                            },
+                            "right": true
+                          }
+                        ]
+                      },
+                      {
+                        "op": "eq",
+                        "left": {
+                          "ref": "stories.q124.values.owner"
+                        },
+                        "right": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q124",
+                  "action": "report_twins"
+                },
+                {
+                  "op": "jump",
+                  "script": "q124.field.end.twins"
+                }
+              ]
+            },
+            {
+              "id": "fraud",
+              "text": "比較を十分にせず、一人を詐欺師として告発する",
+              "storyAction": {
+                "quest": "q124",
+                "action": "report_fraud"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q124",
+                  "action": "report_fraud"
+                },
+                {
+                  "op": "jump",
+                  "script": "q124.field.end.fraud"
+                }
+              ]
+            },
+            {
+              "id": "unknown",
+              "text": "同一個体か不明として保留報告する",
+              "storyAction": {
+                "quest": "q124",
+                "action": "report_unknown"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q124",
+                  "action": "report_unknown"
+                },
+                {
+                  "op": "jump",
+                  "script": "q124.field.end.unknown"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "比較へ戻る",
+              "storyAction": {
+                "quest": "q124",
+                "action": "report_back"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q124",
+                  "action": "report_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q124.field.end.twins": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q124.end.twins"
+        }
+      ]
+    },
+    "q124.field.end.fraud": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q124.end.fraud"
+        }
+      ]
+    },
+    "q124.field.end.unknown": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q124.end.unknown"
+        }
+      ]
+    },
+    "q124.field.visit": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "flags.legacyStoryRoutes.q124"
+            },
+            "right": true
+          },
+          "then": [
+            {
+              "op": "jump",
+              "script": "q124.visit"
+            }
+          ],
+          "else": [
+            {
+              "op": "if",
+              "condition": {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q124.stage"
+                },
+                "right": "completed"
+              },
+              "then": [
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "quests.q124.outcome"
+                  },
+                  "cases": [
+                    {
+                      "equals": "twins",
+                      "commands": [
+                        {
+                          "op": "narrate",
+                          "text": "二人に討伐報酬が認められた。飼主への請求は別に残り、猟師たちは牙を左右揃えて飾った。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "fraud",
+                      "commands": [
+                        {
+                          "op": "narrate",
+                          "text": "告発の後、左右の牙を並べた訂正要求が届いた。調査料の精算と、誤った名指しの責任は別に残った。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "unknown",
+                      "commands": [
+                        {
+                          "op": "narrate",
+                          "text": "支払いは保留となった。鍛冶屋は二本の牙を預かり、次の比較ができるよう別々の札を付けた。"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": []
+                }
+              ],
+              "else": [
+                {
+                  "op": "story.init",
+                  "quest": "q124"
+                },
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "stories.q124.scene"
+                  },
+                  "cases": [
+                    {
+                      "equals": "entry_left_done",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q124.field.entry_left_done"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "entry_left_site",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q124.field.entry_left_site"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "entry_right_done",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q124.field.entry_right_done"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "entry_right_site",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q124.field.entry_right_site"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "entry",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q124.field.entry"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "owner",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q124.field.owner"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "report",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q124.field.report"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": [
+                    {
+                      "op": "jump",
+                      "script": "q124.field.entry"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "story": {
+    "version": 1,
+    "modelVersion": "1.1",
+    "places": {
+      "entry": "村の鍛冶場",
+      "left": "第一の猟師の作業台",
+      "right": "第二の猟師の作業台",
+      "owner": "飼主の納屋",
+      "report": "村の精算所",
+      "transit": "移動中（現在地はワールド状態）"
+    },
+    "connections": [
+      [
+        "transit",
+        "entry"
+      ],
+      [
+        "transit",
+        "left"
+      ],
+      [
+        "transit",
+        "right"
+      ],
+      [
+        "transit",
+        "owner"
+      ],
+      [
+        "transit",
+        "report"
+      ]
+    ],
+    "registry": {
+      "partyAt": {
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "left",
+          "right",
+          "owner",
+          "report",
+          "transit"
+        ],
+        "meaning": "party の所在または保持者"
+      },
+      "entryResidentAt": {
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "left",
+          "right",
+          "owner",
+          "report",
+          "transit"
+        ],
+        "meaning": "entryResident の所在または保持者"
+      },
+      "leftResidentAt": {
+        "type": "enum",
+        "initial": "left",
+        "values": [
+          "entry",
+          "left",
+          "right",
+          "owner",
+          "report",
+          "transit"
+        ],
+        "meaning": "leftResident の所在または保持者"
+      },
+      "rightResidentAt": {
+        "type": "enum",
+        "initial": "right",
+        "values": [
+          "entry",
+          "left",
+          "right",
+          "owner",
+          "report",
+          "transit"
+        ],
+        "meaning": "rightResident の所在または保持者"
+      },
+      "ownerResidentAt": {
+        "type": "enum",
+        "initial": "owner",
+        "values": [
+          "entry",
+          "left",
+          "right",
+          "owner",
+          "report",
+          "transit"
+        ],
+        "meaning": "ownerResident の所在または保持者"
+      },
+      "reportResidentAt": {
+        "type": "enum",
+        "initial": "report",
+        "values": [
+          "entry",
+          "left",
+          "right",
+          "owner",
+          "report",
+          "transit"
+        ],
+        "meaning": "reportResident の所在または保持者"
+      },
+      "left": {
+        "type": "boolean",
+        "initial": false,
+        "meaning": "left"
+      },
+      "right": {
+        "type": "boolean",
+        "initial": false,
+        "meaning": "right"
+      },
+      "owner": {
+        "type": "boolean",
+        "initial": false,
+        "meaning": "owner"
+      },
+      "resolution": {
+        "type": "enum",
+        "initial": "open",
+        "values": [
+          "open",
+          "twins",
+          "fraud",
+          "unknown"
+        ],
+        "meaning": "現場で確定した結末"
+      }
+    },
+    "entities": {
+      "party": {
+        "holder": "partyAt",
+        "kind": "group"
+      },
+      "entryResident": {
+        "holder": "entryResidentAt",
+        "kind": "person",
+        "character": "e2_q124_entryResident"
+      },
+      "leftResident": {
+        "holder": "leftResidentAt",
+        "kind": "person",
+        "character": "e2_q124_leftResident"
+      },
+      "rightResident": {
+        "holder": "rightResidentAt",
+        "kind": "person",
+        "character": "e2_q124_rightResident"
+      },
+      "ownerResident": {
+        "holder": "ownerResidentAt",
+        "kind": "person",
+        "character": "e2_q124_ownerResident"
+      },
+      "reportResident": {
+        "holder": "reportResidentAt",
+        "kind": "person",
+        "character": "e2_q124_reportResident"
+      }
+    },
+    "propositions": {},
+    "initialKnowledge": {},
+    "invariants": [],
+    "scenes": {
+      "entry_left_done": {
+        "title": "第一の猟師の作業台",
+        "place": "left",
+        "cast": [
+          {
+            "entity": "leftResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q124.values.leftResidentAt"
+              },
+              "right": "left"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "entry_left_site": {
+        "title": "第一の猟師の作業台",
+        "place": "left",
+        "cast": [
+          {
+            "entity": "leftResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q124.values.leftResidentAt"
+              },
+              "right": "left"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "entry_right_done": {
+        "title": "第二の猟師の作業台",
+        "place": "right",
+        "cast": [
+          {
+            "entity": "rightResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q124.values.rightResidentAt"
+              },
+              "right": "right"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "entry_right_site": {
+        "title": "第二の猟師の作業台",
+        "place": "right",
+        "cast": [
+          {
+            "entity": "rightResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q124.values.rightResidentAt"
+              },
+              "right": "right"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "entry": {
+        "title": "村の鍛冶場",
+        "place": "entry",
+        "cast": [
+          {
+            "entity": "entryResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q124.values.entryResidentAt"
+              },
+              "right": "entry"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "owner": {
+        "title": "飼主の納屋",
+        "place": "owner",
+        "cast": [
+          {
+            "entity": "ownerResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q124.values.ownerResidentAt"
+              },
+              "right": "owner"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "report": {
+        "title": "村の精算所",
+        "place": "report",
+        "cast": [
+          {
+            "entity": "reportResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q124.values.reportResidentAt"
+              },
+              "right": "report"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      }
+    },
+    "actions": {
+      "entry_left_done_continue": {
+        "from": [
+          "entry_left_done"
+        ],
+        "to": "entry",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "entry"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "entry",
+          "companions": []
+        },
+        "depart": []
+      },
+      "entry_left_site_perform": {
+        "from": [
+          "entry_left_site"
+        ],
+        "to": "entry_left_done",
+        "requires": {
+          "op": "and",
+          "args": [
+            {
+              "op": "not",
+              "arg": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q124.values.left"
+                },
+                "right": true
+              }
+            }
+          ]
+        },
+        "effects": [
+          {
+            "op": "set",
+            "key": "left",
+            "value": true
+          }
+        ],
+        "once": false
+      },
+      "entry_left_site_back": {
+        "from": [
+          "entry_left_site"
+        ],
+        "to": "entry",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "entry"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "entry",
+          "companions": []
+        },
+        "depart": []
+      },
+      "entry_right_done_continue": {
+        "from": [
+          "entry_right_done"
+        ],
+        "to": "entry",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "entry"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "entry",
+          "companions": []
+        },
+        "depart": []
+      },
+      "entry_right_site_perform": {
+        "from": [
+          "entry_right_site"
+        ],
+        "to": "entry_right_done",
+        "requires": {
+          "op": "and",
+          "args": [
+            {
+              "op": "not",
+              "arg": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q124.values.right"
+                },
+                "right": true
+              }
+            }
+          ]
+        },
+        "effects": [
+          {
+            "op": "set",
+            "key": "right",
+            "value": true
+          }
+        ],
+        "once": false
+      },
+      "entry_right_site_back": {
+        "from": [
+          "entry_right_site"
+        ],
+        "to": "entry",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "entry"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "entry",
+          "companions": []
+        },
+        "depart": []
+      },
+      "entry_left": {
+        "from": [
+          "entry"
+        ],
+        "to": "entry_left_site",
+        "requires": {
+          "op": "and",
+          "args": [
+            {
+              "op": "not",
+              "arg": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q124.values.left"
+                },
+                "right": true
+              }
+            }
+          ]
+        },
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "left"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "left",
+          "companions": []
+        },
+        "depart": []
+      },
+      "entry_right": {
+        "from": [
+          "entry"
+        ],
+        "to": "entry_right_site",
+        "requires": {
+          "op": "and",
+          "args": [
+            {
+              "op": "not",
+              "arg": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q124.values.right"
+                },
+                "right": true
+              }
+            }
+          ]
+        },
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "right"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "right",
+          "companions": []
+        },
+        "depart": []
+      },
+      "entry_owner": {
+        "from": [
+          "entry"
+        ],
+        "to": "owner",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "owner"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "owner",
+          "companions": []
+        },
+        "depart": []
+      },
+      "entry_report": {
+        "from": [
+          "entry"
+        ],
+        "to": "report",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "report"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "report",
+          "companions": []
+        },
+        "depart": []
+      },
+      "owner_record": {
+        "from": [
+          "owner"
+        ],
+        "to": "report",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "report"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          },
+          {
+            "op": "set",
+            "key": "owner",
+            "value": true
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "report",
+          "companions": []
+        },
+        "depart": []
+      },
+      "report_twins": {
+        "from": [
+          "report"
+        ],
+        "ending": "twins",
+        "requires": {
+          "op": "and",
+          "args": [
+            {
+              "op": "or",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "eq",
+                      "left": {
+                        "ref": "stories.q124.values.left"
+                      },
+                      "right": true
+                    },
+                    {
+                      "op": "eq",
+                      "left": {
+                        "ref": "stories.q124.values.right"
+                      },
+                      "right": true
+                    }
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q124.values.owner"
+                  },
+                  "right": true
+                }
+              ]
+            }
+          ]
+        },
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "twins"
+          }
+        ],
+        "once": false
+      },
+      "report_fraud": {
+        "from": [
+          "report"
+        ],
+        "ending": "fraud",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "fraud"
+          }
+        ],
+        "once": false
+      },
+      "report_unknown": {
+        "from": [
+          "report"
+        ],
+        "ending": "unknown",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "unknown"
+          }
+        ],
+        "once": false
+      },
+      "report_back": {
+        "from": [
+          "report"
+        ],
+        "to": "entry",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "entry"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "entry",
+          "companions": []
+        },
+        "depart": []
+      }
+    },
+    "endings": {
+      "twins": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q124.values.resolution"
+        },
+        "right": "twins"
+      },
+      "fraud": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q124.values.resolution"
+        },
+        "right": "fraud"
+      },
+      "unknown": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q124.values.resolution"
+        },
+        "right": "unknown"
+      }
+    },
+    "worldPlaces": {
+      "entry": {
+        "kind": "town",
+        "location": "e2_q124_entry"
+      },
+      "left": {
+        "kind": "town",
+        "location": "e2_q124_left"
+      },
+      "right": {
+        "kind": "town",
+        "location": "e2_q124_right"
+      },
+      "owner": {
+        "kind": "town",
+        "location": "e2_q124_owner"
+      },
+      "report": {
+        "kind": "town",
+        "location": "e2_q124_report"
+      }
+    },
+    "revision": 1
+  }
+}

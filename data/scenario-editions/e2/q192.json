@@ -1,0 +1,3054 @@
+{
+  "schemaVersion": 1,
+  "id": "q192",
+  "number": 192,
+  "title": "消えた依頼板",
+  "client": "組合長メナ",
+  "brief": "村の依頼板がなくなった。持ち去った人を探してください。",
+  "region": 10,
+  "type": "scene_graph",
+  "recommendedLevel": 10,
+  "requires": null,
+  "unlockHint": "住民の連絡網の空いた依頼板へ向かう。",
+  "events": [
+    {
+      "id": "q192_scene",
+      "title": "消えた依頼板：組合長メナ",
+      "points": [
+        {
+          "map": "region_10_f1",
+          "x": 4,
+          "y": 1,
+          "dungeon": "region_10"
+        }
+      ],
+      "kind": "decision",
+      "trigger": "interact",
+      "safe": true,
+      "script": "q192.visit",
+      "role": "decision",
+      "visibleWhen": {
+        "op": "and",
+        "args": [
+          {
+            "op": "or",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q192.stage"
+                },
+                "right": "active"
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q192.stage"
+                },
+                "right": "completed"
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "flags.legacyStoryRoutes.q192"
+            },
+            "right": true
+          }
+        ]
+      },
+      "dungeon": "region_10"
+    }
+  ],
+  "locations": [
+    {
+      "map": "region_10_f1",
+      "x": 4,
+      "y": 1,
+      "object": "q192_scene",
+      "role": "decision"
+    }
+  ],
+  "outcomes": {
+    "renew": {
+      "label": "依頼板の相談机",
+      "text": "メナは相談机に座り、研修と緊急連絡を始めた。板の釘穴には、小さな鉛筆立てが収まった。",
+      "gold": 165,
+      "xp": 105,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q192.values.resolution"
+        },
+        "right": "renew"
+      }
+    },
+    "restore": {
+      "label": "再開した受付",
+      "text": "受付は戻った。仕事の減った理由を怠慢とはせず、住人の予定表と重ならないよう調整を続けた。",
+      "gold": 165,
+      "xp": 105,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q192.values.resolution"
+        },
+        "right": "restore"
+      }
+    },
+    "step": {
+      "label": "見守る組合",
+      "text": "大きな受付を縮めた。助け合いで届かない仕事が出た時の連絡先だけ、机の端へ残した。",
+      "gold": 165,
+      "xp": 105,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q192.values.resolution"
+        },
+        "right": "step"
+      }
+    }
+  },
+  "model": {
+    "source": "authoring/editions/e2/field-routes/regions.mjs",
+    "sourceDraft": "https://app.notion.com/p/3d7c3c1966b381e293decc4199c9ed94",
+    "revision": "scenario-edition-e2-q192-r1",
+    "world": {
+      "truth": "かつて救った店へ行くと、今は別の店の荷物を預かっている。組合長は存在意義を失うのが怖く、難しい依頼だけを誇張して掲示し直そうとする。住民は冒険者を排除したいわけでなく、日常の判断を取り戻したいのだ。",
+      "fixedPast": "いつもの町の依頼板が撤去され、組合長は何者かの妨害を疑う。町の人々は、冒険者へ頼む前に自分たちで相談する場所へ変えていた。主人公の仕事が役立たなかったのではなく、修繕や連絡の方法が町へ残った結果だ。"
+    },
+    "agents": [
+      {
+        "id": "cast",
+        "name": "組合長メナ",
+        "beliefsAndGoals": "いつもの町の依頼板が撤去され、組合長は何者かの妨害を疑う。町の人々は、冒険者へ頼む前に自分たちで相談する場所へ変えていた。主人公の仕事が役立たなかったのではなく、修繕や連絡の方法が町へ残った結果だ。"
+      },
+      {
+        "id": "party",
+        "name": "冒険者の隊",
+        "goal": "村の依頼板がなくなった。持ち去った人を探してください。"
+      }
+    ],
+    "conflict": {
+      "design": "旧広場→店／橋／炊事場を任意順に訪問→組合会議。依頼仲介、訓練、緊急対応へ組合を改める道と、旧制度を維持する道がある。役割変更には住民と組合の合意が必要だ。主人公が会議を降りても町は話合いを続ける。"
+    },
+    "narrative": {
+      "viewpoint": "冒険者の観察と当事者の発言",
+      "units": [
+        {
+          "id": "entry_shop_done",
+          "script": "q192.field.entry_shop_done",
+          "assertion": {
+            "title": "荷を預かる店",
+            "place": "shop",
+            "cast": [
+              {
+                "entity": "shopResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q192.values.shopResidentAt"
+                  },
+                  "right": "shop"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "entry_shop_site",
+          "script": "q192.field.entry_shop_site",
+          "assertion": {
+            "title": "荷を預かる店",
+            "place": "shop",
+            "cast": [
+              {
+                "entity": "shopResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q192.values.shopResidentAt"
+                  },
+                  "right": "shop"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "entry_bridge_done",
+          "script": "q192.field.entry_bridge_done",
+          "assertion": {
+            "title": "橋の当番小屋",
+            "place": "bridge",
+            "cast": [
+              {
+                "entity": "bridgeResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q192.values.bridgeResidentAt"
+                  },
+                  "right": "bridge"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "entry_bridge_site",
+          "script": "q192.field.entry_bridge_site",
+          "assertion": {
+            "title": "橋の当番小屋",
+            "place": "bridge",
+            "cast": [
+              {
+                "entity": "bridgeResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q192.values.bridgeResidentAt"
+                  },
+                  "right": "bridge"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "entry_kitchen_done",
+          "script": "q192.field.entry_kitchen_done",
+          "assertion": {
+            "title": "共同炊事場",
+            "place": "kitchen",
+            "cast": [
+              {
+                "entity": "kitchenResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q192.values.kitchenResidentAt"
+                  },
+                  "right": "kitchen"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "entry_kitchen_site",
+          "script": "q192.field.entry_kitchen_site",
+          "assertion": {
+            "title": "共同炊事場",
+            "place": "kitchen",
+            "cast": [
+              {
+                "entity": "kitchenResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q192.values.kitchenResidentAt"
+                  },
+                  "right": "kitchen"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "entry",
+          "script": "q192.field.entry",
+          "assertion": {
+            "title": "空いた依頼板",
+            "place": "entry",
+            "cast": [
+              {
+                "entity": "entryResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q192.values.entryResidentAt"
+                  },
+                  "right": "entry"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "roles",
+          "script": "q192.field.roles",
+          "assertion": {
+            "title": "住民の寄合所",
+            "place": "roles",
+            "cast": [],
+            "requires": true
+          }
+        }
+      ]
+    },
+    "audience": {
+      "initialHypothesis": "村の依頼板がなくなった。持ち去った人を探してください。"
+    },
+    "reveal": {
+      "newInformation": "かつて救った店へ行くと、今は別の店の荷物を預かっている。組合長は存在意義を失うのが怖く、難しい依頼だけを誇張して掲示し直そうとする。住民は冒険者を排除したいわけでなく、日常の判断を取り戻したいのだ。",
+      "retroactiveTargets": [
+        "source.request",
+        "source.disclosure"
+      ],
+      "policy": "各経路で提示した本文だけを後続の選択の根拠とする"
+    },
+    "beats": [
+      {
+        "id": "entry_shop_done",
+        "script": "q192.field.entry_shop_done",
+        "assertion": {
+          "title": "荷を預かる店",
+          "place": "shop",
+          "cast": [
+            {
+              "entity": "shopResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q192.values.shopResidentAt"
+                },
+                "right": "shop"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "entry_shop_site",
+        "script": "q192.field.entry_shop_site",
+        "assertion": {
+          "title": "荷を預かる店",
+          "place": "shop",
+          "cast": [
+            {
+              "entity": "shopResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q192.values.shopResidentAt"
+                },
+                "right": "shop"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "entry_bridge_done",
+        "script": "q192.field.entry_bridge_done",
+        "assertion": {
+          "title": "橋の当番小屋",
+          "place": "bridge",
+          "cast": [
+            {
+              "entity": "bridgeResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q192.values.bridgeResidentAt"
+                },
+                "right": "bridge"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "entry_bridge_site",
+        "script": "q192.field.entry_bridge_site",
+        "assertion": {
+          "title": "橋の当番小屋",
+          "place": "bridge",
+          "cast": [
+            {
+              "entity": "bridgeResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q192.values.bridgeResidentAt"
+                },
+                "right": "bridge"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "entry_kitchen_done",
+        "script": "q192.field.entry_kitchen_done",
+        "assertion": {
+          "title": "共同炊事場",
+          "place": "kitchen",
+          "cast": [
+            {
+              "entity": "kitchenResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q192.values.kitchenResidentAt"
+                },
+                "right": "kitchen"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "entry_kitchen_site",
+        "script": "q192.field.entry_kitchen_site",
+        "assertion": {
+          "title": "共同炊事場",
+          "place": "kitchen",
+          "cast": [
+            {
+              "entity": "kitchenResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q192.values.kitchenResidentAt"
+                },
+                "right": "kitchen"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "entry",
+        "script": "q192.field.entry",
+        "assertion": {
+          "title": "空いた依頼板",
+          "place": "entry",
+          "cast": [
+            {
+              "entity": "entryResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q192.values.entryResidentAt"
+                },
+                "right": "entry"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "roles",
+        "script": "q192.field.roles",
+        "assertion": {
+          "title": "住民の寄合所",
+          "place": "roles",
+          "cast": [],
+          "requires": true
+        }
+      }
+    ],
+    "adaptation": {
+      "setting": "各地域の地下居住区・周辺集落への出張。場面内の移動は文章で表現",
+      "reward": "原稿の修理券・紹介等の報酬は、この版ではギルドの定額金・経験値へ換算。特殊な権利のUIや自動加入は提供しない",
+      "npc": "固有NPCは物語内の同行者。戦闘パーティーへ自動追加しない",
+      "limits": []
+    },
+    "stateRegistry": [
+      {
+        "path": "stories.q192.values.partyAt",
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "shop",
+          "bridge",
+          "kitchen",
+          "roles",
+          "transit"
+        ],
+        "meaning": "party の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q192.values.entryResidentAt",
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "shop",
+          "bridge",
+          "kitchen",
+          "roles",
+          "transit"
+        ],
+        "meaning": "entryResident の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q192.values.shopResidentAt",
+        "type": "enum",
+        "initial": "shop",
+        "values": [
+          "entry",
+          "shop",
+          "bridge",
+          "kitchen",
+          "roles",
+          "transit"
+        ],
+        "meaning": "shopResident の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q192.values.bridgeResidentAt",
+        "type": "enum",
+        "initial": "bridge",
+        "values": [
+          "entry",
+          "shop",
+          "bridge",
+          "kitchen",
+          "roles",
+          "transit"
+        ],
+        "meaning": "bridgeResident の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q192.values.kitchenResidentAt",
+        "type": "enum",
+        "initial": "kitchen",
+        "values": [
+          "entry",
+          "shop",
+          "bridge",
+          "kitchen",
+          "roles",
+          "transit"
+        ],
+        "meaning": "kitchenResident の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q192.values.shop",
+        "type": "boolean",
+        "initial": false,
+        "meaning": "shop",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q192.values.bridge",
+        "type": "boolean",
+        "initial": false,
+        "meaning": "bridge",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q192.values.kitchen",
+        "type": "boolean",
+        "initial": false,
+        "meaning": "kitchen",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q192.values.resolution",
+        "type": "enum",
+        "initial": "open",
+        "values": [
+          "open",
+          "renew",
+          "restore",
+          "step"
+        ],
+        "meaning": "現場で確定した結末",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      }
+    ],
+    "graph": [
+      {
+        "id": "entry_shop_done",
+        "text": "配達の帰りに薪も運ぶ。大仕事はまだ頼めないと店主は言った。",
+        "options": [
+          {
+            "id": "continue",
+            "text": "空いた依頼板へ",
+            "to": "entry",
+            "action": "entry_shop_done_continue"
+          }
+        ]
+      },
+      {
+        "id": "entry_shop_site",
+        "text": "店同士で荷を取り次いでいる。",
+        "options": [
+          {
+            "id": "perform",
+            "text": "店の助け合いを聞く",
+            "to": "entry_shop_done",
+            "action": "entry_shop_site_perform",
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "not",
+                  "arg": {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q192.values.shop"
+                    },
+                    "right": true
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "back",
+            "text": "空いた依頼板へ戻る",
+            "to": "entry",
+            "action": "entry_shop_site_back"
+          }
+        ]
+      },
+      {
+        "id": "entry_bridge_done",
+        "text": "住人が交代で板を直している。危険な補修には専門家が要る。",
+        "options": [
+          {
+            "id": "continue",
+            "text": "空いた依頼板へ",
+            "to": "entry",
+            "action": "entry_bridge_done_continue"
+          }
+        ]
+      },
+      {
+        "id": "entry_bridge_site",
+        "text": "住民が自分たちで橋の当番を決めている。",
+        "options": [
+          {
+            "id": "perform",
+            "text": "橋の当番を聞く",
+            "to": "entry_bridge_done",
+            "action": "entry_bridge_site_perform",
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "not",
+                  "arg": {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q192.values.bridge"
+                    },
+                    "right": true
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "back",
+            "text": "空いた依頼板へ戻る",
+            "to": "entry",
+            "action": "entry_bridge_site_back"
+          }
+        ]
+      },
+      {
+        "id": "entry_kitchen_done",
+        "text": "板はここで相談机になっていた。組合を嫌ったのでなく、近い人で済む仕事が増えたのだ。",
+        "options": [
+          {
+            "id": "continue",
+            "text": "空いた依頼板へ",
+            "to": "entry",
+            "action": "entry_kitchen_done_continue"
+          }
+        ]
+      },
+      {
+        "id": "entry_kitchen_site",
+        "text": "人が足りない日の交代を住民が相談する。",
+        "options": [
+          {
+            "id": "perform",
+            "text": "炊事場の分担を聞く",
+            "to": "entry_kitchen_done",
+            "action": "entry_kitchen_site_perform",
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "not",
+                  "arg": {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q192.values.kitchen"
+                    },
+                    "right": true
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "back",
+            "text": "空いた依頼板へ戻る",
+            "to": "entry",
+            "action": "entry_kitchen_site_back"
+          }
+        ]
+      },
+      {
+        "id": "entry",
+        "text": [
+          "盗難の跡はない。店、橋、炊事場に小さな手伝いの予定表がある。",
+          {
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "quests.q103.outcome"
+              },
+              "right": "joint"
+            },
+            "yes": "以前の共同炊事を覚えた人が、今回も分担を相談していた。",
+            "no": ""
+          }
+        ],
+        "options": [
+          {
+            "id": "shop",
+            "text": "荷を預かる店へ",
+            "to": "entry_shop_site",
+            "action": "entry_shop",
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "not",
+                  "arg": {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q192.values.shop"
+                    },
+                    "right": true
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "bridge",
+            "text": "橋の当番小屋へ",
+            "to": "entry_bridge_site",
+            "action": "entry_bridge",
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "not",
+                  "arg": {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q192.values.bridge"
+                    },
+                    "right": true
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "kitchen",
+            "text": "共同炊事場へ",
+            "to": "entry_kitchen_site",
+            "action": "entry_kitchen",
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "not",
+                  "arg": {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q192.values.kitchen"
+                    },
+                    "right": true
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "consult",
+            "text": "三か所の話を持ち寄り、組合の次の仕事を相談する",
+            "to": "roles",
+            "action": "entry_consult",
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q192.values.shop"
+                  },
+                  "right": true
+                },
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q192.values.bridge"
+                  },
+                  "right": true
+                },
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q192.values.kitchen"
+                  },
+                  "right": true
+                }
+              ]
+            }
+          },
+          {
+            "id": "restore",
+            "text": "従来の受付を再開する",
+            "to": "@restore",
+            "action": "entry_restore",
+            "when": true
+          },
+          {
+            "id": "step",
+            "text": "住人の助け合いを見守り、受付を縮める",
+            "to": "@step",
+            "action": "entry_step",
+            "when": true
+          }
+        ]
+      },
+      {
+        "id": "roles",
+        "text": "メナは仕事の数より、頼られなくなるのが怖かったと認めた。住人は危険な仕事の仲介と、初めて手伝う人への研修を組合に頼みたいという。",
+        "options": [
+          {
+            "id": "agree",
+            "text": "仲介・研修・緊急連絡を引き受ける合意を結ぶ",
+            "to": "@renew",
+            "action": "roles_agree",
+            "when": true
+          },
+          {
+            "id": "step",
+            "text": "合意を急がず、受付を縮める",
+            "to": "@step",
+            "action": "roles_step",
+            "when": true
+          }
+        ]
+      }
+    ],
+    "standard": {
+      "id": "game-scenario-model",
+      "version": "1.1",
+      "source": "https://app.notion.com/p/v1-1-3dac3c1966b38069ab3bf87729e453c4",
+      "adapter": "adv-story-state/1",
+      "scope": "quest-episode"
+    },
+    "edition": {
+      "id": "e2",
+      "revision": 1,
+      "inherits": "e1"
+    },
+    "entryScript": "q192.field.visit",
+    "preserveAcceptedRoute": true,
+    "currentStoryScriptPrefix": "q192.field.",
+    "interruptionRoutes": [],
+    "interruptionEntries": []
+  },
+  "scripts": {
+    "q192.scene.entry": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q192.node",
+          "value": "entry"
+        },
+        {
+          "op": "say",
+          "text": "盗難の跡はない。店、橋、炊事場に小さな手伝いの予定表がある。"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q103.outcome"
+            },
+            "right": "joint"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "以前の共同炊事を覚えた人が、今回も分担を相談していた。"
+            }
+          ],
+          "else": []
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "shop",
+              "text": "店の助け合いを聞く",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "flags.quest.q192.shop"
+                      },
+                      "right": true
+                    }
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "set",
+                  "target": "flags.quest.q192.shop",
+                  "value": true
+                },
+                {
+                  "op": "say",
+                  "text": "配達の帰りに薪も運ぶ。大仕事はまだ頼めないと店主は言った。"
+                },
+                {
+                  "op": "jump",
+                  "script": "q192.scene.entry"
+                }
+              ]
+            },
+            {
+              "id": "bridge",
+              "text": "橋の当番を聞く",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "flags.quest.q192.bridge"
+                      },
+                      "right": true
+                    }
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "set",
+                  "target": "flags.quest.q192.bridge",
+                  "value": true
+                },
+                {
+                  "op": "say",
+                  "text": "住人が交代で板を直している。危険な補修には専門家が要る。"
+                },
+                {
+                  "op": "jump",
+                  "script": "q192.scene.entry"
+                }
+              ]
+            },
+            {
+              "id": "kitchen",
+              "text": "炊事場の分担を聞く",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "flags.quest.q192.kitchen"
+                      },
+                      "right": true
+                    }
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "set",
+                  "target": "flags.quest.q192.kitchen",
+                  "value": true
+                },
+                {
+                  "op": "say",
+                  "text": "板はここで相談机になっていた。組合を嫌ったのでなく、近い人で済む仕事が増えたのだ。"
+                },
+                {
+                  "op": "jump",
+                  "script": "q192.scene.entry"
+                }
+              ]
+            },
+            {
+              "id": "consult",
+              "text": "三か所の話を持ち寄り、組合の次の仕事を相談する",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "flags.quest.q192.shop"
+                    },
+                    "right": true
+                  },
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "flags.quest.q192.bridge"
+                    },
+                    "right": true
+                  },
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "flags.quest.q192.kitchen"
+                    },
+                    "right": true
+                  }
+                ]
+              },
+              "requirement": "先に関係者との確認が必要",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q192.scene.roles"
+                }
+              ]
+            },
+            {
+              "id": "restore",
+              "text": "従来の受付を再開する",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q192.end.restore"
+                }
+              ]
+            },
+            {
+              "id": "step",
+              "text": "住人の助け合いを見守り、受付を縮める",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q192.end.step"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q192.scene.roles": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q192.node",
+          "value": "roles"
+        },
+        {
+          "op": "say",
+          "text": "メナは仕事の数より、頼られなくなるのが怖かったと認めた。住人は危険な仕事の仲介と、初めて手伝う人への研修を組合に頼みたいという。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "agree",
+              "text": "仲介・研修・緊急連絡を引き受ける合意を結ぶ",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q192.end.renew"
+                }
+              ]
+            },
+            {
+              "id": "step",
+              "text": "合意を急がず、受付を縮める",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q192.end.step"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q192.end.renew": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q192.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "メナは相談机に座り、研修と緊急連絡を始めた。板の釘穴には、小さな鉛筆立てが収まった。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q192",
+              "outcome": "renew"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q192.end.restore": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q192.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "受付は戻った。仕事の減った理由を怠慢とはせず、住人の予定表と重ならないよう調整を続けた。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q192",
+              "outcome": "restore"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q192.end.step": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q192.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "大きな受付を縮めた。助け合いで届かない仕事が出た時の連絡先だけ、机の端へ残した。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q192",
+              "outcome": "step"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q192.visit": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q192.stage"
+            },
+            "right": "completed"
+          },
+          "then": [
+            {
+              "op": "switch",
+              "value": {
+                "ref": "quests.q192.outcome"
+              },
+              "cases": [
+                {
+                  "equals": "renew",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "メナは相談机に座り、研修と緊急連絡を始めた。板の釘穴には、小さな鉛筆立てが収まった。"
+                    }
+                  ]
+                },
+                {
+                  "equals": "restore",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "受付は戻った。仕事の減った理由を怠慢とはせず、住人の予定表と重ならないよう調整を続けた。"
+                    }
+                  ]
+                },
+                {
+                  "equals": "step",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "大きな受付を縮めた。助け合いで届かない仕事が出た時の連絡先だけ、机の端へ残した。"
+                    }
+                  ]
+                }
+              ],
+              "default": []
+            }
+          ],
+          "else": [
+            {
+              "op": "switch",
+              "value": {
+                "ref": "flags.quest.q192.node"
+              },
+              "cases": [
+                {
+                  "equals": "entry",
+                  "commands": [
+                    {
+                      "op": "jump",
+                      "script": "q192.scene.entry"
+                    }
+                  ]
+                },
+                {
+                  "equals": "roles",
+                  "commands": [
+                    {
+                      "op": "jump",
+                      "script": "q192.scene.roles"
+                    }
+                  ]
+                }
+              ],
+              "default": [
+                {
+                  "op": "jump",
+                  "script": "q192.scene.entry"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q192.field.entry_shop_done": {
+      "storyQuest": "q192",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q192",
+          "scene": "entry_shop_done"
+        },
+        {
+          "op": "narrate",
+          "text": "配達の帰りに薪も運ぶ。大仕事はまだ頼めないと店主は言った。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "continue",
+              "text": "空いた依頼板へ",
+              "storyAction": {
+                "quest": "q192",
+                "action": "entry_shop_done_continue"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q192",
+                  "action": "entry_shop_done_continue"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q192.field.entry_shop_site": {
+      "storyQuest": "q192",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q192",
+          "scene": "entry_shop_site"
+        },
+        {
+          "op": "narrate",
+          "text": "店同士で荷を取り次いでいる。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "perform",
+              "text": "店の助け合いを聞く",
+              "storyAction": {
+                "quest": "q192",
+                "action": "entry_shop_site_perform"
+              },
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "stories.q192.values.shop"
+                      },
+                      "right": true
+                    }
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q192",
+                  "action": "entry_shop_site_perform"
+                },
+                {
+                  "op": "jump",
+                  "script": "q192.field.entry_shop_done"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "空いた依頼板へ戻る",
+              "storyAction": {
+                "quest": "q192",
+                "action": "entry_shop_site_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q192",
+                  "action": "entry_shop_site_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q192.field.entry_bridge_done": {
+      "storyQuest": "q192",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q192",
+          "scene": "entry_bridge_done"
+        },
+        {
+          "op": "narrate",
+          "text": "住人が交代で板を直している。危険な補修には専門家が要る。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "continue",
+              "text": "空いた依頼板へ",
+              "storyAction": {
+                "quest": "q192",
+                "action": "entry_bridge_done_continue"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q192",
+                  "action": "entry_bridge_done_continue"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q192.field.entry_bridge_site": {
+      "storyQuest": "q192",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q192",
+          "scene": "entry_bridge_site"
+        },
+        {
+          "op": "narrate",
+          "text": "住民が自分たちで橋の当番を決めている。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "perform",
+              "text": "橋の当番を聞く",
+              "storyAction": {
+                "quest": "q192",
+                "action": "entry_bridge_site_perform"
+              },
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "stories.q192.values.bridge"
+                      },
+                      "right": true
+                    }
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q192",
+                  "action": "entry_bridge_site_perform"
+                },
+                {
+                  "op": "jump",
+                  "script": "q192.field.entry_bridge_done"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "空いた依頼板へ戻る",
+              "storyAction": {
+                "quest": "q192",
+                "action": "entry_bridge_site_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q192",
+                  "action": "entry_bridge_site_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q192.field.entry_kitchen_done": {
+      "storyQuest": "q192",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q192",
+          "scene": "entry_kitchen_done"
+        },
+        {
+          "op": "narrate",
+          "text": "板はここで相談机になっていた。組合を嫌ったのでなく、近い人で済む仕事が増えたのだ。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "continue",
+              "text": "空いた依頼板へ",
+              "storyAction": {
+                "quest": "q192",
+                "action": "entry_kitchen_done_continue"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q192",
+                  "action": "entry_kitchen_done_continue"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q192.field.entry_kitchen_site": {
+      "storyQuest": "q192",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q192",
+          "scene": "entry_kitchen_site"
+        },
+        {
+          "op": "narrate",
+          "text": "人が足りない日の交代を住民が相談する。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "perform",
+              "text": "炊事場の分担を聞く",
+              "storyAction": {
+                "quest": "q192",
+                "action": "entry_kitchen_site_perform"
+              },
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "stories.q192.values.kitchen"
+                      },
+                      "right": true
+                    }
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q192",
+                  "action": "entry_kitchen_site_perform"
+                },
+                {
+                  "op": "jump",
+                  "script": "q192.field.entry_kitchen_done"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "空いた依頼板へ戻る",
+              "storyAction": {
+                "quest": "q192",
+                "action": "entry_kitchen_site_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q192",
+                  "action": "entry_kitchen_site_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q192.field.entry": {
+      "storyQuest": "q192",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q192",
+          "scene": "entry"
+        },
+        {
+          "op": "narrate",
+          "text": "盗難の跡はない。店、橋、炊事場に小さな手伝いの予定表がある。"
+        },
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q103.outcome"
+            },
+            "right": "joint"
+          },
+          "then": [
+            {
+              "op": "narrate",
+              "text": "以前の共同炊事を覚えた人が、今回も分担を相談していた。"
+            }
+          ],
+          "else": [
+            {
+              "op": "narrate",
+              "text": ""
+            }
+          ]
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "shop",
+              "text": "荷を預かる店へ",
+              "storyAction": {
+                "quest": "q192",
+                "action": "entry_shop"
+              },
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "stories.q192.values.shop"
+                      },
+                      "right": true
+                    }
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q192",
+                  "action": "entry_shop"
+                }
+              ]
+            },
+            {
+              "id": "bridge",
+              "text": "橋の当番小屋へ",
+              "storyAction": {
+                "quest": "q192",
+                "action": "entry_bridge"
+              },
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "stories.q192.values.bridge"
+                      },
+                      "right": true
+                    }
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q192",
+                  "action": "entry_bridge"
+                }
+              ]
+            },
+            {
+              "id": "kitchen",
+              "text": "共同炊事場へ",
+              "storyAction": {
+                "quest": "q192",
+                "action": "entry_kitchen"
+              },
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "stories.q192.values.kitchen"
+                      },
+                      "right": true
+                    }
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q192",
+                  "action": "entry_kitchen"
+                }
+              ]
+            },
+            {
+              "id": "consult",
+              "text": "三か所の話を持ち寄り、組合の次の仕事を相談する",
+              "storyAction": {
+                "quest": "q192",
+                "action": "entry_consult"
+              },
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q192.values.shop"
+                    },
+                    "right": true
+                  },
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q192.values.bridge"
+                    },
+                    "right": true
+                  },
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q192.values.kitchen"
+                    },
+                    "right": true
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q192",
+                  "action": "entry_consult"
+                }
+              ]
+            },
+            {
+              "id": "restore",
+              "text": "従来の受付を再開する",
+              "storyAction": {
+                "quest": "q192",
+                "action": "entry_restore"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q192",
+                  "action": "entry_restore"
+                },
+                {
+                  "op": "jump",
+                  "script": "q192.field.end.restore"
+                }
+              ]
+            },
+            {
+              "id": "step",
+              "text": "住人の助け合いを見守り、受付を縮める",
+              "storyAction": {
+                "quest": "q192",
+                "action": "entry_step"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q192",
+                  "action": "entry_step"
+                },
+                {
+                  "op": "jump",
+                  "script": "q192.field.end.step"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q192.field.roles": {
+      "storyQuest": "q192",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q192",
+          "scene": "roles"
+        },
+        {
+          "op": "narrate",
+          "text": "メナは仕事の数より、頼られなくなるのが怖かったと認めた。住人は危険な仕事の仲介と、初めて手伝う人への研修を組合に頼みたいという。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "agree",
+              "text": "仲介・研修・緊急連絡を引き受ける合意を結ぶ",
+              "storyAction": {
+                "quest": "q192",
+                "action": "roles_agree"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q192",
+                  "action": "roles_agree"
+                },
+                {
+                  "op": "jump",
+                  "script": "q192.field.end.renew"
+                }
+              ]
+            },
+            {
+              "id": "step",
+              "text": "合意を急がず、受付を縮める",
+              "storyAction": {
+                "quest": "q192",
+                "action": "roles_step"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q192",
+                  "action": "roles_step"
+                },
+                {
+                  "op": "jump",
+                  "script": "q192.field.end.step"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q192.field.end.renew": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q192.end.renew"
+        }
+      ]
+    },
+    "q192.field.end.restore": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q192.end.restore"
+        }
+      ]
+    },
+    "q192.field.end.step": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q192.end.step"
+        }
+      ]
+    },
+    "q192.field.visit": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "flags.legacyStoryRoutes.q192"
+            },
+            "right": true
+          },
+          "then": [
+            {
+              "op": "jump",
+              "script": "q192.visit"
+            }
+          ],
+          "else": [
+            {
+              "op": "if",
+              "condition": {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q192.stage"
+                },
+                "right": "completed"
+              },
+              "then": [
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "quests.q192.outcome"
+                  },
+                  "cases": [
+                    {
+                      "equals": "renew",
+                      "commands": [
+                        {
+                          "op": "narrate",
+                          "text": "メナは相談机に座り、研修と緊急連絡を始めた。板の釘穴には、小さな鉛筆立てが収まった。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "restore",
+                      "commands": [
+                        {
+                          "op": "narrate",
+                          "text": "受付は戻った。仕事の減った理由を怠慢とはせず、住人の予定表と重ならないよう調整を続けた。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "step",
+                      "commands": [
+                        {
+                          "op": "narrate",
+                          "text": "大きな受付を縮めた。助け合いで届かない仕事が出た時の連絡先だけ、机の端へ残した。"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": []
+                }
+              ],
+              "else": [
+                {
+                  "op": "story.init",
+                  "quest": "q192"
+                },
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "stories.q192.scene"
+                  },
+                  "cases": [
+                    {
+                      "equals": "entry_shop_done",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q192.field.entry_shop_done"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "entry_shop_site",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q192.field.entry_shop_site"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "entry_bridge_done",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q192.field.entry_bridge_done"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "entry_bridge_site",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q192.field.entry_bridge_site"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "entry_kitchen_done",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q192.field.entry_kitchen_done"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "entry_kitchen_site",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q192.field.entry_kitchen_site"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "entry",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q192.field.entry"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "roles",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q192.field.roles"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": [
+                    {
+                      "op": "jump",
+                      "script": "q192.field.entry"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "story": {
+    "version": 1,
+    "modelVersion": "1.1",
+    "places": {
+      "entry": "空いた依頼板",
+      "shop": "荷を預かる店",
+      "bridge": "橋の当番小屋",
+      "kitchen": "共同炊事場",
+      "roles": "住民の寄合所",
+      "transit": "移動中（現在地はワールド状態）"
+    },
+    "connections": [
+      [
+        "transit",
+        "entry"
+      ],
+      [
+        "transit",
+        "shop"
+      ],
+      [
+        "transit",
+        "bridge"
+      ],
+      [
+        "transit",
+        "kitchen"
+      ],
+      [
+        "transit",
+        "roles"
+      ]
+    ],
+    "registry": {
+      "partyAt": {
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "shop",
+          "bridge",
+          "kitchen",
+          "roles",
+          "transit"
+        ],
+        "meaning": "party の所在または保持者"
+      },
+      "entryResidentAt": {
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "shop",
+          "bridge",
+          "kitchen",
+          "roles",
+          "transit"
+        ],
+        "meaning": "entryResident の所在または保持者"
+      },
+      "shopResidentAt": {
+        "type": "enum",
+        "initial": "shop",
+        "values": [
+          "entry",
+          "shop",
+          "bridge",
+          "kitchen",
+          "roles",
+          "transit"
+        ],
+        "meaning": "shopResident の所在または保持者"
+      },
+      "bridgeResidentAt": {
+        "type": "enum",
+        "initial": "bridge",
+        "values": [
+          "entry",
+          "shop",
+          "bridge",
+          "kitchen",
+          "roles",
+          "transit"
+        ],
+        "meaning": "bridgeResident の所在または保持者"
+      },
+      "kitchenResidentAt": {
+        "type": "enum",
+        "initial": "kitchen",
+        "values": [
+          "entry",
+          "shop",
+          "bridge",
+          "kitchen",
+          "roles",
+          "transit"
+        ],
+        "meaning": "kitchenResident の所在または保持者"
+      },
+      "shop": {
+        "type": "boolean",
+        "initial": false,
+        "meaning": "shop"
+      },
+      "bridge": {
+        "type": "boolean",
+        "initial": false,
+        "meaning": "bridge"
+      },
+      "kitchen": {
+        "type": "boolean",
+        "initial": false,
+        "meaning": "kitchen"
+      },
+      "resolution": {
+        "type": "enum",
+        "initial": "open",
+        "values": [
+          "open",
+          "renew",
+          "restore",
+          "step"
+        ],
+        "meaning": "現場で確定した結末"
+      }
+    },
+    "entities": {
+      "party": {
+        "holder": "partyAt",
+        "kind": "group"
+      },
+      "entryResident": {
+        "holder": "entryResidentAt",
+        "kind": "person",
+        "character": "e2_q192_entryResident"
+      },
+      "shopResident": {
+        "holder": "shopResidentAt",
+        "kind": "person",
+        "character": "e2_q192_shopResident"
+      },
+      "bridgeResident": {
+        "holder": "bridgeResidentAt",
+        "kind": "person",
+        "character": "e2_q192_bridgeResident"
+      },
+      "kitchenResident": {
+        "holder": "kitchenResidentAt",
+        "kind": "person",
+        "character": "e2_q192_kitchenResident"
+      }
+    },
+    "propositions": {},
+    "initialKnowledge": {},
+    "invariants": [],
+    "scenes": {
+      "entry_shop_done": {
+        "title": "荷を預かる店",
+        "place": "shop",
+        "cast": [
+          {
+            "entity": "shopResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q192.values.shopResidentAt"
+              },
+              "right": "shop"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "entry_shop_site": {
+        "title": "荷を預かる店",
+        "place": "shop",
+        "cast": [
+          {
+            "entity": "shopResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q192.values.shopResidentAt"
+              },
+              "right": "shop"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "entry_bridge_done": {
+        "title": "橋の当番小屋",
+        "place": "bridge",
+        "cast": [
+          {
+            "entity": "bridgeResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q192.values.bridgeResidentAt"
+              },
+              "right": "bridge"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "entry_bridge_site": {
+        "title": "橋の当番小屋",
+        "place": "bridge",
+        "cast": [
+          {
+            "entity": "bridgeResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q192.values.bridgeResidentAt"
+              },
+              "right": "bridge"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "entry_kitchen_done": {
+        "title": "共同炊事場",
+        "place": "kitchen",
+        "cast": [
+          {
+            "entity": "kitchenResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q192.values.kitchenResidentAt"
+              },
+              "right": "kitchen"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "entry_kitchen_site": {
+        "title": "共同炊事場",
+        "place": "kitchen",
+        "cast": [
+          {
+            "entity": "kitchenResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q192.values.kitchenResidentAt"
+              },
+              "right": "kitchen"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "entry": {
+        "title": "空いた依頼板",
+        "place": "entry",
+        "cast": [
+          {
+            "entity": "entryResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q192.values.entryResidentAt"
+              },
+              "right": "entry"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "roles": {
+        "title": "住民の寄合所",
+        "place": "roles",
+        "cast": [],
+        "requires": true
+      }
+    },
+    "actions": {
+      "entry_shop_done_continue": {
+        "from": [
+          "entry_shop_done"
+        ],
+        "to": "entry",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "entry"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "entry",
+          "companions": []
+        },
+        "depart": []
+      },
+      "entry_shop_site_perform": {
+        "from": [
+          "entry_shop_site"
+        ],
+        "to": "entry_shop_done",
+        "requires": {
+          "op": "and",
+          "args": [
+            {
+              "op": "not",
+              "arg": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q192.values.shop"
+                },
+                "right": true
+              }
+            }
+          ]
+        },
+        "effects": [
+          {
+            "op": "set",
+            "key": "shop",
+            "value": true
+          }
+        ],
+        "once": false
+      },
+      "entry_shop_site_back": {
+        "from": [
+          "entry_shop_site"
+        ],
+        "to": "entry",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "entry"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "entry",
+          "companions": []
+        },
+        "depart": []
+      },
+      "entry_bridge_done_continue": {
+        "from": [
+          "entry_bridge_done"
+        ],
+        "to": "entry",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "entry"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "entry",
+          "companions": []
+        },
+        "depart": []
+      },
+      "entry_bridge_site_perform": {
+        "from": [
+          "entry_bridge_site"
+        ],
+        "to": "entry_bridge_done",
+        "requires": {
+          "op": "and",
+          "args": [
+            {
+              "op": "not",
+              "arg": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q192.values.bridge"
+                },
+                "right": true
+              }
+            }
+          ]
+        },
+        "effects": [
+          {
+            "op": "set",
+            "key": "bridge",
+            "value": true
+          }
+        ],
+        "once": false
+      },
+      "entry_bridge_site_back": {
+        "from": [
+          "entry_bridge_site"
+        ],
+        "to": "entry",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "entry"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "entry",
+          "companions": []
+        },
+        "depart": []
+      },
+      "entry_kitchen_done_continue": {
+        "from": [
+          "entry_kitchen_done"
+        ],
+        "to": "entry",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "entry"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "entry",
+          "companions": []
+        },
+        "depart": []
+      },
+      "entry_kitchen_site_perform": {
+        "from": [
+          "entry_kitchen_site"
+        ],
+        "to": "entry_kitchen_done",
+        "requires": {
+          "op": "and",
+          "args": [
+            {
+              "op": "not",
+              "arg": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q192.values.kitchen"
+                },
+                "right": true
+              }
+            }
+          ]
+        },
+        "effects": [
+          {
+            "op": "set",
+            "key": "kitchen",
+            "value": true
+          }
+        ],
+        "once": false
+      },
+      "entry_kitchen_site_back": {
+        "from": [
+          "entry_kitchen_site"
+        ],
+        "to": "entry",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "entry"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "entry",
+          "companions": []
+        },
+        "depart": []
+      },
+      "entry_shop": {
+        "from": [
+          "entry"
+        ],
+        "to": "entry_shop_site",
+        "requires": {
+          "op": "and",
+          "args": [
+            {
+              "op": "not",
+              "arg": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q192.values.shop"
+                },
+                "right": true
+              }
+            }
+          ]
+        },
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "shop"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "shop",
+          "companions": []
+        },
+        "depart": []
+      },
+      "entry_bridge": {
+        "from": [
+          "entry"
+        ],
+        "to": "entry_bridge_site",
+        "requires": {
+          "op": "and",
+          "args": [
+            {
+              "op": "not",
+              "arg": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q192.values.bridge"
+                },
+                "right": true
+              }
+            }
+          ]
+        },
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "bridge"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "bridge",
+          "companions": []
+        },
+        "depart": []
+      },
+      "entry_kitchen": {
+        "from": [
+          "entry"
+        ],
+        "to": "entry_kitchen_site",
+        "requires": {
+          "op": "and",
+          "args": [
+            {
+              "op": "not",
+              "arg": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q192.values.kitchen"
+                },
+                "right": true
+              }
+            }
+          ]
+        },
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "kitchen"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "kitchen",
+          "companions": []
+        },
+        "depart": []
+      },
+      "entry_consult": {
+        "from": [
+          "entry"
+        ],
+        "to": "roles",
+        "requires": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q192.values.shop"
+              },
+              "right": true
+            },
+            {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q192.values.bridge"
+              },
+              "right": true
+            },
+            {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q192.values.kitchen"
+              },
+              "right": true
+            }
+          ]
+        },
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "roles"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "roles",
+          "companions": []
+        },
+        "depart": []
+      },
+      "entry_restore": {
+        "from": [
+          "entry"
+        ],
+        "ending": "restore",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "restore"
+          }
+        ],
+        "once": false
+      },
+      "entry_step": {
+        "from": [
+          "entry"
+        ],
+        "ending": "step",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "step"
+          }
+        ],
+        "once": false
+      },
+      "roles_agree": {
+        "from": [
+          "roles"
+        ],
+        "ending": "renew",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "renew"
+          }
+        ],
+        "once": false
+      },
+      "roles_step": {
+        "from": [
+          "roles"
+        ],
+        "ending": "step",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "step"
+          }
+        ],
+        "once": false
+      }
+    },
+    "endings": {
+      "renew": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q192.values.resolution"
+        },
+        "right": "renew"
+      },
+      "restore": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q192.values.resolution"
+        },
+        "right": "restore"
+      },
+      "step": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q192.values.resolution"
+        },
+        "right": "step"
+      }
+    },
+    "worldPlaces": {
+      "entry": {
+        "kind": "town",
+        "location": "e2_q192_entry"
+      },
+      "shop": {
+        "kind": "town",
+        "location": "e2_q192_shop"
+      },
+      "bridge": {
+        "kind": "town",
+        "location": "e2_q192_bridge"
+      },
+      "kitchen": {
+        "kind": "town",
+        "location": "e2_q192_kitchen"
+      },
+      "roles": {
+        "kind": "town",
+        "location": "e2_q192_roles"
+      }
+    },
+    "revision": 1
+  }
+}

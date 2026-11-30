@@ -1,0 +1,3593 @@
+{
+  "schemaVersion": 1,
+  "id": "q125",
+  "number": 125,
+  "title": "弓を置く日",
+  "client": "森番ユノ",
+  "brief": "角獣の群れが畑へ来る。師オサと対応を相談してください。",
+  "region": 3,
+  "type": "authored_progression",
+  "recommendedLevel": 3,
+  "requires": null,
+  "unlockHint": "角獣の斜面の森番の小屋へ向かう。",
+  "events": [
+    {
+      "id": "q125_scene",
+      "title": "弓を置く日：森番ユノ",
+      "points": [
+        {
+          "map": "region_3_f1",
+          "x": 8,
+          "y": 1,
+          "dungeon": "region_3"
+        }
+      ],
+      "kind": "decision",
+      "trigger": "interact",
+      "safe": true,
+      "script": "q125.flow.visit",
+      "role": "decision",
+      "visibleWhen": {
+        "op": "and",
+        "args": [
+          {
+            "op": "or",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q125.stage"
+                },
+                "right": "active"
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q125.stage"
+                },
+                "right": "completed"
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "flags.legacyStoryRoutes.q125"
+            },
+            "right": true
+          }
+        ]
+      },
+      "dungeon": "region_3"
+    }
+  ],
+  "locations": [
+    {
+      "map": "region_3_f1",
+      "x": 8,
+      "y": 1,
+      "object": "q125_scene",
+      "role": "decision"
+    }
+  ],
+  "outcomes": {
+    "hunt": {
+      "label": "今季の討伐",
+      "text": "今季の被害は止まった。ユノは来季の餌場も調べると、師の弓とは別に地図を持ち帰った。",
+      "gold": 81,
+      "xp": 63,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q125.values.resolution"
+        },
+        "right": "hunt"
+      }
+    },
+    "guide": {
+      "label": "群れの通り道",
+      "text": "群れは迂回路を抜けた。オサは現場を見届け、弓を捨てるのでなく、弟子へ渡す笛の穴を削った。",
+      "gold": 81,
+      "xp": 63,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q125.values.resolution"
+        },
+        "right": "guide"
+      }
+    },
+    "guard": {
+      "label": "柵の森番",
+      "text": "今夜の柵は守った。群れの行先は未解決のまま、ユノは翌日の調査範囲を記した。",
+      "gold": 81,
+      "xp": 63,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q125.values.resolution"
+        },
+        "right": "guard"
+      }
+    }
+  },
+  "model": {
+    "source": "authoring/editions/e2/field-routes/regions.mjs",
+    "sourceDraft": "https://app.notion.com/p/3d7c3c1966b38125aeffc8f5049e6960",
+    "revision": "scenario-edition-e2-q125-r1",
+    "world": {
+      "truth": "角獣の群れは餌場を失っている。強い個体を倒す必要がある場合もあるが、群れ全体の追撃では移動が終わらない。師は知識が間違っていたのではなく、自分の弓以外の解決を弟子へ渡せずにいる。",
+      "fixedPast": "森番ユノは、縄張りを越えた角獣を追うため、引退した師オサを説得してほしいと頼む。師は殺した数を弟子の成長の証と教えてきた。今のユノは、増えた討伐数より、畑が荒れなくなった理由を知りたがっている。"
+    },
+    "agents": [
+      {
+        "id": "cast",
+        "name": "森番ユノ",
+        "beliefsAndGoals": "森番ユノは、縄張りを越えた角獣を追うため、引退した師オサを説得してほしいと頼む。師は殺した数を弟子の成長の証と教えてきた。今のユノは、増えた討伐数より、畑が荒れなくなった理由を知りたがっている。"
+      },
+      {
+        "id": "party",
+        "name": "冒険者の隊",
+        "goal": "角獣の群れが畑へ来る。師オサと対応を相談してください。"
+      }
+    ],
+    "conflict": {
+      "request": "角獣の群れが畑へ来る。師オサと対応を相談してください。",
+      "progression": "先頭を討っても群れが止まらず、戦闘後に行先を確保する仕事へ続く。"
+    },
+    "narrative": {
+      "viewpoint": "冒険者の観察と当事者の発言",
+      "units": [
+        {
+          "id": "entry_lead_site",
+          "script": "q125.field.entry_lead_site",
+          "assertion": {
+            "title": "角獣の斜面",
+            "place": "after",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q125.values.guide0At"
+                  },
+                  "right": "after"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "entry_guard_site",
+          "script": "q125.field.entry_guard_site",
+          "assertion": {
+            "title": "畑の見張り台",
+            "place": "field",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q125.values.guide0At"
+                  },
+                  "right": "field"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "entry",
+          "script": "q125.field.entry",
+          "assertion": {
+            "title": "森番の小屋",
+            "place": "entry",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q125.values.guide0At"
+                  },
+                  "right": "entry"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "entryResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q125.values.entryResidentAt"
+                  },
+                  "right": "entry"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "after_guard_site",
+          "script": "q125.field.after_guard_site",
+          "assertion": {
+            "title": "畑の見張り台",
+            "place": "field",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q125.values.guide0At"
+                  },
+                  "right": "field"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "after",
+          "script": "q125.field.after",
+          "assertion": {
+            "title": "角獣の斜面",
+            "place": "after",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q125.values.guide0At"
+                  },
+                  "right": "after"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "village_hunt_site",
+          "script": "q125.field.village_hunt_site",
+          "assertion": {
+            "title": "角獣の斜面",
+            "place": "after",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q125.values.guide0At"
+                  },
+                  "right": "after"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "village_guard_site",
+          "script": "q125.field.village_guard_site",
+          "assertion": {
+            "title": "畑の見張り台",
+            "place": "field",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q125.values.guide0At"
+                  },
+                  "right": "field"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "village",
+          "script": "q125.field.village",
+          "assertion": {
+            "title": "斜面の村",
+            "place": "village",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q125.values.guide0At"
+                  },
+                  "right": "village"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "villageResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q125.values.villageResidentAt"
+                  },
+                  "right": "village"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "crossing",
+          "script": "q125.field.crossing",
+          "assertion": {
+            "title": "群れの抜け道",
+            "place": "crossing",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q125.values.guide0At"
+                  },
+                  "right": "crossing"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        }
+      ]
+    },
+    "audience": {
+      "initialHypothesis": "角獣の群れが畑へ来る。師オサと対応を相談してください。"
+    },
+    "reveal": {
+      "newInformation": "角獣の群れは餌場を失っている。強い個体を倒す必要がある場合もあるが、群れ全体の追撃では移動が終わらない。師は知識が間違っていたのではなく、自分の弓以外の解決を弟子へ渡せずにいる。",
+      "retroactiveTargets": [],
+      "policy": "各経路で提示した本文だけを後続の選択の根拠とする",
+      "gate": null,
+      "window": "個別の場面・行為・当事者の応答に沿って開示する",
+      "earlyDiscovery": "原稿の各選択で定義。二地点の回収は要求しない",
+      "missedProof": "その場で得た情報と選んだ行為が、次の場面を決める"
+    },
+    "beats": [
+      {
+        "id": "entry_lead_site",
+        "script": "q125.field.entry_lead_site",
+        "assertion": {
+          "title": "角獣の斜面",
+          "place": "after",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q125.values.guide0At"
+                },
+                "right": "after"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "entry_guard_site",
+        "script": "q125.field.entry_guard_site",
+        "assertion": {
+          "title": "畑の見張り台",
+          "place": "field",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q125.values.guide0At"
+                },
+                "right": "field"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "entry",
+        "script": "q125.field.entry",
+        "assertion": {
+          "title": "森番の小屋",
+          "place": "entry",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q125.values.guide0At"
+                },
+                "right": "entry"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "entryResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q125.values.entryResidentAt"
+                },
+                "right": "entry"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "after_guard_site",
+        "script": "q125.field.after_guard_site",
+        "assertion": {
+          "title": "畑の見張り台",
+          "place": "field",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q125.values.guide0At"
+                },
+                "right": "field"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "after",
+        "script": "q125.field.after",
+        "assertion": {
+          "title": "角獣の斜面",
+          "place": "after",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q125.values.guide0At"
+                },
+                "right": "after"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "village_hunt_site",
+        "script": "q125.field.village_hunt_site",
+        "assertion": {
+          "title": "角獣の斜面",
+          "place": "after",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q125.values.guide0At"
+                },
+                "right": "after"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "village_guard_site",
+        "script": "q125.field.village_guard_site",
+        "assertion": {
+          "title": "畑の見張り台",
+          "place": "field",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q125.values.guide0At"
+                },
+                "right": "field"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "village",
+        "script": "q125.field.village",
+        "assertion": {
+          "title": "斜面の村",
+          "place": "village",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q125.values.guide0At"
+                },
+                "right": "village"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "villageResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q125.values.villageResidentAt"
+                },
+                "right": "village"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "crossing",
+        "script": "q125.field.crossing",
+        "assertion": {
+          "title": "群れの抜け道",
+          "place": "crossing",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q125.values.guide0At"
+                },
+                "right": "crossing"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      }
+    ],
+    "adaptation": {
+      "setting": "各地域の地下居住区・周辺集落への出張。場面内の移動は文章で表現",
+      "reward": "原稿の修理券・紹介等の報酬は、この版ではギルドの定額金・経験値へ換算。特殊な権利のUIや自動加入は提供しない",
+      "npc": "固有NPCは物語内の同行者。戦闘パーティーへ自動追加しない",
+      "limits": []
+    },
+    "stateRegistry": [
+      {
+        "path": "stories.q125.values.partyAt",
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "after",
+          "village",
+          "crossing",
+          "field",
+          "transit"
+        ],
+        "meaning": "party の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q125.values.entryResidentAt",
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "after",
+          "village",
+          "crossing",
+          "field",
+          "transit"
+        ],
+        "meaning": "entryResident の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q125.values.villageResidentAt",
+        "type": "enum",
+        "initial": "village",
+        "values": [
+          "entry",
+          "after",
+          "village",
+          "crossing",
+          "field",
+          "transit"
+        ],
+        "meaning": "villageResident の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q125.values.guide0At",
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "after",
+          "village",
+          "crossing",
+          "field",
+          "transit"
+        ],
+        "meaning": "guide0 の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q125.values.resolution",
+        "type": "enum",
+        "initial": "open",
+        "values": [
+          "open",
+          "hunt",
+          "guide",
+          "guard"
+        ],
+        "meaning": "現場で確定した結末",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      }
+    ],
+    "graph": [
+      {
+        "id": "entry_lead_site",
+        "text": "先頭の後ろにも群れが続く。",
+        "options": [
+          {
+            "id": "perform",
+            "text": "暴れる先頭を退ける",
+            "to": "after",
+            "action": "entry_lead_site_perform",
+            "combat": true,
+            "when": true
+          },
+          {
+            "id": "back",
+            "text": "森番の小屋へ戻る",
+            "to": "entry",
+            "action": "entry_lead_site_back"
+          }
+        ]
+      },
+      {
+        "id": "entry_guard_site",
+        "text": "今夜守る範囲が見渡せる。",
+        "options": [
+          {
+            "id": "perform",
+            "text": "今夜は畑の柵だけ守る",
+            "to": "@guard",
+            "action": "entry_guard_site_perform",
+            "when": true
+          },
+          {
+            "id": "back",
+            "text": "森番の小屋へ戻る",
+            "to": "entry",
+            "action": "entry_guard_site_back"
+          }
+        ]
+      },
+      {
+        "id": "entry",
+        "text": "オサは倒した数を尋ねる。ユノは伐られた斜面を指し、群れがどこへ行けるかを問う。",
+        "options": [
+          {
+            "id": "slope",
+            "text": "ユノと斜面をたどる",
+            "to": "village",
+            "action": "entry_slope",
+            "when": true
+          },
+          {
+            "id": "lead",
+            "text": "角獣の斜面へ",
+            "to": "entry_lead_site",
+            "action": "entry_lead",
+            "when": true
+          },
+          {
+            "id": "guard",
+            "text": "畑の見張り台へ",
+            "to": "entry_guard_site",
+            "action": "entry_guard",
+            "when": true
+          }
+        ]
+      },
+      {
+        "id": "after_guard_site",
+        "text": "今夜守る範囲が見渡せる。",
+        "options": [
+          {
+            "id": "perform",
+            "text": "追撃せず、柵へ戻る",
+            "to": "@guard",
+            "action": "after_guard_site_perform",
+            "when": true
+          },
+          {
+            "id": "back",
+            "text": "角獣の斜面へ戻る",
+            "to": "after",
+            "action": "after_guard_site_back"
+          }
+        ]
+      },
+      {
+        "id": "after",
+        "text": "先頭は倒れたが、群れは後ろから来る。戦績に一頭増えても、空腹の群れの行先はできていない。",
+        "options": [
+          {
+            "id": "follow",
+            "text": "残った群れの前を歩き、斜面へ向かう",
+            "to": "village",
+            "action": "after_follow",
+            "when": true
+          },
+          {
+            "id": "hunt",
+            "text": "オサの今季の討伐作戦を支援する",
+            "to": "@hunt",
+            "action": "after_hunt",
+            "combat": true,
+            "when": true
+          },
+          {
+            "id": "guard",
+            "text": "畑の見張り台へ",
+            "to": "after_guard_site",
+            "action": "after_guard",
+            "when": true
+          }
+        ]
+      },
+      {
+        "id": "village_hunt_site",
+        "text": "先頭の後ろにも群れが続く。",
+        "options": [
+          {
+            "id": "perform",
+            "text": "迂回を断り、討伐作戦を支援する",
+            "to": "@hunt",
+            "action": "village_hunt_site_perform",
+            "combat": true,
+            "when": true
+          },
+          {
+            "id": "back",
+            "text": "斜面の村へ戻る",
+            "to": "village",
+            "action": "village_hunt_site_back"
+          }
+        ]
+      },
+      {
+        "id": "village_guard_site",
+        "text": "今夜守る範囲が見渡せる。",
+        "options": [
+          {
+            "id": "perform",
+            "text": "通過路を決めず、柵を守る",
+            "to": "@guard",
+            "action": "village_guard_site_perform",
+            "when": true
+          },
+          {
+            "id": "back",
+            "text": "斜面の村へ戻る",
+            "to": "village",
+            "action": "village_guard_site_back"
+          }
+        ]
+      },
+      {
+        "id": "village",
+        "text": "斜面の餌場は伐採されていた。村は作物から離れた柵なら開けられると話す。",
+        "options": [
+          {
+            "id": "passage",
+            "text": "村と一緒に通過路を空ける",
+            "to": "crossing",
+            "action": "village_passage",
+            "when": true
+          },
+          {
+            "id": "hunt",
+            "text": "角獣の斜面へ",
+            "to": "village_hunt_site",
+            "action": "village_hunt",
+            "when": true
+          },
+          {
+            "id": "guard",
+            "text": "畑の見張り台へ",
+            "to": "village_guard_site",
+            "action": "village_guard",
+            "when": true
+          }
+        ]
+      },
+      {
+        "id": "crossing",
+        "text": "作物のそばに番を残し、迂回路を開いた。ユノが笛を吹き、オサは弓を下げて待っている。",
+        "options": [
+          {
+            "id": "guide",
+            "text": "群れを餌のある側へ誘導し、最後の一頭まで通す",
+            "to": "@guide",
+            "action": "crossing_guide",
+            "when": true
+          },
+          {
+            "id": "stop",
+            "text": "誘導を中止し、今夜の柵番に戻る",
+            "to": "@guard",
+            "action": "crossing_stop",
+            "when": true
+          }
+        ]
+      }
+    ],
+    "progression": "先頭を討っても群れが止まらず、戦闘後に行先を確保する仕事へ続く。",
+    "flowVersion": 2,
+    "entryScript": "q125.field.visit",
+    "choiceContract": {
+      "progression": "先頭を討っても群れが止まらず、戦闘後に行先を確保する仕事へ続く。",
+      "resources": "明記した資材・金のみ消費。戦闘付き作業は勝利まで消費しない",
+      "residue": "完了後の結末・各場面で得た合意と行為を保持"
+    },
+    "standard": {
+      "id": "game-scenario-model",
+      "version": "1.1",
+      "source": "https://app.notion.com/p/v1-1-3dac3c1966b38069ab3bf87729e453c4",
+      "adapter": "adv-story-state/1",
+      "scope": "quest-episode"
+    },
+    "edition": {
+      "id": "e2",
+      "revision": 1,
+      "inherits": "e1"
+    },
+    "preserveAcceptedRoute": true,
+    "currentStoryScriptPrefix": "q125.field.",
+    "interruptionRoutes": [],
+    "interruptionEntries": []
+  },
+  "scripts": {
+    "q125.scene.entry": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q125.node",
+          "value": "entry"
+        },
+        {
+          "op": "say",
+          "text": "オサは倒した数を尋ねる。ユノは、群れがどこへ行けるかを知りたいと言った。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "forage",
+              "text": "失われた餌場を確かめる",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "flags.quest.q125.forage"
+                      },
+                      "right": true
+                    }
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "set",
+                  "target": "flags.quest.q125.forage",
+                  "value": true
+                },
+                {
+                  "op": "say",
+                  "text": "伐採された斜面で餌がなくなっていた。群れは畑へ移ろうとしている。"
+                },
+                {
+                  "op": "jump",
+                  "script": "q125.scene.entry"
+                }
+              ]
+            },
+            {
+              "id": "passage",
+              "text": "村と迂回路を空ける段取りを決める",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "and",
+                    "args": [
+                      {
+                        "op": "eq",
+                        "left": {
+                          "ref": "flags.quest.q125.forage"
+                        },
+                        "right": true
+                      },
+                      {
+                        "op": "not",
+                        "arg": {
+                          "op": "eq",
+                          "left": {
+                            "ref": "flags.quest.q125.passage"
+                          },
+                          "right": true
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "set",
+                  "target": "flags.quest.q125.passage",
+                  "value": true
+                },
+                {
+                  "op": "say",
+                  "text": "村は柵の一部を開くと承諾した。作物の近くには番を残す。"
+                },
+                {
+                  "op": "jump",
+                  "script": "q125.scene.entry"
+                }
+              ]
+            },
+            {
+              "id": "lead",
+              "text": "暴れる先頭だけを退ける",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "flags.quest.q125.lead"
+                      },
+                      "right": true
+                    }
+                  }
+                ]
+              },
+              "requirement": "戦闘。勝利時に行為を確定",
+              "commands": [
+                {
+                  "op": "battle.start",
+                  "encounter": "story_125",
+                  "on_win": [
+                    {
+                      "op": "set",
+                      "target": "flags.quest.q125.lead",
+                      "value": true
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q125.scene.entry"
+                    }
+                  ],
+                  "on_escape": [
+                    {
+                      "op": "say",
+                      "text": "退路へ戻った。作戦は確定していない。"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q125.scene.entry"
+                    }
+                  ],
+                  "on_lose": [
+                    {
+                      "op": "say",
+                      "text": "地上の救助班が隊を回収した。依頼の場を訪ねれば相談を再開できる。"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "hunt",
+              "text": "群れを討つ作戦に協力する",
+              "requirement": "戦闘。勝利時に行為を確定",
+              "commands": [
+                {
+                  "op": "battle.start",
+                  "encounter": "story_125",
+                  "on_win": [
+                    {
+                      "op": "jump",
+                      "script": "q125.end.hunt"
+                    }
+                  ],
+                  "on_escape": [
+                    {
+                      "op": "say",
+                      "text": "退路へ戻った。作戦は確定していない。"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q125.scene.entry"
+                    }
+                  ],
+                  "on_lose": [
+                    {
+                      "op": "say",
+                      "text": "地上の救助班が隊を回収した。依頼の場を訪ねれば相談を再開できる。"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "guide",
+              "text": "餌場と通過路を使って群れを誘導する",
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "flags.quest.q125.forage"
+                    },
+                    "right": true
+                  },
+                  {
+                    "op": "eq",
+                    "left": {
+                      "ref": "flags.quest.q125.passage"
+                    },
+                    "right": true
+                  }
+                ]
+              },
+              "requirement": "先に関係者との確認が必要",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q125.end.guide"
+                }
+              ]
+            },
+            {
+              "id": "guard",
+              "text": "調査を打ち切り、今夜は畑の柵を守る",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q125.end.guard"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q125.end.hunt": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q125.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "今季の被害は止まった。ユノは来季の餌場も調べると、師の弓とは別に地図を持ち帰った。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q125",
+              "outcome": "hunt"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q125.end.guide": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q125.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "群れは迂回路を抜けた。オサは現場を見届け、弓を捨てるのでなく、弟子へ渡す笛の穴を削った。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q125",
+              "outcome": "guide"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q125.end.guard": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q125.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "今夜の柵は守った。群れの行先は未解決のまま、ユノは翌日の調査範囲を記した。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q125",
+              "outcome": "guard"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q125.visit": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q125.stage"
+            },
+            "right": "completed"
+          },
+          "then": [
+            {
+              "op": "switch",
+              "value": {
+                "ref": "quests.q125.outcome"
+              },
+              "cases": [
+                {
+                  "equals": "hunt",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "今季の被害は止まった。ユノは来季の餌場も調べると、師の弓とは別に地図を持ち帰った。"
+                    }
+                  ]
+                },
+                {
+                  "equals": "guide",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "群れは迂回路を抜けた。オサは現場を見届け、弓を捨てるのでなく、弟子へ渡す笛の穴を削った。"
+                    }
+                  ]
+                },
+                {
+                  "equals": "guard",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "今夜の柵は守った。群れの行先は未解決のまま、ユノは翌日の調査範囲を記した。"
+                    }
+                  ]
+                }
+              ],
+              "default": []
+            }
+          ],
+          "else": [
+            {
+              "op": "switch",
+              "value": {
+                "ref": "flags.quest.q125.node"
+              },
+              "cases": [
+                {
+                  "equals": "entry",
+                  "commands": [
+                    {
+                      "op": "jump",
+                      "script": "q125.scene.entry"
+                    }
+                  ]
+                }
+              ],
+              "default": [
+                {
+                  "op": "jump",
+                  "script": "q125.scene.entry"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q125.flow.entry": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.flow.q125.node",
+          "value": "entry"
+        },
+        {
+          "op": "say",
+          "text": "オサは倒した数を尋ねる。ユノは伐られた斜面を指し、群れがどこへ行けるかを問う。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "slope",
+              "text": "ユノと斜面をたどる",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q125.flow.village"
+                }
+              ]
+            },
+            {
+              "id": "lead",
+              "text": "暴れる先頭を退ける",
+              "requirement": "戦闘（支払い・作業確定は勝利時）",
+              "commands": [
+                {
+                  "op": "battle.start",
+                  "encounter": "story_125",
+                  "on_win": [
+                    {
+                      "op": "jump",
+                      "script": "q125.flow.after"
+                    }
+                  ],
+                  "on_escape": [
+                    {
+                      "op": "say",
+                      "text": "退路へ戻った。勝利を前提とした作業や支払いはまだ行っていない。"
+                    }
+                  ],
+                  "on_lose": [
+                    {
+                      "op": "say",
+                      "text": "救助班に運び出された。現場へ戻れば、直前の作業から再開できる。"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "guard",
+              "text": "今夜は畑の柵だけ守る",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q125.flow.end.guard"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q125.flow.after": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.flow.q125.node",
+          "value": "after"
+        },
+        {
+          "op": "say",
+          "text": "先頭は倒れたが、群れは後ろから来る。戦績に一頭増えても、空腹の群れの行先はできていない。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "follow",
+              "text": "残った群れの前を歩き、斜面へ向かう",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q125.flow.village"
+                }
+              ]
+            },
+            {
+              "id": "hunt",
+              "text": "オサの今季の討伐作戦を支援する",
+              "requirement": "戦闘（支払い・作業確定は勝利時）",
+              "commands": [
+                {
+                  "op": "battle.start",
+                  "encounter": "story_125",
+                  "on_win": [
+                    {
+                      "op": "jump",
+                      "script": "q125.flow.end.hunt"
+                    }
+                  ],
+                  "on_escape": [
+                    {
+                      "op": "say",
+                      "text": "退路へ戻った。勝利を前提とした作業や支払いはまだ行っていない。"
+                    }
+                  ],
+                  "on_lose": [
+                    {
+                      "op": "say",
+                      "text": "救助班に運び出された。現場へ戻れば、直前の作業から再開できる。"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "guard",
+              "text": "追撃せず、柵へ戻る",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q125.flow.end.guard"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q125.flow.village": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.flow.q125.node",
+          "value": "village"
+        },
+        {
+          "op": "say",
+          "text": "斜面の餌場は伐採されていた。村は作物から離れた柵なら開けられると話す。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "passage",
+              "text": "村と一緒に通過路を空ける",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q125.flow.crossing"
+                }
+              ]
+            },
+            {
+              "id": "hunt",
+              "text": "迂回を断り、討伐作戦を支援する",
+              "requirement": "戦闘（支払い・作業確定は勝利時）",
+              "commands": [
+                {
+                  "op": "battle.start",
+                  "encounter": "story_125",
+                  "on_win": [
+                    {
+                      "op": "jump",
+                      "script": "q125.flow.end.hunt"
+                    }
+                  ],
+                  "on_escape": [
+                    {
+                      "op": "say",
+                      "text": "退路へ戻った。勝利を前提とした作業や支払いはまだ行っていない。"
+                    }
+                  ],
+                  "on_lose": [
+                    {
+                      "op": "say",
+                      "text": "救助班に運び出された。現場へ戻れば、直前の作業から再開できる。"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "guard",
+              "text": "通過路を決めず、柵を守る",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q125.flow.end.guard"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q125.flow.crossing": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.flow.q125.node",
+          "value": "crossing"
+        },
+        {
+          "op": "say",
+          "text": "作物のそばに番を残し、迂回路を開いた。ユノが笛を吹き、オサは弓を下げて待っている。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "guide",
+              "text": "群れを餌のある側へ誘導し、最後の一頭まで通す",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q125.flow.end.guide"
+                }
+              ]
+            },
+            {
+              "id": "stop",
+              "text": "誘導を中止し、今夜の柵番に戻る",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q125.flow.end.guard"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q125.flow.end.hunt": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q125.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "今季の被害は止まった。ユノは来季の餌場も調べると、師の弓とは別に地図を持ち帰った。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q125",
+              "outcome": "hunt"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q125.flow.end.guide": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q125.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "群れは迂回路を抜けた。オサは現場を見届け、弓を捨てるのでなく、弟子へ渡す笛の穴を削った。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q125",
+              "outcome": "guide"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q125.flow.end.guard": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q125.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "今夜の柵は守った。群れの行先は未解決のまま、ユノは翌日の調査範囲を記した。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q125",
+              "outcome": "guard"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q125.flow.visit": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q125.stage"
+            },
+            "right": "completed"
+          },
+          "then": [
+            {
+              "op": "switch",
+              "value": {
+                "ref": "quests.q125.outcome"
+              },
+              "cases": [
+                {
+                  "equals": "hunt",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "今季の被害は止まった。ユノは来季の餌場も調べると、師の弓とは別に地図を持ち帰った。"
+                    }
+                  ]
+                },
+                {
+                  "equals": "guide",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "群れは迂回路を抜けた。オサは現場を見届け、弓を捨てるのでなく、弟子へ渡す笛の穴を削った。"
+                    }
+                  ]
+                },
+                {
+                  "equals": "guard",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "今夜の柵は守った。群れの行先は未解決のまま、ユノは翌日の調査範囲を記した。"
+                    }
+                  ]
+                }
+              ],
+              "default": []
+            }
+          ],
+          "else": [
+            {
+              "op": "if",
+              "condition": {
+                "op": "eq",
+                "left": {
+                  "ref": "flags.legacyQuestRoutes.q125"
+                },
+                "right": true
+              },
+              "then": [
+                {
+                  "op": "jump",
+                  "script": "q125.visit"
+                }
+              ],
+              "else": [
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "flags.flow.q125.node"
+                  },
+                  "cases": [
+                    {
+                      "equals": "entry",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q125.flow.entry"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "after",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q125.flow.after"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "village",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q125.flow.village"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "crossing",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q125.flow.crossing"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": [
+                    {
+                      "op": "jump",
+                      "script": "q125.flow.entry"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q125.field.entry_lead_site": {
+      "storyQuest": "q125",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q125",
+          "scene": "entry_lead_site"
+        },
+        {
+          "op": "narrate",
+          "text": "先頭の後ろにも群れが続く。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "perform",
+              "text": "暴れる先頭を退ける",
+              "storyAction": {
+                "quest": "q125",
+                "action": "entry_lead_site_perform"
+              },
+              "condition": true,
+              "requirement": "戦闘に勝つと次の場面へ進む。",
+              "commands": [
+                {
+                  "op": "battle.start",
+                  "encounter": "story_125",
+                  "on_win": [
+                    {
+                      "op": "story.action",
+                      "quest": "q125",
+                      "action": "entry_lead_site_perform"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q125.field.after"
+                    }
+                  ],
+                  "on_escape": [
+                    {
+                      "op": "narrate",
+                      "text": "退路へ戻った。戦闘後に予定していた作業は、まだ成立していない。"
+                    }
+                  ],
+                  "on_lose": []
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "森番の小屋へ戻る",
+              "storyAction": {
+                "quest": "q125",
+                "action": "entry_lead_site_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q125",
+                  "action": "entry_lead_site_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q125.field.entry_guard_site": {
+      "storyQuest": "q125",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q125",
+          "scene": "entry_guard_site"
+        },
+        {
+          "op": "narrate",
+          "text": "今夜守る範囲が見渡せる。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "perform",
+              "text": "今夜は畑の柵だけ守る",
+              "storyAction": {
+                "quest": "q125",
+                "action": "entry_guard_site_perform"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q125",
+                  "action": "entry_guard_site_perform"
+                },
+                {
+                  "op": "jump",
+                  "script": "q125.field.end.guard"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "森番の小屋へ戻る",
+              "storyAction": {
+                "quest": "q125",
+                "action": "entry_guard_site_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q125",
+                  "action": "entry_guard_site_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q125.field.entry": {
+      "storyQuest": "q125",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q125",
+          "scene": "entry"
+        },
+        {
+          "op": "narrate",
+          "text": "オサは倒した数を尋ねる。ユノは伐られた斜面を指し、群れがどこへ行けるかを問う。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "slope",
+              "text": "ユノと斜面をたどる",
+              "storyAction": {
+                "quest": "q125",
+                "action": "entry_slope"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q125",
+                  "action": "entry_slope"
+                }
+              ]
+            },
+            {
+              "id": "lead",
+              "text": "角獣の斜面へ",
+              "storyAction": {
+                "quest": "q125",
+                "action": "entry_lead"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q125",
+                  "action": "entry_lead"
+                }
+              ]
+            },
+            {
+              "id": "guard",
+              "text": "畑の見張り台へ",
+              "storyAction": {
+                "quest": "q125",
+                "action": "entry_guard"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q125",
+                  "action": "entry_guard"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q125.field.after_guard_site": {
+      "storyQuest": "q125",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q125",
+          "scene": "after_guard_site"
+        },
+        {
+          "op": "narrate",
+          "text": "今夜守る範囲が見渡せる。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "perform",
+              "text": "追撃せず、柵へ戻る",
+              "storyAction": {
+                "quest": "q125",
+                "action": "after_guard_site_perform"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q125",
+                  "action": "after_guard_site_perform"
+                },
+                {
+                  "op": "jump",
+                  "script": "q125.field.end.guard"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "角獣の斜面へ戻る",
+              "storyAction": {
+                "quest": "q125",
+                "action": "after_guard_site_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q125",
+                  "action": "after_guard_site_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q125.field.after": {
+      "storyQuest": "q125",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q125",
+          "scene": "after"
+        },
+        {
+          "op": "narrate",
+          "text": "先頭は倒れたが、群れは後ろから来る。戦績に一頭増えても、空腹の群れの行先はできていない。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "follow",
+              "text": "残った群れの前を歩き、斜面へ向かう",
+              "storyAction": {
+                "quest": "q125",
+                "action": "after_follow"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q125",
+                  "action": "after_follow"
+                }
+              ]
+            },
+            {
+              "id": "hunt",
+              "text": "オサの今季の討伐作戦を支援する",
+              "storyAction": {
+                "quest": "q125",
+                "action": "after_hunt"
+              },
+              "condition": true,
+              "requirement": "戦闘に勝つと次の場面へ進む。",
+              "commands": [
+                {
+                  "op": "battle.start",
+                  "encounter": "story_125",
+                  "on_win": [
+                    {
+                      "op": "story.action",
+                      "quest": "q125",
+                      "action": "after_hunt"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q125.field.end.hunt"
+                    }
+                  ],
+                  "on_escape": [
+                    {
+                      "op": "narrate",
+                      "text": "退路へ戻った。戦闘後に予定していた作業は、まだ成立していない。"
+                    }
+                  ],
+                  "on_lose": []
+                }
+              ]
+            },
+            {
+              "id": "guard",
+              "text": "畑の見張り台へ",
+              "storyAction": {
+                "quest": "q125",
+                "action": "after_guard"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q125",
+                  "action": "after_guard"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q125.field.village_hunt_site": {
+      "storyQuest": "q125",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q125",
+          "scene": "village_hunt_site"
+        },
+        {
+          "op": "narrate",
+          "text": "先頭の後ろにも群れが続く。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "perform",
+              "text": "迂回を断り、討伐作戦を支援する",
+              "storyAction": {
+                "quest": "q125",
+                "action": "village_hunt_site_perform"
+              },
+              "condition": true,
+              "requirement": "戦闘に勝つと次の場面へ進む。",
+              "commands": [
+                {
+                  "op": "battle.start",
+                  "encounter": "story_125",
+                  "on_win": [
+                    {
+                      "op": "story.action",
+                      "quest": "q125",
+                      "action": "village_hunt_site_perform"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q125.field.end.hunt"
+                    }
+                  ],
+                  "on_escape": [
+                    {
+                      "op": "narrate",
+                      "text": "退路へ戻った。戦闘後に予定していた作業は、まだ成立していない。"
+                    }
+                  ],
+                  "on_lose": []
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "斜面の村へ戻る",
+              "storyAction": {
+                "quest": "q125",
+                "action": "village_hunt_site_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q125",
+                  "action": "village_hunt_site_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q125.field.village_guard_site": {
+      "storyQuest": "q125",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q125",
+          "scene": "village_guard_site"
+        },
+        {
+          "op": "narrate",
+          "text": "今夜守る範囲が見渡せる。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "perform",
+              "text": "通過路を決めず、柵を守る",
+              "storyAction": {
+                "quest": "q125",
+                "action": "village_guard_site_perform"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q125",
+                  "action": "village_guard_site_perform"
+                },
+                {
+                  "op": "jump",
+                  "script": "q125.field.end.guard"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "斜面の村へ戻る",
+              "storyAction": {
+                "quest": "q125",
+                "action": "village_guard_site_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q125",
+                  "action": "village_guard_site_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q125.field.village": {
+      "storyQuest": "q125",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q125",
+          "scene": "village"
+        },
+        {
+          "op": "narrate",
+          "text": "斜面の餌場は伐採されていた。村は作物から離れた柵なら開けられると話す。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "passage",
+              "text": "村と一緒に通過路を空ける",
+              "storyAction": {
+                "quest": "q125",
+                "action": "village_passage"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q125",
+                  "action": "village_passage"
+                }
+              ]
+            },
+            {
+              "id": "hunt",
+              "text": "角獣の斜面へ",
+              "storyAction": {
+                "quest": "q125",
+                "action": "village_hunt"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q125",
+                  "action": "village_hunt"
+                }
+              ]
+            },
+            {
+              "id": "guard",
+              "text": "畑の見張り台へ",
+              "storyAction": {
+                "quest": "q125",
+                "action": "village_guard"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q125",
+                  "action": "village_guard"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q125.field.crossing": {
+      "storyQuest": "q125",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q125",
+          "scene": "crossing"
+        },
+        {
+          "op": "narrate",
+          "text": "作物のそばに番を残し、迂回路を開いた。ユノが笛を吹き、オサは弓を下げて待っている。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "guide",
+              "text": "群れを餌のある側へ誘導し、最後の一頭まで通す",
+              "storyAction": {
+                "quest": "q125",
+                "action": "crossing_guide"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q125",
+                  "action": "crossing_guide"
+                },
+                {
+                  "op": "jump",
+                  "script": "q125.field.end.guide"
+                }
+              ]
+            },
+            {
+              "id": "stop",
+              "text": "誘導を中止し、今夜の柵番に戻る",
+              "storyAction": {
+                "quest": "q125",
+                "action": "crossing_stop"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q125",
+                  "action": "crossing_stop"
+                },
+                {
+                  "op": "jump",
+                  "script": "q125.field.end.guard"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q125.field.end.hunt": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q125.flow.end.hunt"
+        }
+      ]
+    },
+    "q125.field.end.guide": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q125.flow.end.guide"
+        }
+      ]
+    },
+    "q125.field.end.guard": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q125.flow.end.guard"
+        }
+      ]
+    },
+    "q125.field.visit": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "flags.legacyStoryRoutes.q125"
+            },
+            "right": true
+          },
+          "then": [
+            {
+              "op": "jump",
+              "script": "q125.flow.visit"
+            }
+          ],
+          "else": [
+            {
+              "op": "if",
+              "condition": {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q125.stage"
+                },
+                "right": "completed"
+              },
+              "then": [
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "quests.q125.outcome"
+                  },
+                  "cases": [
+                    {
+                      "equals": "hunt",
+                      "commands": [
+                        {
+                          "op": "narrate",
+                          "text": "今季の被害は止まった。ユノは来季の餌場も調べると、師の弓とは別に地図を持ち帰った。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "guide",
+                      "commands": [
+                        {
+                          "op": "narrate",
+                          "text": "群れは迂回路を抜けた。オサは現場を見届け、弓を捨てるのでなく、弟子へ渡す笛の穴を削った。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "guard",
+                      "commands": [
+                        {
+                          "op": "narrate",
+                          "text": "今夜の柵は守った。群れの行先は未解決のまま、ユノは翌日の調査範囲を記した。"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": []
+                }
+              ],
+              "else": [
+                {
+                  "op": "story.init",
+                  "quest": "q125"
+                },
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "stories.q125.scene"
+                  },
+                  "cases": [
+                    {
+                      "equals": "entry_lead_site",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q125.field.entry_lead_site"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "entry_guard_site",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q125.field.entry_guard_site"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "entry",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q125.field.entry"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "after_guard_site",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q125.field.after_guard_site"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "after",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q125.field.after"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "village_hunt_site",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q125.field.village_hunt_site"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "village_guard_site",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q125.field.village_guard_site"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "village",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q125.field.village"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "crossing",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q125.field.crossing"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": [
+                    {
+                      "op": "jump",
+                      "script": "q125.field.entry"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "story": {
+    "version": 1,
+    "modelVersion": "1.1",
+    "places": {
+      "entry": "森番の小屋",
+      "after": "角獣の斜面",
+      "village": "斜面の村",
+      "crossing": "群れの抜け道",
+      "field": "畑の見張り台",
+      "transit": "移動中（現在地はワールド状態）"
+    },
+    "connections": [
+      [
+        "transit",
+        "entry"
+      ],
+      [
+        "transit",
+        "after"
+      ],
+      [
+        "transit",
+        "village"
+      ],
+      [
+        "transit",
+        "crossing"
+      ],
+      [
+        "transit",
+        "field"
+      ]
+    ],
+    "registry": {
+      "partyAt": {
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "after",
+          "village",
+          "crossing",
+          "field",
+          "transit"
+        ],
+        "meaning": "party の所在または保持者"
+      },
+      "entryResidentAt": {
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "after",
+          "village",
+          "crossing",
+          "field",
+          "transit"
+        ],
+        "meaning": "entryResident の所在または保持者"
+      },
+      "villageResidentAt": {
+        "type": "enum",
+        "initial": "village",
+        "values": [
+          "entry",
+          "after",
+          "village",
+          "crossing",
+          "field",
+          "transit"
+        ],
+        "meaning": "villageResident の所在または保持者"
+      },
+      "guide0At": {
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "after",
+          "village",
+          "crossing",
+          "field",
+          "transit"
+        ],
+        "meaning": "guide0 の所在または保持者"
+      },
+      "resolution": {
+        "type": "enum",
+        "initial": "open",
+        "values": [
+          "open",
+          "hunt",
+          "guide",
+          "guard"
+        ],
+        "meaning": "現場で確定した結末"
+      }
+    },
+    "entities": {
+      "party": {
+        "holder": "partyAt",
+        "kind": "group"
+      },
+      "entryResident": {
+        "holder": "entryResidentAt",
+        "kind": "person",
+        "character": "e2_q125_entryResident"
+      },
+      "villageResident": {
+        "holder": "villageResidentAt",
+        "kind": "person",
+        "character": "e2_q125_villageResident"
+      },
+      "guide0": {
+        "holder": "guide0At",
+        "kind": "person",
+        "character": "e2_q125_guide0"
+      }
+    },
+    "propositions": {},
+    "initialKnowledge": {},
+    "invariants": [],
+    "scenes": {
+      "entry_lead_site": {
+        "title": "角獣の斜面",
+        "place": "after",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q125.values.guide0At"
+              },
+              "right": "after"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "entry_guard_site": {
+        "title": "畑の見張り台",
+        "place": "field",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q125.values.guide0At"
+              },
+              "right": "field"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "entry": {
+        "title": "森番の小屋",
+        "place": "entry",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q125.values.guide0At"
+              },
+              "right": "entry"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "entryResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q125.values.entryResidentAt"
+              },
+              "right": "entry"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      },
+      "after_guard_site": {
+        "title": "畑の見張り台",
+        "place": "field",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q125.values.guide0At"
+              },
+              "right": "field"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "after": {
+        "title": "角獣の斜面",
+        "place": "after",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q125.values.guide0At"
+              },
+              "right": "after"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "village_hunt_site": {
+        "title": "角獣の斜面",
+        "place": "after",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q125.values.guide0At"
+              },
+              "right": "after"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "village_guard_site": {
+        "title": "畑の見張り台",
+        "place": "field",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q125.values.guide0At"
+              },
+              "right": "field"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "village": {
+        "title": "斜面の村",
+        "place": "village",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q125.values.guide0At"
+              },
+              "right": "village"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "villageResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q125.values.villageResidentAt"
+              },
+              "right": "village"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      },
+      "crossing": {
+        "title": "群れの抜け道",
+        "place": "crossing",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q125.values.guide0At"
+              },
+              "right": "crossing"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      }
+    },
+    "actions": {
+      "entry_lead_site_perform": {
+        "from": [
+          "entry_lead_site"
+        ],
+        "to": "after",
+        "requires": true,
+        "effects": [],
+        "once": false
+      },
+      "entry_lead_site_back": {
+        "from": [
+          "entry_lead_site"
+        ],
+        "to": "entry",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "entry"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "entry",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "entry_guard_site_perform": {
+        "from": [
+          "entry_guard_site"
+        ],
+        "ending": "guard",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "guard"
+          }
+        ],
+        "once": false
+      },
+      "entry_guard_site_back": {
+        "from": [
+          "entry_guard_site"
+        ],
+        "to": "entry",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "entry"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "entry",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "entry_slope": {
+        "from": [
+          "entry"
+        ],
+        "to": "village",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "village"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "village",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "entry_lead": {
+        "from": [
+          "entry"
+        ],
+        "to": "entry_lead_site",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "after"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "after",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "entry_guard": {
+        "from": [
+          "entry"
+        ],
+        "to": "entry_guard_site",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "field"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "field",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "after_guard_site_perform": {
+        "from": [
+          "after_guard_site"
+        ],
+        "ending": "guard",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "guard"
+          }
+        ],
+        "once": false
+      },
+      "after_guard_site_back": {
+        "from": [
+          "after_guard_site"
+        ],
+        "to": "after",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "after"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "after",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "after_follow": {
+        "from": [
+          "after"
+        ],
+        "to": "village",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "village"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "village",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "after_hunt": {
+        "from": [
+          "after"
+        ],
+        "ending": "hunt",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "hunt"
+          }
+        ],
+        "once": false
+      },
+      "after_guard": {
+        "from": [
+          "after"
+        ],
+        "to": "after_guard_site",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "field"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "field",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "village_hunt_site_perform": {
+        "from": [
+          "village_hunt_site"
+        ],
+        "ending": "hunt",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "hunt"
+          }
+        ],
+        "once": false
+      },
+      "village_hunt_site_back": {
+        "from": [
+          "village_hunt_site"
+        ],
+        "to": "village",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "village"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "village",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "village_guard_site_perform": {
+        "from": [
+          "village_guard_site"
+        ],
+        "ending": "guard",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "guard"
+          }
+        ],
+        "once": false
+      },
+      "village_guard_site_back": {
+        "from": [
+          "village_guard_site"
+        ],
+        "to": "village",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "village"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "village",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "village_passage": {
+        "from": [
+          "village"
+        ],
+        "to": "crossing",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "crossing"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "crossing",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "village_hunt": {
+        "from": [
+          "village"
+        ],
+        "to": "village_hunt_site",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "after"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "after",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "village_guard": {
+        "from": [
+          "village"
+        ],
+        "to": "village_guard_site",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "field"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "field",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "crossing_guide": {
+        "from": [
+          "crossing"
+        ],
+        "ending": "guide",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "guide"
+          }
+        ],
+        "once": false
+      },
+      "crossing_stop": {
+        "from": [
+          "crossing"
+        ],
+        "ending": "guard",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "guard"
+          }
+        ],
+        "once": false
+      }
+    },
+    "endings": {
+      "hunt": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q125.values.resolution"
+        },
+        "right": "hunt"
+      },
+      "guide": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q125.values.resolution"
+        },
+        "right": "guide"
+      },
+      "guard": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q125.values.resolution"
+        },
+        "right": "guard"
+      }
+    },
+    "worldPlaces": {
+      "entry": {
+        "kind": "town",
+        "location": "e2_q125_entry"
+      },
+      "after": {
+        "kind": "town",
+        "location": "e2_q125_after"
+      },
+      "village": {
+        "kind": "town",
+        "location": "e2_q125_village"
+      },
+      "crossing": {
+        "kind": "town",
+        "location": "e2_q125_crossing"
+      },
+      "field": {
+        "kind": "town",
+        "location": "e2_q125_field"
+      }
+    },
+    "revision": 1
+  }
+}

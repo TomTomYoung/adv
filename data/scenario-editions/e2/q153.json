@@ -1,0 +1,2009 @@
+{
+  "schemaVersion": 1,
+  "id": "q153",
+  "number": 153,
+  "title": "招待されなかった伯爵",
+  "client": "城の侍従",
+  "brief": "招待状のない伯爵への対応をお願いする。",
+  "region": 6,
+  "type": "scene_graph",
+  "recommendedLevel": 6,
+  "requires": null,
+  "unlockHint": "伯爵家の披露宴の披露宴の受付へ向かう。",
+  "events": [
+    {
+      "id": "q153_scene",
+      "title": "招待されなかった伯爵：城の侍従",
+      "points": [
+        {
+          "map": "region_6_f1",
+          "x": 5,
+          "y": 1,
+          "dungeon": "region_6"
+        }
+      ],
+      "kind": "decision",
+      "trigger": "interact",
+      "safe": true,
+      "script": "q153.visit",
+      "role": "decision",
+      "visibleWhen": {
+        "op": "and",
+        "args": [
+          {
+            "op": "or",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q153.stage"
+                },
+                "right": "active"
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q153.stage"
+                },
+                "right": "completed"
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "flags.legacyStoryRoutes.q153"
+            },
+            "right": true
+          }
+        ]
+      },
+      "dungeon": "region_6"
+    }
+  ],
+  "locations": [
+    {
+      "map": "region_6_f1",
+      "x": 5,
+      "y": 1,
+      "object": "q153_scene",
+      "role": "decision"
+    }
+  ],
+  "outcomes": {
+    "guest": {
+      "label": "代表ではない客",
+      "text": "父は条件を守って着席した。帰り際、古い印を娘の印の隣へ置き、条約には押さなかった。",
+      "gold": 117,
+      "xp": 81,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q153.values.resolution"
+        },
+        "right": "guest"
+      }
+    },
+    "advice": {
+      "label": "限った助言",
+      "text": "水利の話だけを娘が尋ねた。父は全権を取り戻さず、必要な答えを返した。",
+      "gold": 117,
+      "xp": 81,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q153.values.resolution"
+        },
+        "right": "advice"
+      }
+    },
+    "leave": {
+      "label": "門の外の父",
+      "text": "会談は守られた。家族としての話は後日へ残り、父の身元まで偽物とは呼ばなかった。",
+      "gold": 117,
+      "xp": 81,
+      "requires": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q153.values.resolution"
+        },
+        "right": "leave"
+      }
+    }
+  },
+  "model": {
+    "source": "authoring/editions/e2/field-routes/regions.mjs",
+    "sourceDraft": "https://app.notion.com/p/3d7c3c1966b381c5aa9ce9c5bfc093ee",
+    "revision": "scenario-edition-e2-q153-r1",
+    "world": {
+      "truth": "偽物を示すはずの紋章の違いが、父が古い印を使っているだけだと分かる。使者は父の昔話だけを丁寧に聞き、現行条約の話をしない。父は尊重される快さと政治的利用を混同する。",
+      "fixedPast": "城の侍従は、招待状のない伯爵を追い返してほしいと頼む。本人は本物だが、爵位を娘へ譲った後も自分が代表だと思っている。娘は新しい同盟を結ぶため、父の反対を避けて招待から外した。敵国の使者は父を利用して交渉を壊そうとする。"
+    },
+    "agents": [
+      {
+        "id": "cast",
+        "name": "城の侍従",
+        "beliefsAndGoals": "城の侍従は、招待状のない伯爵を追い返してほしいと頼む。本人は本物だが、爵位を娘へ譲った後も自分が代表だと思っている。娘は新しい同盟を結ぶため、父の反対を避けて招待から外した。敵国の使者は父を利用して交渉を壊そうとする。"
+      },
+      {
+        "id": "party",
+        "name": "冒険者の隊",
+        "goal": "招待状のない伯爵への対応をお願いする。"
+      }
+    ],
+    "conflict": {
+      "design": "門前→系譜確認／父との対話→娘へ取次ぎ→客として入れる／助言役を合意／退去。身元確認だけでは代理権は得られない。使者へ渡る前に役割を決める機会があり、早く利用を見抜けば父本人へ説明できる。"
+    },
+    "narrative": {
+      "viewpoint": "冒険者の観察と当事者の発言",
+      "units": [
+        {
+          "id": "entry_leave_site",
+          "script": "q153.field.entry_leave_site",
+          "assertion": {
+            "title": "屋敷の車寄せ",
+            "place": "exit",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q153.values.guide0At"
+                  },
+                  "right": "exit"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "entry",
+          "script": "q153.field.entry",
+          "assertion": {
+            "title": "披露宴の受付",
+            "place": "entry",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q153.values.guide0At"
+                  },
+                  "right": "entry"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "entryResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q153.values.entryResidentAt"
+                  },
+                  "right": "entry"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "daughter_guest_site",
+          "script": "q153.field.daughter_guest_site",
+          "assertion": {
+            "title": "披露宴の広間",
+            "place": "hall",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q153.values.guide0At"
+                  },
+                  "right": "hall"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "daughter_leave_site",
+          "script": "q153.field.daughter_leave_site",
+          "assertion": {
+            "title": "屋敷の車寄せ",
+            "place": "exit",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q153.values.guide0At"
+                  },
+                  "right": "exit"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "daughter",
+          "script": "q153.field.daughter",
+          "assertion": {
+            "title": "娘の控室",
+            "place": "daughter",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q153.values.guide0At"
+                  },
+                  "right": "daughter"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "daughterResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q153.values.daughterResidentAt"
+                  },
+                  "right": "daughter"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        }
+      ]
+    },
+    "audience": {
+      "initialHypothesis": "招待状のない伯爵への対応をお願いする。"
+    },
+    "reveal": {
+      "newInformation": "偽物を示すはずの紋章の違いが、父が古い印を使っているだけだと分かる。使者は父の昔話だけを丁寧に聞き、現行条約の話をしない。父は尊重される快さと政治的利用を混同する。",
+      "retroactiveTargets": [
+        "source.request",
+        "source.disclosure"
+      ],
+      "policy": "各経路で提示した本文だけを後続の選択の根拠とする"
+    },
+    "beats": [
+      {
+        "id": "entry_leave_site",
+        "script": "q153.field.entry_leave_site",
+        "assertion": {
+          "title": "屋敷の車寄せ",
+          "place": "exit",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q153.values.guide0At"
+                },
+                "right": "exit"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "entry",
+        "script": "q153.field.entry",
+        "assertion": {
+          "title": "披露宴の受付",
+          "place": "entry",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q153.values.guide0At"
+                },
+                "right": "entry"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "entryResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q153.values.entryResidentAt"
+                },
+                "right": "entry"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "daughter_guest_site",
+        "script": "q153.field.daughter_guest_site",
+        "assertion": {
+          "title": "披露宴の広間",
+          "place": "hall",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q153.values.guide0At"
+                },
+                "right": "hall"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "daughter_leave_site",
+        "script": "q153.field.daughter_leave_site",
+        "assertion": {
+          "title": "屋敷の車寄せ",
+          "place": "exit",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q153.values.guide0At"
+                },
+                "right": "exit"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "daughter",
+        "script": "q153.field.daughter",
+        "assertion": {
+          "title": "娘の控室",
+          "place": "daughter",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q153.values.guide0At"
+                },
+                "right": "daughter"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "daughterResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q153.values.daughterResidentAt"
+                },
+                "right": "daughter"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      }
+    ],
+    "adaptation": {
+      "setting": "各地域の地下居住区・周辺集落への出張。場面内の移動は文章で表現",
+      "reward": "原稿の修理券・紹介等の報酬は、この版ではギルドの定額金・経験値へ換算。特殊な権利のUIや自動加入は提供しない",
+      "npc": "固有NPCは物語内の同行者。戦闘パーティーへ自動追加しない",
+      "limits": []
+    },
+    "stateRegistry": [
+      {
+        "path": "stories.q153.values.partyAt",
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "daughter",
+          "hall",
+          "exit",
+          "transit"
+        ],
+        "meaning": "party の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q153.values.entryResidentAt",
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "daughter",
+          "hall",
+          "exit",
+          "transit"
+        ],
+        "meaning": "entryResident の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q153.values.daughterResidentAt",
+        "type": "enum",
+        "initial": "daughter",
+        "values": [
+          "entry",
+          "daughter",
+          "hall",
+          "exit",
+          "transit"
+        ],
+        "meaning": "daughterResident の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q153.values.guide0At",
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "daughter",
+          "hall",
+          "exit",
+          "transit"
+        ],
+        "meaning": "guide0 の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q153.values.resolution",
+        "type": "enum",
+        "initial": "open",
+        "values": [
+          "open",
+          "guest",
+          "advice",
+          "leave"
+        ],
+        "meaning": "現場で確定した結末",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      }
+    ],
+    "graph": [
+      {
+        "id": "entry_leave_site",
+        "text": "帰りの馬車が待つ。",
+        "options": [
+          {
+            "id": "perform",
+            "text": "会談を優先し、父へ退去を求める",
+            "to": "@leave",
+            "action": "entry_leave_site_perform",
+            "when": true
+          },
+          {
+            "id": "back",
+            "text": "披露宴の受付へ戻る",
+            "to": "entry",
+            "action": "entry_leave_site_back"
+          }
+        ]
+      },
+      {
+        "id": "entry",
+        "text": "古い紋章を持つ男は本人だったが、爵位は娘へ譲っていた。敵国の使者は昔話だけを丁寧に聞き、今の条約へ触れない。",
+        "options": [
+          {
+            "id": "role",
+            "text": "父へ代理権と身元は別だと説明する",
+            "to": "daughter",
+            "action": "entry_role",
+            "when": true
+          },
+          {
+            "id": "leave",
+            "text": "屋敷の車寄せへ",
+            "to": "entry_leave_site",
+            "action": "entry_leave",
+            "when": true
+          }
+        ]
+      },
+      {
+        "id": "daughter_guest_site",
+        "text": "席次を案内する声が聞こえる。",
+        "options": [
+          {
+            "id": "perform",
+            "text": "発言しない客として入る条件を仲介する",
+            "to": "@guest",
+            "action": "daughter_guest_site_perform",
+            "when": true
+          },
+          {
+            "id": "back",
+            "text": "娘の控室へ戻る",
+            "to": "daughter",
+            "action": "daughter_guest_site_back"
+          }
+        ]
+      },
+      {
+        "id": "daughter_leave_site",
+        "text": "帰りの馬車が待つ。",
+        "options": [
+          {
+            "id": "perform",
+            "text": "合意を取らず退去を選ぶ",
+            "to": "@leave",
+            "action": "daughter_leave_site_perform",
+            "when": true
+          },
+          {
+            "id": "back",
+            "text": "娘の控室へ戻る",
+            "to": "daughter",
+            "action": "daughter_leave_site_back"
+          }
+        ]
+      },
+      {
+        "id": "daughter",
+        "text": "娘は父を客として入れるなら発言を控えてほしいと言う。助言役なら旧領の水利に限って頼める。父は条件を聞いた。",
+        "options": [
+          {
+            "id": "guest",
+            "text": "披露宴の広間へ",
+            "to": "daughter_guest_site",
+            "action": "daughter_guest",
+            "when": true
+          },
+          {
+            "id": "advice",
+            "text": "頼まれた範囲だけの助言役を合意する",
+            "to": "@advice",
+            "action": "daughter_advice",
+            "when": true
+          },
+          {
+            "id": "leave",
+            "text": "屋敷の車寄せへ",
+            "to": "daughter_leave_site",
+            "action": "daughter_leave",
+            "when": true
+          }
+        ]
+      }
+    ],
+    "standard": {
+      "id": "game-scenario-model",
+      "version": "1.1",
+      "source": "https://app.notion.com/p/v1-1-3dac3c1966b38069ab3bf87729e453c4",
+      "adapter": "adv-story-state/1",
+      "scope": "quest-episode"
+    },
+    "edition": {
+      "id": "e2",
+      "revision": 1,
+      "inherits": "e1"
+    },
+    "entryScript": "q153.field.visit",
+    "preserveAcceptedRoute": true,
+    "currentStoryScriptPrefix": "q153.field.",
+    "interruptionRoutes": [],
+    "interruptionEntries": []
+  },
+  "scripts": {
+    "q153.scene.entry": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q153.node",
+          "value": "entry"
+        },
+        {
+          "op": "say",
+          "text": "古い紋章を持つ男は本人だったが、爵位は娘へ譲っていた。敵国の使者は昔話だけを丁寧に聞き、今の条約へ触れない。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "role",
+              "text": "父へ代理権と身元は別だと説明する",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q153.scene.daughter"
+                }
+              ]
+            },
+            {
+              "id": "leave",
+              "text": "会談を優先し、父へ退去を求める",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q153.end.leave"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q153.scene.daughter": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q153.node",
+          "value": "daughter"
+        },
+        {
+          "op": "say",
+          "text": "娘は父を客として入れるなら発言を控えてほしいと言う。助言役なら旧領の水利に限って頼める。父は条件を聞いた。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "guest",
+              "text": "発言しない客として入る条件を仲介する",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q153.end.guest"
+                }
+              ]
+            },
+            {
+              "id": "advice",
+              "text": "頼まれた範囲だけの助言役を合意する",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q153.end.advice"
+                }
+              ]
+            },
+            {
+              "id": "leave",
+              "text": "合意を取らず退去を選ぶ",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q153.end.leave"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q153.end.guest": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q153.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "父は条件を守って着席した。帰り際、古い印を娘の印の隣へ置き、条約には押さなかった。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q153",
+              "outcome": "guest"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q153.end.advice": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q153.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "水利の話だけを娘が尋ねた。父は全権を取り戻さず、必要な答えを返した。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q153",
+              "outcome": "advice"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q153.end.leave": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q153.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "会談は守られた。家族としての話は後日へ残り、父の身元まで偽物とは呼ばなかった。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q153",
+              "outcome": "leave"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q153.visit": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q153.stage"
+            },
+            "right": "completed"
+          },
+          "then": [
+            {
+              "op": "switch",
+              "value": {
+                "ref": "quests.q153.outcome"
+              },
+              "cases": [
+                {
+                  "equals": "guest",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "父は条件を守って着席した。帰り際、古い印を娘の印の隣へ置き、条約には押さなかった。"
+                    }
+                  ]
+                },
+                {
+                  "equals": "advice",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "水利の話だけを娘が尋ねた。父は全権を取り戻さず、必要な答えを返した。"
+                    }
+                  ]
+                },
+                {
+                  "equals": "leave",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "会談は守られた。家族としての話は後日へ残り、父の身元まで偽物とは呼ばなかった。"
+                    }
+                  ]
+                }
+              ],
+              "default": []
+            }
+          ],
+          "else": [
+            {
+              "op": "switch",
+              "value": {
+                "ref": "flags.quest.q153.node"
+              },
+              "cases": [
+                {
+                  "equals": "entry",
+                  "commands": [
+                    {
+                      "op": "jump",
+                      "script": "q153.scene.entry"
+                    }
+                  ]
+                },
+                {
+                  "equals": "daughter",
+                  "commands": [
+                    {
+                      "op": "jump",
+                      "script": "q153.scene.daughter"
+                    }
+                  ]
+                }
+              ],
+              "default": [
+                {
+                  "op": "jump",
+                  "script": "q153.scene.entry"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q153.field.entry_leave_site": {
+      "storyQuest": "q153",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q153",
+          "scene": "entry_leave_site"
+        },
+        {
+          "op": "narrate",
+          "text": "帰りの馬車が待つ。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "perform",
+              "text": "会談を優先し、父へ退去を求める",
+              "storyAction": {
+                "quest": "q153",
+                "action": "entry_leave_site_perform"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q153",
+                  "action": "entry_leave_site_perform"
+                },
+                {
+                  "op": "jump",
+                  "script": "q153.field.end.leave"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "披露宴の受付へ戻る",
+              "storyAction": {
+                "quest": "q153",
+                "action": "entry_leave_site_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q153",
+                  "action": "entry_leave_site_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q153.field.entry": {
+      "storyQuest": "q153",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q153",
+          "scene": "entry"
+        },
+        {
+          "op": "narrate",
+          "text": "古い紋章を持つ男は本人だったが、爵位は娘へ譲っていた。敵国の使者は昔話だけを丁寧に聞き、今の条約へ触れない。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "role",
+              "text": "父へ代理権と身元は別だと説明する",
+              "storyAction": {
+                "quest": "q153",
+                "action": "entry_role"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q153",
+                  "action": "entry_role"
+                }
+              ]
+            },
+            {
+              "id": "leave",
+              "text": "屋敷の車寄せへ",
+              "storyAction": {
+                "quest": "q153",
+                "action": "entry_leave"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q153",
+                  "action": "entry_leave"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q153.field.daughter_guest_site": {
+      "storyQuest": "q153",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q153",
+          "scene": "daughter_guest_site"
+        },
+        {
+          "op": "narrate",
+          "text": "席次を案内する声が聞こえる。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "perform",
+              "text": "発言しない客として入る条件を仲介する",
+              "storyAction": {
+                "quest": "q153",
+                "action": "daughter_guest_site_perform"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q153",
+                  "action": "daughter_guest_site_perform"
+                },
+                {
+                  "op": "jump",
+                  "script": "q153.field.end.guest"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "娘の控室へ戻る",
+              "storyAction": {
+                "quest": "q153",
+                "action": "daughter_guest_site_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q153",
+                  "action": "daughter_guest_site_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q153.field.daughter_leave_site": {
+      "storyQuest": "q153",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q153",
+          "scene": "daughter_leave_site"
+        },
+        {
+          "op": "narrate",
+          "text": "帰りの馬車が待つ。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "perform",
+              "text": "合意を取らず退去を選ぶ",
+              "storyAction": {
+                "quest": "q153",
+                "action": "daughter_leave_site_perform"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q153",
+                  "action": "daughter_leave_site_perform"
+                },
+                {
+                  "op": "jump",
+                  "script": "q153.field.end.leave"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "娘の控室へ戻る",
+              "storyAction": {
+                "quest": "q153",
+                "action": "daughter_leave_site_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q153",
+                  "action": "daughter_leave_site_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q153.field.daughter": {
+      "storyQuest": "q153",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q153",
+          "scene": "daughter"
+        },
+        {
+          "op": "narrate",
+          "text": "娘は父を客として入れるなら発言を控えてほしいと言う。助言役なら旧領の水利に限って頼める。父は条件を聞いた。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "guest",
+              "text": "披露宴の広間へ",
+              "storyAction": {
+                "quest": "q153",
+                "action": "daughter_guest"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q153",
+                  "action": "daughter_guest"
+                }
+              ]
+            },
+            {
+              "id": "advice",
+              "text": "頼まれた範囲だけの助言役を合意する",
+              "storyAction": {
+                "quest": "q153",
+                "action": "daughter_advice"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q153",
+                  "action": "daughter_advice"
+                },
+                {
+                  "op": "jump",
+                  "script": "q153.field.end.advice"
+                }
+              ]
+            },
+            {
+              "id": "leave",
+              "text": "屋敷の車寄せへ",
+              "storyAction": {
+                "quest": "q153",
+                "action": "daughter_leave"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q153",
+                  "action": "daughter_leave"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q153.field.end.guest": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q153.end.guest"
+        }
+      ]
+    },
+    "q153.field.end.advice": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q153.end.advice"
+        }
+      ]
+    },
+    "q153.field.end.leave": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q153.end.leave"
+        }
+      ]
+    },
+    "q153.field.visit": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "flags.legacyStoryRoutes.q153"
+            },
+            "right": true
+          },
+          "then": [
+            {
+              "op": "jump",
+              "script": "q153.visit"
+            }
+          ],
+          "else": [
+            {
+              "op": "if",
+              "condition": {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q153.stage"
+                },
+                "right": "completed"
+              },
+              "then": [
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "quests.q153.outcome"
+                  },
+                  "cases": [
+                    {
+                      "equals": "guest",
+                      "commands": [
+                        {
+                          "op": "narrate",
+                          "text": "父は条件を守って着席した。帰り際、古い印を娘の印の隣へ置き、条約には押さなかった。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "advice",
+                      "commands": [
+                        {
+                          "op": "narrate",
+                          "text": "水利の話だけを娘が尋ねた。父は全権を取り戻さず、必要な答えを返した。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "leave",
+                      "commands": [
+                        {
+                          "op": "narrate",
+                          "text": "会談は守られた。家族としての話は後日へ残り、父の身元まで偽物とは呼ばなかった。"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": []
+                }
+              ],
+              "else": [
+                {
+                  "op": "story.init",
+                  "quest": "q153"
+                },
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "stories.q153.scene"
+                  },
+                  "cases": [
+                    {
+                      "equals": "entry_leave_site",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q153.field.entry_leave_site"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "entry",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q153.field.entry"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "daughter_guest_site",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q153.field.daughter_guest_site"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "daughter_leave_site",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q153.field.daughter_leave_site"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "daughter",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q153.field.daughter"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": [
+                    {
+                      "op": "jump",
+                      "script": "q153.field.entry"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "story": {
+    "version": 1,
+    "modelVersion": "1.1",
+    "places": {
+      "entry": "披露宴の受付",
+      "daughter": "娘の控室",
+      "hall": "披露宴の広間",
+      "exit": "屋敷の車寄せ",
+      "transit": "移動中（現在地はワールド状態）"
+    },
+    "connections": [
+      [
+        "transit",
+        "entry"
+      ],
+      [
+        "transit",
+        "daughter"
+      ],
+      [
+        "transit",
+        "hall"
+      ],
+      [
+        "transit",
+        "exit"
+      ]
+    ],
+    "registry": {
+      "partyAt": {
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "daughter",
+          "hall",
+          "exit",
+          "transit"
+        ],
+        "meaning": "party の所在または保持者"
+      },
+      "entryResidentAt": {
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "daughter",
+          "hall",
+          "exit",
+          "transit"
+        ],
+        "meaning": "entryResident の所在または保持者"
+      },
+      "daughterResidentAt": {
+        "type": "enum",
+        "initial": "daughter",
+        "values": [
+          "entry",
+          "daughter",
+          "hall",
+          "exit",
+          "transit"
+        ],
+        "meaning": "daughterResident の所在または保持者"
+      },
+      "guide0At": {
+        "type": "enum",
+        "initial": "entry",
+        "values": [
+          "entry",
+          "daughter",
+          "hall",
+          "exit",
+          "transit"
+        ],
+        "meaning": "guide0 の所在または保持者"
+      },
+      "resolution": {
+        "type": "enum",
+        "initial": "open",
+        "values": [
+          "open",
+          "guest",
+          "advice",
+          "leave"
+        ],
+        "meaning": "現場で確定した結末"
+      }
+    },
+    "entities": {
+      "party": {
+        "holder": "partyAt",
+        "kind": "group"
+      },
+      "entryResident": {
+        "holder": "entryResidentAt",
+        "kind": "person",
+        "character": "e2_q153_entryResident"
+      },
+      "daughterResident": {
+        "holder": "daughterResidentAt",
+        "kind": "person",
+        "character": "e2_q153_daughterResident"
+      },
+      "guide0": {
+        "holder": "guide0At",
+        "kind": "person",
+        "character": "e2_q153_guide0"
+      }
+    },
+    "propositions": {},
+    "initialKnowledge": {},
+    "invariants": [],
+    "scenes": {
+      "entry_leave_site": {
+        "title": "屋敷の車寄せ",
+        "place": "exit",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q153.values.guide0At"
+              },
+              "right": "exit"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "entry": {
+        "title": "披露宴の受付",
+        "place": "entry",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q153.values.guide0At"
+              },
+              "right": "entry"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "entryResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q153.values.entryResidentAt"
+              },
+              "right": "entry"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      },
+      "daughter_guest_site": {
+        "title": "披露宴の広間",
+        "place": "hall",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q153.values.guide0At"
+              },
+              "right": "hall"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "daughter_leave_site": {
+        "title": "屋敷の車寄せ",
+        "place": "exit",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q153.values.guide0At"
+              },
+              "right": "exit"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "daughter": {
+        "title": "娘の控室",
+        "place": "daughter",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q153.values.guide0At"
+              },
+              "right": "daughter"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "daughterResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q153.values.daughterResidentAt"
+              },
+              "right": "daughter"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      }
+    },
+    "actions": {
+      "entry_leave_site_perform": {
+        "from": [
+          "entry_leave_site"
+        ],
+        "ending": "leave",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "leave"
+          }
+        ],
+        "once": false
+      },
+      "entry_leave_site_back": {
+        "from": [
+          "entry_leave_site"
+        ],
+        "to": "entry",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "entry"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "entry",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "entry_role": {
+        "from": [
+          "entry"
+        ],
+        "to": "daughter",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "daughter"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "daughter",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "entry_leave": {
+        "from": [
+          "entry"
+        ],
+        "to": "entry_leave_site",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "exit"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "exit",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "daughter_guest_site_perform": {
+        "from": [
+          "daughter_guest_site"
+        ],
+        "ending": "guest",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "guest"
+          }
+        ],
+        "once": false
+      },
+      "daughter_guest_site_back": {
+        "from": [
+          "daughter_guest_site"
+        ],
+        "to": "daughter",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "daughter"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "daughter",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "daughter_leave_site_perform": {
+        "from": [
+          "daughter_leave_site"
+        ],
+        "ending": "leave",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "leave"
+          }
+        ],
+        "once": false
+      },
+      "daughter_leave_site_back": {
+        "from": [
+          "daughter_leave_site"
+        ],
+        "to": "daughter",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "daughter"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "daughter",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "daughter_guest": {
+        "from": [
+          "daughter"
+        ],
+        "to": "daughter_guest_site",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "hall"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "hall",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "daughter_advice": {
+        "from": [
+          "daughter"
+        ],
+        "ending": "advice",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "advice"
+          }
+        ],
+        "once": false
+      },
+      "daughter_leave": {
+        "from": [
+          "daughter"
+        ],
+        "to": "daughter_leave_site",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "exit"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "exit",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      }
+    },
+    "endings": {
+      "guest": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q153.values.resolution"
+        },
+        "right": "guest"
+      },
+      "advice": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q153.values.resolution"
+        },
+        "right": "advice"
+      },
+      "leave": {
+        "op": "eq",
+        "left": {
+          "ref": "stories.q153.values.resolution"
+        },
+        "right": "leave"
+      }
+    },
+    "worldPlaces": {
+      "entry": {
+        "kind": "town",
+        "location": "e2_q153_entry"
+      },
+      "daughter": {
+        "kind": "town",
+        "location": "e2_q153_daughter"
+      },
+      "hall": {
+        "kind": "town",
+        "location": "e2_q153_hall"
+      },
+      "exit": {
+        "kind": "town",
+        "location": "e2_q153_exit"
+      }
+    },
+    "revision": 1
+  }
+}

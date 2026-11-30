@@ -1,0 +1,3515 @@
+{
+  "schemaVersion": 1,
+  "id": "q115",
+  "number": 115,
+  "title": "追手のいない逃亡",
+  "client": "料理人サビ",
+  "brief": "行先を誰にも知らせず、港まで護衛してください。",
+  "region": 2,
+  "type": "scene_graph",
+  "recommendedLevel": 2,
+  "requires": null,
+  "unlockHint": "宮廷裏門と船出の港の宮廷の裏門へ向かう。",
+  "events": [
+    {
+      "id": "q115_scene",
+      "title": "追手のいない逃亡：料理人サビ",
+      "points": [
+        {
+          "map": "region_2_f1",
+          "x": 8,
+          "y": 1,
+          "dungeon": "region_2"
+        }
+      ],
+      "kind": "decision",
+      "trigger": "interact",
+      "safe": true,
+      "script": "q115.visit",
+      "role": "decision",
+      "visibleWhen": {
+        "op": "and",
+        "args": [
+          {
+            "op": "or",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q115.stage"
+                },
+                "right": "active"
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q115.stage"
+                },
+                "right": "completed"
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "flags.legacyStoryRoutes.q115"
+            },
+            "right": true
+          }
+        ]
+      },
+      "dungeon": "region_2"
+    }
+  ],
+  "locations": [
+    {
+      "map": "region_2_f1",
+      "x": 8,
+      "y": 1,
+      "object": "q115_scene",
+      "role": "decision"
+    }
+  ],
+  "outcomes": {
+    "secret": {
+      "label": "秘密の出発",
+      "text": "港までの護衛は済んだ。追手は現れず、包丁の包みだけがサビの膝に残った。",
+      "gold": 69,
+      "xp": 57,
+      "requires": {
+        "op": "and",
+        "args": [
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q115.values.sabiAt"
+            },
+            "right": "port"
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q115.values.resolution"
+            },
+            "right": "secret"
+          }
+        ]
+      }
+    },
+    "farewell": {
+      "label": "挨拶して発つ",
+      "text": "船の時刻に間に合った。サビは厨房の失敗を心配する話を、少しだけ短くした。",
+      "gold": 69,
+      "xp": 57,
+      "requires": {
+        "op": "and",
+        "args": [
+          {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q115.values.sabiAt"
+                },
+                "right": "port"
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q115.values.farewell"
+                },
+                "right": true
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q115.values.timetable"
+                },
+                "right": true
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q115.values.resolution"
+            },
+            "right": "farewell"
+          }
+        ]
+      }
+    },
+    "stay": {
+      "label": "別の立場",
+      "text": "サビは常勤へ戻らず、時折助言する立場を話し合った。助手の献立はそのまま食卓へ出た。",
+      "gold": 69,
+      "xp": 57,
+      "requires": {
+        "op": "and",
+        "args": [
+          {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q115.values.sabiAt"
+                },
+                "right": "kitchen"
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q115.values.stay"
+                },
+                "right": true
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q115.values.resolution"
+            },
+            "right": "stay"
+          }
+        ]
+      }
+    }
+  },
+  "model": {
+    "source": "authoring/editions/e2/field-routes/escort.mjs",
+    "sourceDraft": "https://app.notion.com/p/3d7c3c1966b38100aaf9f909757edbf6",
+    "revision": "scenario-edition-e2-q115-r1",
+    "world": {
+      "truth": "道中の影は追手ではなく、忘れた包丁を届ける助手だ。助手は自分の献立を試せる喜びと師への敬意を両方持つ。包丁が丁寧に研がれていることを見せてから、厨房が通常営業していると伝える。",
+      "fixedPast": "高級料理人サビが、誰にも行先を知らせず港まで護衛してほしいと頼む。宮廷から逃げていると思わせるが、雇い主は退職を認めている。サビは、自分がいなければ厨房が崩れると信じ、追われることで必要とされていた証拠を得たいのだ。"
+    },
+    "agents": [
+      {
+        "id": "cast",
+        "name": "料理人サビ",
+        "beliefsAndGoals": "高級料理人サビが、誰にも行先を知らせず港まで護衛してほしいと頼む。宮廷から逃げていると思わせるが、雇い主は退職を認めている。サビは、自分がいなければ厨房が崩れると信じ、追われることで必要とされていた証拠を得たいのだ。"
+      },
+      {
+        "id": "party",
+        "name": "冒険者の隊",
+        "goal": "行先を誰にも知らせず、港まで護衛してください。"
+      }
+    ],
+    "conflict": {
+      "design": "裏門→隠密路／市場→助手に遭遇→港。助手を追い払って秘密を守る、事情を確かめる、本人の同意で厨房へ一度戻る道がある。戻っても船を逃さない便を事前に確認できる。無理に改心させなくても護衛は完了する。"
+    },
+    "narrative": {
+      "viewpoint": "冒険者の観察と当事者の発言",
+      "units": [
+        {
+          "id": "entry",
+          "script": "q115.field.entry",
+          "assertion": {
+            "title": "宮廷の裏門",
+            "place": "gate",
+            "cast": [
+              {
+                "entity": "sabi",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q115.values.sabiAt"
+                  },
+                  "right": "gate"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "alley",
+          "script": "q115.field.alley",
+          "assertion": {
+            "title": "裏通り",
+            "place": "alley",
+            "cast": [
+              {
+                "entity": "sabi",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q115.values.sabiAt"
+                  },
+                  "right": "alley"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "helper",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q115.values.helperAt"
+                  },
+                  "right": "alley"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "alleyKnife",
+          "script": "q115.field.alleyKnife",
+          "assertion": {
+            "title": "裏通り",
+            "place": "alley",
+            "cast": [
+              {
+                "entity": "sabi",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q115.values.sabiAt"
+                  },
+                  "right": "alley"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "helper",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q115.values.helperAt"
+                  },
+                  "right": "alley"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "alleyTime",
+          "script": "q115.field.alleyTime",
+          "assertion": {
+            "title": "裏通り",
+            "place": "alley",
+            "cast": [
+              {
+                "entity": "sabi",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q115.values.sabiAt"
+                  },
+                  "right": "alley"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "helper",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q115.values.helperAt"
+                  },
+                  "right": "alley"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "market",
+          "script": "q115.field.market",
+          "assertion": {
+            "title": "朝の市場",
+            "place": "market",
+            "cast": [
+              {
+                "entity": "sabi",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q115.values.sabiAt"
+                  },
+                  "right": "market"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "helper",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q115.values.helperAt"
+                  },
+                  "right": "market"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "marketKnife",
+          "script": "q115.field.marketKnife",
+          "assertion": {
+            "title": "朝の市場",
+            "place": "market",
+            "cast": [
+              {
+                "entity": "sabi",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q115.values.sabiAt"
+                  },
+                  "right": "market"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "helper",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q115.values.helperAt"
+                  },
+                  "right": "market"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "marketTime",
+          "script": "q115.field.marketTime",
+          "assertion": {
+            "title": "朝の市場",
+            "place": "market",
+            "cast": [
+              {
+                "entity": "sabi",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q115.values.sabiAt"
+                  },
+                  "right": "market"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "helper",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q115.values.helperAt"
+                  },
+                  "right": "market"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "taste",
+          "script": "q115.field.taste",
+          "assertion": {
+            "title": "宮廷の厨房",
+            "place": "kitchen",
+            "cast": [
+              {
+                "entity": "sabi",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q115.values.sabiAt"
+                  },
+                  "right": "kitchen"
+                },
+                "display": {
+                  "x": 17,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "helper",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q115.values.helperAt"
+                  },
+                  "right": "kitchen"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              },
+              {
+                "entity": "employer",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q115.values.employerAt"
+                  },
+                  "right": "kitchen"
+                },
+                "display": {
+                  "x": 83,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 2
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "port",
+          "script": "q115.field.port",
+          "assertion": {
+            "title": "出港桟橋",
+            "place": "port",
+            "cast": [
+              {
+                "entity": "sabi",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q115.values.sabiAt"
+                  },
+                  "right": "port"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        }
+      ]
+    },
+    "audience": {
+      "initialHypothesis": "行先を誰にも知らせず、港まで護衛してください。"
+    },
+    "reveal": {
+      "newInformation": "道中の影は追手ではなく、忘れた包丁を届ける助手だ。助手は自分の献立を試せる喜びと師への敬意を両方持つ。包丁が丁寧に研がれていることを見せてから、厨房が通常営業していると伝える。",
+      "retroactiveTargets": [
+        "source.request",
+        "source.disclosure"
+      ],
+      "policy": "各経路で提示した本文だけを後続の選択の根拠とする"
+    },
+    "beats": [
+      {
+        "id": "entry",
+        "script": "q115.field.entry",
+        "assertion": {
+          "title": "宮廷の裏門",
+          "place": "gate",
+          "cast": [
+            {
+              "entity": "sabi",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q115.values.sabiAt"
+                },
+                "right": "gate"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "alley",
+        "script": "q115.field.alley",
+        "assertion": {
+          "title": "裏通り",
+          "place": "alley",
+          "cast": [
+            {
+              "entity": "sabi",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q115.values.sabiAt"
+                },
+                "right": "alley"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "helper",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q115.values.helperAt"
+                },
+                "right": "alley"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "alleyKnife",
+        "script": "q115.field.alleyKnife",
+        "assertion": {
+          "title": "裏通り",
+          "place": "alley",
+          "cast": [
+            {
+              "entity": "sabi",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q115.values.sabiAt"
+                },
+                "right": "alley"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "helper",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q115.values.helperAt"
+                },
+                "right": "alley"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "alleyTime",
+        "script": "q115.field.alleyTime",
+        "assertion": {
+          "title": "裏通り",
+          "place": "alley",
+          "cast": [
+            {
+              "entity": "sabi",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q115.values.sabiAt"
+                },
+                "right": "alley"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "helper",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q115.values.helperAt"
+                },
+                "right": "alley"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "market",
+        "script": "q115.field.market",
+        "assertion": {
+          "title": "朝の市場",
+          "place": "market",
+          "cast": [
+            {
+              "entity": "sabi",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q115.values.sabiAt"
+                },
+                "right": "market"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "helper",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q115.values.helperAt"
+                },
+                "right": "market"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "marketKnife",
+        "script": "q115.field.marketKnife",
+        "assertion": {
+          "title": "朝の市場",
+          "place": "market",
+          "cast": [
+            {
+              "entity": "sabi",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q115.values.sabiAt"
+                },
+                "right": "market"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "helper",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q115.values.helperAt"
+                },
+                "right": "market"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "marketTime",
+        "script": "q115.field.marketTime",
+        "assertion": {
+          "title": "朝の市場",
+          "place": "market",
+          "cast": [
+            {
+              "entity": "sabi",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q115.values.sabiAt"
+                },
+                "right": "market"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "helper",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q115.values.helperAt"
+                },
+                "right": "market"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "taste",
+        "script": "q115.field.taste",
+        "assertion": {
+          "title": "宮廷の厨房",
+          "place": "kitchen",
+          "cast": [
+            {
+              "entity": "sabi",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q115.values.sabiAt"
+                },
+                "right": "kitchen"
+              },
+              "display": {
+                "x": 17,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "helper",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q115.values.helperAt"
+                },
+                "right": "kitchen"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            },
+            {
+              "entity": "employer",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q115.values.employerAt"
+                },
+                "right": "kitchen"
+              },
+              "display": {
+                "x": 83,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 2
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "port",
+        "script": "q115.field.port",
+        "assertion": {
+          "title": "出港桟橋",
+          "place": "port",
+          "cast": [
+            {
+              "entity": "sabi",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q115.values.sabiAt"
+                },
+                "right": "port"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      }
+    ],
+    "adaptation": {
+      "setting": "各地域の地下居住区・周辺集落への出張。場面内の移動は文章で表現",
+      "reward": "原稿の修理券・紹介等の報酬は、この版ではギルドの定額金・経験値へ換算。特殊な権利のUIや自動加入は提供しない",
+      "npc": "固有NPCは物語内の同行者。戦闘パーティーへ自動追加しない",
+      "limits": []
+    },
+    "stateRegistry": [
+      {
+        "path": "stories.q115.values.partyAt",
+        "type": "enum",
+        "initial": "gate",
+        "values": [
+          "gate",
+          "alley",
+          "market",
+          "kitchen",
+          "port",
+          "transit"
+        ],
+        "meaning": "party の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q115.values.sabiAt",
+        "type": "enum",
+        "initial": "gate",
+        "values": [
+          "gate",
+          "alley",
+          "market",
+          "kitchen",
+          "port",
+          "transit"
+        ],
+        "meaning": "sabi の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q115.values.helperAt",
+        "type": "enum",
+        "initial": "kitchen",
+        "values": [
+          "gate",
+          "alley",
+          "market",
+          "kitchen",
+          "port",
+          "transit"
+        ],
+        "meaning": "helper の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q115.values.employerAt",
+        "type": "enum",
+        "initial": "kitchen",
+        "values": [
+          "gate",
+          "alley",
+          "market",
+          "kitchen",
+          "port",
+          "transit"
+        ],
+        "meaning": "employer の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q115.values.knifeAt",
+        "type": "enum",
+        "initial": "helper",
+        "values": [
+          "gate",
+          "alley",
+          "market",
+          "kitchen",
+          "port",
+          "transit",
+          "party",
+          "sabi",
+          "helper",
+          "employer"
+        ],
+        "meaning": "knife の所在または保持者",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q115.values.terms",
+        "type": "boolean",
+        "initial": false,
+        "meaning": "terms",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q115.values.timetable",
+        "type": "boolean",
+        "initial": false,
+        "meaning": "timetable",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q115.values.farewell",
+        "type": "boolean",
+        "initial": false,
+        "meaning": "farewell",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q115.values.stay",
+        "type": "boolean",
+        "initial": false,
+        "meaning": "stay",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      },
+      {
+        "path": "stories.q115.values.resolution",
+        "type": "enum",
+        "initial": "open",
+        "values": [
+          "open",
+          "secret",
+          "farewell",
+          "stay"
+        ],
+        "meaning": "現場で確定した結末",
+        "writer": "story.action",
+        "scope": "quest",
+        "lifetime": "保存・再開・完了後まで保持"
+      }
+    ],
+    "graph": [
+      {
+        "id": "entry",
+        "text": "サビが外套の襟を立てた。「行き先は内緒だ。港まで頼む」。木戸の向こうで、昼の仕込みの鐘が鳴る。",
+        "options": [
+          {
+            "id": "alley",
+            "text": "裏通りを行く",
+            "to": "alley",
+            "action": "entry_alley"
+          },
+          {
+            "id": "market",
+            "text": "市場を抜ける",
+            "to": "market",
+            "action": "entry_market"
+          }
+        ]
+      },
+      {
+        "id": "alley",
+        "text": "サビが肩越しに振り返った。後をついてきた助手が息を切らして布包みを差し出す。布の端に、研いだばかりの刃が光った。",
+        "options": [
+          {
+            "id": "send",
+            "text": "行き先を伏せて港へ",
+            "to": "port",
+            "action": "alley_send"
+          },
+          {
+            "id": "listen",
+            "text": "助手の話を聞く",
+            "to": "alleyKnife",
+            "action": "alley_listen"
+          }
+        ]
+      },
+      {
+        "id": "alleyKnife",
+        "text": "「忘れ物です」。サビは刃の角度を指で確かめた。「退職は親方も承知だ。追われてるような気がしたのは、俺の方だ」。助手は自分の献立を初めて任されたと笑った。",
+        "options": [
+          {
+            "id": "port",
+            "text": "港へ向かう",
+            "to": "port",
+            "action": "alleyKnife_port"
+          },
+          {
+            "id": "schedule",
+            "text": "戻れる便を確かめる",
+            "to": "alleyTime",
+            "action": "alleyKnife_schedule"
+          }
+        ]
+      },
+      {
+        "id": "alleyTime",
+        "text": "次の船まで一刻ある。厨房に寄っても乗れると確かめると、サビが自分で言った。「あいつの料理、ひと口だけ味見していくか」",
+        "options": [
+          {
+            "id": "return",
+            "text": "サビと厨房へ戻る",
+            "to": "taste",
+            "action": "alleyTime_return"
+          },
+          {
+            "id": "port",
+            "text": "そのまま港へ",
+            "to": "port",
+            "action": "alleyTime_port"
+          }
+        ]
+      },
+      {
+        "id": "market",
+        "text": "サビが肩越しに振り返った。後をついてきた助手が息を切らして布包みを差し出す。布の端に、研いだばかりの刃が光った。",
+        "options": [
+          {
+            "id": "send",
+            "text": "行き先を伏せて港へ",
+            "to": "port",
+            "action": "market_send"
+          },
+          {
+            "id": "listen",
+            "text": "助手の話を聞く",
+            "to": "marketKnife",
+            "action": "market_listen"
+          }
+        ]
+      },
+      {
+        "id": "marketKnife",
+        "text": "「忘れ物です」。サビは刃の角度を指で確かめた。「退職は親方も承知だ。追われてるような気がしたのは、俺の方だ」。助手は自分の献立を初めて任されたと笑った。",
+        "options": [
+          {
+            "id": "port",
+            "text": "港へ向かう",
+            "to": "port",
+            "action": "marketKnife_port"
+          },
+          {
+            "id": "schedule",
+            "text": "戻れる便を確かめる",
+            "to": "marketTime",
+            "action": "marketKnife_schedule"
+          }
+        ]
+      },
+      {
+        "id": "marketTime",
+        "text": "次の船まで一刻ある。厨房に寄っても乗れると確かめると、サビが自分で言った。「あいつの料理、ひと口だけ味見していくか」",
+        "options": [
+          {
+            "id": "return",
+            "text": "サビと厨房へ戻る",
+            "to": "taste",
+            "action": "marketTime_return"
+          },
+          {
+            "id": "port",
+            "text": "そのまま港へ",
+            "to": "port",
+            "action": "marketTime_port"
+          }
+        ]
+      },
+      {
+        "id": "taste",
+        "text": "「塩が少し薄いぞ」。助手は味見をして、そのまま皿を出した。厨房長は新しい献立の横に席をひとつ空けた。",
+        "options": [
+          {
+            "id": "sail",
+            "text": "別れを告げて港へ",
+            "to": "port",
+            "action": "taste_sail"
+          },
+          {
+            "id": "stay",
+            "text": "別の役目を相談する",
+            "to": "@stay",
+            "action": "taste_stay"
+          }
+        ]
+      },
+      {
+        "id": "port",
+        "text": "サビは桟橋に立ち、自分で船名を確かめた。行き先を尋ねる者はいない。",
+        "options": [
+          {
+            "id": "board",
+            "text": "船を見送る",
+            "to": "@secret",
+            "action": "port_board",
+            "when": {
+              "op": "not",
+              "arg": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q115.values.farewell"
+                },
+                "right": true
+              }
+            },
+            "visibleWhen": {
+              "op": "not",
+              "arg": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q115.values.farewell"
+                },
+                "right": true
+              }
+            }
+          },
+          {
+            "id": "wave",
+            "text": "船を見送る",
+            "to": "@farewell",
+            "action": "port_wave",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q115.values.farewell"
+              },
+              "right": true
+            },
+            "visibleWhen": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q115.values.farewell"
+              },
+              "right": true
+            }
+          }
+        ]
+      }
+    ],
+    "standard": {
+      "id": "game-scenario-model",
+      "version": "1.1",
+      "source": "https://app.notion.com/p/v1-1-3dac3c1966b38069ab3bf87729e453c4",
+      "adapter": "adv-story-state/1",
+      "scope": "quest-episode"
+    },
+    "edition": {
+      "id": "e2",
+      "revision": 1,
+      "inherits": "e1"
+    },
+    "entryScript": "q115.field.visit",
+    "preserveAcceptedRoute": true,
+    "currentStoryScriptPrefix": "q115.field.",
+    "interruptionRoutes": [],
+    "interruptionEntries": []
+  },
+  "scripts": {
+    "q115.scene.entry": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q115.node",
+          "value": "entry"
+        },
+        {
+          "op": "say",
+          "text": "裏道の影が近づく。サビは追手だと言うが、影は包丁の包みを掲げた助手だった。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "send",
+              "text": "助手を追い返し、港へ急ぐ",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q115.end.secret"
+                }
+              ]
+            },
+            {
+              "id": "listen",
+              "text": "包丁を届けた理由を聞く",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q115.scene.knife"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q115.scene.knife": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q115.node",
+          "value": "knife"
+        },
+        {
+          "op": "say",
+          "text": "包丁は丁寧に研がれている。「退職は承知しています。厨房も動いてます」助手は自分の献立が試せると嬉しそうだった。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "port",
+              "text": "包丁を受け取り、そのまま港へ",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q115.end.secret"
+                }
+              ]
+            },
+            {
+              "id": "farewell",
+              "text": "次の船に間に合う挨拶をサビへ提案する",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q115.scene.farewell"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q115.scene.farewell": {
+      "commands": [
+        {
+          "op": "set",
+          "target": "flags.quest.q115.node",
+          "value": "farewell"
+        },
+        {
+          "op": "say",
+          "text": "サビは厨房へ一度寄ると答えた。助手の料理を食べると、塩加減に文句を付ける。助手は初めて直さなかった。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "sail",
+              "text": "別れを告げ、予定の便で発つ",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q115.end.farewell"
+                }
+              ]
+            },
+            {
+              "id": "stay",
+              "text": "サビが望む別の立場を雇い主と相談する",
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "jump",
+                  "script": "q115.end.stay"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q115.end.secret": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q115.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "港までの護衛は済んだ。追手は現れず、包丁の包みだけがサビの膝に残った。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q115",
+              "outcome": "secret"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q115.end.farewell": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q115.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "船の時刻に間に合った。サビは厨房の失敗を心配する話を、少しだけ短くした。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q115",
+              "outcome": "farewell"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q115.end.stay": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q115.stage"
+            },
+            "right": "active"
+          },
+          "then": [
+            {
+              "op": "say",
+              "text": "サビは常勤へ戻らず、時折助言する立場を話し合った。助手の献立はそのまま食卓へ出た。"
+            },
+            {
+              "op": "quest.complete",
+              "quest": "q115",
+              "outcome": "stay"
+            }
+          ],
+          "else": []
+        }
+      ]
+    },
+    "q115.visit": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "quests.q115.stage"
+            },
+            "right": "completed"
+          },
+          "then": [
+            {
+              "op": "switch",
+              "value": {
+                "ref": "quests.q115.outcome"
+              },
+              "cases": [
+                {
+                  "equals": "secret",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "港までの護衛は済んだ。追手は現れず、包丁の包みだけがサビの膝に残った。"
+                    }
+                  ]
+                },
+                {
+                  "equals": "farewell",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "船の時刻に間に合った。サビは厨房の失敗を心配する話を、少しだけ短くした。"
+                    }
+                  ]
+                },
+                {
+                  "equals": "stay",
+                  "commands": [
+                    {
+                      "op": "say",
+                      "text": "サビは常勤へ戻らず、時折助言する立場を話し合った。助手の献立はそのまま食卓へ出た。"
+                    }
+                  ]
+                }
+              ],
+              "default": []
+            }
+          ],
+          "else": [
+            {
+              "op": "switch",
+              "value": {
+                "ref": "flags.quest.q115.node"
+              },
+              "cases": [
+                {
+                  "equals": "entry",
+                  "commands": [
+                    {
+                      "op": "jump",
+                      "script": "q115.scene.entry"
+                    }
+                  ]
+                },
+                {
+                  "equals": "knife",
+                  "commands": [
+                    {
+                      "op": "jump",
+                      "script": "q115.scene.knife"
+                    }
+                  ]
+                },
+                {
+                  "equals": "farewell",
+                  "commands": [
+                    {
+                      "op": "jump",
+                      "script": "q115.scene.farewell"
+                    }
+                  ]
+                }
+              ],
+              "default": [
+                {
+                  "op": "jump",
+                  "script": "q115.scene.entry"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q115.field.entry": {
+      "storyQuest": "q115",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q115",
+          "scene": "entry"
+        },
+        {
+          "op": "narrate",
+          "text": "サビが外套の襟を立てた。「行き先は内緒だ。港まで頼む」。木戸の向こうで、昼の仕込みの鐘が鳴る。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "alley",
+              "text": "裏通りを行く",
+              "storyAction": {
+                "quest": "q115",
+                "action": "entry_alley"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q115",
+                  "action": "entry_alley"
+                }
+              ]
+            },
+            {
+              "id": "market",
+              "text": "市場を抜ける",
+              "storyAction": {
+                "quest": "q115",
+                "action": "entry_market"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q115",
+                  "action": "entry_market"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q115.field.alley": {
+      "storyQuest": "q115",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q115",
+          "scene": "alley"
+        },
+        {
+          "op": "narrate",
+          "text": "サビが肩越しに振り返った。後をついてきた助手が息を切らして布包みを差し出す。布の端に、研いだばかりの刃が光った。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "send",
+              "text": "行き先を伏せて港へ",
+              "storyAction": {
+                "quest": "q115",
+                "action": "alley_send"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q115",
+                  "action": "alley_send"
+                }
+              ]
+            },
+            {
+              "id": "listen",
+              "text": "助手の話を聞く",
+              "storyAction": {
+                "quest": "q115",
+                "action": "alley_listen"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q115",
+                  "action": "alley_listen"
+                },
+                {
+                  "op": "jump",
+                  "script": "q115.field.alleyKnife"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q115.field.alleyKnife": {
+      "storyQuest": "q115",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q115",
+          "scene": "alleyKnife"
+        },
+        {
+          "op": "narrate",
+          "text": "「忘れ物です」。サビは刃の角度を指で確かめた。「退職は親方も承知だ。追われてるような気がしたのは、俺の方だ」。助手は自分の献立を初めて任されたと笑った。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "port",
+              "text": "港へ向かう",
+              "storyAction": {
+                "quest": "q115",
+                "action": "alleyKnife_port"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q115",
+                  "action": "alleyKnife_port"
+                }
+              ]
+            },
+            {
+              "id": "schedule",
+              "text": "戻れる便を確かめる",
+              "storyAction": {
+                "quest": "q115",
+                "action": "alleyKnife_schedule"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q115",
+                  "action": "alleyKnife_schedule"
+                },
+                {
+                  "op": "jump",
+                  "script": "q115.field.alleyTime"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q115.field.alleyTime": {
+      "storyQuest": "q115",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q115",
+          "scene": "alleyTime"
+        },
+        {
+          "op": "narrate",
+          "text": "次の船まで一刻ある。厨房に寄っても乗れると確かめると、サビが自分で言った。「あいつの料理、ひと口だけ味見していくか」"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "return",
+              "text": "サビと厨房へ戻る",
+              "storyAction": {
+                "quest": "q115",
+                "action": "alleyTime_return"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q115",
+                  "action": "alleyTime_return"
+                }
+              ]
+            },
+            {
+              "id": "port",
+              "text": "そのまま港へ",
+              "storyAction": {
+                "quest": "q115",
+                "action": "alleyTime_port"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q115",
+                  "action": "alleyTime_port"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q115.field.market": {
+      "storyQuest": "q115",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q115",
+          "scene": "market"
+        },
+        {
+          "op": "narrate",
+          "text": "サビが肩越しに振り返った。後をついてきた助手が息を切らして布包みを差し出す。布の端に、研いだばかりの刃が光った。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "send",
+              "text": "行き先を伏せて港へ",
+              "storyAction": {
+                "quest": "q115",
+                "action": "market_send"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q115",
+                  "action": "market_send"
+                }
+              ]
+            },
+            {
+              "id": "listen",
+              "text": "助手の話を聞く",
+              "storyAction": {
+                "quest": "q115",
+                "action": "market_listen"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q115",
+                  "action": "market_listen"
+                },
+                {
+                  "op": "jump",
+                  "script": "q115.field.marketKnife"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q115.field.marketKnife": {
+      "storyQuest": "q115",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q115",
+          "scene": "marketKnife"
+        },
+        {
+          "op": "narrate",
+          "text": "「忘れ物です」。サビは刃の角度を指で確かめた。「退職は親方も承知だ。追われてるような気がしたのは、俺の方だ」。助手は自分の献立を初めて任されたと笑った。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "port",
+              "text": "港へ向かう",
+              "storyAction": {
+                "quest": "q115",
+                "action": "marketKnife_port"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q115",
+                  "action": "marketKnife_port"
+                }
+              ]
+            },
+            {
+              "id": "schedule",
+              "text": "戻れる便を確かめる",
+              "storyAction": {
+                "quest": "q115",
+                "action": "marketKnife_schedule"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q115",
+                  "action": "marketKnife_schedule"
+                },
+                {
+                  "op": "jump",
+                  "script": "q115.field.marketTime"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q115.field.marketTime": {
+      "storyQuest": "q115",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q115",
+          "scene": "marketTime"
+        },
+        {
+          "op": "narrate",
+          "text": "次の船まで一刻ある。厨房に寄っても乗れると確かめると、サビが自分で言った。「あいつの料理、ひと口だけ味見していくか」"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "return",
+              "text": "サビと厨房へ戻る",
+              "storyAction": {
+                "quest": "q115",
+                "action": "marketTime_return"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q115",
+                  "action": "marketTime_return"
+                }
+              ]
+            },
+            {
+              "id": "port",
+              "text": "そのまま港へ",
+              "storyAction": {
+                "quest": "q115",
+                "action": "marketTime_port"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q115",
+                  "action": "marketTime_port"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q115.field.taste": {
+      "storyQuest": "q115",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q115",
+          "scene": "taste"
+        },
+        {
+          "op": "narrate",
+          "text": "「塩が少し薄いぞ」。助手は味見をして、そのまま皿を出した。厨房長は新しい献立の横に席をひとつ空けた。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "sail",
+              "text": "別れを告げて港へ",
+              "storyAction": {
+                "quest": "q115",
+                "action": "taste_sail"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q115",
+                  "action": "taste_sail"
+                }
+              ]
+            },
+            {
+              "id": "stay",
+              "text": "別の役目を相談する",
+              "storyAction": {
+                "quest": "q115",
+                "action": "taste_stay"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q115",
+                  "action": "taste_stay"
+                },
+                {
+                  "op": "jump",
+                  "script": "q115.field.end.stay"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q115.field.port": {
+      "storyQuest": "q115",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q115",
+          "scene": "port"
+        },
+        {
+          "op": "narrate",
+          "text": "サビは桟橋に立ち、自分で船名を確かめた。行き先を尋ねる者はいない。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "board",
+              "text": "船を見送る",
+              "storyAction": {
+                "quest": "q115",
+                "action": "port_board"
+              },
+              "condition": {
+                "op": "not",
+                "arg": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q115.values.farewell"
+                  },
+                  "right": true
+                }
+              },
+              "visibleWhen": {
+                "op": "not",
+                "arg": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q115.values.farewell"
+                  },
+                  "right": true
+                }
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q115",
+                  "action": "port_board"
+                },
+                {
+                  "op": "jump",
+                  "script": "q115.field.end.secret"
+                }
+              ]
+            },
+            {
+              "id": "wave",
+              "text": "船を見送る",
+              "storyAction": {
+                "quest": "q115",
+                "action": "port_wave"
+              },
+              "condition": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q115.values.farewell"
+                },
+                "right": true
+              },
+              "visibleWhen": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q115.values.farewell"
+                },
+                "right": true
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q115",
+                  "action": "port_wave"
+                },
+                {
+                  "op": "jump",
+                  "script": "q115.field.end.farewell"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q115.field.end.secret": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q115.end.secret"
+        }
+      ]
+    },
+    "q115.field.end.farewell": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q115.end.farewell"
+        }
+      ]
+    },
+    "q115.field.end.stay": {
+      "commands": [
+        {
+          "op": "jump",
+          "script": "q115.end.stay"
+        }
+      ]
+    },
+    "q115.field.visit": {
+      "commands": [
+        {
+          "op": "if",
+          "condition": {
+            "op": "eq",
+            "left": {
+              "ref": "flags.legacyStoryRoutes.q115"
+            },
+            "right": true
+          },
+          "then": [
+            {
+              "op": "jump",
+              "script": "q115.visit"
+            }
+          ],
+          "else": [
+            {
+              "op": "if",
+              "condition": {
+                "op": "eq",
+                "left": {
+                  "ref": "quests.q115.stage"
+                },
+                "right": "completed"
+              },
+              "then": [
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "quests.q115.outcome"
+                  },
+                  "cases": [
+                    {
+                      "equals": "secret",
+                      "commands": [
+                        {
+                          "op": "narrate",
+                          "text": "港までの護衛は済んだ。追手は現れず、包丁の包みだけがサビの膝に残った。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "farewell",
+                      "commands": [
+                        {
+                          "op": "narrate",
+                          "text": "船の時刻に間に合った。サビは厨房の失敗を心配する話を、少しだけ短くした。"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "stay",
+                      "commands": [
+                        {
+                          "op": "narrate",
+                          "text": "サビは常勤へ戻らず、時折助言する立場を話し合った。助手の献立はそのまま食卓へ出た。"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": []
+                }
+              ],
+              "else": [
+                {
+                  "op": "story.init",
+                  "quest": "q115"
+                },
+                {
+                  "op": "switch",
+                  "value": {
+                    "ref": "stories.q115.scene"
+                  },
+                  "cases": [
+                    {
+                      "equals": "entry",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q115.field.entry"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "alley",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q115.field.alley"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "alleyKnife",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q115.field.alleyKnife"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "alleyTime",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q115.field.alleyTime"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "market",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q115.field.market"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "marketKnife",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q115.field.marketKnife"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "marketTime",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q115.field.marketTime"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "taste",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q115.field.taste"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "port",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q115.field.port"
+                        }
+                      ]
+                    }
+                  ],
+                  "default": [
+                    {
+                      "op": "jump",
+                      "script": "q115.field.entry"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "story": {
+    "version": 1,
+    "modelVersion": "1.1",
+    "places": {
+      "gate": "宮廷の裏門",
+      "alley": "裏通り",
+      "market": "朝の市場",
+      "kitchen": "宮廷の厨房",
+      "port": "出港桟橋",
+      "transit": "移動中（現在地はワールド状態）"
+    },
+    "connections": [
+      [
+        "transit",
+        "gate"
+      ],
+      [
+        "transit",
+        "alley"
+      ],
+      [
+        "transit",
+        "market"
+      ],
+      [
+        "transit",
+        "kitchen"
+      ],
+      [
+        "transit",
+        "port"
+      ]
+    ],
+    "registry": {
+      "partyAt": {
+        "type": "enum",
+        "initial": "gate",
+        "values": [
+          "gate",
+          "alley",
+          "market",
+          "kitchen",
+          "port",
+          "transit"
+        ],
+        "meaning": "party の所在または保持者"
+      },
+      "sabiAt": {
+        "type": "enum",
+        "initial": "gate",
+        "values": [
+          "gate",
+          "alley",
+          "market",
+          "kitchen",
+          "port",
+          "transit"
+        ],
+        "meaning": "sabi の所在または保持者"
+      },
+      "helperAt": {
+        "type": "enum",
+        "initial": "kitchen",
+        "values": [
+          "gate",
+          "alley",
+          "market",
+          "kitchen",
+          "port",
+          "transit"
+        ],
+        "meaning": "helper の所在または保持者"
+      },
+      "employerAt": {
+        "type": "enum",
+        "initial": "kitchen",
+        "values": [
+          "gate",
+          "alley",
+          "market",
+          "kitchen",
+          "port",
+          "transit"
+        ],
+        "meaning": "employer の所在または保持者"
+      },
+      "knifeAt": {
+        "type": "enum",
+        "initial": "helper",
+        "values": [
+          "gate",
+          "alley",
+          "market",
+          "kitchen",
+          "port",
+          "transit",
+          "party",
+          "sabi",
+          "helper",
+          "employer"
+        ],
+        "meaning": "knife の所在または保持者"
+      },
+      "terms": {
+        "type": "boolean",
+        "initial": false,
+        "meaning": "terms"
+      },
+      "timetable": {
+        "type": "boolean",
+        "initial": false,
+        "meaning": "timetable"
+      },
+      "farewell": {
+        "type": "boolean",
+        "initial": false,
+        "meaning": "farewell"
+      },
+      "stay": {
+        "type": "boolean",
+        "initial": false,
+        "meaning": "stay"
+      },
+      "resolution": {
+        "type": "enum",
+        "initial": "open",
+        "values": [
+          "open",
+          "secret",
+          "farewell",
+          "stay"
+        ],
+        "meaning": "現場で確定した結末"
+      }
+    },
+    "entities": {
+      "party": {
+        "holder": "partyAt",
+        "kind": "group"
+      },
+      "sabi": {
+        "holder": "sabiAt",
+        "kind": "person",
+        "character": "e2_q115_sabi"
+      },
+      "helper": {
+        "holder": "helperAt",
+        "kind": "person",
+        "character": "e2_q115_helper"
+      },
+      "employer": {
+        "holder": "employerAt",
+        "kind": "person",
+        "character": "e2_q115_employer"
+      },
+      "knife": {
+        "holder": "knifeAt",
+        "kind": "item"
+      }
+    },
+    "propositions": {},
+    "initialKnowledge": {},
+    "invariants": [],
+    "scenes": {
+      "entry": {
+        "title": "宮廷の裏門",
+        "place": "gate",
+        "cast": [
+          {
+            "entity": "sabi",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q115.values.sabiAt"
+              },
+              "right": "gate"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
+      "alley": {
+        "title": "裏通り",
+        "place": "alley",
+        "cast": [
+          {
+            "entity": "sabi",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q115.values.sabiAt"
+              },
+              "right": "alley"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "helper",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q115.values.helperAt"
+              },
+              "right": "alley"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      },
+      "alleyKnife": {
+        "title": "裏通り",
+        "place": "alley",
+        "cast": [
+          {
+            "entity": "sabi",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q115.values.sabiAt"
+              },
+              "right": "alley"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "helper",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q115.values.helperAt"
+              },
+              "right": "alley"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      },
+      "alleyTime": {
+        "title": "裏通り",
+        "place": "alley",
+        "cast": [
+          {
+            "entity": "sabi",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q115.values.sabiAt"
+              },
+              "right": "alley"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "helper",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q115.values.helperAt"
+              },
+              "right": "alley"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      },
+      "market": {
+        "title": "朝の市場",
+        "place": "market",
+        "cast": [
+          {
+            "entity": "sabi",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q115.values.sabiAt"
+              },
+              "right": "market"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "helper",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q115.values.helperAt"
+              },
+              "right": "market"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      },
+      "marketKnife": {
+        "title": "朝の市場",
+        "place": "market",
+        "cast": [
+          {
+            "entity": "sabi",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q115.values.sabiAt"
+              },
+              "right": "market"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "helper",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q115.values.helperAt"
+              },
+              "right": "market"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      },
+      "marketTime": {
+        "title": "朝の市場",
+        "place": "market",
+        "cast": [
+          {
+            "entity": "sabi",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q115.values.sabiAt"
+              },
+              "right": "market"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "helper",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q115.values.helperAt"
+              },
+              "right": "market"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      },
+      "taste": {
+        "title": "宮廷の厨房",
+        "place": "kitchen",
+        "cast": [
+          {
+            "entity": "sabi",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q115.values.sabiAt"
+              },
+              "right": "kitchen"
+            },
+            "display": {
+              "x": 17,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "helper",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q115.values.helperAt"
+              },
+              "right": "kitchen"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          },
+          {
+            "entity": "employer",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q115.values.employerAt"
+              },
+              "right": "kitchen"
+            },
+            "display": {
+              "x": 83,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 2
+            }
+          }
+        ],
+        "requires": true
+      },
+      "port": {
+        "title": "出港桟橋",
+        "place": "port",
+        "cast": [
+          {
+            "entity": "sabi",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q115.values.sabiAt"
+              },
+              "right": "port"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      }
+    },
+    "actions": {
+      "entry_alley": {
+        "from": [
+          "entry"
+        ],
+        "to": "alley",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "sabi"
+            ],
+            "path": [
+              "transit",
+              "alley"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          },
+          {
+            "op": "move",
+            "entities": [
+              "helper"
+            ],
+            "path": [
+              "kitchen",
+              "transit",
+              "alley"
+            ]
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "alley",
+          "companions": [
+            "sabi"
+          ]
+        },
+        "depart": []
+      },
+      "entry_market": {
+        "from": [
+          "entry"
+        ],
+        "to": "market",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "sabi"
+            ],
+            "path": [
+              "transit",
+              "market"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          },
+          {
+            "op": "move",
+            "entities": [
+              "helper"
+            ],
+            "path": [
+              "kitchen",
+              "transit",
+              "market"
+            ]
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "market",
+          "companions": [
+            "sabi"
+          ]
+        },
+        "depart": []
+      },
+      "alley_send": {
+        "from": [
+          "alley"
+        ],
+        "to": "port",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "sabi"
+            ],
+            "path": [
+              "transit",
+              "port"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "port",
+          "companions": [
+            "sabi"
+          ]
+        },
+        "depart": []
+      },
+      "alley_listen": {
+        "from": [
+          "alley"
+        ],
+        "to": "alleyKnife",
+        "requires": true,
+        "effects": [
+          {
+            "op": "transfer",
+            "entity": "knife",
+            "from": "helper",
+            "to": "sabi"
+          },
+          {
+            "op": "set",
+            "key": "terms",
+            "value": true
+          }
+        ],
+        "once": true
+      },
+      "alleyKnife_port": {
+        "from": [
+          "alleyKnife"
+        ],
+        "to": "port",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "sabi"
+            ],
+            "path": [
+              "transit",
+              "port"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "port",
+          "companions": [
+            "sabi"
+          ]
+        },
+        "depart": []
+      },
+      "alleyKnife_schedule": {
+        "from": [
+          "alleyKnife"
+        ],
+        "to": "alleyTime",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "terms",
+            "value": true
+          },
+          {
+            "op": "set",
+            "key": "timetable",
+            "value": true
+          }
+        ],
+        "once": true
+      },
+      "alleyTime_return": {
+        "from": [
+          "alleyTime"
+        ],
+        "to": "taste",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "sabi",
+              "helper"
+            ],
+            "path": [
+              "transit",
+              "kitchen"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "kitchen",
+          "companions": [
+            "sabi",
+            "helper"
+          ]
+        },
+        "depart": []
+      },
+      "alleyTime_port": {
+        "from": [
+          "alleyTime"
+        ],
+        "to": "port",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "sabi"
+            ],
+            "path": [
+              "transit",
+              "port"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "port",
+          "companions": [
+            "sabi"
+          ]
+        },
+        "depart": []
+      },
+      "market_send": {
+        "from": [
+          "market"
+        ],
+        "to": "port",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "sabi"
+            ],
+            "path": [
+              "transit",
+              "port"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "port",
+          "companions": [
+            "sabi"
+          ]
+        },
+        "depart": []
+      },
+      "market_listen": {
+        "from": [
+          "market"
+        ],
+        "to": "marketKnife",
+        "requires": true,
+        "effects": [
+          {
+            "op": "transfer",
+            "entity": "knife",
+            "from": "helper",
+            "to": "sabi"
+          },
+          {
+            "op": "set",
+            "key": "terms",
+            "value": true
+          }
+        ],
+        "once": true
+      },
+      "marketKnife_port": {
+        "from": [
+          "marketKnife"
+        ],
+        "to": "port",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "sabi"
+            ],
+            "path": [
+              "transit",
+              "port"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "port",
+          "companions": [
+            "sabi"
+          ]
+        },
+        "depart": []
+      },
+      "marketKnife_schedule": {
+        "from": [
+          "marketKnife"
+        ],
+        "to": "marketTime",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "terms",
+            "value": true
+          },
+          {
+            "op": "set",
+            "key": "timetable",
+            "value": true
+          }
+        ],
+        "once": true
+      },
+      "marketTime_return": {
+        "from": [
+          "marketTime"
+        ],
+        "to": "taste",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "sabi",
+              "helper"
+            ],
+            "path": [
+              "transit",
+              "kitchen"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "kitchen",
+          "companions": [
+            "sabi",
+            "helper"
+          ]
+        },
+        "depart": []
+      },
+      "marketTime_port": {
+        "from": [
+          "marketTime"
+        ],
+        "to": "port",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "sabi"
+            ],
+            "path": [
+              "transit",
+              "port"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "port",
+          "companions": [
+            "sabi"
+          ]
+        },
+        "depart": []
+      },
+      "taste_sail": {
+        "from": [
+          "taste"
+        ],
+        "to": "port",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "sabi"
+            ],
+            "path": [
+              "transit",
+              "port"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "port",
+          "companions": [
+            "sabi"
+          ]
+        },
+        "depart": [
+          {
+            "op": "set",
+            "key": "farewell",
+            "value": true
+          }
+        ]
+      },
+      "taste_stay": {
+        "from": [
+          "taste"
+        ],
+        "ending": "stay",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "stay",
+            "value": true
+          },
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "stay"
+          }
+        ],
+        "once": true
+      },
+      "port_board": {
+        "from": [
+          "port"
+        ],
+        "ending": "secret",
+        "requires": {
+          "op": "not",
+          "arg": {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q115.values.farewell"
+            },
+            "right": true
+          }
+        },
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "secret"
+          }
+        ],
+        "once": true
+      },
+      "port_wave": {
+        "from": [
+          "port"
+        ],
+        "ending": "farewell",
+        "requires": {
+          "op": "eq",
+          "left": {
+            "ref": "stories.q115.values.farewell"
+          },
+          "right": true
+        },
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "farewell"
+          }
+        ],
+        "once": true
+      }
+    },
+    "endings": {
+      "secret": {
+        "op": "and",
+        "args": [
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q115.values.sabiAt"
+            },
+            "right": "port"
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q115.values.resolution"
+            },
+            "right": "secret"
+          }
+        ]
+      },
+      "farewell": {
+        "op": "and",
+        "args": [
+          {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q115.values.sabiAt"
+                },
+                "right": "port"
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q115.values.farewell"
+                },
+                "right": true
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q115.values.timetable"
+                },
+                "right": true
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q115.values.resolution"
+            },
+            "right": "farewell"
+          }
+        ]
+      },
+      "stay": {
+        "op": "and",
+        "args": [
+          {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q115.values.sabiAt"
+                },
+                "right": "kitchen"
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q115.values.stay"
+                },
+                "right": true
+              }
+            ]
+          },
+          {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q115.values.resolution"
+            },
+            "right": "stay"
+          }
+        ]
+      }
+    },
+    "worldPlaces": {
+      "gate": {
+        "kind": "town",
+        "location": "e2_q115_gate"
+      },
+      "alley": {
+        "kind": "town",
+        "location": "e2_q115_alley"
+      },
+      "market": {
+        "kind": "town",
+        "location": "e2_q115_market"
+      },
+      "kitchen": {
+        "kind": "town",
+        "location": "e2_q115_kitchen"
+      },
+      "port": {
+        "kind": "town",
+        "location": "e2_q115_port"
+      }
+    },
+    "revision": 1
+  }
+}
