@@ -57,7 +57,7 @@ try{
     assert.match(await page.locator('.battle-preemptive').textContent(),/残り3回/);await page.getByRole('button',{name:'行動を進める',exact:true}).click();assert.match(await page.locator('.battle-preemptive').textContent(),/残り2回/);
     await page.locator('[data-focus="skill:guard"]').click();assert.match(await page.locator('.battle-preemptive').textContent(),/残り1回/);await page.evaluate(()=>h.roundtrip());
     await page.screenshot({path:path.join(output,`${layout}-${width}-preemptive.png`)});
-    await page.locator('[data-focus="skill:guard"]').click();assert.equal(await page.locator('.battle-preemptive').count(),0);
+    await page.locator('[data-focus="skill:guard"]').click();assert.equal(await page.locator('.battle-preemptive').textContent(),'味方が先制しました。');
     checks.push({layout,width,skills:true,recon:true,stun:true,preemptive:true,save:true});
   }
   assert.deepEqual(errors,[]);await fs.writeFile(path.join(output,'checks.json'),JSON.stringify(checks,null,2));console.log(`SCOUT BROWSER: ${checks.length} layout/width combinations passed`);

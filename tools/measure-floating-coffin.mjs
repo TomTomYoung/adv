@@ -14,7 +14,12 @@ function partyFight(g){
     assert.ok(--fuel,'battle must terminate');
     if(g.state.waiting?.type==='text'){drain(g);continue;}
     const id=activeActor(g),actor=g.state.actors[id],skills=g.skills(id),enemies=g.state.battle.enemies.filter(e=>e.hp>0);
-    const injured=g.state.members.filter(id=>g.state.actors[id].hp>0).sort((a,b)=>g.state.actors[a].hp/g.stats(a).hp-g.state.actors[b].hp/g.stats(b).hp)[0];
+    const living=g.state.members.filter(id=>g.state.actors[id].hp>0);
+    if(g.state.journey && g.data.encounters[g.state.battle.encounter].escape && living.length*2<=g.state.members.length){
+      assert.ok(g.dispatch({type:'battle',action:'escape'}));
+      continue;
+    }
+    const injured=living.sort((a,b)=>g.state.actors[a].hp/g.stats(a).hp-g.state.actors[b].hp/g.stats(b).hp)[0];
     let skill='attack',target=enemies[0].instance;
     if(skills.includes('heal')&&actor.mp>=4&&g.state.actors[injured].hp<g.stats(injured).hp*.7){skill='heal';target=injured;}
     else{
