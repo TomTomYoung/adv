@@ -1,3 +1,4 @@
+import snowQuest, {snowRoad} from '../authoring/editions/e2/story-q113.mjs';
 import {buildRiverside} from '../authoring/editions/e2/hikarigaeri-districts.mjs';
 import wagonQuest, {pass} from '../authoring/editions/e2/story-q111.mjs';
 import {extendCanalQuarter} from './build-canal-world-routes.mjs';
@@ -69,7 +70,8 @@ export async function buildOddlandGeography({check=false}={}){
   extendTwoGravesGeography(bundle);
   extendCanalQuarter(bundle);
   bundle.additions.locations[pass.id]=pass;
-  Object.assign(bundle.additions.locations,wagonQuest.locations);
+  bundle.additions.locations[snowRoad.id]=snowRoad;
+  Object.assign(bundle.additions.locations,wagonQuest.locations,snowQuest.locations);
   extendWhiteDebtGeography(bundle);
   extendCrownGeography(bundle);
   buildRiverside(bundle);
