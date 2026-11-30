@@ -123,6 +123,21 @@ try{
   assert.match(await trapRows.filter({hasText:'ダミー罠'}).innerText(),/3基.*先に1基ずつ/);
   assert.match(await trapRows.filter({hasText:'踏み板罠'}).innerText(),/設置者.*200%/);
   assert.match(await trapRows.filter({hasText:'吊り天井'}).innerText(),/同じ巡.*2体.*250%/);
+  const expectedTraps=await trapRows.evaluateAll(rows=>rows.map(row=>['Lv'+row.cells[0].textContent,row.cells[1].textContent]));
+  const catalogLink=guide.locator('#traps a[href*="TRAP_CATALOG.html"]');
+  assert.equal(await catalogLink.count(),1);
+  await catalogLink.click();
+  await guide.getByRole('heading',{name:'戦闘罠一覧'}).waitFor();
+  const entries=guide.locator('#traps details');
+  assert.deepEqual(await entries.evaluateAll(list=>list.map(entry=>[
+    entry.querySelector('.level').textContent,entry.querySelector('.trap-name').textContent
+  ])),expectedTraps);
+  assert.equal(await entries.locator('dt').filter({hasText:/^罠誘発$/}).count(),expectedTraps.length);
+  await guide.locator('#dummy summary').click();
+  await guide.getByText('ダミーは選べない。',{exact:false}).waitFor();
+  assert.equal(await guide.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+  await guide.goBack();
+  await guide.locator('#trap-table tbody tr').first().waitFor();
   await guide.locator('#nav-medicines').click();
   await guide.locator('#medicines').waitFor();
   const medicineRows=guide.locator('#medicine-table tbody tr');
