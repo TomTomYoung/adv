@@ -1,3 +1,4 @@
+import {buildRescueRoute} from './build-q112-world-route.mjs';
 import wagonQuest from '../authoring/editions/e2/story-q111.mjs';
 import {compilePreservedWorldQuest,buildPreservedWorldFile} from './preserved-world-quest.mjs';
 import {buildCanalWorldRoutes} from './build-canal-world-routes.mjs';
@@ -197,6 +198,7 @@ export async function buildScenarioEditions({check=false}={}){
   for(const key of Object.keys(original.outcomes))q.scripts[q.id+'.pass.end.'+key]={commands:[{op:'jump',script:q.id+'.end.'+key}]};
   return q;
  },{check});
+ await buildRescueRoute({check});
  await buildCompanionEdition({check});
  const geography=await buildOddlandGeography({check});
  await buildSalomeGeography(geography,{check});

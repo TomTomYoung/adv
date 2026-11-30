@@ -132,8 +132,11 @@ export function storyActionPlan(data,state,id,actionId,{depart=false,arrive=fals
   if(a.ending&&!check(d.endings[a.ending],state,id,s))throw Error(`${id}/${a.ending}: 結末条件不成立`);
   return {story:s,gold,inventory};
 }
-export function applyStoryAction(engine,id,action){
-  const plan=storyActionPlan(engine.data,engine.state,id,action,{continuing:continuesWorldConversation(engine,id)});
+export function applyStoryAction(engine,id,action,{afterDefeat=false}={}){
+  // A battle loss moves the party to its return town before the authored callback.
+  // NPCs may settle an ending there while the party keeps its actual position.
+  const settleAfterRescue=afterDefeat&&engine.state.mode==='town'&&Boolean(engine.data.quests[id]?.story?.actions[action]?.ending);
+  const plan=storyActionPlan(engine.data,engine.state,id,action,{continuing:settleAfterRescue||continuesWorldConversation(engine,id)});
   // There is no await or text/save boundary between these assignments.
   engine.state.stories[id]=plan.story;engine.state.gold=plan.gold;engine.state.inventory=plan.inventory;
 }
