@@ -77,7 +77,7 @@ export function battleTurnSaveErrors(state){
       if(index>queue.length||queue.length>valid.size||keys.size!==queue.length||queue.some(key=>typeof key!=='string'||!valid.has(key))||b.preemptive||b.acted?.some(id=>queue.includes('actor:'+id)&&!queue.slice(0,index).includes('actor:'+id))||(!b.event&&!b.manualTurns&&index<queue.length&&queue[index].startsWith('enemy:')))errors.push('戦闘行動キュー不正');
     }else if(!b.preemptive&&!b.event)errors.push('戦闘行動キュー不正');
   }
-  if(b.openingSide!==undefined && (b.round!==1||!['allies','enemies'].includes(b.openingSide)||b.preemptive && b.preemptive.side!==b.openingSide))errors.push('開戦時の先制陣営不正');
+  if(b.openingSide!==undefined && (!['allies','enemies'].includes(b.openingSide)||b.preemptive && b.preemptive.side!==b.openingSide))errors.push('開戦時の先制陣営不正');
   const p=b.preemptive;if(p!==undefined&&(!isRecord(p)||Object.keys(p).some(k=>!['side','remaining'].includes(k))||!['allies','enemies'].includes(p.side)||!Number.isInteger(p.remaining)||p.remaining<1||p.remaining>20||b.round!==1||b.acted?.length||p.side==='enemies'&&!b.event&&!b.manualTurns))errors.push('先制陣営・残り行動回数不正');
   return errors;
 }

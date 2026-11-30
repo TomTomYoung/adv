@@ -772,7 +772,7 @@ function finishRound(engine){
   if(s.members.every(id=>!battleAlive(engine.state,s.actors[id]))){endBattle(engine,'lose');return;}
   if(b.traps)settleTrapDeaths(engine);
   for(const unit of [...s.members.map(id=>s.actors[id]),...b.enemies])if(battleAlive(s,unit)){tickStatuses(engine.data,s,unit,'turns',poisonTicked.has(unit)?null:'poison');recoverStatuses(engine,unit);}
-  tickBuffs(b,engine.data);b.acted=[];for(const id of [...b.guards])clearGuard(b,s.actors[id]);b.turnQueue=null;b.turnIndex=0;b.round++;delete b.openingSide;b.log=b.log.slice(-30);
+  tickBuffs(b,engine.data);b.acted=[];for(const id of [...b.guards])clearGuard(b,s.actors[id]);b.turnQueue=null;b.turnIndex=0;b.round++;b.log=b.log.slice(-30);
   if(b.familyField)settleSkeletonCrown(engine);
   for(const enemy of b.enemies)if(feigning(enemy)&&enemy.reviveRound<=b.round)reviveBones(engine,enemy);
   joinReinforcements(engine);
