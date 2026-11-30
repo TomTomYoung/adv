@@ -17,7 +17,7 @@ try{
   const page=await browser.newPage({viewport:{width,height:856}});page.on('pageerror',e=>errors.push(e.message));await page.goto(`http://127.0.0.1:${server.address().port}/`);
   await page.evaluate(async layout=>{
    const {loadContent}=await import('./src/core/loader.js'),{GameEngine}=await import('./src/core/engine.js'),{projectGame}=await import('./src/application/projection.js'),{GameView}=await import('./src/view/view.js'),{SceneView}=await import('./src/view/scene-view.js'),{handleGameKey}=await import('./src/view/keyboard.js'),{applyTheme,THEME_DEFAULT}=await import('./src/view/theme.js');
-   applyTheme(THEME_DEFAULT);const data=await loadContent(),g=new GameEngine(data);while(g.state.waiting?.type==='text')g.dispatch({type:'advance'});
+   applyTheme(THEME_DEFAULT);const data=await loadContent();data.game.battle.gridEnabled=true;const g=new GameEngine(data);while(g.state.waiting?.type==='text')g.dispatch({type:'advance'});
    const root=document.querySelector('#app');root.dataset.view=layout;let view;const dispatch=intent=>{const ok=g.dispatch(intent);view.render(projectGame(g));return ok;};
    view=new (layout==='scene'?SceneView:GameView)(root,dispatch,{status(){},soundEnabled:()=>false,effectsMode:()=> 'off',menu(){},help(){}});Object.assign(window,{g,view,projectGame});view.tab='party';view.render(projectGame(g));document.addEventListener('keydown',e=>handleGameKey(e,{view,model:view.model,dispatch}));
   },layout);

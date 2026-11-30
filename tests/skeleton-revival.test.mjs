@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {data,newGame} from './helpers.mjs';
+import {gridTestData as data,newGridTestGame as newGame} from './helpers.mjs';
 import {xpThreshold} from '../src/core/progression.js';
 import {applySkill,battleSkillPlan} from '../src/core/battle.js';
 import {projectGame} from '../src/application/projection.js';

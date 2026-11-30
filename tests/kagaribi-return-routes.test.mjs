@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {newGame,drain,data} from './helpers.mjs';
+import {newGridTestGame as newGame,drain,gridTestData as data} from './helpers.mjs';
 import {campaignRoute} from '../tools/campaign-route.mjs';
 import {measureCampaign} from '../tools/measure-kagaribi-campaign.mjs';
 

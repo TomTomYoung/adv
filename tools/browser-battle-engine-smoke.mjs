@@ -62,10 +62,13 @@ try{
   assert.ok((await page.locator('#engine-status').innerText()).includes('不正'));assert.equal(await frame.evaluate(()=>battlePlaytest.engine.save()),running);
   await frame.evaluate(()=>window.postMessage({type:'adv:battle-tester:load',config:{}},location.origin));
   await page.fill('#seed','5678');await page.selectOption('#preemptive','');
-  for(const mode of ['classic','grid']){await page.selectOption('#mode',mode);await page.click('#engine-load');await synced();assert.equal(await frame.evaluate(()=>battlePlaytest.engine.state.battle.mode),mode);}
+  const hasGrid=await page.evaluate(()=>battleTester.engine.data.game.battle.gridEnabled===true);
+  const testModes=hasGrid?['classic','grid']:['frontline','classic'];
+  assert.equal(await page.locator('#mode option[value="grid"]').count(),Number(hasGrid));
+  for(const mode of testModes){await page.selectOption('#mode',mode);await page.click('#engine-load');await synced();assert.equal(await frame.evaluate(()=>battlePlaytest.engine.state.battle.mode),mode);}
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
   // Reloading the iframe repeats the ready handshake and restores the last loaded case.
-  await frame.goto(frame.url());await frame.waitForFunction(()=>window.battlePlaytest?.config.mode==='grid');
+  await frame.goto(frame.url());await frame.waitForFunction(mode=>window.battlePlaytest?.config.mode===mode,testModes.at(-1));
   assert.equal(await frame.evaluate(()=>battlePlaytest.config.seed),5678);
   await page.close();
  }

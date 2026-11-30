@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {data,newGame,drain,goTownLocation} from './helpers.mjs';
+import {gridTestData as data,newGridTestGame as newGame,drain,goTownLocation} from './helpers.mjs';
 import {GameEngine} from '../src/core/engine.js';
 import {oilTotal,oilLamp,rememberOil} from '../src/core/expedition-oil.js';
 import {campPlan,checkpointPlan,skillPurchasePlan,campSafe} from '../src/core/expedition.js';

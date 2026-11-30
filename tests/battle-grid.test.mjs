@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {data,drain} from './helpers.mjs';
+import {gridTestData as data,drain} from './helpers.mjs';
 import {GameEngine} from '../src/core/engine.js';
 import {validateSave} from '../src/core/save.js';
 import {activeActor,battleSkillPlan,battleItemPlan,applySkill} from '../src/core/battle.js';
@@ -32,7 +32,7 @@ test('same-version old saves fill missing formation, but present corruption and 
 });
 test('mode priority and missing classic defaults; preference applies at start and never reloads mode',()=>{
  for(const [event,encounter,pref,defaultMode,want] of [[undefined,undefined,undefined,undefined,'classic'],[undefined,undefined,'grid',undefined,'grid'],[undefined,'classic','grid','grid','classic'],['grid','classic','classic','classic','grid'],[undefined,undefined,'auto','grid','grid']]){
-  const {g,d}=game();d.encounters.wild_pair_1.battleMode=encounter;g.state.battleModePreference=pref??'auto';d.game.battle={defaultMode};g.startBattle('wild_pair_1',{win:[],lose:[],escape:[]},{battleMode:event});assert.equal(g.state.battle.mode,want);roundtrip(g);
+  const {g,d}=game();d.encounters.wild_pair_1.battleMode=encounter;g.state.battleModePreference=pref??'auto';d.game.battle={defaultMode,gridEnabled:true};g.startBattle('wild_pair_1',{win:[],lose:[],escape:[]},{battleMode:event});assert.equal(g.state.battle.mode,want);roundtrip(g);
  }
 });
 test('start validates enemy positions before counters, RNG and battle state change',()=>{

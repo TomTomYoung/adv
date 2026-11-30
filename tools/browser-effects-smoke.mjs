@@ -29,7 +29,7 @@ try{
     const {SceneView}=await import('./src/view/scene-view.js'),{GameView}=await import('./src/view/view.js'),{GameAudio}=await import('./src/application/audio.js');
     const {handleGameKey}=await import('./src/view/keyboard.js');
     document.addEventListener('keydown',event=>handleGameKey(event,{view,model:view.model,dispatch}));
-    const {applyTheme,THEME_DEFAULT}=await import('./src/view/theme.js');applyTheme(THEME_DEFAULT);const data=await loadContent();
+    const {applyTheme,THEME_DEFAULT}=await import('./src/view/theme.js');applyTheme(THEME_DEFAULT);const data=await loadContent();data.game.battle.gridEnabled=true;
     window.setup=async({actor='ada',mode='full',layout='scene',kill=false,battleMode='classic'}={})=>{
       window.view?.destroy();window.sound?.stopEffects();const g=new GameEngine(data,42);while(g.state.waiting?.type==='text')g.dispatch({type:'advance'});
       g.state.members=[actor];g.state.partyFormation=nextFormation(g.state.members,g.state.partyFormation);g.dispatch({type:'travel',dungeon:'kagaribi'});g.startBattle(kill?'wild_waterwheel_beaver':'wild_pair_1',{win:[],lose:[],escape:[]},{battleMode,naturalPreemptive:false});

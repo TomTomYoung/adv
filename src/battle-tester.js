@@ -2,6 +2,7 @@ import {battleAlive,frontlineState,frontlineRows} from './core/frontline-lifecyc
 import {loadContent} from './core/loader.js';
 import {unitKey} from './core/buffs.js';
 import {frontlineUnits,depthNames} from './core/battle-frontline.js';
+import {battleModes} from './core/battle-modes.js';
 import {testerPreset,createTesterEngine,validateTesterCase,testerPlan,testerCurrentUnit,testerSnapshot} from './application/battle-tester-model.js';
 import {renderFrontlineSprites} from './view/battle-frontline.js';
 const $=id=>document.getElementById(id),node=(tag,text)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e;};
@@ -126,5 +127,7 @@ window.addEventListener('message',event=>{
  else if(m.type!=='adv:battle-tester:status')return;
  $('engine-status').textContent=m.message;
 });
+const modeLabels={classic:'Classic',grid:'Grid',frontline:'Frontline（前中後衛）'};
+selectOptions($('mode'),battleModes(base).map(id=>[id,modeLabels[id]]),config.mode);
 loadInputs();start();
 engineFrame.contentWindow.postMessage({type:'adv:battle-tester:connect'},location.origin);

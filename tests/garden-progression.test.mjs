@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import crypto from 'node:crypto';
-import {data,newGame,drain,walk,inspect,goTownLocation} from './helpers.mjs';
+import {gridTestData as data,newGridTestGame as newGame,drain,walk,inspect,goTownLocation} from './helpers.mjs';
 import {validateSave} from '../src/core/save.js';
 import {dungeonEncounter} from '../src/core/dungeons.js';
 import {oilTotal} from '../src/core/expedition-oil.js';

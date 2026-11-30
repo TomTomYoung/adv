@@ -1,3 +1,4 @@
+import {playableBattleMode} from './battle-modes.js';
 import {frontlineStart} from './battle-frontline.js';
 import {unitKey,movementBlockReason} from './buffs.js';
 import {isRecord} from './expression.js';
@@ -9,7 +10,8 @@ export const position=(state,unit)=>state.battle?.grid?.positions[typeof unit===
 export const gridCells=()=>Array.from({length:30},(_,i)=>({x:i%5,y:Math.floor(i/5)}));
 export const cellId=p=>`cell:${p.x},${p.y}`;
 export function gridStart(data,state,encounter,options={}){
-  const mode=options.battleMode??encounter.battleMode??(state.battleModePreference==='auto'?undefined:state.battleModePreference)??data.game.battle?.defaultMode??'classic';
+  const requested=options.battleMode??encounter.battleMode??(state.battleModePreference==='auto'?undefined:state.battleModePreference)??data.game.battle?.defaultMode??'classic';
+  const mode=playableBattleMode(data,requested);
   if(!['classic','grid','frontline'].includes(mode))throw Error('戦闘モード不正');
   if(mode==='classic')return {mode};
   if(mode==='frontline')return frontlineStart(state,encounter,data);
@@ -19,6 +21,22 @@ export function gridStart(data,state,encounter,options={}){
   if(encounter.enemies.length>15||enemies.length!==encounter.enemies.length||enemies.some(p=>!validCell(p))||new Set(enemies.map(p=>`${p.x},${p.y}`)).size!==enemies.length)throw Error('敵出現配置不正');
   const formation=nextFormation(state.members,state.partyFormation);if(!formation)throw Error('味方出現配置不正');
   return {mode,grid:{movement,positions:Object.fromEntries([...state.members.map(id=>['actor:'+id,{x:formation[id].x,y:formation[id].y+3}]),...enemies.map((p,i)=>['enemy:enemy_'+i,{...p}])])}};
+}
+export function resumeGridAsClassic(state) {
+  const b=state.battle;
+  if(!isGrid(state))return;
+  if(b.familyField){
+    for(const [key,p] of Object.entries(b.grid.positions)){
+      b.familyField.depths[key]=key.startsWith('enemy:')?2-p.y:p.y-3;
+    }
+    for(const enemy of b.enemies){
+      const mark=enemy.tactics?.mark;
+      if(mark && /^[0-4],[3-5]$/.test(mark.place))mark.place=String(Number(mark.place[2])-3);
+    }
+  }
+  b.mode='classic';
+  delete b.grid;
+  b.log.push('この戦闘は従来式で再開します。');
 }
 export function gridMovePlan(state,unit,to,data){
   const fail=reason=>({ok:false,reason});
@@ -48,7 +66,8 @@ export function gridSaveErrors(state){
 }
 export function gridDefinitionErrors(data){
   const errors=[],mode=v=>v===undefined||['classic','grid','frontline'].includes(v),movement=v=>v===undefined||['fixed','step'].includes(v);
-  if(!mode(data.game?.battle?.defaultMode)||data.game?.battle!==undefined&&(!isRecord(data.game.battle)||Object.keys(data.game.battle).some(k=>!['defaultMode','weaponRanges','frontlineWeaponRanges'].includes(k))))errors.push('既定戦闘モード不正');
+  if(!mode(data.game?.battle?.defaultMode)||data.game?.battle!==undefined&&(!isRecord(data.game.battle)||Object.keys(data.game.battle).some(k=>!['defaultMode','gridEnabled','weaponRanges','frontlineWeaponRanges'].includes(k))))errors.push('既定戦闘モード不正');
+  if(data.game?.battle?.gridEnabled!==undefined && typeof data.game.battle.gridEnabled!=='boolean')errors.push('Grid公開設定には真偽値が必要です。');
   const ranges=data.game?.battle?.weaponRanges;
   if(ranges!==undefined&&(!isRecord(ranges)||Object.entries(ranges).some(([type,r])=>!data.jobProfile?.equipmentTypes.weapon.includes(type)||!Array.isArray(r)||r.length!==2||r.some(n=>!Number.isInteger(n)||n<0||n>5)||r[0]>r[1])))errors.push('武器射程定義不正');
   for(const [id,e] of Object.entries(data.encounters??{})){

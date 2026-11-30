@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
-import {data,newGame,drain,navigateMaps,walk,inspect,goTownLocation} from './helpers.mjs';
+import {gridTestData as data,newGridTestGame as newGame,drain,navigateMaps,walk,inspect,goTownLocation} from './helpers.mjs';
 import {applySkill} from '../src/core/battle.js';
 import {applyStatus,cleanseCandidates} from '../src/core/status-effects.js';
 import {applyStun,guardLevel} from '../src/core/battle-turns.js';
