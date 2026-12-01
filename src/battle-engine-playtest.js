@@ -68,6 +68,12 @@ try{
   if(embedded)reply('ready');
   else{
     const params=new URLSearchParams(location.search);
-    load(params.get('preset')==='skeleton'?{example:'skeleton',mode:params.get('mode')??undefined}:testerPreset(base));
+    if(params.get('trial')==='frontline'){
+      // This standalone trial owns its release settings and never opens an adventure save.
+      base={...base,game:{...base.game,battle:{...base.game.battle,frontlineEnabled:true}}};
+      load({example:'skeleton',mode:'frontline'});
+    }else{
+      load(params.get('preset')==='skeleton'?{example:'skeleton',mode:params.get('mode')??undefined}:testerPreset(base));
+    }
   }
 }catch(error){status(error.message);reply('error',error.message);}

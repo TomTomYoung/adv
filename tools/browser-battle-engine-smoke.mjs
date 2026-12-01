@@ -32,6 +32,16 @@ try{
  const live=shipped.frames().find(f=>f.url().includes('battle-engine-playtest.html'));
  assert.equal(await live.evaluate(()=>battlePlaytest.engine.state.battle.mode),expected);
  assert.equal(await shipped.locator('#move').isVisible(),Boolean(rules.frontlineEnabled));
+ await shipped.goto(base+'/battle-engine-playtest.html?trial=frontline');
+ await shipped.waitForFunction(()=>window.battlePlaytest?.engine.state.battle?.mode==='frontline');
+ const battleStart=await shipped.evaluate(()=>battlePlaytest.engine.save());
+ await shipped.selectOption('#effects','off');
+ await shipped.locator('[data-focus="skill:attack"]').click();
+ await shipped.locator('[data-focus^="front:choice:enemy:"]:enabled').first().click();
+ await shipped.locator('[data-focus="front:confirm"]').click();
+ assert.notEqual(await shipped.evaluate(()=>battlePlaytest.engine.save()),battleStart);
+ await shipped.click('#restart');
+ assert.equal(await shipped.evaluate(()=>battlePlaytest.engine.save()),battleStart);
  await shipped.close();
  useFrontlineFixture=true;
  for(const width of [1280,390,320]){
