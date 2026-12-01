@@ -7,7 +7,7 @@ import {GameEngine,DIRECTIONS} from '../src/core/engine.js';
 import {activeActor} from '../src/core/battle.js';
 import {dungeonInterior,locationRoot} from '../src/core/world.js';
 export const data=await loadContent(file=>fs.readFile(path.resolve(import.meta.dirname,'..',file),'utf8').then(JSON.parse));
-export const frontlineTestData={...data,game:{...data.game,battle:{...data.game.battle,frontlineEnabled:true}}};
+export const frontlineTestData={...data,game:{...data.game,battle:{...data.game.battle,gridEnabled:false,frontlineEnabled:true}}};
 export const gridTestData={...frontlineTestData,game:{...data.game,battle:{...frontlineTestData.game.battle,gridEnabled:true}}};
 export const newGridTestGame=(seed=42)=>newGame(seed,gridTestData);
 export function newGame(seed=42,content=data){const engine=new GameEngine(content,seed);drain(engine);return engine;}
