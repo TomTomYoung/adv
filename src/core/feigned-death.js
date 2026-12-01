@@ -1,3 +1,4 @@
+import {battleDeparture} from './frontline-lifecycle.js';
 import {revivePosition} from './battle-grid.js';
 import {unitKey} from './buffs.js';
 import {BATTLE_STATUS_DEFINITIONS,clearGuard} from './battle-turns.js';
@@ -11,7 +12,7 @@ export function markFeignedDeaths(engine) {
   if(!b)return;
   for (const u of b.enemies) {
     if (u.hp!==0 || u.sealed || feigning(u) || b.recordedKills?.includes(u.instance) ||
-        b.frontline?.removed?.[unitKey(u)] || !engine.data.enemies[u.id]?.habits?.includes('bone_revival')) continue;
+        battleDeparture(b,unitKey(u)) || !engine.data.enemies[u.id]?.habits?.includes('bone_revival')) continue;
     u.reviveRound=b.round+BATTLE_STATUS_DEFINITIONS.feigned_death.rounds;
     if(u.tactics)for(const key of ['holding','ready','mark','hook','notes'])delete u.tactics[key];
     clearGuard(b,u);

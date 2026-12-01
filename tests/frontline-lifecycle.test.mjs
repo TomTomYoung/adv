@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {data} from './helpers.mjs';
+import {frontlineTestData as data} from './helpers.mjs';
 import {testerPreset,createTesterEngine,testerCurrentUnit} from '../src/application/battle-tester-model.js';
 import {frontPosition,frontlineUnits,prepareFrontlineRound,frontlineMovePlan,moveFrontline,frontlineDefinitionErrors} from '../src/core/battle-frontline.js';
 import {battleAlive,frontlineState,frontlineRows,knockbackFrontline,removeFrontline} from '../src/core/frontline-lifecycle.js';

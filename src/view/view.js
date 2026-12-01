@@ -16,6 +16,7 @@ const node=(tag,className,text)=>{const e=document.createElement(tag);if(classNa
 const button=(text,callback,className='',disabled=false)=>{const b=node('button',className,text);b.type='button';b.disabled=disabled;b.addEventListener('click',callback);return b;};
 const heading=(kicker,title)=>{const e=node('div','section-heading');e.append(node('span','eyebrow',kicker),node('h2','',title));return e;};
 const meter=(value,max,className)=>{const e=node('div',`meter ${className}`),fill=node('span');fill.style.width=`${Math.max(0,Math.min(100,value/max*100))}%`;e.append(fill);e.setAttribute('role','meter');e.setAttribute('aria-valuenow',value);e.setAttribute('aria-valuemin',0);e.setAttribute('aria-valuemax',max);return e;};
+const canSelectCombatant=unit=>unit.state!=='removed'&&(unit.hp>0||unit.feign);
 export class GameView {
   constructor(root,dispatch,ui){this.bagActor=null;this.root=root;this.effects=new EffectsRenderer(root);this.playback=new BattlePlayback(this);this.castRenderer=new SceneCastRenderer();this.dispatch=dispatch;this.ui=ui;this.tab='location';this.dungeonFilter='all';this.query='';this.filter='open';this.selectedTarget=null;this.selectedAlly=null;}
   destroy(){this.playback.cancel();this.closeMap({restore:false});this.effects.destroy();this.castRenderer.destroy();}
@@ -226,7 +227,7 @@ export class GameView {
     if(m.dungeon){const direction=node('span','compass',({north:'N 北',east:'E 東',south:'S 南',west:'W 西'})[m.dungeon.location.facing]);scene.append(direction);}
     if(m.battle?.frontline)frontlineScene(this,scene,m);
     else if(m.battle?.grid)gridScene(this,scene,m);
-    else if(m.battle){const enemies=node('div','enemy-line');for(const e of m.battle.enemies){if(e.feign){const marker=button(e.name+'（'+e.feign+'）',()=>{this.selectedTarget=e.id;this.render(m);},'enemy-dormant');enemies.append(marker);continue;}if(e.hp<=0)continue;const b=button('',()=>{this.selectedTarget=e.id;this.render(m);},`enemy ${this.selectedTarget===e.id?'selected':''}`);b.setAttribute('aria-label',`${e.name}を狙う、HP${e.hp}/${e.maxHp}`);const image=node('img');image.src=e.sprite;if(e.pose)image.dataset.slimePose=e.pose;image.alt=e.name;image.dataset.fx=`enemy:${e.id}`;b.append(image,node('span','enemy-name',e.name),battleVitals(meter(e.hp,e.maxHp,'enemy-meter'),`enemy:${e.id}`,e,'meter'),battleVitals(node('span','enemy-hp',`${e.hp} / ${e.maxHp}${e.guarded?'・防御中':''}${e.statuses.length?'・'+e.statuses.join('・'):''}${buffLabels(e).length?'・'+buffLabels(e).join(' / '):''}`),`enemy:${e.id}`,e));enemies.append(b);}scene.append(enemies);}
+    else if(m.battle){const enemies=node('div','enemy-line');for(const e of m.battle.enemies){if(e.feign){const marker=button(e.name+'（'+e.feign+'）',()=>{this.selectedTarget=e.id;this.render(m);},'enemy-dormant');enemies.append(marker);continue;}if(!canSelectCombatant(e))continue;const b=button('',()=>{this.selectedTarget=e.id;this.render(m);},`enemy ${this.selectedTarget===e.id?'selected':''}`);b.setAttribute('aria-label',`${e.name}を狙う、HP${e.hp}/${e.maxHp}`);const image=node('img');image.src=e.sprite;if(e.pose)image.dataset.slimePose=e.pose;image.alt=e.name;image.dataset.fx=`enemy:${e.id}`;b.append(image,node('span','enemy-name',e.name),battleVitals(meter(e.hp,e.maxHp,'enemy-meter'),`enemy:${e.id}`,e,'meter'),battleVitals(node('span','enemy-hp',`${e.hp} / ${e.maxHp}${e.guarded?'・防御中':''}${e.statuses.length?'・'+e.statuses.join('・'):''}${buffLabels(e).length?'・'+buffLabels(e).join(' / '):''}`),`enemy:${e.id}`,e));enemies.append(b);}scene.append(enemies);}
     for(const enemy of m.battle?.enemies??[]){
       if(!enemy.shell)continue;
       const husk=node('img','slime-husk');husk.src=enemy.shell.image;
@@ -285,15 +286,15 @@ export class GameView {
     return list;
   }
   battle(parent,m){
-    if(!m.battle.enemies.some(e=>e.id===this.selectedTarget&&(e.hp>0||e.feign)))this.selectedTarget=m.battle.enemies.find(e=>e.hp>0)?.id;
-    if(!m.party.some(a=>a.id===this.selectedAlly&&a.hp>0))this.selectedAlly=m.party.find(a=>a.hp>0)?.id;
+    if(!m.battle.enemies.some(e=>e.id===this.selectedTarget&&canSelectCombatant(e)))this.selectedTarget=m.battle.enemies.find(e=>e.hp>0&&canSelectCombatant(e))?.id;
+    if(!m.party.some(a=>a.id===this.selectedAlly&&canSelectCombatant(a)))this.selectedAlly=m.party.find(canSelectCombatant)?.id;
     const turn=JSON.stringify([m.feedback?.session,m.battle.round,m.battle.actorId,m.battle.event,m.battle.preemptive,m.battle.stunned,m.battle.control]);
     if(turn!==this.battleTurn){this.pendingBattleAction=null;this.battleMenu=null;this.gridChoice=null;this.battleTurn=turn;}
     this.scene(parent,m);if(m.battle.event&&m.dialog){this.dialog(parent,m.dialog);return;}
     const section=node('div','battle-panel'),commands=node('section','battle-commands');commands.setAttribute('aria-label','戦闘コマンド');
     if(m.battle.grid||m.battle.frontline){
       const vitals=node('div','battle-enemy-vitals');
-      for(const e of m.battle.enemies.filter(e=>e.hp>0||e.feign)){
+      for(const e of m.battle.enemies.filter(canSelectCombatant)){
         const card=node('div');card.append(node('span','',e.name+(e.feign?'（'+e.feign+'）':'')),battleVitals(node('span','',`HP ${e.hp}/${e.maxHp}`),`enemy:${e.id}`,e),battleVitals(meter(e.hp,e.maxHp,'enemy-meter'),`enemy:${e.id}`,e,'meter'));vitals.append(card);
       }section.append(vitals);
     }
@@ -323,7 +324,7 @@ export class GameView {
     else if(pending){
       commands.append(node('h3','battle-menu-title',`${pending.name}の対象`));const targets=node('div','battle-targets');targets.setAttribute('aria-label',`${pending.name}の対象`);
       const skill=pending.intent.action==='skill'?m.battle.skills.find(s=>s.id===pending.intent.skill):null;
-      for(const target of (pending.target==='enemy'?m.battle.enemies:m.party).filter(t=>t.hp>0||t.feign)){
+      for(const target of (pending.target==='enemy'?m.battle.enemies:m.party).filter(canSelectCombatant)){
         const available=skill?.availability?.[target.id]??{enabled:true};
         const b=button(`${target.name}　${target.feign??('HP '+target.hp+'/'+target.maxHp)}`,()=>{
           if(pending.target==='enemy')this.selectedTarget=target.id;else this.selectedAlly=target.id;

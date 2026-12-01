@@ -559,7 +559,7 @@ export function battleItemPlan(engine,actorId,itemId,targetId){
   if(!s.battle||s.battle.event||!s.members.includes(actorId)||!actor||!battleAlive(s,actor))return fail('戦闘の行動待ちではありません。');
   const reason=statusActionReason(d,s,actor,'items');if(reason)return fail(reason);
   if(!item?.battleSkill||!(s.inventory[itemId]>0))return fail('使用できるアイテムがありません。');
-  if(!spatial(s)&&(!s.members.includes(targetId)||!target||target.hp<=0))return fail('生存する仲間を選んでください。');
+  if(!spatial(s)&&(!s.members.includes(targetId)||!battleAlive(s,target)))return fail('生存する仲間を選んでください。');
   const skill=d.skills[item.battleSkill];
   if(!skill||effectsProblem(d,skill,s)||dungeonAbilityReason(d,s,item.battleSkill,'battle.skill')||!dungeonEffectActive(d,s,'item',itemId))return fail('この場所ではアイテムを使用できません。');
   if(spatial(s)){const plan=targetPlan(engine,actor,skill,item.battleSkill,targetId,{limit:1});return {...plan,skillId:item.battleSkill,itemId};}

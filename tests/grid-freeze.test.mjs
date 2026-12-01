@@ -19,7 +19,7 @@ function start(g,options={}){
 }
 
 test('凍結中は作品・希望・遭遇・イベントのGrid指定でClassicに入り、Frontlineの指定は有効',()=>{
-  const rules={...data.game.battle,gridEnabled:false};
+  const rules={...data.game.battle,gridEnabled:false,frontlineEnabled:true};
   const g=game(rules);
   assert.deepEqual(battleModes(g.data),['classic','frontline']);
   assert.equal(g.dispatch({type:'battle.mode.set',mode:'grid'}),false);
