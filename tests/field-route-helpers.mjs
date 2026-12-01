@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import {loadContent} from '../src/core/loader.js';
 import {createQuestTrial} from '../src/application/quest-playtest.js';
+import {projectGame} from '../src/application/projection.js';
 import {data,catalog,migrated} from './abyss-world-helpers.mjs';
 import {arrive,choose} from './world-route-helpers.mjs';
 import {drain} from './helpers.mjs';
@@ -68,8 +69,7 @@ const decisions={
   196:{dual:'dual',add:'people add',common:'people fund common'},
   197:{other:'other',seal:'seal',forget:'verify agree'},
   198:{draft:'draft',many:'ridge water record many',safe:'well record safe',short:'ridge record short'},
-  199:{small:'handoff small',store:'handoff store',tower:'handoff plan tower'},
-  200:{pending:'pending',home:'lighthouse home accept',visits:['river visits visits','river lighthouse visits visits'],release:'lighthouse release release'}
+  199:{small:'handoff small',store:'handoff store',tower:'handoff plan tower'}
 };
 // Expand the authored decision sequence into player inputs, including visits to
 // work sites and returning with the result. Expected decisions and endings are
@@ -79,10 +79,6 @@ function expand(q,original){
   const lookup=(key,id)=>story.actions[key+'_'+id];
   function take(id){const a=lookup(scene,id);assert.ok(a,q+'/'+scene+'/'+id);steps.push(id);scene=a.to;return a;}
   for(const id of original){
-    if(q==='q200'&&scene==='reply'&&['visits','release'].includes(id)){
-      const missing=['lighthouse','river'].filter(place=>!steps.includes(place));
-      for(const p of missing){take('visit_'+p);take('reply');}
-    }
     take(id);
     if(scene?.endsWith('_site'))take('perform');
     if(scene?.endsWith('_done'))take('continue');
@@ -92,6 +88,19 @@ function expand(q,original){
 for(const [number,endings] of Object.entries(decisions))for(const [ending,options] of Object.entries(endings))for(const path of [options].flat()){
   const q='q'+number;add(q,ending,path);byQuest[q].at(-1).path=expand(q,path.split(' '));
 }
+add('q195','aid','aid one one done','aid one perform continue rethink aid one perform continue done');
+add('q195','aid','aid one one done','aid one perform continue one perform continue rethink aid done');
+add('q200','pending','pending','pending');
+add('q200','home','lighthouse home accept','lighthouse home accept perform');
+for(const [first,other] of [['river','lighthouse'],['lighthouse','river']]){
+  for(const proposal of ['visits','release']){
+    for(const approach of [first,other+' '+first]){
+      add('q200',proposal,approach+' '+proposal+' '+proposal,
+        approach+' '+proposal+' visit_'+other+' reply '+proposal);
+    }
+  }
+}
+add('q200','visits','lighthouse home visit visits','lighthouse home visit visit_river reply visits');
 export const routes=byQuest;
 export function expectedValues(q,r){return Number(q.slice(1))>120?{resolution:r.outcome}:{};}
 export function legacyCase(q){
@@ -109,7 +118,7 @@ export function screens(q){
     const g=ready(q,{old});
     for(const id of old?route.old:route.path){
       const s=g.state.stories[q],node=old?(g.state.flags.flow?.[q]?.node??g.state.flags.quest?.[q]?.node??'entry'):s.scene;
-      const key=old?node:JSON.stringify([node,s.values]);
+      const key=old?node:JSON.stringify([node,s.values,projectGame(g).dialog.options.filter(o=>o.enabled).map(o=>o.id)]);
       const bucket=old?legacy:current;
       if(!bucket.has(key))bucket.set(key,{scene:node,save:old?migrated(g).save():g.save(),id});
       if(!old&&data.quests[q].story.actions[node+'_'+id]?.journey)journeys.add(node+'_'+id);

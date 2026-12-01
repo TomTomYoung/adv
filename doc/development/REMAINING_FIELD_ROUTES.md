@@ -30,8 +30,12 @@ q118では監視所での手信号と、岸の杭に設置した綱の両方が�
 
 [関所で試遊](https://tomtomyoung.github.io/adv/quest-party-playtest.html?edition=e2&quest=q191&start=site) ／ [帰還印を試遊](https://tomtomyoung.github.io/adv/quest-party-playtest.html?edition=e2&quest=q200&start=site)
 
+q195では、炉の改修を再検討しても配給所の受領数を引き継ぎます。糧食は荷倉で一便につき一つ使い、受領数は配給所に着いた時点で増えます。以前の現場セーブで受領数がゼロに戻っていても、配給所への到着履歴があれば一便分を認めます。
+
+q200では、訪問を続けるか約束を解くかを提案したあと、その提案に返事をしていない家へ取次所から向かいます。両家への返事が揃うと取次所で合意を確定できます。返事を保留する選択肢は片方の返事を待つ間にも使えます。
+
 ## 試験
 
-135経路で旧版と新版の結末・所持金・所持品・経験値を照合します。初版と改訂前のスクリプト、旧受注セルの表示、新規受注の入口、全滅時の再開先、旅程中のセーブと現場到着を検査します。Chromium検査はScene／Classicを1440pxと390pxで開きます。公開後は8組に分けて全110結末と36件の旧受注を実際の配信先で再生します。
+143経路で旧版と新版の結末・所持金・所持品・経験値を照合します。初版と改訂前のスクリプト、旧受注セルの表示、新規受注の入口、全滅時の再開先、旅程中のセーブと現場到着を検査します。Chromium検査はScene／Classicを1440pxと390pxで開きます。公開後は8組に分けて全110結末と36件の旧受注を実際の配信先で再生します。
 
 [地域・人物・選択肢の現場](../../authoring/editions/e2/field-routes/regions.mjs) ／ [専用試験](../../tests/field-routes.test.mjs) ／ [各選択肢・旅程と全滅後の到達性](../../tests/field-route-reachability.test.mjs) ／ [公開版検査](../../.github/workflows/remaining-field-routes.yml)

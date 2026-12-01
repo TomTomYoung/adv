@@ -102,3 +102,46 @@ test('q200 both addressees actually receive the proposed settlement before it ca
   assert.equal(g.dispatch({type:'choose',id:'visits'}),false);
   play(g,q,'visit_lighthouse reply visits');assert.equal(g.state.quests[q].outcome,'visits');
 });
+
+test('q195 keeps signed deliveries through furnace visits and resumes a paid shipment after rescue',()=>{
+  const q='q195',g=ready(q),rations=g.state.inventory.ration;
+  play(g,q,'aid one perform continue rethink aid');
+  assert.equal(g.state.stories[q].values.deliveries,1);
+  assert.equal(g.state.inventory.ration,rations-1);
+  play(g,q,'one perform');depart(g,'continue');
+  g.defeat();drain(g);checkpoint(g);
+  assert.equal(g.state.stories[q].values.deliveries,1);
+  arrive(g,q);play(g,q,'rethink aid');checkpoint(g);
+  assert.equal(g.state.stories[q].values.deliveries,2);
+  assert.equal(g.state.inventory.ration,rations-2);
+  assert.equal(g.dispatch({type:'choose',id:'one'}),false);
+  choose(g,q,'done');assert.equal(g.state.quests[q].outcome,'aid');
+});
+
+test('q195 uses a surviving arrival receipt when an earlier field save lost its counter',()=>{
+  const q='q195',g=ready(q);
+  play(g,q,'aid one perform continue rethink aid');
+  g.state.stories[q].values.deliveries=0; // State written by the earlier furnace return.
+  const original=checkpoint(g);
+  play(g,q,'rethink aid');assert.equal(g.state.stories[q].values.deliveries,1);
+  g.load(original);play(g,q,'one perform continue');checkpoint(g);
+  assert.equal(g.state.stories[q].values.deliveries,2);
+  choose(g,q,'done');assert.equal(g.state.quests[q].outcome,'aid');
+});
+
+for(const [first,other] of [['lighthouse','river'],['river','lighthouse']]){
+  for(const [proposal,alternative] of [['visits','release'],['release','visits']]){
+    test('q200 '+first+' must hear the '+proposal+' proposal even after an earlier visit',()=>{
+      const q='q200',g=ready(q);
+      play(g,q,first+' '+other+' '+proposal);
+      assert.equal(g.state.stories[q].values.a&&g.state.stories[q].values.b,true);
+      checkpoint(g);assert.equal(g.dispatch({type:'choose',id:proposal}),false);
+      assert.equal(g.dispatch({type:'choose',id:'visit_'+other}),false);
+      choose(g,q,'visit_'+first);depart(g,'reply');g.defeat();drain(g);checkpoint(g);
+      assert.equal(g.state.quests[q].stage,'active');arrive(g,q);checkpoint(g);
+      assert.equal(g.dispatch({type:'choose',id:'visit_'+first}),false);
+      assert.equal(g.dispatch({type:'choose',id:alternative}),false);
+      choose(g,q,proposal);assert.equal(g.state.quests[q].outcome,proposal);
+    });
+  }
+}

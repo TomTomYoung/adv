@@ -2105,7 +2105,26 @@
           {
             "op": "set",
             "key": "deliveries",
-            "value": 0
+            "value": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q195.values.deliveries"
+                  },
+                  "right": 0
+                },
+                {
+                  "op": "contains",
+                  "left": {
+                    "ref": "stories.q195.events"
+                  },
+                  "right": "deliver_one_done_continue"
+                }
+              ]
+            }
           }
         ],
         "once": false,
@@ -2148,6 +2167,30 @@
             ],
             "assistant": "party",
             "carrier": "party"
+          },
+          {
+            "op": "set",
+            "key": "deliveries",
+            "value": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q195.values.deliveries"
+                  },
+                  "right": 0
+                },
+                {
+                  "op": "contains",
+                  "left": {
+                    "ref": "stories.q195.events"
+                  },
+                  "right": "deliver_one_done_continue"
+                }
+              ]
+            }
           },
           {
             "op": "set",

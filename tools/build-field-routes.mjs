@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-import {O,and,not,set} from '../authoring/story-kit.mjs';
+import {O,and,not,or,ref,set} from '../authoring/story-kit.mjs';
 import {facilityQuest} from '../authoring/editions/e2/facility-quest.mjs';
 import {escortDistricts,escortQuests} from '../authoring/editions/e2/field-routes/escort.mjs';
 import {fieldDistricts,regionRoads} from '../authoring/editions/e2/field-routes/regions.mjs';
@@ -43,7 +43,23 @@ function adapt(original,plan){
     }
     s.enum('resolution','open',['open',...Object.keys(outcomes)],'現場で確定した結末');
     const terminal=to=>set('resolution',to.slice(1));
-    const flags=o=>Object.entries(o.set??{}).map(([key,value])=>set(key,local(value)));
+    const completed=action=>({op:'contains',left:ref('stories.'+id+'.events'),right:action});
+    function flags(n,o){
+      const effects=Object.entries(o.set??{}).map(([key,value])=>set(key,local(value)));
+      if(id!=='q195')return effects;
+      // Older field saves can retain the arrival even when the furnace visit erased the count.
+      const receipt={...set('deliveries',1),when:and(s.is('deliveries',0),completed('deliver_one_done_continue'))};
+      if(n.id==='fuel'&&o.id==='aid')return [receipt];
+      if(n.id==='deliver'&&o.id==='one')return [receipt,...effects];
+      return effects;
+    }
+    function answeredProposal(place){
+      const visitOffers=[completed(place+'_visits')];
+      if(place==='lighthouse')visitOffers.push(completed('household_visit'));
+      return or(completed('reply_'+place+'_reply'),
+        and(s.is('intent','visits'),or(...visitOffers)),
+        and(s.is('intent','release'),completed(place+'_release')));
+    }
     const cast=place=>[...escort,...(id==='q121'?['hunter']:[]),...locals[place]];
     const sceneAt=(key,place,text,options)=>scene(key,place,cast(place),text,options);
 
@@ -58,14 +74,14 @@ function adapt(original,plan){
     const fieldsFor=(n,o)=>{
       const all=(o.need??[]).map(key=>s.is(key));
       if(o.when)all.push(local(o.when));
-      if(id==='q200'&&n.id==='reply'&&['release','visits'].includes(o.id))all.push(s.is('a'),s.is('b'));
+      if(id==='q200'&&n.id==='reply'&&['release','visits'].includes(o.id))all.push(answeredProposal('lighthouse'),answeredProposal('river'));
       return all.length?and(...all):true;
     };
     function buildChoice(n,o){
       const from=n.id,place=work[from+'.'+o.id]??work[o.id]??from;
       if(!Object.hasOwn(sites,place))throw Error(id+'/'+from+'/'+o.id+' unknown place '+place);
       const offsite=place!==from,stem=from+'_'+o.id,workScene=offsite?stem+'_site':from;
-      const effects=flags(o),condition=fieldsFor(n,o),end=o.to.startsWith('@');
+      const effects=flags(n,o),condition=fieldsFor(n,o),end=o.to.startsWith('@');
       if(end)effects.push(terminal(o.to));
       const options={once:false,when:condition,...(o.cost&&{cost:o.cost}),...(o.combat&&{combat:o.combat})};
       const destination=end?null:o.to;
@@ -94,7 +110,7 @@ function adapt(original,plan){
       const options=n.options.map(o=>buildChoice(n,o));
       if(id==='q200'&&n.id==='reply'){
         for(const [key,place] of [['a','lighthouse'],['b','river']]){
-          const condition=not(s.is(key)),stop='reply_'+place;
+          const condition=not(answeredProposal(place)),stop='reply_'+place;
           options.unshift(O('visit_'+place,sites[place][0]+'へ',stop,[],{...walk,when:condition,visibleWhen:condition}));
           sceneAt(stop,place,'修理師トワが先方の返事を伝えた。ここでも条件を読み合わせ、本人がうなずくのを待つ。',[
             O('reply','本人の返事を届ける','reply',[set(key)],walk)]);
