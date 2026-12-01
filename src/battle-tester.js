@@ -2,11 +2,12 @@ import {battleAlive,frontlineState,frontlineRows} from './core/frontline-lifecyc
 import {loadContent} from './core/loader.js';
 import {unitKey} from './core/buffs.js';
 import {frontlineUnits,depthNames} from './core/battle-frontline.js';
-import {battleModes} from './core/battle-modes.js';
+import {battleModes,frontlineBattleEnabled} from './core/battle-modes.js';
 import {testerPreset,createTesterEngine,validateTesterCase,testerPlan,testerCurrentUnit,testerSnapshot} from './application/battle-tester-model.js';
 import {renderFrontlineSprites} from './view/battle-frontline.js';
 const $=id=>document.getElementById(id),node=(tag,text)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e;};
-const base=await loadContent();let config=testerPreset(base),engine,saved=null,eventIndex=null,lastPlan=null;
+const base=await loadContent(),modes=battleModes(base),hasFrontline=frontlineBattleEnabled(base),hasPositions=modes.length>1;
+let config=testerPreset(base),engine,saved=null,eventIndex=null,lastPlan=null;
 function status(text){$('status').textContent=text;}
 function selectOptions(select,entries,value){select.replaceChildren(...entries.map(([id,text])=>new Option(text,id)));if(entries.some(([id])=>id===value))select.value=value;}
 function inputField(parent,label,value,type,onChange){const wrap=node('label',label),input=node('input');input.type=type;input.value=String(value);input.addEventListener('change',()=>onChange(type==='number'?Number(input.value):input.value));wrap.append(input);parent.append(wrap);return input;}
@@ -16,13 +17,13 @@ function roster(){
   const parent=$(side),db=side==='allies'?base.actors:base.enemies;parent.replaceChildren();
   config[side].forEach((u,index)=>{const row=node('div');row.className='lab-unit';
    selectField(row,'個体',Object.values(db).map(e=>[e.id,e.name]),u.id,v=>u.id=v);
-   selectField(row,'段',depthNames.map((n,i)=>[String(i),n]),u.depth,v=>u.depth=Number(v));
-   selectField(row,'左右順',Array.from({length:5},(_,i)=>[String(i),String(i+1)]),u.lane,v=>u.lane=Number(v));
-   for(const [key,label] of [['hp','HP'],['mp','MP'],['str','力'],['vit','防御'],['int','知力'],['agi','敏捷'],['range','攻撃レンジ']])inputField(row,label,u[key],'number',v=>u[key]=v);
-   selectField(row,'開始時',[['alive','生存'],['down','戦闘不能']],u.down?'down':'alive',v=>u.down=v==='down');
-   if(side==='enemies')selectField(row,'撃破時',[['remove','排除'],['remain','戦闘不能で残留']],u.remain?'remain':'remove',v=>u.remain=v==='remain');
+   if(hasPositions)selectField(row,'段',depthNames.map((n,i)=>[String(i),n]),u.depth,v=>u.depth=Number(v));
+   if(hasPositions)selectField(row,'左右順',Array.from({length:5},(_,i)=>[String(i),String(i+1)]),u.lane,v=>u.lane=Number(v));
+   for(const [key,label] of [['hp','HP'],['mp','MP'],['str','力'],['vit','防御'],['int','知力'],['agi','敏捷'],['range','攻撃レンジ']])if(key!=='range'||hasPositions)inputField(row,label,u[key],'number',v=>u[key]=v);
+   if(hasFrontline)selectField(row,'開始時',[['alive','生存'],['down','戦闘不能']],u.down?'down':'alive',v=>u.down=v==='down');
+   if(hasFrontline&&side==='enemies')selectField(row,'撃破時',[['remove','排除'],['remain','戦闘不能で残留']],u.remain?'remain':'remove',v=>u.remain=v==='remain');
    selectField(row,'状態',[['','なし'],...Object.values(base.statuses).map(s=>[s.id,s.name])],u.status,v=>u.status=v);
-   if(side==='enemies')selectField(row,'被弾反応',[['no','なし'],['yes','防御して後続命中を中止']],u.reaction?'yes':'no',v=>u.reaction=v==='yes');
+   if(hasFrontline&&side==='enemies')selectField(row,'被弾反応',[['no','なし'],['yes','防御して後続命中を中止']],u.reaction?'yes':'no',v=>u.reaction=v==='yes');
    const remove=node('button','削除');remove.disabled=config[side].length<=1;remove.addEventListener('click',()=>{config[side].splice(index,1);roster();});row.append(remove);parent.append(row);
   });
  }
@@ -43,7 +44,7 @@ function readCase(){
  return structuredClone(config);
 }
 function start(){try{
- const next=readCase();engine=createTesterEngine(base,next);loadEngine(next);saved=null;eventIndex=null;render(true);status('戦闘を開始しました。射程確認と対象選択では手番・MP・乱数を消費しません。');
+ const next=readCase();engine=createTesterEngine(base,next);loadEngine(next);saved=null;eventIndex=null;render(true);status('戦闘を開始しました。');
 }catch(e){status(e.message);}}
 function units(){return engine?.state.battle?frontlineUnits(engine.state):[];}
 function currentSkill(){const value=$('skill').value,source=$('attacker').value;if(value==='participant_attack')return source.startsWith('actor:')?`lab_${source.slice(6)}_attack`:`lab_${source.slice(6)}_attack`;return value;}
@@ -54,12 +55,16 @@ function fillSelectors(force=false){
 function preview(){
  if(!engine?.state.battle){lastPlan=null;$('preview').textContent='戦闘が終了しました。Resetで再実行できます。';$('execute').disabled=true;return;}
  readProfile();lastPlan=testerPlan(engine,$('attacker').value,currentSkill(),$('target').value);
- const names=lastPlan.targets?.map(u=>u.name??engine.data.actors[u.id].name)??[];$('preview').textContent=`射程：${lastPlan.ok?`成立${lastPlan.requiredRange===undefined?'':`（必要レンジ${lastPlan.requiredRange}）`}`:lastPlan.reason} ／ 巻き込み：${names.join('・')||'なし'}${testerCurrentUnit(engine)!==$('attacker').value?' ／ この個体の手番まで進めてください。':''}`;
+ const names=lastPlan.targets?.map(u=>u.name??engine.data.actors[u.id].name)??[];$('preview').textContent=`${hasFrontline?'射程':'対象'}：${lastPlan.ok?`成立${lastPlan.requiredRange===undefined?'':`（必要レンジ${lastPlan.requiredRange}）`}`:lastPlan.reason} ／ 対象：${names.join('・')||'なし'}${testerCurrentUnit(engine)!==$('attacker').value?' ／ この個体の手番まで進めてください。':''}`;
  $('execute').disabled=!lastPlan.ok||testerCurrentUnit(engine)!==$('attacker').value;drawBattle();
 }
 function drawBattle(){
  const display=$('battle-display');display.replaceChildren();display.style.width=Math.max(280,Math.min(1400,Number($('width').value)))+'px';
  const b=engine?.state.battle;if(!b)return;
+ if(!hasPositions){
+  $('counts').textContent=['味方','敵'].map((side,i)=>side+' '+units().filter(u=>Boolean(u.instance)===Boolean(i)&&battleAlive(engine.state,u)).length+'人').join(' ／ ');
+  return;
+ }
  const event=eventIndex===null?null:b.frontline?.events[eventIndex],positions=event?.positions??b.frontline?.positions??Object.fromEntries(units().map((u,i)=>[unitKey(u),b.grid?{depth:u.instance?2-b.grid.positions[unitKey(u)].y:b.grid.positions[unitKey(u)].y-3,lane:b.grid.positions[unitKey(u)].x}:{depth:0,lane:i%5}]));
  const enemies=b.enemies.map(e=>({id:e.instance,name:e.name,hp:event?.hp[unitKey(e)]??e.hp,state:b.mode==='frontline'?(event?.states?.[unitKey(e)]??frontlineState(engine.state,e)):undefined,sprite:engine.data.assets.images[engine.data.enemies[e.id].sprite]}));renderFrontlineSprites(display,enemies,positions,{...presentation(),targets:lastPlan?.targets?.map(unitKey)});
  const rows=event?.rows??frontlineRows(engine.state),stateOf=u=>event?.states?.[unitKey(u)]??frontlineState(engine.state,u);const counts=[`味方${rows}行／敵3行`];for(const enemy of [false,true])counts.push(`${enemy?'敵':'味方'}：${depthNames.map((name,depth)=>`${name}${units().filter(u=>Boolean(u.instance)===enemy&&stateOf(u)==='alive'&&positions[unitKey(u)]?.depth===depth).length}人`).join(' / ')}`);counts.push('戦闘不能：'+units().filter(u=>stateOf(u)==='down').length+'人／離脱：'+units().filter(u=>stateOf(u)==='removed').length+'人');$('counts').textContent=counts.join('　');
@@ -86,7 +91,7 @@ function render(force=false){
  $('event-position').textContent=eventIndex===null?'現在の状態':`イベント ${eventIndex+1} / ${events.length}`;$('debug').textContent=JSON.stringify({state:testerSnapshot(engine),selectedEvent:eventIndex===null?null:events[eventIndex],range:lastPlan?.requiredRange,targets:lastPlan?.targets?.map(unitKey)},null,2);
  window.battleTester={engine,config,start,render,preview,loadEngine,engineSync,get plan(){return lastPlan;},get eventIndex(){return eventIndex;}};
 }
-function act(fn){try{if(!engine?.state.battle)return;const ok=fn();eventIndex=null;render(true);status(ok===false?'現在の行動は実行できません。':'Coreで行動を確定しました。イベント一覧から各ステップを確認できます。');}catch(e){status(e.message);}}
+function act(fn){try{if(!engine?.state.battle)return;const ok=fn();eventIndex=null;render(true);status(ok===false?'現在の行動は実行できません。':'行動を確定しました。');}catch(e){status(e.message);}}
 $('apply-preset').addEventListener('click',()=>{config=testerPreset(base,$('preset').value);loadInputs();status('プリセットを編成へ反映しました。「この編成で開始」を押してください。');});
 $('start').addEventListener('click',start);
 for(const side of ['allies','enemies'])$('add-'+(side==='allies'?'ally':'enemy')).addEventListener('click',()=>{if(config[side].length>=15)return;const slot=Array.from({length:15},(_,i)=>({depth:Math.floor(i/5),lane:i%5})).find(p=>!config[side].some(u=>u.depth===p.depth&&u.lane===p.lane));const u={...config[side][0],...slot,reaction:false};if(side==='allies')u.id=Object.keys(base.actors).find(id=>!config.allies.some(a=>a.id===id));config[side].push(u);roster();});
@@ -128,6 +133,18 @@ window.addEventListener('message',event=>{
  $('engine-status').textContent=m.message;
 });
 const modeLabels={classic:'Classic',grid:'Grid',frontline:'Frontline（前中後衛）'};
-selectOptions($('mode'),battleModes(base).map(id=>[id,modeLabels[id]]),config.mode);
+if(!hasFrontline){
+ $('preset').closest('label').hidden=true;
+ $('apply-preset').hidden=true;
+ $('objects').closest('details').hidden=true;
+ $('event-log').closest('section').hidden=true;
+ for(const id of ['min-range','range','shape','resolution','order','series','basis','series-step','reevaluate','friendly','move-depth'])$(id).closest('label').hidden=true;
+ $('move').hidden=true;
+}
+if(!hasPositions){
+ for(const id of ['width','overlap','scale0','scale1','scale2','diagnostics'])$(id).closest('label').hidden=true;
+ $('battle-display').hidden=true;
+}
+selectOptions($('mode'),modes.map(id=>[id,modeLabels[id]]),config.mode);
 loadInputs();start();
 engineFrame.contentWindow.postMessage({type:'adv:battle-tester:connect'},location.origin);

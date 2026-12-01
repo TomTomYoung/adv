@@ -1,8 +1,16 @@
-# 前中後衛の戦闘とバトルテスター
+# 前中後衛戦闘（Frontline）の凍結と復帰
 
-「記録 → 戦闘方式 → Frontline（前中後衛）」で次の戦闘へ適用できます。既定はClassicで、イベント・遭遇の指定が希望値より優先します。Gridの公開凍結中もFrontlineは利用できます。[共通の戦闘進行](BATTLE_SYSTEM.md)
+公開版は従来式（Classic）のみです。本編の戦闘方式と町の前中後衛陣形から選択肢を外しました。依頼試遊・遭遇・イベント・保存済み希望がFrontlineを指定しても従来式で開戦します。テスターの旧Frontline専用ケースは再有効化後に使用できます。[現行の戦闘進行](BATTLE_SYSTEM.md)
 
-## 操作と射程
+旧セーブはFrontlineの形式で検証してから、同じ巡の同じ手番で従来式に引き継ぎます。各自のHP・状態・罠・先制残数・増援履歴・乱数・離脱を保ちます。HPが残ったまま離脱した個体も、その戦闘中は行動や攻撃対象から外れます。魔物の習性に使う前後列と処刑人の印は従来式の列に移します。衝突物・横位置・空間反応はこの戦闘から外します。開始陣形と方式の希望は保存されます。従来式で保存し直した一戦は、有効化後も従来式で続きます。
+
+## 復帰手順
+
+作品設定の正本は `config/jobs.json` です。`battle.frontlineEnabled` を `true` にし、`node tools/build-battle-grid.mjs`、`npm run build:docs`、`npm run build:runtime` の順に実行して配信します。Frontlineの設定・町の陣形・戦闘・試遊が戻ります。Gridには独立した `battle.gridEnabled` があります。元のFrontlineセーブも、そのままFrontlineで読めます。
+
+復帰確認には `node --test tests/frontline-freeze.test.mjs tests/frontline-battle.test.mjs tests/frontline-lifecycle.test.mjs tests/frontline-view.test.mjs` を使います。ブラウザの `tools/browser-frontline-smoke.mjs` と `tools/browser-frontline-lifecycle-smoke.mjs` は、試験用にFrontlineだけを開放して陣形・手番・復活・離脱を再現します。
+
+## 復帰後の操作と射程
 
 町の「隊 → 前中後衛の陣形」で人物ごとに段を選びます。左右順は範囲攻撃の補助設定です。初編集前はGrid陣形を参照し、初編集時に独立した `state.partyFrontlineFormation` へ保存します。以後の加入・離脱・交代は両方の陣形へ同期し、互いの手動編集は上書きしません。
 

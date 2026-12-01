@@ -4,7 +4,7 @@ import {SHIFTING_DUNGEON,shiftingDungeonData,savedShiftingSeed} from './shifting
 import {acceptedStoryRouteData} from './accepted-story-routes.js';
 import {reinforcementRoster} from './battle-reinforcements.js';
 import {freshExpedition,expeditionSaveErrors,campTier} from './expedition.js';
-import {migrateFrontlineLifecycle} from './frontline-lifecycle.js';
+import {battleDeparture,migrateFrontlineLifecycle} from './frontline-lifecycle.js';
 import {frontlineSaveErrors} from './battle-frontline.js';
 import {nextFormation} from './battle-formation.js';
 import {gridSaveErrors} from './battle-grid.js';
@@ -473,18 +473,26 @@ export function validateSave(save,data){
     const b=s.battle,e=data.encounters[b?.encounter],roster=reinforcementRoster(e,b?.reinforcements,b?.round,data.enemies);
     if(!isRecord(b)||!e||!Array.isArray(b.enemies)||!roster||b.enemies.length!==roster.length||!Array.isArray(b.acted)||!Array.isArray(b.guards)||!Array.isArray(b.log)||!integer(b.round,1,1e6)){fail('戦闘状態不正');}
     else{
+      if(b.departures!==undefined){
+        const units=new Map([...s.members.map(id=>['actor:'+id,s.actors[id]]),...b.enemies.map(u=>['enemy:'+u?.instance,u])]);
+        if(b.mode!=='classic'||!isRecord(b.departures)||Object.entries(b.departures).some(([id,reason])=>{
+          const u=units.get(id);
+          return !u||!['skill','defeated','shrink'].includes(reason)||
+            reason==='shrink'&&(u.instance||u.hp!==0)||reason==='defeated'&&(!u.instance||u.hp!==0);
+        }))fail('戦闘離脱の記録不正');
+      }
       if(!familySaveValid(data,s))fail('魔物職種の戦闘状態不正');
-      if(b.reinforcements&&b.enemies.filter(u=>u?.hp>0&&!b.frontline?.removed?.[`enemy:${u.instance}`]).length>5)fail('増援戦の生存数超過');
+      if(b.reinforcements&&b.enemies.filter(u=>u?.hp>0&&!battleDeparture(b,`enemy:${u.instance}`)).length>5)fail('増援戦の生存数超過');
       if(b.pacedExperience!==undefined&&(b.pacedExperience!==true||!data.encounters[b.encounter]?.progression))fail('経験値設定不正');
       if(b.enemyScale!==undefined&&(!Number.isFinite(b.enemyScale)||b.enemyScale<.1||b.enemyScale>5))fail('敵の環境倍率不正');
-      if(data.game.recordVersion===1&&(!Array.isArray(b.recordedKills)||new Set(b.recordedKills).size!==b.recordedKills.length||b.recordedKills.some(id=>!b.enemies.some(e=>e?.instance===id&&(e.hp===0||b.mode==='frontline')))))fail('撃破記録不正');
+      if(data.game.recordVersion===1&&(!Array.isArray(b.recordedKills)||new Set(b.recordedKills).size!==b.recordedKills.length||b.recordedKills.some(id=>!b.enemies.some(e=>e?.instance===id&&(e.hp===0||b.mode==='frontline'||battleDeparture(b,'enemy:'+id))))))fail('撃破記録不正');
       if(new Set(b.acted).size!==b.acted.length||new Set(b.guards).size!==b.guards.length||b.acted.some(id=>!s.members.includes(id))||b.guards.some(id=>!s.members.includes(id)))fail('行動済み隊員不正');
       for(const enemy of b.enemies){
         if(enemy?.reviveRound!==undefined||enemy?.sealed!==undefined){
           const def=data.enemies[enemy.id];
           if(!def?.habits?.includes('bone_revival')||enemy.hp!==0||
              (enemy.sealed!==undefined ? enemy.sealed!==true||enemy.reviveRound!==undefined :
-              !integer(enemy.reviveRound,1,b.round+3)||b.recordedKills?.includes(enemy.instance)||b.frontline?.removed?.['enemy:'+enemy.instance]))fail('仮死・鎮魂状態不正');
+              !integer(enemy.reviveRound,1,b.round+3)||b.recordedKills?.includes(enemy.instance)||battleDeparture(b,'enemy:'+enemy.instance)))fail('仮死・鎮魂状態不正');
         }
         if(enemy?.guardTurns!==undefined && !integer(enemy.guardTurns,1,guardCycleLimit(data.enemies[enemy.id]?.ai)??2))fail('連続防御の手番数不正');
         if(enemy?.rollingShellRound!==undefined && !integer(enemy.rollingShellRound,1,b.round))fail('転がり甲羅の割り込み巡不正');

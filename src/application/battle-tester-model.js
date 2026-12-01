@@ -1,4 +1,4 @@
-import {gridBattleEnabled} from '../core/battle-modes.js';
+import {playableBattleMode} from '../core/battle-modes.js';
 import {battleAlive,frontlineState,frontlineRows,frontlineObjectErrors} from '../core/frontline-lifecycle.js';
 import {xpThreshold} from '../core/progression.js';
 import {GameEngine} from '../core/engine.js';
@@ -23,11 +23,11 @@ export function testerPreset(data,name='ranks'){
  }
  if(name==='two_rows'){allies[1].depth=1;}
  if(name==='zombies'){enemies=[{...enemy(0,0,0),down:true,remain:true},enemy(1,1,0),enemy(2,2,2)];}
- return {version:1,seed:20261014,mode:'frontline',allies,enemies,profile:testerProfile({area:{shape:name==='cross'?'cross4':name==='interrupt'?'row':'single'},resolution:name==='interrupt'?'sequential':'simultaneous'}),presentation:{overlap:.33,rowScale:[1,.85,.7]},preemptive:null};
+ return {version:1,seed:20261014,mode:playableBattleMode(data,'frontline'),allies,enemies,profile:testerProfile({area:{shape:name==='cross'?'cross4':name==='interrupt'?'row':'single'},resolution:name==='interrupt'?'sequential':'simultaneous'}),presentation:{overlap:.33,rowScale:[1,.85,.7]},preemptive:null};
 }
 // A normal battle with the real species AI and level-up grants.
-export function createSkeletonTrial(base,mode='frontline'){
- if(mode==='grid'&&!gridBattleEnabled(base))throw Error('Grid戦闘は凍結中です。');
+export function createSkeletonTrial(base,mode=playableBattleMode(base,'frontline')){
+ if(playableBattleMode(base,mode)!==mode)throw Error(mode==='grid'?'Grid戦闘は凍結中です。':'前中後衛戦闘は凍結中です。');
  if(!['classic','grid','frontline'].includes(mode))throw Error('戦闘方式が不正です。');
  const id='skeleton_trial', encounter={id,text:'白骨の一団が現れた。',escape:true,
    enemies:['skeleton_5_blades','skeleton_5_buckler','skeleton_5_ribbow'],
@@ -40,7 +40,7 @@ export function createSkeletonTrial(base,mode='frontline'){
  return g;
 }
 export function validateTesterCase(data,c){
- if(c?.mode==='grid'&&!gridBattleEnabled(data))return ['Grid戦闘は凍結中です。'];
+ if(playableBattleMode(data,c?.mode)!==c?.mode)return [c.mode==='grid'?'Grid戦闘は凍結中です。':'前中後衛戦闘は凍結中です。'];
  const errors=[];if(c?.version!==1||!['classic','grid','frontline'].includes(c.mode)||!Number.isInteger(c.seed))return ['テストケースの版・方式・シードが不正です。'];
  for(const [side,db] of [['allies',data.actors],['enemies',data.enemies]]){
   const rows=c[side];if(!Array.isArray(rows)||rows.length<1||rows.length>15){errors.push(`${side}: 個体数は1〜15です。`);continue;}
