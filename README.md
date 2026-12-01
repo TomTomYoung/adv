@@ -4,7 +4,7 @@
 
 [クエスト攻略パーティー試遊](quest-party-playtest.html) ／ [想定と操作方法](doc/battle/QUEST_PARTY_PLAYTEST.md)。
 
-[前中後衛のバトルテスター](battle-tester.html) ／ [操作・設定](doc/battle/FRONTLINE_BATTLE.md)。
+[バトルテスター](battle-tester.html) ／ [操作・設定](doc/battle/FRONTLINE_BATTLE.md)。
 
 灯を持ち、仲間を連れ、迷宮から帰る。古典的なダンジョン探索と文章・選択肢のADVを組み合わせたブラウザRPGです。
 
@@ -64,7 +64,7 @@ q001〜q010とq201〜q210はシナリオモデル v1.1 で作成しています�
 
 ## 戦闘方式
 
-既定はClassicです。「記録 → 戦闘方式」で自動・従来式・Frontline（前中後衛）を選べます。Grid（位置・射程）は凍結中です。[現行の戦闘進行と割り込み](doc/battle/BATTLE_SYSTEM.md) ／ [前中後衛とバトルテスター](doc/battle/FRONTLINE_BATTLE.md) ／ [Gridの保存互換と復帰手順](doc/battle/GRID_BATTLE.md)
+公開版の戦闘方式は従来式（Classic）のみです。Gridと前中後衛（Frontline）はそれぞれの作品設定で凍結しています。[現行の戦闘進行と割り込み](doc/battle/BATTLE_SYSTEM.md) ／ [前中後衛の保存互換と復帰手順](doc/battle/FRONTLINE_BATTLE.md) ／ [Gridの保存互換と復帰手順](doc/battle/GRID_BATTLE.md)
 
 ## 内容
 

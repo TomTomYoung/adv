@@ -7,7 +7,8 @@ import {rememberOil,restoreOil,balanceOil,managesOil} from './expedition-oil.js'
 import {setFrontFormation,syncFrontFormation} from './battle-frontline.js';
 import {syncFamilyBattle} from './monster-family-field.js';
 import {stepBattle} from './battle.js';
-import {battleModes,gridBattleEnabled} from './battle-modes.js';
+import {battleModes,gridBattleEnabled,frontlineBattleEnabled} from './battle-modes.js';
+import {resumeFrontlineAsClassic} from './frontline-lifecycle.js';
 import {resumeGridAsClassic} from './battle-grid.js';
 import {nextFormation,setFormation} from './battle-formation.js';
 import {syncSkillGrowth} from './skill-levels.js';
@@ -316,7 +317,7 @@ export class GameEngine {
     if(type==='advance')return this.state.waiting?.type==='battle_result'?advanceBattleResult(this):this.state.waiting?.type==='command'?advanceCommand(this):advanceScript(this);
     if(type==='choose')return this.state.waiting?.type==='command'?chooseCommand(this,intent.id):chooseOption(this,intent.id);
     if(type==='battle.step')return stepBattle(this,intent);
-    if(type==='party.frontline.set')return setFrontFormation(this,intent.actor,intent.depth,intent.lane);
+    if(type==='party.frontline.set')return frontlineBattleEnabled(this.data)&&setFrontFormation(this,intent.actor,intent.depth,intent.lane);
     if(type==='battle')return battleAction(this,intent);
     if(this.state.waiting||this.state.battle)return false;
     if(type==='world.cross')return crossWorldRoute(this,intent.route);
@@ -460,6 +461,7 @@ export class GameEngine {
     this.state=clone(save.state);this.restoredCastCueId=this.state.presentation.castCue?.id;this.state.carried??={};this.feedback=freshFeedback();restoreWorldConversations(this);
     if(this.state.battle && !this.state.battle.familyField)syncFamilyBattle(this);
     if(!gridBattleEnabled(this.data))resumeGridAsClassic(this.state);
+    if(!frontlineBattleEnabled(this.data))resumeFrontlineAsClassic(this.state);
     for (const enemy of this.state.battle?.enemies ?? []) {
       const currentName = this.data.enemies[enemy.id].name;
       if (currentName.startsWith('殻甲アルマジロ') && enemy.name === currentName.replace('殻甲アルマジロ','根殻甲')) enemy.name = currentName;

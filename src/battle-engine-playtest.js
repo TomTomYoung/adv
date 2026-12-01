@@ -68,6 +68,6 @@ try{
   if(embedded)reply('ready');
   else{
     const params=new URLSearchParams(location.search);
-    load(params.get('preset')==='skeleton'?{example:'skeleton',mode:params.get('mode')??'frontline'}:testerPreset(base));
+    load(params.get('preset')==='skeleton'?{example:'skeleton',mode:params.get('mode')??undefined}:testerPreset(base));
   }
 }catch(error){status(error.message);reply('error',error.message);}

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {readFrontlineFixture} from './frontline-test-fixture.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import http from 'node:http';
@@ -6,9 +7,33 @@ import {createRequire} from 'node:module';
 const require=createRequire(import.meta.url),{chromium}=require(process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES?process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES+'/playwright':'playwright');
 const root=path.resolve(import.meta.dirname,'..'),output=process.env.ADV_BROWSER_OUTPUT??'/tmp/adv-battle-engine-browser';await fs.mkdir(output,{recursive:true});
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml'};
-const server=http.createServer(async(req,res)=>{try{const url=decodeURI(req.url.split('?')[0]);if(url==='/'){res.setHeader('Content-Type','text/html');res.end('<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="src/view/style.css"><link rel="stylesheet" href="src/view/scene-style.css"><div id="app"></div></html>');return;}const file=path.resolve(root,'.'+url);if(!file.startsWith(root+path.sep))throw Error('path');res.setHeader('Content-Type',types[path.extname(file)]??'application/octet-stream');res.end(await fs.readFile(file));}catch{res.statusCode=404;res.end();}});await new Promise(r=>server.listen(0,'127.0.0.1',r));let browser;const errors=[];
+let useFrontlineFixture=false;
+const server=http.createServer(async(req,res)=>{try{const url=decodeURI(req.url.split('?')[0]);if(url==='/'){res.setHeader('Content-Type','text/html');res.end('<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="src/view/style.css"><link rel="stylesheet" href="src/view/scene-style.css"><div id="app"></div></html>');return;}const file=path.resolve(root,'.'+url);if(!file.startsWith(root+path.sep))throw Error('path');res.setHeader('Content-Type',types[path.extname(file)]??'application/octet-stream');res.end(useFrontlineFixture?await readFrontlineFixture(root,file):await fs.readFile(file));}catch{res.statusCode=404;res.end();}});await new Promise(r=>server.listen(0,'127.0.0.1',r));let browser;const errors=[];
 try{
  browser=await chromium.launch({executablePath:process.env.ADV_BROWSER_EXECUTABLE,headless:true,args:['--no-sandbox']});const base=`http://127.0.0.1:${server.address().port}`;
+
+ const {battle:rules}=JSON.parse(await fs.readFile(path.join(root,'data/game.json'),'utf8'));
+ const released=['classic',...(rules.gridEnabled?['grid']:[]),...(rules.frontlineEnabled?['frontline']:[])];
+ const shipped=await browser.newPage({viewport:{width:390,height:844}});
+ await shipped.goto(base+'/index.html');
+ await shipped.getByRole('button',{name:'記録',exact:true}).click();
+ await shipped.locator('#scenario-edition-current').waitFor();
+ const menu=shipped.locator('select[aria-label="戦闘方式"]');
+ assert.equal(await menu.count(),Number(released.length>1));
+ if(released.length>1)assert.deepEqual(await menu.locator('option').evaluateAll(opts=>opts.map(o=>o.value)),['auto',...released]);
+ await shipped.goto(base+'/quest-party-playtest.html?battleMode=frontline');
+ await shipped.waitForFunction(()=>document.querySelector('#battle-mode')?.options.length);
+ assert.equal(await shipped.locator('#battle-mode').inputValue(),rules.frontlineEnabled?'frontline':'classic');
+ await shipped.goto(base+'/battle-tester.html');
+ await shipped.waitForFunction(()=>window.battleTester?.engineSync.loaded>0);
+ assert.deepEqual(await shipped.locator('#mode option').evaluateAll(opts=>opts.map(o=>o.value)),released);
+ const expected=rules.frontlineEnabled?'frontline':'classic';
+ assert.equal(await shipped.evaluate(()=>battleTester.engine.state.battle.mode),expected);
+ const live=shipped.frames().find(f=>f.url().includes('battle-engine-playtest.html'));
+ assert.equal(await live.evaluate(()=>battlePlaytest.engine.state.battle.mode),expected);
+ assert.equal(await shipped.locator('#move').isVisible(),Boolean(rules.frontlineEnabled));
+ await shipped.close();
+ useFrontlineFixture=true;
  for(const width of [1280,390,320]){
   const page=await browser.newPage({viewport:{width,height:900}});page.on('pageerror',e=>errors.push(e.message));
   await page.goto(base+'/battle-tester.html');

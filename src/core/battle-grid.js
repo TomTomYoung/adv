@@ -66,7 +66,8 @@ export function gridSaveErrors(state){
 }
 export function gridDefinitionErrors(data){
   const errors=[],mode=v=>v===undefined||['classic','grid','frontline'].includes(v),movement=v=>v===undefined||['fixed','step'].includes(v);
-  if(!mode(data.game?.battle?.defaultMode)||data.game?.battle!==undefined&&(!isRecord(data.game.battle)||Object.keys(data.game.battle).some(k=>!['defaultMode','gridEnabled','weaponRanges','frontlineWeaponRanges'].includes(k))))errors.push('既定戦闘モード不正');
+  if(!mode(data.game?.battle?.defaultMode)||data.game?.battle!==undefined&&(!isRecord(data.game.battle)||Object.keys(data.game.battle).some(k=>!['defaultMode','gridEnabled','frontlineEnabled','weaponRanges','frontlineWeaponRanges'].includes(k))))errors.push('既定戦闘モード不正');
+  if(data.game?.battle?.frontlineEnabled!==undefined && typeof data.game.battle.frontlineEnabled!=='boolean')errors.push('Frontline公開設定には真偽値が必要です。');
   if(data.game?.battle?.gridEnabled!==undefined && typeof data.game.battle.gridEnabled!=='boolean')errors.push('Grid公開設定には真偽値が必要です。');
   const ranges=data.game?.battle?.weaponRanges;
   if(ranges!==undefined&&(!isRecord(ranges)||Object.entries(ranges).some(([type,r])=>!data.jobProfile?.equipmentTypes.weapon.includes(type)||!Array.isArray(r)||r.length!==2||r.some(n=>!Number.isInteger(n)||n<0||n>5)||r[0]>r[1])))errors.push('武器射程定義不正');

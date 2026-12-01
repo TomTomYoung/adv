@@ -8,8 +8,34 @@ const key=u=>typeof u==='string'?u:unitKey(u);
 const position=(s,u)=>s.battle.frontline.positions[key(u)];
 const same=(a,b)=>a.depth===b.depth&&a.lane===b.lane;
 export const frontlineRows=(s,enemy=false)=>enemy?3:s.battle?.frontline?.rows??3;
-export const frontlineState=(s,u)=>!u?'removed':front(s)&&(s.battle.frontline.removed?.[key(u)]||u.instance&&u.hp<=0&&!feigning(u)&&(u.sealed||u.frontlineDefeat!=='remain'))?'removed':u.hp>0?'alive':'down';
-export const battleAlive=(s,u)=>Boolean(u)&&u.hp>0&&(!front(s)||frontlineState(s,u)==='alive');
+export function battleDeparture(battle,id) {
+  return battle?.frontline?.removed?.[id] ?? battle?.departures?.[id];
+}
+
+export function resumeFrontlineAsClassic(state) {
+  if (!front(state)) return;
+  const b = state.battle;
+  const {positions,removed} = b.frontline;
+  if (b.familyField) {
+    for (const [id,position] of Object.entries(positions)) b.familyField.depths[id] = position.depth;
+    for (const enemy of b.enemies) {
+      const mark = enemy.tactics?.mark;
+      if (mark && /^[0-4],[0-2]$/.test(mark.place)) mark.place = mark.place.split(',')[1];
+    }
+  }
+  if (removed && Object.keys(removed).length) b.departures = {...removed};
+  b.mode = 'classic';
+  delete b.frontline;
+  b.log.push('この戦闘は従来式で再開します。');
+}
+
+export function frontlineState(s,u) {
+  if (!u || battleDeparture(s.battle,key(u))) return 'removed';
+  if (u.hp>0) return 'alive';
+  if (front(s) && u.instance && !feigning(u) && (u.sealed || u.frontlineDefeat!=='remain')) return 'removed';
+  return 'down';
+}
+export const battleAlive=(s,u)=>Boolean(u)&&u.hp>0&&!battleDeparture(s.battle,key(u));
 export const frontlinePresent=(s,u)=>frontlineState(s,u)!=='removed';
 export const frontlineTargetState=(s,u,profile)=>frontlinePresent(s,u)&&(profile.targetStates??['alive']).includes(frontlineState(s,u));
 export function traceFrontline(engine,type,detail={}){
