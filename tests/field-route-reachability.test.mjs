@@ -14,7 +14,8 @@ for(const q of fieldIds)test(q+' every authored choice, work site and battle con
       go(g,q,story.scenes[g.state.stories[q].scene].place);
       if(!g.state.waiting)resume(g,q);
     }
-    const s=g.state.stories[q],signature=JSON.stringify([s.scene,s.values]);
+    const s=g.state.stories[q],choices=projectGame(g).dialog.options.filter(o=>o.enabled).map(o=>o.id);
+    const signature=JSON.stringify([s.scene,s.values,choices]);
     if(seen.has(signature))return;seen.add(signature);queue.push(g.save());
   }
   enqueue();
