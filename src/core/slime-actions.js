@@ -27,7 +27,9 @@ export function slimeSprite(data,u){
   return data.assets.images[alternate?'monster_slime_'+alternate:data.enemies[u.id].sprite];
 }
 
-export function slimeLabels(u){
+const partyRowName=(frontline,row)=>(frontline?['前','後']:['前','中','後'])[row];
+
+export function slimeLabels(u,frontline=false){
   const t=u.tactics??{};
   const labels={stretch:'伸び上がり',flat:'跳躍準備',floor:'床に貼りつき',bare:'砂鉄を放出',mirror:'鏡面',core:'核が露出',lean:'倒れ込み準備',puddle:'水たまり',red:'赤い攻撃薬',green:'緑の回復薬'};
   const result=[];
@@ -35,7 +37,7 @@ export function slimeLabels(u){
   if(t.meltedWax)result.push('蝋が溶けている');
   if(t.relic)result.push(t.relic+'が浮上');
   if(kind(u)==='strata')result.push(hpRatio(u)>2/3?'砂の層':hpRatio(u)>1/3?'粘土の層':'水の層');
-  if(t.phase==='lean')result.push(['前列狙い','中列狙い','後列狙い'][t.row]);
+  if(t.phase==='lean')result.push(partyRowName(frontline,t.row)+'列狙い');
   if(t.air)result.push('膨張 '+t.air+'/3');
   if(kind(u)==='stones')result.push('腹石 '+(3-(t.shots??0)));
   if(t.link)result.push(({thread:'糸つなぎ',parasol:'傘開き',porter:'壺を配達中',bandage:'包帯巻き'})[kind(u)]);
@@ -141,7 +143,7 @@ export function slimeTurn(engine,u,cast){
       {const green=t.phase==='green';delete t.phase;return green?use(hurt??u,'slime_cure'):use(target);}
     case 'falls':
       if(t.phase==='puddle'){delete t.phase;say(engine,u,'流れを集め直した。');return;}
-      if(!t.phase){t.row=depth(s,target);return phase(engine,u,'lean',['前','中','後'][t.row]+'列へ傾いた。');}
+      if(!t.phase){t.row=depth(s,target);return phase(engine,u,'lean',partyRowName(s.battle.frontline,t.row)+'列へ傾いた。');}
       {const victims=inRow(s,foes,t.row);delete t.row;phase(engine,u,'puddle','流れ落ちて核が露出した。');
        if(victims.length)use(victims);for(const v of victims)if(v.hp>0)step(v,1);}return;
     case 'abyss': {

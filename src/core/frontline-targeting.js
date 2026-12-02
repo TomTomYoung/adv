@@ -10,11 +10,11 @@ export function frontlineProfile(data,source,skill,id){
  const r=id==='attack'?(data.game.battle?.frontlineWeaponRanges?.[data.items[source.equipment?.weapon]?.equipmentType]??[1,1]):skill.target==='self'?[0,0]:skill.target.includes('all')?[0,5]:skill.target==='ally'?[0,2]:[1,5];
  return {aim:'unit',range:{min:r[0],max:r[1]},allyRange:{min:0,max:2},area:{shape:skill.target.startsWith('all_')?'side_all':'single'},friendlyFire:false,resolution:'simultaneous',order:'front_to_back',reevaluate:'alive',damageSeries:{mode:'constant',basis:'power',start:1,step:0}};
 }
-// A dedicated six-rank coordinate is used only for area adjacency, never range.
+// A dedicated shared coordinate is used only for area adjacency, never range.
 export const areaPoint=(p,enemy)=>({x:p.lane,y:enemy?2-p.depth:3+p.depth});
 export const requiredFrontlineRange=(a,b,sameSide=false)=>sameSide?Math.abs(a.depth-b.depth):1+a.depth+b.depth;
 export function frontlineAreaCells(aim,shape){
- return Array.from({length:30},(_,i)=>({x:i%5,y:Math.floor(i/5)})).filter(p=>{
+ return Array.from({length:25},(_,i)=>({x:i%5,y:Math.floor(i/5)})).filter(p=>{
   const x=Math.abs(p.x-aim.x),y=Math.abs(p.y-aim.y);
   return shape==='single'?x+y===0:shape==='cross4'?x+y<=1:shape==='around8'?Math.max(x,y)<=1:shape==='row'?y===0:shape==='column'?x===0:shape==='side_all';
  });

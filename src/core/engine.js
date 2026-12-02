@@ -4,7 +4,7 @@ import {craftWeapon} from './expedition-workshop.js';
 import {acceptedRouteSource,acceptedStoryRouteData} from './accepted-story-routes.js';
 import {freshExpedition,expeditionAction,buySkill,travelCheckpoint,campSafe,addGems} from './expedition.js';
 import {rememberOil,restoreOil,balanceOil,managesOil} from './expedition-oil.js';
-import {setFrontFormation,syncFrontFormation} from './battle-frontline.js';
+import {setFrontFormation,syncFrontFormation,restorePartyRanks} from './battle-frontline.js';
 import {syncFamilyBattle} from './monster-family-field.js';
 import {stepBattle} from './battle.js';
 import {battleModes,gridBattleEnabled,frontlineBattleEnabled} from './battle-modes.js';
@@ -462,8 +462,7 @@ export class GameEngine {
     if(this.state.battle && !this.state.battle.familyField)syncFamilyBattle(this);
     if(!gridBattleEnabled(this.data))resumeGridAsClassic(this.state);
     if(!frontlineBattleEnabled(this.data))resumeFrontlineAsClassic(this.state);
-    // Expand an old, validated battlefield without replaying its round or reversing departures.
-    else if(this.state.battle?.frontline)this.state.battle.frontline.rows=3;
+    restorePartyRanks(this.state);
     for (const enemy of this.state.battle?.enemies ?? []) {
       const currentName = this.data.enemies[enemy.id].name;
       if (currentName.startsWith('殻甲アルマジロ') && enemy.name === currentName.replace('殻甲アルマジロ','根殻甲')) enemy.name = currentName;

@@ -20,27 +20,27 @@ try{
   await frame.evaluate(()=>{const select=document.querySelector('#effects');select.value='off';select.dispatchEvent(new Event('change',{bubbles:true}));});
   const preset=async name=>{await page.selectOption('#preset',name);await page.click('#apply-preset');await page.click('#start');await synced();};
   const skill=async(id,target)=>{if(!await frame.locator(`[data-focus="skill:${id}"]`).count())await frame.locator('[data-focus="battle-menu:skills"]').click();await frame.locator(`[data-focus="skill:${id}"]`).click();await frame.locator(`[data-focus="front:choice:${target}"]`).click();};
-  await preset('body_retreat');assert.equal(await page.evaluate(()=>battleTester.engine.state.battle.frontline.rows),3);assert.equal(await frame.evaluate(()=>battlePlaytest.model.battle.frontline.units.filter(u=>u.state==='down').length),5);assert.match(await page.locator('#event-log').innerText(),/隊列交代/);assert.match(await page.locator('#event-log').innerText(),/前衛→後衛/);
-  await page.check('#diagnostics');assert.equal(await page.locator('.lab-diagnostics span').count(),30);await page.uncheck('#diagnostics');
+  await preset('body_retreat');assert.equal(await page.evaluate(()=>battleTester.engine.state.battle.frontline.rows),2);assert.equal(await frame.evaluate(()=>battlePlaytest.model.battle.frontline.units.filter(u=>u.state==='down').length),5);assert.doesNotMatch(await page.locator('#event-log').innerText(),/隊列交代/);
+  await page.check('#diagnostics');assert.equal(await page.locator('.lab-diagnostics span').count(),25);await page.uncheck('#diagnostics');
   for(const layout of ['normal','scene']){
    await page.selectOption('#engine-layout',layout);await preset('revive_expand');await frame.waitForFunction(l=>battlePlaytest.layout===l,layout);
    const ids=await frame.evaluate(()=>battlePlaytest.engine.state.members),down='actor:'+ids[1],rear='actor:'+ids[5];
    await frame.locator('[data-focus="battle-menu:skills"]').click();await frame.locator('[data-focus="skill:lab_revive"]').click();
    assert.equal(await frame.locator(`[data-focus="front:choice:${rear}"]`).isEnabled(),true);assert.equal(await frame.locator(`[data-focus="front:choice:${down}"]`).count(),1);
    const before=await frame.evaluate(()=>battlePlaytest.engine.save());await frame.locator(`[data-focus="front:choice:${down}"]`).click();assert.notEqual(await frame.evaluate(()=>battlePlaytest.engine.save()),before);
-   assert.equal(await frame.evaluate(()=>battlePlaytest.model.battle.frontline.rows),3);
+   assert.equal(await frame.evaluate(()=>battlePlaytest.model.battle.frontline.rows),2);
    // Original survivor moves back while a revived ally holds the front.
-   await frame.locator('[data-focus="battle:move"]').click();await frame.locator('[data-focus="front:choice:depth:2"]').click();
-   assert.equal(await frame.evaluate(()=>battlePlaytest.model.battle.frontline.rows),3);assert.equal(await frame.evaluate(id=>battlePlaytest.model.battle.frontline.units.find(u=>u.id===id).state,rear),'down');
-   assert.match(await frame.locator('.frontline-party').innerText(),/後衛：.*戦闘不能/);assert.equal(await frame.evaluate(()=>{const s=battlePlaytest.engine.save();battlePlaytest.engine.load(s);return battlePlaytest.engine.save()===s;}),true);
+   await frame.locator('[data-focus="battle:move"]').click();await frame.locator('[data-focus="front:choice:depth:1"]').click();
+   assert.equal(await frame.evaluate(()=>battlePlaytest.model.battle.frontline.rows),2);assert.equal(await frame.evaluate(id=>battlePlaytest.model.battle.frontline.units.find(u=>u.id===id).state,rear),'down');
+   assert.match(await frame.locator('.frontline-member[data-state="down"][data-depth="1"]').innerText(),/戦闘不能/);assert.equal(await frame.evaluate(()=>{const s=battlePlaytest.engine.save();battlePlaytest.engine.load(s);return battlePlaytest.engine.save()===s;}),true);
    await frame.waitForFunction(()=>document.querySelector('.frontline-stage')?.dataset.ready==='true');assert.equal(await frame.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
    await page.locator('#engine-frame').screenshot({path:path.join(output,`lifecycle-${layout}-${width}.png`)});
   }
-  await preset('two_rows');const beforeHp=await frame.evaluate(()=>battlePlaytest.engine.state.actors.nio.hp);await skill('lab_push_ally','actor:nio');assert.equal(await frame.evaluate(()=>battlePlaytest.engine.state.actors.nio.hp),beforeHp);assert.equal(await frame.evaluate(()=>battlePlaytest.model.battle.frontline.rows),3);
-  assert.equal(await frame.evaluate(()=>battlePlaytest.engine.state.battle.frontline.events.find(e=>e.type==='knockback').collision),null);
+  await preset('two_rows');const beforeHp=await frame.evaluate(()=>battlePlaytest.engine.state.actors.nio.hp);await skill('lab_push_ally','actor:nio');assert.equal(await frame.evaluate(()=>battlePlaytest.engine.state.actors.nio.hp),beforeHp-25);assert.equal(await frame.evaluate(()=>battlePlaytest.model.battle.frontline.rows),2);
+  assert.equal(await frame.evaluate(()=>battlePlaytest.engine.state.battle.frontline.events.find(e=>e.type==='knockback').collision.kind),'edge');
   await preset('zombies');await frame.waitForFunction(()=>document.querySelector('.frontline-stage')?.dataset.ready==='true');assert.equal(await frame.locator('.frontline-down').count(),1);await skill('lab_remove','enemy:enemy_0');assert.equal(await frame.locator('.frontline-down').count(),0);
   // Diagnostic skills use the same planner and show the down-state target explicitly.
-  await preset('revive_expand');await page.selectOption('#skill','lab_revive');const id=await page.evaluate(()=>battleTester.engine.state.members[1]);await page.selectOption('#target','actor:'+id);assert.equal(await page.locator('#execute').isDisabled(),false);await page.click('#execute');assert.equal(await page.evaluate(()=>battleTester.engine.state.battle.frontline.rows),3);await page.click('#save');const saved=await page.evaluate(()=>battleTester.engine.save());await page.click('#step');await page.click('#load');assert.equal(await page.evaluate(()=>battleTester.engine.save()),saved);
+  await preset('revive_expand');await page.selectOption('#skill','lab_revive');const id=await page.evaluate(()=>battleTester.engine.state.members[1]);await page.selectOption('#target','actor:'+id);assert.equal(await page.locator('#execute').isDisabled(),false);await page.click('#execute');assert.equal(await page.evaluate(()=>battleTester.engine.state.battle.frontline.rows),2);await page.click('#save');const saved=await page.evaluate(()=>battleTester.engine.save());await page.click('#step');await page.click('#load');assert.equal(await page.evaluate(()=>battleTester.engine.save()),saved);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);await page.close();
  }
  assert.deepEqual(errors,[]);console.log('FRONTLINE LIFECYCLE BROWSER VALID: both testers, both views, rank rotation, in-place revival, collision, retained enemies/removal, save and desktop/mobile');

@@ -51,6 +51,8 @@ export class BattlePlayback {
           const hp=target.hpAfter,max=Number(node.dataset.maxHp),mp=target.mpAfter;
           if(node.dataset.vitalsKind==='meter'){
             node.setAttribute('aria-valuenow',hp);node.firstElementChild.style.width=`${Math.max(0,Math.min(100,hp/max*100))}%`;
+          }else if(node.dataset.vitalsKind==='mp'){
+            if(Number.isFinite(mp))node.textContent=`MP ${mp}/${node.dataset.maxMp}`;
           }else node.textContent=`HP ${hp}/${max}${Number.isFinite(mp)&&node.dataset.showMp==='true'?` / MP ${mp}/${node.dataset.maxMp}`:''}`;
         }
       }
