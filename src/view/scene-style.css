@@ -143,3 +143,21 @@
 .scene-world .frontline-party{bottom:calc(var(--scene-dock-height) + 8px);max-height:48px;overflow:auto}
 
 .world-travel-status{font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+
+
+.scene-dock:has(> .battle-panel[data-mode="frontline"]) {
+  --frontline-dock-size: clamp(300px, 38%, 380px);
+  flex-basis: var(--frontline-dock-size);
+  height: var(--frontline-dock-size);
+  grid-template-rows: minmax(0, 1fr);
+}
+@media (max-width: 760px) and (orientation: portrait) {
+  .scene-dock:has(> .battle-panel[data-mode="frontline"]) {
+    --frontline-dock-size: clamp(330px, 45%, 400px);
+  }
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  .scene-dock:has(> .battle-panel[data-mode="frontline"]) {
+    --frontline-dock-size: clamp(200px, 50%, 225px);
+  }
+}

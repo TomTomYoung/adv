@@ -35,7 +35,34 @@ try{
  await shipped.goto(base+'/battle-engine-playtest.html?trial=frontline');
  await shipped.waitForFunction(()=>window.battlePlaytest?.engine.state.battle?.mode==='frontline');
  const battleStart=await shipped.evaluate(()=>battlePlaytest.engine.save());
+ const settings=shipped.locator('#playtest-controls summary');
+ await settings.click();
  await shipped.selectOption('#effects','off');
+ await settings.click();
+ for(const [width,height] of [[1440,900],[390,844],[320,640],[720,400]]){
+  await shipped.setViewportSize({width,height});
+  for(const layout of ['normal','scene']){
+   await settings.click();await shipped.selectOption('#layout',layout);await settings.click();
+   await shipped.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+   const box=await shipped.locator('.battle-actions').evaluate(list=>{
+    const area=list.getBoundingClientRect(),panel=list.closest('.battle-panel').getBoundingClientRect();
+    const buttons=[...list.querySelectorAll('button')].map(b=>b.getBoundingClientRect());
+    return {width:area.width,panelWidth:panel.width,count:buttons.length,
+     fit:buttons.every(b=>b.top>=area.top-1&&b.bottom<=area.bottom+1&&b.left>=area.left&&b.right<=area.right&&b.height>=44),
+     onScreen:buttons.every(b=>b.top>=0&&b.bottom<=innerHeight+1),field:document.querySelector('.frontline-stage').clientHeight};
+   });
+   assert.equal(box.count,6,`${layout} ${width}: six opening actions`);
+   assert.ok(box.fit,`${layout} ${width}: every opening action fits in the command list`);
+   const minimumWidthRatio = width < 500 ? 0.85 : 0.5;
+   assert.ok(box.width>=box.panelWidth*minimumWidthRatio,`${layout} ${width}: command list width`);
+   if(layout==='scene'){
+    assert.ok(box.field>=60,`visible enemies at ${width}`);
+    if(height>=640)assert.ok(box.onScreen,`opening actions on screen at ${width}`);
+   }
+  }
+ }
+ await shipped.setViewportSize({width:390,height:844});
+
  await shipped.locator('[data-focus="skill:attack"]').click();
  await shipped.locator('[data-focus^="front:choice:enemy:"]:enabled').first().click();
  await shipped.locator('[data-focus="front:confirm"]').click();

@@ -291,7 +291,7 @@ export class GameView {
     const turn=JSON.stringify([m.feedback?.session,m.battle.round,m.battle.actorId,m.battle.event,m.battle.preemptive,m.battle.stunned,m.battle.control]);
     if(turn!==this.battleTurn){this.pendingBattleAction=null;this.battleMenu=null;this.gridChoice=null;this.battleTurn=turn;}
     this.scene(parent,m);if(m.battle.event&&m.dialog){this.dialog(parent,m.dialog);return;}
-    const section=node('div','battle-panel'),commands=node('section','battle-commands');commands.setAttribute('aria-label','戦闘コマンド');
+    const section=node('div','battle-panel'),commands=node('section','battle-commands');section.dataset.mode=m.battle.mode;commands.setAttribute('aria-label','戦闘コマンド');
     if(m.battle.grid||m.battle.frontline){
       const vitals=node('div','battle-enemy-vitals');
       for(const e of m.battle.enemies.filter(canSelectCombatant)){
@@ -335,7 +335,7 @@ export class GameView {
     }else{
       const actions=node('div','battle-actions'),basic=new Set(['attack','guard']);
       const label=this.battleMenu==='skills'?'スキル':this.battleMenu==='items'?'アイテム':'行動';actions.setAttribute('aria-label',label);
-      commands.append(node('h3','battle-menu-title',this.battleMenu?label:'行動？'));
+      if(this.battleMenu||!m.battle.frontline)commands.append(node('h3','battle-menu-title',this.battleMenu?label:'行動？'));
       const appendSkill=s=>{const focus=`skill:${s.id}`,b=button(`${s.name}${s.skillLevel>1?` Lv${s.skillLevel}`:''}${s.cost?' '+s.cost:s.mp?' MP'+s.mp:''}`,()=>chooseAction('skill',s.id,s.trapChoices?'trap':s.target,s.name,focus),'',!s.enabled);b.dataset.focus=focus;b.title=s.reason||s.description||s.name;actions.append(b);};
       if(this.battleMenu==='skills')for(const s of m.battle.skills.filter(s=>!basic.has(s.id)))appendSkill(s);
       else if(this.battleMenu==='items')for(const item of m.battle.items){const focus=`battle-item:${item.id}`,b=button(`${item.name} ×${item.count}`,()=>chooseAction('item',item.id,item.target??'ally',item.name,focus),'',item.enabled===false);b.dataset.focus=focus;b.title=item.reason??'';actions.append(b);}
