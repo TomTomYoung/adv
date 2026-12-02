@@ -65,7 +65,7 @@ async function selectEdition(edition,preferred,options={}){
     if(version!==loadVersion)return false;
     const errors=questPartyErrors(next,catalog);
     if(errors.length){cache.delete(edition);throw Error(errors.slice(0,3).join(' / '));}
-    const modeLabels={auto:'本編の指定',classic:'Classic',grid:'Grid',frontline:'Frontline'};
+    const modeLabels={auto:'作品の初期設定',classic:'クラシック',grid:'Grid',frontline:'フロントライン'};
     fill('battle-mode',['auto',...battleModes(next)].map(id=>[id,modeLabels[id]]),$('battle-mode').value);
     data=next;
     loading=false;

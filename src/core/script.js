@@ -137,7 +137,7 @@ export function pump(engine){
         if(state.objects[key]!==c.state){state.objects[key]=c.state;signalFieldChange(engine.data,state,'object','light');}break;
       }
       case 'event.mark_done':state.events[c.event]=1;break;
-      case 'battle.start':engine.startBattle(c.encounter,{frame:clone(frame),index,win:'on_win',lose:'on_lose',escape:'on_escape'},{preemptive:c.preemptive,battleMode:c.battleMode,movement:c.movement});break;
+      case 'battle.start':engine.startBattle(c.encounter,{frame:clone(frame),index,win:'on_win',lose:'on_lose',escape:'on_escape'},{preemptive:c.preemptive,movement:c.movement});break;
       case 'battle.end':interruptBattle(engine);return;
       case 'quest.accept':engine.accept(c.quest);break;
       case 'quest.evidence':engine.evidence(c.quest,c.key,c.text);break;

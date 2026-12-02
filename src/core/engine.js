@@ -7,7 +7,7 @@ import {rememberOil,restoreOil,balanceOil,managesOil} from './expedition-oil.js'
 import {setFrontFormation,syncFrontFormation,restorePartyRanks} from './battle-frontline.js';
 import {syncFamilyBattle} from './monster-family-field.js';
 import {stepBattle} from './battle.js';
-import {battleModes,gridBattleEnabled,frontlineBattleEnabled} from './battle-modes.js';
+import {battleModes,playerBattleMode,gridBattleEnabled,frontlineBattleEnabled} from './battle-modes.js';
 import {resumeFrontlineAsClassic} from './frontline-lifecycle.js';
 import {resumeGridAsClassic} from './battle-grid.js';
 import {nextFormation,setFormation} from './battle-formation.js';
@@ -60,7 +60,7 @@ export class GameEngine {
     if(scenarioSaveRevision(data)>1)this.state.scenarioRevision=scenarioSaveRevision(data);
     for(const [item,count] of Object.entries(this.state.inventory))if(data.items[item]?.slot)addGear(this.state,item,count);
     for(const actor of Object.values(data.actors)) this.state.actors[actor.id]={id:actor.id,level:1,xp:0,hp:actor.stats.hp,mp:actor.stats.mp,statuses:[],equipment:{}};
-    this.state.partyFormation=nextFormation(this.state.members);this.state.battleModePreference='auto';
+    this.state.partyFormation=nextFormation(this.state.members);this.state.battleModePreference=playerBattleMode(data);
     this.state.carried={};
     if(data.expedition)this.state.expedition=freshExpedition();
     if(data.worldTravel)this.state.worldTravel=freshWorldTravel(data);
@@ -319,6 +319,7 @@ export class GameEngine {
     if(type==='battle.step')return stepBattle(this,intent);
     if(type==='party.frontline.set')return frontlineBattleEnabled(this.data)&&setFrontFormation(this,intent.actor,intent.depth,intent.lane);
     if(type==='battle')return battleAction(this,intent);
+    if(type==='battle.mode.set'){if(!battleModes(this.data).includes(intent.mode))return false;this.state.battleModePreference=intent.mode;return true;}
     if(this.state.waiting||this.state.battle)return false;
     if(type==='world.cross')return crossWorldRoute(this,intent.route);
     if(type==='world.supply')return publicSupply(this);
@@ -328,7 +329,6 @@ export class GameEngine {
     if(type==='skill.buy')return buySkill(this,intent);
     if(type==='checkpoint.travel')return travelCheckpoint(this,intent.camp);
     if(type==='party.formation.set')return gridBattleEnabled(this.data)&&setFormation(this,intent.actor,intent.x,intent.y);
-    if(type==='battle.mode.set'){if(intent.mode!=='auto'&&!battleModes(this.data).includes(intent.mode))return false;this.state.battleModePreference=intent.mode;return true;}
     if(type==='location.move')return this.moveLocation(intent.id);
     if(type==='location.enter')return this.enterLocation(intent.id);
     if(type==='location.exit')return this.exitLocation();

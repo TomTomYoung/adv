@@ -20,7 +20,27 @@ try{
  await shipped.locator('#scenario-edition-current').waitFor();
  const menu=shipped.locator('select[aria-label="戦闘方式"]');
  assert.equal(await menu.count(),Number(released.length>1));
- if(released.length>1)assert.deepEqual(await menu.locator('option').evaluateAll(opts=>opts.map(o=>o.value)),['auto',...released]);
+ if(released.length>1)assert.deepEqual(await menu.locator('option').evaluateAll(opts=>opts.map(o=>o.value)),released);
+ if(rules.frontlineEnabled){
+  const chooseMode=async value=>{
+   await shipped.locator('[data-focus="select:戦闘方式"]').click();
+   await shipped.locator('.button-picker button[data-value="'+value+'"]').click();
+  };
+  await chooseMode('frontline');
+  await shipped.reload();
+  await shipped.getByRole('button',{name:'記録',exact:true}).click();
+  assert.equal(await menu.inputValue(),'frontline');
+  await chooseMode('classic');
+  const guide=await browser.newPage();
+  await guide.goto(await shipped.getByRole('link',{name:'技能・道具・敵編成の方式別一覧'}).evaluate(a=>a.href));
+  await guide.locator('#results .entry').first().waitFor();
+  await guide.fill('#query','thundercloud');
+  assert.match(await guide.locator('.entry').innerText(),/雷雲[\s\S]*1.25倍/);
+  await guide.selectOption('#edition','e1');await guide.locator('.entry').first().waitFor();
+  await guide.selectOption('#kind','encounter');await guide.fill('#query','ゴブリン笛吹き');
+  assert.match(await guide.locator('.entry').first().innerText(),/後衛：.*ゴブリン笛吹き/);
+  await guide.close();
+ }
  await shipped.goto(base+'/quest-party-playtest.html?battleMode=frontline');
  await shipped.waitForFunction(()=>document.querySelector('#battle-mode')?.options.length);
  assert.equal(await shipped.locator('#battle-mode').inputValue(),rules.frontlineEnabled?'frontline':'classic');

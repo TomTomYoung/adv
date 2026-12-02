@@ -360,7 +360,7 @@ export class GameView {
         for(const [id,title,hasEntries] of [['skills','スキル',m.battle.skills.some(s=>!basic.has(s.id))],['items','アイテム',m.battle.items.length>0]]){
           const b=button(title,()=>{this.battleMenu=id;this.render(m);},'',!hasEntries);b.dataset.focus=`battle-menu:${id}`;actions.append(b);
         }
-        if(m.battle.frontline||m.battle.grid?.movement==='step'){const move=button('移動',()=>{this.gridChoice=null;this.pendingBattleAction={intent:{type:'battle',action:'move'},name:'移動',focus:'battle:move'};this.render(m);});move.dataset.focus='battle:move';actions.append(move);}
+        if(m.battle.frontline||m.battle.grid?.movement==='step'){const move=button(m.battle.frontline?'移動（専用）':'移動',()=>{this.gridChoice=null;this.pendingBattleAction={intent:{type:'battle',action:'move'},name:'移動',focus:'battle:move'};this.render(m);});if(m.battle.frontline)move.title='フロントライン専用。1手番を使い、味方の前衛・後衛を移動します。';move.dataset.focus='battle:move';actions.append(move);}
         const escape=button('逃走',()=>this.act({type:'battle',action:'escape'}),'',!m.battle.canEscape);escape.dataset.focus='battle:escape';actions.append(escape);
       }
       if(this.battleMenu){const back=button('戻る',()=>this.cancel());back.dataset.focus='battle:back';actions.append(back);}commands.append(actions);
