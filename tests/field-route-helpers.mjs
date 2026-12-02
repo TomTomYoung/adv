@@ -5,7 +5,7 @@ import {createQuestTrial} from '../src/application/quest-playtest.js';
 import {projectGame} from '../src/application/projection.js';
 import {data,catalog,migrated} from './abyss-world-helpers.mjs';
 import {arrive,choose} from './world-route-helpers.mjs';
-import {drain} from './helpers.mjs';
+import {drain,fight} from './helpers.mjs';
 import {fieldIds} from '../tools/build-field-routes.mjs';
 export {data,catalog,migrated,arrive,fieldIds};
 export const previous=await loadContent(async file=>{
@@ -18,7 +18,7 @@ export function ready(quest,{old=false,start='site',party='balanced',level=catal
   drain(g);return g;
 }
 const byQuest={};
-function add(id,outcome,old,path){(byQuest[id]??=[]).push({outcome,old:old.split(' '),path:path?.split(' ')});}
+function add(id,outcome,old,path,options={}){(byQuest[id]??=[]).push({outcome,old:old.split(' '),path:path?.split(' '),...options});}
 for(const p of ['market','alley']){
   add('q115','secret','send',p+' send board');add('q115','secret','listen port',p+' listen port board');
   add('q115','secret','listen port',p+' listen schedule port board');
@@ -37,9 +37,15 @@ for(const start of ['warn','ask warn']){
   add('q119','parley',start+' parley agree','follow '+start+' parley agree');
   for(const end of ['detour','parley detour'])add('q119','detour',start+' '+end,'follow '+start+' '+end+' pass');
 }
+for(const [end,decision] of [['guard','fight'],['parley','parley agree'],['detour','detour']]){
+  const old='warn fight '+decision;
+  add('q119',end,old,'follow '+old+(end==='detour'?' pass':''),{escapeFirst:true});
+}
 for(const [legs,end] of [['fast fast fast','enter'],['slow fast fast','enter'],['slow slow fast','outside'],['slow slow slow','outside'],['cart cart cart','enter'],['slow cart slow','outside']]){
   add('q120',end,'start '+legs+' '+end,'photo start flag '+legs.replaceAll('cart','ask cart ride')+' '+end);
 }
+add('q120','enter','start cart cart cart enter','start '+Array(3).fill('ask back ask cart ride').join(' ')+' enter');
+add('q120','outside','start slow cart slow outside','start ask back slow ask back ask cart ride ask back slow outside');
 const decisions={
   121:{retire:'fence retire',together:'talk hunt together',alone:'talk alone alone'},
   122:{cancel:'nest cancel',guide:'route lure nest guide',kill:'nest battle'},
@@ -102,6 +108,13 @@ for(const [first,other] of [['river','lighthouse'],['lighthouse','river']]){
 }
 add('q200','visits','lighthouse home visit visits','lighthouse home visit visit_river reply visits');
 export const routes=byQuest;
+export function settleBattle(g,quest,route){
+  if(!route.escapeFirst||g.state.records.escapes>0)return fight(g);
+  for(let i=0;i<100&&g.state.battle;i++){
+    drain(g);if(g.state.battle)assert.ok(g.dispatch({type:'battle',action:'escape'}));
+  }
+  drain(g);assert.equal(g.state.records.escapes,1,quest);assert.equal(g.state.waiting?.type,'choice',quest);
+}
 export function expectedValues(q,r){return Number(q.slice(1))>120?{resolution:r.outcome}:{};}
 export function legacyCase(q){
   const r=routes[q].find(r=>{
@@ -122,7 +135,7 @@ export function screens(q){
       const bucket=old?legacy:current;
       if(!bucket.has(key))bucket.set(key,{scene:node,save:old?migrated(g).save():g.save(),id});
       if(!old&&data.quests[q].story.actions[node+'_'+id]?.journey)journeys.add(node+'_'+id);
-      choose(g,q,id);
+      choose(g,q,id,engine=>settleBattle(engine,q,route));
     }
     assert.equal(g.state.quests[q].outcome,route.outcome,q+'/'+route.path.join('/'));
   }

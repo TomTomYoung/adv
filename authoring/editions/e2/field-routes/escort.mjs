@@ -138,7 +138,7 @@ const guard=route(119,'e2_cart_surface','商隊の夜営路',{
   scene('sister','hill',['rana'],'「弟には道を教えた。襲わないと約束したのに、あんなに連れてきて」。ラナは包みを置いた手を握りしめた。',[warn()]);
   const detour=()=>O('detour','商隊を迂回路へ','delay',[],travel('deku','rana'));
   scene('guard','guard',['deku','rana'],'デクは荷馬車の並びを変え、見張りを残したまま返事を待った。',[
-    O('fight','野盗を退ける','@guard',[],{combat:'guard_2'}),O('parley','警戒したまま会談へ','parley',[],travel('deku','rana')),detour()]);
+    O('fight','野盗を退ける','@guard',[],{combat:'guard_2',resumeOnEscape:true}),O('parley','警戒したまま会談へ','parley',[],travel('deku','rana')),detour()]);
   scene('parley','parley',['rana','brother','deku'],'「抜けるなら身元を引き受けてくれ」。ラナは弟の借りと働き口の話まで聞く。商隊の見張りはまだ持ち場にいる。',[
     O('agree','姉弟の合意を確かめる','@parley',[set('agreement')]),detour()]);
   scene('delay','detour',['deku','rana'],'荷車が最後の曲がりを越えるのをデクが数えた。「納め先には、遅れると正直に言おう」',[O('pass','商隊の通過を見届ける','@detour')]);
@@ -159,7 +159,7 @@ const flag=route(120,'e2_snow_road','聖門への巡礼路',{
       O('flag','若者に最後尾を任せる',key,[set('rearFlag')],gate(and(s.is('history'),not(s.is('rearFlag'))))),
       O('slow','歩調をそろえる（二刻）',next,[],advance(2,[set('shared')])),
       O('fast','二隊で進む（一刻）',next,[],advance(1,[set('split')])),
-      O('ask','本人に車の利用を相談する',key+'Cart',[set('cartConsent')])]);
+      O('ask','本人に車の利用を相談する',key+'Cart',[set('cartConsent')],repeat)]);
     scene(key+'Cart',places[i],cast,'老婆が自分で乗り口を確かめた。「この区間だけなら、ありがたい」。車賃は一区間20Gだ。',[
       O('cart','車賃20Gを払う',key+'Ride',[],{cost:{gold:20}}),O('back','歩き方を選び直す',key,[],repeat)]);
     scene(key+'Ride',places[i],cast,'車夫が受け取った車賃をしまい、皆が乗るまで手綱を引いて待った。',[O('ride','車で一区間進む（一刻）',next,[],advance(1))]);

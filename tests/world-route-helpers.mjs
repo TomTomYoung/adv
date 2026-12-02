@@ -29,9 +29,9 @@ export function arrive(g,q,{recover=false,...options}={}){
 export function depart(g,id){
   assert.ok(g.dispatch({type:'choose',id}),id+': '+g.state.notice);drain(g);
 }
-export function choose(g,q,id){
+export function choose(g,q,id,resolveBattle=fight){
   depart(g,id);
-  if(g.state.battle){fight(g);drain(g);}
+  if(g.state.battle){resolveBattle(g);drain(g);}
   if(g.state.journey)arrive(g,q);
 }
 export function collectStates(q,paths,ready,setupRoute){
