@@ -9,7 +9,7 @@ import {librarySecondSource} from '../authoring/editions/e2/salome/library-secon
 const q=data.quests.q146,options={prefix:'library',eventPrefix:'library',settlement:'salome',settlementName:'サロメ',board:'salome_board',boardName:'サロメの共同依頼所',source:'authoring/editions/e2/salome/library-second.mjs',stage:'library-second-ten',scope:'書庫後半10件の現場・出張・同行・受渡し。受注済みの改訂2は旧経路を保持。',preserveAcceptedRoute:true,battle:'boss_5'};
 const cast=g=>(projectGame(g).dialog.scene?.cast??[]).map(c=>c.id);
 
-test('q146 adds only veteran and colleagues casts, keeping original routes and revision',()=>{
+test('q146 shows the veteran and colleagues at their actual stops and preserves the story revision',()=>{
  const first=JSON.parse(fs.readFileSync(new URL('../data/quests/q146.json',import.meta.url),'utf8'));
  const old=compileRelocatedQuest(first,librarySecondSource(first,{cast:false}),options);
  assert.equal(q.story.revision,1);assert.equal(q.model.edition.revision,1);
@@ -17,9 +17,9 @@ test('q146 adds only veteran and colleagues casts, keeping original routes and r
   entry:['veteran'],friends:['veteran','colleagues'],dyed:['veteran'],reunion:['veteran','colleagues'],
   tailored:['veteran'],stored:['veteran']
  });
- assert.equal(Object.keys(q.story.actions).length,9);
- assert.equal(Object.values(q.story.actions).filter(a=>a.journey).length,6);
- for(const id of ['entry_friends','entry_coat','entry_keep','friends_release','friends_keep','dyed_meet'])
+ assert.equal(Object.keys(q.story.actions).length,10);
+ assert.equal(Object.values(q.story.actions).filter(a=>a.journey).length,7);
+ for(const id of ['entry_friends','entry_coat','entry_keep','friends_release','friends_keep','friends_coat','dyed_meet'])
   assert.deepEqual(q.story.actions[id].journey.companions,['veteran']);
  assert.equal(q.story.entities.veteran.character,'q146_veteran');
  assert.equal(q.story.entities.colleagues.character,'q146_colleagues');
@@ -31,9 +31,10 @@ test('q146 adds only veteran and colleagues casts, keeping original routes and r
  assert.deepEqual(actual,old);
 });
 
-test('q146 four routes separate paired consent, dyeing, keeping and final storage handoff',()=>{
+test('q146 five routes separate paired consent, dyeing, keeping and final storage handoff',()=>{
  const routes=[
   {path:['friends','release','meet','finish'],outcome:'release'},
+  {path:['friends','coat','finish'],outcome:'coat'},
   {path:['coat','finish'],outcome:'coat'},
   {path:['keep','finish'],outcome:'keep'},
   {path:['friends','keep','finish'],outcome:'keep'}
@@ -52,6 +53,7 @@ test('q146 four routes separate paired consent, dyeing, keeping and final storag
    assert.equal(s.values.uniformAt,'veteran');
    if(s.scene==='dyed')assert.equal(s.values.bothAgreed,true);
    if(s.scene==='reunion'){assert.equal(s.values.released,true);assert.equal(s.values.dyed,true);assert.equal(s.values.reunited,false);}
+   if(s.scene==='tailored'){assert.equal(s.values.cutAgreed,true);assert.equal(s.values.cut,false);assert.equal(s.values.tailored,false);}
    if(s.scene==='stored'){assert.equal(s.values.stored,false);assert.equal(s.values.uniformAt,'veteran');}
    assert.equal(g.state.gold,gold);
   }

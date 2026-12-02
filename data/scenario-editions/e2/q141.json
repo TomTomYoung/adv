@@ -277,6 +277,12 @@
             "text": "許諾曲を使わず新曲で進む",
             "to": "score_new",
             "action": "sana_new"
+          },
+          {
+            "id": "silent",
+            "text": "旗を鳴らさず演奏する",
+            "to": "performed_silent",
+            "action": "sana_silent"
           }
         ]
       },
@@ -335,7 +341,7 @@
       {
         "id": "performed_silent",
         "place": "stage",
-        "text": "旗を会場へ届け、鳴らさないまま演奏を終える。",
+        "text": "会場で楽団が旗を待っている。旗を渡したら、今年は鳴らさずに演奏する。",
         "options": [
           {
             "id": "finish",
@@ -1427,6 +1433,22 @@
                   "action": "sana_new"
                 }
               ]
+            },
+            {
+              "id": "silent",
+              "text": "旗を鳴らさず演奏する",
+              "storyAction": {
+                "quest": "q141",
+                "action": "sana_silent"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q141",
+                  "action": "sana_silent"
+                }
+              ]
             }
           ]
         }
@@ -1590,7 +1612,7 @@
         },
         {
           "op": "narrate",
-          "text": "旗を会場へ届け、鳴らさないまま演奏を終える。"
+          "text": "会場で楽団が旗を待っている。旗を渡したら、今年は鳴らさずに演奏する。"
         },
         {
           "op": "choice",
@@ -2250,6 +2272,53 @@
         "once": false,
         "journey": {
           "to": "score",
+          "companions": []
+        },
+        "depart": []
+      },
+      "sana_silent": {
+        "from": [
+          "sana"
+        ],
+        "to": "performed_silent",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "stage"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          },
+          {
+            "op": "move",
+            "entities": [
+              "band"
+            ],
+            "path": [
+              "entry",
+              "transit",
+              "stage"
+            ],
+            "assistant": "party",
+            "carrier": "party",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q141.values.bandAt"
+              },
+              "right": "entry"
+            }
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "stage",
           "companions": []
         },
         "depart": []

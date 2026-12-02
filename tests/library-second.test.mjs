@@ -50,3 +50,24 @@ test('q150 the returned wallet stays with its owner and is distinct from repairi
 test('q150 observed work gates recruitment; troupe tools require payment, collection and return',()=>{
  const id='q150',g=ready();start(g,id);for(const c of ['stage','porter','finish'])choose(g,id,c);assert.equal(values(g,id).porter,true);assert.equal(values(g,id).thief,false);assert.equal(g.dispatch({type:'choose',id:'thief'}),false);assert.equal(g.dispatch({type:'choose',id:'singer'}),false);choose(g,id,'company');const gold=g.state.gold;choose(g,id,'agree');assert.equal(g.state.gold,gold-40);assert.equal(values(g,id).sharedToolsAt,'tools');choose(g,id,'continue');depart(g,id,'carry');assert.equal(values(g,id).sharedToolsAt,'party');arrive(g,id,'stage');choose(g,id,'finish');assert.equal(values(g,id).sharedToolsAt,'stage');assert.equal(values(g,id).companyAgreed,true);assert.equal(values(g,id).feesSettled,true);
 });
+
+for(const [id,consult,action,destination,outcome] of [
+ ['q141','ask','silent','stage','silent'],
+ ['q146','friends','coat','dyer','coat']
+])for(const interruption of ['retreat','defeat'])test(`${id}: resume the alternative after consultation and ${interruption}`,()=>{
+ const g=ready();start(g,id);choose(g,id,consult);depart(g,id,action);
+ const journey=structuredClone(g.state.journey),v=values(g,id);
+ if(id==='q141'){
+  assert.equal(v.bandAt,'entry');assert.equal(v.sanaAt,'laundry');assert.equal(v.bannerAt,'party');
+ }else{
+  assert.equal(v.veteranAt,'transit');assert.equal(v.colleaguesAt,'friends');assert.equal(v.cutAgreed,true);assert.equal(v.cut,false);
+ }
+ go(g,{kind:'dungeon',dungeon:'region_5',map:'region_5_f1',x:1,y:1});
+ if(interruption==='retreat')assert.ok(g.dispatch({type:'retreat'}));else g.defeat();
+ drain(g);checkpoint(g);assert.deepEqual(g.state.journey,journey);
+ assert.equal(g.dispatch({type:'story.resume',quest:id}),false);
+ arrive(g,id,destination);assert.equal(g.state.quests[id].stage,'active');
+ const beforeFinish=g.state.gold;
+ choose(g,id,'finish');assert.equal(g.state.quests[id].outcome,outcome);
+ assert.equal(g.state.gold,beforeFinish+data.quests[id].outcomes[outcome].gold);
+});
