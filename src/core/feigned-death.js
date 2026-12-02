@@ -3,6 +3,7 @@ import {revivePosition} from './battle-grid.js';
 import {unitKey} from './buffs.js';
 import {BATTLE_STATUS_DEFINITIONS,clearGuard} from './battle-turns.js';
 
+export const FEIGNED_BONE_IMAGE = 'monster_skeleton_feigned';
 export const feigning = unit => unit?.hp === 0 && Number.isInteger(unit.reviveRound);
 export const finishOnly = skill => skill.effects.some(e => e.type === 'lay_to_rest' || e.type === 'set_trap' && e.trap === 'coffin');
 export const feignLabel = (battle, unit) => '仮死・復活まで' + Math.max(0,unit.reviveRound-battle.round) + 'ターン';

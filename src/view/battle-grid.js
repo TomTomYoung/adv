@@ -40,11 +40,11 @@ export function gridScene(view,scene,m){
     },Boolean(pending&&!moving&&!candidate)||Boolean(moving&&cell.y<3));
     b.className=`battle-grid-cell${cell.y<3?' enemy-cell':' ally-cell'}${active?' active-unit':''}${inArea?' in-area':''}${legal?' in-range':''}${affected?' affected':''}`;b.title=`${cell.x+1},${cell.y+1} ${cell.name}${candidate?.reason?'：'+candidate.reason:''}`;board.append(b);
   }scene.append(board);
-  const sprites=make('div','grid-enemy-sprites'),config=grid.enemyPresentation,entries=m.battle.enemies.filter(e=>e.hp>0).map(e=>({...e,p:grid.positions[`enemy:${e.id}`]})).sort((a,b)=>a.p.y-b.p.y||a.p.x-b.p.x||a.id.localeCompare(b.id));
+  const sprites=make('div','grid-enemy-sprites'),config=grid.enemyPresentation,entries=m.battle.enemies.filter(e=>e.state!=='removed'&&(e.hp>0||e.feign)).map(e=>({...e,p:grid.positions[`enemy:${e.id}`]})).sort((a,b)=>a.p.y-b.p.y||a.p.x-b.p.x||Number(Boolean(b.feign))-Number(Boolean(a.feign))||a.id.localeCompare(b.id));
   // Layout uses logical column spacing. All sprites share a uniform fit factor;
   // individual scaling then row scaling preserves every image's aspect ratio.
   const maxScale=Math.max(1,...entries.map(e=>config.sprites?.[e.enemyId]?.spriteScale??1)),fit=1/maxScale;
-  for(const e of entries){const override=config.sprites?.[e.enemyId]??{},scale=config.rowScale[e.p.y]*(override.spriteScale??1)*fit,img=make('img','grid-enemy-sprite');img.src=e.sprite;if(e.pose)img.dataset.slimePose=e.pose;img.alt=e.name;img.dataset.fx=`enemy:${e.id}`;
+  for(const e of entries){const override=config.sprites?.[e.enemyId]??{},scale=config.rowScale[e.p.y]*(override.spriteScale??1)*fit,img=make('img','grid-enemy-sprite');img.src=e.sprite;if(e.pose)img.dataset.slimePose=e.pose;img.alt=e.feign?e.name+'・'+e.feign:e.name;img.dataset.fx=`enemy:${e.id}`;
     img.style.width=`${Math.min(26,18/(1-config.maxOverlapRatio))*scale}%`;img.style.maxHeight=`${(15/.7)*scale}%`;img.style.left=`${14+18*e.p.x+(override.offsetX??0)}%`;img.style.bottom=`${100-(e.p.y+1)*100/6+(override.offsetY??0)}%`;img.style.zIndex=String(e.p.y*10+e.p.x);if(view.selectedTarget===e.id)img.classList.add('selected');sprites.append(img);
   }scene.append(sprites);
 }

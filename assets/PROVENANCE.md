@@ -115,3 +115,7 @@ Five opaque 1536×1024 backgrounds were generated individually with the built-in
 The PNG originals are retained in `assets/source/world-locations/settlements-2026-10-27/`. The complete English prompts, separate Japanese translations, source hashes, dimensions and shipped hashes are in [the settlement manifest](source/world-locations/settlements-2026-10-27.json). Runtime files are `assets/images/locations/oddland_border.webp`, `oddland_market.webp`, `oddland_plateau.webp`, `oddland_village.webp` and `salome_gate.webp`. FFmpeg/libwebp encoded each at the same size with lossless mode and compression level 6. There was no cropping, resizing, palette reduction or repainting; decoded RGB pixels match each original. The generated treatment uses visible pixel clusters and muted colors but is not a measured 24-color palette.
 
 All five images were visually inspected and registered in `assets/manifest.json` and `data/assets.json`. Edition 2 geography uses a distinct background for each arrival location; the base-edition location assignments and existing source art remain unchanged. Existing regional Chromium journeys now capture all five arrivals in Scene/Classic at 1440px/390px, check image decoding and save/resume, and retain screenshots for visual review. Execution results are recorded in [PROGRESS](../doc/development/PROGRESS.md).
+
+## スケルトンの仮死姿
+
+2026-12-02に共通の仮死用イラストを生成しました。砕けた骨と臙脂色の布を描いた透過画像を、足元を揃えた256×256のWebPに収録しています。[戦闘用の画像](images/monsters/families/skeleton_feigned.webp)

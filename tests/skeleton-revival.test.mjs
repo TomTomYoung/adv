@@ -5,7 +5,10 @@ import {xpThreshold} from '../src/core/progression.js';
 import {applySkill,battleSkillPlan} from '../src/core/battle.js';
 import {projectGame} from '../src/application/projection.js';
 import {describeTarget} from '../src/core/feedback.js';
-import {feigning} from '../src/core/feigned-death.js';
+import {GameView} from '../src/view/view.js';
+import {SceneView} from '../src/view/scene-view.js';
+import {installDOM} from './view-dom.mjs';
+import {feigning,sealBones} from '../src/core/feigned-death.js';
 import {createSkeletonTrial} from '../src/application/battle-tester-model.js';
 
 function encounter(mode,ids=['skeleton_5_blades','skeleton_5_ribbow','kagaribi_soot_rat']){
@@ -55,12 +58,15 @@ for(const mode of ['classic','grid','frontline']){
     knockOut(g,u);assert.ok(feigning(u));assert.equal(u.reviveRound,b.round+3);
     assert.equal(g.state.records.kills[u.id],undefined);
     const model=projectGame(g).battle.enemies[0];assert.equal(model.feign,'仮死・復活まで3ターン');
+    assert.equal(model.sprite,data.assets.images.monster_skeleton_feigned);
+    assert.equal(describeTarget(g,'enemy:'+u.instance).image,'monster_skeleton_feigned');
     assert.ok(battleSkillPlan(g,'sera','lay_to_rest',u.instance).ok);
     const ordinary={...data.skills.attack,targeting:data.skills.lay_to_rest.targeting,frontlineTargeting:data.skills.lay_to_rest.frontlineTargeting};
     applySkill(g,g.state.actors.sera,u,ordinary,'attack');assert.equal(u.reviveRound,b.round+3);
-    tick(g);tick(g);assert.ok(feigning(u));restore(g);tick(g);
+    tick(g);tick(g);assert.ok(feigning(u));restore(g);assert.equal(projectGame(g).battle.enemies[0].sprite,data.assets.images.monster_skeleton_feigned);tick(g);
     const healed=g.state.battle.enemies[0];assert.equal(healed.hp,Math.ceil(healed.stats.hp/2));assert.equal(healed.reviveRound,undefined);
     assert.equal(projectGame(g).battle.enemies[0].feign,undefined);
+    assert.equal(projectGame(g).battle.enemies[0].sprite,data.assets.images[data.enemies[u.id].sprite]);
     assert.ok(!battleSkillPlan(g,'sera','lay_to_rest',healed.instance).ok);
     knockOut(g,healed);assert.ok(feigning(healed));restore(g);
   });
@@ -115,4 +121,35 @@ test('骨の再生を持つ魔物は専用絵を使い、旧戦闘セーブの�
     assert.equal(target.image,data.enemies[id].sprite);
     assert.equal(target.material,'stone');
   }
+});
+
+test('骨の再生を持つ全種が仮死中に同じ骨の山を使う',()=>{
+  const ids=Object.values(data.enemies).filter(e=>e.habits?.includes('bone_revival')).map(e=>e.id);
+  for(let i=0;i<ids.length;i+=8){
+    const group=ids.slice(i,i+8),g=encounter('classic',[...group,'kagaribi_soot_rat']);
+    for(const enemy of g.state.battle.enemies.slice(0,-1))knockOut(g,enemy);
+    const models=projectGame(g).battle.enemies;
+    assert.ok(models.slice(0,-1).every(e=>e.feign&&e.sprite===data.assets.images.monster_skeleton_feigned));
+    assert.notEqual(models.at(-1).sprite,data.assets.images.monster_skeleton_feigned);
+  }
+});
+
+for(const mode of ['classic','grid'])test(mode+'の両画面で仮死中だけ骨の山を表示する',()=>{
+  const dom=installDOM();
+  try{
+    const g=encounter(mode),enemy=g.state.battle.enemies[0],key='enemy:'+enemy.instance;
+    knockOut(g,enemy);
+    for(const View of [GameView,SceneView]){
+      const root=document.createElement('div');document.body.append(root);
+      const view=new View(root,()=>{},{status(){},soundEnabled:()=>false,effectsMode:()=>'off',menu(){},help(){}});
+      view.tab='location';view.render(projectGame(g));
+      const pile=root.querySelector(`img[data-fx="${key}"]`);
+      assert.ok(pile);assert.equal(pile.src,data.assets.images.monster_skeleton_feigned);
+      view.destroy();root.remove();
+    }
+    sealBones(g,enemy);
+    const view=new GameView(dom.root,()=>{},{status(){},soundEnabled:()=>false,effectsMode:()=>'off',menu(){},help(){}});
+    view.tab='location';view.render(projectGame(g));
+    assert.equal(dom.root.querySelector(`img[data-fx="${key}"]`),null);view.destroy();
+  }finally{dom.restore();}
 });
