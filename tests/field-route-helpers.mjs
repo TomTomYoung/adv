@@ -94,6 +94,13 @@ function expand(q,original){
 for(const [number,endings] of Object.entries(decisions))for(const [ending,options] of Object.entries(endings))for(const path of [options].flat()){
   const q='q'+number;add(q,ending,path);byQuest[q].at(-1).path=expand(q,path.split(' '));
 }
+add('q125','guard','guard','lead perform back guard perform',{escapeAt:'entry_lead_site'});
+add('q125','guard','lead guard','lead perform hunt guard perform',{escapeAt:'after'});
+add('q125','guide','slope passage guide','slope hunt perform back passage guide',{escapeAt:'village_hunt_site'});
+add('q125','guard','slope passage stop','slope passage stop perform');
+add('q125','guide','slope passage guide','slope passage stop back guide');
+add('q126','track','wood provide start wait','hunt perform back wood provide continue start wait',{escapeAt:'entry_hunt_site'});
+add('q126','hunt','hunt','hunt perform perform',{escapeAt:'entry_hunt_site'});
 add('q195','aid','aid one one done','aid one perform continue rethink aid one perform continue done');
 add('q195','aid','aid one one done','aid one perform continue one perform continue rethink aid done');
 add('q200','pending','pending','pending');
@@ -109,7 +116,8 @@ for(const [first,other] of [['river','lighthouse'],['lighthouse','river']]){
 add('q200','visits','lighthouse home visit visits','lighthouse home visit visit_river reply visits');
 export const routes=byQuest;
 export function settleBattle(g,quest,route){
-  if(!route.escapeFirst||g.state.records.escapes>0)return fight(g);
+  const shouldEscape=route.escapeFirst||Boolean(route.escapeAt&&g.state.stories[quest]?.scene===route.escapeAt);
+  if(!shouldEscape||g.state.records.escapes>0)return fight(g);
   for(let i=0;i<100&&g.state.battle;i++){
     drain(g);if(g.state.battle)assert.ok(g.dispatch({type:'battle',action:'escape'}));
   }
