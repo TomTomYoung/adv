@@ -71,8 +71,8 @@ test('encounter definitions distinguish current references from retired water en
   assert.ok(refs.kuragari_hunt.systems.length>0);
   assert.ok(refs.kuragari_hunt.scripts.some(id=>id.startsWith('q001.')));
   assert.ok(refs.salt_eater_feeding.systems.length>0);
-  assert.ok(entry('kuragari').includes('assets/images/monsters/wraith.webp'));
-  assert.ok(entry('kuragari').includes('腐肉鬼'));
+  assert.ok(entry('kuragari').includes('assets/images/monsters/kuragari.webp'));
+  assert.notEqual(data.enemies.kuragari.sprite,data.enemies.carrion_ghoul.sprite);
   assert.ok(entry('salt_eater').includes('corrosion.battleRound'));
   assert.ok(entry('garden_nectar_bee').includes('garden_root_guardian'));
   assert.ok(entry('garden_nectar_bee').includes('有限増援予定：蜜蝋ランプバチ'));

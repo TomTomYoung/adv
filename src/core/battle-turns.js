@@ -1,3 +1,5 @@
+import {bestiaryStunned} from './bestiary-combat.js';
+import {instinctCast} from './battle.js';
 import {isRecord} from './expression.js';
 import {unitKey} from './buffs.js';
 import {statusLevelValid} from './status-effects.js';
@@ -54,7 +56,9 @@ export function resolvePreemptive(engine,encounter,options){
 export const stunned=(battle,unit)=>(battle?.stuns?.[unitKey(unit)]??0)>0;
 export function applyStun(engine,target,effect){
   const b=engine.state.battle;if(!b||target.hp<=0||engine.random()>=(effect.chance??1))return false;
-  const key=unitKey(target),stuns=b.stuns??={};stuns[key]=Math.min(20,effect.stack==='add'?(stuns[key]??0)+(effect.count??1):effect.count??1);return true;
+  const key=unitKey(target),stuns=b.stuns??={};stuns[key]=Math.min(20,effect.stack==='add'?(stuns[key]??0)+(effect.count??1):effect.count??1);
+  if(b.bestiary)bestiaryStunned(engine,target,(...args)=>instinctCast(engine,...args));
+  return true;
 }
 export function consumeStun(engine,unit){
   const b=engine.state.battle,key=unitKey(unit);if(!stunned(b,unit))return false;

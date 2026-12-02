@@ -1,7 +1,9 @@
+import {bestiaryHabits} from './bestiary-habits.js';
 // Species definitions own the assignments, including the floor-scaled copies.
 // Consult them at hit time so battles restored from older saves use the same rules.
 const sootHitChance = 0.25;
 export const MONSTER_HABITS = {
+  ...bestiaryHabits,
   healing_drop: {
     name: '命のしずく',
     onTurn: true,

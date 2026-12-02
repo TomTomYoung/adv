@@ -37,6 +37,13 @@ export function reinforcementRoster(encounter, records, round = 1e6, enemies = {
       const caller = roster[Number(row.caller.slice(6))];
       const definition = enemies[caller];
       const callerSkill = definition?.classSkill;
+      if (row.kind === 'image') {
+        const newIndex='enemy_'+roster.length;
+        if (!definition?.habits?.includes('mirror_double') || callers.has(row.caller) || splitChildren.has(row.caller) ||
+            row.round!==1 || Object.keys(row).some(k=>!['kind','caller','round','eventId'].includes(k)) ||
+            row.eventId!==undefined&&!integer(row.eventId,1,1e9)) return null;
+        callers.add(row.caller);splitChildren.add(newIndex);roster.push(caller);continue;
+      }
       if (row.kind === 'division') {
         if (callerSkill !== 'family_slime_5_drop' || !definition.habits?.includes('drop_division') ||
             !habitActiveAtLevel('drop_division', definition.level ?? definition.levelBand) ||
@@ -112,6 +119,18 @@ function slimeJoinCell(engine, preferred) {
   return freePositions(s, preferred)[0];
 }
 
+export function spawnMirrorImage(engine,parent){
+  const b=engine.state.battle,cell=freePositions(engine.state)[0];
+  const reserved=engine.data.encounters[b.encounter].reinforcements?.length??0;
+  if(!cell||b.enemies.length+reserved>=15)return;
+  const record={kind:'image',caller:parent.instance};
+  if(b.frontline)record.eventId=b.frontline.eventSerial+1;
+  const image=appendReinforcement(engine,parent.id,cell,record);
+  image.mirrorOf=parent.instance;
+  syncFamilyBattle(engine);
+  traceFrontline(engine,'reinforcements',{units:[unitKey(image)]});
+  b.log.push(parent.name+'の映し身が現れた。');
+}
 export function tryDropDivision(engine, parent) {
   const cell = slimeJoinCell(engine);
   if (!cell || engine.random() >= MONSTER_HABITS.drop_division.chance) return false;

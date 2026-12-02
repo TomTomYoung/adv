@@ -52616,59 +52616,59 @@ export const referenceData={
       },
       "guard_4": {
         "name": "鏡沈みの礼拝堂の迷宮獣",
-        "sprite": "wraith"
+        "sprite": "monster_guard_4"
       },
       "guard_4_elite": {
         "name": "鏡沈みの礼拝堂の守護者",
-        "sprite": "wraith"
+        "sprite": "monster_guard_4_elite"
       },
       "guard_5": {
         "name": "灰時計の書庫の迷宮獣",
-        "sprite": "wraith"
+        "sprite": "monster_guard_5"
       },
       "guard_5_elite": {
         "name": "灰時計の書庫の守護者",
-        "sprite": "wraith"
+        "sprite": "monster_guard_5_elite"
       },
       "guard_6": {
         "name": "眠れる地下市場の迷宮獣",
-        "sprite": "construct"
+        "sprite": "monster_guard_6"
       },
       "guard_6_elite": {
         "name": "眠れる地下市場の守護者",
-        "sprite": "construct"
+        "sprite": "monster_guard_6_elite"
       },
       "guard_7": {
         "name": "黒潮の沈没城の迷宮獣",
-        "sprite": "dragon"
+        "sprite": "monster_guard_7"
       },
       "guard_7_elite": {
         "name": "黒潮の沈没城の守護者",
-        "sprite": "dragon"
+        "sprite": "monster_guard_7_elite"
       },
       "guard_8": {
         "name": "鉄胎の機関廟の迷宮獣",
-        "sprite": "construct"
+        "sprite": "monster_guard_8"
       },
       "guard_8_elite": {
         "name": "鉄胎の機関廟の守護者",
-        "sprite": "construct"
+        "sprite": "monster_guard_8_elite"
       },
       "guard_9": {
         "name": "星欠けの地下観測所の迷宮獣",
-        "sprite": "wraith"
+        "sprite": "monster_guard_9"
       },
       "guard_9_elite": {
         "name": "星欠けの地下観測所の守護者",
-        "sprite": "wraith"
+        "sprite": "monster_guard_9_elite"
       },
       "guard_10": {
         "name": "帰還者の深淵の迷宮獣",
-        "sprite": "dragon"
+        "sprite": "monster_guard_10"
       },
       "guard_10_elite": {
         "name": "帰還者の深淵の守護者",
-        "sprite": "dragon"
+        "sprite": "monster_guard_10_elite"
       },
       "waterwheel_beaver": {
         "name": "水車ビーバー",
@@ -52752,23 +52752,23 @@ export const referenceData={
       },
       "moor_wolf": {
         "name": "荒野狼",
-        "sprite": "monster_moon_wolf"
+        "sprite": "monster_moor_wolf"
       },
       "valley_drake": {
         "name": "谷の飛竜",
-        "sprite": "dragon"
+        "sprite": "monster_valley_drake"
       },
       "carrion_ghoul": {
         "name": "腐肉鬼",
-        "sprite": "wraith"
+        "sprite": "monster_carrion_ghoul"
       },
       "thorn_stag": {
         "name": "荊角獣",
-        "sprite": "dragon"
+        "sprite": "monster_thorn_stag"
       },
       "debt_golem": {
         "name": "借証の泥人形",
-        "sprite": "construct"
+        "sprite": "monster_debt_golem"
       },
       "iron_moth": {
         "name": "鉄喰い蛾",
@@ -52776,7 +52776,7 @@ export const referenceData={
       },
       "last_fort_guard": {
         "name": "砦の守護獣",
-        "sprite": "construct"
+        "sprite": "monster_last_fort_guard"
       },
       "moss_crawler": {
         "name": "苔冠の小魔",
@@ -52784,19 +52784,19 @@ export const referenceData={
       },
       "watchbox_mimic": {
         "name": "詰所の擬態箱",
-        "sprite": "construct"
+        "sprite": "monster_watchbox_mimic"
       },
       "stone_eater": {
         "name": "石喰い獣",
-        "sprite": "construct"
+        "sprite": "monster_stone_eater"
       },
       "footstep_stalker": {
         "name": "足跡の追跡者",
-        "sprite": "wraith"
+        "sprite": "monster_footstep_stalker"
       },
       "mirror_fang": {
         "name": "鏡牙獣",
-        "sprite": "monster_moon_wolf"
+        "sprite": "monster_mirror_fang"
       },
       "battlefield_bonebeast": {
         "name": "戦場の骸骨獣",
@@ -52804,11 +52804,11 @@ export const referenceData={
       },
       "kuragari": {
         "name": "くらがり",
-        "sprite": "wraith"
+        "sprite": "monster_kuragari"
       },
       "valley_hexer": {
         "name": "境渡りの呪詠み",
-        "sprite": "dragon"
+        "sprite": "monster_valley_hexer"
       },
       "water_darter": {
         "name": "水路の小魚",
@@ -52844,7 +52844,7 @@ export const referenceData={
       },
       "kagaribi_cinder_golem": {
         "name": "灰積みゴーレム",
-        "sprite": "construct"
+        "sprite": "monster_kagaribi_cinder_golem"
       },
       "kagaribi_chain_bone": {
         "name": "鎖引き骸骨",
@@ -52852,15 +52852,15 @@ export const referenceData={
       },
       "kagaribi_kiln_warden": {
         "name": "炉守りの亡霊",
-        "sprite": "wraith"
+        "sprite": "monster_kagaribi_kiln_warden"
       },
       "kagaribi_altar_keeper": {
         "name": "祭壇の火守",
-        "sprite": "wraith"
+        "sprite": "monster_kagaribi_altar_keeper"
       },
       "kagaribi_oil_rat": {
         "name": "油染みの煤ネズミ",
-        "sprite": "monster_vault_mouse"
+        "sprite": "monster_kagaribi_oil_rat"
       },
       "kagaribi_oil_wax": {
         "name": "油蔵の燭蝋スライム",
@@ -52876,7 +52876,7 @@ export const referenceData={
       },
       "kagaribi_kiln_golem": {
         "name": "炭焼き場の灰積み",
-        "sprite": "construct"
+        "sprite": "monster_kagaribi_kiln_golem"
       },
       "kagaribi_ossuary_bone": {
         "name": "納骨堂の鎖引き",
@@ -52888,19 +52888,19 @@ export const referenceData={
       },
       "waterway_sluice_beast": {
         "name": "水門獣",
-        "sprite": "monster_sluice_crocodile"
+        "sprite": "monster_waterway_sluice_beast"
       },
       "mine_shellbreaker": {
         "name": "殻砕き獣",
-        "sprite": "monster_ceramic_armadillo"
+        "sprite": "monster_mine_shellbreaker"
       },
       "garden_great_pruner": {
         "name": "大剪定虫",
-        "sprite": "monster_saw_mantis"
+        "sprite": "monster_garden_great_pruner"
       },
       "garden_root_shell": {
         "name": "殻甲アルマジロ",
-        "sprite": "monster_ceramic_armadillo"
+        "sprite": "monster_garden_root_shell"
       },
       "garden_nectar_bee": {
         "name": "蜜蝋ランプバチ",
@@ -52912,11 +52912,11 @@ export const referenceData={
       },
       "waterway_low_crocodile": {
         "name": "深水門ワニ（低位）",
-        "sprite": "monster_sluice_crocodile"
+        "sprite": "monster_waterway_low_crocodile"
       },
       "waterway_low_beaver": {
         "name": "大水車ビーバー（低位）",
-        "sprite": "monster_waterwheel_beaver"
+        "sprite": "monster_waterway_low_beaver"
       },
       "waterway_low_eel": {
         "name": "通電ウナギ（低位）",
@@ -52928,23 +52928,23 @@ export const referenceData={
       },
       "mine_low_armadillo": {
         "name": "厚殻アルマジロ（低位）",
-        "sprite": "monster_ceramic_armadillo"
+        "sprite": "monster_mine_low_armadillo"
       },
       "mine_low_mole": {
         "name": "深掘りモグラ（低位）",
-        "sprite": "monster_drill_mole"
+        "sprite": "monster_mine_low_mole"
       },
       "mine_low_crab": {
         "name": "塩噴き蟹（低位）",
-        "sprite": "construct"
+        "sprite": "monster_mine_low_crab"
       },
       "mine_low_sentinel": {
         "name": "鉱脈の見張り（低位）",
-        "sprite": "construct"
+        "sprite": "monster_mine_low_sentinel"
       },
       "mine_low_scissors": {
         "name": "結晶ハサミ（低位）",
-        "sprite": "construct"
+        "sprite": "monster_mine_low_scissors"
       },
       "kagaribi_chimney_rat": {
         "name": "煤ネズミ（煙突掃除屋）",
@@ -53492,7 +53492,7 @@ export const referenceData={
       },
       "plague_rat": {
         "name": "疫病ネズミ",
-        "sprite": "monster_vault_mouse"
+        "sprite": "monster_plague_rat"
       }
     },
     "encounters": {
@@ -90210,7 +90210,50 @@ export const referenceData={
       "monster_kagaribi_oil_wax": "assets/images/monsters/kagaribi_oil_wax.webp",
       "monster_waterway_young_eel": "assets/images/monsters/waterway_young_eel.webp",
       "monster_waterway_low_eel": "assets/images/monsters/waterway_low_eel.webp",
-      "monster_waterway_low_clam": "assets/images/monsters/waterway_low_clam.webp"
+      "monster_waterway_low_clam": "assets/images/monsters/waterway_low_clam.webp",
+      "monster_stone_eater": "assets/images/monsters/stone_eater.webp",
+      "monster_debt_golem": "assets/images/monsters/debt_golem.webp",
+      "monster_carrion_ghoul": "assets/images/monsters/carrion_ghoul.webp",
+      "monster_mirror_fang": "assets/images/monsters/mirror_fang.webp",
+      "monster_moor_wolf": "assets/images/monsters/moor_wolf.webp",
+      "monster_thorn_stag": "assets/images/monsters/thorn_stag.webp",
+      "monster_plague_rat": "assets/images/monsters/plague_rat.webp",
+      "monster_footstep_stalker": "assets/images/monsters/footstep_stalker.webp",
+      "monster_last_fort_guard": "assets/images/monsters/last_fort_guard.webp",
+      "monster_watchbox_mimic": "assets/images/monsters/watchbox_mimic.webp",
+      "monster_valley_drake": "assets/images/monsters/valley_drake.webp",
+      "monster_valley_hexer": "assets/images/monsters/valley_hexer.webp",
+      "monster_kagaribi_kiln_warden": "assets/images/monsters/kagaribi_kiln_warden.webp",
+      "monster_kagaribi_altar_keeper": "assets/images/monsters/kagaribi_altar_keeper.webp",
+      "monster_kagaribi_cinder_golem": "assets/images/monsters/kagaribi_cinder_golem.webp",
+      "monster_kagaribi_kiln_golem": "assets/images/monsters/kagaribi_kiln_golem.webp",
+      "monster_kagaribi_oil_rat": "assets/images/monsters/kagaribi_oil_rat.webp",
+      "monster_mine_low_crab": "assets/images/monsters/mine_low_crab.webp",
+      "monster_mine_low_sentinel": "assets/images/monsters/mine_low_sentinel.webp",
+      "monster_mine_low_scissors": "assets/images/monsters/mine_low_scissors.webp",
+      "monster_mine_shellbreaker": "assets/images/monsters/mine_shellbreaker.webp",
+      "monster_garden_root_shell": "assets/images/monsters/garden_root_shell.webp",
+      "monster_waterway_sluice_beast": "assets/images/monsters/waterway_sluice_beast.webp",
+      "monster_garden_great_pruner": "assets/images/monsters/garden_great_pruner.webp",
+      "monster_kuragari": "assets/images/monsters/kuragari.webp",
+      "monster_guard_4": "assets/images/monsters/guard_4.webp",
+      "monster_guard_4_elite": "assets/images/monsters/guard_4_elite.webp",
+      "monster_guard_5": "assets/images/monsters/guard_5.webp",
+      "monster_guard_5_elite": "assets/images/monsters/guard_5_elite.webp",
+      "monster_guard_9": "assets/images/monsters/guard_9.webp",
+      "monster_guard_9_elite": "assets/images/monsters/guard_9_elite.webp",
+      "monster_guard_6": "assets/images/monsters/guard_6.webp",
+      "monster_guard_6_elite": "assets/images/monsters/guard_6_elite.webp",
+      "monster_guard_8": "assets/images/monsters/guard_8.webp",
+      "monster_guard_8_elite": "assets/images/monsters/guard_8_elite.webp",
+      "monster_guard_7": "assets/images/monsters/guard_7.webp",
+      "monster_guard_7_elite": "assets/images/monsters/guard_7_elite.webp",
+      "monster_guard_10": "assets/images/monsters/guard_10.webp",
+      "monster_guard_10_elite": "assets/images/monsters/guard_10_elite.webp",
+      "monster_waterway_low_beaver": "assets/images/monsters/waterway_low_beaver.webp",
+      "monster_waterway_low_crocodile": "assets/images/monsters/waterway_low_crocodile.webp",
+      "monster_mine_low_mole": "assets/images/monsters/mine_low_mole.webp",
+      "monster_mine_low_armadillo": "assets/images/monsters/mine_low_armadillo.webp"
     },
     "audio": {
       "exploration": "assets/audio/exploration-v2.ogg",

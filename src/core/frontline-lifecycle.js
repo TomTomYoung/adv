@@ -1,3 +1,4 @@
+import {settleBestiaryBodies} from './bestiary-combat.js';
 import {slimeMoved} from './slime-actions.js';
 import {markFeignedDeaths,feigning} from './feigned-death.js';
 import {unitKey} from './buffs.js';
@@ -35,9 +36,9 @@ export function frontlineState(s,u) {
   if (front(s) && u.instance && !feigning(u) && (u.sealed || u.frontlineDefeat!=='remain')) return 'removed';
   return 'down';
 }
-export const battleAlive=(s,u)=>Boolean(u)&&u.hp>0&&!battleDeparture(s.battle,key(u));
+export const battleAlive=(s,u)=>Boolean(u)&&u.hp>0&&!u.swallowedBy&&!battleDeparture(s.battle,key(u));
 export const frontlinePresent=(s,u)=>frontlineState(s,u)!=='removed';
-export const frontlineTargetState=(s,u,profile)=>frontlinePresent(s,u)&&(profile.targetStates??['alive']).includes(frontlineState(s,u));
+export const frontlineTargetState=(s,u,profile)=>!u?.swallowedBy&&frontlinePresent(s,u)&&(profile.targetStates??['alive']).includes(frontlineState(s,u));
 export function traceFrontline(engine,type,detail={}){
  const s=engine.state,b=s.battle;if(!front(s))return;
  const f=b.frontline,event={id:++f.eventSerial,round:b.round,type,...clone(detail),positions:clone(f.positions),hp:Object.fromEntries(units(s).map(u=>[key(u),u.hp])),rows:frontlineRows(s),removed:clone(f.removed??{}),states:Object.fromEntries(units(s).map(u=>[key(u),frontlineState(s,u)]))};
@@ -50,7 +51,7 @@ export function removeFrontline(engine,unit,reason='skill'){
  s.battle.log.push(`${unit.name??engine.data.actors[unit.id].name}は戦闘から離脱した。`);return true;
 }
 export function syncFrontlineDefeats(engine){
- const s=engine.state;markFeignedDeaths(engine);if(!front(s))return;
+ const s=engine.state;if(s.battle?.bestiary)settleBestiaryBodies(engine);markFeignedDeaths(engine);if(!front(s))return;
  for(const u of s.battle.enemies)if(u.hp<=0&&!feigning(u)&&(u.sealed||u.frontlineDefeat!=='remain'))removeFrontline(engine,u,'defeated');
 }
 // Only pre-lifecycle saves can contain overlapping bodies. Repair them on import.

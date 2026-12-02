@@ -1,3 +1,4 @@
+import {buildBestiaryArt} from './build-bestiary-art.mjs';
 import {buildQuestOrder} from './build-quest-order.mjs';
 import {buildBattleGrid} from './build-battle-grid.mjs';
 import {buildDungeonPackages} from './build-dungeon-packages.mjs';
@@ -72,6 +73,7 @@ export async function buildDungeons(){
   const presentation=await read('data/presentation.json');presentation.bindings.skills.repel_kuragari??='light';await write('data/presentation.json',presentation);
   await buildBattleRewards(root);
   await buildMonsterHabits(root);
+  await buildBestiaryArt(root);
   await buildWorld(root);
   await buildCellLayers(root);
   await buildDungeonPackages(root);
