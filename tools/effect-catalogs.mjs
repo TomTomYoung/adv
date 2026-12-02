@@ -12,7 +12,7 @@ const buffEffect=def=>{
   for(const [element,n] of Object.entries(def.resist??{}))parts.push(`${elementLabels[element]??element}被ダメージ×${n}`);
   if(def.physicalPower!==undefined)parts.push(`次の行動の物理威力×${def.physicalPower}`);
   if(def.physicalTaken!==undefined)parts.push(`次の物理被害1回×${def.physicalTaken}`);
-  if(def.blocksMovement)parts.push('自発移動と次のFrontline自動前進を阻止');
+  if(def.blocksMovement)parts.push('本人の移動を封じる。隊列交代には参加');
   if(def.classicAccuracyPenalty)parts.push(`Classic命中率−${def.classicAccuracyPenalty*100}ポイント`);
   return parts.join(' / ')||'数値補正なし';
 };

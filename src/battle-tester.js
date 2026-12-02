@@ -75,7 +75,7 @@ function eventLabel(e){
  if(e.type==='shrink'||e.type==='expand')return `味方陣地 ${e.from}行→${e.to}行`;
  if(e.type==='removed')return `戦闘離脱 ${e.unit}（${e.reason}）`;
  if(e.type==='knockback')return `ノックバック ${e.unit}：${e.moves.length}段 ${e.collision?'衝突 '+e.collision.kind+' 追加ダメージ'+e.damage:'衝突なし'}`;
- if(e.type==='advance')return `T${e.round} ${e.side==='allies'?'味方':'敵'} 前進${e.step}歩目：${e.moves.map(m=>`${m.unit} ${depthNames[m.from.depth]}→${depthNames[m.to.depth]}`).join(' / ')}`;
+ if(e.type==='advance')return `T${e.round} ${e.side==='allies'?'味方':'敵'} 隊列交代${e.step}回目：${e.moves.map(m=>`${m.unit} ${depthNames[m.from.depth]}→${depthNames[m.to.depth]}`).join(' / ')}`;
  if(e.type==='hit')return `T${e.round} 命中${e.index} ${e.target} HP ${e.hpBefore}→${e.hpAfter}・ダメージ${e.damage}・残り${e.remaining}`;
  if(e.type==='reaction')return `反応 ${e.unit} ${e.skill}${e.cancelRemaining?'：後続命中中止要求':''}`;
  if(e.type==='attack_stopped')return `中断：${e.reason}・未実行${e.remaining}`;

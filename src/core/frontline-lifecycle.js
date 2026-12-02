@@ -53,9 +53,9 @@ export function syncFrontlineDefeats(engine){
  const s=engine.state;markFeignedDeaths(engine);if(!front(s))return;
  for(const u of s.battle.enemies)if(u.hp<=0&&!feigning(u)&&(u.sealed||u.frontlineDefeat!=='remain'))removeFrontline(engine,u,'defeated');
 }
-// Reserve every survivor destination first, then retain unaffected bodies.
+// Only pre-lifecycle saves can contain overlapping bodies. Repair them on import.
 // Only displaced bodies move, nearest lane (left on ties), then rearward rows.
-export function displaceFrontlineDown(s,enemy,moves){
+function displaceFrontlineDown(s,enemy,moves){
  const f=s.battle.frontline,bodies=units(s).filter(u=>Boolean(u.instance)===enemy&&frontlineState(s,u)==='down');
  const occupied=[...moves.map(m=>m.to),...units(s).filter(u=>Boolean(u.instance)===enemy&&battleAlive(s,u)&&!moves.some(m=>m.unit===key(u))).map(u=>position(s,u))],displaced=[];
  for(const u of bodies){const p=position(s,u);if(occupied.some(q=>same(p,q)))displaced.push(u);else occupied.push(p);}
@@ -67,14 +67,6 @@ export function displaceFrontlineDown(s,enemy,moves){
   f.positions[key(u)]=to;occupied.push(to);result.push({unit:key(u),from,to});
  }
  return result;
-}
-export function shrinkFrontline(engine){
- const s=engine.state;if(!front(s))return;
- const f=s.battle.frontline,alive=s.members.map(id=>s.actors[id]).filter(u=>battleAlive(s,u));if(!alive.length)return;
- const rows=1+Math.max(...alive.map(u=>position(s,u).depth)),before=frontlineRows(s);if(rows>=before)return;
- f.rows=rows;
- for(const id of s.members){const u=s.actors[id];if(frontlineState(s,u)==='down'&&position(s,u).depth>=rows)removeFrontline(engine,u,'shrink');}
- traceFrontline(engine,'shrink',{from:before,to:rows});s.battle.log.push(`味方の陣地が${rows}行になった。`);
 }
 export function knockbackFrontline(engine,unit,effect){
  const s=engine.state;if(!front(s)||!frontlinePresent(s,unit))return 0;

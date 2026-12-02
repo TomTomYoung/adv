@@ -98,7 +98,7 @@
 ## 根留め (exp_rooted)
 
 分類：デバフ。
-効果：自発移動と次のFrontline自動前進を阻止 / Classic命中率−10ポイント。
+効果：本人の移動を封じる。隊列交代には参加 / Classic命中率−10ポイント。
 持続：1ターン。
 付与元：根留め (exp_root_bind) / 足くくり (family_goblin_5_trapper) / 影縫い (family_goblin_15_shadow)。
 
