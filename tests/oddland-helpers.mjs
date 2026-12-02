@@ -9,7 +9,7 @@ import {sources} from '../tools/build-oddland-quests.mjs';
 export {sources,drain,walk,inspect};
 export const read=file=>fs.readFile(new URL('../'+file,import.meta.url),'utf8').then(JSON.parse);
 export const data=await loadContent(read,{edition:'e2'});
-export const fresh=()=>{const g=new GameEngine(data,1907);drain(g);g.random=()=>.999999;return g;};
+export const fresh=()=>{const g=new GameEngine(data,1907);g.dispatch({type:'battle.mode.set',mode:'classic'});drain(g);g.random=()=>.999999;return g;};
 export function checkpoint(g){const raw=g.save();assert.deepEqual(validateSave(JSON.parse(raw),data),[]);g.load(raw);assert.equal(g.save(),raw);}
 
 export function go(g,p){

@@ -19,7 +19,7 @@ function floorMap(data, floor, seed, previous) {
     seed, candidateIndex: floor, layout: {width: widthFor(floor, seed), height: sizeFor(floor), extraLoops: 2}
   }).tiles;
   const legacy = `${id}_encounter`;
-  const encounters = previous ? {encounter: previous.encounter, encounterPool: previous.encounterPool}
+  const encounters = previous ? {encounter: previous.encounter, encounterPool: previous.encounterPool, frontlineEncounterPool: previous.frontlineEncounterPool}
     : floorEncounterGroups(data, {id, dungeon: SHIFTING_DUNGEON, floor, recommendedLevel: floor})
       ?? {encounter: legacy, encounterPool: [{encounter: legacy, weight: 1}]};
   const objects = [];

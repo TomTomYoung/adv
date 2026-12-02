@@ -7,7 +7,7 @@ import {rememberOil,restoreOil,balanceOil,managesOil} from './expedition-oil.js'
 import {setFrontFormation,syncFrontFormation,restorePartyRanks} from './battle-frontline.js';
 import {syncFamilyBattle} from './monster-family-field.js';
 import {stepBattle} from './battle.js';
-import {battleModes,playerBattleMode,gridBattleEnabled,frontlineBattleEnabled} from './battle-modes.js';
+import {floorBattlePool,battleModes,playerBattleMode,gridBattleEnabled,frontlineBattleEnabled} from './battle-modes.js';
 import {resumeFrontlineAsClassic} from './frontline-lifecycle.js';
 import {resumeGridAsClassic} from './battle-grid.js';
 import {nextFormation,setFormation} from './battle-formation.js';
@@ -252,7 +252,7 @@ export class GameEngine {
     const map=this.map(),environment=dungeonEncounter(this.data,this.state);
     if(!campSafe(this.data,this.state)&&!dungeonCell(this.data,this.state,map,x,y)?.parameters.safe&&!this.objectAt(x,y).some(o=>o.safe) && this.state.steps%this.data.system.encounterCheckSteps===0 && this.random()<Math.min(1,(environment.encounterRate??(map.encounterRate+(this.state.light===0?this.data.system.darkEncounterBonus:0)))*this.partyEffect('encounterRate')*environment.rate*camouflageRate(this.state))){
       let encounter=map.encounter;
-      const pool=environment.encounterPool??map.encounterPool;
+      const pool=environment.encounterPool??floorBattlePool(this.data,this.state,map);
       if(pool?.length){let roll=this.random()*pool.reduce((sum,e)=>sum+e.weight,0);encounter=pool.at(-1).encounter;for(const entry of pool){roll-=entry.weight;if(roll<0){encounter=entry.encounter;break;}}}
       encounter=environment.encounter??encounter;
       if(!encounterStoryJourney(this,encounter))this.startBattle(encounter,{win:[],escape:[],lose:[]},{enemyScale:environment.enemyScale});

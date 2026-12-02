@@ -1,3 +1,4 @@
+import {portraitList, portraitRanks} from './view/encounter-portraits.js';
 import {damageExampleNote, monsterActionEffects} from './application/skill-effects.js';
 import {gearStages, guideActor, guideBands, loadGuide, monsterFloorText, monsterLevelRows} from './application/labyrinth-guide.js';
 import {conditionText, monsterGroups, targetText} from './application/monster-catalog.js';
@@ -31,7 +32,7 @@ function fillBandOptions() {
   const select = $('band'), previous = Number(select.value);
   select.replaceChildren();
   option(select, 'all', common ? 'すべてのレベル帯' : 'すべての階');
-  for (const {first, last} of guideBands(data, common)) {
+  for (const {first, last} of guideBands(data, common, $('group-mode').value)) {
     const span = range(first, last);
     option(select, String(first), common ? 'Lv' + span : '地下' + span + '階');
     if (first <= previous && previous <= last) select.value = String(first);
@@ -44,7 +45,7 @@ function drawGroups() {
   groups.replaceChildren();
   groups.classList.toggle('common', common);
   $('probability-note').hidden = common;
-  for (const section of guideBands(data, common)) {
+  for (const section of guideBands(data, common, $('group-mode').value)) {
     const {first, last, total} = section;
     if ($('band').value !== 'all' && Number($('band').value) !== first) continue;
     const panel = el('article', undefined, 'band'), title = el('div', undefined, 'band-head');
@@ -54,16 +55,11 @@ function drawGroups() {
     const added = g => g.override && g.base === 0 && g.weight > 0;
     const rows = common ? section.groups.filter(g => g.minimumLevel <= last) : section.groups
       .filter(g => g.weight > 0)
-      .sort((a, b) => Number(added(b)) - Number(added(a)));
+      .sort((a, b) => Number(b.exclusive) - Number(a.exclusive) || Number(added(b)) - Number(added(a)));
     for (const group of rows) {
-      const row = el('div', undefined, 'group'), roster = el('div'), members = el('div', undefined, 'members');
-      for (const member of group.members) {
-        const label = el('a', undefined, 'member');
-        label.href = '#monsters/' + member.id;
-        label.append(image(member.image), el('span', member.name + ' ×' + member.count));
-        members.append(label);
-      }
-      roster.append(members);
+      const row = el('div', undefined, 'group'), roster = el('div');
+      if (group.name) roster.append(el('strong', group.name + '（フロントライン専用）'));
+      roster.append(group.ranks ? portraitRanks(group.ranks) : portraitList(group.members));
       if (common && group.minimumLevel > first) roster.append(el('small', 'Lv' + group.minimumLevel + 'から'));
       if (added(group)) roster.append(el('small', 'この階で追加', 'override'));
       else if (group.override) roster.append(el('small', 'この階の優先設定　重み ' + group.base + ' → ' + group.weight, 'override'));
@@ -278,7 +274,7 @@ function drawMonster(id) {
   actions.append(el('small', damageExampleNote), list);
   const detail = block(), link = el('a', '出現場所・遭遇条件の詳細');
   link.href = 'https://github.com/TomTomYoung/adv/blob/master/doc/battle/MONSTER_CATALOG.md#monster-' + id;
-  const sections = guideBands(data, false);
+  const sections = guideBands(data, false, 'frontline');
   const floors = monsterFloorText(sections, id);
   if (floors) detail.append(el('p', '千変の迷宮　' + floors));
   detail.append(link);
@@ -462,6 +458,7 @@ async function init() {
   $('monster-search').addEventListener('input', filterMonsters);
   $('monster').addEventListener('change', () => { location.hash = familyPath(listedFamily) + '/' + $('monster').value; });
   $('level').max = data.system.maxLevel;
+  $('group-mode').addEventListener('change', () => { fillBandOptions(); drawGroups(); });
   $('source').addEventListener('change', () => { fillBandOptions(); drawGroups(); });
   $('band').addEventListener('change', drawGroups);
   $('actor').addEventListener('change', () => {

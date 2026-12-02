@@ -1,5 +1,7 @@
 import {habitActiveAtLevel} from '../core/monster-habits.js';
-import {encounterEnemyStats, encounterWeightsForFloor, rosterMinimumLevel} from '../core/encounter-groups.js';
+import {enemyFormation} from '../core/battle-frontline.js';
+import {encounterPortraits} from './encounter-portraits.js';
+import {bandEncounters, bandWeights, encounterEnemyStats, encounterWeightsForFloor, rosterMinimumLevel} from '../core/encounter-groups.js';
 import {actorStats, canEquip, grantsFor} from '../core/jobs.js';
 import {readContentJson} from '../core/read-content-json.js';
 
@@ -14,7 +16,7 @@ export async function loadGuide(read = readContentJson) {
 }
 
 // The labyrinth's recommended level is its floor. Keep ranges compact, but split at every floor override.
-export function guideBands(data, common) {
+export function guideBands(data, common, mode = 'classic') {
   const catalog = data.encounterGroups;
   const profile = catalog.dungeons.shifting_labyrinth;
   const max = data.system.shiftingDungeonFloors;
@@ -22,8 +24,10 @@ export function guideBands(data, common) {
   for (const band of catalog.bands) {
     const end = common ? band.maxLevel : Math.min(max, band.maxLevel);
     if (band.minLevel > end) continue;
+    const frontline = mode === 'frontline';
+    const entries = bandEncounters(band).filter(entry => frontline || !entry.from);
     const cuts = new Set([band.minLevel, end + 1]);
-    if (!common) for (const roster of Object.values(band.groups)) {
+    if (!common) for (const {roster} of entries) {
       const level = rosterMinimumLevel(data, roster);
       if (level > band.minLevel && level <= end) cuts.add(level);
     }
@@ -34,16 +38,19 @@ export function guideBands(data, common) {
     for (let i = 0; i < bounds.length - 1; i++) {
       const first = bounds[i], last = bounds[i + 1] - 1;
       const weights = common ? {} : encounterWeightsForFloor(profile, first);
-      const groups = Object.entries(band.groups).map(([id, roster]) => {
+      const effective = bandWeights(data, entries, weights, first, frontline);
+      const baseWeights = bandWeights(data, entries, profile.weights, first, frontline);
+      const groups = entries.map(({id, roster, from, name, enemies, positions}) => {
         const members = Object.entries(roster).map(([species, count]) => {
           const enemy = data.enemies[species];
           return {id: species, name: enemy.name, image: data.assets.images[enemy.sprite], count};
         });
-        const minimumLevel = rosterMinimumLevel(data, roster);
-        const weight = first < minimumLevel ? 0 : weights[id] ?? 0;
-        const override = !common && Object.hasOwn(profile.floors?.[first] ?? {}, id);
-        return {id, members, minimumLevel, count: members.reduce((sum, m) => sum + m.count, 0),
-          weight, base: profile.weights[id] ?? 0, override};
+        const minimumLevel = Math.max(rosterMinimumLevel(data, roster), from ? rosterMinimumLevel(data, band.groups[from]) : 1);
+        const weight = effective[id] ?? 0;
+        const override = !common && Object.hasOwn(profile.floors?.[first] ?? {}, from ?? id);
+        const ranks = frontline ? encounterPortraits(data, enemies, positions ?? enemyFormation({enemies}, data.enemies)) : undefined;
+        return {id, name, exclusive: Boolean(from), ranks, members, minimumLevel, count: members.reduce((sum, m) => sum + m.count, 0),
+          weight, base: baseWeights[id] ?? 0, override};
       });
       const total = groups.reduce((sum, row) => sum + row.weight, 0);
       sections.push({first, last, band, groups, total});

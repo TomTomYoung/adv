@@ -14,12 +14,12 @@ const roundtrip=g=>{const saved=g.save();assert.deepEqual(validateSave(JSON.pars
 const nextRound=g=>{const r=g.state.battle.round;for(let n=0;n<80&&g.state.battle?.round===r;n++)assert.ok(g.dispatch({type:'battle.step'}));};
 const plan=(g,id='enemy:enemy_0',profile)=>{if(profile)g.data.skills.lab_strike.frontlineTargeting=profile;return battleSkillPlan(g,g.state.members[0],'lab_strike',id);};
 const attack=g=>g.dispatch({type:'battle',action:'skill',skill:'lab_strike',target:'enemy:enemy_0'});
-test('Frontline range ignores horizontal slots, preserves Grid and Classic defaults',()=>{
+test('Frontline range ignores horizontal slots and preserves the configured default and Grid ranges',()=>{
  const {g,b}=setup();g.data.skills.lab_strike.frontlineTargeting=testerProfile({range:{min:1,max:1}});
  for(const id of ['enemy:enemy_0','enemy:enemy_1'])assert.ok(plan(g,id).ok);
  assert.equal(plan(g,'enemy:enemy_2').ok,false);assert.equal(plan(g,'enemy:enemy_2').requiredRange,2);
  b.frontline.positions['actor:ada'].depth=1;assert.equal(plan(g).ok,false);g.data.skills.lab_strike.frontlineTargeting.range.max=2;assert.ok(plan(g).ok);
- b.frontline.positions['actor:ada'].depth=0;assert.ok(plan(g,'enemy:enemy_2').ok);assert.equal(g.data.game.battle.defaultMode,'classic');assert.deepEqual(g.data.game.battle.weaponRanges,data.game.battle.weaponRanges);
+ b.frontline.positions['actor:ada'].depth=0;assert.ok(plan(g,'enemy:enemy_2').ok);assert.equal(g.data.game.battle.defaultMode,data.game.battle.defaultMode);assert.deepEqual(g.data.game.battle.weaponRanges,data.game.battle.weaponRanges);
 });
 test('opposing range is symmetric; same-side support uses separate depth difference',()=>{
  const {g,b}=setup();const e=b.enemies[0],s=g.data.skills.lab_strike;assert.equal(frontlineTargetPlan(g,e,s,'lab_strike','actor:ada').requiredRange,1);

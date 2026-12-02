@@ -4,13 +4,16 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import {loadContent} from '../src/core/loader.js';
 import {GameEngine,DIRECTIONS} from '../src/core/engine.js';
-import {activeActor} from '../src/core/battle.js';
+import {activeActor,battleSkillPlan} from '../src/core/battle.js';
+import {frontlineMovePlan} from '../src/core/battle-frontline.js';
 import {dungeonInterior,locationRoot} from '../src/core/world.js';
 export const data=await loadContent(file=>fs.readFile(path.resolve(import.meta.dirname,'..',file),'utf8').then(JSON.parse));
+// Historical campaign simulations use the Classic command vocabulary and seeded balance.
+export const classicTestData={...data,game:{...data.game,battle:{...data.game.battle,defaultMode:'classic'}}};
 export const frontlineTestData={...data,game:{...data.game,battle:{...data.game.battle,gridEnabled:false,frontlineEnabled:true}}};
 export const gridTestData={...frontlineTestData,game:{...data.game,battle:{...frontlineTestData.game.battle,gridEnabled:true}}};
 export const newGridTestGame=(seed=42)=>newGame(seed,gridTestData);
-export function newGame(seed=42,content=data){const engine=new GameEngine(content,seed);drain(engine);return engine;}
+export function newGame(seed=42,content=classicTestData){const engine=new GameEngine(content,seed);drain(engine);return engine;}
 export function drain(engine){let fuel=1000;while(['text','battle_result'].includes(engine.state.waiting?.type)||engine.state.waiting?.type==='command'&&engine.state.waiting.command==='result'){assert.ok(--fuel);engine.dispatch({type:'advance'});}}
 // Select the same physical object a test intends to inspect when several
 // nearby objects now share the message window. Never choose story decisions.
@@ -29,6 +32,19 @@ export function fight(engine){let fuel=800;while(engine.state.battle){assert.ok(
     if(skills.includes('heal')&&actor.mp>=4&&engine.state.actors[injured].hp<engine.stats(injured).hp*.7){skill='heal';target=injured;}
     else if(skills.includes('fire')&&actor.mp>=4)skill='fire';
     else if(skills.includes('power')&&actor.mp>=3)skill='power';
+    if(engine.state.battle.mode==='frontline'){
+      const preferred=skill==='heal'?['heal','fire','power','attack']: [skill,'fire','power','attack'];
+      let intent;
+      for(const ability of new Set(preferred)){
+        if(ability!=='attack'&&!skills.includes(ability))continue;
+        const candidates=ability==='heal'?['actor:'+injured]:engine.state.battle.enemies.filter(e=>e.hp>0).map(e=>'enemy:'+e.instance);
+        const aim=candidates.find(key=>battleSkillPlan(engine,id,ability,key).ok);
+        if(aim){intent={type:'battle',action:'skill',skill:ability,target:aim};break;}
+      }
+      const to={depth:0};
+      intent??=frontlineMovePlan(engine.state,actor,to,engine.data).ok?{type:'battle',action:'move',to}:{type:'battle',action:'skill',skill:'guard'};
+      assert.ok(engine.dispatch(intent));continue;
+    }
     assert.ok(engine.dispatch({type:'battle',action:'skill',skill,target}));
   }drain(engine);}
 export function settle(engine){drain(engine);if(engine.state.battle)fight(engine);}

@@ -1,3 +1,5 @@
+import {nextFormation} from '../core/battle-formation.js';
+import {syncFrontFormation} from '../core/battle-frontline.js';
 import {validateContent} from '../core/validation.js';
 
 const clone=value=>structuredClone(value);
@@ -85,6 +87,8 @@ export function applyGeneratedPlaytestParty(engine,party){
   const unique=[];for(const row of rows)if(!unique.some(item=>item.id===row.id))unique.push(row);
   if(unique.length>engine.data.system.maxParty)throw new Error(`試遊パーティは${engine.data.system.maxParty}人までです`);
   engine.state.members=unique.map(row=>row.id);
+  engine.state.partyFormation=nextFormation(engine.state.members,engine.state.partyFormation);
+  syncFrontFormation(engine.state);
   for(const row of unique){
     const actor=engine.state.actors[row.id],level=Math.max(1,Math.min(engine.data.system.maxLevel,Math.floor(row.level??1)));
     actor.level=level;

@@ -1,6 +1,7 @@
 import {abilityCategory} from '../core/ability-category.js';
 import {enemyFormation} from '../core/battle-frontline.js';
-import {roleFormation} from '../core/encounter-groups.js';
+import {encounterPortraits} from './encounter-portraits.js';
+import {bandEncounters,roleFormation,rosterMinimumLevel} from '../core/encounter-groups.js';
 import {MONSTER_HABITS} from '../core/monster-habits.js';
 import {conditionText,targetText} from './monster-catalog.js';
 import {statLabels,elementLabels} from './skill-effects.js';
@@ -47,12 +48,12 @@ function enemyEntry(data,id,e){
   base.add('識別ID',id);
   return {id,name:e.name,detail:e.appearance??e.description?.split('。')[0]??(e.breed?e.breed+'の一種。':e.name+'の能力と行動。'),groups:[base,actions]};
 }
-function encounterEntry(data,id,name,enc,positions,band){
+function encounterEntry(data,id,name,enc,positions,band,exclusive=false){
   const group=section('編成'),order=new Map();
   for(const enemy of enc.enemies)order.set(enemy,(order.get(enemy)??0)+1);
   const roster=[...order].map(([k,n])=>data.enemies[k].name+' × '+n).join('、');
   group.add('出現する敵',roster);group.add('合計',enc.enemies.length+'体');group.add('逃走',yesNo(enc.escape));
-  if(band){group.add('レベル帯',band.minLevel+'〜'+band.maxLevel);group.add('1体の基礎経験値',band.rewards.xp);group.add('1体の基礎所持金',band.rewards.gold+' G');}
+  if(band){group.add('レベル帯',band.minLevel>band.maxLevel?'この帯では出現しない':band.minLevel===band.maxLevel?'Lv'+band.minLevel:'Lv'+band.minLevel+'〜'+band.maxLevel);group.add('1体の基礎経験値',band.rewards.xp);group.add('1体の基礎所持金',band.rewards.gold+' G');}
   for(let depth=0;depth<3;depth++){
     const row=enc.enemies.map((k,i)=>({name:data.enemies[k].name,...positions[i]})).filter(e=>e.depth===depth).sort((a,b)=>a.lane-b.lane);
     group.add('初期配置・'+ranks[depth],'プレイヤーの攻撃に隊列の射程制限なし',row.map(e=>(e.lane+1)+'番 '+e.name).join('、')||'なし');
@@ -64,8 +65,12 @@ function encounterEntry(data,id,name,enc,positions,band){
     if(r.whileAlive)group.add(label+'生存が必要な敵',ref(r.whileAlive));
     if(r.position)group.add(label+'優先する登場位置','隊列の指定なし',ranks[2-r.position.y]+'・'+(r.position.x+1)+'番');
   }
+  if (exclusive) {
+    for (const row of group.rows) row.classic = '出現しない';
+    group.add('対応する戦闘方式','出現しない','フロントライン専用');
+  }
   group.add('識別ID',id);
-  return {id,name,detail:[...order.keys()].length===1?data.enemies[enc.enemies[0]].name+'の編成。':[...order.keys()].map(k=>data.enemies[k].name).join('・')+'の混成。',groups:[group]};
+  return {id,name,portraits:encounterPortraits(data,enc.enemies,positions),detail:[...order.keys()].length===1?data.enemies[enc.enemies[0]].name+'の編成。':[...order.keys()].map(k=>data.enemies[k].name).join('・')+'の混成。',groups:[group]};
 }
 export function battleRuleEntries(data){
   const entries=[],add=(category,entry)=>entries.push({category,...entry});
@@ -76,10 +81,12 @@ export function battleRuleEntries(data){
   for(const [id,item] of Object.entries(data.items))add('item',itemEntry(data,id,item));
   for(const [id,e] of Object.entries(data.enemies))if(!e.species||e.species===id||!data.enemies[e.species])add('enemy',enemyEntry(data,id,e));
   for(const [id,enc] of Object.entries(data.encounters))add('encounter',encounterEntry(data,id,enc.text||id,enc,enemyFormation(enc,data.enemies)));
-  for(const band of data.encounterGroups.bands)for(const [id,group] of Object.entries(band.groups)){
-    const ids=Object.entries(group).flatMap(([k,n])=>Array(n).fill(k));
-    const enc={enemies:ids,escape:true},positions=ids.some(k=>data.enemies[k].family)?roleFormation(ids,data.enemies):enemyFormation(enc,data.enemies);
-    add('encounter',encounterEntry(data,'band'+band.minLevel+'/'+id,'Lv'+band.minLevel+'　'+data.enemies[ids[0]].name+'の編成',enc,positions,band));
+  for(const band of data.encounterGroups.bands)for(const group of bandEncounters(band)){
+    const {id,enemies:ids,from}=group;
+    const enc={enemies:ids,escape:true},positions=group.positions??(ids.some(k=>data.enemies[k].family)?roleFormation(ids,data.enemies):enemyFormation(enc,data.enemies));
+    const minLevel=Math.max(band.minLevel,rosterMinimumLevel(data,group.roster),from?rosterMinimumLevel(data,band.groups[from]):1);
+    const name=group.name?group.name+'（フロントライン専用）':data.enemies[ids[0]].name+'の編成';
+    add('encounter',encounterEntry(data,'band'+band.minLevel+'/'+id,'Lv'+minLevel+'　'+name,enc,positions,{...band,minLevel},Boolean(from)));
   }
   return entries;
 }

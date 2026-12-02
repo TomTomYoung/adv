@@ -35,7 +35,7 @@ export function simulateBalance(data,{seeds=20}={}){
     const region=data.enemies[data.encounters[id].enemies[0]].region,runs=[];
     for(let seed=1;seed<=seeds;seed++){
       const g=new GameEngine(data,seed);while(g.state.waiting?.type==='text')g.dispatch({type:'advance'});
-      g.state.members=[...members];g.award(0,data.system.xpBase*(region-1)*region);g.healAll();g.dispatch({type:'travel',region});g.startBattle(id,{win:[],lose:[],escape:[]});
+      g.state.members=[...members];g.award(0,data.system.xpBase*(region-1)*region);g.healAll();g.dispatch({type:'travel',region});g.startBattle(id,{win:[],lose:[],escape:[]},{battleMode:'classic'});
       let rounds=1,actions=0,peakLoss=0;const total=g.state.members.reduce((n,id)=>n+g.stats(id).hp,0);
       while(g.state.battle&&actions<500){rounds=g.state.battle.round;if(!g.dispatch(chooseBattleAction(g)))throw Error(`Invalid policy action ${id}`);actions++;const missing=g.state.members.reduce((n,id)=>n+g.stats(id).hp-g.state.actors[id].hp,0);peakLoss=Math.max(peakLoss,missing/total);}
       runs.push({win:!g.state.battle&&g.state.mode==='dungeon',rounds,peakLoss});

@@ -1,3 +1,4 @@
+import {floorBattlePool} from './battle-modes.js';
 import {syncFrontFormation} from './battle-frontline.js';
 import {nextFormation} from './battle-formation.js';
 import {encounterStoryJourney} from './story.js';
@@ -62,7 +63,7 @@ export function normalEncounterPool(data,state){
   const map=data.maps[state.location?.map];if(!map)return {pool:[]};
   const environment=dungeonEncounter(data,state);
   // Only the floor's ordinary encounter configuration, never object/script battles.
-  const pool=environment.encounter?[{encounter:environment.encounter,weight:1}]:environment.encounterPool??map.encounterPool??(map.encounter?[{encounter:map.encounter,weight:1}]:[]);
+  const pool=environment.encounter?[{encounter:environment.encounter,weight:1}]:environment.encounterPool??floorBattlePool(data,state,map)??(map.encounter?[{encounter:map.encounter,weight:1}]:[]);
   return {pool:pool.filter(e=>data.encounters[e.encounter]&&e.weight>0),enemyScale:environment.enemyScale};
 }
 export function scoutingPlan(data,state,actor,a,target){

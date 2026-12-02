@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {data,newGame,drain,fight,walk,exploreSpot,goTownLocation} from './helpers.mjs';
+import {classicTestData,data,newGame,drain,fight,walk,exploreSpot,goTownLocation} from './helpers.mjs';
 import {GameEngine} from '../src/core/engine.js';
 import {validateContent} from '../src/core/validation.js';
 import {validateSave} from '../src/core/save.js';
@@ -38,7 +38,7 @@ test('branch-local mutations and return survive save/reload without escaping cal
   const d=structuredClone(data);d.scripts.test={commands:[{op:'set',target:'local.n',value:1},{op:'if',condition:true,then:[{op:'add',target:'local.n',value:2},{op:'say',text:'pause'}],else:[]},{op:'set',target:'vars.result',value:{ref:'local.n'}},{op:'if',condition:true,then:[{op:'return'}],else:[]},{op:'set',target:'vars.unreachable',value:true}]};const g=new GameEngine(d);drain(g);g.run('test');g.load(g.save());drain(g);assert.equal(g.state.vars.result,3);assert.equal(g.state.vars.unreachable,undefined);
 });
 test('enemy self healing targets itself, exhausted MP falls back to attack, and defeat epilogues run',()=>{
-  const d=structuredClone(data);d.scripts.loss_test={commands:[{op:'battle.start',encounter:'boss_2',on_win:[],on_escape:[],on_lose:[{op:'flag.set',key:'rescued_epilogue',value:true}]}]};
+  const d=structuredClone(classicTestData);d.scripts.loss_test={commands:[{op:'battle.start',encounter:'boss_2',on_win:[],on_escape:[],on_lose:[{op:'flag.set',key:'rescued_epilogue',value:true}]}]};
   const g=new GameEngine(d);drain(g);g.run('loss_test');const boss=g.state.battle.enemies[0];boss.hp=1;const before=g.state.actors.ada.hp;
   for(let n=0;n<4;n++)g.dispatch({type:'battle',action:'skill',skill:'guard'});
   assert.ok(boss.hp>1);assert.ok(g.state.actors.ada.hp<=before);

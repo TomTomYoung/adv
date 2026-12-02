@@ -1,7 +1,7 @@
 import {nextFormation} from '../src/core/battle-formation.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {data,drain} from './helpers.mjs';
+import {classicTestData as data,drain} from './helpers.mjs';
 import {GameEngine} from '../src/core/engine.js';
 import {activeActor,applySkill,battleSkillPlan,battleItemPlan} from '../src/core/battle.js';
 import {applyStatus,removeStatus,recoverStatuses,tickStatuses,statusDefinitionsErrors,statusStateErrors,statusAbilityReason} from '../src/core/status-effects.js';
