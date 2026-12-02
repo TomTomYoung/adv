@@ -35,10 +35,20 @@ try{
   await guide.goto(await shipped.getByRole('link',{name:'技能・道具・敵編成の方式別一覧'}).evaluate(a=>a.href));
   await guide.locator('#results .entry').first().waitFor();
   await guide.fill('#query','thundercloud');
-  assert.match(await guide.locator('.entry').innerText(),/雷雲[\s\S]*1.25倍/);
+  const table=guide.getByRole('table',{name:'雷雲の全パラメータ'});
+  assert.deepEqual(await table.getByRole('row',{name:'消費MP 9 9',exact:true}).locator('td').allTextContents(),['9','9']);
+  const coefficient=table.locator('tr').filter({has:guide.getByRole('rowheader',{name:'基礎式に入れる使用者の知力の係数',exact:true})});
+  assert.deepEqual(await coefficient.locator('td').allTextContents(),['1倍','1.25倍']);
+  await guide.setViewportSize({width:320,height:640});
+  assert.ok(await table.evaluate(el=>el.getBoundingClientRect().right<=innerWidth));
+  await guide.locator('summary').first().click();assert.equal(await table.isVisible(),false);
+  await guide.locator('summary').first().click();assert.equal(await table.isVisible(),true);
   await guide.selectOption('#edition','e1');await guide.locator('.entry').first().waitFor();
   await guide.selectOption('#kind','encounter');await guide.fill('#query','ゴブリン笛吹き');
-  assert.match(await guide.locator('.entry').first().innerText(),/後衛：.*ゴブリン笛吹き/);
+  assert.match(await guide.locator('.entry').first().getByRole('row',{name:/初期配置・後衛/}).innerText(),/ゴブリン笛吹き/);
+  await guide.goto(base+'/doc/battle/BATTLE_RULESETS.html?id=trap_barb');
+  const needles=guide.getByRole('table',{name:'返し針の全パラメータ'});await needles.waitFor();
+  assert.deepEqual(await needles.getByRole('row',{name:'針1本の毒付与率 25% 25%',exact:true}).locator('td').allTextContents(),['25%','25%']);
   await guide.close();
  }
  await shipped.goto(base+'/quest-party-playtest.html?battleMode=frontline');
