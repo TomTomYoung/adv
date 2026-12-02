@@ -1,6 +1,7 @@
 import {playableBattleMode} from '../core/battle-modes.js';
 import {GameEngine} from '../core/engine.js';
 import {acceptedStoryRouteData} from '../core/accepted-story-routes.js';
+import {startingFrontFormation} from '../core/battle-frontline.js';
 import {nextFormation} from '../core/battle-formation.js';
 import {canEquip} from '../core/jobs.js';
 import {syncSkillGrowth} from '../core/skill-levels.js';
@@ -90,7 +91,7 @@ export function createQuestTrial(data,catalog,options){
   const engine=new GameEngine(data,seed),s=engine.state;
   s.vm=[];s.waiting=null;s.battle=null;s.battleResult=null;s.notice='';s.log=[];
   delete s.presentation.message;delete s.presentation.cast;delete s.presentation.castCue;
-  s.members=[...team.members];s.partyFormation=nextFormation(s.members);s.partyFrontlineFormation=Object.fromEntries(s.members.map(id=>[id,{depth:s.partyFormation[id].y,lane:s.partyFormation[id].x}]));s.battleModePreference=battleMode;
+  s.members=[...team.members];s.partyFormation=nextFormation(s.members);s.partyFrontlineFormation=startingFrontFormation(s);s.battleModePreference=battleMode;
   const kit=catalog.supplies[plan.supplies];s.gold=kit.gold;s.inventory={};s.carried={};
   for(const [item,n] of Object.entries(kit.items))engine.give(item,n);
   for(const id of s.members){

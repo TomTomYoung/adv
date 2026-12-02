@@ -4,22 +4,22 @@ import {xpThreshold} from '../core/progression.js';
 import {GameEngine} from '../core/engine.js';
 import {frontlineTargetingErrors,frontlineProfile,frontlineTargetPlan} from '../core/frontline-targeting.js';
 import {battleSkillPlan,activeActor,continuePreemptive} from '../core/battle.js';
-import {frontlineUnits,frontPosition} from '../core/battle-frontline.js';
+import {frontlineUnits,frontPosition,twoRankPositions} from '../core/battle-frontline.js';
 import {unitKey} from '../core/buffs.js';
 import {applyStatus} from '../core/status-effects.js';
 export const testerProfile=(overrides={})=>({aim:'unit',range:{min:1,max:5},allyRange:{min:0,max:2},area:{shape:'single'},friendlyFire:false,maxAffected:30,resolution:'simultaneous',order:'front_to_back',reevaluate:'alive',damageSeries:{mode:'constant',basis:'power',start:1,step:0},...overrides});
 export function testerPreset(data,name='ranks'){
  const actor=id=>({id,depth:0,lane:0,hp:500,mp:100,str:30,vit:8,int:30,agi:20,range:1,status:''}),eid=Object.keys(data.enemies)[0],enemy=(i,depth=0,lane=i)=>({id:eid,depth,lane,hp:500,mp:100,str:20,vit:4,int:20,agi:10,range:1,status:'',reaction:false});
  const allies=data.game.initial.members.slice(0,2).map((id,i)=>({...actor(id),lane:i*4}));let enemies=[enemy(0,0,0),enemy(1,0,4),enemy(2,1,2),enemy(3,2,2)];
- if(name==='rear_only'){allies.splice(1);allies[0].depth=2;enemies=[enemy(0,2,2)];}
- if(name==='no_front'){allies[0].depth=1;allies[1].depth=2;enemies=[enemy(0,1,0),enemy(1,2,2)];}
- if(name==='front_rear'){allies[1].depth=2;enemies=[enemy(0,0,2),enemy(1,2,2)];}
+ if(name==='rear_only'){allies.splice(1);allies[0].depth=1;enemies=[enemy(0,2,2)];}
+ if(name==='no_front'){allies[0].depth=1;allies[1].depth=1;enemies=[enemy(0,1,0),enemy(1,2,2)];}
+ if(name==='front_rear'){allies[1].depth=1;enemies=[enemy(0,0,2),enemy(1,2,2)];}
  if(name==='crowd')enemies=Array.from({length:5},(_,i)=>enemy(i,0,i));
  if(name==='widths'){const ids=[...new Map(Object.values(data.enemies).map(e=>[e.sprite,e.id])).values()];enemies=Array.from({length:5},(_,i)=>({...enemy(i),id:ids[i%ids.length]}));}
  if(name==='cross')enemies=[enemy(0,0,2),enemy(1,1,2),enemy(2,1,1),enemy(3,1,3),enemy(4,2,2),enemy(5,2,3)];
  if(name==='interrupt'){enemies=Array.from({length:3},(_,i)=>({...enemy(i),reaction:i===0}));}
  if(['body_retreat','revive_expand'].includes(name)){
-  const ids=Object.keys(data.actors).slice(0,6);allies.splice(0,allies.length,...ids.map((id,i)=>({...actor(id),depth:i===5?(name==='body_retreat'?1:2):0,lane:i%5,down:name==='body_retreat'?i<5:i>0})));
+  const ids=Object.keys(data.actors).slice(0,6);allies.splice(0,allies.length,...ids.map((id,i)=>({...actor(id),depth:i===5?1:0,lane:i%5,down:name==='body_retreat'?i<5:i>0})));
  }
  if(name==='two_rows'){allies[1].depth=1;}
  if(name==='zombies'){enemies=[{...enemy(0,0,0),down:true,remain:true},enemy(1,1,0),enemy(2,2,2)];}
@@ -39,12 +39,21 @@ export function createSkeletonTrial(base,mode=playableBattleMode(base,'frontline
  g.startBattle(id,{win:[],lose:[],escape:[]},{battleMode:mode});
  return g;
 }
+// Convert an older case on import; invalid or overlapping source slots still fail validation.
+export function importTesterCase(c){
+ if(c?.mode!=='frontline'||!Array.isArray(c.allies)||!c.allies.some(u=>u.depth===2))return c;
+ if(c.allies.some(u=>!Number.isInteger(u.depth)||u.depth<0||u.depth>2||!Number.isInteger(u.lane)||u.lane<0||u.lane>4)||
+    new Set(c.allies.map(u=>u.depth*5+u.lane)).size!==c.allies.length)return c;
+ const positions=twoRankPositions(Object.fromEntries(c.allies.map(u=>[u.id,u])));
+ return {...c,allies:c.allies.map(u=>({...u,...positions[u.id]}))};
+}
 export function validateTesterCase(data,c){
  if(playableBattleMode(data,c?.mode)!==c?.mode)return [c.mode==='grid'?'Grid戦闘は凍結中です。':'前中後衛戦闘は凍結中です。'];
  const errors=[];if(c?.version!==1||!['classic','grid','frontline'].includes(c.mode)||!Number.isInteger(c.seed))return ['テストケースの版・方式・シードが不正です。'];
  for(const [side,db] of [['allies',data.actors],['enemies',data.enemies]]){
-  const rows=c[side];if(!Array.isArray(rows)||rows.length<1||rows.length>15){errors.push(`${side}: 個体数は1〜15です。`);continue;}
-  const slots=new Set();for(const u of rows){if(!db[u.id]||!Number.isInteger(u.depth)||u.depth<0||u.depth>2||!Number.isInteger(u.lane)||u.lane<0||u.lane>4||slots.has(`${u.depth},${u.lane}`))errors.push(`${side}: 個体・段・左右順が不正または重複しています。`);slots.add(`${u.depth},${u.lane}`);for(const k of ['hp','mp','str','vit','int','agi','range'])if(!Number.isInteger(u[k])||u[k]<(k==='hp'||k==='range'?1:0)||u[k]>(k==='range'?5:9999))errors.push(`${side}: ${k}が範囲外です。`);if(u.status&&!data.statuses[u.status])errors.push('状態異常が不正です。');}
+  const maxDepth=c.mode==='frontline'&&side==='allies'?1:2,maxUnits=(maxDepth+1)*5;
+  const rows=c[side];if(!Array.isArray(rows)||rows.length<1||rows.length>maxUnits){errors.push(`${side}: 個体数は1〜${maxUnits}です。`);continue;}
+  const slots=new Set();for(const u of rows){if(!db[u.id]||!Number.isInteger(u.depth)||u.depth<0||u.depth>maxDepth||!Number.isInteger(u.lane)||u.lane<0||u.lane>4||slots.has(`${u.depth},${u.lane}`))errors.push(`${side}: 個体・段・左右順が不正または重複しています。`);slots.add(`${u.depth},${u.lane}`);for(const k of ['hp','mp','str','vit','int','agi','range'])if(!Number.isInteger(u[k])||u[k]<(k==='hp'||k==='range'?1:0)||u[k]>(k==='range'?5:9999))errors.push(`${side}: ${k}が範囲外です。`);if(u.status&&!data.statuses[u.status])errors.push('状態異常が不正です。');}
  }
  for(const u of [...(c.allies??[]),...(c.enemies??[])])for(const k of ['down','remain'])if(u[k]!==undefined&&typeof u[k]!=='boolean')errors.push('戦闘不能・残留指定不正');
  if(c.mode!=='frontline'&&[...(c.allies??[]),...(c.enemies??[])].some(u=>u.down||u.remain))errors.push('戦闘不能・残留の開始設定はFrontline専用です。');

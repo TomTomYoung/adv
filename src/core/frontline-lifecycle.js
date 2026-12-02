@@ -7,7 +7,7 @@ const units=s=>[...s.members.map(id=>s.actors[id]),...(s.battle?.enemies??[])];
 const key=u=>typeof u==='string'?u:unitKey(u);
 const position=(s,u)=>s.battle.frontline.positions[key(u)];
 const same=(a,b)=>a.depth===b.depth&&a.lane===b.lane;
-export const frontlineRows=(s,enemy=false)=>enemy?3:s.battle?.frontline?.rows??3;
+export const frontlineRows=(s,enemy=false)=>enemy?3:s.battle?.frontline?.rows??2;
 export function battleDeparture(battle,id) {
   return battle?.frontline?.removed?.[id] ?? battle?.departures?.[id];
 }
@@ -84,9 +84,9 @@ export function knockbackFrontline(engine,unit,effect){
  syncFrontlineDefeats(engine);traceFrontline(engine,'knockback',{unit:key(unit),moves,collision,damage});
  s.battle.log.push(`${unit.name??engine.data.actors[unit.id].name}は${moves.length}段押された。${collision?`衝突して追加ダメージ${damage}。`:''}`);return damage;
 }
-export function frontlineObjectErrors(objects){
+export function frontlineObjectErrors(objects,{legacy=false}={}){
  if(objects===undefined)return [];
- return !Array.isArray(objects)||objects.length>30||new Set(objects.map(o=>o?.id)).size!==objects.length||new Set(objects.map(o=>`${o?.side}:${o?.depth},${o?.lane}`)).size!==objects.length||objects.some(o=>!isRecord(o)||Object.keys(o).some(k=>!['id','side','depth','lane'].includes(k))||typeof o.id!=='string'||!/^[a-z][a-z0-9_]*$/.test(o.id)||!['allies','enemies'].includes(o.side)||!Number.isInteger(o.depth)||o.depth<0||o.depth>2||!Number.isInteger(o.lane)||o.lane<0||o.lane>4)?['前中後衛の衝突オブジェクト不正']:[];
+ return !Array.isArray(objects)||objects.length>30||new Set(objects.map(o=>o?.id)).size!==objects.length||new Set(objects.map(o=>`${o?.side}:${o?.depth},${o?.lane}`)).size!==objects.length||objects.some(o=>!isRecord(o)||Object.keys(o).some(k=>!['id','side','depth','lane'].includes(k))||typeof o.id!=='string'||!/^[a-z][a-z0-9_]*$/.test(o.id)||!['allies','enemies'].includes(o.side)||!Number.isInteger(o.depth)||o.depth<0||o.depth>(legacy||o.side==='enemies'?2:1)||!Number.isInteger(o.lane)||o.lane<0||o.lane>4)?['前中後衛の衝突オブジェクト不正']:[];
 }
 // Old Frontline saves had no body occupancy. Preserve live positions and queue,
 // separate overlapping bodies deterministically; do not advance or shrink on load.

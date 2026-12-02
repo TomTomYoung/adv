@@ -23,7 +23,7 @@ test('Frontline range ignores horizontal slots, preserves Grid and Classic defau
 });
 test('opposing range is symmetric; same-side support uses separate depth difference',()=>{
  const {g,b}=setup();const e=b.enemies[0],s=g.data.skills.lab_strike;assert.equal(frontlineTargetPlan(g,e,s,'lab_strike','actor:ada').requiredRange,1);
- b.frontline.positions['actor:ada'].depth=2;b.frontline.positions['actor:nio'].depth=0;
+ b.frontline.positions['actor:ada'].depth=1;b.frontline.positions['actor:nio'].depth=0;
  const support={...s,target:'ally',frontlineTargeting:testerProfile({range:{min:5,max:5},allyRange:{min:0,max:2}})};assert.ok(frontlineTargetPlan(g,g.state.actors.ada,support,'lab','actor:nio').ok);
 });
 test('cross4 omits diagonals, around8 includes them; row and column are distinct',()=>{
@@ -39,9 +39,9 @@ test('area crosses side boundary only with explicit friendly fire; invalid previ
  const ff=plan(g,'enemy:enemy_0',testerProfile({area:{shape:'cross4'},friendlyFire:true}));assert.ok(ff.targets.some(u=>u.id==='ada'));assert.equal(g.save(),before);
  g.data.skills.lab_strike.frontlineTargeting.range={min:5,max:5};assert.equal(attack(g),false);assert.equal(g.state.rng,JSON.parse(before).state.rng);assert.equal(g.state.battle.turnIndex,0);
 });
-test('first round recursively advances rear-only allies and enemies in two independent steps',()=>{
- const {g,b}=setup('rear_only'),events=b.frontline.events.filter(e=>e.type==='advance');assert.equal(events.length,4);
- for(const side of ['allies','enemies']){const steps=events.filter(e=>e.side===side);assert.deepEqual(steps.map(e=>e.step),[1,2]);assert.deepEqual(steps.map(e=>e.moves[0].from.depth),[2,1]);assert.deepEqual(steps.map(e=>e.moves[0].to.depth),[1,0]);}
+test('a rear-only party stays back while a rear-only enemy cycles twice',()=>{
+ const {g,b}=setup('rear_only'),events=b.frontline.events.filter(e=>e.type==='advance');assert.equal(events.length,2);assert.equal(frontPosition(g.state,g.state.actors.ada).depth,1);
+ {const steps=events.filter(e=>e.side==='enemies');assert.deepEqual(steps.map(e=>e.step),[1,2]);assert.deepEqual(steps.map(e=>e.moves[0].from.depth),[2,1]);assert.deepEqual(steps.map(e=>e.moves[0].to.depth),[1,0]);}
  assert.equal(b.round,1);const before=g.save();prepareFrontlineRound(g);assert.equal(g.save(),before);roundtrip(g);
 });
 test('a living front prevents promotion; a fallen front advances only at next full round',()=>{
@@ -51,10 +51,10 @@ test('a living front prevents promotion; a fallen front advances only at next fu
  assert.equal(frontPosition(g.state,b.enemies[1]).depth,2);assert.equal(b.frontline.events.filter(e=>e.type==='move'||e.type==='advance').length,0);
  nextRound(g);assert.equal(frontPosition(g.state,b.enemies[1]).depth,0);assert.equal(b.round,2);assert.equal(b.frontline.events.filter(e=>e.type==='advance'&&e.side==='enemies').length,2);
 });
-test('voluntary retreat consumes one slot, permits rear destination, then returns at next full turn',()=>{
- const {g,b}=setup('no_front');const form=structuredClone(g.state.partyFrontlineFormation),rng=g.state.rng;
+test('voluntary retreat consumes one slot, keeps its rear destination after a full turn',()=>{
+ const {g,b}=setup('front_rear');const form=structuredClone(g.state.partyFrontlineFormation),rng=g.state.rng;
  assert.equal(g.dispatch({type:'battle',action:'move',to:{depth:0}}),false);assert.equal(g.state.rng,rng);
- assert.ok(g.dispatch({type:'battle',action:'move',to:{depth:2}}));assert.equal(frontPosition(g.state,g.state.actors.ada).depth,2);assert.equal(b.round,1);assert.equal(b.turnIndex,1);assert.deepEqual(g.state.partyFrontlineFormation,form);roundtrip(g);nextRound(g);assert.equal(frontPosition(g.state,g.state.actors.ada).depth,1);
+ assert.ok(g.dispatch({type:'battle',action:'move',to:{depth:1}}));assert.equal(frontPosition(g.state,g.state.actors.ada).depth,1);assert.equal(b.round,1);assert.equal(b.turnIndex,1);assert.deepEqual(g.state.partyFrontlineFormation,form);roundtrip(g);nextRound(g);assert.equal(frontPosition(g.state,g.state.actors.ada).depth,1);
 });
 test('moving to an occupied lane chooses nearest free lane; full rows reject without mutation',()=>{
  const {g,b}=setup('crowd');const unit=b.enemies[0];b.frontline.positions['enemy:enemy_0']={depth:2,lane:2};assert.deepEqual(frontlineMovePlan(g.state,unit,{depth:0}).to,{depth:0,lane:0});
@@ -73,7 +73,7 @@ test('manual pace preserves the mixed queue and enemy preemptive action count ac
  const {g,b}=setup('ranks',c=>{c.preemptive={side:'enemies',actions:2};});assert.equal(b.preemptive.remaining,2);roundtrip(g);assert.ok(g.dispatch({type:'battle.step'}));assert.equal(g.state.battle.preemptive.remaining,1);roundtrip(g);assert.ok(g.dispatch({type:'battle.step'}));assert.equal(g.state.battle.preemptive,undefined);assert.equal(g.state.battle.round,1);assert.equal(testerCurrentUnit(g),'actor:ada');
 });
 test('status lost turns consume opportunities and do not independently run front promotion',()=>{
- const {g,b}=setup('front_rear');applyStatus(g.data,g.state,g.state.actors.ada,'sleep');assert.ok(g.dispatch({type:'battle.step'}));assert.equal(b.turnIndex,1);assert.equal(b.round,1);assert.equal(frontPosition(g.state,g.state.actors.nio).depth,2);roundtrip(g);
+ const {g,b}=setup('front_rear');applyStatus(g.data,g.state,g.state.actors.ada,'sleep');assert.ok(g.dispatch({type:'battle.step'}));assert.equal(b.turnIndex,1);assert.equal(b.round,1);assert.equal(frontPosition(g.state,g.state.actors.nio).depth,1);roundtrip(g);
 });
 test('old same-version save remains loadable; malformed Frontline positions/events fail atomically',()=>{
  const {g}=setup();roundtrip(g);
@@ -95,8 +95,8 @@ test('all distributed skills have separate audited profiles and invalid range/sh
  assert.deepEqual(frontlineDefinitionErrors(data),[]);
 });
 test('battle start events preserve preparation and positions across save with enemy preemption',()=>{
- const g=new GameEngine(structuredClone(data));drain(g);g.state.partyFrontlineFormation=Object.fromEntries(g.state.members.map((id,i)=>[id,{depth:2,lane:i}]));
- g.data.scripts.front_intro={commands:[{op:'battle.start',encounter:'wild_pair_1',battleMode:'frontline',preemptive:{side:'enemies',actions:2},on_win:[],on_lose:[],on_escape:[],on_interrupt:[],events:[{id:'intro',triggers:['start'],commands:[{op:'narrate',text:'開始'}]}]}]};g.run('front_intro');const f=structuredClone(g.state.battle.frontline),round=g.state.battle.round;roundtrip(g);assert.deepEqual(g.state.battle.frontline,f);drain(g);assert.equal(g.state.battle.round,round);assert.equal(g.state.battle.frontline.events.filter(e=>e.type==='advance'&&e.side==='allies').length,2);roundtrip(g);
+ const g=new GameEngine(structuredClone(data));drain(g);g.state.partyFrontlineFormation=Object.fromEntries(g.state.members.map((id,i)=>[id,{depth:1,lane:i}]));
+ g.data.scripts.front_intro={commands:[{op:'battle.start',encounter:'wild_pair_1',battleMode:'frontline',preemptive:{side:'enemies',actions:2},on_win:[],on_lose:[],on_escape:[],on_interrupt:[],events:[{id:'intro',triggers:['start'],commands:[{op:'narrate',text:'開始'}]}]}]};g.run('front_intro');const f=structuredClone(g.state.battle.frontline),round=g.state.battle.round;roundtrip(g);assert.deepEqual(g.state.battle.frontline,f);drain(g);assert.equal(g.state.battle.round,round);assert.equal(g.state.battle.frontline.events.filter(e=>e.type==='advance'&&e.side==='allies').length,0);roundtrip(g);
 });
 test('misses do not trigger onHit; guard reactions obey action-disabled status',()=>{
  for(const stopped of [false,true]){const {g,b}=setup('interrupt');if(stopped)b.stuns={'enemy:enemy_0':1};else{applyStatus(g.data,g.state,g.state.actors.ada,'blindness',undefined,3);g.random=()=>.99;}assert.ok(attack(g));assert.equal(b.frontline.events.filter(e=>e.type==='reaction').length,0);assert.equal(b.frontline.events.filter(e=>e.type==='hit').length,3);}

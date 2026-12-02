@@ -44,6 +44,17 @@ try{
   for(const layout of ['normal','scene']){
    await settings.click();await shipped.selectOption('#layout',layout);await settings.click();
    await shipped.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+   const cards=await shipped.locator('.frontline-member').evaluateAll(nodes=>nodes.map(n=>{
+    const r=n.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,depth:n.dataset.depth,face:n.querySelector('img')?.naturalWidth};
+   }));
+   assert.deepEqual(cards.map(c=>c.depth),['0','0','1','1']);
+   assert.ok(cards.every((c,i)=>c.face>0&&(!i||c.x>=cards[i-1].x+cards[i-1].w-1)));
+   assert.ok(Math.abs(cards[2].y-cards[0].y-cards[0].h/2)<1);
+   if(layout==='scene'){
+    const dock=await shipped.locator('.scene-dock').boundingBox();
+    assert.ok(cards.every(c=>c.y+c.h<=dock.y+1&&c.x>=0&&c.x+c.w<=width));
+    assert.equal(await shipped.locator('.scene-hud .scene-party').count(),0);
+   }
    const box=await shipped.locator('.battle-actions').evaluate(list=>{
     const area=list.getBoundingClientRect(),panel=list.closest('.battle-panel').getBoundingClientRect();
     const buttons=[...list.querySelectorAll('button')].map(b=>b.getBoundingClientRect());

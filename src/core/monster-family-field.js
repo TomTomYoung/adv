@@ -36,8 +36,10 @@ export function moveTo(engine, u, row) {
     if (x===undefined) return false;
     b.grid.positions[unitKey(u)]={x,y};
   } else b.familyField.depths[unitKey(u)]=row;
-  if(!b.frontline)slimeMoved(engine,u,old,row);
-  b.log.push(label(engine,u)+'は'+['前列','中列','後列'][row]+'へ移った。');
+  if(!b.frontline){
+    slimeMoved(engine,u,old,row);
+    b.log.push(label(engine,u)+'は'+['前列','中列','後列'][row]+'へ移った。');
+  }
   return true;
 }
 
@@ -62,7 +64,7 @@ export function syncFamilyBattle(engine) {
 export function familyBattleLabels(s,u) {
   const b=s.battle, f=b?.familyField;
   if (!f) return [];
-  const t=u.tactics, labels=slimeLabels(u);
+  const t=u.tactics, labels=slimeLabels(u,b.frontline);
   if (b.mode==='classic') labels.push(['前列','中列','後列'][depth(s,u)]);
   if(t?.wearsCrown)labels.push('王冠');
   if(t?.lostHead)labels.push('頭なし');
