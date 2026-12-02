@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-import {O,and,not,or,ref,set} from '../authoring/story-kit.mjs';
+import {O,and,eq,not,or,ref,set} from '../authoring/story-kit.mjs';
 import {facilityQuest} from '../authoring/editions/e2/facility-quest.mjs';
 import {escortDistricts,escortQuests} from '../authoring/editions/e2/field-routes/escort.mjs';
 import {fieldDistricts,regionRoads} from '../authoring/editions/e2/field-routes/regions.mjs';
@@ -21,9 +21,16 @@ function adapt(original,plan){
     const key='guide'+index;people[key]=[person,'entry',original.brief];escort.push(key);
   }
   if(id==='q121'){people.hunter=['老猟師バスク','entry','羊を守り、猟帳の最後の印をどうするか考える'];delete people.talkResident;locals.talk=[];}
+  if(id==='q156'){
+    people.termsResident=['外交官ユセ','entry','取り残された市民の避難を見届けたい'];
+    people.civilians=['避難を待つ市民','terms','交渉席で乗船の知らせを待つ'];
+    locals.terms=['civilians'];locals.boat=['civilians'];escort.push('termsResident');
+  }
+  if(id==='q158'){locals.entry=[];escort.push('entryResident');}
   districts.push(district(parent,regionId(region),name,sites.entry[1]));
   const stops=Object.fromEntries(Object.entries(sites).map(([key,[label,description]])=>[key,[label,description]]));
   return facilityQuest(plan.number,parent,stops,people,(s,scene)=>{
+    if(id==='q156')s.story.entities.civilians.kind='group';
     const nodes=new Map(model.graph.map(n=>[n.id,n])),fields=new Map(),callbacks=[],walk={once:false,companions:escort};
     // Expression trees in the draft refer to the original quest's local flags.
     // External predicates, such as kills recorded since acceptance, stay bound to the engine.
@@ -64,6 +71,8 @@ function adapt(original,plan){
     const sceneAt=(key,place,text,options)=>scene(key,place,cast(place),text,options);
 
     function companions(from,to,n,o){
+      if(id==='q156'&&o.id==='evacuate')return [...escort,'civilians'];
+      if(id==='q158'&&o.id==='remain')return [];
       if(id!=='q121')return escort;
       if(from==='entry'&&to==='talk'||from==='hunt'&&to==='report'&&o.id==='hunt'||from==='talk'&&to==='hunt'&&o.id==='hunt')return ['hunter'];
       if(from==='fence'&&to==='talk'&&o.id==='fence')return ['hunter'];
@@ -103,8 +112,16 @@ function adapt(original,plan){
       if(o.combat)callbacks.push({key:workScene+'_'+action.id,scene:workScene,place,from,o});
       if(!offsite)return action;
       const comeBack=O('back',sites[from][0]+'へ戻る',from,[],{once:false,companions:companions(place,from,n,o)});
-      sceneAt(workScene,place,sites[place][1],[action,comeBack]);
-      return O(o.id,sites[place][0]+'へ',workScene,[],{once:false,when:condition,companions:companions(from,place,n,o)});
+      let siteText=sites[place][1],travelLabel=sites[place][0]+'へ';
+      if(id==='q158'&&place==='exit')travelLabel=o.id==='remain'?'トルを残し、兄に返事を届ける':'トルと外門へ向かう';
+      if(id==='q156'&&o.id==='only')siteText='ユセと桟橋に着いた。今ここで乗れるのはユセ一人だ。市民のことをどうするか、乗船前にもう一度話せる。';
+      if(id==='q156'&&o.id==='evacuate')siteText='ユセと避難する市民が桟橋にそろった。乗船を決めるまでは、一緒に交渉席へ戻れる。';
+      if(id==='q158'&&o.id==='remain'){
+        siteText=from==='entry'?'トルは面会室に残った。外門で待つ兄に、弟が残る理由を伝える。':'トルは交代者の詰所に残った。外門で待つ兄に、引継ぎは済んだが弟は今日の退出を見送ると伝える。';
+        action.text='トルの返事を兄に伝える';
+      }
+      sceneAt(workScene,place,siteText,[action,comeBack]);
+      return O(o.id,travelLabel,workScene,[],{once:false,when:condition,companions:companions(from,place,n,o)});
     }
     for(const n of nodes.values()){
       const options=n.options.flatMap(o=>{
@@ -194,6 +211,29 @@ export async function buildFieldRoutes(options){
         }else battle[list]=[apply,jump];
       }
     }
+    if(q.id==='q156'||q.id==='q158')upgradeEscortLocations(q);
     return q;
   },options);
+}
+
+
+// Old field saves left the rescued person fixed at one site. Restore their
+// location from the last story scene, even when the party has since wandered.
+function upgradeEscortLocations(q){
+  const previous=JSON.parse(fs.readFileSync(new URL('../authoring/compat/'+q.id+'-story-v1.json',import.meta.url),'utf8'));
+  const scene=ref('stories.'+q.id+'.scene'),values=[];
+  const traveler=q.id==='q156'?'termsResident':'entryResident';
+  const holder=q.story.entities[traveler].holder;
+  for(const [id,site] of Object.entries(previous.scenes)){
+    values.push({key:holder,value:site.place,when:eq(scene,id)});
+  }
+  const traveling=eq(ref('journey.quest'),q.id);
+  values.push({key:holder,value:'transit',when:traveling});
+  if(q.id==='q156'){
+    values.push({key:'civiliansAt',value:'terms'},
+      {key:'civiliansAt',value:'boat',when:eq(scene,'terms_evacuate_site')},
+      {key:'civiliansAt',value:'transit',when:and(traveling,{op:'in',left:ref('journey.action'),right:['terms_evacuate','terms_evacuate_site_back']})});
+  }
+  q.story.revision=2;q.model.edition.revision=2;
+  q.model.storyUpgrades=[{fromRevision:1,toRevision:2,previous,values}];
 }
