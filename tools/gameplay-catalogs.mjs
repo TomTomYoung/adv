@@ -95,7 +95,7 @@ const calculationLines=(data,id,spec)=>{
 const commonRules=data=>[
   '## 共通の計算規則','',
   '戦闘の基礎式は [data/formulas.json](../data/formulas.json)、戦闘補正は [data/buffs.json](../data/buffs.json)、ガード率などは [data/system.json](../data/system.json) が正本です。各能力の「計算式」には基礎値を展開して記載します。','',
-  'ダメージは、まず各技の基礎式を評価し、0未満を0へ丸めます。その後、最終ダメージ = max(1, floor(floor(基礎値) × 威力補正 × ガード補正 × 属性補正 × 被ダメージ補正 × クリティカル補正)) です。威力補正にはダンジョン属性補正、物理／魔法威力の職業特性、属性威力特性を含みます。ガード補正は通常1、防御Lv1は system.guardRate（現行0.5）、Lv2は0.25、Lv3は0。防御Lv3の最終ダメージは最小1を適用せず0とします。属性補正には対象の属性耐性、戦闘バフの耐性、濡れによる耐性変化を含みます。被ダメージ補正は対象側の職業特性です。油状態の対象は、上記の補正と端数処理を適用した火属性ダメージを2倍受けます。クリティカル補正は通常1、発生時2。通常確率0%に攻撃側・被攻撃側の状態による上昇分を加算し、どちらかの確定効果で100%。命中後に対象ごとに1回判定します。','',
+  'ダメージは、まず各技の基礎式を評価し、0未満を0へ丸めます。その後、最終ダメージ = max(1, floor(floor(基礎値) × 威力補正 × ガード補正 × 属性補正 × 被ダメージ補正 × クリティカル補正)) です。威力補正にはダンジョン属性補正、物理／魔法威力の職業特性、属性威力特性を含みます。ガード補正は通常1、防御Lv1は system.guardRate（現行0.5）、Lv2は0.25、Lv3は0。防御Lv3の最終ダメージは最小1を適用せず0とします。属性補正には対象の属性耐性、戦闘バフの耐性、濡れによる耐性変化を含みます。被ダメージ補正は対象側の職業特性です。油状態の対象は、上記の補正と端数処理を適用した火属性ダメージを2倍受けます。クリティカル補正は通常1、発生時2。通常確率'+chanceText(data.system.criticalRate)+'に攻撃側・被攻撃側の状態による上昇分を加算し、どちらかの確定効果で100%。命中後に対象ごとに1回判定します。','',
   'HP回復は 回復量 = floor(基礎値 × 回復補正 × 個別scale) です。通常の回復技能は回復威力補正、傷薬系はアイテム回復補正を使い、最大HPを超えた分は切り捨てます。','',
   '戦闘バフ／デバフの能力値は、能力ごとに 最終値 = max(0, floor(基礎値 × 最大の強化倍率 × 最大の弱体倍率)) です。同じ能力の強化を無制限に乗算せず、最も強い強化1つと最も強い弱体1つを使います。属性耐性補正も有効なもののうち最も強い軽減を使います。',''
 ];
@@ -217,7 +217,7 @@ export function skillCatalog(data,{date}={}){
   const field=Object.entries(data.fieldAbilities??{}).filter(([id])=>abilityCategory(id,true)==='skills');
   const lines=['# スキル一覧','',`更新日: ${date??'未記録'}。作品版${data.game.version}。戦闘スキル${battle.length}件、探索スキル${field.length}件。`,'',
     '正本は [data/skills.json](../data/skills.json) と [data/field-abilities.json](../data/field-abilities.json)。魔法との表示分類は [character-profile.js](../src/application/character-profile.js) の明示分類に従います。魔法に分類される能力は [MAGIC_CATALOG.md](MAGIC_CATALOG.md) に分けます。','',
-    ...commonRules(data),'## 戦闘スキル',''];
+    '[クラシックとフロントラインの全パラメータ表](battle/BATTLE_RULESETS.html)。同じ値も両方式の列に掲載します。','',...commonRules(data),'## 戦闘スキル',''];
   for(const [id,spec] of battle)lines.push(...battleEntry(data,id,spec,'スキル',false),...skillCatalogLevelLines(data,id,spec,false));
   lines.push('## 探索スキル','');
   for(const [id,spec] of field)lines.push(...fieldEntry(data,id,spec,'スキル',false),...skillCatalogLevelLines(data,id,spec,true));
@@ -229,7 +229,7 @@ export function magicCatalog(data,{date}={}){
   const field=Object.entries(data.fieldAbilities??{}).filter(([id])=>abilityCategory(id,true)==='magic');
   const lines=['# 魔法一覧','',`更新日: ${date??'未記録'}。作品版${data.game.version}。戦闘魔法${battle.length}件、探索魔法${field.length}件。`,'',
     '魔法は独立したデータベースではなく、[data/skills.json](../data/skills.json) と [data/field-abilities.json](../data/field-abilities.json) の一部を表示分類したものです。分類元は [character-profile.js](../src/application/character-profile.js)。魔法以外は [SKILL_CATALOG.md](SKILL_CATALOG.md) に載せます。','',
-    ...commonRules(data),'## 戦闘魔法',''];
+    '[クラシックとフロントラインの全パラメータ表](battle/BATTLE_RULESETS.html)。同じ値も両方式の列に掲載します。','',...commonRules(data),'## 戦闘魔法',''];
   for(const [id,spec] of battle){
     const trained=Boolean(data.expedition?.products[id]);
     lines.push(...battleEntry(data,id,spec,'魔法',!trained));

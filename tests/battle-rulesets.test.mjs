@@ -52,12 +52,56 @@ test('the same learned sweep and spell select different real targets, while a po
 
 test('every species, item, battle skill and encounter is searchable under its shared ID',()=>{
  const rows=battleRuleEntries(data);
- for(const [db,kinds] of [[data.enemies,['enemy']],[data.items,['item']],[data.skills,['skill','magic']],[data.encounters,['encounter']]]){
+ for(const [db,kinds] of [[data.enemies,['enemy']],[data.items,['item']],[data.skills,['skill','magic']],[data.encounters,['encounter']],[data.fieldAbilities,['field-skill','field-magic']]]){
   const ids=new Set(rows.filter(e=>kinds.includes(e.category)).map(e=>e.id));
   for(const key of Object.keys(db))assert.ok(ids.has(key),key);
  }
- assert.ok(rows.every(row=>row.classic&&row.frontline));
+ for(const entry of rows){
+  assert.ok(entry.detail&&entry.groups.length,entry.id);
+  for(const row of entry.groups.flatMap(g=>g.rows)){
+   assert.ok(row.label&&row.classic&&row.frontline,entry.id);
+   assert.doesNotMatch(row.classic+' '+row.frontline,/undefined|\[object Object\]|NaN/);
+  }
+ }
  const piperGroup=rows.find(e=>e.id.startsWith('band')&&e.detail.includes('ゴブリン笛吹き')&&e.detail.includes('疫病ネズミ'));
- assert.match(piperGroup.frontline,/後衛：[^／]*ゴブリン笛吹き/);assert.match(piperGroup.frontline,/前衛：[^／]*ネズミ/);
+ const placement=piperGroup.groups[0].rows;
+ assert.match(placement.find(r=>r.label==='初期配置・後衛').frontline,/ゴブリン笛吹き/);
+ assert.match(placement.find(r=>r.label==='初期配置・前衛').frontline,/ネズミ/);
  assert.match(rows.find(e=>e.id==='move').name,/フロントライン専用/);
+});
+
+test('mode tables identify operands, costs and bounds, including inherited values at later skill levels',()=>{
+ const entries=battleRuleEntries(data),entry=id=>entries.find(e=>e.id===id);
+ const value=(id,label,group)=>entry(id).groups.filter(g=>!group||g.title===group).flatMap(g=>g.rows).find(r=>r.label===label);
+ const same=(id,label,expected,group)=>{const r=value(id,label,group);assert.equal(r.classic,expected);assert.equal(r.frontline,expected);};
+ same('thundercloud','消費MP','9');same('thundercloud','対象の防御に掛ける基礎式の係数','0.25');
+ const storm=value('thundercloud','基礎ダメージ式');
+ assert.doesNotMatch(storm.classic,/1.25/);assert.match(storm.frontline,/使用者の知力 × 1.25/);
+ assert.equal(value('spear_sweep','基礎式に入れる使用者の力の係数').frontline,'1.2倍');
+ same('trap_barb','針1本の毒付与率','25%');same('medicine_echo','副作用で失うMP','6');
+ same('exp_chain_flame','消費MP','8','技能Lv3　使用条件・消費');
+ same('exp_chain_flame','使用者の知力に掛ける基礎式の係数','0.95','技能Lv3　効果1　ダメージ');
+ same('trap_disarm','解除した罠を回収','あり','技能Lv3　探索効果');
+});
+
+test('every configured effect at every learned level has a labeled pair of cells, including its formula and self effects',()=>{
+ const list=battleRuleEntries(data);
+ for(const [id,base] of Object.entries(data.skills)){
+  const groups=list.find(e=>['skill','magic'].includes(e.category)&&e.id===id).groups;
+  const max=base.maxSkillLevel??(base.levelUp||base.levels?3:1);
+  let skill={...base};
+  for(let level=1;level<=max;level++){
+   skill={...skill,...base.levels?.[level]};
+   const prefix=max>1?'技能Lv'+level+'　':'';
+   const cost=groups.find(g=>g.title===prefix+'使用条件・消費').rows.find(r=>r.label==='消費MP');
+   assert.deepEqual([cost.classic,cost.frontline],[String(skill.mp),String(skill.mp)],id);
+   for(const [kind,label] of [['effects','効果'],['selfEffects','使用者への追加効果']]){
+    for(const [i,e] of (skill[kind]??[]).entries()){
+     const group=groups.find(g=>g.title.startsWith(prefix+label+(i+1)+'　'));
+     assert.ok(group?.rows.length,id+' '+kind+' '+i);
+     if(e.formula)assert.ok(group.rows.some(r=>r.label.includes('基礎')&&r.classic&&r.frontline),id);
+    }
+   }
+  }
+ }
 });
