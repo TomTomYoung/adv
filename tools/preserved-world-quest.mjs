@@ -45,6 +45,8 @@ export function compilePreservedWorldQuest(original, items, source, namespace) {
       const detour=q.story.actions[o.escapeVia];
       if (!o.combat || !detour?.journey || !detour.from.includes(action.from[0])) throw Error(id+' invalid escape journey: '+o.escapeVia);
       escapeCommands.push({op:'story.journey',quest:id,action:o.escapeVia});
+    }else if(o.resumeOnEscape){
+      escapeCommands.push(jump(action.from[0]));
     }
     if (o.combat) commands = [{op:'battle.start',encounter:o.combat,on_win:local,
       on_escape:escapeCommands,
