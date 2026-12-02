@@ -4,7 +4,7 @@ import {objectVisible} from '../src/core/quest-events.js';
 import {nextQuestPlace} from '../src/core/quest-navigation.js';
 import {arrive,checkpoint,choose,depart,go,resume} from './world-route-helpers.mjs';
 import {drain,goWorldLocation} from './helpers.mjs';
-import {catalog,data,expectedValues,fieldIds,migrated,previous,ready,routes} from './field-route-helpers.mjs';
+import {catalog,data,expectedValues,fieldIds,migrated,previous,ready,routes,settleBattle} from './field-route-helpers.mjs';
 
 for(const q of fieldIds){
   const quest=data.quests[q],story=quest.story;
@@ -23,7 +23,9 @@ for(const q of fieldIds){
   for(const route of routes[q])test(q+' '+route.path.join('/')+' restores every choice and settles '+route.outcome,()=>{
     const now=ready(q),old=migrated(ready(q,{old:true}));
     for(const [g,path] of [[now,route.path],[old,route.old]]){
-      for(const id of path){choose(g,q,id);checkpoint(g);}
+      // Match escape and loot rolls when comparing the dungeon and town rematches.
+      if(route.escapeFirst)g.random=()=>0.25;
+      for(const id of path){choose(g,q,id,engine=>settleBattle(engine,q,route));checkpoint(g);}
       assert.equal(g.state.quests[q].outcome,route.outcome);assert.throws(()=>g.complete(q,route.outcome));
     }
     for(const [k,v] of Object.entries(expectedValues(q,route)))assert.equal(now.state.stories[q].values[k],v);
@@ -65,6 +67,34 @@ test('q120 paying for a cart reserves one leg; the clock and distance advance on
   g.state.gold=20;resume(g,q);choose(g,q,'cart');assert.equal(g.state.gold,0);depart(g,'ride');checkpoint(g);
   assert.equal(g.state.stories[q].values.time,0);arrive(g,q);assert.equal(g.state.stories[q].values.leg,1);
   assert.equal(g.state.stories[q].values.time,1);
+});
+test('q119 retreat restores the guard choices in place; defeat resumes them only at the wagons',()=>{
+  const q='q119',g=ready(q);play(g,q,'follow ask warn');depart(g,'fight');
+  const battle=checkpoint(g),before=structuredClone(g.state.stories[q]);
+  g.random=()=>0;assert.ok(g.dispatch({type:'battle',action:'escape'}));drain(g);checkpoint(g);
+  assert.deepEqual(g.state.stories[q],before);assert.equal(g.state.waiting?.type,'choice');
+  choose(g,q,'parley');assert.equal(g.state.stories[q].values.dekuAt,'parley');
+  g.load(battle);g.finishBattle('lose');drain(g);checkpoint(g);
+  assert.equal(g.state.waiting,null);
+  assert.deepEqual(g.state.stories[q],{...before,values:{...before.values,partyAt:'transit'}});
+  assert.equal(g.dispatch({type:'story.resume',quest:q}),false);
+  go(g,q,'guard');if(!g.state.waiting)resume(g,q);
+  play(g,q,'detour pass');assert.equal(g.state.quests[q].outcome,'detour');
+});
+test('q120 can reconsider before paying at all three stops and charges only the reserved leg',()=>{
+  const q='q120',g=ready(q),initialGold=g.state.gold;choose(g,q,'start');
+  for(let leg=0;leg<3;leg++){
+    const place=g.state.stories[q].values.partyAt;
+    for(let retry=0;retry<2;retry++){play(g,q,'ask back');checkpoint(g);}
+    const v=g.state.stories[q].values;
+    assert.deepEqual([v.leg,v.time,v.elderAt,v.youngAt],[leg,leg,place,place]);
+    assert.equal(g.state.gold,initialGold-20*leg);
+    play(g,q,'ask cart');checkpoint(g);depart(g,'ride');
+    assert.equal(g.state.stories[q].values.leg,leg);assert.equal(g.state.stories[q].values.time,leg);
+    assert.equal(g.state.stories[q].values.elderAt,'transit');
+    arrive(g,q);checkpoint(g);assert.equal(g.state.gold,initialGold-20*(leg+1));
+  }
+  choose(g,q,'enter');assert.equal(g.state.quests[q].outcome,'enter');
 });
 for(const [q,steps,id,escape,loss] of [
   ['q122','nest','battle','escape','nest'],['q129','plan deputy','perform','@retreat','@retreat'],
