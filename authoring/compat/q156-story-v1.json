@@ -1,0 +1,386 @@
+{
+  "version": 1,
+  "modelVersion": "1.1",
+  "places": {
+    "entry": "使節の退避所",
+    "terms": "現地の交渉席",
+    "boat": "避難船の桟橋",
+    "transit": "移動中（現在地はワールド状態）"
+  },
+  "connections": [
+    [
+      "transit",
+      "entry"
+    ],
+    [
+      "transit",
+      "terms"
+    ],
+    [
+      "transit",
+      "boat"
+    ]
+  ],
+  "registry": {
+    "partyAt": {
+      "type": "enum",
+      "initial": "entry",
+      "values": [
+        "entry",
+        "terms",
+        "boat",
+        "transit"
+      ],
+      "meaning": "party の所在または保持者"
+    },
+    "entryResidentAt": {
+      "type": "enum",
+      "initial": "entry",
+      "values": [
+        "entry",
+        "terms",
+        "boat",
+        "transit"
+      ],
+      "meaning": "entryResident の所在または保持者"
+    },
+    "termsResidentAt": {
+      "type": "enum",
+      "initial": "terms",
+      "values": [
+        "entry",
+        "terms",
+        "boat",
+        "transit"
+      ],
+      "meaning": "termsResident の所在または保持者"
+    },
+    "resolution": {
+      "type": "enum",
+      "initial": "open",
+      "values": [
+        "open",
+        "only",
+        "all",
+        "stay"
+      ],
+      "meaning": "現場で確定した結末"
+    }
+  },
+  "entities": {
+    "party": {
+      "holder": "partyAt",
+      "kind": "group"
+    },
+    "entryResident": {
+      "holder": "entryResidentAt",
+      "kind": "person",
+      "character": "e2_q156_entryResident"
+    },
+    "termsResident": {
+      "holder": "termsResidentAt",
+      "kind": "person",
+      "character": "e2_q156_termsResident"
+    }
+  },
+  "propositions": {},
+  "initialKnowledge": {},
+  "invariants": [],
+  "scenes": {
+    "entry_only_site": {
+      "title": "避難船の桟橋",
+      "place": "boat",
+      "cast": [],
+      "requires": true
+    },
+    "entry": {
+      "title": "使節の退避所",
+      "place": "entry",
+      "cast": [
+        {
+          "entity": "entryResident",
+          "when": {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q156.values.entryResidentAt"
+            },
+            "right": "entry"
+          },
+          "display": {
+            "x": 50,
+            "y": 10,
+            "scale": 1,
+            "cardScale": 1,
+            "layer": 0
+          }
+        }
+      ],
+      "requires": true
+    },
+    "terms_evacuate_site": {
+      "title": "避難船の桟橋",
+      "place": "boat",
+      "cast": [],
+      "requires": true
+    },
+    "terms": {
+      "title": "現地の交渉席",
+      "place": "terms",
+      "cast": [
+        {
+          "entity": "termsResident",
+          "when": {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q156.values.termsResidentAt"
+            },
+            "right": "terms"
+          },
+          "display": {
+            "x": 50,
+            "y": 10,
+            "scale": 1,
+            "cardScale": 1,
+            "layer": 0
+          }
+        }
+      ],
+      "requires": true
+    }
+  },
+  "actions": {
+    "entry_only_site_perform": {
+      "from": [
+        "entry_only_site"
+      ],
+      "ending": "only",
+      "requires": true,
+      "effects": [
+        {
+          "op": "set",
+          "key": "resolution",
+          "value": "only"
+        }
+      ],
+      "once": false
+    },
+    "entry_only_site_back": {
+      "from": [
+        "entry_only_site"
+      ],
+      "to": "entry",
+      "requires": true,
+      "effects": [
+        {
+          "op": "move",
+          "entities": [
+            "party"
+          ],
+          "path": [
+            "transit",
+            "entry"
+          ],
+          "assistant": "party",
+          "carrier": "party"
+        }
+      ],
+      "once": false,
+      "journey": {
+        "to": "entry",
+        "companions": []
+      },
+      "depart": []
+    },
+    "entry_only": {
+      "from": [
+        "entry"
+      ],
+      "to": "entry_only_site",
+      "requires": true,
+      "effects": [
+        {
+          "op": "move",
+          "entities": [
+            "party"
+          ],
+          "path": [
+            "transit",
+            "boat"
+          ],
+          "assistant": "party",
+          "carrier": "party"
+        }
+      ],
+      "once": false,
+      "journey": {
+        "to": "boat",
+        "companions": []
+      },
+      "depart": []
+    },
+    "entry_terms": {
+      "from": [
+        "entry"
+      ],
+      "to": "terms",
+      "requires": true,
+      "effects": [
+        {
+          "op": "move",
+          "entities": [
+            "party"
+          ],
+          "path": [
+            "transit",
+            "terms"
+          ],
+          "assistant": "party",
+          "carrier": "party"
+        }
+      ],
+      "once": false,
+      "journey": {
+        "to": "terms",
+        "companions": []
+      },
+      "depart": []
+    },
+    "entry_stay": {
+      "from": [
+        "entry"
+      ],
+      "ending": "stay",
+      "requires": true,
+      "effects": [
+        {
+          "op": "set",
+          "key": "resolution",
+          "value": "stay"
+        }
+      ],
+      "once": false
+    },
+    "terms_evacuate_site_perform": {
+      "from": [
+        "terms_evacuate_site"
+      ],
+      "ending": "all",
+      "requires": true,
+      "effects": [
+        {
+          "op": "set",
+          "key": "resolution",
+          "value": "all"
+        }
+      ],
+      "once": false
+    },
+    "terms_evacuate_site_back": {
+      "from": [
+        "terms_evacuate_site"
+      ],
+      "to": "terms",
+      "requires": true,
+      "effects": [
+        {
+          "op": "move",
+          "entities": [
+            "party"
+          ],
+          "path": [
+            "transit",
+            "terms"
+          ],
+          "assistant": "party",
+          "carrier": "party"
+        }
+      ],
+      "once": false,
+      "journey": {
+        "to": "terms",
+        "companions": []
+      },
+      "depart": []
+    },
+    "terms_evacuate": {
+      "from": [
+        "terms"
+      ],
+      "to": "terms_evacuate_site",
+      "requires": true,
+      "effects": [
+        {
+          "op": "move",
+          "entities": [
+            "party"
+          ],
+          "path": [
+            "transit",
+            "boat"
+          ],
+          "assistant": "party",
+          "carrier": "party"
+        }
+      ],
+      "once": false,
+      "journey": {
+        "to": "boat",
+        "companions": []
+      },
+      "depart": []
+    },
+    "terms_stay": {
+      "from": [
+        "terms"
+      ],
+      "ending": "stay",
+      "requires": true,
+      "effects": [
+        {
+          "op": "set",
+          "key": "resolution",
+          "value": "stay"
+        }
+      ],
+      "once": false
+    }
+  },
+  "endings": {
+    "only": {
+      "op": "eq",
+      "left": {
+        "ref": "stories.q156.values.resolution"
+      },
+      "right": "only"
+    },
+    "all": {
+      "op": "eq",
+      "left": {
+        "ref": "stories.q156.values.resolution"
+      },
+      "right": "all"
+    },
+    "stay": {
+      "op": "eq",
+      "left": {
+        "ref": "stories.q156.values.resolution"
+      },
+      "right": "stay"
+    }
+  },
+  "worldPlaces": {
+    "entry": {
+      "kind": "town",
+      "location": "e2_q156_entry"
+    },
+    "terms": {
+      "kind": "town",
+      "location": "e2_q156_terms"
+    },
+    "boat": {
+      "kind": "town",
+      "location": "e2_q156_boat"
+    }
+  },
+  "revision": 1
+}

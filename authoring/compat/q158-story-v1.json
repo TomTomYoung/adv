@@ -1,0 +1,438 @@
+{
+  "version": 1,
+  "modelVersion": "1.1",
+  "places": {
+    "entry": "商会の面会室",
+    "handoff": "交代者の詰所",
+    "exit": "商館の外門",
+    "transit": "移動中（現在地はワールド状態）"
+  },
+  "connections": [
+    [
+      "transit",
+      "entry"
+    ],
+    [
+      "transit",
+      "handoff"
+    ],
+    [
+      "transit",
+      "exit"
+    ]
+  ],
+  "registry": {
+    "partyAt": {
+      "type": "enum",
+      "initial": "entry",
+      "values": [
+        "entry",
+        "handoff",
+        "exit",
+        "transit"
+      ],
+      "meaning": "party の所在または保持者"
+    },
+    "entryResidentAt": {
+      "type": "enum",
+      "initial": "entry",
+      "values": [
+        "entry",
+        "handoff",
+        "exit",
+        "transit"
+      ],
+      "meaning": "entryResident の所在または保持者"
+    },
+    "handoffResidentAt": {
+      "type": "enum",
+      "initial": "handoff",
+      "values": [
+        "entry",
+        "handoff",
+        "exit",
+        "transit"
+      ],
+      "meaning": "handoffResident の所在または保持者"
+    },
+    "exitResidentAt": {
+      "type": "enum",
+      "initial": "exit",
+      "values": [
+        "entry",
+        "handoff",
+        "exit",
+        "transit"
+      ],
+      "meaning": "exitResident の所在または保持者"
+    },
+    "resolution": {
+      "type": "enum",
+      "initial": "open",
+      "values": [
+        "open",
+        "now",
+        "handoff",
+        "remain"
+      ],
+      "meaning": "現場で確定した結末"
+    }
+  },
+  "entities": {
+    "party": {
+      "holder": "partyAt",
+      "kind": "group"
+    },
+    "entryResident": {
+      "holder": "entryResidentAt",
+      "kind": "person",
+      "character": "e2_q158_entryResident"
+    },
+    "handoffResident": {
+      "holder": "handoffResidentAt",
+      "kind": "person",
+      "character": "e2_q158_handoffResident"
+    },
+    "exitResident": {
+      "holder": "exitResidentAt",
+      "kind": "person",
+      "character": "e2_q158_exitResident"
+    }
+  },
+  "propositions": {},
+  "initialKnowledge": {},
+  "invariants": [],
+  "scenes": {
+    "entry_now_site": {
+      "title": "商館の外門",
+      "place": "exit",
+      "cast": [
+        {
+          "entity": "exitResident",
+          "when": {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q158.values.exitResidentAt"
+            },
+            "right": "exit"
+          },
+          "display": {
+            "x": 50,
+            "y": 10,
+            "scale": 1,
+            "cardScale": 1,
+            "layer": 0
+          }
+        }
+      ],
+      "requires": true
+    },
+    "entry": {
+      "title": "商会の面会室",
+      "place": "entry",
+      "cast": [
+        {
+          "entity": "entryResident",
+          "when": {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q158.values.entryResidentAt"
+            },
+            "right": "entry"
+          },
+          "display": {
+            "x": 50,
+            "y": 10,
+            "scale": 1,
+            "cardScale": 1,
+            "layer": 0
+          }
+        }
+      ],
+      "requires": true
+    },
+    "handoff_leave_site": {
+      "title": "商館の外門",
+      "place": "exit",
+      "cast": [
+        {
+          "entity": "exitResident",
+          "when": {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q158.values.exitResidentAt"
+            },
+            "right": "exit"
+          },
+          "display": {
+            "x": 50,
+            "y": 10,
+            "scale": 1,
+            "cardScale": 1,
+            "layer": 0
+          }
+        }
+      ],
+      "requires": true
+    },
+    "handoff": {
+      "title": "交代者の詰所",
+      "place": "handoff",
+      "cast": [
+        {
+          "entity": "handoffResident",
+          "when": {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q158.values.handoffResidentAt"
+            },
+            "right": "handoff"
+          },
+          "display": {
+            "x": 50,
+            "y": 10,
+            "scale": 1,
+            "cardScale": 1,
+            "layer": 0
+          }
+        }
+      ],
+      "requires": true
+    }
+  },
+  "actions": {
+    "entry_now_site_perform": {
+      "from": [
+        "entry_now_site"
+      ],
+      "ending": "now",
+      "requires": true,
+      "effects": [
+        {
+          "op": "set",
+          "key": "resolution",
+          "value": "now"
+        }
+      ],
+      "once": false
+    },
+    "entry_now_site_back": {
+      "from": [
+        "entry_now_site"
+      ],
+      "to": "entry",
+      "requires": true,
+      "effects": [
+        {
+          "op": "move",
+          "entities": [
+            "party"
+          ],
+          "path": [
+            "transit",
+            "entry"
+          ],
+          "assistant": "party",
+          "carrier": "party"
+        }
+      ],
+      "once": false,
+      "journey": {
+        "to": "entry",
+        "companions": []
+      },
+      "depart": []
+    },
+    "entry_now": {
+      "from": [
+        "entry"
+      ],
+      "to": "entry_now_site",
+      "requires": true,
+      "effects": [
+        {
+          "op": "move",
+          "entities": [
+            "party"
+          ],
+          "path": [
+            "transit",
+            "exit"
+          ],
+          "assistant": "party",
+          "carrier": "party"
+        }
+      ],
+      "once": false,
+      "journey": {
+        "to": "exit",
+        "companions": []
+      },
+      "depart": []
+    },
+    "entry_handoff": {
+      "from": [
+        "entry"
+      ],
+      "to": "handoff",
+      "requires": true,
+      "effects": [
+        {
+          "op": "move",
+          "entities": [
+            "party"
+          ],
+          "path": [
+            "transit",
+            "handoff"
+          ],
+          "assistant": "party",
+          "carrier": "party"
+        }
+      ],
+      "once": false,
+      "journey": {
+        "to": "handoff",
+        "companions": []
+      },
+      "depart": []
+    },
+    "entry_remain": {
+      "from": [
+        "entry"
+      ],
+      "ending": "remain",
+      "requires": true,
+      "effects": [
+        {
+          "op": "set",
+          "key": "resolution",
+          "value": "remain"
+        }
+      ],
+      "once": false
+    },
+    "handoff_leave_site_perform": {
+      "from": [
+        "handoff_leave_site"
+      ],
+      "ending": "handoff",
+      "requires": true,
+      "effects": [
+        {
+          "op": "set",
+          "key": "resolution",
+          "value": "handoff"
+        }
+      ],
+      "once": false
+    },
+    "handoff_leave_site_back": {
+      "from": [
+        "handoff_leave_site"
+      ],
+      "to": "handoff",
+      "requires": true,
+      "effects": [
+        {
+          "op": "move",
+          "entities": [
+            "party"
+          ],
+          "path": [
+            "transit",
+            "handoff"
+          ],
+          "assistant": "party",
+          "carrier": "party"
+        }
+      ],
+      "once": false,
+      "journey": {
+        "to": "handoff",
+        "companions": []
+      },
+      "depart": []
+    },
+    "handoff_leave": {
+      "from": [
+        "handoff"
+      ],
+      "to": "handoff_leave_site",
+      "requires": true,
+      "effects": [
+        {
+          "op": "move",
+          "entities": [
+            "party"
+          ],
+          "path": [
+            "transit",
+            "exit"
+          ],
+          "assistant": "party",
+          "carrier": "party"
+        }
+      ],
+      "once": false,
+      "journey": {
+        "to": "exit",
+        "companions": []
+      },
+      "depart": []
+    },
+    "handoff_remain": {
+      "from": [
+        "handoff"
+      ],
+      "ending": "remain",
+      "requires": true,
+      "effects": [
+        {
+          "op": "set",
+          "key": "resolution",
+          "value": "remain"
+        }
+      ],
+      "once": false
+    }
+  },
+  "endings": {
+    "now": {
+      "op": "eq",
+      "left": {
+        "ref": "stories.q158.values.resolution"
+      },
+      "right": "now"
+    },
+    "handoff": {
+      "op": "eq",
+      "left": {
+        "ref": "stories.q158.values.resolution"
+      },
+      "right": "handoff"
+    },
+    "remain": {
+      "op": "eq",
+      "left": {
+        "ref": "stories.q158.values.resolution"
+      },
+      "right": "remain"
+    }
+  },
+  "worldPlaces": {
+    "entry": {
+      "kind": "town",
+      "location": "e2_q158_entry"
+    },
+    "handoff": {
+      "kind": "town",
+      "location": "e2_q158_handoff"
+    },
+    "exit": {
+      "kind": "town",
+      "location": "e2_q158_exit"
+    }
+  },
+  "revision": 1
+}

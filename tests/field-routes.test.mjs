@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import {createQuestTrial} from '../src/application/quest-playtest.js';
 import {objectVisible} from '../src/core/quest-events.js';
 import {nextQuestPlace} from '../src/core/quest-navigation.js';
 import {arrive,checkpoint,choose,depart,go,resume} from './world-route-helpers.mjs';
@@ -240,3 +241,55 @@ for(const [first,other] of [['lighthouse','river'],['river','lighthouse']]){
     });
   }
 }
+
+for(const [approach,boarding,civiliansGo,outcome] of [
+  [null,'only',false,'only'],['terms','evacuate',true,'all']
+])test('q156 '+outcome+' boards only those who walked to the pier, including after a return',()=>{
+  const q='q156',g=ready(q),v=()=>g.state.stories[q].values;
+  assert.equal(v().termsResidentAt,'entry');assert.equal(v().civiliansAt,'terms');
+  if(approach)choose(g,q,approach);
+  depart(g,boarding);const saved=checkpoint(g);
+  assert.equal(v().termsResidentAt,'transit');assert.equal(v().civiliansAt,civiliansGo?'transit':'terms');
+  g.defeat();drain(g);checkpoint(g);arrive(g,q);
+  assert.equal(v().termsResidentAt,'boat');assert.equal(v().civiliansAt,civiliansGo?'boat':'terms');
+  assert.equal(v().resolution,'open');
+  choose(g,q,'back');assert.equal(v().termsResidentAt,approach??'entry');assert.equal(v().civiliansAt,'terms');
+  g.load(saved);arrive(g,q);choose(g,q,'perform');checkpoint(g);
+  assert.equal(g.state.quests[q].outcome,outcome);assert.equal(v().termsResidentAt,'boat');
+  assert.equal(v().civiliansAt,civiliansGo?'boat':'terms');
+});
+
+for(const place of ['entry','handoff'])test('q158 Toru waits at '+place+' while the party takes his answer to his brother',()=>{
+  const q='q158',g=ready(q),v=()=>g.state.stories[q].values;
+  if(place==='handoff')choose(g,q,'handoff');
+  const exits=data.quests[q].model.graph.find(scene=>scene.id===place).options.filter(o=>o.to.endsWith('_site'));
+  assert.equal(new Set(exits.map(o=>o.text)).size,exits.length);
+  const gold=g.state.gold;
+  depart(g,'remain');checkpoint(g);assert.equal(v().entryResidentAt,place);assert.equal(v().exitResidentAt,'exit');
+  arrive(g,q);assert.equal(v().resolution,'open');assert.equal(g.state.gold,gold);
+  choose(g,q,'back');assert.equal(v().entryResidentAt,place);
+  const decision=checkpoint(g);
+  choose(g,q,'remain');choose(g,q,'perform');assert.equal(g.state.quests[q].outcome,'remain');
+  assert.equal(v().entryResidentAt,place);assert.equal(g.state.gold,gold+data.quests[q].outcomes.remain.gold);
+  g.load(decision);depart(g,place==='handoff'?'leave':'now');checkpoint(g);
+  assert.equal(v().entryResidentAt,'transit');assert.equal(v().exitResidentAt,'exit');
+  arrive(g,q);assert.equal(v().entryResidentAt,'exit');assert.equal(v().resolution,'open');
+  choose(g,q,'perform');checkpoint(g);assert.equal(g.state.quests[q].outcome,place==='handoff'?'handoff':'now');
+});
+
+
+for(const [q,travel,action,member] of [
+  ['q156','terms','evacuate','termsResidentAt'],['q158','handoff','leave','entryResidentAt']
+])test(q+' recovers the escort from the pre-update journey and scene, even away from the site',()=>{
+  const quest=data.quests[q],oldQuest={...quest,story:quest.model.storyUpgrades[0].previous};
+  const oldData={...data,quests:{...data.quests,[q]:oldQuest}};
+  const old=createQuestTrial(oldData,catalog,{quest:q,party:'balanced',level:catalog.quests.e2[q].level.standard,start:'site',seed:1907,battleMode:'classic'}).engine;
+  drain(old);choose(old,q,travel);depart(old,action);
+  const pending=checkpoint(old),restored=ready(q);restored.load(pending);
+  assert.equal(restored.state.stories[q].values[member],'transit');checkpoint(restored);
+  arrive(restored,q);choose(restored,q,'perform');assert.equal(restored.state.quests[q].outcome,q==='q156'?'all':'handoff');
+  arrive(old,q);choose(old,q,'back');
+  old.defeat();drain(old);checkpoint(old);restored.load(old.save());checkpoint(restored);
+  assert.equal(restored.state.stories[q].values[member],travel);
+  assert.equal(restored.state.stories[q].values.partyAt,'transit');
+});
