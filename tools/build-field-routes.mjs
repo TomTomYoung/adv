@@ -83,7 +83,7 @@ function adapt(original,plan){
       const offsite=place!==from,stem=from+'_'+o.id,workScene=offsite?stem+'_site':from;
       const effects=flags(n,o),condition=fieldsFor(n,o),end=o.to.startsWith('@');
       if(end)effects.push(terminal(o.to));
-      const options={once:false,when:condition,...(o.cost&&{cost:o.cost}),...(o.combat&&{combat:o.combat})};
+      const options={once:false,when:condition,...(o.cost&&{cost:o.cost}),...(o.combat&&{combat:o.combat,resumeOnEscape:!o.escape})};
       const destination=end?null:o.to;
       const changesPlace=destination!==null&&place!==destination;
       const needsReceipt=changesPlace&&(o.cost||o.combat||o.textAfter||(offsite&&effects.length));

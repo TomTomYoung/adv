@@ -397,6 +397,34 @@
           }
         },
         {
+          "id": "crossing_stop_site",
+          "script": "q125.field.crossing_stop_site",
+          "assertion": {
+            "title": "畑の見張り台",
+            "place": "field",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q125.values.guide0At"
+                  },
+                  "right": "field"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
           "id": "crossing",
           "script": "q125.field.crossing",
           "assertion": {
@@ -691,6 +719,34 @@
                 "scale": 1,
                 "cardScale": 1,
                 "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "crossing_stop_site",
+        "script": "q125.field.crossing_stop_site",
+        "assertion": {
+          "title": "畑の見張り台",
+          "place": "field",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q125.values.guide0At"
+                },
+                "right": "field"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
               }
             }
           ],
@@ -998,6 +1054,25 @@
         ]
       },
       {
+        "id": "crossing_stop_site",
+        "text": "今夜守る範囲が見渡せる。",
+        "options": [
+          {
+            "id": "perform",
+            "text": "誘導を中止し、今夜の柵番に戻る",
+            "to": "@guard",
+            "action": "crossing_stop_site_perform",
+            "when": true
+          },
+          {
+            "id": "back",
+            "text": "群れの抜け道へ戻る",
+            "to": "crossing",
+            "action": "crossing_stop_site_back"
+          }
+        ]
+      },
+      {
         "id": "crossing",
         "text": "作物のそばに番を残し、迂回路を開いた。ユノが笛を吹き、オサは弓を下げて待っている。",
         "options": [
@@ -1010,8 +1085,8 @@
           },
           {
             "id": "stop",
-            "text": "誘導を中止し、今夜の柵番に戻る",
-            "to": "@guard",
+            "text": "畑の見張り台へ",
+            "to": "crossing_stop_site",
             "action": "crossing_stop",
             "when": true
           }
@@ -1916,6 +1991,10 @@
                     {
                       "op": "narrate",
                       "text": "退路へ戻った。戦闘後に予定していた作業は、まだ成立していない。"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q125.field.entry_lead_site"
                     }
                   ],
                   "on_lose": []
@@ -2184,6 +2263,10 @@
                     {
                       "op": "narrate",
                       "text": "退路へ戻った。戦闘後に予定していた作業は、まだ成立していない。"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q125.field.after"
                     }
                   ],
                   "on_lose": []
@@ -2254,6 +2337,10 @@
                     {
                       "op": "narrate",
                       "text": "退路へ戻った。戦闘後に予定していた作業は、まだ成立していない。"
+                    },
+                    {
+                      "op": "jump",
+                      "script": "q125.field.village_hunt_site"
                     }
                   ],
                   "on_lose": []
@@ -2406,6 +2493,62 @@
         }
       ]
     },
+    "q125.field.crossing_stop_site": {
+      "storyQuest": "q125",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q125",
+          "scene": "crossing_stop_site"
+        },
+        {
+          "op": "narrate",
+          "text": "今夜守る範囲が見渡せる。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "perform",
+              "text": "誘導を中止し、今夜の柵番に戻る",
+              "storyAction": {
+                "quest": "q125",
+                "action": "crossing_stop_site_perform"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q125",
+                  "action": "crossing_stop_site_perform"
+                },
+                {
+                  "op": "jump",
+                  "script": "q125.field.end.guard"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "群れの抜け道へ戻る",
+              "storyAction": {
+                "quest": "q125",
+                "action": "crossing_stop_site_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q125",
+                  "action": "crossing_stop_site_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "q125.field.crossing": {
       "storyQuest": "q125",
       "commands": [
@@ -2444,7 +2587,7 @@
             },
             {
               "id": "stop",
-              "text": "誘導を中止し、今夜の柵番に戻る",
+              "text": "畑の見張り台へ",
               "storyAction": {
                 "quest": "q125",
                 "action": "crossing_stop"
@@ -2453,13 +2596,9 @@
               "requirement": "",
               "commands": [
                 {
-                  "op": "story.action",
+                  "op": "story.journey",
                   "quest": "q125",
                   "action": "crossing_stop"
-                },
-                {
-                  "op": "jump",
-                  "script": "q125.field.end.guard"
                 }
               ]
             }
@@ -2636,6 +2775,15 @@
                         {
                           "op": "jump",
                           "script": "q125.field.village"
+                        }
+                      ]
+                    },
+                    {
+                      "equals": "crossing_stop_site",
+                      "commands": [
+                        {
+                          "op": "jump",
+                          "script": "q125.field.crossing_stop_site"
                         }
                       ]
                     },
@@ -3007,6 +3155,30 @@
               "scale": 1,
               "cardScale": 1,
               "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      },
+      "crossing_stop_site": {
+        "title": "畑の見張り台",
+        "place": "field",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q125.values.guide0At"
+              },
+              "right": "field"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
             }
           }
         ],
@@ -3512,6 +3684,51 @@
         },
         "depart": []
       },
+      "crossing_stop_site_perform": {
+        "from": [
+          "crossing_stop_site"
+        ],
+        "ending": "guard",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "guard"
+          }
+        ],
+        "once": false
+      },
+      "crossing_stop_site_back": {
+        "from": [
+          "crossing_stop_site"
+        ],
+        "to": "crossing",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "crossing"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "crossing",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
       "crossing_guide": {
         "from": [
           "crossing"
@@ -3531,16 +3748,31 @@
         "from": [
           "crossing"
         ],
-        "ending": "guard",
+        "to": "crossing_stop_site",
         "requires": true,
         "effects": [
           {
-            "op": "set",
-            "key": "resolution",
-            "value": "guard"
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "field"
+            ],
+            "assistant": "party",
+            "carrier": "party"
           }
         ],
-        "once": false
+        "once": false,
+        "journey": {
+          "to": "field",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
       }
     },
     "endings": {

@@ -24,7 +24,7 @@ for(const q of fieldIds){
     const now=ready(q),old=migrated(ready(q,{old:true}));
     for(const [g,path] of [[now,route.path],[old,route.old]]){
       // Match escape and loot rolls when comparing the dungeon and town rematches.
-      if(route.escapeFirst)g.random=()=>0.25;
+      if(route.escapeFirst||route.escapeAt)g.random=()=>0.25;
       for(const id of path){choose(g,q,id,engine=>settleBattle(engine,q,route));checkpoint(g);}
       assert.equal(g.state.quests[q].outcome,route.outcome);assert.throws(()=>g.complete(q,route.outcome));
     }
@@ -95,6 +95,37 @@ test('q120 can reconsider before paying at all three stops and charges only the 
     arrive(g,q);checkpoint(g);assert.equal(g.state.gold,initialGold-20*(leg+1));
   }
   choose(g,q,'enter');assert.equal(g.state.quests[q].outcome,'enter');
+});
+for(const [q,path,button,site] of [
+  ['q125','lead','perform','after'],['q125','lead perform','hunt','after'],
+  ['q125','slope hunt','perform','after'],['q126','hunt','perform','hunt']
+])test(q+' '+path+' retreat restores the site choices; defeat waits for a physical return',()=>{
+  const g=ready(q);play(g,q,path);
+  const story=structuredClone(g.state.stories[q]),wins=g.state.records.wins;
+  depart(g,button);const save=checkpoint(g);
+  g.random=()=>0;assert.ok(g.dispatch({type:'battle',action:'escape'}));drain(g);checkpoint(g);
+  assert.equal(g.state.waiting?.type,'choice');
+  assert.deepEqual(g.state.stories[q],story);assert.equal(g.state.records.wins,wins);
+  depart(g,button);assert.ok(g.state.battle);
+  g.load(save);delete g.random;g.finishBattle('lose');drain(g);checkpoint(g);
+  assert.equal(g.state.waiting,null);assert.equal(g.dispatch({type:'story.resume',quest:q}),false);
+  go(g,q,site);if(!g.state.waiting)resume(g,q);
+  assert.deepEqual(g.state.stories[q],story);depart(g,button);assert.ok(g.state.battle);
+});
+
+test('q125 returning to fence duty keeps the quest active until the party reaches the watchtower and commits',()=>{
+  const q='q125',g=ready(q);play(g,q,'slope passage');
+  depart(g,'stop');checkpoint(g);
+  assert.equal(g.state.journey?.action,'crossing_stop');
+  assert.equal(g.state.stories[q].values.guide0At,'transit');
+  g.defeat();drain(g);checkpoint(g);
+  assert.equal(g.state.quests[q].stage,'active');assert.equal(g.state.stories[q].values.resolution,'open');
+  assert.equal(g.dispatch({type:'story.resume',quest:q}),false);
+  const rescuedGold=g.state.gold;arrive(g,q);checkpoint(g);assert.equal(g.state.stories[q].values.guide0At,'field');
+  choose(g,q,'back');assert.equal(g.state.stories[q].values.guide0At,'crossing');
+  assert.equal(g.state.quests[q].stage,'active');assert.equal(g.state.gold,rescuedGold);
+  play(g,q,'stop perform');checkpoint(g);
+  assert.equal(g.state.quests[q].outcome,'guard');assert.equal(g.state.stories[q].values.partyAt,'field');
 });
 for(const [q,steps,id,escape,loss] of [
   ['q122','nest','battle','escape','nest'],['q129','plan deputy','perform','@retreat','@retreat'],
