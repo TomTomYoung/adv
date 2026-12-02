@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
-import {data, drain, inspect, pathTo, walk, fight} from './helpers.mjs';
+import {classicTestData as data, drain, inspect, pathTo, walk, fight} from './helpers.mjs';
 import {GameEngine} from '../src/core/engine.js';
 import {formationExperience, xpThreshold} from '../src/core/progression.js';
 import {activeActor, endBattle, applySkill} from '../src/core/battle.js';

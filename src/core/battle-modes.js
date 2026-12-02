@@ -20,3 +20,10 @@ export function playerBattleMode(data,preference){
   const mode=preference&&preference!=='auto'?preference:data.game.battle?.defaultMode??'classic';
   return playableBattleMode(data,mode);
 }
+
+export function floorBattlePool(data, state, map) {
+  if (playerBattleMode(data, state.battleModePreference) === 'frontline' && map.frontlineEncounterPool) {
+    return map.frontlineEncounterPool;
+  }
+  return map.encounterPool;
+}

@@ -88,7 +88,7 @@ for(const interruption of ['escape','defeat'])test('q092 stops the guard only on
   choose(g,q,'breach');assert.equal(v(g).aboard,false);assert.equal(v(g).opening,'breach');
 });
 test('q092 a real defeat on the exit road preserves the occupied shelter and completes after rescue',()=>{
-  const trial=createQuestTrial(data,catalog,{quest:q,start:'site',party:'balanced',level:10,seed:1907}),g=trial.engine;
+  const trial=createQuestTrial(data,catalog,{quest:q,start:'site',party:'balanced',level:10,seed:1907,battleMode:'classic'}),g=trial.engine;
   drain(g);choose(g,q,'lead');depart(g,'walk');
   assert.equal(v(g).aboard,true);arrive(g,q,{recover:true});checkpoint(g);
   assert.equal(trial.rescues,1);assert.equal(g.state.records.losses,1);

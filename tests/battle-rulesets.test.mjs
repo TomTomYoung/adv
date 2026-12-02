@@ -10,8 +10,7 @@ import {createTesterEngine,testerPreset} from '../src/application/battle-tester-
 test('the adventure uses the saved player choice even for a scripted encounter with a different mode',()=>{
  assert.deepEqual(battleModes(data),['classic','frontline']);
  const g=newGame(123,structuredClone(data)),id='wild_pair_1';
- assert.equal(g.state.battleModePreference,'classic');
- assert.ok(g.dispatch({type:'battle.mode.set',mode:'frontline'}));
+ assert.equal(g.state.battleModePreference,'frontline');
  g.data.encounters[id].battleMode='classic';
  g.data.scripts.rule_trial={commands:[{op:'battle.start',encounter:id,battleMode:'classic',on_win:[],on_lose:[],on_escape:[]}]};
  g.run('rule_trial');assert.equal(g.state.battle.mode,'frontline');

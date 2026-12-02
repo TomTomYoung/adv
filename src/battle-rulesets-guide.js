@@ -1,3 +1,4 @@
+import {portraitRanks} from './view/encounter-portraits.js';
 import {loadContent} from './core/loader.js';
 import {battleRuleEntries} from './application/battle-rulesets.js';
 const $=id=>document.getElementById(id);
@@ -38,6 +39,7 @@ function tableFor(entry){
 function entryView(entry,open){
   const node=element('details');node.className='entry';
   const summary=element('summary');summary.append(element('strong',entry.name),element('span',entry.detail));node.append(summary);
+  if(entry.portraits)summary.append(portraitRanks(entry.portraits,false));
   const show=()=>{if(node.open&&!node.querySelector('table'))node.append(tableFor(entry));};
   node.addEventListener('toggle',show);node.open=open;show();return node;
 }

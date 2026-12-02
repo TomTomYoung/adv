@@ -17,7 +17,7 @@ test('JSON effects and SE share timing; only persistent screen layers survive a 
 });
 
 test('presentation does not consume random numbers or change battle and quest state',()=>{
- const enabled=newGame(312),silentData=structuredClone(data);silentData.presentation.cues={};const silent=new GameEngine(silentData,312);drain(silent);
+ const enabled=newGame(312),silentData=structuredClone(enabled.data);silentData.presentation.cues={};const silent=new GameEngine(silentData,312);drain(silent);
  for(const g of [enabled,silent]){g.dispatch({type:'accept',id:'q001'});g.dispatch({type:'travel',region:1});g.startBattle('wild_pair_1',{win:[],lose:[],escape:[]});}
  let actions=0;while(enabled.state.battle){const id=activeActor(enabled),target=enabled.state.battle.enemies.find(e=>e.hp>0).instance;const intent={type:'battle',action:'skill',skill:'attack',target};assert.ok(enabled.dispatch(intent));assert.ok(silent.dispatch(intent));assert.equal(enabled.save(),silent.save());assert.ok(++actions<100);}
 });
