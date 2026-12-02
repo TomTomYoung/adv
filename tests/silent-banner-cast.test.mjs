@@ -10,7 +10,7 @@ const q=data.quests.q141;
 const sceneCast=id=>q.story.scenes[id].cast.map(c=>c.entity);
 const options={prefix:'library',eventPrefix:'library',settlement:'salome',settlementName:'サロメ',board:'salome_board',boardName:'サロメの共同依頼所',source:'authoring/editions/e2/salome/library-second.mjs',stage:'library-second-ten',scope:'書庫後半10件の現場・出張・同行・受渡し。受注済みの改訂2は旧経路を保持。',preserveAcceptedRoute:true,battle:'boss_5'};
 
-test('q141 changes only two cast roles, real arrival of the ensemble, and story revision',()=>{
+test('q141 keeps its original migration and the ensemble travels independently on both silent routes',()=>{
  const first=JSON.parse(fs.readFileSync(new URL('../data/quests/q141.json',import.meta.url),'utf8'));
  const previous=compileRelocatedQuest(first,librarySecondSource(first,{cast:false}),options);
  assert.equal(q.model.edition.revision,2);
@@ -23,10 +23,10 @@ test('q141 changes only two cast roles, real arrival of the ensemble, and story 
   entry:['band'],sana:['sana'],score_use:[],performed_use:['band'],score_new:[],performed_new:['band'],performed_silent:['band']
  });
  assert.equal(Object.keys(q.story.scenes).length,7);
- assert.equal(Object.keys(q.story.actions).length,10);
- assert.equal(Object.values(q.story.actions).filter(a=>a.journey).length,7);
+ assert.equal(Object.keys(q.story.actions).length,11);
+ assert.equal(Object.values(q.story.actions).filter(a=>a.journey).length,8);
  for(const a of Object.values(q.story.actions))if(a.journey)assert.deepEqual(a.journey.companions,[]);
- for(const id of ['entry_silent','score_use_carry','score_new_carry']){
+ for(const id of ['entry_silent','sana_silent','score_use_carry','score_new_carry']){
   const moves=q.story.actions[id].effects.filter(e=>e.entities?.includes('band'));
   assert.equal(moves.length,1,id);
   assert.deepEqual(moves[0].path,['entry','transit','stage']);
@@ -37,11 +37,12 @@ test('q141 changes only two cast roles, real arrival of the ensemble, and story 
  for(const id of ['q141_sana','q141_band'])for(const prop of ['portrait','sprite'])assert.equal(data.characters[id][prop],undefined);
 });
 
-test('q141 four paths keep independent consents, delivery timing, casts, and one-time rewards',()=>{
+test('q141 five paths keep independent consents, delivery timing, casts, and one-time rewards',()=>{
  const routes=[
   {path:['ask','use','carry','finish'],outcome:'use',permission:true},
   {path:['ask','new','carry','finish'],outcome:'new',permission:false},
   {path:['new','carry','finish'],outcome:'new',permission:false},
+  {path:['ask','silent','finish'],outcome:'silent',permission:false},
   {path:['silent','finish'],outcome:'silent',permission:false}
  ];
  for(const r of routes){
@@ -72,7 +73,7 @@ test('q141 four paths keep independent consents, delivery timing, casts, and one
   assert.equal(s.values.nameAllowed,r.permission);
   assert.equal(s.values.finished,true);
   assert.equal(s.values.bannerAt,'stage');
-  if(r.outcome!=='silent')assert.equal(s.values.scoreSheetAt,'stage');
+  assert.equal(s.values.scoreSheetAt,r.outcome==='silent'?'score':'stage');
   assert.equal(g.state.gold,gold+q.outcomes[r.outcome].gold);
   const raw=g.save();assert.throws(()=>g.complete('q141',r.outcome));assert.equal(g.save(),raw);
  }

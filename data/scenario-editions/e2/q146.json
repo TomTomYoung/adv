@@ -273,6 +273,12 @@
             "text": "誓約を解かず服を保管する",
             "to": "stored",
             "action": "friends_keep"
+          },
+          {
+            "id": "coat",
+            "text": "本人の同意で外套に仕立てる",
+            "to": "tailored",
+            "action": "friends_coat"
           }
         ]
       },
@@ -305,11 +311,11 @@
       {
         "id": "tailored",
         "place": "dyer",
-        "text": "本人の同意を確かめて生地を裁ち、外套に仕立てて返した。裏地の旧色を残し、軍服の形へは戻さない。",
+        "text": "退役兵と仕立て台の前に立った。本人が裏地を指し、この色を残した外套にしてほしいと頼む。",
         "options": [
           {
             "id": "finish",
-            "text": "相手と結果を確かめ、依頼を終える",
+            "text": "生地を裁ち、仕立てた外套を本人へ返す",
             "to": "@coat",
             "action": "tailored_finish"
           }
@@ -719,6 +725,22 @@
                   "action": "friends_keep"
                 }
               ]
+            },
+            {
+              "id": "coat",
+              "text": "本人の同意で外套に仕立てる",
+              "storyAction": {
+                "quest": "q146",
+                "action": "friends_coat"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q146",
+                  "action": "friends_coat"
+                }
+              ]
             }
           ]
         }
@@ -808,14 +830,14 @@
         },
         {
           "op": "narrate",
-          "text": "本人の同意を確かめて生地を裁ち、外套に仕立てて返した。裏地の旧色を残し、軍服の形へは戻さない。"
+          "text": "退役兵と仕立て台の前に立った。本人が裏地を指し、この色を残した外套にしてほしいと頼む。"
         },
         {
           "op": "choice",
           "options": [
             {
               "id": "finish",
-              "text": "相手と結果を確かめ、依頼を終える",
+              "text": "生地を裁ち、仕立てた外套を本人へ返す",
               "storyAction": {
                 "quest": "q146",
                 "action": "tailored_finish"
@@ -1493,6 +1515,42 @@
           ]
         },
         "depart": []
+      },
+      "friends_coat": {
+        "from": [
+          "friends"
+        ],
+        "to": "tailored",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "veteran"
+            ],
+            "path": [
+              "transit",
+              "dyer"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "dyer",
+          "companions": [
+            "veteran"
+          ]
+        },
+        "depart": [
+          {
+            "op": "set",
+            "key": "cutAgreed",
+            "value": true
+          }
+        ]
       },
       "dyed_meet": {
         "from": [

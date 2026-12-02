@@ -25,7 +25,9 @@ export function librarySecondSource(q,{cast=true}={}){
   x.entities.band.character='q141_band';
   // The ensemble performs at the consultation site and then arrives at the
   // festival independently. The party never gains an ensemble companion.
-  for(const [from,key] of [['entry','silent'],['score_use','carry'],['score_new','carry']])
+  node('sana').options.push(opt('silent','旗を鳴らさず演奏する','performed_silent'));
+  node('performed_silent').text='会場で楽団が旗を待っている。旗を渡したら、今年は鳴らさずに演奏する。';
+  for(const [from,key] of [['entry','silent'],['sana','silent'],['score_use','carry'],['score_new','carry']])
    (choice(from,key).effects??=[]).push({...move('band','entry','transit','stage'),when:eq(v('bandAt'),'entry')});
   for(const id of ['entry','performed_use','performed_new','performed_silent'])
    node(id).cast=[{entity:'band',display:{x:50}}];
@@ -121,7 +123,10 @@ export function librarySecondSource(q,{cast=true}={}){
   entity('veteran','entry','person');entity('uniform','veteran');entity('colleagues','friends','group');node('friends').place='friends';choice('entry','friends').companions=['veteran'];
   route('friends','release','dyed',{companions:['veteran'],depart:[set('bothAgreed')]});
   add('dyed','dyer','本人と同僚の合意を持って染物工房へ戻った。誓約を解き、本人が選んだ色へ染め直した服を返す。',[opt('meet','新しい服を着た本人と再会の酒場へ行く','reunion',{companions:['veteran'],depart:[set('released'),set('dyed')]})]);end('reunion','friends','私服になった本人が酒場へ着き、同僚と顔を合わせた。誓約を解いても再会の約束は残る。','release',[set('reunited')]);
-  route('entry','coat','tailored',{companions:['veteran'],depart:[set('cutAgreed')]});end('tailored','dyer','本人の同意を確かめて生地を裁ち、外套に仕立てて返した。裏地の旧色を残し、軍服の形へは戻さない。','coat',[set('cut'),set('tailored')]);
+  node('friends').options.push(opt('coat','本人の同意で外套に仕立てる','tailored'));
+  for(const from of ['entry','friends'])route(from,'coat','tailored',{companions:['veteran'],depart:[set('cutAgreed')]});
+  end('tailored','dyer','退役兵と仕立て台の前に立った。本人が裏地を指し、この色を残した外套にしてほしいと頼む。','coat',[set('cut'),set('tailored')]);
+  choice('tailored','finish').text='生地を裁ち、仕立てた外套を本人へ返す';
   for(const from of ['entry','friends'])route(from,'keep','stored',{companions:['veteran']});end('stored','storage','本人と保管窓口へ着き、軍服を箱へ収めて預けた。着る日を決める権利は本人に残る。','keep',[give('uniform','veteran','storage'),set('stored')]);
  }
  if(q.number===146&&cast){
