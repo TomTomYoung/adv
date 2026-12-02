@@ -1,4 +1,4 @@
-import {beginBestiary, bestiaryTurn, bestiaryHit, collectLoans, claimedMedicine, rememberSpell, afterBestiaryAttack, onPartyHealed} from './bestiary-combat.js';
+import {beginBestiary, bestiaryTurn, bestiaryHit, ironIntercept, collectLoans, claimedMedicine, rememberSpell, afterBestiaryAttack, onPartyHealed} from './bestiary-combat.js';
 import {bestiaryHabits} from './bestiary-habits.js';
 import {afterIncomingHit,aimBeacon,finishHitEffects,forgetReturnTarget,magicPaid,passHealing,protectedDamage,swingPendulum,trapRoundEnd,trapSpellCost,turnFork} from './battle-trap-effects.js';
 import {giveMedicine,chooseHerbalistMedicine} from './medicines.js';
@@ -340,7 +340,7 @@ function applySkillEffects(engine,source,target,skill,skillId,enemySource,itemId
       if(b?.traps)afterIncomingHit(engine,source,target,lost);
       (b?.log??s.log).push(`${enemySource?source.name:engine.data.actors[source.id].name}の${skill.name}。${critical?(enemySource?'痛恨の一撃！':'会心の一撃！'):''}${targetName}に${damage}。`);
       recordDefeated(engine,false,source,Boolean(feedback?.linkedLoss));
-      if(lost>0&&b?.bestiary)bestiaryHit(engine,source,target,{element,loss:lost,contact:slimeHit.contact,blunt:slimeHit.blunt});
+      if(lost>0&&b?.bestiary)bestiaryHit(engine,source,target,{element,skillId,loss:lost,contact:slimeHit.contact,blunt:slimeHit.blunt});
       if(damage>0)skeletonAfterDamage(engine,target);
       if (damage > 0 && element === 'fire') igniteOil(engine,target);
       if(oilCoat && slimeHit.contact && !source.instance && applyStatus(engine.data,s,source,'oiled')){
@@ -495,6 +495,7 @@ function useSkill(engine,source,targets,skill,skillId,enemySource=false,itemId=n
   if(!torchPool&&targets.length===1&&!targets[0].instance)targets=[coveredTarget(engine,targets[0],skill)];
   targets=sampleSkillTargets(engine,source,skill,skillId,targets);
   if(engine.state.battle.bestiary){
+    targets=ironIntercept(engine,source,targets,skill,skillId,isProjectile(engine.data,source,skill,skillId));
     const claimant=claimedMedicine(engine,source,skill,itemId);
     if(claimant)targets=[claimant];
     rememberSpell(engine,source,skill,skillId,itemId);

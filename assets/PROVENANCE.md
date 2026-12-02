@@ -123,3 +123,5 @@ All five images were visually inspected and registered in `assets/manifest.json`
 ## 魔物の個別画像
 
 43種の戦闘画像をImageGenで個別に生成し、透過WebP（448×448）にしました。[画像ごとの生成指定](source/monsters/bestiary-art.json)に対応する魔物とモチーフを収録しています。
+
+鉄虫・ガラス虫・地雷虫・雪虫・氷虫・骨虫の6種を個別に生成しました。[生成指定](source/monsters/dungeon-insects.json)と対応する透過WebP（448×448）を収録しています。

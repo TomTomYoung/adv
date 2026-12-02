@@ -61,3 +61,18 @@ test('新規の歩行遭遇で専用編成と戦い、保存した戦闘を再�
   assert.equal(restored.state.battleModePreference, 'classic');
   assert.deepEqual(normalEncounterPool(restored.data, restored.state).pool, map.encounterPool);
 });
+
+test('廃坑の鉄虫と地雷虫、納骨堂の骨虫を両方式の歩行遭遇から引ける',()=>{
+  for(const [map,encounter,bug] of [
+    ['region_2_f3','mine_iron_foragers','iron_beetle'],
+    ['region_2_f9','mine_molt_burrow','mine_beetle'],
+    ['kagaribi_ossuary','ossuary_bone_carrier','bone_beetle']
+  ]){
+    for(const mode of ['classic','frontline']){
+      const {pool}=normalEncounterPool(data,{location:{map},battleModePreference:mode});
+      const row=pool.find(e=>e.encounter===encounter);assert.equal(row.weight,10);
+      assert.equal(pool.reduce((sum,e)=>sum+e.weight,0),100);
+      assert.ok(data.encounters[encounter].enemies.includes(bug));
+    }
+  }
+});
