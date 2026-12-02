@@ -68,6 +68,38 @@ try{
  assert.notEqual(await shipped.evaluate(()=>battlePlaytest.engine.save()),battleStart);
  await shipped.click('#restart');
  assert.equal(await shipped.evaluate(()=>battlePlaytest.engine.save()),battleStart);
+ // Keep two actual feigned skeletons visible as their rank rotates, including on touch screens.
+ const verifyPiles=async expectedDepth=>{
+  const result=await shipped.evaluate(async()=>{
+   const {spritePixels}=await import('./src/view/battle-frontline.js');
+   const {engine}=battlePlaytest,art=await spritePixels(engine.data.assets.images.monster_skeleton_feigned);
+   const stage=document.querySelector('.frontline-stage');await stage.ready;
+   return [...stage.querySelectorAll('.frontline-sprite')].map(canvas=>({
+    key:canvas.dataset.unit,depth:Number(canvas.dataset.depth),label:canvas.getAttribute('aria-label'),
+    boneSize:canvas.width===art.width&&canvas.height===art.height,
+    width:canvas.getBoundingClientRect().width,height:canvas.getBoundingClientRect().height
+   }));
+  });
+  assert.equal(result.length,3);
+  for(const id of ['enemy:enemy_0','enemy:enemy_1']){
+   const pile=result.find(s=>s.key===id);
+   assert.equal(pile.boneSize,true);assert.match(pile.label,/仮死/);assert.equal(pile.depth,expectedDepth);
+   assert.ok(pile.width>pile.height*1.5&&pile.height>5);
+  }
+ };
+ await shipped.evaluate(async()=>{
+  const {markFeignedDeaths}=await import('./src/core/feigned-death.js');
+  const {engine,render}=battlePlaytest;
+  const [sword,shield]=engine.state.battle.enemies;
+  sword.hp=0;shield.hp=0;markFeignedDeaths(engine);render();
+ });
+ await verifyPiles(0);
+ await shipped.evaluate(async()=>{
+  const {prepareFrontlineRound}=await import('./src/core/battle-frontline.js');
+  const {engine,render}=battlePlaytest;engine.state.battle.round++;
+  prepareFrontlineRound(engine);render();
+ });
+ await verifyPiles(1);
  await shipped.close();
  useFrontlineFixture=true;
  for(const width of [1280,390,320]){

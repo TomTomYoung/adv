@@ -227,7 +227,23 @@ export class GameView {
     if(m.dungeon){const direction=node('span','compass',({north:'N 北',east:'E 東',south:'S 南',west:'W 西'})[m.dungeon.location.facing]);scene.append(direction);}
     if(m.battle?.frontline)frontlineScene(scene,m);
     else if(m.battle?.grid)gridScene(this,scene,m);
-    else if(m.battle){const enemies=node('div','enemy-line');for(const e of m.battle.enemies){if(e.feign){const marker=button(e.name+'（'+e.feign+'）',()=>{this.selectedTarget=e.id;this.render(m);},'enemy-dormant');enemies.append(marker);continue;}if(!canSelectCombatant(e))continue;const b=button('',()=>{this.selectedTarget=e.id;this.render(m);},`enemy ${this.selectedTarget===e.id?'selected':''}`);b.setAttribute('aria-label',`${e.name}を狙う、HP${e.hp}/${e.maxHp}`);const image=node('img');image.src=e.sprite;if(e.pose)image.dataset.slimePose=e.pose;image.alt=e.name;image.dataset.fx=`enemy:${e.id}`;b.append(image,node('span','enemy-name',e.name),battleVitals(meter(e.hp,e.maxHp,'enemy-meter'),`enemy:${e.id}`,e,'meter'),battleVitals(node('span','enemy-hp',`${e.hp} / ${e.maxHp}${e.guarded?'・防御中':''}${e.statuses.length?'・'+e.statuses.join('・'):''}${buffLabels(e).length?'・'+buffLabels(e).join(' / '):''}`),`enemy:${e.id}`,e));enemies.append(b);}scene.append(enemies);}
+    else if(m.battle){
+      const enemies=node('div','enemy-line');
+      for(const e of m.battle.enemies.filter(canSelectCombatant)){
+        const b=button('',()=>{this.selectedTarget=e.id;this.render(m);},`enemy ${this.selectedTarget===e.id?'selected':''}`);
+        b.setAttribute('aria-label',`${e.name}を狙う、${e.feign||'HP '+e.hp+'/'+e.maxHp}`);
+        const image=node('img');image.src=e.sprite;image.alt=e.name;image.dataset.fx=`enemy:${e.id}`;
+        if(e.pose)image.dataset.slimePose=e.pose;
+        b.append(image,node('span','enemy-name',e.name));
+        if(e.feign){
+          b.classList.add('enemy-dormant');b.append(node('span','enemy-hp',e.feign));
+        }else{
+          b.append(battleVitals(meter(e.hp,e.maxHp,'enemy-meter'),`enemy:${e.id}`,e,'meter'),battleVitals(node('span','enemy-hp',`${e.hp} / ${e.maxHp}${e.guarded?'・防御中':''}${e.statuses.length?'・'+e.statuses.join('・'):''}${buffLabels(e).length?'・'+buffLabels(e).join(' / '):''}`),`enemy:${e.id}`,e));
+        }
+        enemies.append(b);
+      }
+      scene.append(enemies);
+    }
     for(const enemy of m.battle?.enemies??[]){
       if(!enemy.shell)continue;
       const husk=node('img','slime-husk');husk.src=enemy.shell.image;

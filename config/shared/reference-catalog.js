@@ -90134,6 +90134,7 @@ export const referenceData={
       "monster_kagaribi_torch_prankster": "assets/images/monsters/torch_prankster.webp",
       "monster_kagaribi_torch_ringleader": "assets/images/monsters/torch_ringleader.webp",
       "monster_oil_beetle": "assets/images/monsters/oil_beetle.webp",
+      "monster_skeleton_feigned": "assets/images/monsters/families/skeleton_feigned.webp",
       "monster_skeleton_5_blades": "assets/images/monsters/families/skeleton_5_blades.webp",
       "monster_skeleton_5_buckler": "assets/images/monsters/families/skeleton_5_buckler.webp",
       "monster_skeleton_5_ribbow": "assets/images/monsters/families/skeleton_5_ribbow.webp",

@@ -1,3 +1,4 @@
+import {FEIGNED_BONE_IMAGE,feigning} from './feigned-death.js';
 import {clone} from './expression.js';
 import {defaultPresentation} from '../presentation-presets.js';
 let nextSession=0;
@@ -10,7 +11,7 @@ export function describeTarget(engine,key='scene'){
   if(kind==='enemy'){
     const enemy=engine.state.battle?.enemies.find(e=>e.instance===id);
     const definition=engine.data.enemies[enemy?.id],image=definition?.sprite??enemy?.sprite;
-    return {key,image,label:enemy?.name,material:definition?.impactMaterial??defaultPresentation.materialSprites[image]??'flesh'};
+    return {key,image:enemy&&feigning(enemy)?FEIGNED_BONE_IMAGE:image,label:enemy?.name,material:definition?.impactMaterial??defaultPresentation.materialSprites[image]??'flesh'};
   }
   return {key};
 }

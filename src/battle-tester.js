@@ -4,6 +4,7 @@ import {unitKey} from './core/buffs.js';
 import {frontlineUnits,depthNames} from './core/battle-frontline.js';
 import {battleModes,frontlineBattleEnabled} from './core/battle-modes.js';
 import {testerPreset,createTesterEngine,validateTesterCase,testerPlan,testerCurrentUnit,testerSnapshot} from './application/battle-tester-model.js';
+import {FEIGNED_BONE_IMAGE,feigning,feignLabel} from './core/feigned-death.js';
 import {renderFrontlineSprites} from './view/battle-frontline.js';
 const $=id=>document.getElementById(id),node=(tag,text)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e;};
 const base=await loadContent(),modes=battleModes(base),hasFrontline=frontlineBattleEnabled(base),hasPositions=modes.length>1;
@@ -66,7 +67,16 @@ function drawBattle(){
   return;
  }
  const event=eventIndex===null?null:b.frontline?.events[eventIndex],positions=event?.positions??b.frontline?.positions??Object.fromEntries(units().map((u,i)=>[unitKey(u),b.grid?{depth:u.instance?2-b.grid.positions[unitKey(u)].y:b.grid.positions[unitKey(u)].y-3,lane:b.grid.positions[unitKey(u)].x}:{depth:0,lane:i%5}]));
- const enemies=b.enemies.map(e=>({id:e.instance,name:e.name,hp:event?.hp[unitKey(e)]??e.hp,state:b.mode==='frontline'?(event?.states?.[unitKey(e)]??frontlineState(engine.state,e)):undefined,sprite:engine.data.assets.images[engine.data.enemies[e.id].sprite]}));renderFrontlineSprites(display,enemies,positions,{...presentation(),targets:lastPlan?.targets?.map(unitKey)});
+ const enemies=b.enemies.filter(e=>!event||Object.hasOwn(event.hp,unitKey(e))).map(e=>{
+  const key=unitKey(e),definition=engine.data.enemies[e.id];
+  const hp=event?.hp[key]??e.hp;
+  const state=b.mode==='frontline'?(event?.states?.[key]??frontlineState(engine.state,e)):undefined;
+  const feign=event
+   ? (hp===0&&state==='down'&&definition.habits?.includes('bone_revival')?'仮死':null)
+   : (feigning(e)?feignLabel(b,e):null);
+  return {id:e.instance,name:e.name,hp,state,feign,sprite:engine.data.assets.images[feign?FEIGNED_BONE_IMAGE:definition.sprite]};
+ });
+ renderFrontlineSprites(display,enemies,positions,{...presentation(),targets:lastPlan?.targets?.map(unitKey)});
  const rows=event?.rows??frontlineRows(engine.state),stateOf=u=>event?.states?.[unitKey(u)]??frontlineState(engine.state,u);const counts=[`味方${rows}行／敵3行`];for(const enemy of [false,true])counts.push(`${enemy?'敵':'味方'}：${depthNames.map((name,depth)=>`${name}${units().filter(u=>Boolean(u.instance)===enemy&&stateOf(u)==='alive'&&positions[unitKey(u)]?.depth===depth).length}人`).join(' / ')}`);counts.push('戦闘不能：'+units().filter(u=>stateOf(u)==='down').length+'人／離脱：'+units().filter(u=>stateOf(u)==='removed').length+'人');$('counts').textContent=counts.join('　');
  if($('diagnostics').checked){const grid=node('div');grid.className='lab-diagnostics';for(let y=0;y<3+rows;y++)for(let x=0;x<5;x++){const cell=node('span',`${y<3?'敵':'味方'} ${depthNames[y<3?2-y:y-3]} / 横${x+1}`),keys=units().filter(u=>stateOf(u)!=='removed'&&Boolean(u.instance)===(y<3)&&positions[unitKey(u)]?.lane===x&&positions[unitKey(u)]?.depth===(y<3?2-y:y-3)).map(unitKey);if(lastPlan?.targets?.some(u=>keys.includes(unitKey(u))))cell.className='hit';const obstacle=b.frontline?.objects?.find(o=>o.side===(y<3?'enemies':'allies')&&o.depth===(y<3?2-y:y-3)&&o.lane===x);if(obstacle)cell.append(node('small','衝突物体：'+obstacle.id));cell.append(node('small',keys.map(k=>k+' '+stateOf(units().find(u=>unitKey(u)===k))).join(' / ')));grid.append(cell);}display.append(grid);}
 }
