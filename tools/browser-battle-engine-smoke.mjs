@@ -14,7 +14,7 @@ try{
 
  const {battle:rules}=JSON.parse(await fs.readFile(path.join(root,'data/game.json'),'utf8'));
  const released=['classic',...(rules.gridEnabled?['grid']:[]),...(rules.frontlineEnabled?['frontline']:[])];
- const shipped=await browser.newPage({viewport:{width:390,height:844}});
+ const shipped=await browser.newPage({viewport:{width:390,height:844},hasTouch:true});
  await shipped.goto(base+'/index.html');
  await shipped.getByRole('button',{name:'記録',exact:true}).click();
  await shipped.locator('#scenario-edition-current').waitFor();
@@ -63,9 +63,8 @@ try{
  }
  await shipped.setViewportSize({width:390,height:844});
 
- await shipped.locator('[data-focus="skill:attack"]').click();
- await shipped.locator('[data-focus^="front:choice:enemy:"]:enabled').first().click();
- await shipped.locator('[data-focus="front:confirm"]').click();
+ await shipped.locator('[data-focus="skill:attack"]').tap();
+ await shipped.locator('[data-focus^="front:choice:enemy:"]:enabled').first().tap();
  assert.notEqual(await shipped.evaluate(()=>battlePlaytest.engine.save()),battleStart);
  await shipped.click('#restart');
  assert.equal(await shipped.evaluate(()=>battlePlaytest.engine.save()),battleStart);
@@ -93,7 +92,12 @@ try{
    await page.selectOption('#engine-layout',layout);await frame.waitForFunction(l=>battlePlaytest.layout===l,layout);
    assert.equal(await frame.evaluate(()=>battlePlaytest.engine.save()),initial);
    await frame.locator('[data-focus="battle-menu:skills"]').click();await frame.locator('[data-focus="skill:lab_strike"]').click();
-   await frame.locator('[data-focus="front:choice:enemy:enemy_0"]').click();assert.equal(await frame.evaluate(()=>battlePlaytest.engine.save()),initial);
+   const target=frame.locator('[data-focus="front:choice:enemy:enemy_0"]');
+   await frame.locator('[data-focus="battle:back"]').focus();
+   await target.focus();
+   assert.equal(await frame.locator('[data-unit="enemy:enemy_0"]').evaluate(sprite=>sprite.classList.contains('affected')),true);
+   assert.equal(await frame.locator('[data-focus="front:confirm"]').count(),0);
+   assert.equal(await frame.evaluate(()=>battlePlaytest.engine.save()),initial);
    await page.keyboard.press('Escape');assert.equal(await frame.evaluate(()=>battlePlaytest.engine.save()),initial);
    assert.equal(await frame.locator(':focus').getAttribute('data-focus'),'skill:lab_strike');
    await frame.waitForFunction(()=>document.querySelector('.frontline-stage')?.dataset.ready==='true');
@@ -103,7 +107,7 @@ try{
   // Two player commands then the production queue automatically executes enemies.
   for(let i=0;i<2;i++){
    if(!await frame.locator('[data-focus="skill:lab_strike"]').count())await frame.locator('[data-focus="battle-menu:skills"]').click();
-   await frame.locator('[data-focus="skill:lab_strike"]').click();await frame.locator('[data-focus="front:choice:enemy:enemy_0"]').click();await frame.locator('[data-focus="front:confirm"]').click();
+   await frame.locator('[data-focus="skill:lab_strike"]').click();await frame.locator('[data-focus="front:choice:enemy:enemy_0"]').press('Enter');
   }
   assert.equal(await frame.evaluate(()=>battlePlaytest.engine.state.battle.round),2);
   assert.deepEqual(await frame.evaluate(()=>battlePlaytest.engine.state.battle.frontline.positions),JSON.parse(initial).state.battle.frontline.positions);

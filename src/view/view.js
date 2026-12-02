@@ -225,7 +225,7 @@ export class GameView {
     if(m.dungeon?.outdoor)scene.classList.add('outdoor-scene');
     const location=node('div','scene-location');if(m.dungeon)location.append(node('span','eyebrow',`${m.dungeon.outdoor?'屋外':`B${m.dungeon.floor}`} / ${m.dungeon.location.x}, ${m.dungeon.location.y}${m.dungeon.voxel?' / 高さ '+m.dungeon.z:''}`));location.append(node('span','',m.dungeon?.name??m.title));scene.append(location);
     if(m.dungeon){const direction=node('span','compass',({north:'N 北',east:'E 東',south:'S 南',west:'W 西'})[m.dungeon.location.facing]);scene.append(direction);}
-    if(m.battle?.frontline)frontlineScene(this,scene,m);
+    if(m.battle?.frontline)frontlineScene(scene,m);
     else if(m.battle?.grid)gridScene(this,scene,m);
     else if(m.battle){const enemies=node('div','enemy-line');for(const e of m.battle.enemies){if(e.feign){const marker=button(e.name+'（'+e.feign+'）',()=>{this.selectedTarget=e.id;this.render(m);},'enemy-dormant');enemies.append(marker);continue;}if(!canSelectCombatant(e))continue;const b=button('',()=>{this.selectedTarget=e.id;this.render(m);},`enemy ${this.selectedTarget===e.id?'selected':''}`);b.setAttribute('aria-label',`${e.name}を狙う、HP${e.hp}/${e.maxHp}`);const image=node('img');image.src=e.sprite;if(e.pose)image.dataset.slimePose=e.pose;image.alt=e.name;image.dataset.fx=`enemy:${e.id}`;b.append(image,node('span','enemy-name',e.name),battleVitals(meter(e.hp,e.maxHp,'enemy-meter'),`enemy:${e.id}`,e,'meter'),battleVitals(node('span','enemy-hp',`${e.hp} / ${e.maxHp}${e.guarded?'・防御中':''}${e.statuses.length?'・'+e.statuses.join('・'):''}${buffLabels(e).length?'・'+buffLabels(e).join(' / '):''}`),`enemy:${e.id}`,e));enemies.append(b);}scene.append(enemies);}
     for(const enemy of m.battle?.enemies??[]){

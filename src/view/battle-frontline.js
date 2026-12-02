@@ -29,18 +29,52 @@ export function renderFrontlineSprites(parent,enemies,positions,options={}){
  }).catch(error=>{stage.dataset.error=error.message;stage.append(make('p','',error.message));});
  stage.ready=ready;return stage;
 }
-export function frontlineScene(view,parent,m){
- const f=m.battle.frontline,pending=view.pendingBattleAction,entry=pending?(pending.intent.action==='item'?m.battle.items.find(x=>x.id===pending.intent.item):m.battle.skills.find(x=>x.id===pending.intent.skill)):null,choice=entry?.choices?.find(x=>x.id===view.gridChoice);
- renderFrontlineSprites(parent,m.battle.enemies,f.positions,{...f.presentation,targets:choice?.targets});
+export function frontlineScene(parent,m){
+ const f=m.battle.frontline;
+ renderFrontlineSprites(parent,m.battle.enemies,f.positions,f.presentation);
  const summary=make('div','frontline-party');summary.append(make('span','',`味方の陣地：${f.rows}行`));for(let depth=0;depth<f.rows;depth++){const units=f.units.filter(u=>!u.enemy&&u.state!=='removed'&&u.depth===depth);summary.append(make('span','',`${depths[depth]}：${units.map(u=>u.name+(u.state==='down'?'（戦闘不能）':'')).join('・')||'なし'}`));}const removed=f.units.filter(u=>!u.enemy&&u.state==='removed');if(removed.length)summary.append(make('span','','戦闘離脱：'+removed.map(u=>u.name).join('・')));parent.append(summary);
 }
 export function renderFrontlineControls(view,parent,m){
- const pending=view.pendingBattleAction,moving=pending.intent.action==='move',entry=moving?null:pending.intent.action==='item'?m.battle.items.find(x=>x.id===pending.intent.item):m.battle.skills.find(x=>x.id===pending.intent.skill),choices=moving?m.battle.frontline.moves:entry?.choices??[],selected=choices.find(c=>c.id===view.gridChoice);
- parent.append(make('h3','battle-menu-title',moving?'移動する段':`${pending.name}の対象`));const list=make('div','battle-targets frontline-targets');
- for(const c of choices){const b=button(c.name+(c.enabled?'':' ×'),`front:choice:${c.id}`,()=>{view.gridChoice=c.id;view.render(m);view.root.querySelector(`[data-focus="front:choice:${c.id}"]`)?.focus({preventScroll:true});});b.className='battle-target'+(c.enabled?'':' unavailable');b.title=c.reason;b.setAttribute('aria-pressed',String(selected===c));list.append(b);}
- if(selected)list.append(make('p','frontline-choice-info',moving?(selected.enabled?'移動して1手番を終えます。':selected.reason):`${selected.enabled?`必要レンジ ${selected.requiredRange}`:selected.reason} ／ ${entry?.selection==='random_distinct'?'抽選候補':'効果対象'}：${selected.targetNames.join('・')||'なし'}`));
- else list.append(make('p','','対象を選ぶと射程と巻き込みを確認できます。'));
- const confirm=button(moving?'移動を確定':'実行','front:confirm',()=>{const intent={...pending.intent,...(moving?{to:{depth:selected.depth}}:{target:selected.id})};view.pendingBattleAction=null;view.gridChoice=null;view.act(intent);});confirm.disabled=!selected?.enabled;list.append(confirm,button('戻る','battle:back',()=>view.cancel()));parent.append(list);
+ const pending=view.pendingBattleAction, moving=pending.intent.action==='move';
+ const entry=pending.intent.action==='item'
+  ? m.battle.items.find(item=>item.id===pending.intent.item)
+  : m.battle.skills.find(skill=>skill.id===pending.intent.skill);
+ const choices=moving ? m.battle.frontline.moves : entry?.choices??[];
+ const list=make('div','battle-targets frontline-targets');
+ parent.append(make('h3','battle-menu-title',moving?'移動する段':`${pending.name}の対象`),list);
+
+ const highlight=(targets=[])=>{
+  for(const sprite of view.root.querySelectorAll('.frontline-sprite')){
+   sprite.classList.toggle('affected',targets.includes(sprite.dataset.unit));
+  }
+ };
+ for(const choice of choices){
+  const target=button(choice.name,`front:choice:${choice.id}`,()=>{
+   if(!choice.enabled||view.pendingBattleAction!==pending)return;
+   view.pendingBattleAction=null;
+   view.battleMenu=null;
+   view.act({...pending.intent,...(moving?{to:{depth:choice.depth}}:{target:choice.id})});
+  });
+  target.className='battle-target';
+  target.disabled=!choice.enabled;
+  const detail=[];
+  if(!choice.enabled)detail.push(choice.reason);
+  else if(!moving){
+   if(choice.requiredRange!=null)detail.push(`必要射程 ${choice.requiredRange}`);
+   if(choice.targetNames.length && (choice.targets.length>1||choice.targets[0]!==choice.id)){
+    const label=entry.selection==='random_distinct'?'抽選候補':'効果対象';
+    detail.push(`${label}：${choice.targetNames.join('・')}`);
+   }
+  }
+  if(detail.length)target.append(make('small','frontline-choice-info',detail.join(' ／ ')));
+  target.addEventListener('focus',()=>highlight(choice.targets));
+  target.addEventListener('pointerenter',()=>highlight(choice.targets));
+  list.append(target);
+ }
+ const back=button('戻る','battle:back',()=>view.cancel());
+ back.addEventListener('focus',()=>highlight());
+ back.addEventListener('pointerenter',()=>highlight());
+ list.append(back);
 }
 export function renderFrontlineFormation(view,parent,m){
  const section=make('section','panel-content frontline-formation');section.append(make('h2','','前中後衛の開始陣形'),make('p','','人物ごとに段を選びます。左右順は範囲攻撃の補助設定です。Gridの陣形は変更しません。'));

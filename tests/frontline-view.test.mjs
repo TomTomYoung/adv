@@ -7,12 +7,34 @@ import {projectGame} from '../src/application/projection.js';
 import {GameView} from '../src/view/view.js';
 import {SceneView} from '../src/view/scene-view.js';
 import {layoutFrontlineSprites} from '../src/view/battle-frontline.js';
-for(const View of [GameView,SceneView])test(`${View.name}: depth-first formation, no default grid, preview/cancel/commit`,()=>{
+for(const View of [GameView,SceneView])test(`${View.name}: depth-first formation, no default grid, cancel before choosing and act on target`,()=>{
  const dom=installDOM();try{
  const g=new GameEngine(structuredClone(data));drain(g);const root=document.createElement('div');document.body.append(root);const v=new View(root,intent=>{const ok=g.dispatch(intent);v.render(projectGame(g));return ok;},{status(){},soundEnabled:()=>false,effectsMode:()=> 'off',menu(){},help(){}});
  const click=key=>{const el=[...root.querySelectorAll('[data-focus]')].find(e=>e.dataset.focus===key);assert.ok(el,key);assert.ok(!el.disabled,key);el.click();};
  v.tab='party';v.render(projectGame(g));const grid=structuredClone(g.state.partyFormation);click('front-formation:open');click('front-formation:ada:1');assert.equal(g.state.partyFrontlineFormation.ada.depth,1);assert.deepEqual(g.state.partyFormation,grid);v.cancel();assert.equal(v.frontlineFormationOpen,false);
- g.startBattle('wild_pair_1',{win:[],lose:[],escape:[]},{battleMode:'frontline'});v.tab='location';v.render(projectGame(g));assert.equal(root.querySelectorAll('.battle-grid-cell').length,0);assert.equal(root.querySelectorAll('.frontline-stage').length,1);const before=g.save();click('skill:guard');const id=projectGame(g).battle.actorId;click('front:choice:actor:'+id);assert.equal(g.save(),before);v.cancel();assert.equal(g.save(),before);click('skill:guard');click('front:choice:actor:'+id);click('front:confirm');assert.notEqual(g.save(),before);v.destroy?.();
+ g.startBattle('wild_pair_1',{win:[],lose:[],escape:[]},{battleMode:'frontline'});v.tab='location';v.render(projectGame(g));assert.equal(root.querySelectorAll('.battle-grid-cell').length,0);assert.equal(root.querySelectorAll('.frontline-stage').length,1);const before=g.save();
+ click('skill:guard');
+ const key='front:choice:actor:'+projectGame(g).battle.actorId;
+ assert.equal(root.querySelector('[data-focus="front:confirm"]'),null);
+ v.cancel();
+ assert.equal(g.save(),before);
+ click('skill:guard');
+ const target=[...root.querySelectorAll('[data-focus]')].find(el=>el.dataset.focus===key);
+ click(key);
+ const after=g.save();
+ assert.notEqual(after,before);
+ target.click();
+ assert.equal(g.save(),after);
+
+ const recipient=projectGame(g).battle.actorId;
+ g.state.inventory.potion=2;
+ g.state.actors[recipient].hp-=5;
+ v.render(projectGame(g));
+ click('battle-menu:items');click('battle-item:potion');
+ click('battle:back');assert.equal(g.state.inventory.potion,2);
+ click('battle-item:potion');click('front:choice:actor:'+recipient);
+ assert.equal(g.state.inventory.potion,1);
+ v.destroy?.();
  }finally{dom.restore();}
 });
 test('silhouette layout overlaps actual cropped bounds and preserves scale/aspect at desktop and phone widths',()=>{
@@ -28,8 +50,11 @@ for(const View of [GameView,SceneView])test(`${View.name}: lifecycle shows bodie
   const v=new View(root,intent=>{const ok=g.dispatch(intent);v.render(projectGame(g));return ok;},{status(){},soundEnabled:()=>false,effectsMode:()=> 'off',menu(){},help(){}});v.tab='location';v.render(projectGame(g));
   const el=key=>[...root.querySelectorAll('[data-focus]')].find(e=>e.dataset.focus===key),click=key=>{assert.ok(el(key),key);assert.ok(!el(key).disabled,key);el(key).click();};
   assert.match(root.querySelector('.frontline-party').textContent,/味方の陣地：1行/);assert.match(root.querySelector('.frontline-party').textContent,/戦闘離脱/);
-  const ids=g.state.members;click('battle-menu:skills');click('skill:lab_revive');assert.equal(el('front:choice:actor:'+ids[5]),undefined);const before=g.save();click('front:choice:actor:'+ids[1]);assert.equal(g.save(),before);click('front:confirm');assert.equal(g.state.battle.frontline.rows,1);
-  click('battle:move');click('front:choice:depth:2');click('front:confirm');assert.equal(g.state.battle.frontline.rows,3);assert.equal(projectGame(g).battle.frontline.units.find(u=>u.id==='actor:'+ids[5]).state,'removed');
+  const ids=g.state.members;click('battle-menu:skills');click('skill:lab_revive');assert.equal(el('front:choice:actor:'+ids[5]),undefined);const before=g.save();click('front:choice:actor:'+ids[1]);assert.notEqual(g.save(),before);assert.equal(g.state.battle.frontline.rows,1);
+  click('battle:move');
+  const current=el('front:choice:depth:0');assert.equal(current.disabled,true);
+  const beforeMove=g.save();current.click();assert.equal(g.save(),beforeMove);
+  click('front:choice:depth:2');assert.equal(g.state.battle.frontline.rows,3);assert.equal(projectGame(g).battle.frontline.units.find(u=>u.id==='actor:'+ids[5]).state,'removed');
   assert.match(root.querySelector('.frontline-party').textContent,/味方の陣地：3行/);v.destroy?.();
  }finally{dom.restore();}
 });
@@ -39,6 +64,6 @@ for(const View of [GameView,SceneView])test(`${View.name}: retained enemy body s
   const g=createTesterEngine(data,testerPreset(data,'zombies'),{manualTurns:false}),root=document.createElement('div');document.body.append(root);
   const v=new View(root,intent=>{const ok=g.dispatch(intent);v.render(projectGame(g));return ok;},{status(){},soundEnabled:()=>false,effectsMode:()=> 'off',menu(){},help(){}});v.tab='location';v.render(projectGame(g));
   const click=key=>{const e=[...root.querySelectorAll('[data-focus]')].find(e=>e.dataset.focus===key);assert.ok(e&&!e.disabled,key);e.click();};
-  assert.equal(root.querySelectorAll('.frontline-down').length,1);click('battle-menu:skills');click('skill:lab_remove');click('front:choice:enemy:enemy_0');click('front:confirm');assert.equal(root.querySelectorAll('.frontline-down').length,0);v.destroy?.();
+  assert.equal(root.querySelectorAll('.frontline-down').length,1);click('battle-menu:skills');click('skill:lab_remove');click('front:choice:enemy:enemy_0');assert.equal(root.querySelectorAll('.frontline-down').length,0);v.destroy?.();
  }finally{dom.restore();}
 });
