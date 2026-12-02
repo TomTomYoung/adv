@@ -403,6 +403,18 @@
             "text": "宝箱と戦う",
             "to": "@destroy",
             "action": "fight_destroy"
+          },
+          {
+            "id": "return_station",
+            "text": "詰所へ戻り、囮を準備する",
+            "to": "test",
+            "action": "fight_return_station"
+          },
+          {
+            "id": "return_seal",
+            "text": "封鎖口へ戻り、設置した囮を使う",
+            "to": "isolate",
+            "action": "fight_return_seal"
           }
         ]
       }
@@ -1567,6 +1579,66 @@
                   ]
                 }
               ]
+            },
+            {
+              "id": "return_station",
+              "text": "詰所へ戻り、囮を準備する",
+              "storyAction": {
+                "quest": "q132",
+                "action": "fight_return_station"
+              },
+              "condition": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q132.values.decoyAt"
+                },
+                "right": "station"
+              },
+              "visibleWhen": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q132.values.decoyAt"
+                },
+                "right": "station"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q132",
+                  "action": "fight_return_station"
+                }
+              ]
+            },
+            {
+              "id": "return_seal",
+              "text": "封鎖口へ戻り、設置した囮を使う",
+              "storyAction": {
+                "quest": "q132",
+                "action": "fight_return_seal"
+              },
+              "condition": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q132.values.decoyAt"
+                },
+                "right": "seal"
+              },
+              "visibleWhen": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q132.values.decoyAt"
+                },
+                "right": "seal"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q132",
+                  "action": "fight_return_seal"
+                }
+              ]
             }
           ]
         }
@@ -2091,6 +2163,72 @@
           }
         ],
         "once": false
+      },
+      "fight_return_station": {
+        "from": [
+          "fight"
+        ],
+        "to": "test",
+        "requires": {
+          "op": "eq",
+          "left": {
+            "ref": "stories.q132.values.decoyAt"
+          },
+          "right": "station"
+        },
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "station"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "station",
+          "companions": []
+        },
+        "depart": []
+      },
+      "fight_return_seal": {
+        "from": [
+          "fight"
+        ],
+        "to": "isolate",
+        "requires": {
+          "op": "eq",
+          "left": {
+            "ref": "stories.q132.values.decoyAt"
+          },
+          "right": "seal"
+        },
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "seal"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "seal",
+          "companions": []
+        },
+        "depart": []
       }
     },
     "endings": {

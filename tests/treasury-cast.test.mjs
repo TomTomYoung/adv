@@ -19,7 +19,7 @@ function step(g,id,check=()=>{}){
  if(g.state.journey){const action=g.data.quests.q132.story.actions[g.state.journey.action];go(g,g.data.quests.q132.story.worldPlaces[action.journey.to]);check(g);drain(g);check(g);}
 }
 
-test('q132 adds only the manager, two casts, one companion and the declared save revision',()=>{
+test('q132 preserves the original quest alongside the manager and the two physical returns',()=>{
  const q=structuredClone(data.quests.q132);assert.deepEqual(q.model.storyUpgrades[0].previous,previousQ132.story);
  assert.equal(q.story.entities.manager.character,'q132_manager');assert.equal(q.story.registry.managerAt.initial,'station');
  delete q.story.entities.manager;delete q.story.registry.managerAt;
@@ -27,6 +27,13 @@ test('q132 adds only the manager, two casts, one companion and the declared save
  for(const [id,s] of Object.entries(q.story.scenes)){assert.deepEqual(s.cast.map(c=>c.entity),q132Cast(id).length?['manager']:[]);s.cast=[];}
  const a=q.story.actions.test_decoy;assert.deepEqual(a.journey.companions,['manager']);a.journey.companions=[];
  assert.deepEqual(a.effects[0].entities,['party','manager']);a.effects[0].entities=['party'];
+ const fightGraph=q.model.graph.find(n=>n.id==='fight'),fightMenu=q.scripts['q132.pilgrimage.fight'].commands.at(-1);
+ for(const place of ['station','seal']){
+  const key='return_'+place;
+  assert.equal(q.story.actions['fight_'+key].journey.to,place);
+  delete q.story.actions['fight_'+key];
+  for(const menu of [fightGraph,fightMenu])menu.options=menu.options.filter(o=>o.id!==key);
+ }
  delete q.model.storyUpgrades;q.story.revision=1;q.model.edition.revision=1;assert.deepEqual(q,previousQ132);
  assert.equal(q.model.preserveAcceptedRoute,true);assert.equal(data.scenarioEditions.editions.e2.saveRevision,2);
 });
@@ -45,7 +52,7 @@ test('q132 previous physical saves add only managerAt and revision at narration,
  const check=g=>{
   const raw=g.save();assert.deepEqual(validateSave(JSON.parse(raw),g.data),[]);const current=new GameEngine(data);current.load(raw);
   assert.deepEqual(JSON.parse(current.save()),upgradedQ132Save(raw));assert.equal(g.save(),raw);checkpoint(current);checks++;
-  const before=projectGame(g).dialog,after=projectGame(current).dialog;assert.equal(after?.text,before?.text);assert.deepEqual(after?.options,before?.options);
+  const before=projectGame(g).dialog,after=projectGame(current).dialog;assert.equal(after?.text,before?.text);assert.deepEqual(after?.options?.filter(o=>!['return_station','return_seal'].includes(o.id)),before?.options);
   phases.add(g.state.battle?'battle':g.state.journey?'journey':g.state.quests.q132.stage==='completed'?'completed':g.state.waiting?.type);
   if(g.state.stories.q132.scene)scenes.add(g.state.stories.q132.scene);places.add(current.state.stories.q132.values.managerAt);
  };

@@ -79,3 +79,47 @@ test('all five sites have free physical return routes and no remote quest shortc
  for(const map of ['e2_sand_gallery','e2_burnt_library','e2_rescue_tunnel','e2_chapel_works','e2_sunken_inn']){go(g,{kind:'dungeon',dungeon:data.maps[map].dungeon,map,x:13,y:7});go(g,{kind:'town',location:'oddland_plateau'});checkpoint(g);}
  roadGo(g,{kind:'town',location:'oddland_border'});assert.equal(g.dispatch({type:'quest.travel',id:'q137'}),false);assert.equal(g.state.gold,0);assert.equal(g.state.light,0);
 });
+
+for(const prepared of [false,true])for(const result of ['escape','lose']){
+ test('q132 '+result+' can resume isolation with the decoy '+(prepared?'already installed':'still at the station'),()=>{
+  const q='q132',g=ready(),place=prepared?'seal':'station';
+  start(g,q);choose(g,q,'room');if(prepared)choose(g,q,'decoy');
+  choose(g,q,'destroy');choose(g,q,'destroy',{combat:'pending'});checkpoint(g);
+  delete g.random;resolveBattle(g,result);checkpoint(g);
+  if(result==='lose'){
+   assert.equal(g.dispatch({type:'story.resume',quest:q}),false);
+   go(g,data.quests[q].story.worldPlaces.entry);assert.ok(g.dispatch({type:'story.resume',quest:q}));drain(g);
+  }
+  const v=()=>values(g,q),rope=g.state.inventory.rope;
+  assert.deepEqual(projectGame(g).dialog.options.map(o=>o.id),['destroy','return_'+place]);
+  assert.equal(g.dispatch({type:'choose',id:prepared?'return_station':'return_seal'}),false);
+  depart(g,q,'return_'+place);assert.equal(v().decoyAt,place);assert.equal(v().managerAt,place);
+  arrive(g,q,place);if(!prepared)choose(g,q,'decoy');
+  assert.equal(v().decoyAt,'seal');assert.equal(v().managerAt,'seal');assert.equal(g.state.inventory.rope,rope);
+  choose(g,q,'seal');assert.equal(g.state.quests[q].outcome,'isolate');assert.equal(g.state.inventory.rope,rope-1);
+ });
+}
+
+const libraryBooks=['medicine','family','language'];
+for(const first of libraryBooks)for(const next of libraryBooks){
+ test('q137 puts '+first+' back before opening '+next+' and resumes both bookmarks',()=>{
+  const q='q137',g=ready(),v=()=>values(g,q);
+  const counters=Object.fromEntries(libraryBooks.map(book=>[book,0]));
+  function pick(book){
+   choose(g,q,book);assert.equal(v().pages,counters[book]);
+   for(const other of libraryBooks)assert.equal(v()[other+'At'],other===book?'read':'entry');
+  }
+  function page(book){choose(g,q,'page');assert.equal(v()[book+'Pages'],++counters[book]);}
+  function shelve(book){
+   depart(g,q,'close');assert.equal(v()[book+'At'],'party');arrive(g,q,'entry');
+   for(const other of libraryBooks)assert.equal(v()[other+'At'],'entry');
+   choose(g,q,'reselect');checkpoint(g);assert.equal(v().book,'none');assert.equal(v().pages,0);
+   for(const other of libraryBooks)assert.equal(v()[other+'Pages'],counters[other]);
+  }
+  start(g,q);pick(first);page(first);shelve(first);pick(next);page(next);shelve(next);
+  pick(first);while(counters[first]<3)page(first);shelve(first);pick(first);
+  assert.equal(g.dispatch({type:'choose',id:'page'}),false);
+  choose(g,q,'carry_'+first);choose(g,q,'finish');assert.equal(g.state.quests[q].outcome,first);
+  for(const other of libraryBooks)assert.equal(v()[other+'At'],other===first?'archive':'entry');
+ });
+}
