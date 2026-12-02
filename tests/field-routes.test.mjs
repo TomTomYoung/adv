@@ -127,6 +127,40 @@ test('q125 returning to fence duty keeps the quest active until the party reache
   play(g,q,'stop perform');checkpoint(g);
   assert.equal(g.state.quests[q].outcome,'guard');assert.equal(g.state.stories[q].values.partyAt,'field');
 });
+test('q127 sealing at the underground site leaves the contract open until the seal is applied',()=>{
+  const q='q127',g=ready(q);choose(g,q,'terms');const gold=g.state.gold;
+  depart(g,'seal');checkpoint(g);assert.equal(g.state.journey?.action,'terms_seal');
+  assert.equal(g.state.quests[q].stage,'active');assert.equal(g.state.stories[q].values.resolution,'open');
+  arrive(g,q);choose(g,q,'back');checkpoint(g);assert.equal(g.state.gold,gold);
+  play(g,q,'seal perform');assert.equal(g.state.stories[q].values.partyAt,'seal');assert.equal(g.state.quests[q].outcome,'seal');
+});
+
+test('q128 the workshop charges once and keeps the paid replica available after a rescue or a change of bait',()=>{
+  const q='q128',g=ready(q);choose(g,q,'test');g.state.gold=39;
+  assert.equal(g.dispatch({type:'choose',id:'replica'}),false);
+  choose(g,q,'replica_supplies');checkpoint(g);g.state.gold=40;resume(g,q);
+  choose(g,q,'replica');checkpoint(g);assert.equal(g.state.gold,0);
+  assert.equal(g.state.quests[q].stage,'active');assert.equal(g.state.stories[q].values.partyAt,'test');
+  depart(g,'carry');checkpoint(g);g.defeat();drain(g);checkpoint(g);
+  assert.equal(g.dispatch({type:'story.resume',quest:q}),false);
+  assert.equal(g.state.stories[q].values.resolution,'open');arrive(g,q);checkpoint(g);
+  assert.equal(g.state.stories[q].values.guide0At,'swarm');
+  play(g,q,'back ask use back back');checkpoint(g);
+  assert.equal(g.dispatch({type:'choose',id:'replica'}),false);
+  assert.equal(g.dispatch({type:'choose',id:'replica_supplies'}),false);
+  play(g,q,'carry_replica perform');assert.equal(g.state.quests[q].outcome,'replica');
+  assert.equal(g.state.gold,data.quests[q].outcomes.replica.gold);
+});
+
+test('q128 the owner can take the heirloom back before the moths damage it',()=>{
+  const q='q128',g=ready(q);play(g,q,'test ask');const gold=g.state.gold;
+  depart(g,'use');checkpoint(g);assert.equal(g.state.journey?.action,'heirloom_use');
+  assert.equal(g.state.stories[q].values.guide0At,'transit');arrive(g,q);
+  assert.equal(g.state.stories[q].values.heirloomResidentAt,'heirloom');
+  choose(g,q,'back');checkpoint(g);assert.equal(g.state.gold,gold);
+  assert.equal(g.state.stories[q].values.resolution,'open');play(g,q,'use perform');
+  assert.equal(g.state.stories[q].values.partyAt,'swarm');assert.equal(g.state.quests[q].outcome,'heirloom');
+});
 for(const [q,steps,id,escape,loss] of [
   ['q122','nest','battle','escape','nest'],['q129','plan deputy','perform','@retreat','@retreat'],
   ['q151','servant prepare','decoy','@stop','@injured'],['q154','keeper secure','perform','@cancel','@cancel'],

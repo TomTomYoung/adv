@@ -54,7 +54,6 @@ const decisions={
   125:{guard:'guard',guide:'slope passage guide',hunt:'lead hunt'},
   126:{show:'show',track:'wood provide start wait',hunt:'hunt'},
   127:{seal:'terms seal',release:'terms release',break:'fight break'},
-  128:{replica:'test replica',heirloom:'test ask use',fight:'fight'},
   129:{retreat:'plan retreat',captain:'treat captain',deputy:'plan deputy'},
   130:{holes:'holes',seal:'king seal',study:'king study'},
   151:{stop:'stop',injured:'stage expose',decoy:'servant prepare decoy'},
@@ -94,6 +93,13 @@ function expand(q,original){
 for(const [number,endings] of Object.entries(decisions))for(const [ending,options] of Object.entries(endings))for(const path of [options].flat()){
   const q='q'+number;add(q,ending,path);byQuest[q].at(-1).path=expand(q,path.split(' '));
 }
+add('q127','release','terms release','terms seal back release');
+add('q127','seal','terms seal','terms seal back seal perform');
+add('q128','replica','test replica','test replica carry perform');
+add('q128','heirloom','test ask use','test ask use perform');
+add('q128','fight','fight','fight perform');
+add('q128','replica','test replica','test replica back ask use back back carry_replica back carry_replica perform');
+add('q128','heirloom','test ask use','test ask use back use perform');
 add('q125','guard','guard','lead perform back guard perform',{escapeAt:'entry_lead_site'});
 add('q125','guard','lead guard','lead perform hunt guard perform',{escapeAt:'after'});
 add('q125','guide','slope passage guide','slope hunt perform back passage guide',{escapeAt:'village_hunt_site'});
