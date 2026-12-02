@@ -68,12 +68,12 @@ export function renderFrontlineControls(view,parent,m){
   }
   if(detail.length)target.append(make('small','frontline-choice-info',detail.join(' ／ ')));
   target.addEventListener('focus',()=>highlight(choice.targets));
-  target.addEventListener('pointerenter',()=>highlight(choice.targets));
+  target.addEventListener('pointermove',()=>highlight(choice.targets));
   list.append(target);
  }
  const back=button('戻る','battle:back',()=>view.cancel());
  back.addEventListener('focus',()=>highlight());
- back.addEventListener('pointerenter',()=>highlight());
+ back.addEventListener('pointermove',()=>highlight());
  list.append(back);
 }
 export function renderFrontlineFormation(view,parent,m){

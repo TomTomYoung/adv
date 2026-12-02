@@ -95,7 +95,12 @@ try{
    const target=frame.locator('[data-focus="front:choice:enemy:enemy_0"]');
    await frame.locator('[data-focus="battle:back"]').focus();
    await target.focus();
-   assert.equal(await frame.locator('[data-unit="enemy:enemy_0"]').evaluate(sprite=>sprite.classList.contains('affected')),true);
+   const preview=await frame.evaluate(()=>({
+    focus:document.activeElement.dataset.focus,
+    targets:[...document.querySelectorAll('.frontline-sprite.affected')].map(sprite=>sprite.dataset.unit)
+   }));
+   assert.equal(preview.focus,'front:choice:enemy:enemy_0');
+   assert.ok(preview.targets.includes('enemy:enemy_0'),`${layout} ${width}: ${JSON.stringify(preview)}`);
    assert.equal(await frame.locator('[data-focus="front:confirm"]').count(),0);
    assert.equal(await frame.evaluate(()=>battlePlaytest.engine.save()),initial);
    await page.keyboard.press('Escape');assert.equal(await frame.evaluate(()=>battlePlaytest.engine.save()),initial);
