@@ -119,3 +119,7 @@ All five images were visually inspected and registered in `assets/manifest.json`
 ## スケルトンの仮死姿
 
 2026-12-02に共通の仮死用イラストを生成しました。砕けた骨と臙脂色の布を描いた透過画像を、足元を揃えた256×256のWebPに収録しています。[戦闘用の画像](images/monsters/families/skeleton_feigned.webp)
+
+## 魔物の個別画像
+
+43種の戦闘画像をImageGenで個別に生成し、透過WebP（448×448）にしました。[画像ごとの生成指定](source/monsters/bestiary-art.json)に対応する魔物とモチーフを収録しています。

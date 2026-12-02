@@ -1,3 +1,4 @@
+import {validBestiaryState} from './bestiary-combat.js';
 import {familySaveValid} from './monster-family-field.js';
 import {freshWorldTravel,worldTravelSaveErrors} from './world-travel.js';
 import {SHIFTING_DUNGEON,shiftingDungeonData,savedShiftingSeed} from './shifting-dungeon.js';
@@ -482,7 +483,8 @@ export function validateSave(save,data){
         }))fail('戦闘離脱の記録不正');
       }
       if(!familySaveValid(data,s))fail('魔物職種の戦闘状態不正');
-      if(b.reinforcements&&b.enemies.filter(u=>u?.hp>0&&!battleDeparture(b,`enemy:${u.instance}`)).length>5)fail('増援戦の生存数超過');
+      if(!validBestiaryState(data,s))fail('魔物の習性状態不正');
+      if(b.reinforcements&&b.enemies.filter(u=>u?.hp>0&&!u.mirrorOf&&!battleDeparture(b,`enemy:${u.instance}`)).length>Math.max(5,e.enemies.length))fail('増援戦の生存数超過');
       if(b.pacedExperience!==undefined&&(b.pacedExperience!==true||!data.encounters[b.encounter]?.progression))fail('経験値設定不正');
       if(b.enemyScale!==undefined&&(!Number.isFinite(b.enemyScale)||b.enemyScale<.1||b.enemyScale>5))fail('敵の環境倍率不正');
       if(data.game.recordVersion===1&&(!Array.isArray(b.recordedKills)||new Set(b.recordedKills).size!==b.recordedKills.length||b.recordedKills.some(id=>!b.enemies.some(e=>e?.instance===id&&(e.hp===0||b.mode==='frontline'||battleDeparture(b,'enemy:'+id))))))fail('撃破記録不正');

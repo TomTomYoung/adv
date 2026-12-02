@@ -278,6 +278,8 @@ function finishPendulumSequence(g,actor,mode) {
     if(b.grid){b.grid.positions[unitKey(other)]={x:2,y:2};b.grid.positions[unitKey(actor)]={x:2,y:3};}
     if(b.frontline){b.frontline.positions[unitKey(other)]={lane:2,depth:0};b.frontline.positions[unitKey(actor)]={lane:2,depth:0};}
   }
+  // The second enemy is a mirror fang. Wait for its ordinary bite before testing the trap.
+  if(mode==='classic'&&other.habits?.includes('spell_imprint')){turn(g,other);g.dispatch({type:'battle.step'});}
   other.ai=[{priority:0,skill:'attack',target:'random'}];
   turn(g,other);assert.ok(g.dispatch({type:'battle.step',skill:mode==='classic'?undefined:'attack',target:unitKey(actor)}));
   assert.equal(b.traps[0].remaining,1);

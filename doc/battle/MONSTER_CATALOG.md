@@ -2,7 +2,7 @@
 
 [ゲーム内の魔物図鑑を開く](https://tomtomyoung.github.io/adv/labyrinth-guide.html#monsters)
 
-作品版1.34.0。配布中の敵は226定義、遭遇編成は123定義、敵が参照する画像ファイルは185点です。敵の定義数と、独自の外見を持つ魔物の数は同じではありません。
+作品版1.34.0。配布中の敵は226定義、遭遇編成は123定義、敵が参照する画像ファイルは225点です。敵の定義数と、独自の外見を持つ魔物の数は同じではありません。
 
 敵・技能・画像・通常ロードのマップと迷宮・スクリプトから全文を生成します。数値を重ねて手書きせず、原稿を更新してから `npm run build:docs` で反映します。
 
@@ -19,7 +19,7 @@
 
 AIは優先度の高い順に、条件成立・MP充足・環境による使用許可を満たした最初の規則を使います。同順位は定義順です。「代表技能」だけでは回復・防御・毒牙・対象選択を説明できないため、以下には全規則を載せます。属性倍率は未指定なら1で、実ダメージには式・防御・環境なども作用します。
 
-現在のくらがり画像は `wraith` が参照する `assets/images/monsters/wraith.webp` です。同じ画像を地域4・5・9の迷宮獣／守護者、腐肉鬼、足跡の追跡者も共有しています。くらがりだけの専用画像IDへ分離された状態ではありません。旧PNGの保存と現行の参照は[適用記録](../../assets/source/characters/recovery-2026-09-24.json)で確認できます。
+千変迷宮の出現階はフロントラインを基準に掲載しています。ゲーム内の魔物グループ表では両方式の編成を確認できます。くらがり、腐肉鬼、足跡の追跡者はそれぞれ固有の姿で出現します。魔物の習性欄には、予告・発動条件・効果を記載しています。
 
 2026-09-25の素材更新第1便で、共通画像ID `slime`・`skeleton`・`construct` の3点を新しい魔物素材と同じタッチの透過WebPへ換装しました。同じIDを使う各敵も新画像へ切り替わります。[第1便の適用・透過検査記録](../../assets/source/monsters/refresh-2026-09-25-batch1.json)と[生成プロンプト](../../assets/source/monsters/refresh-2026-09-25-batch1-prompts.json)。
 
@@ -41,10 +41,10 @@ AIは優先度の高い順に、条件成立・MP充足・環境による使用�
 
 ### くらがり (kuragari)
 
-<img src="../../assets/images/monsters/wraith.webp" width="160" alt="くらがり">
+<img src="../../assets/images/monsters/kuragari.webp" width="160" alt="くらがり">
 
-画像ID：wraith。実ファイル：[assets/images/monsters/wraith.webp](../../assets/images/monsters/wraith.webp)。
-画像共有：鏡沈みの礼拝堂の迷宮獣・鏡沈みの礼拝堂の守護者・灰時計の書庫の迷宮獣・灰時計の書庫の守護者・星欠けの地下観測所の迷宮獣・星欠けの地下観測所の守護者・腐肉鬼・足跡の追跡者・炉守りの亡霊・祭壇の火守。
+画像ID：monster_kuragari。実ファイル：[assets/images/monsters/kuragari.webp](../../assets/images/monsters/kuragari.webp)。
+画像共有：他の敵定義との共有なし。
 
 習性：なし。
 
@@ -68,10 +68,10 @@ kuragari_hunt：くらがり×1。逃走可。
 
 ### 境渡りの呪詠み (valley_hexer)
 
-<img src="../../assets/images/monsters/dragon.webp" width="160" alt="境渡りの呪詠み">
+<img src="../../assets/images/monsters/valley_hexer.webp" width="160" alt="境渡りの呪詠み">
 
-画像ID：dragon。実ファイル：[assets/images/monsters/dragon.webp](../../assets/images/monsters/dragon.webp)。
-画像共有：黒潮の沈没城の迷宮獣・黒潮の沈没城の守護者・帰還者の深淵の迷宮獣・帰還者の深淵の守護者・谷の飛竜・荊角獣。
+画像ID：monster_valley_hexer。実ファイル：[assets/images/monsters/valley_hexer.webp](../../assets/images/monsters/valley_hexer.webp)。
+画像共有：他の敵定義との共有なし。
 
 習性：なし。
 
@@ -205,7 +205,7 @@ salt_eater_feeding：ソルトイーター×1。逃走可。
 <img src="../../assets/images/monsters/waterwheel_beaver.webp" width="160" alt="水車ビーバー">
 
 画像ID：monster_waterwheel_beaver。実ファイル：[assets/images/monsters/waterwheel_beaver.webp](../../assets/images/monsters/waterwheel_beaver.webp)。
-画像共有：大水車ビーバー（低位）。
+画像共有：他の敵定義との共有なし。
 
 発想：ビーバー＋水車。参照：M006。地域分類：灯守の地下水道。
 
@@ -241,7 +241,7 @@ wild_pair_1：水車ビーバー×1・水門ワニ×1。逃走可。
 <img src="../../assets/images/monsters/sluice_crocodile.webp" width="160" alt="水門ワニ">
 
 画像ID：monster_sluice_crocodile。実ファイル：[assets/images/monsters/sluice_crocodile.webp](../../assets/images/monsters/sluice_crocodile.webp)。
-画像共有：水門獣・深水門ワニ（低位）。
+画像共有：他の敵定義との共有なし。
 
 発想：ワニ＋水門。参照：M024。地域分類：灯守の地下水道。
 
@@ -279,7 +279,7 @@ waterway_croc_eel：水門ワニ×1・通電ウナギの幼体×1。逃走可。
 <img src="../../assets/images/monsters/drill_mole.webp" width="160" alt="ドリルモグラ">
 
 画像ID：monster_drill_mole。実ファイル：[assets/images/monsters/drill_mole.webp](../../assets/images/monsters/drill_mole.webp)。
-画像共有：深掘りモグラ（低位）。
+画像共有：他の敵定義との共有なし。
 
 発想：モグラ＋回転掘削器。参照：M002。地域分類：塩哭きの廃坑。
 
@@ -313,7 +313,7 @@ wild_pair_2：ドリルモグラ×1・陶器アルマジロ×1。逃走可。
 <img src="../../assets/images/monsters/ceramic_armadillo.webp" width="160" alt="陶器アルマジロ">
 
 画像ID：monster_ceramic_armadillo。実ファイル：[assets/images/monsters/ceramic_armadillo.webp](../../assets/images/monsters/ceramic_armadillo.webp)。
-画像共有：殻砕き獣・殻甲アルマジロ・厚殻アルマジロ（低位）。
+画像共有：他の敵定義との共有なし。
 
 発想：アルマジロ＋陶器。参照：M008。地域分類：塩哭きの廃坑。
 
@@ -382,7 +382,7 @@ wild_pair_3：蜜蝋ランプバチ×1・鋸刃カマキリ×1。逃走可。
 <img src="../../assets/images/monsters/saw_mantis.webp" width="160" alt="鋸刃カマキリ">
 
 画像ID：monster_saw_mantis。実ファイル：[assets/images/monsters/saw_mantis.webp](../../assets/images/monsters/saw_mantis.webp)。
-画像共有：大剪定虫。
+画像共有：他の敵定義との共有なし。
 
 発想：カマキリ＋往復のこぎり。参照：M041。地域分類：根喰みの地下庭園。
 
@@ -557,7 +557,7 @@ wild_pair_5：活字ヤマアラシ×1・書庫シミ×1。逃走可。
 <img src="../../assets/images/monsters/vault_mouse.webp" width="160" alt="金庫ネズミ">
 
 画像ID：monster_vault_mouse。実ファイル：[assets/images/monsters/vault_mouse.webp](../../assets/images/monsters/vault_mouse.webp)。
-画像共有：油染みの煤ネズミ・疫病ネズミ。
+画像共有：他の敵定義との共有なし。
 
 発想：ネズミ＋金庫。参照：M013。地域分類：眠れる地下市場。
 
@@ -701,7 +701,9 @@ wild_pair_7：骨くじら×1・碇イカ×1。逃走可。
 
 外見：真鍮の殻に二本の電極、青い火花と銅の脚。
 
-習性：なし。
+習性：殻を叩くと漏電。防御するたびに電荷を1つ蓄える（最大3）。次の放電は電荷の数だけ撃つ。打撃を受けると1つ抜け、他の魔物1体に雷が落ちる。
+
+習性：帯電する殻。放電後、最初に直接攻撃を当てた者が帯電する。次の直接攻撃に雷ダメージが一度加わる。
 
 設計上の役割：雷に耐え、放電の後は殻にこもる
 
@@ -809,7 +811,7 @@ wild_pair_9：虹彩チョウ×1・羅針盤カササギ×1。逃走可。
 
 外見：黒白の翼、方位磁針のような尾、集めた金属の足輪。
 
-習性：なし。
+習性：尾の方位針。隊員を1人指して狙いを予告し、次の手番に尾針で突く。予告中に雷を当てると針が反転し、魔物側を突く。
 
 設計上の役割：尾針で守りの薄い相手を狙う
 
@@ -837,7 +839,7 @@ wild_pair_9：虹彩チョウ×1・羅針盤カササギ×1。逃走可。
 <img src="../../assets/images/monsters/moon_wolf.webp" width="160" alt="月輪オオカミ">
 
 画像ID：monster_moon_wolf。実ファイル：[assets/images/monsters/moon_wolf.webp](../../assets/images/monsters/moon_wolf.webp)。
-画像共有：荒野狼・鏡牙獣。
+画像共有：他の敵定義との共有なし。
 
 発想：オオカミ＋環状の刃。参照：M012。地域分類：帰還者の深淵。
 
@@ -4600,12 +4602,12 @@ garden_root_guardian：大剪定虫×1・殻甲アルマジロ×1。逃走可。
 
 ### 荒野狼 (moor_wolf)
 
-<img src="../../assets/images/monsters/moon_wolf.webp" width="160" alt="荒野狼">
+<img src="../../assets/images/monsters/moor_wolf.webp" width="160" alt="荒野狼">
 
-画像ID：monster_moon_wolf。実ファイル：[assets/images/monsters/moon_wolf.webp](../../assets/images/monsters/moon_wolf.webp)。
-画像共有：月輪オオカミ・鏡牙獣。
+画像ID：monster_moor_wolf。実ファイル：[assets/images/monsters/moor_wolf.webp](../../assets/images/monsters/moor_wolf.webp)。
+画像共有：他の敵定義との共有なし。
 
-習性：なし。
+習性：群れの狙い。狼が通常攻撃か毒牙を当てると獲物を指名。他の荒野狼は次の手番に同じ隊員へ飛びかかる。防御して受けると追った狼が1手スタンする。
 
 基礎能力：HP 49 / MP 8 / STR 14 / VIT 6 / AGI 8 / INT 12。報酬：11G / 17EXP。
 宝箱：野営糧食 1個 / 12.5％。
@@ -4628,10 +4630,10 @@ story_121：荒野狼×1。逃走可。
 
 ### 谷の飛竜 (valley_drake)
 
-<img src="../../assets/images/monsters/dragon.webp" width="160" alt="谷の飛竜">
+<img src="../../assets/images/monsters/valley_drake.webp" width="160" alt="谷の飛竜">
 
-画像ID：dragon。実ファイル：[assets/images/monsters/dragon.webp](../../assets/images/monsters/dragon.webp)。
-画像共有：黒潮の沈没城の迷宮獣・黒潮の沈没城の守護者・帰還者の深淵の迷宮獣・帰還者の深淵の守護者・荊角獣・境渡りの呪詠み。
+画像ID：monster_valley_drake。実ファイル：[assets/images/monsters/valley_drake.webp](../../assets/images/monsters/valley_drake.webp)。
+画像共有：他の敵定義との共有なし。
 
 習性：なし。
 
@@ -4654,12 +4656,14 @@ story_122：谷の飛竜×1。逃走可。
 
 ### 腐肉鬼 (carrion_ghoul)
 
-<img src="../../assets/images/monsters/wraith.webp" width="160" alt="腐肉鬼">
+<img src="../../assets/images/monsters/carrion_ghoul.webp" width="160" alt="腐肉鬼">
 
-画像ID：wraith。実ファイル：[assets/images/monsters/wraith.webp](../../assets/images/monsters/wraith.webp)。
-画像共有：鏡沈みの礼拝堂の迷宮獣・鏡沈みの礼拝堂の守護者・灰時計の書庫の迷宮獣・灰時計の書庫の守護者・星欠けの地下観測所の迷宮獣・星欠けの地下観測所の守護者・足跡の追跡者・くらがり・炉守りの亡霊・祭壇の火守。
+画像ID：monster_carrion_ghoul。実ファイル：[assets/images/monsters/carrion_ghoul.webp](../../assets/images/monsters/carrion_ghoul.webp)。
+画像共有：他の敵定義との共有なし。
 
-習性：なし。
+習性：死んだふり。HPが初めて半分以下になると2巡倒れ込む。追撃は有効。隊員がHP回復を受けるとすぐに起き、回復を受けた隊員に噛みつく。
+
+習性：骨まで喰う。仮死のスケルトンを1手で食べ、自身の最大HPの30％を回復。その骨は復活しない。
 
 基礎能力：HP 49 / MP 8 / STR 14 / VIT 6 / AGI 8 / INT 12。報酬：11G / 17EXP。
 宝箱：解毒薬 1個 / 12.5％。
@@ -4673,6 +4677,8 @@ story_122：谷の飛竜×1。逃走可。
 
 遭遇と参照先：
 
+千変の迷宮の通常遭遇：地下8階。
+
 story_123：腐肉鬼×1。逃走可。
 戦闘開始命令：1スクリプト。q123.scene.gate。全配置の照合は[イベント一覧](../scenarios/EVENT_CATALOG.md)を参照してください。
 
@@ -4680,12 +4686,12 @@ story_123：腐肉鬼×1。逃走可。
 
 ### 荊角獣 (thorn_stag)
 
-<img src="../../assets/images/monsters/dragon.webp" width="160" alt="荊角獣">
+<img src="../../assets/images/monsters/thorn_stag.webp" width="160" alt="荊角獣">
 
-画像ID：dragon。実ファイル：[assets/images/monsters/dragon.webp](../../assets/images/monsters/dragon.webp)。
-画像共有：黒潮の沈没城の迷宮獣・黒潮の沈没城の守護者・帰還者の深淵の迷宮獣・帰還者の深淵の守護者・谷の飛竜・境渡りの呪詠み。
+画像ID：monster_thorn_stag。実ファイル：[assets/images/monsters/thorn_stag.webp](../../assets/images/monsters/thorn_stag.webp)。
+画像共有：他の敵定義との共有なし。
 
-習性：なし。
+習性：荊の角。直接攻撃を受けると攻撃者を荊で絡める。その者が次に直接攻撃すると反動でHPが減る。先に荊角獣へ火を当てると荊がすべて焼け落ちる。
 
 基礎能力：HP 49 / MP 8 / STR 14 / VIT 6 / AGI 8 / INT 12。報酬：11G / 17EXP。
 宝箱：硬い茨 1個 / 12.5％。
@@ -4708,12 +4714,14 @@ story_125：荊角獣×1。逃走可。
 
 ### 借証の泥人形 (debt_golem)
 
-<img src="../../assets/images/monsters/construct.webp" width="160" alt="借証の泥人形">
+<img src="../../assets/images/monsters/debt_golem.webp" width="160" alt="借証の泥人形">
 
-画像ID：construct。実ファイル：[assets/images/monsters/construct.webp](../../assets/images/monsters/construct.webp)。
-画像共有：眠れる地下市場の迷宮獣・眠れる地下市場の守護者・鉄胎の機関廟の迷宮獣・鉄胎の機関廟の守護者・砦の守護獣・詰所の擬態箱・石喰い獣・灰積みゴーレム・炭焼き場の灰積み・塩噴き蟹（低位）・鉱脈の見張り（低位）・結晶ハサミ（低位）。
+画像ID：monster_debt_golem。実ファイル：[assets/images/monsters/debt_golem.webp](../../assets/images/monsters/debt_golem.webp)。
+画像共有：他の敵定義との共有なし。
 
-習性：なし。
+習性：早貸し。MPの空きが6以上の隊員に6MPを貸す。その隊員の次の手番終了時に8MPを回収し、不足1MPにつきHP3を失う。貸主が倒れれば取り立ては消える。
+
+習性：薬の差し押さえ。手を差し出して予告。次の手番までに探索隊が最初に使った薬か調合薬を横取りし、主作用と副作用を自分に受ける。
 
 基礎能力：HP 49 / MP 8 / STR 14 / VIT 6 / AGI 8 / INT 12。報酬：11G / 17EXP。
 宝箱：傷薬 1個 / 12.5％。
@@ -4739,7 +4747,9 @@ story_127：借証の泥人形×1。逃走可。
 画像ID：monster_iron_moth。実ファイル：[assets/images/monsters/iron_moth.webp](../../assets/images/monsters/iron_moth.webp)。
 画像共有：他の敵定義との共有なし。
 
-習性：なし。
+習性：針を喰う。敵味方の返し針かダミー罠を新しい順に1本かじる。針で最大HPの20％を回復。ダミーは空振りになり、以後は見破る。
+
+習性：鉄粉の鱗粉。隊員1人と他の魔物1体に鉄粉を付ける。一方が雷でHPを失うと同量が他方にも流れ、両方の鉄粉が落ちる。
 
 基礎能力：HP 49 / MP 8 / STR 14 / VIT 6 / AGI 8 / INT 12。報酬：11G / 17EXP。
 宝箱：機関部品 1個 / 12.5％。
@@ -4762,10 +4772,10 @@ story_128：鉄喰い蛾×1。逃走可。
 
 ### 砦の守護獣 (last_fort_guard)
 
-<img src="../../assets/images/monsters/construct.webp" width="160" alt="砦の守護獣">
+<img src="../../assets/images/monsters/last_fort_guard.webp" width="160" alt="砦の守護獣">
 
-画像ID：construct。実ファイル：[assets/images/monsters/construct.webp](../../assets/images/monsters/construct.webp)。
-画像共有：眠れる地下市場の迷宮獣・眠れる地下市場の守護者・鉄胎の機関廟の迷宮獣・鉄胎の機関廟の守護者・借証の泥人形・詰所の擬態箱・石喰い獣・灰積みゴーレム・炭焼き場の灰積み・塩噴き蟹（低位）・鉱脈の見張り（低位）・結晶ハサミ（低位）。
+画像ID：monster_last_fort_guard。実ファイル：[assets/images/monsters/last_fort_guard.webp](../../assets/images/monsters/last_fort_guard.webp)。
+画像共有：他の敵定義との共有なし。
 
 習性：なし。
 
@@ -4816,10 +4826,10 @@ story_130：苔冠の小魔×1。逃走可。
 
 ### 詰所の擬態箱 (watchbox_mimic)
 
-<img src="../../assets/images/monsters/construct.webp" width="160" alt="詰所の擬態箱">
+<img src="../../assets/images/monsters/watchbox_mimic.webp" width="160" alt="詰所の擬態箱">
 
-画像ID：construct。実ファイル：[assets/images/monsters/construct.webp](../../assets/images/monsters/construct.webp)。
-画像共有：眠れる地下市場の迷宮獣・眠れる地下市場の守護者・鉄胎の機関廟の迷宮獣・鉄胎の機関廟の守護者・借証の泥人形・砦の守護獣・石喰い獣・灰積みゴーレム・炭焼き場の灰積み・塩噴き蟹（低位）・鉱脈の見張り（低位）・結晶ハサミ（低位）。
+画像ID：monster_watchbox_mimic。実ファイル：[assets/images/monsters/watchbox_mimic.webp](../../assets/images/monsters/watchbox_mimic.webp)。
+画像共有：他の敵定義との共有なし。
 
 習性：なし。
 
@@ -4842,12 +4852,14 @@ story_132：詰所の擬態箱×1。逃走可。
 
 ### 石喰い獣 (stone_eater)
 
-<img src="../../assets/images/monsters/construct.webp" width="160" alt="石喰い獣">
+<img src="../../assets/images/monsters/stone_eater.webp" width="160" alt="石喰い獣">
 
-画像ID：construct。実ファイル：[assets/images/monsters/construct.webp](../../assets/images/monsters/construct.webp)。
-画像共有：眠れる地下市場の迷宮獣・眠れる地下市場の守護者・鉄胎の機関廟の迷宮獣・鉄胎の機関廟の守護者・借証の泥人形・砦の守護獣・詰所の擬態箱・灰積みゴーレム・炭焼き場の灰積み・塩噴き蟹（低位）・鉱脈の見張り（低位）・結晶ハサミ（低位）。
+画像ID：monster_stone_eater。実ファイル：[assets/images/monsters/stone_eater.webp](../../assets/images/monsters/stone_eater.webp)。
+画像共有：他の敵定義との共有なし。
 
-習性：なし。
+習性：石の腹。石を2個持って出現。手番ごとに1個吐く。打撃を受けると1個が飛び出して他の魔物に当たる。空腹時は1手で2個拾う。
+
+習性：石虫の丸呑み。防御した石虫を呑み、次の手番に隊員へ吐いて強打する。スタンさせると石虫が飛び出して魔物1体に岩殻突進する。
 
 基礎能力：HP 85 / MP 8 / STR 22 / VIT 10 / AGI 12 / INT 20。報酬：19G / 29EXP。
 宝箱：発破薬 1個 / 6.25％。
@@ -4861,6 +4873,8 @@ story_132：詰所の擬態箱×1。逃走可。
 
 遭遇と参照先：
 
+千変の迷宮の通常遭遇：地下6階。
+
 story_166：石喰い獣×1。逃走可。
 戦闘開始命令：1スクリプト。q166.scene.trial。全配置の照合は[イベント一覧](../scenarios/EVENT_CATALOG.md)を参照してください。
 
@@ -4868,10 +4882,10 @@ story_166：石喰い獣×1。逃走可。
 
 ### 足跡の追跡者 (footstep_stalker)
 
-<img src="../../assets/images/monsters/wraith.webp" width="160" alt="足跡の追跡者">
+<img src="../../assets/images/monsters/footstep_stalker.webp" width="160" alt="足跡の追跡者">
 
-画像ID：wraith。実ファイル：[assets/images/monsters/wraith.webp](../../assets/images/monsters/wraith.webp)。
-画像共有：鏡沈みの礼拝堂の迷宮獣・鏡沈みの礼拝堂の守護者・灰時計の書庫の迷宮獣・灰時計の書庫の守護者・星欠けの地下観測所の迷宮獣・星欠けの地下観測所の守護者・腐肉鬼・くらがり・炉守りの亡霊・祭壇の火守。
+画像ID：monster_footstep_stalker。実ファイル：[assets/images/monsters/footstep_stalker.webp](../../assets/images/monsters/footstep_stalker.webp)。
+画像共有：他の敵定義との共有なし。
 
 習性：なし。
 
@@ -4894,12 +4908,14 @@ story_171：足跡の追跡者×1。逃走可。
 
 ### 鏡牙獣 (mirror_fang)
 
-<img src="../../assets/images/monsters/moon_wolf.webp" width="160" alt="鏡牙獣">
+<img src="../../assets/images/monsters/mirror_fang.webp" width="160" alt="鏡牙獣">
 
-画像ID：monster_moon_wolf。実ファイル：[assets/images/monsters/moon_wolf.webp](../../assets/images/monsters/moon_wolf.webp)。
-画像共有：月輪オオカミ・荒野狼。
+画像ID：monster_mirror_fang。実ファイル：[assets/images/monsters/mirror_fang.webp](../../assets/images/monsters/mirror_fang.webp)。
+画像共有：他の敵定義との共有なし。
 
-習性：なし。
+習性：最後の術を映す。牙を開いてから次の手番まで、探索隊が最後に使った単体魔法を記憶する。次の手番に術を唱えた本人へ返す。
+
+習性：双子の映し身。開戦時に分身を1体作る。本体の通常攻撃と強打に追撃。単体攻撃に当たると消え、同じ範囲攻撃が本体と分身の双方に当たると破片で隊員全員が傷つく。
 
 基礎能力：HP 94 / MP 8 / STR 24 / VIT 11 / AGI 13 / INT 22。報酬：21G / 32EXP。
 宝箱：青石の護符 1個 / 3.125％。
@@ -5078,10 +5094,10 @@ kagaribi_patrol_pair：灯蛾×1・赤錆の番兵×1。逃走可。
 
 ### 灰積みゴーレム (kagaribi_cinder_golem)
 
-<img src="../../assets/images/monsters/construct.webp" width="160" alt="灰積みゴーレム">
+<img src="../../assets/images/monsters/kagaribi_cinder_golem.webp" width="160" alt="灰積みゴーレム">
 
-画像ID：construct。実ファイル：[assets/images/monsters/construct.webp](../../assets/images/monsters/construct.webp)。
-画像共有：眠れる地下市場の迷宮獣・眠れる地下市場の守護者・鉄胎の機関廟の迷宮獣・鉄胎の機関廟の守護者・借証の泥人形・砦の守護獣・詰所の擬態箱・石喰い獣・炭焼き場の灰積み・塩噴き蟹（低位）・鉱脈の見張り（低位）・結晶ハサミ（低位）。
+画像ID：monster_kagaribi_cinder_golem。実ファイル：[assets/images/monsters/kagaribi_cinder_golem.webp](../../assets/images/monsters/kagaribi_cinder_golem.webp)。
+画像共有：他の敵定義との共有なし。
 
 習性：なし。
 
@@ -5132,10 +5148,10 @@ kagaribi_deep_pair：鎖引き骸骨×1・灰積みゴーレム×1。逃走可�
 
 ### 炉守りの亡霊 (kagaribi_kiln_warden)
 
-<img src="../../assets/images/monsters/wraith.webp" width="160" alt="炉守りの亡霊">
+<img src="../../assets/images/monsters/kagaribi_kiln_warden.webp" width="160" alt="炉守りの亡霊">
 
-画像ID：wraith。実ファイル：[assets/images/monsters/wraith.webp](../../assets/images/monsters/wraith.webp)。
-画像共有：鏡沈みの礼拝堂の迷宮獣・鏡沈みの礼拝堂の守護者・灰時計の書庫の迷宮獣・灰時計の書庫の守護者・星欠けの地下観測所の迷宮獣・星欠けの地下観測所の守護者・腐肉鬼・足跡の追跡者・くらがり・祭壇の火守。
+画像ID：monster_kagaribi_kiln_warden。実ファイル：[assets/images/monsters/kagaribi_kiln_warden.webp](../../assets/images/monsters/kagaribi_kiln_warden.webp)。
+画像共有：他の敵定義との共有なし。
 
 習性：なし。
 
@@ -5157,10 +5173,10 @@ kagaribi_kiln_guard：炉守りの亡霊×1。逃走可。
 
 ### 祭壇の火守 (kagaribi_altar_keeper)
 
-<img src="../../assets/images/monsters/wraith.webp" width="160" alt="祭壇の火守">
+<img src="../../assets/images/monsters/kagaribi_altar_keeper.webp" width="160" alt="祭壇の火守">
 
-画像ID：wraith。実ファイル：[assets/images/monsters/wraith.webp](../../assets/images/monsters/wraith.webp)。
-画像共有：鏡沈みの礼拝堂の迷宮獣・鏡沈みの礼拝堂の守護者・灰時計の書庫の迷宮獣・灰時計の書庫の守護者・星欠けの地下観測所の迷宮獣・星欠けの地下観測所の守護者・腐肉鬼・足跡の追跡者・くらがり・炉守りの亡霊。
+画像ID：monster_kagaribi_altar_keeper。実ファイル：[assets/images/monsters/kagaribi_altar_keeper.webp](../../assets/images/monsters/kagaribi_altar_keeper.webp)。
+画像共有：他の敵定義との共有なし。
 
 習性：なし。
 
@@ -5183,10 +5199,10 @@ kagaribi_altar_guardian：祭壇の火守×1。逃走可。
 
 ### 油染みの煤ネズミ (kagaribi_oil_rat)
 
-<img src="../../assets/images/monsters/vault_mouse.webp" width="160" alt="油染みの煤ネズミ">
+<img src="../../assets/images/monsters/kagaribi_oil_rat.webp" width="160" alt="油染みの煤ネズミ">
 
-画像ID：monster_vault_mouse。実ファイル：[assets/images/monsters/vault_mouse.webp](../../assets/images/monsters/vault_mouse.webp)。
-画像共有：金庫ネズミ・疫病ネズミ。
+画像ID：monster_kagaribi_oil_rat。実ファイル：[assets/images/monsters/kagaribi_oil_rat.webp](../../assets/images/monsters/kagaribi_oil_rat.webp)。
+画像共有：他の敵定義との共有なし。
 
 習性：なし。
 
@@ -5298,10 +5314,10 @@ kagaribi_shallow_patrol_pair：煤けた灯蛾×1・巡回路の赤錆番兵×1�
 
 ### 炭焼き場の灰積み (kagaribi_kiln_golem)
 
-<img src="../../assets/images/monsters/construct.webp" width="160" alt="炭焼き場の灰積み">
+<img src="../../assets/images/monsters/kagaribi_kiln_golem.webp" width="160" alt="炭焼き場の灰積み">
 
-画像ID：construct。実ファイル：[assets/images/monsters/construct.webp](../../assets/images/monsters/construct.webp)。
-画像共有：眠れる地下市場の迷宮獣・眠れる地下市場の守護者・鉄胎の機関廟の迷宮獣・鉄胎の機関廟の守護者・借証の泥人形・砦の守護獣・詰所の擬態箱・石喰い獣・灰積みゴーレム・塩噴き蟹（低位）・鉱脈の見張り（低位）・結晶ハサミ（低位）。
+画像ID：monster_kagaribi_kiln_golem。実ファイル：[assets/images/monsters/kagaribi_kiln_golem.webp](../../assets/images/monsters/kagaribi_kiln_golem.webp)。
+画像共有：他の敵定義との共有なし。
 
 習性：なし。
 
@@ -5382,10 +5398,10 @@ kagaribi_ossuary_deep_pair：納骨堂の残骸兵×1・炭焼き場の灰積み
 
 ### 水門獣 (waterway_sluice_beast)
 
-<img src="../../assets/images/monsters/sluice_crocodile.webp" width="160" alt="水門獣">
+<img src="../../assets/images/monsters/waterway_sluice_beast.webp" width="160" alt="水門獣">
 
-画像ID：monster_sluice_crocodile。実ファイル：[assets/images/monsters/sluice_crocodile.webp](../../assets/images/monsters/sluice_crocodile.webp)。
-画像共有：水門ワニ・深水門ワニ（低位）。
+画像ID：monster_waterway_sluice_beast。実ファイル：[assets/images/monsters/waterway_sluice_beast.webp](../../assets/images/monsters/waterway_sluice_beast.webp)。
+画像共有：他の敵定義との共有なし。
 
 習性：なし。
 
@@ -5408,10 +5424,10 @@ waterway_sluice_guardian：水門獣×1。逃走可。
 
 ### 殻砕き獣 (mine_shellbreaker)
 
-<img src="../../assets/images/monsters/ceramic_armadillo.webp" width="160" alt="殻砕き獣">
+<img src="../../assets/images/monsters/mine_shellbreaker.webp" width="160" alt="殻砕き獣">
 
-画像ID：monster_ceramic_armadillo。実ファイル：[assets/images/monsters/ceramic_armadillo.webp](../../assets/images/monsters/ceramic_armadillo.webp)。
-画像共有：陶器アルマジロ・殻甲アルマジロ・厚殻アルマジロ（低位）。
+画像ID：monster_mine_shellbreaker。実ファイル：[assets/images/monsters/mine_shellbreaker.webp](../../assets/images/monsters/mine_shellbreaker.webp)。
+画像共有：他の敵定義との共有なし。
 
 習性：なし。
 
@@ -5435,10 +5451,10 @@ mine_shell_guardian：殻砕き獣×1。逃走可。
 
 ### 大剪定虫 (garden_great_pruner)
 
-<img src="../../assets/images/monsters/saw_mantis.webp" width="160" alt="大剪定虫">
+<img src="../../assets/images/monsters/garden_great_pruner.webp" width="160" alt="大剪定虫">
 
-画像ID：monster_saw_mantis。実ファイル：[assets/images/monsters/saw_mantis.webp](../../assets/images/monsters/saw_mantis.webp)。
-画像共有：鋸刃カマキリ。
+画像ID：monster_garden_great_pruner。実ファイル：[assets/images/monsters/garden_great_pruner.webp](../../assets/images/monsters/garden_great_pruner.webp)。
+画像共有：他の敵定義との共有なし。
 
 習性：なし。
 
@@ -5460,10 +5476,10 @@ garden_root_guardian：大剪定虫×1・殻甲アルマジロ×1。逃走可。
 
 ### 殻甲アルマジロ (garden_root_shell)
 
-<img src="../../assets/images/monsters/ceramic_armadillo.webp" width="160" alt="殻甲アルマジロ">
+<img src="../../assets/images/monsters/garden_root_shell.webp" width="160" alt="殻甲アルマジロ">
 
-画像ID：monster_ceramic_armadillo。実ファイル：[assets/images/monsters/ceramic_armadillo.webp](../../assets/images/monsters/ceramic_armadillo.webp)。
-画像共有：陶器アルマジロ・殻砕き獣・厚殻アルマジロ（低位）。
+画像ID：monster_garden_root_shell。実ファイル：[assets/images/monsters/garden_root_shell.webp](../../assets/images/monsters/garden_root_shell.webp)。
+画像共有：他の敵定義との共有なし。
 
 習性：転がり甲羅。防御中、仲間を狙った単体の物理攻撃に転がり込んで引き受ける。各巡1回。
 
@@ -5520,10 +5536,10 @@ waterway_croc_eel：水門ワニ×1・通電ウナギの幼体×1。逃走可。
 
 ### 深水門ワニ（低位） (waterway_low_crocodile)
 
-<img src="../../assets/images/monsters/sluice_crocodile.webp" width="160" alt="深水門ワニ（低位）">
+<img src="../../assets/images/monsters/waterway_low_crocodile.webp" width="160" alt="深水門ワニ（低位）">
 
-画像ID：monster_sluice_crocodile。実ファイル：[assets/images/monsters/sluice_crocodile.webp](../../assets/images/monsters/sluice_crocodile.webp)。
-画像共有：水門ワニ・水門獣。
+画像ID：monster_waterway_low_crocodile。実ファイル：[assets/images/monsters/waterway_low_crocodile.webp](../../assets/images/monsters/waterway_low_crocodile.webp)。
+画像共有：他の敵定義との共有なし。
 
 習性：なし。
 
@@ -5550,10 +5566,10 @@ waterway_shallow_b：深水門ワニ（低位）×1・大水車ビーバー（�
 
 ### 大水車ビーバー（低位） (waterway_low_beaver)
 
-<img src="../../assets/images/monsters/waterwheel_beaver.webp" width="160" alt="大水車ビーバー（低位）">
+<img src="../../assets/images/monsters/waterway_low_beaver.webp" width="160" alt="大水車ビーバー（低位）">
 
-画像ID：monster_waterwheel_beaver。実ファイル：[assets/images/monsters/waterwheel_beaver.webp](../../assets/images/monsters/waterwheel_beaver.webp)。
-画像共有：水車ビーバー。
+画像ID：monster_waterway_low_beaver。実ファイル：[assets/images/monsters/waterway_low_beaver.webp](../../assets/images/monsters/waterway_low_beaver.webp)。
+画像共有：他の敵定義との共有なし。
 
 習性：なし。
 
@@ -5634,10 +5650,10 @@ waterway_shallow_b：深水門ワニ（低位）×1・大水車ビーバー（�
 
 ### 厚殻アルマジロ（低位） (mine_low_armadillo)
 
-<img src="../../assets/images/monsters/ceramic_armadillo.webp" width="160" alt="厚殻アルマジロ（低位）">
+<img src="../../assets/images/monsters/mine_low_armadillo.webp" width="160" alt="厚殻アルマジロ（低位）">
 
-画像ID：monster_ceramic_armadillo。実ファイル：[assets/images/monsters/ceramic_armadillo.webp](../../assets/images/monsters/ceramic_armadillo.webp)。
-画像共有：陶器アルマジロ・殻砕き獣・殻甲アルマジロ。
+画像ID：monster_mine_low_armadillo。実ファイル：[assets/images/monsters/mine_low_armadillo.webp](../../assets/images/monsters/mine_low_armadillo.webp)。
+画像共有：他の敵定義との共有なし。
 
 習性：なし。
 
@@ -5666,10 +5682,10 @@ mine_shallow_b：厚殻アルマジロ（低位）×2・塩噴き蟹（低位）
 
 ### 深掘りモグラ（低位） (mine_low_mole)
 
-<img src="../../assets/images/monsters/drill_mole.webp" width="160" alt="深掘りモグラ（低位）">
+<img src="../../assets/images/monsters/mine_low_mole.webp" width="160" alt="深掘りモグラ（低位）">
 
-画像ID：monster_drill_mole。実ファイル：[assets/images/monsters/drill_mole.webp](../../assets/images/monsters/drill_mole.webp)。
-画像共有：ドリルモグラ。
+画像ID：monster_mine_low_mole。実ファイル：[assets/images/monsters/mine_low_mole.webp](../../assets/images/monsters/mine_low_mole.webp)。
+画像共有：他の敵定義との共有なし。
 
 習性：なし。
 
@@ -5700,10 +5716,10 @@ mine_shallow_c：深掘りモグラ（低位）×1・結晶ハサミ（低位）
 
 ### 塩噴き蟹（低位） (mine_low_crab)
 
-<img src="../../assets/images/monsters/construct.webp" width="160" alt="塩噴き蟹（低位）">
+<img src="../../assets/images/monsters/mine_low_crab.webp" width="160" alt="塩噴き蟹（低位）">
 
-画像ID：construct。実ファイル：[assets/images/monsters/construct.webp](../../assets/images/monsters/construct.webp)。
-画像共有：眠れる地下市場の迷宮獣・眠れる地下市場の守護者・鉄胎の機関廟の迷宮獣・鉄胎の機関廟の守護者・借証の泥人形・砦の守護獣・詰所の擬態箱・石喰い獣・灰積みゴーレム・炭焼き場の灰積み・鉱脈の見張り（低位）・結晶ハサミ（低位）。
+画像ID：monster_mine_low_crab。実ファイル：[assets/images/monsters/mine_low_crab.webp](../../assets/images/monsters/mine_low_crab.webp)。
+画像共有：他の敵定義との共有なし。
 
 習性：なし。
 
@@ -5733,10 +5749,10 @@ mine_shallow_c：深掘りモグラ（低位）×1・結晶ハサミ（低位）
 
 ### 鉱脈の見張り（低位） (mine_low_sentinel)
 
-<img src="../../assets/images/monsters/construct.webp" width="160" alt="鉱脈の見張り（低位）">
+<img src="../../assets/images/monsters/mine_low_sentinel.webp" width="160" alt="鉱脈の見張り（低位）">
 
-画像ID：construct。実ファイル：[assets/images/monsters/construct.webp](../../assets/images/monsters/construct.webp)。
-画像共有：眠れる地下市場の迷宮獣・眠れる地下市場の守護者・鉄胎の機関廟の迷宮獣・鉄胎の機関廟の守護者・借証の泥人形・砦の守護獣・詰所の擬態箱・石喰い獣・灰積みゴーレム・炭焼き場の灰積み・塩噴き蟹（低位）・結晶ハサミ（低位）。
+画像ID：monster_mine_low_sentinel。実ファイル：[assets/images/monsters/mine_low_sentinel.webp](../../assets/images/monsters/mine_low_sentinel.webp)。
+画像共有：他の敵定義との共有なし。
 
 習性：なし。
 
@@ -5763,10 +5779,10 @@ mine_shallow_c：深掘りモグラ（低位）×1・結晶ハサミ（低位）
 
 ### 結晶ハサミ（低位） (mine_low_scissors)
 
-<img src="../../assets/images/monsters/construct.webp" width="160" alt="結晶ハサミ（低位）">
+<img src="../../assets/images/monsters/mine_low_scissors.webp" width="160" alt="結晶ハサミ（低位）">
 
-画像ID：construct。実ファイル：[assets/images/monsters/construct.webp](../../assets/images/monsters/construct.webp)。
-画像共有：眠れる地下市場の迷宮獣・眠れる地下市場の守護者・鉄胎の機関廟の迷宮獣・鉄胎の機関廟の守護者・借証の泥人形・砦の守護獣・詰所の擬態箱・石喰い獣・灰積みゴーレム・炭焼き場の灰積み・塩噴き蟹（低位）・鉱脈の見張り（低位）。
+画像ID：monster_mine_low_scissors。実ファイル：[assets/images/monsters/mine_low_scissors.webp](../../assets/images/monsters/mine_low_scissors.webp)。
+画像共有：他の敵定義との共有なし。
 
 習性：なし。
 
@@ -5957,10 +5973,10 @@ kagaribi_oil_beetle_moth：油虫×1・灯蛾×1。逃走可。
 
 ### 疫病ネズミ (plague_rat)
 
-<img src="../../assets/images/monsters/vault_mouse.webp" width="160" alt="疫病ネズミ">
+<img src="../../assets/images/monsters/plague_rat.webp" width="160" alt="疫病ネズミ">
 
-画像ID：monster_vault_mouse。実ファイル：[assets/images/monsters/vault_mouse.webp](../../assets/images/monsters/vault_mouse.webp)。
-画像共有：金庫ネズミ・油染みの煤ネズミ。
+画像ID：monster_plague_rat。実ファイル：[assets/images/monsters/plague_rat.webp](../../assets/images/monsters/plague_rat.webp)。
+画像共有：他の敵定義との共有なし。
 
 外見：黄ばんだ毛皮の下で背骨が浮き、尖った前歯で相手に噛みつきます。
 
@@ -6161,10 +6177,10 @@ boss_3：根喰みの地下庭園の守護者×1・根喰みの地下庭園の�
 
 ### 鏡沈みの礼拝堂の迷宮獣 (guard_4)
 
-<img src="../../assets/images/monsters/wraith.webp" width="160" alt="鏡沈みの礼拝堂の迷宮獣">
+<img src="../../assets/images/monsters/guard_4.webp" width="160" alt="鏡沈みの礼拝堂の迷宮獣">
 
-画像ID：wraith。実ファイル：[assets/images/monsters/wraith.webp](../../assets/images/monsters/wraith.webp)。
-画像共有：鏡沈みの礼拝堂の守護者・灰時計の書庫の迷宮獣・灰時計の書庫の守護者・星欠けの地下観測所の迷宮獣・星欠けの地下観測所の守護者・腐肉鬼・足跡の追跡者・くらがり・炉守りの亡霊・祭壇の火守。
+画像ID：monster_guard_4。実ファイル：[assets/images/monsters/guard_4.webp](../../assets/images/monsters/guard_4.webp)。
+画像共有：他の敵定義との共有なし。
 
 習性：なし。
 
@@ -6193,10 +6209,10 @@ boss_4：鏡沈みの礼拝堂の守護者×1・鏡沈みの礼拝堂の迷宮�
 
 ### 鏡沈みの礼拝堂の守護者 (guard_4_elite)
 
-<img src="../../assets/images/monsters/wraith.webp" width="160" alt="鏡沈みの礼拝堂の守護者">
+<img src="../../assets/images/monsters/guard_4_elite.webp" width="160" alt="鏡沈みの礼拝堂の守護者">
 
-画像ID：wraith。実ファイル：[assets/images/monsters/wraith.webp](../../assets/images/monsters/wraith.webp)。
-画像共有：鏡沈みの礼拝堂の迷宮獣・灰時計の書庫の迷宮獣・灰時計の書庫の守護者・星欠けの地下観測所の迷宮獣・星欠けの地下観測所の守護者・腐肉鬼・足跡の追跡者・くらがり・炉守りの亡霊・祭壇の火守。
+画像ID：monster_guard_4_elite。実ファイル：[assets/images/monsters/guard_4_elite.webp](../../assets/images/monsters/guard_4_elite.webp)。
+画像共有：他の敵定義との共有なし。
 
 習性：なし。
 
@@ -6220,10 +6236,10 @@ boss_4：鏡沈みの礼拝堂の守護者×1・鏡沈みの礼拝堂の迷宮�
 
 ### 灰時計の書庫の迷宮獣 (guard_5)
 
-<img src="../../assets/images/monsters/wraith.webp" width="160" alt="灰時計の書庫の迷宮獣">
+<img src="../../assets/images/monsters/guard_5.webp" width="160" alt="灰時計の書庫の迷宮獣">
 
-画像ID：wraith。実ファイル：[assets/images/monsters/wraith.webp](../../assets/images/monsters/wraith.webp)。
-画像共有：鏡沈みの礼拝堂の迷宮獣・鏡沈みの礼拝堂の守護者・灰時計の書庫の守護者・星欠けの地下観測所の迷宮獣・星欠けの地下観測所の守護者・腐肉鬼・足跡の追跡者・くらがり・炉守りの亡霊・祭壇の火守。
+画像ID：monster_guard_5。実ファイル：[assets/images/monsters/guard_5.webp](../../assets/images/monsters/guard_5.webp)。
+画像共有：他の敵定義との共有なし。
 
 習性：なし。
 
@@ -6252,10 +6268,10 @@ boss_5：灰時計の書庫の守護者×1・灰時計の書庫の迷宮獣×1�
 
 ### 灰時計の書庫の守護者 (guard_5_elite)
 
-<img src="../../assets/images/monsters/wraith.webp" width="160" alt="灰時計の書庫の守護者">
+<img src="../../assets/images/monsters/guard_5_elite.webp" width="160" alt="灰時計の書庫の守護者">
 
-画像ID：wraith。実ファイル：[assets/images/monsters/wraith.webp](../../assets/images/monsters/wraith.webp)。
-画像共有：鏡沈みの礼拝堂の迷宮獣・鏡沈みの礼拝堂の守護者・灰時計の書庫の迷宮獣・星欠けの地下観測所の迷宮獣・星欠けの地下観測所の守護者・腐肉鬼・足跡の追跡者・くらがり・炉守りの亡霊・祭壇の火守。
+画像ID：monster_guard_5_elite。実ファイル：[assets/images/monsters/guard_5_elite.webp](../../assets/images/monsters/guard_5_elite.webp)。
+画像共有：他の敵定義との共有なし。
 
 習性：なし。
 
@@ -6279,10 +6295,10 @@ boss_5：灰時計の書庫の守護者×1・灰時計の書庫の迷宮獣×1�
 
 ### 眠れる地下市場の迷宮獣 (guard_6)
 
-<img src="../../assets/images/monsters/construct.webp" width="160" alt="眠れる地下市場の迷宮獣">
+<img src="../../assets/images/monsters/guard_6.webp" width="160" alt="眠れる地下市場の迷宮獣">
 
-画像ID：construct。実ファイル：[assets/images/monsters/construct.webp](../../assets/images/monsters/construct.webp)。
-画像共有：眠れる地下市場の守護者・鉄胎の機関廟の迷宮獣・鉄胎の機関廟の守護者・借証の泥人形・砦の守護獣・詰所の擬態箱・石喰い獣・灰積みゴーレム・炭焼き場の灰積み・塩噴き蟹（低位）・鉱脈の見張り（低位）・結晶ハサミ（低位）。
+画像ID：monster_guard_6。実ファイル：[assets/images/monsters/guard_6.webp](../../assets/images/monsters/guard_6.webp)。
+画像共有：他の敵定義との共有なし。
 
 習性：なし。
 
@@ -6314,10 +6330,10 @@ market_enforcers：眠れる地下市場の迷宮獣×2。逃走可。
 
 ### 眠れる地下市場の守護者 (guard_6_elite)
 
-<img src="../../assets/images/monsters/construct.webp" width="160" alt="眠れる地下市場の守護者">
+<img src="../../assets/images/monsters/guard_6_elite.webp" width="160" alt="眠れる地下市場の守護者">
 
-画像ID：construct。実ファイル：[assets/images/monsters/construct.webp](../../assets/images/monsters/construct.webp)。
-画像共有：眠れる地下市場の迷宮獣・鉄胎の機関廟の迷宮獣・鉄胎の機関廟の守護者・借証の泥人形・砦の守護獣・詰所の擬態箱・石喰い獣・灰積みゴーレム・炭焼き場の灰積み・塩噴き蟹（低位）・鉱脈の見張り（低位）・結晶ハサミ（低位）。
+画像ID：monster_guard_6_elite。実ファイル：[assets/images/monsters/guard_6_elite.webp](../../assets/images/monsters/guard_6_elite.webp)。
+画像共有：他の敵定義との共有なし。
 
 習性：なし。
 
@@ -6341,10 +6357,10 @@ boss_6：眠れる地下市場の守護者×1・眠れる地下市場の迷宮�
 
 ### 黒潮の沈没城の迷宮獣 (guard_7)
 
-<img src="../../assets/images/monsters/dragon.webp" width="160" alt="黒潮の沈没城の迷宮獣">
+<img src="../../assets/images/monsters/guard_7.webp" width="160" alt="黒潮の沈没城の迷宮獣">
 
-画像ID：dragon。実ファイル：[assets/images/monsters/dragon.webp](../../assets/images/monsters/dragon.webp)。
-画像共有：黒潮の沈没城の守護者・帰還者の深淵の迷宮獣・帰還者の深淵の守護者・谷の飛竜・荊角獣・境渡りの呪詠み。
+画像ID：monster_guard_7。実ファイル：[assets/images/monsters/guard_7.webp](../../assets/images/monsters/guard_7.webp)。
+画像共有：他の敵定義との共有なし。
 
 習性：なし。
 
@@ -6373,10 +6389,10 @@ boss_7：黒潮の沈没城の守護者×1・黒潮の沈没城の迷宮獣×1�
 
 ### 黒潮の沈没城の守護者 (guard_7_elite)
 
-<img src="../../assets/images/monsters/dragon.webp" width="160" alt="黒潮の沈没城の守護者">
+<img src="../../assets/images/monsters/guard_7_elite.webp" width="160" alt="黒潮の沈没城の守護者">
 
-画像ID：dragon。実ファイル：[assets/images/monsters/dragon.webp](../../assets/images/monsters/dragon.webp)。
-画像共有：黒潮の沈没城の迷宮獣・帰還者の深淵の迷宮獣・帰還者の深淵の守護者・谷の飛竜・荊角獣・境渡りの呪詠み。
+画像ID：monster_guard_7_elite。実ファイル：[assets/images/monsters/guard_7_elite.webp](../../assets/images/monsters/guard_7_elite.webp)。
+画像共有：他の敵定義との共有なし。
 
 習性：なし。
 
@@ -6400,10 +6416,10 @@ boss_7：黒潮の沈没城の守護者×1・黒潮の沈没城の迷宮獣×1�
 
 ### 鉄胎の機関廟の迷宮獣 (guard_8)
 
-<img src="../../assets/images/monsters/construct.webp" width="160" alt="鉄胎の機関廟の迷宮獣">
+<img src="../../assets/images/monsters/guard_8.webp" width="160" alt="鉄胎の機関廟の迷宮獣">
 
-画像ID：construct。実ファイル：[assets/images/monsters/construct.webp](../../assets/images/monsters/construct.webp)。
-画像共有：眠れる地下市場の迷宮獣・眠れる地下市場の守護者・鉄胎の機関廟の守護者・借証の泥人形・砦の守護獣・詰所の擬態箱・石喰い獣・灰積みゴーレム・炭焼き場の灰積み・塩噴き蟹（低位）・鉱脈の見張り（低位）・結晶ハサミ（低位）。
+画像ID：monster_guard_8。実ファイル：[assets/images/monsters/guard_8.webp](../../assets/images/monsters/guard_8.webp)。
+画像共有：他の敵定義との共有なし。
 
 習性：なし。
 
@@ -6435,10 +6451,10 @@ machine_sentry：鉄胎の機関廟の迷宮獣×1。逃走可。
 
 ### 鉄胎の機関廟の守護者 (guard_8_elite)
 
-<img src="../../assets/images/monsters/construct.webp" width="160" alt="鉄胎の機関廟の守護者">
+<img src="../../assets/images/monsters/guard_8_elite.webp" width="160" alt="鉄胎の機関廟の守護者">
 
-画像ID：construct。実ファイル：[assets/images/monsters/construct.webp](../../assets/images/monsters/construct.webp)。
-画像共有：眠れる地下市場の迷宮獣・眠れる地下市場の守護者・鉄胎の機関廟の迷宮獣・借証の泥人形・砦の守護獣・詰所の擬態箱・石喰い獣・灰積みゴーレム・炭焼き場の灰積み・塩噴き蟹（低位）・鉱脈の見張り（低位）・結晶ハサミ（低位）。
+画像ID：monster_guard_8_elite。実ファイル：[assets/images/monsters/guard_8_elite.webp](../../assets/images/monsters/guard_8_elite.webp)。
+画像共有：他の敵定義との共有なし。
 
 習性：なし。
 
@@ -6462,10 +6478,10 @@ boss_8：鉄胎の機関廟の守護者×1・鉄胎の機関廟の迷宮獣×1�
 
 ### 星欠けの地下観測所の迷宮獣 (guard_9)
 
-<img src="../../assets/images/monsters/wraith.webp" width="160" alt="星欠けの地下観測所の迷宮獣">
+<img src="../../assets/images/monsters/guard_9.webp" width="160" alt="星欠けの地下観測所の迷宮獣">
 
-画像ID：wraith。実ファイル：[assets/images/monsters/wraith.webp](../../assets/images/monsters/wraith.webp)。
-画像共有：鏡沈みの礼拝堂の迷宮獣・鏡沈みの礼拝堂の守護者・灰時計の書庫の迷宮獣・灰時計の書庫の守護者・星欠けの地下観測所の守護者・腐肉鬼・足跡の追跡者・くらがり・炉守りの亡霊・祭壇の火守。
+画像ID：monster_guard_9。実ファイル：[assets/images/monsters/guard_9.webp](../../assets/images/monsters/guard_9.webp)。
+画像共有：他の敵定義との共有なし。
 
 習性：なし。
 
@@ -6494,10 +6510,10 @@ boss_9：星欠けの地下観測所の守護者×1・星欠けの地下観測�
 
 ### 星欠けの地下観測所の守護者 (guard_9_elite)
 
-<img src="../../assets/images/monsters/wraith.webp" width="160" alt="星欠けの地下観測所の守護者">
+<img src="../../assets/images/monsters/guard_9_elite.webp" width="160" alt="星欠けの地下観測所の守護者">
 
-画像ID：wraith。実ファイル：[assets/images/monsters/wraith.webp](../../assets/images/monsters/wraith.webp)。
-画像共有：鏡沈みの礼拝堂の迷宮獣・鏡沈みの礼拝堂の守護者・灰時計の書庫の迷宮獣・灰時計の書庫の守護者・星欠けの地下観測所の迷宮獣・腐肉鬼・足跡の追跡者・くらがり・炉守りの亡霊・祭壇の火守。
+画像ID：monster_guard_9_elite。実ファイル：[assets/images/monsters/guard_9_elite.webp](../../assets/images/monsters/guard_9_elite.webp)。
+画像共有：他の敵定義との共有なし。
 
 習性：なし。
 
@@ -6521,10 +6537,10 @@ boss_9：星欠けの地下観測所の守護者×1・星欠けの地下観測�
 
 ### 帰還者の深淵の迷宮獣 (guard_10)
 
-<img src="../../assets/images/monsters/dragon.webp" width="160" alt="帰還者の深淵の迷宮獣">
+<img src="../../assets/images/monsters/guard_10.webp" width="160" alt="帰還者の深淵の迷宮獣">
 
-画像ID：dragon。実ファイル：[assets/images/monsters/dragon.webp](../../assets/images/monsters/dragon.webp)。
-画像共有：黒潮の沈没城の迷宮獣・黒潮の沈没城の守護者・帰還者の深淵の守護者・谷の飛竜・荊角獣・境渡りの呪詠み。
+画像ID：monster_guard_10。実ファイル：[assets/images/monsters/guard_10.webp](../../assets/images/monsters/guard_10.webp)。
+画像共有：他の敵定義との共有なし。
 
 習性：なし。
 
@@ -6553,10 +6569,10 @@ boss_10：帰還者の深淵の守護者×1・帰還者の深淵の迷宮獣×1�
 
 ### 帰還者の深淵の守護者 (guard_10_elite)
 
-<img src="../../assets/images/monsters/dragon.webp" width="160" alt="帰還者の深淵の守護者">
+<img src="../../assets/images/monsters/guard_10_elite.webp" width="160" alt="帰還者の深淵の守護者">
 
-画像ID：dragon。実ファイル：[assets/images/monsters/dragon.webp](../../assets/images/monsters/dragon.webp)。
-画像共有：黒潮の沈没城の迷宮獣・黒潮の沈没城の守護者・帰還者の深淵の迷宮獣・谷の飛竜・荊角獣・境渡りの呪詠み。
+画像ID：monster_guard_10_elite。実ファイル：[assets/images/monsters/guard_10_elite.webp](../../assets/images/monsters/guard_10_elite.webp)。
+画像共有：他の敵定義との共有なし。
 
 習性：なし。
 

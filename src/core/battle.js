@@ -1,3 +1,5 @@
+import {beginBestiary, bestiaryTurn, bestiaryHit, collectLoans, claimedMedicine, rememberSpell, afterBestiaryAttack, onPartyHealed} from './bestiary-combat.js';
+import {bestiaryHabits} from './bestiary-habits.js';
 import {afterIncomingHit,aimBeacon,finishHitEffects,forgetReturnTarget,magicPaid,passHealing,protectedDamage,swingPendulum,trapRoundEnd,trapSpellCost,turnFork} from './battle-trap-effects.js';
 import {giveMedicine,chooseHerbalistMedicine} from './medicines.js';
 import {bellBlocksDamage,disarmBattleTrap,afterTrapAction,placementProblem,goblinInductionTarget,inducibleTraps,induceBattleTrap,trapKey,prepareAmbushTraps,setBattleTrap,settleTrapDeaths,snareAttack,spreadTrapFire,trapDamageRate,viseStopsCover} from './battle-traps.js';
@@ -66,6 +68,10 @@ export function startBattle(engine,id,continuations,options={}){
   if(options.manualTurns===true)engine.state.battle.manualTurns=true;
   if(encounter.reinforcements)engine.state.battle.reinforcements=[];
   syncFamilyBattle(engine);
+  if(engine.state.battle.enemies.some(e=>e.habits?.some(h=>Object.hasOwn(bestiaryHabits,h)))){
+    engine.state.battle.bestiary=true;
+    beginBestiary(engine);
+  }
   resolvePreemptive(engine,encounter,options);
   if(engine.state.battle.preemptive?.side==='enemies')prepareAmbushTraps(engine);
   prepareFrontlineRound(engine,(u,on,attacker)=>frontlineReact(engine,u,on,attacker));
@@ -204,7 +210,7 @@ export function applySkill(engine,source,target,skill,skillId,enemySource=false,
 function applySkillEffects(engine,source,target,skill,skillId,enemySource,itemId,checkAccuracy,series,physicalPower,feedback,habitImpacts,trapAction){
   let damageTotal=0,critical=null,wakeChecked=false;
   const b=engine.state.battle,s=engine.state;
-  if(isFrontline(s)&&!frontlinePresent(s,target))return 0;
+  if(target.swallowedBy || isFrontline(s)&&!frontlinePresent(s,target))return 0;
   const sourceStats=series?.snapshot.sourceStats??(enemySource?enemyStats(engine,source):engine.stats(source.id));
   const targetStats=series?.snapshot.targetStats??(target.instance?enemyStats(engine,target):engine.stats(target.id));
   const powers=enemySource?{}:passives(engine.data,s,source.id),targetName=target.name??engine.data.actors[target.id]?.name;
@@ -248,7 +254,10 @@ function applySkillEffects(engine,source,target,skill,skillId,enemySource,itemId
       continue;
     }
     if(effect.type==='disarm_trap'){disarmBattleTrap(engine,source);continue;}
-    if(effect.type==='medicine'){giveMedicine(engine,target,targetStats.hp,effect,skill,source);continue;}
+    if(effect.type==='medicine'){
+      giveMedicine(engine,target,targetStats.hp,effect,skill,source);
+      if(effect.healRate&&b?.bestiary)onPartyHealed(engine,target,(...args)=>instinctCast(engine,...args));continue;
+    }
     if(effect.type==='frontline_remove'){removeFrontline(engine,target);break;}
     if(effect.type==='frontline_knockback'){const loss=knockbackFrontline(engine,target,effect);damageTotal+=loss;if(loss){wakeOnDamage(engine,target);sootOnHit(engine,source,target);}recordDefeated(engine,false,source);continue;}
     if(effect.type==='stun'){
@@ -268,6 +277,10 @@ function applySkillEffects(engine,source,target,skill,skillId,enemySource,itemId
     }
     if(effect.type==='guard'){
       applyGuard(b,target,effect.level??1);
+      if(b.bestiary&&hasMonsterHabit(engine.data,target,'shell_capacitor')){
+        const st=target.instinct??={};st.charge=Math.min(3,(st.charge??0)+1);
+        b.log.push(target.name+'が電荷を蓄えた。現在'+st.charge+'。');
+      }
       (b?.log??s.log).push(`${targetName}は守りを固めた。`);continue;
     }
     if(effect.type==='buff'){if(dungeonEffectActive(engine.data,s,'buff',effect.buff)){addBuff(engine,effect.buff,target,source,skillId);(b?.log??s.log).push(`${targetName}：${engine.data.buffs[effect.buff].name}。`);}continue;}
@@ -303,7 +316,7 @@ function applySkillEffects(engine,source,target,skill,skillId,enemySource,itemId
       if(feedback){feedback.critical=Boolean(critical);feedback.guarded=guardRate<1;feedback.weak=elementScale*fireRate>1;feedback.resisted=elementScale*fireRate<1;}
       const taken=series?.snapshot.taken??(target.instance?1:(passives(engine.data,s,target.id).damageTaken??1));
       const oilCoat = hasMonsterHabit(engine.data,target,'oil_coat');
-      const slimeHit=b?.familyField || oilCoat ? slimeHitType(engine.data,source,skill,skillId,physical,projectile) : null;
+      const slimeHit=b?.familyField || b?.bestiary || oilCoat ? slimeHitType(engine.data,source,skill,skillId,physical,projectile) : null;
       const familyScale=familyPower(engine,source,target)*(slimeHit?slimePower(engine.data,target,slimeHit):1);
       let damage=guardRate===0?0:Math.max(1,Math.floor(Math.floor(raw)*power*guardRate*elementScale*taken*familyScale));
       if(series?.basis==='final'){const index=skill.effects.indexOf(effect);series.finalBase[index]??=damage;damage=Math.max(0,Math.floor(series.finalBase[index]*series.factor));}
@@ -327,6 +340,7 @@ function applySkillEffects(engine,source,target,skill,skillId,enemySource,itemId
       if(b?.traps)afterIncomingHit(engine,source,target,lost);
       (b?.log??s.log).push(`${enemySource?source.name:engine.data.actors[source.id].name}の${skill.name}。${critical?(enemySource?'痛恨の一撃！':'会心の一撃！'):''}${targetName}に${damage}。`);
       recordDefeated(engine,false,source,Boolean(feedback?.linkedLoss));
+      if(lost>0&&b?.bestiary)bestiaryHit(engine,source,target,{element,loss:lost,contact:slimeHit.contact,blunt:slimeHit.blunt});
       if(damage>0)skeletonAfterDamage(engine,target);
       if (damage > 0 && element === 'fire') igniteOil(engine,target);
       if(oilCoat && slimeHit.contact && !source.instance && applyStatus(engine.data,s,source,'oiled')){
@@ -349,6 +363,7 @@ function applySkillEffects(engine,source,target,skill,skillId,enemySource,itemId
       if(isFrontline(s)&&target.hp<=0&&restored>0){const next=frontlineRevivePosition(s,target);if(next===false)return 0;b.frontline.positions[unitKey(target)]={...next};}
       if(isGrid(s)&&target.hp<=0&&restored>0){const next=revivePosition(s,target);if(next===false)return 0;b.grid.positions[unitKey(target)]={...next};}
       target.hp+=restored;(b?.log??s.log).push(`${targetName}のHPが${restored}回復。`);
+      if(b?.bestiary)onPartyHealed(engine,target,(...args)=>instinctCast(engine,...args));
     }
     if(effect.type==='drain_mp'){const spent=Math.min(target.mp,Math.floor(raw));target.mp-=spent;(b?.log??s.log).push(`${targetName}のMPが${spent}減少。`);}
     if(effect.type==='restore_mp'){const restored=Math.min(targetStats.mp-target.mp,Math.floor(raw));target.mp+=restored;(b?.log??s.log).push(`${targetName}のMPが${restored}回復。`);}
@@ -479,6 +494,11 @@ function useSkill(engine,source,targets,skill,skillId,enemySource=false,itemId=n
   } else targets=misfireTargets(engine,source,targets,skill,skillId,itemId);
   if(!torchPool&&targets.length===1&&!targets[0].instance)targets=[coveredTarget(engine,targets[0],skill)];
   targets=sampleSkillTargets(engine,source,skill,skillId,targets);
+  if(engine.state.battle.bestiary){
+    const claimant=claimedMedicine(engine,source,skill,itemId);
+    if(claimant)targets=[claimant];
+    rememberSpell(engine,source,skill,skillId,itemId);
+  }
   const defended=familyIntercept(engine,source,targets,skill);
   targets=defended[0]===targets[0]?rollingShellIntercept(engine,source,defended,skill,skillId):defended;
   const trapAction=selectedTrap?{selectedTrap}:{};
@@ -540,6 +560,16 @@ function useSkill(engine,source,targets,skill,skillId,enemySource=false,itemId=n
     if (skillId==='soot_beetle_dust') emitFeedback(engine,{effects:['fade_out'],targets:[origin],phase:'defeat'});
   }
   if(engine.state.battle.traps)finishTrapAction(engine,source,targets,results,skill,skillId,itemId);
+  if(engine.state.battle.bestiary){
+    afterBestiaryAttack(engine,source,results,skillId,reaction,(...args)=>instinctCast(engine,...args));
+    if(!reaction&&skillId==='discharge'&&hasMonsterHabit(engine.data,source,'shell_capacitor')){
+      const st=source.instinct??={},shots=st.charge??0;st.charge=0;st.live=true;
+      for(let i=1;i<shots&&battleAlive(engine.state,source);i++){
+        const foes=engine.state.members.map(id=>engine.state.actors[id]).filter(u=>battleAlive(engine.state,u));
+        if(!foes.length)break;instinctCast(engine,source,foes[Math.floor(engine.random()*foes.length)],'discharge','殻の連続放電');
+      }
+    }
+  }
   wetAfterSkill(engine,source,skill);
   return results;
 }
@@ -696,6 +726,13 @@ function consumeEnemyActionBuffs(engine,enemy,act){
   const b=engine.state.battle,consumed=actionBuffs(engine.data,b,unitKey(enemy));
   try{return act();}finally{if(b.traps && !enemy.guard)forgetTrapGuard(b,enemy);b.buffs=b.buffs.filter(entry=>!consumed.includes(entry));}
 }
+// Triggered bestiary actions reuse the named skill's effects, hit reactions and presentation.
+export function instinctCast(engine,source,target,id,label,originalCaster,reaction=true){
+  const skill=originalCaster?effectiveSkill(engine.data,engine.state,originalCaster,id):engine.data.skills[id];
+  if(!battleAlive(engine.state,source)||!battleAlive(engine.state,target)||!skill||
+      statusAbilityReason(engine.data,engine.state,source,id)||dungeonAbilityReason(engine.data,engine.state,id,'battle.skill'))return;
+  return useSkill(engine,source,[target],{...skill,name:label},id,Boolean(source.instance),null,reaction);
+}
 function familyCast(engine,source,targets,skillId,reaction=false) {
   const {data,state}=engine,skill=data.skills[skillId];
   if (!targets.length||!skill||source.mp<trapSpellCost(engine,source,skillId,skill).mp||statusAbilityReason(data,state,source,skillId)||dungeonAbilityReason(data,state,skillId,'battle.skill')) return;
@@ -708,6 +745,7 @@ function performEnemyAction(engine,enemy,bonus=false){
     const wasGuarding = enemy.guard;
     clearGuard(b,enemy,true);
     if(consumeStun(engine,enemy)||actionOverridden(engine,enemy))return;
+    if(b.bestiary&&bestiaryTurn(engine,enemy,(source,target,id,label,caster)=>instinctCast(engine,source,target,id,label,caster,false)))return;
     if (wasGuarding && hasMonsterHabit(engine.data,enemy,'armadillo_rampage') &&
         !statusAbilityReason(engine.data,s,enemy,'armadillo_rampage') && !dungeonAbilityReason(engine.data,s,'armadillo_rampage','battle.skill')) {
       return performSkill(engine,enemy,{skill:engine.data.skills.armadillo_rampage,skillId:'armadillo_rampage'});
@@ -763,7 +801,7 @@ function buildTurnQueue(engine){
   const s=engine.state,b=s.battle;
   const entries=[
     ...s.members.filter(id=>battleAlive(s,s.actors[id])&&!b.acted.includes(id)).map((id,i)=>({key:'actor:'+id,agi:engine.stats(id).agi+slimeInitiative(engine,s.actors[id]),order:i})),
-    ...b.enemies.filter(e=>battleAlive(s,e)).map((enemy,i)=>({key:unitKey(enemy),agi:enemyStats(engine,enemy).agi+slimeInitiative(engine,enemy),order:s.members.length+i}))
+    ...b.enemies.filter(e=>battleAlive(s,e)&&!e.mirrorOf).map((enemy,i)=>({key:unitKey(enemy),agi:enemyStats(engine,enemy).agi+slimeInitiative(engine,enemy),order:s.members.length+i}))
   ];
   return entries.sort((a,c)=>c.agi-a.agi||a.order-c.order).map(entry=>entry.key);
 }
@@ -832,6 +870,7 @@ export function continuePreemptive(engine){
 function finishAction(engine,actorId,consumed=[]){
   const s=engine.state,b=s.battle;if(!b)return;
   b.buffs=b.buffs.filter(entry=>!consumed.includes(entry));
+  if(b.bestiary)collectLoans(engine,s.actors[actorId]);
   if(b.preemptive?.side==='allies'){if(--b.preemptive.remaining===0)delete b.preemptive;}
   else{b.acted.push(actorId);b.turnIndex++;}
   if(s.members.every(id=>!battleAlive(engine.state,s.actors[id]))){endBattle(engine,'lose');return;}

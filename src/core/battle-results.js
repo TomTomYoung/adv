@@ -8,9 +8,10 @@ import {commandsAt,pushBranch,pump} from './script.js';
 // Rewards are committed once. The persisted cursor only advances their messages.
 export function beginBattleResult(engine,battle){
   const {state:s,data:d}=engine;
-  const gold=battle.enemies.reduce((n,e)=>n+e.rewards.gold,0),xp=battle.enemies.reduce((n,e)=>n+e.rewards.xp,0);
+  const realEnemies=battle.enemies.filter(e=>!e.mirrorOf);
+  const gold=realEnemies.reduce((n,e)=>n+e.rewards.gold,0),xp=realEnemies.reduce((n,e)=>n+e.rewards.xp,0);
   const recipients=s.members.filter(id=>battleAlive({...s,battle},s.actors[id]));
-  const gems=battleGems(d,battle);addGems(s,gems);
+  const gems=battleGems(d,{...battle,enemies:realEnemies});addGems(s,gems);
   // Old saves without the marker finish with the original fixed enemy rewards.
   const experience=battle.pacedExperience
     ? Object.fromEntries(recipients.map(id=>[id,formationExperience(d,d.encounters[battle.encounter],s.actors[id].level,s.records.encounters[battle.encounter])]))
@@ -43,7 +44,7 @@ function treasure(engine){
   const r=engine.state.battleResult,counts={};
   // One independent lottery per defeated monster. A chest groups all winning items.
   for(const [index,id] of reinforcementRoster(engine.data.encounters[r.encounter],r.reinforcements,undefined,engine.data.enemies).entries()){
-    if(r.eatenBerries?.includes(index))continue;
+    if(r.eatenBerries?.includes(index)||r.reinforcements?.[index-engine.data.encounters[r.encounter].enemies.length]?.kind==='image')continue;
     const drop=engine.data.enemies[id].drop;
     if(drop&&drop.chance>0&&engine.random()<drop.chance)counts[drop.item]=(counts[drop.item]??0)+1;
   }
@@ -82,7 +83,7 @@ export function battleResultErrors(data,s){
   if(['result','level'].includes(r.phase)){
     if(r.drops!==null||r.phase==='result'&&r.index!==0||r.phase==='level'&&r.index>=r.levels.length)return fail();
   }else{
-    const possible={};for(const [i,id] of roster.entries()){if(r.eatenBerries?.includes(i))continue;const drop=data.enemies[id].drop;if(drop?.chance>0)possible[drop.item]=(possible[drop.item]??0)+1;}
+    const possible={};for(const [i,id] of roster.entries()){if(r.eatenBerries?.includes(i)||r.reinforcements?.[i-data.encounters[r.encounter].enemies.length]?.kind==='image')continue;const drop=data.enemies[id].drop;if(drop?.chance>0)possible[drop.item]=(possible[drop.item]??0)+1;}
     if(!Array.isArray(r.drops)||!r.drops.length||new Set(r.drops.map(v=>v?.item)).size!==r.drops.length||r.drops.some(v=>!isRecord(v)||!possible[v.item]||!Number.isInteger(v.count)||v.count<1||v.count>possible[v.item])||r.index>=r.drops.length||r.phase==='chest'&&r.index!==0)return fail();
   }
   if(r.gems!==undefined&&(!Number.isSafeInteger(r.gems)||r.gems<0||r.gems>roster.reduce((sum,id)=>sum+(data.expedition?.enemyGems[id]??0),0)))return fail();
