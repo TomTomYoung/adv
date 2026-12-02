@@ -107,7 +107,19 @@ function adapt(original,plan){
       return O(o.id,sites[place][0]+'へ',workScene,[],{once:false,when:condition,companions:companions(from,place,n,o)});
     }
     for(const n of nodes.values()){
-      const options=n.options.map(o=>buildChoice(n,o));
+      const options=n.options.flatMap(o=>{
+        if(id!=='q128'||n.id!=='test'||o.id!=='replica')return buildChoice(n,o);
+        const paid=completed('test_replica'),unpaid=not(paid);
+        sceneAt('replica_ready','test','職人が複製鎧に磨き薬を塗った。武器商ベルが運ぶのを手伝ってくれる。',[
+          O('carry','複製鎧を倉へ運ぶ','replica_swarm',[],walk),
+          O('back','作業台に置いて選び直す','test',[],walk)]);
+        sceneAt('replica_swarm','swarm','ベルが複製鎧を棚の前に置いた。蛾が集まり始めている。',[
+          O('perform','複製鎧で蛾を誘い、巣の核を除く',o.to,[terminal(o.to)]),
+          O('back','複製鎧を作業台へ持ち帰る','test',[],walk)]);
+        return [
+          O(o.id,'40Gで複製鎧を用意する','replica_ready',[],{cost:o.cost,when:unpaid,visibleWhen:unpaid}),
+          O('carry_replica','用意した複製鎧を倉へ運ぶ','replica_swarm',[],{...walk,when:paid,visibleWhen:paid})];
+      });
       if(id==='q200'&&n.id==='reply'){
         for(const [key,place] of [['a','lighthouse'],['b','river']]){
           const condition=not(answeredProposal(place)),stop='reply_'+place;

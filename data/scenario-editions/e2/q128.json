@@ -194,6 +194,79 @@
           }
         },
         {
+          "id": "replica_ready",
+          "script": "q128.field.replica_ready",
+          "assertion": {
+            "title": "磨き薬の作業台",
+            "place": "test",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q128.values.guide0At"
+                  },
+                  "right": "test"
+                },
+                "display": {
+                  "x": 30,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              },
+              {
+                "entity": "testResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q128.values.testResidentAt"
+                  },
+                  "right": "test"
+                },
+                "display": {
+                  "x": 70,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "replica_swarm",
+          "script": "q128.field.replica_swarm",
+          "assertion": {
+            "title": "蛾の集まる倉",
+            "place": "swarm",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q128.values.guide0At"
+                  },
+                  "right": "swarm"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
           "id": "test_fight_site",
           "script": "q128.field.test_fight_site",
           "assertion": {
@@ -260,6 +333,34 @@
                   "scale": 1,
                   "cardScale": 1,
                   "layer": 1
+                }
+              }
+            ],
+            "requires": true
+          }
+        },
+        {
+          "id": "heirloom_use_site",
+          "script": "q128.field.heirloom_use_site",
+          "assertion": {
+            "title": "蛾の集まる倉",
+            "place": "swarm",
+            "cast": [
+              {
+                "entity": "guide0",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q128.values.guide0At"
+                  },
+                  "right": "swarm"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
                 }
               }
             ],
@@ -438,6 +539,79 @@
         }
       },
       {
+        "id": "replica_ready",
+        "script": "q128.field.replica_ready",
+        "assertion": {
+          "title": "磨き薬の作業台",
+          "place": "test",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q128.values.guide0At"
+                },
+                "right": "test"
+              },
+              "display": {
+                "x": 30,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            },
+            {
+              "entity": "testResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q128.values.testResidentAt"
+                },
+                "right": "test"
+              },
+              "display": {
+                "x": 70,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "replica_swarm",
+        "script": "q128.field.replica_swarm",
+        "assertion": {
+          "title": "蛾の集まる倉",
+          "place": "swarm",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q128.values.guide0At"
+                },
+                "right": "swarm"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
         "id": "test_fight_site",
         "script": "q128.field.test_fight_site",
         "assertion": {
@@ -504,6 +678,34 @@
                 "scale": 1,
                 "cardScale": 1,
                 "layer": 1
+              }
+            }
+          ],
+          "requires": true
+        }
+      },
+      {
+        "id": "heirloom_use_site",
+        "script": "q128.field.heirloom_use_site",
+        "assertion": {
+          "title": "蛾の集まる倉",
+          "place": "swarm",
+          "cast": [
+            {
+              "entity": "guide0",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q128.values.guide0At"
+                },
+                "right": "swarm"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
               }
             }
           ],
@@ -741,6 +943,42 @@
         ]
       },
       {
+        "id": "replica_ready",
+        "text": "職人が複製鎧に磨き薬を塗った。武器商ベルが運ぶのを手伝ってくれる。",
+        "options": [
+          {
+            "id": "carry",
+            "text": "複製鎧を倉へ運ぶ",
+            "to": "replica_swarm",
+            "action": "replica_ready_carry"
+          },
+          {
+            "id": "back",
+            "text": "作業台に置いて選び直す",
+            "to": "test",
+            "action": "replica_ready_back"
+          }
+        ]
+      },
+      {
+        "id": "replica_swarm",
+        "text": "ベルが複製鎧を棚の前に置いた。蛾が集まり始めている。",
+        "options": [
+          {
+            "id": "perform",
+            "text": "複製鎧で蛾を誘い、巣の核を除く",
+            "to": "@replica",
+            "action": "replica_swarm_perform"
+          },
+          {
+            "id": "back",
+            "text": "複製鎧を作業台へ持ち帰る",
+            "to": "test",
+            "action": "replica_swarm_back"
+          }
+        ]
+      },
+      {
         "id": "test_fight_site",
         "text": "蛾の群れが薬品の残った棚へ集まる。",
         "options": [
@@ -766,10 +1004,49 @@
         "options": [
           {
             "id": "replica",
-            "text": "40Gで複製鎧を用意し、巣の核を除く",
-            "to": "@replica",
+            "text": "40Gで複製鎧を用意する",
+            "to": "replica_ready",
             "action": "test_replica",
-            "when": true
+            "when": {
+              "op": "not",
+              "arg": {
+                "op": "contains",
+                "left": {
+                  "ref": "stories.q128.events"
+                },
+                "right": "test_replica"
+              }
+            },
+            "visibleWhen": {
+              "op": "not",
+              "arg": {
+                "op": "contains",
+                "left": {
+                  "ref": "stories.q128.events"
+                },
+                "right": "test_replica"
+              }
+            }
+          },
+          {
+            "id": "carry_replica",
+            "text": "用意した複製鎧を倉へ運ぶ",
+            "to": "replica_swarm",
+            "action": "test_carry_replica",
+            "when": {
+              "op": "contains",
+              "left": {
+                "ref": "stories.q128.events"
+              },
+              "right": "test_replica"
+            },
+            "visibleWhen": {
+              "op": "contains",
+              "left": {
+                "ref": "stories.q128.events"
+              },
+              "right": "test_replica"
+            }
           },
           {
             "id": "ask",
@@ -788,13 +1065,32 @@
         ]
       },
       {
+        "id": "heirloom_use_site",
+        "text": "蛾の群れが薬品の残った棚へ集まる。",
+        "options": [
+          {
+            "id": "perform",
+            "text": "鎧を餌にして巣の核を除く",
+            "to": "@heirloom",
+            "action": "heirloom_use_site_perform",
+            "when": true
+          },
+          {
+            "id": "back",
+            "text": "家宝の保管室へ戻る",
+            "to": "heirloom",
+            "action": "heirloom_use_site_back"
+          }
+        ]
+      },
+      {
         "id": "heirloom",
         "text": "「中身のない名誉より、使える道具を守る」当主は歯形が残ることを承知し、鎧の使用に同意した。",
         "options": [
           {
             "id": "use",
-            "text": "鎧を餌にして巣の核を除く",
-            "to": "@heirloom",
+            "text": "蛾の集まる倉へ",
+            "to": "heirloom_use_site",
             "action": "heirloom_use",
             "when": true
           },
@@ -1445,6 +1741,116 @@
         }
       ]
     },
+    "q128.field.replica_ready": {
+      "storyQuest": "q128",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q128",
+          "scene": "replica_ready"
+        },
+        {
+          "op": "narrate",
+          "text": "職人が複製鎧に磨き薬を塗った。武器商ベルが運ぶのを手伝ってくれる。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "carry",
+              "text": "複製鎧を倉へ運ぶ",
+              "storyAction": {
+                "quest": "q128",
+                "action": "replica_ready_carry"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q128",
+                  "action": "replica_ready_carry"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "作業台に置いて選び直す",
+              "storyAction": {
+                "quest": "q128",
+                "action": "replica_ready_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q128",
+                  "action": "replica_ready_back"
+                },
+                {
+                  "op": "jump",
+                  "script": "q128.field.test"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q128.field.replica_swarm": {
+      "storyQuest": "q128",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q128",
+          "scene": "replica_swarm"
+        },
+        {
+          "op": "narrate",
+          "text": "ベルが複製鎧を棚の前に置いた。蛾が集まり始めている。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "perform",
+              "text": "複製鎧で蛾を誘い、巣の核を除く",
+              "storyAction": {
+                "quest": "q128",
+                "action": "replica_swarm_perform"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q128",
+                  "action": "replica_swarm_perform"
+                },
+                {
+                  "op": "jump",
+                  "script": "q128.field.end.replica"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "複製鎧を作業台へ持ち帰る",
+              "storyAction": {
+                "quest": "q128",
+                "action": "replica_swarm_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q128",
+                  "action": "replica_swarm_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "q128.field.test_fight_site": {
       "storyQuest": "q128",
       "commands": [
@@ -1536,12 +1942,31 @@
           "options": [
             {
               "id": "replica",
-              "text": "40Gで複製鎧を用意し、巣の核を除く",
+              "text": "40Gで複製鎧を用意する",
               "storyAction": {
                 "quest": "q128",
                 "action": "test_replica"
               },
-              "condition": true,
+              "condition": {
+                "op": "not",
+                "arg": {
+                  "op": "contains",
+                  "left": {
+                    "ref": "stories.q128.events"
+                  },
+                  "right": "test_replica"
+                }
+              },
+              "visibleWhen": {
+                "op": "not",
+                "arg": {
+                  "op": "contains",
+                  "left": {
+                    "ref": "stories.q128.events"
+                  },
+                  "right": "test_replica"
+                }
+              },
               "requirement": "40Gを支払う。",
               "commands": [
                 {
@@ -1551,7 +1976,37 @@
                 },
                 {
                   "op": "jump",
-                  "script": "q128.field.end.replica"
+                  "script": "q128.field.replica_ready"
+                }
+              ]
+            },
+            {
+              "id": "carry_replica",
+              "text": "用意した複製鎧を倉へ運ぶ",
+              "storyAction": {
+                "quest": "q128",
+                "action": "test_carry_replica"
+              },
+              "condition": {
+                "op": "contains",
+                "left": {
+                  "ref": "stories.q128.events"
+                },
+                "right": "test_replica"
+              },
+              "visibleWhen": {
+                "op": "contains",
+                "left": {
+                  "ref": "stories.q128.events"
+                },
+                "right": "test_replica"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q128",
+                  "action": "test_carry_replica"
                 }
               ]
             },
@@ -1595,7 +2050,16 @@
               "condition": {
                 "op": "and",
                 "args": [
-                  true,
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "contains",
+                      "left": {
+                        "ref": "stories.q128.events"
+                      },
+                      "right": "test_replica"
+                    }
+                  },
                   {
                     "op": "not",
                     "arg": {
@@ -1611,16 +2075,40 @@
               "visibleWhen": {
                 "op": "and",
                 "args": [
-                  true,
                   {
                     "op": "not",
                     "arg": {
-                      "op": "gte",
+                      "op": "contains",
                       "left": {
-                        "ref": "gold"
+                        "ref": "stories.q128.events"
                       },
-                      "right": 40
+                      "right": "test_replica"
                     }
+                  },
+                  {
+                    "op": "and",
+                    "args": [
+                      {
+                        "op": "not",
+                        "arg": {
+                          "op": "contains",
+                          "left": {
+                            "ref": "stories.q128.events"
+                          },
+                          "right": "test_replica"
+                        }
+                      },
+                      {
+                        "op": "not",
+                        "arg": {
+                          "op": "gte",
+                          "left": {
+                            "ref": "gold"
+                          },
+                          "right": 40
+                        }
+                      }
+                    ]
                   }
                 ]
               },
@@ -1628,6 +2116,62 @@
                 {
                   "op": "jump",
                   "script": "q128.field.test.replica.shortage"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q128.field.heirloom_use_site": {
+      "storyQuest": "q128",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q128",
+          "scene": "heirloom_use_site"
+        },
+        {
+          "op": "narrate",
+          "text": "蛾の群れが薬品の残った棚へ集まる。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "perform",
+              "text": "鎧を餌にして巣の核を除く",
+              "storyAction": {
+                "quest": "q128",
+                "action": "heirloom_use_site_perform"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q128",
+                  "action": "heirloom_use_site_perform"
+                },
+                {
+                  "op": "jump",
+                  "script": "q128.field.end.heirloom"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "家宝の保管室へ戻る",
+              "storyAction": {
+                "quest": "q128",
+                "action": "heirloom_use_site_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q128",
+                  "action": "heirloom_use_site_back"
                 }
               ]
             }
@@ -1652,7 +2196,7 @@
           "options": [
             {
               "id": "use",
-              "text": "鎧を餌にして巣の核を除く",
+              "text": "蛾の集まる倉へ",
               "storyAction": {
                 "quest": "q128",
                 "action": "heirloom_use"
@@ -1661,13 +2205,9 @@
               "requirement": "",
               "commands": [
                 {
-                  "op": "story.action",
+                  "op": "story.journey",
                   "quest": "q128",
                   "action": "heirloom_use"
-                },
-                {
-                  "op": "jump",
-                  "script": "q128.field.end.heirloom"
                 }
               ]
             },
@@ -1898,6 +2438,24 @@
                           ]
                         },
                         {
+                          "equals": "replica_ready",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q128.field.replica_ready"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "replica_swarm",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q128.field.replica_swarm"
+                            }
+                          ]
+                        },
+                        {
                           "equals": "test_fight_site",
                           "commands": [
                             {
@@ -1912,6 +2470,15 @@
                             {
                               "op": "jump",
                               "script": "q128.field.test"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "heirloom_use_site",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q128.field.heirloom_use_site"
                             }
                           ]
                         },
@@ -2151,6 +2718,71 @@
         ],
         "requires": true
       },
+      "replica_ready": {
+        "title": "磨き薬の作業台",
+        "place": "test",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q128.values.guide0At"
+              },
+              "right": "test"
+            },
+            "display": {
+              "x": 30,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          },
+          {
+            "entity": "testResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q128.values.testResidentAt"
+              },
+              "right": "test"
+            },
+            "display": {
+              "x": 70,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      },
+      "replica_swarm": {
+        "title": "蛾の集まる倉",
+        "place": "swarm",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q128.values.guide0At"
+              },
+              "right": "swarm"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
+        "requires": true
+      },
       "test_fight_site": {
         "title": "蛾の集まる倉",
         "place": "swarm",
@@ -2211,6 +2843,30 @@
               "scale": 1,
               "cardScale": 1,
               "layer": 1
+            }
+          }
+        ],
+        "requires": true
+      },
+      "heirloom_use_site": {
+        "title": "蛾の集まる倉",
+        "place": "swarm",
+        "cast": [
+          {
+            "entity": "guide0",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q128.values.guide0At"
+              },
+              "right": "swarm"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
             }
           }
         ],
@@ -2413,6 +3069,90 @@
         },
         "depart": []
       },
+      "replica_ready_carry": {
+        "from": [
+          "replica_ready"
+        ],
+        "to": "replica_swarm",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "swarm"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "swarm",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "replica_ready_back": {
+        "from": [
+          "replica_ready"
+        ],
+        "to": "test",
+        "requires": true,
+        "effects": [],
+        "once": false
+      },
+      "replica_swarm_perform": {
+        "from": [
+          "replica_swarm"
+        ],
+        "ending": "replica",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "replica"
+          }
+        ],
+        "once": true
+      },
+      "replica_swarm_back": {
+        "from": [
+          "replica_swarm"
+        ],
+        "to": "test",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "test"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "test",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
       "test_fight_site_perform": {
         "from": [
           "test_fight_site"
@@ -2463,19 +3203,58 @@
         "from": [
           "test"
         ],
-        "ending": "replica",
-        "requires": true,
-        "effects": [
-          {
-            "op": "set",
-            "key": "resolution",
-            "value": "replica"
+        "to": "replica_ready",
+        "requires": {
+          "op": "not",
+          "arg": {
+            "op": "contains",
+            "left": {
+              "ref": "stories.q128.events"
+            },
+            "right": "test_replica"
           }
-        ],
+        },
+        "effects": [],
         "cost": {
           "gold": 40
         },
-        "once": false
+        "once": true
+      },
+      "test_carry_replica": {
+        "from": [
+          "test"
+        ],
+        "to": "replica_swarm",
+        "requires": {
+          "op": "contains",
+          "left": {
+            "ref": "stories.q128.events"
+          },
+          "right": "test_replica"
+        },
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "swarm"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "swarm",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
       },
       "test_ask": {
         "from": [
@@ -2537,9 +3316,9 @@
         },
         "depart": []
       },
-      "heirloom_use": {
+      "heirloom_use_site_perform": {
         "from": [
-          "heirloom"
+          "heirloom_use_site"
         ],
         "ending": "heirloom",
         "requires": true,
@@ -2551,6 +3330,66 @@
           }
         ],
         "once": false
+      },
+      "heirloom_use_site_back": {
+        "from": [
+          "heirloom_use_site"
+        ],
+        "to": "heirloom",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "heirloom"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "heirloom",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
+      },
+      "heirloom_use": {
+        "from": [
+          "heirloom"
+        ],
+        "to": "heirloom_use_site",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "guide0"
+            ],
+            "path": [
+              "transit",
+              "swarm"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "swarm",
+          "companions": [
+            "guide0"
+          ]
+        },
+        "depart": []
       },
       "heirloom_back": {
         "from": [

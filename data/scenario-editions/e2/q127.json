@@ -186,6 +186,16 @@
           }
         },
         {
+          "id": "terms_seal_site",
+          "script": "q127.field.terms_seal_site",
+          "assertion": {
+            "title": "地下の封印場",
+            "place": "seal",
+            "cast": [],
+            "requires": true
+          }
+        },
+        {
           "id": "terms_break_site",
           "script": "q127.field.terms_break_site",
           "assertion": {
@@ -302,6 +312,16 @@
               }
             }
           ],
+          "requires": true
+        }
+      },
+      {
+        "id": "terms_seal_site",
+        "script": "q127.field.terms_seal_site",
+        "assertion": {
+          "title": "地下の封印場",
+          "place": "seal",
+          "cast": [],
           "requires": true
         }
       },
@@ -486,6 +506,25 @@
         ]
       },
       {
+        "id": "terms_seal_site",
+        "text": "契約の当事者が解除か維持の判断を待つ。",
+        "options": [
+          {
+            "id": "perform",
+            "text": "有限の封印で時間を買う",
+            "to": "@seal",
+            "action": "terms_seal_site_perform",
+            "when": true
+          },
+          {
+            "id": "back",
+            "text": "封印契約の立会所へ戻る",
+            "to": "terms",
+            "action": "terms_seal_site_back"
+          }
+        ]
+      },
+      {
         "id": "terms_break_site",
         "text": "契約の当事者が解除か維持の判断を待つ。",
         "options": [
@@ -518,8 +557,8 @@
           },
           {
             "id": "seal",
-            "text": "有限の封印で時間を買う",
-            "to": "@seal",
+            "text": "地下の封印場へ",
+            "to": "terms_seal_site",
             "action": "terms_seal",
             "when": true
           },
@@ -1156,6 +1195,62 @@
         }
       ]
     },
+    "q127.field.terms_seal_site": {
+      "storyQuest": "q127",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q127",
+          "scene": "terms_seal_site"
+        },
+        {
+          "op": "narrate",
+          "text": "契約の当事者が解除か維持の判断を待つ。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "perform",
+              "text": "有限の封印で時間を買う",
+              "storyAction": {
+                "quest": "q127",
+                "action": "terms_seal_site_perform"
+              },
+              "condition": true,
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q127",
+                  "action": "terms_seal_site_perform"
+                },
+                {
+                  "op": "jump",
+                  "script": "q127.field.end.seal"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "封印契約の立会所へ戻る",
+              "storyAction": {
+                "quest": "q127",
+                "action": "terms_seal_site_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q127",
+                  "action": "terms_seal_site_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "q127.field.terms_break_site": {
       "storyQuest": "q127",
       "commands": [
@@ -1268,7 +1363,7 @@
             },
             {
               "id": "seal",
-              "text": "有限の封印で時間を買う",
+              "text": "地下の封印場へ",
               "storyAction": {
                 "quest": "q127",
                 "action": "terms_seal"
@@ -1277,13 +1372,9 @@
               "requirement": "",
               "commands": [
                 {
-                  "op": "story.action",
+                  "op": "story.journey",
                   "quest": "q127",
                   "action": "terms_seal"
-                },
-                {
-                  "op": "jump",
-                  "script": "q127.field.end.seal"
                 }
               ]
             },
@@ -1565,6 +1656,15 @@
                           ]
                         },
                         {
+                          "equals": "terms_seal_site",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q127.field.terms_seal_site"
+                            }
+                          ]
+                        },
+                        {
                           "equals": "terms_break_site",
                           "commands": [
                             {
@@ -1772,6 +1872,12 @@
         ],
         "requires": true
       },
+      "terms_seal_site": {
+        "title": "地下の封印場",
+        "place": "seal",
+        "cast": [],
+        "requires": true
+      },
       "terms_break_site": {
         "title": "地下の封印場",
         "place": "seal",
@@ -1934,6 +2040,48 @@
         },
         "depart": []
       },
+      "terms_seal_site_perform": {
+        "from": [
+          "terms_seal_site"
+        ],
+        "ending": "seal",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "seal"
+          }
+        ],
+        "once": false
+      },
+      "terms_seal_site_back": {
+        "from": [
+          "terms_seal_site"
+        ],
+        "to": "terms",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "terms"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "terms",
+          "companions": []
+        },
+        "depart": []
+      },
       "terms_break_site_perform": {
         "from": [
           "terms_break_site"
@@ -1999,16 +2147,28 @@
         "from": [
           "terms"
         ],
-        "ending": "seal",
+        "to": "terms_seal_site",
         "requires": true,
         "effects": [
           {
-            "op": "set",
-            "key": "resolution",
-            "value": "seal"
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "seal"
+            ],
+            "assistant": "party",
+            "carrier": "party"
           }
         ],
-        "once": false
+        "once": false,
+        "journey": {
+          "to": "seal",
+          "companions": []
+        },
+        "depart": []
       },
       "terms_break": {
         "from": [
