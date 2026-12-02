@@ -106,7 +106,7 @@ export function endBattle(engine,result,skipEvents=false){
   if(continuation.frame)pushBranch(engine,continuation.frame,continuation.index,[result==='interrupted'?'on_interrupt':continuation[result==='repel'?'escape':result]]);
   pump(engine);
 }
-function effectsProblem(data,skill,s){const errors=skillDefinitionErrors(data,skill);if(errors.length)return errors.join(' / ');return !isFrontline(s)&&[...skill.effects,...(skill.selfEffects??[])].some(e=>e.type.startsWith('frontline_'))?'前中後衛専用の技能です。':'';}
+function effectsProblem(data,skill,s){const errors=skillDefinitionErrors(data,skill);if(errors.length)return errors.join(' / ');return !isFrontline(s)&&[...skill.effects,...(skill.selfEffects??[])].some(e=>e.type.startsWith('frontline_'))?'フロントライン専用の技能です。':'';}
 
 export function battleSkillPlan(engine,actorId,skillId,targetId,options={}){
   const s=engine.state,b=s.battle,skill=Object.hasOwn(engine.data.skills,skillId??'')?effectiveSkill(engine.data,s,actorId,skillId):null;

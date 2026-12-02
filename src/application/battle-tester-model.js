@@ -69,12 +69,12 @@ export function createTesterEngine(base,config,{manualTurns=true}={}){
  const configureSkill=(id,u)=>{data.skills[id]={name:'検証用通常攻撃',mp:0,target:'enemy',effects:[{type:'damage',formula:'physical',element:'physical'}],frontlineTargeting:testerProfile({range:{min:1,max:u.range}})};};
  data.skills.lab_strike={name:'設定攻撃',mp:2,maxTargets:8,target:'enemy',effects:[{type:'damage',formula:'physical',element:'physical'}],frontlineTargeting:structuredClone(config.profile)};
  const labSkills={
- lab_revive:{name:'検証：復活',target:'ally',states:['down'],effects:[{type:'heal',amount:100}]},
- lab_remove:{name:'検証：敵を排除',target:'enemy',states:['alive','down'],effects:[{type:'frontline_remove'}]},
- lab_exile:{name:'検証：味方を排除',target:'ally',states:['alive','down'],effects:[{type:'frontline_remove'}]},
- lab_push:{name:'検証：敵を押す',target:'enemy',effects:[{type:'frontline_knockback',...(config.knockback??{distance:1,collisionDamage:25})}]},
- lab_push_ally:{name:'検証：味方を押す',target:'ally',effects:[{type:'frontline_knockback',...(config.knockback??{distance:1,collisionDamage:25})}]},
- lab_corpse_mp:{name:'検証：戦闘不能者のMP回復',target:'ally',states:['down'],effects:[{type:'restore_mp',amount:10}]}
+ lab_revive:{name:'検証：復活（フロントライン専用）',target:'ally',states:['down'],effects:[{type:'heal',amount:100}]},
+ lab_remove:{name:'検証：敵を排除（フロントライン専用）',target:'enemy',states:['alive','down'],effects:[{type:'frontline_remove'}]},
+ lab_exile:{name:'検証：味方を排除（フロントライン専用）',target:'ally',states:['alive','down'],effects:[{type:'frontline_remove'}]},
+ lab_push:{name:'検証：敵を押す（フロントライン専用）',target:'enemy',effects:[{type:'frontline_knockback',...(config.knockback??{distance:1,collisionDamage:25})}]},
+ lab_push_ally:{name:'検証：味方を押す（フロントライン専用）',target:'ally',effects:[{type:'frontline_knockback',...(config.knockback??{distance:1,collisionDamage:25})}]},
+ lab_corpse_mp:{name:'検証：戦闘不能者のMP回復（フロントライン専用）',target:'ally',states:['down'],effects:[{type:'restore_mp',amount:10}]}
  };
  if(config.mode==='frontline')for(const [id,{states,...skill}] of Object.entries(labSkills))data.skills[id]={...skill,mp:0,frontlineTargeting:testerProfile({targetStates:states??['alive']})};
  const grants=id=>[id,'lab_strike',...(config.mode==='frontline'?Object.keys(labSkills):[])].map(skill=>({skill,level:1,api:'battle.skill',target:data.skills[skill].target,maxTargets:8,lifetime:'equipped'}));
@@ -84,7 +84,7 @@ export function createTesterEngine(base,config,{manualTurns=true}={}){
  const engine=new GameEngine(data,config.seed);engine.state.vm=[];engine.state.waiting=null;engine.state.battle=null;engine.state.battleResult=null;engine.state.rng=(config.seed>>>0)||1;engine.state.partyFormation=Object.fromEntries(config.allies.map(({id,depth,lane})=>[id,{x:lane,y:depth}]));engine.state.partyFrontlineFormation=Object.fromEntries(config.allies.map(({id,depth,lane})=>[id,{depth,lane}]));
  delete engine.state.presentation.message;delete engine.state.presentation.cast;delete engine.state.presentation.castCue;
  for(const u of config.allies){const a=engine.state.actors[u.id];a.hp=u.hp;a.mp=u.mp;a.statuses=[];if(u.status)applyStatus(data,engine.state,a,u.status);}
- engine.startBattle('lab_battle',{win:[],lose:[],escape:[]},{manualTurns:true,naturalPreemptive:false});
+ engine.startBattle('lab_battle',{win:[],lose:[],escape:[]},{battleMode:config.mode,manualTurns:true,naturalPreemptive:false});
  for(let i=0;i<config.enemies.length;i++)if(engine.state.battle&&config.enemies[i].status)applyStatus(data,engine.state,engine.state.battle?.enemies[i],config.enemies[i].status);
  // Install all statuses before allowing the normal queue (including enemy
  // initiative/preemptive actions) to advance. Diagnostic pacing is the default.

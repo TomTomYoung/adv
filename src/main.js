@@ -90,10 +90,10 @@ function menu(){
   if(modes.length>1){
     const battleLabel=make('label','戦闘方式'),battleMode=make('select');
     battleMode.setAttribute('aria-label','戦闘方式');
-    const modeLabels={auto:'自動（遭遇設定に従う）',classic:'従来式',grid:'Grid（位置・射程）',frontline:'Frontline（前中後衛）'};
-    for(const id of ['auto',...modes])battleMode.append(new Option(modeLabels[id],id));
-    battleMode.value=lastModel.battleModePreference;battleMode.disabled=lastModel.busy;
-    battleMode.addEventListener('change',()=>dispatch({type:'battle.mode.set',mode:battleMode.value}));battleLabel.append(battleMode);dialog.append(battleLabel,make('p','次の戦闘から反映します。戦闘側で指定された方式が優先されます。'));
+    const modeLabels={classic:'クラシック',grid:'Grid（位置・射程）',frontline:'フロントライン'};
+    for(const id of modes)battleMode.append(new Option(modeLabels[id],id));
+    battleMode.value=lastModel.battleModePreference;
+    battleMode.addEventListener('change',()=>dispatch({type:'battle.mode.set',mode:battleMode.value}));battleLabel.append(battleMode);const guide=make('a','技能・道具・敵編成の方式別一覧');guide.href='doc/battle/BATTLE_RULESETS.html';guide.target='_blank';guide.rel='noopener';dialog.append(battleLabel,make('p','選んだ方式は次の戦闘から使います。'),guide);
   }
   const section=make('div');section.className='modal-section';const volumeLabel=make('label','音量'),volume=make('input');volume.type='range';volume.min='0';volume.max='100';volume.value=String(settings.volume*100);volume.addEventListener('input',()=>{settings.volume=Number(volume.value)/100;storageWrite('settings',JSON.stringify(settings));syncAudio();});volumeLabel.append(volume);section.append(volumeLabel,make('p','音量0は消音です。右上の「音：再生中」で再生状態を確認できます。'));
   const seLabel=make('label','SE音量'),seVolume=make('input');seVolume.type='range';seVolume.min='0';seVolume.max='100';seVolume.value=String(settings.seVolume*100);seVolume.addEventListener('input',()=>{settings.seVolume=Number(seVolume.value)/100;storageWrite('settings',JSON.stringify(settings));syncAudio();});seLabel.append(seVolume);section.append(seLabel);

@@ -31,7 +31,7 @@ test('same-version old saves fill missing formation, but present corruption and 
  for(const f of [null,{}, {ada:{x:0,y:0}},Object.fromEntries(g.state.members.map(id=>[id,{x:0,y:0}]))]){const bad=JSON.parse(g.save());bad.state.partyFormation=f;const before=g.save();assert.throws(()=>g.load(JSON.stringify(bad)));assert.equal(g.save(),before);}
 });
 test('mode priority and missing classic defaults; preference applies at start and never reloads mode',()=>{
- for(const [event,encounter,pref,defaultMode,want] of [[undefined,undefined,undefined,undefined,'classic'],[undefined,undefined,'grid',undefined,'grid'],[undefined,'classic','grid','grid','classic'],['grid','classic','classic','classic','grid'],[undefined,undefined,'auto','grid','grid']]){
+ for(const [event,encounter,pref,defaultMode,want] of [[undefined,undefined,undefined,undefined,'classic'],[undefined,undefined,'grid',undefined,'grid'],[undefined,'classic','grid','grid','grid'],['grid','classic','classic','classic','grid'],[undefined,undefined,'auto','grid','grid']]){
   const {g,d}=game();d.encounters.wild_pair_1.battleMode=encounter;g.state.battleModePreference=pref??'auto';d.game.battle={defaultMode,gridEnabled:true};g.startBattle('wild_pair_1',{win:[],lose:[],escape:[]},{battleMode:event});assert.equal(g.state.battle.mode,want);roundtrip(g);
  }
 });
@@ -82,7 +82,7 @@ test('grid enemy AI walks into range, guards when fixed, and shares mixed queue 
  for(const movement of ['step','fixed']){const {g,d}=game();for(const id of d.encounters.wild_pair_1.enemies){d.enemies[id].ai=[{skill:'attack',priority:1,target:'weakest'}];d.enemies[id].stats.agi=999;}d.encounters.wild_pair_1.enemyPositions=[{x:2,y:0},{x:1,y:0}];const b=start(g,{movement});assert.equal(b.grid.positions['enemy:enemy_0'].y,movement==='step'?1:0);if(movement==='fixed')assert.ok(b.enemies[0].guard);roundtrip(g);}
 });
 test('start events with enemy preemption preserve grid coordinates across save and interruption',()=>{
- const {g,d}=game();d.scripts.grid_intro={commands:[{op:'battle.start',encounter:'wild_pair_1',battleMode:'grid',preemptive:{side:'enemies',actions:2},on_win:[],on_lose:[],on_escape:[],on_interrupt:[],events:[{id:'intro',triggers:['start'],commands:[{op:'narrate',text:'開始'}]}]}]};g.run('grid_intro');const positions=structuredClone(g.state.battle.grid.positions);roundtrip(g);assert.deepEqual(g.state.battle.grid.positions,positions);drain(g);assert.equal(g.state.battle.preemptive,undefined);roundtrip(g);
+ const {g,d}=game();g.dispatch({type:'battle.mode.set',mode:'grid'});d.scripts.grid_intro={commands:[{op:'battle.start',encounter:'wild_pair_1',battleMode:'grid',preemptive:{side:'enemies',actions:2},on_win:[],on_lose:[],on_escape:[],on_interrupt:[],events:[{id:'intro',triggers:['start'],commands:[{op:'narrate',text:'開始'}]}]}]};g.run('grid_intro');const positions=structuredClone(g.state.battle.grid.positions);roundtrip(g);assert.deepEqual(g.state.battle.grid.positions,positions);drain(g);assert.equal(g.state.battle.preemptive,undefined);roundtrip(g);
 });
 
 test('self targeting projects only the acting unit, while side-wide skills retain a single group choice',()=>{

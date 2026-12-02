@@ -10,6 +10,15 @@ export const rosterMinimumLevel = (data, roster) => Math.max(1,
 
 export const encounterWeightsForFloor = (profile, floor) => ({...profile.weights, ...profile.floors?.[floor]});
 
+export function roleFormation(enemies,definitions){
+  const lanes=[2,1,3,0,4],counts=[0,0,0];
+  return enemies.map(id=>{
+    const preferred=definitions[id].combatRow??0;
+    const depth=counts[preferred]<lanes.length?preferred:counts.findIndex(n=>n<lanes.length);
+    return {depth,lane:lanes[counts[depth]++]};
+  });
+}
+
 // The band defines eligible rosters. A dungeon assigns weights to them and a
 // floor can add, reweight or disable an individual roster (weight zero).
 export function floorEncounterGroups(data, map) {
@@ -42,12 +51,7 @@ export function floorEncounterGroups(data, map) {
     data.encounters[encounter] = {id: encounter, text: names.join('、') + 'が現れた。', escape: true, enemies};
     if (enemies.length <= 15 && enemies.some(id => data.enemies[id].family)) {
       // A shield can start in front of its pikeman in all three battle modes.
-      const lanes = [2, 1, 3, 0, 4], counts = [0, 0, 0];
-      const formation = enemies.map(id => {
-        const preferred = data.enemies[id].combatRow ?? 0;
-        const depth = counts[preferred] < lanes.length ? preferred : counts.findIndex(n => n < lanes.length);
-        return {depth, lane: lanes[counts[depth]++]};
-      });
+      const formation = roleFormation(enemies,data.enemies);
       data.encounters[encounter].frontlinePositions = formation;
       data.encounters[encounter].enemyPositions = formation.map(p => ({x: p.lane, y: 2 - p.depth}));
     }

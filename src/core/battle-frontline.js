@@ -1,3 +1,4 @@
+import {roleFormation} from './encounter-groups.js';
 import {slimeMoved} from './slime-actions.js';
 import {battleAlive,frontlinePresent,frontlineState,frontlineRows,traceFrontline,syncFrontlineDefeats,frontlineObjectErrors} from './frontline-lifecycle.js';
 export {traceFrontline} from './frontline-lifecycle.js';
@@ -67,12 +68,17 @@ export function setFrontFormation(engine,actor,depth,lane){
  const s=engine.state,p=formationPlan(engine.data,{...s,partyFormation:Object.fromEntries(Object.entries(startingFrontFormation(s)).map(([id,p])=>[id,{x:p.lane,y:p.depth}]))},actor,lane,depth);
  if(!p.ok){engine.notify(p.reason);return false;}s.partyFrontlineFormation=Object.fromEntries(Object.entries(p.positions).map(([id,p])=>[id,{lane:p.x,depth:p.y}]));return true;
 }
+export function enemyFormation(encounter,definitions){
+ if(encounter.frontlinePositions)return encounter.frontlinePositions;
+ if(encounter.enemies.some(id=>Number.isInteger(definitions[id]?.combatRow)))return roleFormation(encounter.enemies,definitions);
+ return ENEMY_CELLS.slice(0,encounter.enemies.length).map(p=>({lane:p.x,depth:2-p.y}));
+}
 export function frontlineStart(state,encounter,data){
  if(frontlineObjectErrors(encounter.frontlineObjects).length)throw Error('衝突オブジェクトが不正です');
  if(frontReactionErrors(encounter.frontlineReactions,data).length)throw Error('前中後衛の反応定義が不正です');
  const keys=[...state.members.map(id=>'actor:'+id),...encounter.enemies.map((_,i)=>'enemy:enemy_'+i)];if(Object.keys(encounter.frontlineReactions??{}).some(k=>!keys.includes(k)))throw Error('反応する個体がありません');
  if(encounter.frontlineDown!==undefined&&(!Array.isArray(encounter.frontlineDown)||new Set(encounter.frontlineDown).size!==encounter.frontlineDown.length||encounter.frontlineDown.some(k=>!keys.includes(k))))throw Error('開始時の戦闘不能者が不正です');
- const own=startingFrontFormation(state),enemies=encounter.frontlinePositions??ENEMY_CELLS.slice(0,encounter.enemies.length).map(p=>({lane:p.x,depth:2-p.y}));
+ const own=startingFrontFormation(state),enemies=enemyFormation(encounter,data.enemies);
  if(state.members.length>10||encounter.enemies.length>15||Object.keys(own).length!==state.members.length||state.members.some(id=>!validFrontPosition(own[id])||own[id].depth>1)||!validPositions(enemies,encounter.enemies.length)||!validPositions(Object.values(own),state.members.length))throw Error('前中後衛の開始配置が不正です');
  return {mode:'frontline',frontline:{rows:2,removed:{},objects:clone(encounter.frontlineObjects??[]),positions:Object.fromEntries([...state.members.map(id=>['actor:'+id,{...own[id]}]),...enemies.map((p,i)=>['enemy:enemy_'+i,{...p}])]),reactions:clone(encounter.frontlineReactions??{}),preparedRound:0,eventSerial:0,events:[]}};
 }

@@ -28,7 +28,7 @@ test('凍結中は作品・希望・遭遇・イベントのGrid指定でClassic
   assert.ok(projectGame(g).frontlineFormation);
   for(const [defaultMode,pref,encounter,explicit,expected] of [
     ['grid','auto',undefined,undefined,'classic'],['frontline','grid',undefined,undefined,'classic'],
-    ['frontline','frontline','grid',undefined,'classic'],['classic','frontline','frontline','grid','classic'],
+    ['frontline','frontline','grid',undefined,'frontline'],['classic','frontline','frontline','grid','classic'],
     ['grid','grid','grid','frontline','frontline'],['classic','frontline',undefined,undefined,'frontline']
   ]){
     const next=game({...rules,defaultMode},{battleMode:encounter});

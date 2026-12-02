@@ -14,3 +14,9 @@ export function playableBattleMode(data, mode) {
   if (mode === 'frontline' && !frontlineBattleEnabled(data)) return 'classic';
   return mode === 'grid' && !gridBattleEnabled(data) ? 'classic' : mode;
 }
+
+// Legacy saves may request auto or a now-frozen mode. A running battle keeps its own mode.
+export function playerBattleMode(data,preference){
+  const mode=preference&&preference!=='auto'?preference:data.game.battle?.defaultMode??'classic';
+  return playableBattleMode(data,mode);
+}

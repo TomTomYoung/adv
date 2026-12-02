@@ -64,7 +64,7 @@ q001〜q010とq201〜q210はシナリオモデル v1.1 で作成しています�
 
 ## 戦闘方式
 
-公開版の戦闘方式は従来式（Classic）のみです。Gridと前中後衛（Frontline）はそれぞれの作品設定で凍結しています。[現行の戦闘進行と割り込み](doc/battle/BATTLE_SYSTEM.md) ／ [前中後衛の保存互換と復帰手順](doc/battle/FRONTLINE_BATTLE.md) ／ [Gridの保存互換と復帰手順](doc/battle/GRID_BATTLE.md)
+本編では「記録 → 戦闘方式」からクラシックとフロントラインを選べます。[魔法・スキル・アイテム・魔物・敵編成の方式別一覧](doc/battle/BATTLE_RULESETS.html)。Gridは凍結中です。[現行の戦闘進行と割り込み](doc/battle/BATTLE_SYSTEM.md) ／ [前中後衛の保存互換と復帰手順](doc/battle/FRONTLINE_BATTLE.md) ／ [Gridの保存互換と復帰手順](doc/battle/GRID_BATTLE.md)
 
 ## 内容
 

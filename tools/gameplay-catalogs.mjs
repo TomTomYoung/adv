@@ -230,7 +230,11 @@ export function magicCatalog(data,{date}={}){
   const lines=['# 魔法一覧','',`更新日: ${date??'未記録'}。作品版${data.game.version}。戦闘魔法${battle.length}件、探索魔法${field.length}件。`,'',
     '魔法は独立したデータベースではなく、[data/skills.json](../data/skills.json) と [data/field-abilities.json](../data/field-abilities.json) の一部を表示分類したものです。分類元は [character-profile.js](../src/application/character-profile.js)。魔法以外は [SKILL_CATALOG.md](SKILL_CATALOG.md) に載せます。','',
     ...commonRules(data),'## 戦闘魔法',''];
-  for(const [id,spec] of battle)lines.push(...battleEntry(data,id,spec,'魔法'));
+  for(const [id,spec] of battle){
+    const trained=Boolean(data.expedition?.products[id]);
+    lines.push(...battleEntry(data,id,spec,'魔法',!trained));
+    if(trained)lines.push(...skillCatalogLevelLines(data,id,spec));
+  }
   lines.push('## 探索魔法','');
   for(const [id,spec] of field)lines.push(...fieldEntry(data,id,spec,'魔法'));
   return lines.join('\n').trimEnd()+'\n';

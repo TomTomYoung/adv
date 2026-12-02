@@ -1,4 +1,4 @@
-import {playableBattleMode} from './battle-modes.js';
+import {playableBattleMode,playerBattleMode} from './battle-modes.js';
 import {frontlineStart} from './battle-frontline.js';
 import {unitKey,movementBlockReason} from './buffs.js';
 import {isRecord} from './expression.js';
@@ -10,8 +10,8 @@ export const position=(state,unit)=>state.battle?.grid?.positions[typeof unit===
 export const gridCells=()=>Array.from({length:30},(_,i)=>({x:i%5,y:Math.floor(i/5)}));
 export const cellId=p=>`cell:${p.x},${p.y}`;
 export function gridStart(data,state,encounter,options={}){
-  const requested=options.battleMode??encounter.battleMode??(state.battleModePreference==='auto'?undefined:state.battleModePreference)??data.game.battle?.defaultMode??'classic';
-  const mode=playableBattleMode(data,requested);
+  // Only isolated test battles pass an explicit mode. All adventure entrances use the player's choice.
+  const mode=options.battleMode?playableBattleMode(data,options.battleMode):playerBattleMode(data,state.battleModePreference);
   if(!['classic','grid','frontline'].includes(mode))throw Error('戦闘モード不正');
   if(mode==='classic')return {mode};
   if(mode==='frontline')return frontlineStart(state,encounter,data);
