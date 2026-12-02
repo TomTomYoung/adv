@@ -7,18 +7,27 @@
 <style>
 .filters,.paging{display:flex;align-items:center;flex-wrap:wrap;gap:.7rem;margin:1rem 0}
 .filters label{display:grid;gap:.2rem}.filters input,.filters select,.paging button{font:inherit;padding:.35rem .6rem}
+.filters .shared-option{display:inline-flex;align-items:center;gap:.4rem;cursor:pointer}
+.shared-option input{width:1.1rem;height:1.1rem;min-height:0;padding:0;accent-color:var(--ink)}
 .entry{border:0;border-top:1px solid var(--line);border-radius:0;padding:0;background:transparent;margin:0}
 .entry summary{cursor:pointer;padding:.8rem .4rem;color:var(--ink)}.entry summary strong{font-size:1.1rem}.entry summary span{display:block;margin:.25rem 0 0 1.15rem;color:var(--muted)}
 .entry table{width:100%;table-layout:fixed;border-collapse:collapse;margin:0 0 1.2rem;font-size:.95rem}
-.entry td,.entry th{text-align:left;vertical-align:top;padding:.4rem .65rem;border:1px solid var(--line);overflow-wrap:anywhere;line-height:1.5}
-.entry thead th{background:var(--ink);color:white}.entry thead th:first-child{width:25%}.entry th[scope=rowgroup]{background:#e5e9df}
+.entry td,.entry th{text-align:left;vertical-align:top;padding:.4rem .65rem;border:1px solid var(--line);white-space:normal;overflow-wrap:anywhere;line-height:1.5}
+.entry thead th{background:var(--ink);color:white}.entry thead th:first-child{width:25%}
+.entry th.group-heading{padding:0;background:#e5e9df}
+.group-heading button{display:flex;align-items:center;gap:.55em;width:100%;min-height:40px;padding:.4rem .65rem;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.group-heading button::before{content:'';border:solid transparent;border-width:.32em 0 .32em .48em;border-left-color:currentColor}
+.group-heading button[aria-expanded=true]::before{transform:rotate(90deg)}
+.group-heading button:focus-visible{outline-offset:-3px}
+.all-shared-note,.differences-only .shared{display:none}.differences-only .all-shared-note{display:block}
 .entry th[scope=row]{font-weight:500}.entry summary:focus-visible{outline:2px solid var(--accent)}
 @media(max-width:560px){.wrap{width:calc(100% - 20px)}.entry td,.entry th{padding:.35rem .3rem}.entry table{font-size:.88rem}}
 </style>
 </head>
 <body><header><div class="wrap mast"><a class="home" href="../../index.html">灯帰りの迷宮</a><h1>戦闘方式別の一覧</h1></div></header>
 <main class="wrap"><p>「記録」の戦闘方式で、次に始まる戦闘を選べます。習得した技能、所持品、報酬は両方式で共通です。</p>
-<div class="filters"><label>種別<select id="kind"><option value="magic">戦闘魔法</option><option value="skill">スキル・薬・罠</option><option value="field-magic">探索魔法</option><option value="field-skill">探索スキル</option><option value="item">アイテム・装備</option><option value="enemy">魔物</option><option value="encounter">敵グループ</option><option value="command">専用行動</option></select></label><label>名前・効果・パラメータで検索<input type="search" id="query"></label><label>シナリオ版<select id="edition"><option value="e2">第2版</option><option value="e1">第1版</option></select></label></div>
+<div class="filters"><label>種別<select id="kind"><option value="magic">戦闘魔法</option><option value="skill">スキル・薬・罠</option><option value="field-magic">探索魔法</option><option value="field-skill">探索スキル</option><option value="item">アイテム・装備</option><option value="enemy">魔物</option><option value="encounter">敵グループ</option><option value="command">専用行動</option></select></label><label>名前・効果・パラメータで検索<input type="search" id="query"></label><label>シナリオ版<select id="edition"><option value="e2">第2版</option><option value="e1">第1版</option></select></label>
+<label class="shared-option"><input id="hide-shared" type="checkbox">両方式で共通のパラメータを非表示</label></div>
 <p id="group-note" hidden>敵グループの隊列は配置時のものです。ターン開始時に前衛が全員倒れているか空なら、生きた敵が前衛に来るまで列が回ります。</p>
 <p id="summary" role="status">読み込み中…</p><div id="results"></div><div class="paging"><button id="previous" disabled>前の25件</button><button id="next" disabled>次の25件</button></div>
 <a href="../../labyrinth-guide.html">迷宮図鑑へ</a></main><script type="module" src="../../src/battle-rulesets-guide.js"></script></body></html>

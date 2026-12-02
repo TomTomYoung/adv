@@ -9,14 +9,31 @@ function tableFor(entry){
   const table=element('table');table.setAttribute('aria-label',entry.name+'の全パラメータ');
   const head=table.createTHead().insertRow();
   for(const label of ['項目','クラシック','フロントライン']){const cell=element('th',label);cell.scope='col';head.append(cell);}
-  for(const group of entry.groups){
+  let hasDifferences=false;
+  for(const [index,group] of entry.groups.entries()){
     if(!group.rows.length)continue;
-    const body=table.createTBody(),heading=element('th',group.title);heading.scope='rowgroup';heading.colSpan=3;body.insertRow().append(heading);
+    const header=table.createTBody(),body=table.createTBody();
+    const heading=element('th'),toggle=element('button',group.title);
+    body.id='params-'+entry.category+'-'+entry.id+'-'+index;
+    toggle.id=body.id+'-heading';toggle.type='button';
+    toggle.setAttribute('aria-controls',body.id);toggle.setAttribute('aria-expanded','true');
+    body.setAttribute('aria-labelledby',toggle.id);
+    toggle.addEventListener('click',()=>{
+      body.hidden=!body.hidden;
+      toggle.setAttribute('aria-expanded',String(!body.hidden));
+    });
+    heading.colSpan=3;heading.className='group-heading';heading.append(toggle);header.insertRow().append(heading);
+    const shared=group.rows.every(row=>row.classic===row.frontline);
+    if(shared){header.className='shared';body.className='shared';}else hasDifferences=true;
     for(const row of group.rows){
       const tr=body.insertRow(),field=element('th',row.label);field.scope='row';tr.append(field,element('td',row.classic),element('td',row.frontline));
+      if(row.classic===row.frontline)tr.className='shared';
     }
   }
-  return table;
+  if(hasDifferences)return table;
+  table.className='shared';
+  const fragment=document.createDocumentFragment(),note=element('p','すべてのパラメータが両方式で共通です。');
+  note.className='all-shared-note';fragment.append(table,note);return fragment;
 }
 function entryView(entry,open){
   const node=element('details');node.className='entry';
@@ -47,5 +64,10 @@ async function load(){
 }
 $('kind').addEventListener('change',()=>{page=0;render();});$('query').addEventListener('input',()=>{page=0;render();});
 $('edition').addEventListener('change',load);
+function updateSharedVisibility(){
+  $('results').classList.toggle('differences-only',$('hide-shared').checked);
+}
+$('hide-shared').addEventListener('change',updateSharedVisibility);
+updateSharedVisibility();
 for(const [id,step] of [['previous',-1],['next',1]])$(id).addEventListener('click',()=>{page+=step;render();$('summary').scrollIntoView({block:'start'});});
 load();
