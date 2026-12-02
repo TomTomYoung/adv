@@ -462,6 +462,8 @@ export class GameEngine {
     if(this.state.battle && !this.state.battle.familyField)syncFamilyBattle(this);
     if(!gridBattleEnabled(this.data))resumeGridAsClassic(this.state);
     if(!frontlineBattleEnabled(this.data))resumeFrontlineAsClassic(this.state);
+    // Expand an old, validated battlefield without replaying its round or reversing departures.
+    else if(this.state.battle?.frontline)this.state.battle.frontline.rows=3;
     for (const enemy of this.state.battle?.enemies ?? []) {
       const currentName = this.data.enemies[enemy.id].name;
       if (currentName.startsWith('殻甲アルマジロ') && enemy.name === currentName.replace('殻甲アルマジロ','根殻甲')) enemy.name = currentName;

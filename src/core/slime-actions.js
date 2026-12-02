@@ -248,14 +248,16 @@ export function slimeAfterDamage(engine,source,target,id,element,hit,damage,cast
   }
 }
 
-export function slimeMoved(engine,unit,old,row){
+export function slimeMoved(engine,unit,old,row,{rotation=false}={}){
   const s=engine.state,f=s.battle?.familyField;
   if(!f||old===row)return;
   if(f.beads?.[row]){delete f.beads[row];applyStun(engine,unit,{count:1});s.battle.log.push('足元の粒で滑った。');}
   if(!unit.instance||row>=old)return;
   for(const u of allies(s,unit)){
     if(!hasMonsterHabit(engine.data,u,'thread_tether')||u.tactics?.link!==unit.instance)continue;
-    delete u.tactics.link;moveTo(engine,u,Math.max(0,depth(s,u)+row-old));
+    delete u.tactics.link;
+    // A rank rotation already moved the tethered partner once.
+    if(!rotation)moveTo(engine,u,Math.max(0,depth(s,u)+row-old));
   }
 }
 export function slimeInitiative(engine,u){

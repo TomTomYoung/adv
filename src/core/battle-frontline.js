@@ -1,5 +1,5 @@
 import {slimeMoved} from './slime-actions.js';
-import {battleAlive,frontlinePresent,frontlineState,frontlineRows,traceFrontline,syncFrontlineDefeats,displaceFrontlineDown,shrinkFrontline,frontlineObjectErrors} from './frontline-lifecycle.js';
+import {battleAlive,frontlinePresent,frontlineState,frontlineRows,traceFrontline,syncFrontlineDefeats,frontlineObjectErrors} from './frontline-lifecycle.js';
 export {traceFrontline} from './frontline-lifecycle.js';
 import {unitKey,movementBlockReason} from './buffs.js';
 import {clone,isRecord} from './expression.js';
@@ -36,29 +36,26 @@ export function prepareFrontlineRound(engine,react=()=>{}){
  syncFrontlineDefeats(engine);b.frontline.preparedRound=b.round;traceFrontline(engine,'round_start');
  for(const enemy of [false,true]){
   for(let step=1;step<=2;step++){
-   const units=frontlineUnits(s).filter(u=>Boolean(u.instance)===enemy&&battleAlive(s,u));
-   if(!units.length||units.some(u=>frontPosition(s,u).depth===0))break;
-   let moving=units.filter(u=>!movementBlockReason(engine.data,b,u));
-   // A bound survivor keeps its cell. Resolve blockers before moving anybody;
-   // another survivor may advance only if its destination is vacated too.
-   for(let pass=0;pass<units.length;pass++){
-    const stationary=units.filter(u=>!moving.includes(u));
-    const next=moving.filter(u=>!stationary.some(v=>frontPosition(s,v).lane===frontPosition(s,u).lane&&frontPosition(s,v).depth===frontPosition(s,u).depth-1));
-    if(next.length===moving.length)break;moving=next;
-   }
-   if(!moving.length)break;
-   const moves=moving.map(u=>({unit:unitKey(u),from:{...frontPosition(s,u)},to:{...frontPosition(s,u),depth:frontPosition(s,u).depth-1}}));
-   const retreats=displaceFrontlineDown(s,enemy,moves);
-   for(const m of moves)b.frontline.positions[m.unit]=m.to;
-   if(retreats.length)traceFrontline(engine,'retreat',{side:enemy?'enemies':'allies',step,moves:retreats});
+   const present=frontlineUnits(s).filter(u=>Boolean(u.instance)===enemy&&frontlinePresent(s,u));
+   const living=present.filter(u=>battleAlive(s,u));
+   if(!living.length||living.some(u=>frontPosition(s,u).depth===0))break;
+   const moves=present.map(u=>{
+    const from=frontPosition(s,u);
+    return {unit:unitKey(u),from:{...from},to:{lane:from.lane,depth:from.depth===0?2:from.depth-1}};
+   });
+   // Apply the whole rank permutation before resolving any movement effects.
+   for(const move of moves)b.frontline.positions[move.unit]=move.to;
    traceFrontline(engine,'advance',{side:enemy?'enemies':'allies',step,moves});
-   b.log.push(`${enemy?'敵':'味方'}の前衛不在：${moves.map(m=>`${depthNames[m.from.depth]}→${depthNames[m.to.depth]}`).filter((v,i,a)=>a.indexOf(v)===i).join('・')}（${step}歩目）。`);
-   moves.forEach((m,i)=>slimeMoved(engine,moving[i],m.from.depth,m.to.depth));
-   for(const u of moving)react(u,'onAdvance',null);
+   const changes=moves.map(m=>depthNames[m.from.depth]+'→'+depthNames[m.to.depth]);
+   b.log.push(`${enemy?'敵':'味方'}の隊列交代（${step}回目）：${[...new Set(changes)].join('・')}。`);
+   moves.forEach(({from,to},index)=>{
+    const unit=present[index];
+    if(battleAlive(s,unit))slimeMoved(engine,unit,from.depth,to.depth,{rotation:true});
+   });
+   for(const u of living)react(u,'onAdvance',null);
    syncFrontlineDefeats(engine);
   }
  }
- shrinkFrontline(engine);
 }
 export function frontlineMovePlan(s,unit,to,data){
  const fail=reason=>({ok:false,reason});
@@ -71,7 +68,7 @@ export function frontlineMovePlan(s,unit,to,data){
  const lanes=[0,1,2,3,4].sort((a,b)=>Math.abs(a-from.lane)-Math.abs(b-from.lane)||a-b),lane=lanes.find(lane=>!occupied.some(p=>p.depth===to.depth&&p.lane===lane));
  if(lane===undefined)return fail('その段は満員です。');return {ok:true,to:{depth:to.depth,lane}};
 }
-export function moveFrontline(engine,unit,to){const b=engine.state.battle,from={...frontPosition(engine.state,unit)};b.frontline.positions[unitKey(unit)]={...to};if(!unit.instance&&to.depth>=frontlineRows(engine.state)){const before=frontlineRows(engine.state);b.frontline.rows=to.depth+1;traceFrontline(engine,'expand',{from:before,to:b.frontline.rows});}traceFrontline(engine,'move',{unit:unitKey(unit),from,to});slimeMoved(engine,unit,from.depth,to.depth);b.log.push(`${unit.name??engine.data.actors[unit.id].name}は${depthNames[to.depth]}へ移動した。`);}
+export function moveFrontline(engine,unit,to){const b=engine.state.battle,from={...frontPosition(engine.state,unit)};b.frontline.positions[unitKey(unit)]={...to};traceFrontline(engine,'move',{unit:unitKey(unit),from,to});slimeMoved(engine,unit,from.depth,to.depth);b.log.push(`${unit.name??engine.data.actors[unit.id].name}は${depthNames[to.depth]}へ移動した。`);}
 export function frontlineRevivePosition(s,unit){
  return frontlinePresent(s,unit)&&frontPosition(s,unit).depth<frontlineRows(s,Boolean(unit.instance))?{...frontPosition(s,unit)}:false;
 }

@@ -891,7 +891,7 @@ q005〜q200のうちq031〜050・q061〜090・q131〜150・q161〜190を除く�
 
 q001〜q004・q201〜q210の実移動は接続済みです。新10編の45場面・30結末、固定IDと表示順の分離、q001完了後の順不同受注、既知の旧セーブ補完、資源不足と再開、全結末条件を保持します。q004を未着手として再開しません。[追加10編](scenarios/KAGARIBI_TEN_QUESTS.md)、[q004経路](scenarios/Q004_WORLD_ROUTE.md)。
 
-Classic/Grid/Frontline、町の独立陣形、AGI混合キュー、技能Lv、先制・スタン、状態異常、保存と両ビュー、バトルテスターを実装済みです。Frontlineの前進→退避→縮小・離脱、復活→任意後退→拡大、単独後退禁止、通常敵排除・指定敵残留、敵生存者0で勝利、直接排除・衝突は完了しています。[Grid](battle/GRID_BATTLE.md)、[Frontline](battle/FRONTLINE_BATTLE.md)。
+Classic/Grid/Frontline、町の独立陣形、AGI混合キュー、技能Lv、先制・スタン、状態異常、保存と両ビュー、バトルテスターを実装済みです。Frontlineの3列固定ローテーション、仮死・戦闘不能者の保持と現在位置での復活、単独後退禁止、通常敵排除・指定敵残留、敵生存者0で勝利、直接排除・衝突は完了しています。[Grid](battle/GRID_BATTLE.md)、[Frontline](battle/FRONTLINE_BATTLE.md)。
 
 篝火・地下水道・廃坑の各10階10区画、共有エッジ、セルレイヤー、照度、調査・条件付きイベント・トラップ・施設サービス・封印・チェックポイント、個別経験値・戦闘リザルト・個人所持、固定メッセージ枠・人物演出・キー設定・配信更新を保持します。各機能の現状は[CURRENT_STATUS](CURRENT_STATUS.md)、実施時の詳細は[PROGRESS](development/PROGRESS.md)を参照してください。
 
@@ -1011,9 +1011,9 @@ UI変更時は[UI基本哲学](ui/BASIC_PHILOSOPHY.md)を先に参照します�
 1. 初回設計で挙げた改修先候補（現行ファイル構成は実装と各仕様書を優先）：`src/core/battle.js`、`battle-turns.js`、`job-validation.js`、`engine.js`、`save.js`、`party-order.js`、新規 `battle-grid.js`／`battle-range.js`／`battle-area.js`／`battle-formation.js`／`battle-targeting.js`、`src/application/projection.js`／`job-projection.js`、`src/view/character-profile.js`／`view.js`、`data/encounters.json`／`skills.json`／`game.json` と該当Schema。構成は責務を基準に分離し、表示からCoreの状態を直接更新しない。
 1. 必須回帰：既存ClassicのAGI混合キュー・先制・スタン・暴発／混乱／狂暴化・かばう・全体技能・`scatter`・道具・逃走・リザルト・イベント／保存再開の挙動と乱数消費順が維持されること。陣形では初期配置、空セル移動、占有先交換、取消、町以外での編集拒否、隊列順のみの変更、加入／待機／交代、満員、旧同版セーブ、途中保存と不正データ拒否を検証する。Gridでは距離1・斜め・最短射程・遮蔽／貫通・複数巻込・味方除外・空セル指定・移動／占有・敵AI・死亡／復帰・固定配置・途中セーブ・スマートフォン幅・キーボードフォーカスを検証する。
 
-### 2026-10-15：Frontlineの前進・戦闘不能者・可変グリッド（採用仕様・実装済み）
+### 2026-10-15：Frontlineの前進・戦闘不能者・可変グリッド（旧仕様の記録）
 
-状態：ユーザー確認済みの追加仕様を2026-10-15に実装しました。戦闘不能者の占有・退避、前進後の味方グリッド縮小、任意後退による拡大、離脱状態、単独時の後退禁止、ノックバック衝突、対象状態を指定する技能基盤をCore・保存・表示・両テスターへ接続しています。適用対象は `frontline` のみで、既存Classic/Gridの規則は保持します。後述の2026-10-14の初期仕様と重なる事項はこちらを優先します。[設定と保存](battle/FRONTLINE_BATTLE.md#戦闘不能離脱と可変行数2026-10-15)、[検証と未確認事項](development/PROGRESS.md)を参照してください。
+状態：ユーザー確認済みの追加仕様を2026-10-15に実装しました。戦闘不能者の占有・退避、前進後の味方グリッド縮小、任意後退による拡大、離脱状態、単独時の後退禁止、ノックバック衝突、対象状態を指定する技能基盤をCore・保存・表示・両テスターへ接続しています。適用対象は `frontline` のみで、既存Classic/Gridの規則は保持します。2026-12-02に、前進時の横ずれと陣地の縮小・拡大を3列固定の隊列交代へ変更しました。現在のルールは次の仕様を参照してください。[設定と保存](battle/FRONTLINE_BATTLE.md#3列固定の隊列と戦闘不能者の扱い)、[検証と未確認事項](development/PROGRESS.md)を参照してください。
 
 #### 生存・戦闘不能・排除と勝利条件
 

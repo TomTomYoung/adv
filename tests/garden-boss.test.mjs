@@ -96,11 +96,12 @@ for(const mode of ['classic','grid','frontline'])test(`${mode}: purchased roots 
 });
 
 
-test('Frontline root blocks the next automatic advance once, then releases without moving into a bound survivor',()=>{
+test('Frontline root blocks voluntary movement while the bound rank rotates on schedule',()=>{
  const g=start('frontline'),b=g.state.battle;b.enemies[1].hp=0;g.data.encounters.garden_root_guardian.reinforcements[0].round=10;
  // Enemy-source binding fixture exercises the same movement clock as S15.
  g.data.skills.garden_prune.selfEffects=[{type:'buff',buff:'exp_rooted'}];
  b.buffs.push({id:'exp_rooted',target:'enemy:enemy_0',sourceEnemy:'enemy_0',sourceSkill:'garden_prune',remaining:1});
- nextRound(g);assert.equal(g.state.battle.frontline.positions['enemy:enemy_0'].depth,1);assert.equal(g.state.battle.buffs.length,0);saved(g);
+ assert.match(frontlineMovePlan(g.state,b.enemies[0],{depth:0},g.data).reason,/根留め/);
+ nextRound(g);assert.equal(g.state.battle.frontline.positions['enemy:enemy_0'].depth,0);assert.equal(g.state.battle.buffs.length,0);saved(g);
  g.data.skills.garden_prune.selfEffects=[];nextRound(g);assert.equal(g.state.battle.frontline.positions['enemy:enemy_0'].depth,0);saved(g);
 });

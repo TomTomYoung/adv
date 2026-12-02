@@ -43,18 +43,18 @@ test('silhouette layout overlaps actual cropped bounds and preserves scale/aspec
  const ranks=layoutFrontlineSprites([0,1,2].map(depth=>({id:'e'+depth,depth,lane:2,bounds:{width:200,height:300}})),1200,400);assert.equal(ranks[1].height/ranks[0].height,.85);assert.ok(Math.abs(ranks[2].height/ranks[0].height-.7)<1e-9);assert.ok(ranks[0].z>ranks[1].z&&ranks[1].z>ranks[2].z);
 });
 
-for(const View of [GameView,SceneView])test(`${View.name}: lifecycle shows bodies and departure; revive then retreat expands through real controls`,async()=>{
+for(const View of [GameView,SceneView])test(`${View.name}: all three ranks remain available for resurrection and movement`,async()=>{
  const {testerPreset,createTesterEngine}=await import('../src/application/battle-tester-model.js');
  const dom=installDOM();try{
   const g=createTesterEngine(data,testerPreset(data,'revive_expand'),{manualTurns:false}),root=document.createElement('div');document.body.append(root);
   const v=new View(root,intent=>{const ok=g.dispatch(intent);v.render(projectGame(g));return ok;},{status(){},soundEnabled:()=>false,effectsMode:()=> 'off',menu(){},help(){}});v.tab='location';v.render(projectGame(g));
   const el=key=>[...root.querySelectorAll('[data-focus]')].find(e=>e.dataset.focus===key),click=key=>{assert.ok(el(key),key);assert.ok(!el(key).disabled,key);el(key).click();};
-  assert.match(root.querySelector('.frontline-party').textContent,/味方の陣地：1行/);assert.match(root.querySelector('.frontline-party').textContent,/戦闘離脱/);
-  const ids=g.state.members;click('battle-menu:skills');click('skill:lab_revive');assert.equal(el('front:choice:actor:'+ids[5]),undefined);const before=g.save();click('front:choice:actor:'+ids[1]);assert.notEqual(g.save(),before);assert.equal(g.state.battle.frontline.rows,1);
+  assert.match(root.querySelector('.frontline-party').textContent,/味方の陣地：3行/);assert.match(root.querySelector('.frontline-party').textContent,/後衛：.*戦闘不能/);
+  const ids=g.state.members;click('battle-menu:skills');click('skill:lab_revive');assert.equal(el('front:choice:actor:'+ids[5]).disabled,false);const before=g.save();click('front:choice:actor:'+ids[1]);assert.notEqual(g.save(),before);assert.equal(g.state.battle.frontline.rows,3);
   click('battle:move');
   const current=el('front:choice:depth:0');assert.equal(current.disabled,true);
   const beforeMove=g.save();current.click();assert.equal(g.save(),beforeMove);
-  click('front:choice:depth:2');assert.equal(g.state.battle.frontline.rows,3);assert.equal(projectGame(g).battle.frontline.units.find(u=>u.id==='actor:'+ids[5]).state,'removed');
+  click('front:choice:depth:2');assert.equal(g.state.battle.frontline.rows,3);assert.equal(projectGame(g).battle.frontline.units.find(u=>u.id==='actor:'+ids[5]).state,'down');
   assert.match(root.querySelector('.frontline-party').textContent,/味方の陣地：3行/);v.destroy?.();
  }finally{dom.restore();}
 });
