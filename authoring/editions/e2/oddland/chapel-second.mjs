@@ -34,6 +34,10 @@ export function chapelSecondSource(q,{cast=true}={}){
   add('fight','entry','宝箱の前へ戻った。詰所の人を安全な側へ退かせてから討伐する。',[opt('destroy','宝箱と戦う','@destroy',{combat:'story_132',escape:'entry'})]);
   x.flags.signal=false;x.flags.sealed=false;choice('isolate','seal').effects=[set('sealed')];
   if(cast){
+   for(const [place,to,text] of [['station','test','詰所へ戻り、囮を準備する'],['seal','isolate','封鎖口へ戻り、設置した囮を使う']]){
+    const available=held('decoy',place);
+    node('fight').options.push(opt('return_'+place,text,to,{when:available,visible:available}));
+   }
    x.entities.manager={holder:'station',kind:'person',character:'q132_manager'};
    choice('test','decoy').companions=['manager'];
    for(const id of ['test','isolate'])node(id).cast=[{entity:'manager',display:{x:50,scale:.9}}];
@@ -111,6 +115,10 @@ export function chapelSecondSource(q,{cast=true}={}){
   route('entry','close','closed');route('read','close','replace_book',{depart:['medicine','family','language'].map(k=>transfer(k,'read','party')),effects:['medicine','family','language'].map(k=>transfer(k,'party','entry'))});
   add('replace_book','entry','読んでいた本を閉じて棚へ戻した。入口へ退き、危険区画を封鎖する。',[opt('seal','封鎖口へ戻る','closed')]);end('closed','exit','全員が外へ出たことを確かめ、火の区画を閉じた。','close');
   if(cast){
+   choice('read','close').text='本を閉じて選書棚へ戻す';
+   node('replace_book').text='読んでいた本を閉じて棚へ戻した。読んだところにはしおりがある。';
+   node('replace_book').options.push(opt('reselect','棚の三冊から選び直す','entry',{effects:[set('book','none'),set('pages',0)]}));
+   for(const key of ['medicine','family','language'])choice('entry',key).set.pages=ref('stories.q137.values.'+key+'Pages');
    x.entities.el={holder:'entry',kind:'person',character:'q137_el'};
    x.entities.librarian={holder:'entry',kind:'person',character:'q137_librarian'};
    x.entities.firefighter={holder:'entry',kind:'group',character:'q137_firefighter'};

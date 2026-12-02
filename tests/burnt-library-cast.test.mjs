@@ -12,11 +12,25 @@ let fixturePromise;const fixtures=()=>fixturePromise??=burntLibraryArtFixtures()
 function people(g){for(const role of q137Roles)assert.equal(g.state.stories.q137.values[role+'At'],q137PeopleAt(g.state));checkpoint(g);}
 function step(g,id,check=()=>{}){assert.ok(g.dispatch({type:'choose',id}));check(g);drain(g);check(g);if(g.state.journey){const a=g.data.quests.q137.story.actions[g.state.journey.action];go(g,g.data.quests.q137.story.worldPlaces[a.journey.to]);check(g);drain(g);check(g);}}
 
-test('q137 changes only three roles, two casts, two evacuation journeys and the declared upgrade',()=>{
+test('q137 preserves the original quest alongside the evacuation cast and bookmarked reselection',()=>{
  const q=structuredClone(data.quests.q137);assert.deepEqual(q.model.storyUpgrades[0].previous,previousQ137.story);assert.equal(q.story.entities.firefighter.kind,'group');assert.equal(data.characters.q137_firefighter.portrait,undefined);
  for(const role of q137Roles){assert.equal(q.story.registry[role+'At'].initial,'entry');delete q.story.registry[role+'At'];delete q.story.entities[role];}
  for(const [id,s] of Object.entries(q.story.scenes)){assert.equal(s.cast.length,q137Cast(id).length);s.cast=[];}
  for(const id of ['entry_close','replace_book_seal']){const a=q.story.actions[id];assert.deepEqual(a.journey.companions,q137Roles);a.journey.companions=[];assert.deepEqual(a.effects[0].entities,['party',...q137Roles]);a.effects[0].entities=['party'];}
+ for(const book of books){
+  const progress=q.story.actions['entry_'+book].effects.find(e=>e.key==='pages');
+  assert.deepEqual(progress.value,{ref:'stories.q137.values.'+book+'Pages'});progress.value=0;
+ }
+ delete q.story.actions.replace_book_reselect;
+ const oldShelf=previousQ137.model.graph.find(n=>n.id==='replace_book'),shelf=q.model.graph.find(n=>n.id==='replace_book');
+ const shelfScript=q.scripts['q137.pilgrimage.replace_book'];
+ assert.equal(shelf.text,shelfScript.commands[1].text);
+ shelf.text=shelfScript.commands[1].text=oldShelf.text;
+ for(const menu of [shelf,shelfScript.commands.at(-1)])menu.options=menu.options.filter(o=>o.id!=='reselect');
+ const oldClose=previousQ137.model.graph.find(n=>n.id==='read').options.find(o=>o.id==='close');
+ for(const menu of [q.model.graph.find(n=>n.id==='read'),q.scripts['q137.pilgrimage.read'].commands.at(-1)]){
+  const close=menu.options.find(o=>o.id==='close');assert.equal(close.text,'本を閉じて選書棚へ戻す');close.text=oldClose.text;
+ }
  delete q.model.storyUpgrades;q.story.revision=1;q.model.edition.revision=1;assert.deepEqual(q,previousQ137);assert.equal(data.scenarioEditions.editions.e2.saveRevision,2);
 });
 
@@ -27,7 +41,9 @@ test('q137 fixtures cover all scenes, each book at all four reading stages and a
 
 test('q137 all old text, choices, eleven journeys and endings migrate only three locations and revision',()=>{
  const phases=new Set(),scenes=new Set(),journeys=new Set(),places=new Set();
- const check=g=>{const raw=g.save();assert.deepEqual(validateSave(JSON.parse(raw),g.data),[]);const n=new GameEngine(data);n.load(raw);assert.deepEqual(JSON.parse(n.save()),upgradedQ137Save(raw));assert.equal(g.save(),raw);people(n);assert.equal(projectGame(n).dialog?.text,projectGame(g).dialog?.text);assert.deepEqual(projectGame(n).dialog?.options,projectGame(g).dialog?.options);
+ const check=g=>{const raw=g.save();assert.deepEqual(validateSave(JSON.parse(raw),g.data),[]);const n=new GameEngine(data);n.load(raw);assert.deepEqual(JSON.parse(n.save()),upgradedQ137Save(raw));assert.equal(g.save(),raw);people(n);assert.equal(projectGame(n).dialog?.text,projectGame(g).dialog?.text);const before=projectGame(g).dialog?.options,after=projectGame(n).dialog?.options?.filter(o=>o.id!=='reselect');
+  if(g.state.stories.q137.scene==='read'&&after){const close=after.find(o=>o.id==='close');if(close)close.text=before.find(o=>o.id==='close').text;}
+  assert.deepEqual(after,before);
   phases.add(g.state.journey?'journey':g.state.quests.q137.stage==='completed'?'completed':g.state.waiting?.type);if(g.state.journey)journeys.add(g.state.journey.action);if(g.state.stories.q137.scene)scenes.add(g.state.stories.q137.scene);places.add(n.state.stories.q137.values.elAt);
  };
  for(const route of q137Routes){const g=q137Engine({legacy:true});check(g);for(const id of route.path)step(g,id,check);assert.equal(g.state.quests.q137.outcome,route.outcome);}

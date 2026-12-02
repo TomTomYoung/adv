@@ -38,7 +38,7 @@ export async function burntLibraryArtFixtures(){
    const raw=g.save(),current=new GameEngine(data);current.load(raw);if(legacy)assert.deepEqual(JSON.parse(current.save()),upgradedQ137Save(raw));else assert.equal(current.save(),raw);checkpoint(current);
    for(const role of q137Roles)assert.equal(current.state.stories.q137.values[role+'At'],q137PeopleAt(current.state));assert.deepEqual(projectGame(current).dialog.scene.cast.map(c=>c.id),q137Cast(scene));
    const faces=Object.fromEntries(q137Cast(scene).filter(id=>id!=='q137_firefighter').map(id=>[id,id==='q137_el'?[.50,.075,.57,.105]:[.42,.065,.49,.10]]));
-   fixtures.push({edition:'e2',quest:'q137',scene,variant:(legacy?'migrated':'current')+suffix,cast:q137Cast(scene),textOnlyCast:scene==='entry'?['q137_firefighter']:[],save:current.save(),...(Object.keys(faces).length?{faces,clearOfHud:true}:{}),...options(scene,book,pages),expectedText:prose(previousQ137,scene,pages)});
+   fixtures.push({edition:'e2',quest:'q137',scene,variant:(legacy?'migrated':'current')+suffix,cast:q137Cast(scene),textOnlyCast:scene==='entry'?['q137_firefighter']:[],save:current.save(),...(Object.keys(faces).length?{faces,clearOfHud:true}:{}),...options(scene,book,pages),expectedText:prose(legacy?previousQ137:data.quests.q137,scene,pages)});
   };
   for(const route of q137Routes){const g=q137Engine({legacy});capture(g);for(const action of route.path){choose(g,'q137',action);if(g.state.quests.q137.stage!=='completed')capture(g);}assert.equal(g.state.quests.q137.outcome,route.outcome);outcomes.add('e2/q137/'+route.outcome);}
   assert.equal(seen.size,27);

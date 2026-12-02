@@ -90,6 +90,7 @@ function document(quests,{second=false}={}){
  if(second)lines.push('2026-10-31追記：q137の写本師エル・館長を専用画、消防係を人数未確定の呼称でentryへ接続し、closedは館長だけを表示する。封鎖する2旅程では三役とも封鎖口へ退避する。物語改訂1→2で旧保存へ三役の所在だけを補い、三冊の読解・保持者・11旅程・5結末・旧受注経路を保持する。[人物表示と保存互換の検証](../../RELOCATED_CHARACTER_ART.md)。','');
  if(second)lines.push('2026-10-31追記：q138のイラを休息所・共同探索・仲介、ナルを組合で呼ぶ場面・仲介へ専用画で接続した。既存の所在・同行・単独移動・地図の受渡しを保持し、仲介の本文はfinish前に渡す地図を確かめる描写へ整理した。物語改訂1・旧保存の待機本文・旧受注経路を維持する。[人物表示と保存互換の検証](../../RELOCATED_CHARACTER_ART.md)。','');
  if(second)lines.push('2026-11-01追記：q140のボロはtalk、整備員はaccidentと救助到着後だけのtalkへ専用画を接続した。takeの本文を持出前の確認に訂正し、take_leaveの出発時の保持者変更と一致させた。物語改訂1→2では旧保存へボロの所在だけを補い、既存8旅程・4結末・救助状況・持出品・旧待機本文・旧受注経路を保持する。[人物表示と保存互換の検証](../../RELOCATED_CHARACTER_ART.md)。','');
+ if(second)lines.push('q132では宝箱の前で討伐を見送り、囮がある場所に戻れます。設置前なら詰所、設置後なら管理人が待つ封鎖口です。q137では机の本を棚に戻してから別の本を選べます。読みかけの本を再び開くと、その本の読解段階から続きます。','');
  for(const q of quests){lines.push(`## ${q.id} ${q.title}`,'',q.brief,'');for(const n of q.model.graph){const p=q.story.worldPlaces[n.place];lines.push(`### ${n.id} — ${q.story.places[n.place]}`,'',p.kind==='town'?`現場：\`${p.location}\``:`現場：\`${p.map} (${p.x},${p.y})\``,'',...(typeof n.text==='string'?[n.text]:n.text.map(p=>typeof p==='string'?p:`条件に応じて：${p.yes} ／ ${p.no}`)),'');for(const a of n.options)lines.push(`1. ${a.id}：${a.text} → ${a.to}`);lines.push('');}for(const [key,o] of Object.entries(q.outcomes))lines.push(`### 結末 ${key}`,'',o.text,'',`報酬：${o.gold}G、${o.xp}EXP。`,'');}
  return lines.join('\n').trimEnd()+'\n';
 }

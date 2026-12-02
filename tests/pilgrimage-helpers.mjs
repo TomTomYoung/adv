@@ -38,7 +38,16 @@ export function audit(id){
  start(g,id);const queue=[{state:structuredClone(g.state),path:[]}],seen=new Set(),ends={};let saves=0,journeys=0;
  for(let i=0;i<queue.length;i++){
   const entry=queue[i];g.state=structuredClone(entry.state);
-  const key=JSON.stringify({story:g.state.stories[id],outcome:g.state.quests[id].outcome});if(seen.has(key))continue;seen.add(key);assert.ok(seen.size<1500,id+' finite');
+  const story=g.state.stories[id];
+  let signature=story;
+  if(id==='q137'&&story.events.includes('replace_book_reselect')){
+   // Repeated visits can permute the same actions. The current choices depend
+   // on the open book; separate return trips exercise every pair of bookmarks.
+   const values={...story.values};
+   for(const book of ['medicine','family','language'])if(book!==values.book)delete values[book+'Pages'];
+   signature={...story,values,events:['replace_book_reselect']};
+  }
+  const key=JSON.stringify({story:signature,outcome:g.state.quests[id].outcome});if(seen.has(key))continue;seen.add(key);assert.ok(seen.size<1500,id+' finite');
   checkpoint(g);saves++;
   if(g.state.quests[id].stage==='completed'){
    ends[g.state.quests[id].outcome]??=entry.path;

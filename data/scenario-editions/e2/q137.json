@@ -463,7 +463,7 @@
           },
           {
             "id": "close",
-            "text": "今は本を閉じ、危険区画を封鎖する",
+            "text": "本を閉じて選書棚へ戻す",
             "to": "replace_book",
             "action": "read_close"
           }
@@ -537,13 +537,19 @@
       {
         "id": "replace_book",
         "place": "entry",
-        "text": "読んでいた本を閉じて棚へ戻した。入口へ退き、危険区画を封鎖する。",
+        "text": "読んでいた本を閉じて棚へ戻した。読んだところにはしおりがある。",
         "options": [
           {
             "id": "seal",
             "text": "封鎖口へ戻る",
             "to": "closed",
             "action": "replace_book_seal"
+          },
+          {
+            "id": "reselect",
+            "text": "棚の三冊から選び直す",
+            "to": "entry",
+            "action": "replace_book_reselect"
           }
         ]
       },
@@ -2867,7 +2873,7 @@
             },
             {
               "id": "close",
-              "text": "今は本を閉じ、危険区画を封鎖する",
+              "text": "本を閉じて選書棚へ戻す",
               "storyAction": {
                 "quest": "q137",
                 "action": "read_close"
@@ -3086,7 +3092,7 @@
         },
         {
           "op": "narrate",
-          "text": "読んでいた本を閉じて棚へ戻した。入口へ退き、危険区画を封鎖する。"
+          "text": "読んでいた本を閉じて棚へ戻した。読んだところにはしおりがある。"
         },
         {
           "op": "choice",
@@ -3104,6 +3110,26 @@
                   "op": "story.journey",
                   "quest": "q137",
                   "action": "replace_book_seal"
+                }
+              ]
+            },
+            {
+              "id": "reselect",
+              "text": "棚の三冊から選び直す",
+              "storyAction": {
+                "quest": "q137",
+                "action": "replace_book_reselect"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q137",
+                  "action": "replace_book_reselect"
+                },
+                {
+                  "op": "jump",
+                  "script": "q137.pilgrimage.entry"
                 }
               ]
             }
@@ -3781,7 +3807,9 @@
           {
             "op": "set",
             "key": "pages",
-            "value": 0
+            "value": {
+              "ref": "stories.q137.values.medicinePages"
+            }
           }
         ],
         "once": false,
@@ -3831,7 +3859,9 @@
           {
             "op": "set",
             "key": "pages",
-            "value": 0
+            "value": {
+              "ref": "stories.q137.values.familyPages"
+            }
           }
         ],
         "once": false,
@@ -3881,7 +3911,9 @@
           {
             "op": "set",
             "key": "pages",
-            "value": 0
+            "value": {
+              "ref": "stories.q137.values.languagePages"
+            }
           }
         ],
         "once": false,
@@ -4553,6 +4585,26 @@
           ]
         },
         "depart": []
+      },
+      "replace_book_reselect": {
+        "from": [
+          "replace_book"
+        ],
+        "to": "entry",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "book",
+            "value": "none"
+          },
+          {
+            "op": "set",
+            "key": "pages",
+            "value": 0
+          }
+        ],
+        "once": false
       },
       "closed_finish": {
         "from": [
