@@ -69,6 +69,14 @@ try{
   else{
     const params=new URLSearchParams(location.search);
     if(params.get('trial')==='frontline'){
+      document.body.classList.add('frontline-trial');
+      const controls=$('playtest-controls'),settings=document.createElement('details');
+      const summary=document.createElement('summary'),options=document.createElement('div');
+      summary.textContent='試遊設定・関連リンク';
+      options.className='playtest-options';
+      options.append(...controls.querySelectorAll('a, label'));
+      settings.append(summary,options);
+      controls.insertBefore(settings,$('playtest-status'));
       // This standalone trial owns its release settings and never opens an adventure save.
       base={...base,game:{...base.game,battle:{...base.game.battle,frontlineEnabled:true}}};
       load({example:'skeleton',mode:'frontline'});

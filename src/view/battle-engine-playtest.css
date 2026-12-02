@@ -4,3 +4,62 @@
 #playtest-status{flex-basis:100%}
 body.embedded #playtest-controls{display:none}
 #app{min-height:100vh}
+
+/* Share the viewport with the standalone toolbar so the battle commands stay in view. */
+.frontline-trial:has(#app[data-view="scene"]) {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+.frontline-trial #app[data-view="scene"] {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 0;
+}
+.frontline-trial #app[data-view="scene"] .scene-stage[data-state="battle"] {
+  flex: 1;
+  height: auto;
+  min-height: min(570px, 100dvh);
+}
+
+#playtest-controls details { position: relative; }
+#playtest-controls summary { cursor: pointer; padding: 8px; }
+#playtest-controls .playtest-options {
+  position: absolute;
+  z-index: 50;
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  width: max-content;
+  max-width: calc(100vw - 28px);
+  max-height: 60dvh;
+  overflow: auto;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+@media (max-width: 760px) {
+  #playtest-controls:has(details) { gap: 4px 8px; padding: 6px 10px; }
+  #playtest-controls:has(details) #playtest-status { font-size: 12px; }
+  #playtest-controls .playtest-options { right: 0; }
+  .frontline-trial #app[data-view="scene"] .scene-stage[data-state="battle"] {
+    min-height: calc(var(--scene-hud-height) + 490px);
+  }
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  .frontline-trial #app[data-view="scene"] .scene-stage[data-state="battle"] {
+    min-height: calc(var(--scene-hud-height) + 395px);
+  }
+}
+@media (max-width: 760px) {
+  /* The isolated battle starts in town data, but town currency and location do not apply here. */
+  .frontline-trial .scene-stage[data-state="battle"] :is(.scene-place, .scene-status) { display: none; }
+  .frontline-trial .scene-stage[data-state="battle"] .scene-toolbar {
+    max-width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+  .frontline-trial .scene-stage[data-state="battle"] .scene-toolbar button { flex: none; }
+}
