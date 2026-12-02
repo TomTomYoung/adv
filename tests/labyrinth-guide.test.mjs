@@ -121,7 +121,7 @@ test('千変6〜9階は各階の専用編成を抽選し、共通候補と他の
   const additions = [
     ['stone_log_escort', 'shell_stone_guard', 'mochi_escort', 'stone_sling'],
     ['sticky_escort', 'hunter_iron_moth', 'diviner_butterflies'],
-    ['bone_nest', 'bone_shield_archer', 'bomb_slinger_escort', 'drop_stone_escort', 'berry_escort', 'bubble_escort', 'bone_skull_drummer'],
+    ['bone_shield_archer', 'bomb_slinger_escort', 'drop_stone_escort', 'berry_escort', 'bubble_escort', 'bone_skull_drummer', 'bone_nest'],
     ['torch_oil_moth_swarm', 'oil_globe_firebrand', 'drop_moth_escort']
   ];
   for (const [index, ids] of additions.entries()) {
