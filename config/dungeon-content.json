@@ -94,6 +94,219 @@
     }
   },
   "enemies": {
+    "iron_beetle": {
+      "id": "iron_beetle",
+      "name": "鉄虫",
+      "source": "千変の迷宮の魔物原画",
+      "sprite": "monster_iron_beetle",
+      "appearance": "鉄板状の黒い鞘翅を閉じ、六本の脚で低く踏ん張ります。",
+      "role": "奇数巡に防御。防御中は他の魔物を狙った単体の飛び道具を引き受けます。雷が当たると防御が解けます。",
+      "minEncounterLevel": 4,
+      "combatRow": 0,
+      "stats": {
+        "hp": 51,
+        "mp": 4,
+        "str": 10,
+        "vit": 11,
+        "agi": 5,
+        "int": 6
+      },
+      "resist": {
+        "physical": 0.85,
+        "lightning": 1.5
+      },
+      "rewards": {
+        "xp": 32,
+        "gold": 4
+      },
+      "ai": [
+        {
+          "priority": 20,
+          "condition": {
+            "op": "eq",
+            "left": {
+              "op": "mod",
+              "args": [
+                {
+                  "ref": "self.round"
+                },
+                2
+              ]
+            },
+            "right": 1
+          },
+          "skill": "guard",
+          "target": "self"
+        },
+        {
+          "priority": 0,
+          "skill": "attack",
+          "target": "random"
+        }
+      ]
+    },
+    "glass_beetle": {
+      "id": "glass_beetle",
+      "name": "ガラス虫",
+      "source": "千変の迷宮の魔物原画",
+      "sprite": "monster_glass_beetle",
+      "appearance": "薄紅色の透明な翅に細い亀裂が走り、黒い脚が透けて見えます。",
+      "role": "殻が残る間、直接攻撃を当てた相手をガラスの刃で傷つけます。打撃で割ると破片が他の魔物すべてに飛びます。",
+      "minEncounterLevel": 10,
+      "combatRow": 0,
+      "stats": {
+        "hp": 93,
+        "mp": 3,
+        "str": 20,
+        "vit": 10,
+        "agi": 9,
+        "int": 10
+      },
+      "resist": {
+        "fire": 0.85
+      },
+      "rewards": {
+        "xp": 32,
+        "gold": 6
+      },
+      "ai": [
+        {
+          "priority": 0,
+          "skill": "attack",
+          "target": "random"
+        }
+      ]
+    },
+    "mine_beetle": {
+      "id": "mine_beetle",
+      "name": "地雷虫",
+      "source": "千変の迷宮の魔物原画",
+      "sprite": "monster_mine_beetle",
+      "appearance": "平たい黒い背に、橙色に光る三つの孔があります。前脚で抜け殻を土に埋めます。",
+      "role": "奇数巡に抜け殻を踏み板罠として設置。敵味方のうち次に直接物理攻撃を当てた者が踏みます。",
+      "minEncounterLevel": 12,
+      "combatRow": 0,
+      "stats": {
+        "hp": 123,
+        "mp": 4,
+        "str": 19,
+        "vit": 22,
+        "agi": 6,
+        "int": 13
+      },
+      "resist": {
+        "fire": 1.25
+      },
+      "rewards": {
+        "xp": 32,
+        "gold": 10
+      },
+      "ai": [
+        {
+          "priority": 0,
+          "skill": "attack",
+          "target": "random"
+        }
+      ]
+    },
+    "snow_bug": {
+      "id": "snow_bug",
+      "name": "雪虫",
+      "source": "千変の迷宮の魔物原画",
+      "sprite": "monster_snow_bug",
+      "appearance": "白い綿毛が雪片のように舞う、小さな有翅の虫です。",
+      "role": "奇数巡に乾いた隊員1人を濡らします。最初に炎を当てると綿毛が溶け、魔物側が濡れます。",
+      "minEncounterLevel": 16,
+      "combatRow": 2,
+      "stats": {
+        "hp": 90,
+        "mp": 8,
+        "str": 20,
+        "vit": 10,
+        "agi": 11,
+        "int": 23
+      },
+      "resist": {
+        "fire": 1.5,
+        "ice": 0.75
+      },
+      "rewards": {
+        "xp": 32,
+        "gold": 10
+      },
+      "ai": [
+        {
+          "priority": 0,
+          "skill": "attack",
+          "target": "random"
+        }
+      ]
+    },
+    "ice_beetle": {
+      "id": "ice_beetle",
+      "name": "氷虫",
+      "source": "千変の迷宮の魔物原画",
+      "sprite": "monster_ice_beetle",
+      "appearance": "濃青色の甲殻から、大きく湾曲した氷柱の大顎が伸びています。",
+      "role": "濡れた隊員を氷牙で優先して狙います。命中すると濡れが消え、その隊員は1手スタンします。",
+      "minEncounterLevel": 20,
+      "combatRow": 0,
+      "stats": {
+        "hp": 173,
+        "mp": 3,
+        "str": 33,
+        "vit": 17,
+        "agi": 12,
+        "int": 18
+      },
+      "resist": {
+        "fire": 1.5,
+        "ice": 0.5
+      },
+      "rewards": {
+        "xp": 32,
+        "gold": 10
+      },
+      "ai": [
+        {
+          "priority": 0,
+          "skill": "attack",
+          "target": "random"
+        }
+      ]
+    },
+    "bone_beetle": {
+      "id": "bone_beetle",
+      "name": "骨虫",
+      "source": "千変の迷宮の魔物原画",
+      "sprite": "monster_bone_beetle",
+      "appearance": "臙脂の甲に白い肋骨をまとい、大顎で椎骨を拾い運びます。",
+      "role": "仮死のスケルトンを選び、次の手番で骨を組み直して早期復活させます。骨虫に打撃を当てると運んでいた骨を落とします。",
+      "minEncounterLevel": 8,
+      "combatRow": 1,
+      "stats": {
+        "hp": 87,
+        "mp": 4,
+        "str": 15,
+        "vit": 16,
+        "agi": 6,
+        "int": 9
+      },
+      "resist": {
+        "light": 1.4
+      },
+      "rewards": {
+        "xp": 32,
+        "gold": 6
+      },
+      "ai": [
+        {
+          "priority": 0,
+          "skill": "attack",
+          "target": "random"
+        }
+      ]
+    },
     "valley_hexer": {
       "id": "valley_hexer",
       "name": "境渡りの呪詠み",
@@ -5776,6 +5989,51 @@
     }
   },
   "encounters": {
+    "mine_molt_burrow": {
+      "id": "mine_molt_burrow",
+      "name": "地雷虫の抜け殻",
+      "text": "地雷虫の抜け殻が現れた。",
+      "escape": true,
+      "enemies": [
+        "mine_beetle",
+        "mine_low_mole",
+        "mine_low_sentinel"
+      ],
+      "frontlinePositions": [
+        {
+          "lane": 2,
+          "depth": 0
+        },
+        {
+          "lane": 2,
+          "depth": 1
+        },
+        {
+          "lane": 2,
+          "depth": 2
+        }
+      ]
+    },
+    "mine_iron_foragers": {
+      "id": "mine_iron_foragers",
+      "name": "砕石場の鉄虫",
+      "text": "砕石場の鉄虫が現れた。",
+      "escape": true,
+      "enemies": [
+        "iron_beetle",
+        "drill_mole"
+      ],
+      "frontlinePositions": [
+        {
+          "lane": 2,
+          "depth": 0
+        },
+        {
+          "lane": 2,
+          "depth": 1
+        }
+      ]
+    },
     "market_enforcers": {
       "id": "market_enforcers",
       "text": "警戒を強めた市場の用心棒が通路を塞ぎます。",
@@ -7214,7 +7472,7 @@
       "encounterPool": [
         {
           "encounter": "wild_drill_mole",
-          "weight": 40
+          "weight": 30
         },
         {
           "encounter": "wild_ceramic_armadillo",
@@ -7223,6 +7481,10 @@
         {
           "encounter": "wild_pair_2",
           "weight": 20
+        },
+        {
+          "encounter": "mine_iron_foragers",
+          "weight": 10
         }
       ],
       "objects": [
@@ -7550,11 +7812,15 @@
       "encounterPool": [
         {
           "encounter": "mine_shallow_b",
-          "weight": 40
+          "weight": 30
         },
         {
           "encounter": "mine_shallow_c",
           "weight": 60
+        },
+        {
+          "encounter": "mine_molt_burrow",
+          "weight": 10
         }
       ],
       "objects": [
@@ -9932,6 +10198,12 @@
     ]
   },
   "images": {
+    "monster_iron_beetle": "assets/images/monsters/iron_beetle.webp",
+    "monster_glass_beetle": "assets/images/monsters/glass_beetle.webp",
+    "monster_mine_beetle": "assets/images/monsters/mine_beetle.webp",
+    "monster_snow_bug": "assets/images/monsters/snow_bug.webp",
+    "monster_ice_beetle": "assets/images/monsters/ice_beetle.webp",
+    "monster_bone_beetle": "assets/images/monsters/bone_beetle.webp",
     "monster_moss_beetle": "assets/images/monsters/moss_beetle.webp",
     "monster_tank_beaver": "assets/images/monsters/tank_beaver.webp",
     "monster_goblin_5_slinger": "assets/images/monsters/families/goblin_5_slinger.webp",

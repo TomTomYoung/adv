@@ -16166,6 +16166,66 @@ export const referenceData={
       "file": "battle-rewards.json",
       "path": [
         "drops",
+        "iron_beetle",
+        "item"
+      ],
+      "kind": "items",
+      "id": "machine_part"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "glass_beetle",
+        "item"
+      ],
+      "kind": "items",
+      "id": "hard_thorn"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "mine_beetle",
+        "item"
+      ],
+      "kind": "items",
+      "id": "focus"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "snow_bug",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "ice_beetle",
+        "item"
+      ],
+      "kind": "items",
+      "id": "cool_spores"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "bone_beetle",
+        "item"
+      ],
+      "kind": "items",
+      "id": "focus"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
         "guard_1",
         "item"
       ],
@@ -19531,6 +19591,150 @@ export const referenceData={
       ],
       "kind": "scripts",
       "id": "item.kagaribi_torch_stub"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "iron_beetle",
+        "sprite"
+      ],
+      "kind": "images",
+      "id": "monster_iron_beetle"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "iron_beetle",
+        "ai",
+        0,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "guard"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "iron_beetle",
+        "ai",
+        1,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "attack"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "glass_beetle",
+        "sprite"
+      ],
+      "kind": "images",
+      "id": "monster_glass_beetle"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "glass_beetle",
+        "ai",
+        0,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "attack"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "mine_beetle",
+        "sprite"
+      ],
+      "kind": "images",
+      "id": "monster_mine_beetle"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "mine_beetle",
+        "ai",
+        0,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "attack"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "snow_bug",
+        "sprite"
+      ],
+      "kind": "images",
+      "id": "monster_snow_bug"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "snow_bug",
+        "ai",
+        0,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "attack"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "ice_beetle",
+        "sprite"
+      ],
+      "kind": "images",
+      "id": "monster_ice_beetle"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "ice_beetle",
+        "ai",
+        0,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "attack"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "bone_beetle",
+        "sprite"
+      ],
+      "kind": "images",
+      "id": "monster_bone_beetle"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "bone_beetle",
+        "ai",
+        0,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "attack"
     },
     {
       "file": "dungeon-content.json",
@@ -24669,6 +24873,61 @@ export const referenceData={
       "file": "dungeon-content.json",
       "path": [
         "encounters",
+        "mine_molt_burrow",
+        "enemies",
+        0
+      ],
+      "kind": "enemies",
+      "id": "mine_beetle"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "encounters",
+        "mine_molt_burrow",
+        "enemies",
+        1
+      ],
+      "kind": "enemies",
+      "id": "mine_low_mole"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "encounters",
+        "mine_molt_burrow",
+        "enemies",
+        2
+      ],
+      "kind": "enemies",
+      "id": "mine_low_sentinel"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "encounters",
+        "mine_iron_foragers",
+        "enemies",
+        0
+      ],
+      "kind": "enemies",
+      "id": "iron_beetle"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "encounters",
+        "mine_iron_foragers",
+        "enemies",
+        1
+      ],
+      "kind": "enemies",
+      "id": "drill_mole"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "encounters",
         "market_enforcers",
         "enemies",
         0
@@ -25584,6 +25843,18 @@ export const referenceData={
       "path": [
         "maps",
         "region_2_f3",
+        "encounterPool",
+        3,
+        "encounter"
+      ],
+      "kind": "encounters",
+      "id": "mine_iron_foragers"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "maps",
+        "region_2_f3",
         "objects",
         0,
         "script"
@@ -26058,6 +26329,18 @@ export const referenceData={
       ],
       "kind": "encounters",
       "id": "mine_shallow_c"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "maps",
+        "region_2_f9",
+        "encounterPool",
+        2,
+        "encounter"
+      ],
+      "kind": "encounters",
+      "id": "mine_molt_burrow"
     },
     {
       "file": "dungeon-content.json",
@@ -35550,6 +35833,18 @@ export const referenceData={
       "file": "kagaribi-content.json",
       "path": [
         "maps",
+        "kagaribi_ossuary",
+        "encounterPool",
+        3,
+        "encounter"
+      ],
+      "kind": "encounters",
+      "id": "ossuary_bone_carrier"
+    },
+    {
+      "file": "kagaribi-content.json",
+      "path": [
+        "maps",
         "kagaribi_manifold",
         "background"
       ],
@@ -37138,6 +37433,28 @@ export const referenceData={
       ],
       "kind": "skills",
       "id": "attack"
+    },
+    {
+      "file": "kagaribi-content.json",
+      "path": [
+        "encounters",
+        "ossuary_bone_carrier",
+        "enemies",
+        0
+      ],
+      "kind": "enemies",
+      "id": "kagaribi_ossuary_remnant"
+    },
+    {
+      "file": "kagaribi-content.json",
+      "path": [
+        "encounters",
+        "ossuary_bone_carrier",
+        "enemies",
+        1
+      ],
+      "kind": "enemies",
+      "id": "bone_beetle"
     },
     {
       "file": "kagaribi-content.json",
@@ -53493,6 +53810,30 @@ export const referenceData={
       "plague_rat": {
         "name": "疫病ネズミ",
         "sprite": "monster_plague_rat"
+      },
+      "iron_beetle": {
+        "name": "鉄虫",
+        "sprite": "monster_iron_beetle"
+      },
+      "glass_beetle": {
+        "name": "ガラス虫",
+        "sprite": "monster_glass_beetle"
+      },
+      "mine_beetle": {
+        "name": "地雷虫",
+        "sprite": "monster_mine_beetle"
+      },
+      "snow_bug": {
+        "name": "雪虫",
+        "sprite": "monster_snow_bug"
+      },
+      "ice_beetle": {
+        "name": "氷虫",
+        "sprite": "monster_ice_beetle"
+      },
+      "bone_beetle": {
+        "name": "骨虫",
+        "sprite": "monster_bone_beetle"
       }
     },
     "encounters": {
@@ -53864,6 +54205,15 @@ export const referenceData={
       },
       "kagaribi_oil_beetle_moth": {
         "name": "油虫と灯蛾"
+      },
+      "mine_iron_foragers": {
+        "name": "砕石場の鉄虫"
+      },
+      "mine_molt_burrow": {
+        "name": "地雷虫の抜け殻"
+      },
+      "ossuary_bone_carrier": {
+        "name": "納骨堂の骨運び"
       }
     },
     "encounterGroups": {
@@ -79517,6 +79867,48 @@ export const referenceData={
         "slime_berry"
       ]
     },
+    "enemies/iron_beetle": {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "iron_beetle"
+      ]
+    },
+    "enemies/glass_beetle": {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "glass_beetle"
+      ]
+    },
+    "enemies/mine_beetle": {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "mine_beetle"
+      ]
+    },
+    "enemies/snow_bug": {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "snow_bug"
+      ]
+    },
+    "enemies/ice_beetle": {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "ice_beetle"
+      ]
+    },
+    "enemies/bone_beetle": {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "bone_beetle"
+      ]
+    },
     "enemies/valley_hexer": {
       "file": "dungeon-content.json",
       "path": [
@@ -80565,6 +80957,20 @@ export const referenceData={
       "path": [
         "enemies",
         "slime_25_abyss"
+      ]
+    },
+    "encounters/mine_molt_burrow": {
+      "file": "dungeon-content.json",
+      "path": [
+        "encounters",
+        "mine_molt_burrow"
+      ]
+    },
+    "encounters/mine_iron_foragers": {
+      "file": "dungeon-content.json",
+      "path": [
+        "encounters",
+        "mine_iron_foragers"
       ]
     },
     "encounters/market_enforcers": {
@@ -83868,6 +84274,13 @@ export const referenceData={
       "path": [
         "enemies",
         "kagaribi_oil_beetle"
+      ]
+    },
+    "encounters/ossuary_bone_carrier": {
+      "file": "kagaribi-content.json",
+      "path": [
+        "encounters",
+        "ossuary_bone_carrier"
       ]
     },
     "encounters/kuragari_hunt": {
@@ -90253,7 +90666,13 @@ export const referenceData={
       "monster_waterway_low_beaver": "assets/images/monsters/waterway_low_beaver.webp",
       "monster_waterway_low_crocodile": "assets/images/monsters/waterway_low_crocodile.webp",
       "monster_mine_low_mole": "assets/images/monsters/mine_low_mole.webp",
-      "monster_mine_low_armadillo": "assets/images/monsters/mine_low_armadillo.webp"
+      "monster_mine_low_armadillo": "assets/images/monsters/mine_low_armadillo.webp",
+      "monster_iron_beetle": "assets/images/monsters/iron_beetle.webp",
+      "monster_glass_beetle": "assets/images/monsters/glass_beetle.webp",
+      "monster_mine_beetle": "assets/images/monsters/mine_beetle.webp",
+      "monster_snow_bug": "assets/images/monsters/snow_bug.webp",
+      "monster_ice_beetle": "assets/images/monsters/ice_beetle.webp",
+      "monster_bone_beetle": "assets/images/monsters/bone_beetle.webp"
     },
     "audio": {
       "exploration": "assets/audio/exploration-v2.ogg",

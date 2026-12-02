@@ -121,7 +121,7 @@ test('千変6〜9階は各階の専用編成を抽選し、共通候補と他の
   const additions = [
     ['stone_log_escort', 'shell_stone_guard', 'mochi_escort', 'stone_sling'],
     ['sticky_escort', 'hunter_iron_moth', 'diviner_butterflies'],
-    ['bone_shield_archer', 'bomb_slinger_escort', 'drop_stone_escort', 'berry_escort', 'bubble_escort', 'bone_skull_drummer'],
+    ['bone_shield_archer', 'bomb_slinger_escort', 'drop_stone_escort', 'berry_escort', 'bubble_escort', 'bone_skull_drummer', 'bone_nest'],
     ['torch_oil_moth_swarm', 'oil_globe_firebrand', 'drop_moth_escort']
   ];
   for (const [index, ids] of additions.entries()) {
@@ -165,4 +165,18 @@ test('千変5〜10階の亜人は指定の系統だけが出現し、スライ�
     }
   }
   assert.equal(slimes.size,26);
+});
+
+test('虫6種の生息階が両方式の通常抽選にあり、雪虫と氷虫は別々に初登場した後で同時に出る',()=>{
+  const habitats={
+    iron_beetle:'地下4階、地下32〜36階',bone_beetle:'地下8階、地下27〜29階',
+    glass_beetle:'地下10〜11階、地下43〜46階',mine_beetle:'地下12〜14階、地下51〜55階',
+    snow_bug:'地下16〜19階、地下22〜24階、地下86〜92階',ice_beetle:'地下20〜24階、地下60〜64階、地下86〜92階'
+  };
+  for(const mode of ['classic','frontline']){
+    const sections=guideBands(guide,false,mode);
+    for(const [id,range] of Object.entries(habitats))assert.equal(monsterFloorText(sections,id),range);
+    const mixed=sections.find(s=>s.first===22).groups.find(g=>g.id==='frost_brood');
+    assert.ok(mixed.weight>0);assert.ok(['snow_bug','ice_beetle'].every(id=>mixed.members.some(m=>m.id===id)));
+  }
 });

@@ -27,7 +27,9 @@ export function guideBands(data, common, mode = 'classic') {
     const frontline = mode === 'frontline';
     const entries = bandEncounters(band).filter(entry => frontline || !entry.from);
     const cuts = new Set([band.minLevel, end + 1]);
-    if (!common) for (const {roster} of entries) {
+    if (!common) for (const {id, from, roster} of entries) {
+      // Floor overrides already have individual cuts below. Only base draws can change between them.
+      if (!(profile.weights[from ?? id] > 0)) continue;
       const level = rosterMinimumLevel(data, roster);
       if (level > band.minLevel && level <= end) cuts.add(level);
     }

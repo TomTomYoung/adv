@@ -4,6 +4,7 @@ import {data,drain} from './helpers.mjs';
 import {GameEngine} from '../src/core/engine.js';
 import {activeActor,applySkill,battleAction,instinctCast,endBattle} from '../src/core/battle.js';
 import {applyStun} from '../src/core/battle-turns.js';
+import {disarmBattleTrap,induceBattleTrap} from '../src/core/battle-traps.js';
 import {bestiaryTurn,collectLoans,rememberSpell,validBestiaryState} from '../src/core/bestiary-combat.js';
 import {recordDefeated} from '../src/core/records.js';
 import {xpThreshold} from '../src/core/progression.js';
@@ -126,5 +127,46 @@ for(const mode of ['classic','frontline']){
     const b=g.state.battle;b.turnQueue=['enemy:enemy_0','actor:ada'];b.turnIndex=0;
     g.dispatch({type:'battle.step'});assert.ok(h.instinct.live);assert.equal(h.instinct.charge,0);
     hit(g,a,h,'power');assert.deepEqual(h.instinct.carriers,[unitKey(a)]);hit(g,a,m,'power',1);assert.deepEqual(h.instinct.carriers,[]);
+  });
+}
+
+for(const mode of ['classic','frontline']){
+  test(mode+' 鉄虫が防御中だけ単体の矢を引き受け、雷で守りを解く',()=>{
+    const g=game(mode,['iron_beetle','kagaribi_soot_rat']),[iron,rat]=g.state.battle.enemies,a=g.state.actors.nio;
+    a.equipment.weapon='bow';applySkill(g,iron,iron,g.data.skills.guard,'guard',true);
+    const ironHp=iron.hp,ratHp=rat.hp;instinctCast(g,a,rat,'attack','弓');
+    assert.ok(iron.hp<ironHp);assert.equal(rat.hp,ratHp);
+    hit(g,a,iron,'lightning',1,'lightning');assert.equal(iron.guard,false);
+    instinctCast(g,a,rat,'attack','弓');assert.ok(rat.hp<ratHp);
+  });
+  test(mode+' ガラス殻は斬ると手を傷め、打撃なら一度だけ魔物側に砕ける',()=>{
+    const g=game(mode,['glass_beetle','stone_beetle']),[glass,other]=g.state.battle.enemies,a=g.state.actors.ada;
+    const hp=a.hp,otherHp=other.hp;
+    hit(g,a,glass,'pierce');assert.equal(hp-a.hp,Math.ceil(glass.stats.str/2));
+    hit(g,a,glass,'power');assert.equal(otherHp-other.hp,glass.stats.str);restore(g);
+    const [loaded,friend]=g.state.battle.enemies,old=friend.hp;hit(g,g.state.actors.ada,loaded,'power');assert.equal(friend.hp,old);
+  });
+  test(mode+' 地雷虫の抜け殻は本物の罠として解除・誘発でき、自分の攻撃でも踏む',()=>{
+    const g=game(mode,['mine_beetle','stone_beetle']),s=g.state,b=s.battle,[mine]=b.enemies,a=s.actors.nio;
+    assert.ok(turn(g,mine));assert.equal(b.traps[0].skill,'trap_treadle');
+    disarmBattleTrap(g,a);assert.ok(!b.traps);
+    turn(g,mine);const hp=mine.hp;assert.ok(induceBattleTrap(g,a,b.traps[0],()=>assert.fail('空撃ち'),()=>{}));assert.equal(mine.hp,hp);
+    turn(g,mine);restore(g);const loaded=g.state.battle.enemies[0],old=loaded.hp;
+    instinctCast(g,loaded,g.state.actors.ada,'attack','噛みつき');assert.ok(!g.state.battle.traps);assert.ok(loaded.hp<old);
+  });
+  test(mode+' 舞い雪で濡れた隊員を氷虫が狙い、濡れを一度消費してスタンさせる',()=>{
+    const g=game(mode,['ice_beetle','snow_bug']),[ice,snow]=g.state.battle.enemies;
+    turn(g,snow);const wet=g.state.members.map(id=>g.state.actors[id]).find(a=>a.statuses.includes('wet'));
+    assert.ok(wet);assert.equal(wet.statusDurations.wet.turns,2);assert.ok(turn(g,ice));
+    assert.ok(!wet.statuses.includes('wet'));assert.equal(g.state.battle.stuns[unitKey(wet)],1);
+    hit(g,g.state.actors.il,snow,'fire',2,'fire');assert.ok(ice.statuses.includes('wet'));assert.ok(snow.instinct.melted);
+    restore(g);assert.equal(turn(g,g.state.battle.enemies[1]),false);
+  });
+  test(mode+' 骨運びは打撃で中断し、再開後の早期復活は半分のHPで一度だけ起きる',()=>{
+    const g=game(mode,['bone_beetle','skeleton_5_blades']),[bug,bones]=g.state.battle.enemies;
+    bones.hp=0;recordDefeated(g);const scheduled=bones.reviveRound;
+    turn(g,bug);hit(g,g.state.actors.ada,bug,'power');assert.equal(bug.instinct.carriedBone,undefined);assert.equal(bones.reviveRound,scheduled);
+    turn(g,bug);restore(g);const [loaded,skeleton]=g.state.battle.enemies;turn(g,loaded);
+    assert.equal(skeleton.hp,Math.ceil(skeleton.stats.hp/2));assert.equal(skeleton.reviveRound,undefined);assert.ok(!loaded.instinct.carriedBone);
   });
 }

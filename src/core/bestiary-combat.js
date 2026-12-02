@@ -1,11 +1,11 @@
 import {hasMonsterHabit} from './monster-habits.js';
 import {battleAlive,battleDeparture} from './frontline-lifecycle.js';
 import {unitKey} from './buffs.js';
-import {feigning,sealBones} from './feigned-death.js';
+import {feigning,sealBones,reviveBones} from './feigned-death.js';
 import {applyStun,guarded,clearGuard} from './battle-turns.js';
 import {remove,traps,name} from './battle-trap-state.js';
 import {recordDefeated} from './records.js';
-import {wakeOnDamage} from './status-effects.js';
+import {wakeOnDamage,applyStatus,hasActiveStatus,removeStatus} from './status-effects.js';
 import {frontlineProfile} from './frontline-targeting.js';
 import {abilityCategory} from './ability-category.js';
 import {spawnMirrorImage} from './battle-reinforcements.js';
@@ -146,7 +146,46 @@ export function rememberSpell(g,source,skill,id,item){
     log(g,mirror.name+'の牙に'+skill.name+'が映った。');
   }
 }
+function wetUnit(g,u){
+  if(!alive(g,u)||hasActiveStatus(g.data,g.state,u,'wet'))return;
+  if(applyStatus(g.data,g.state,u,'wet',{turns:2,steps:8}))log(g,name(g,u)+'が2巡の濡れになった。');
+}
+function carryBones(g,e){
+  const st=memory(e);
+  if(st.carriedBone){
+    const bone=find(g,st.carriedBone);delete st.carriedBone;
+    if(feigning(bone)&&reviveBones(g,bone))return true;
+  }
+  const bone=g.state.battle.enemies.find(u=>feigning(u)&&!g.state.battle.enemies.some(other=>alive(g,other)&&other.instinct?.carriedBone===unitKey(u)));
+  if(!bone)return false;
+  st.carriedBone=unitKey(bone);
+  log(g,e.name+'は'+bone.name+'の骨を拾った。次の手番で組み直す。');
+  return true;
+}
+export function ironIntercept(g,source,targets,skill,id,projectile){
+  if(!projectile||source.instance||targets.length!==1||!targets[0].instance||skill.target!=='enemy'||
+      !skill.effects.some(effect=>effect.type==='damage')||skill.selection==='random_distinct')return targets;
+  const shape=g.state.battle.mode==='frontline'?frontlineProfile(g.data,source,skill,id).area.shape:skill.targeting?.area?.shape;
+  if(shape&&shape!=='single')return targets;
+  const shield=g.state.battle.enemies.find(u=>alive(g,u)&&has(g,u,'iron_screen')&&u.guard);
+  if(!shield||shield===targets[0])return targets;
+  log(g,shield.name+'が'+targets[0].name+'の前に出て飛び道具を引き受けた。');
+  return [shield];
+}
 export function bestiaryTurn(g,e,cast){
+  const odd=g.state.battle.round%2===1;
+  if(has(g,e,'stitch_bones'))return carryBones(g,e);
+  if(has(g,e,'mine_molt')&&odd&&!traps(g.state).some(t=>t.owner===unitKey(e))){
+    cast(e,e,'trap_treadle','脱皮地雷');return true;
+  }
+  if(has(g,e,'snow_dust')&&odd&&!e.instinct?.melted){
+    const target=pick(g,party(g).filter(u=>!hasActiveStatus(g.data,g.state,u,'wet')));
+    if(target){log(g,e.name+'が'+name(g,target)+'に雪を降らせた。');wetUnit(g,target);return true;}
+  }
+  if(has(g,e,'freeze_wet')){
+    const target=pick(g,party(g).filter(u=>hasActiveStatus(g.data,g.state,u,'wet')));
+    if(target){cast(e,target,'skeleton_frost','氷牙');return true;}
+  }
   if(e.mirrorOf)return true; // An image only follows its parent's bite.
   if(has(g,e,'stone_belly')){stoneTurn(g,e,cast);return true;}
   if(has(g,e,'eat_needles'))return mothTurn(g,e);
@@ -186,8 +225,27 @@ export function bestiaryTurn(g,e,cast){
   }
   return false;
 }
-export function bestiaryHit(g,source,target,{element,contact,blunt,loss}){
+export function bestiaryHit(g,source,target,{element,contact,blunt,loss,skillId}){
   if(!loss)return;
+  if(has(g,target,'iron_screen')&&target.guard&&element==='lightning'){
+    clearGuard(g.state.battle,target);log(g,target.name+'の鉄甲が雷で開き、防御が解けた。');
+  }
+  if(has(g,target,'glass_carapace')&&contact&&!target.instinct?.cracked){
+    if(blunt){
+      memory(target).cracked=true;log(g,target.name+'の殻が割れ、破片が魔物側へ飛んだ。');
+      for(const other of others(g,target))harm(g,other,target.stats.str,'ガラスの破片',source);
+    }else harm(g,source,Math.ceil(target.stats.str/2),'ガラスの縁',target);
+  }
+  if(has(g,target,'snow_dust')&&element==='fire'&&!target.instinct?.melted){
+    memory(target).melted=true;log(g,target.name+'の綿毛が溶けて魔物側に降り注いだ。');
+    for(const u of g.state.battle.enemies)wetUnit(g,u);
+  }
+  if(has(g,source,'freeze_wet')&&skillId==='skeleton_frost'&&element==='ice'&&alive(g,target)&&hasActiveStatus(g.data,g.state,target,'wet')){
+    removeStatus(target,'wet');applyStun(g,target,{});log(g,name(g,target)+'の水滴が凍り、次の1手がスタンした。');
+  }
+  if(blunt&&target.instinct?.carriedBone){
+    delete target.instinct.carriedBone;log(g,target.name+'は運んでいた骨を落とした。');
+  }
   if(element==='lightning'){
     conduct(g,target,loss);
     if(has(g,target,'compass_pin')&&target.instinct?.aim){target.instinct.reverse=true;log(g,target.name+'の尾針が魔物側へ反転した。');}
@@ -247,6 +305,9 @@ export function afterBestiaryAttack(g,source,results,id,reaction,cast){
 }
 export function bestiaryLabels(g,u){
   const st=u.instinct??{},labels=[];
+  if(st.cracked)labels.push('ガラス殻が破損');
+  if(st.melted)labels.push('綿毛が溶けた');
+  if(st.carriedBone)labels.push('骨を組み直す・'+name(g,find(g,st.carriedBone)));
   if(u.mirrorOf)labels.push('映し身');
   if(u.swallowedBy)labels.push('丸呑み');
   if(has(g,u,'stone_belly'))labels.push('腹の石 '+(st.stones??2)+'個');
@@ -274,6 +335,8 @@ export function validBestiaryState(data,state) {
   const flag=v=>v===true;
   const count=(v,max)=>Number.isInteger(v)&&v>=0&&v<=max;
   const fields={
+    cracked:['glass_carapace',flag],melted:['snow_dust',flag],
+    carriedBone:['stitch_bones',k=>b.enemies.some(u=>u&&unitKey(u)===k&&hasMonsterHabit(data,u,'bone_revival'))],
     stones:['stone_belly',v=>count(v,2)],knowsDummy:['eat_needles',flag],
     dust:['iron_dust',v=>Array.isArray(v)&&v.length===2&&liveKey(v[0])&&v[0].startsWith('actor:')&&liveKey(v[1])&&v[1].startsWith('enemy:')],
     debtor:['quick_loan',v=>members.includes(v)],lastLoan:['quick_loan',flag],claim:['confiscate_drug',flag],
