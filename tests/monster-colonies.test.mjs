@@ -128,7 +128,9 @@ test('軍蟻10種と騎士蜂10種は両方式で抽選でき、兵科に応じ�
   for(const [kind,prefixes] of Object.entries(regimentIds))for(const prefix of prefixes){
     const id=prefix+'_'+kind,def=data.enemies[id],floor=def.minEncounterLevel;
     assert.ok(monsterInCategory(def,kind),id);
-    assert.ok(sprites.add(data.assets.images[def.sprite]));
+    const sprite=data.assets.images[def.sprite];
+    assert.ok(sprite && !sprites.has(sprite),id);
+    sprites.add(sprite);
     const pools=floorEncounterGroups(d,{id:'regiment_trial',dungeon:'shifting_labyrinth',floor,recommendedLevel:floor});
     for(const pool of [pools.encounterPool,pools.frontlineEncounterPool]){
       const group=pool.find(row=>row.encounter.endsWith('_regiment_'+id));
@@ -164,6 +166,12 @@ for(const mode of ['classic','frontline']){
       instinctCast(g,ada,other,'attack','試験の単体攻撃');
       assert.ok(other.hp<otherHp);
     }
+  });
+  test(mode+' 盾騎蜂だけになったら護衛から通常攻撃に移る',()=>{
+    const g=game(mode,['aegis_bee']);
+    turn(g,0);
+    assert.ok(g.state.battle.log.some(line=>line.includes('攻撃')));
+    assert.equal(g.state.battle.buffs.length,0);
   });
   test(mode+' 工兵は返し針を設置し、旗は装備している間だけ部隊を強化する',()=>{
     const g=game(mode,['sapper_ant','banner_ant','ashigaru_ant']);

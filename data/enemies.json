@@ -14262,7 +14262,7 @@
     "sprite": "monster_aegis_bee",
     "minEncounterLevel": 14,
     "combatRow": 0,
-    "role": "青盾を構えて仲間の蜂を護衛し続けます。単体物理攻撃を引き受けるため、範囲攻撃や魔法なら後続を直接狙えます。",
+    "role": "仲間の蜂がいる間は青盾を構え、同族への単体物理攻撃を引き受けます。範囲攻撃や魔法なら後続を直接狙えます。最後の1体になると通常攻撃に移ります。",
     "habits": [
       "azure_shield"
     ],
@@ -14291,13 +14291,25 @@
         "skill": "reg_guard_line",
         "target": "self",
         "condition": {
-          "op": "eq",
-          "left": {
-            "ref": "self.monsterKit.piece.at"
-          },
-          "right": {
-            "ref": "self.instance"
-          }
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "self.monsterKit.piece.at"
+              },
+              "right": {
+                "ref": "self.instance"
+              }
+            },
+            {
+              "op": "eq",
+              "left": {
+                "ref": "self.colonyMate"
+              },
+              "right": true
+            }
+          ]
         }
       },
       {
