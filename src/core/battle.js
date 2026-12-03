@@ -1,3 +1,4 @@
+import {monsterEquipmentHit,monsterEquipmentStats,monsterEquipmentTurn,monsterWeaponType,recoverMonsterLoot} from './monster-equipment.js';
 import {regionalRoundEnd,regionalStopBleeding,regionalHit,regionalGuardHit,regionalIntercept,regionalDeflect,regionalRestriction,breakWaxSeal,regionalBuff,takeEmber} from './regional-monsters.js';
 import {beginBestiary, bestiaryTurn, bestiaryHit, ironIntercept, collectLoans, claimedMedicine, rememberSpell, afterBestiaryAttack, onPartyHealed} from './bestiary-combat.js';
 import {bestiaryHabits} from './bestiary-habits.js';
@@ -90,12 +91,14 @@ export function enemyStats(engine,enemy) {
   const stats=buffStats(engine.data,dungeonBuffs(engine.data,engine.state),unitKey(enemy),statusStats(engine.data,engine.state,enemy,enemy.stats));
   if(enemy.tactics?.ribs)stats.vit=Math.max(0,stats.vit-2*enemy.tactics.ribs);
   if (enemy.classSkill==='family_ogre_5_rock' && enemy.tactics?.spent) stats.agi+=4;
+  monsterEquipmentStats(engine,enemy,stats);
   return stats;
 }
 export function endBattle(engine,result,skipEvents=false){
   const s=engine.state,b=s.battle,continuation=b.continuations;
   if(!skipEvents){b.pendingResult=result;if(triggerBattleEvent(engine,'before_end'))return;}
   recordResult(engine,result);
+  recoverMonsterLoot(engine);
   dungeonBattleEnd(engine,b,result);
   for(const actor of Object.values(s.actors))clearBattleStatuses(engine.data,actor);
   s.presentation.music=b.musicBefore;s.battle=null;s.waiting=null;
@@ -348,7 +351,7 @@ function applySkillEffects(engine,source,target,skill,skillId,enemySource,itemId
       if(feedback){feedback.critical=Boolean(critical);feedback.guarded=guardRate<1;feedback.weak=elementScale*fireRate>1;feedback.resisted=elementScale*fireRate<1;}
       const taken=series?.snapshot.taken??(target.instance?1:(passives(engine.data,s,target.id).damageTaken??1));
       const oilCoat = hasMonsterHabit(engine.data,target,'oil_coat');
-      const slimeHit=b?.familyField || b?.bestiary || oilCoat ? slimeHitType(engine.data,source,skill,skillId,physical,projectile) : null;
+      const slimeHit=b?.familyField || b?.bestiary || target.monsterKit || oilCoat ? slimeHitType(engine.data,source,skill,skillId,physical,projectile,monsterWeaponType(engine,source)) : null;
       const familyScale=familyPower(engine,source,target)*(slimeHit?slimePower(engine.data,target,slimeHit):1);
       let damage=guardRate===0?0:Math.max(1,Math.floor(Math.floor(raw)*power*guardRate*elementScale*taken*familyScale));
       if(series?.basis==='final'){const index=skill.effects.indexOf(effect);series.finalBase[index]??=damage;damage=Math.max(0,Math.floor(series.finalBase[index]*series.factor));}
@@ -371,6 +374,7 @@ function applySkillEffects(engine,source,target,skill,skillId,enemySource,itemId
       target.hp-=lost;damageTotal+=damage;
       if(b?.traps)afterIncomingHit(engine,source,target,lost);
       (b?.log??s.log).push(`${enemySource?source.name:engine.data.actors[source.id].name}の${skill.name}。${critical?(enemySource?'痛恨の一撃！':'会心の一撃！'):''}${targetName}に${damage}。`);
+      if (lost>0 && target.monsterKit) monsterEquipmentHit(engine,target,element,slimeHit,skillId);
       recordDefeated(engine,false,source,Boolean(feedback?.linkedLoss));
       if(b?.bestiary&&(lost>0||guardRate===0))regionalGuardHit(engine,source,target,skillId);
       if(lost>0&&b?.bestiary){
@@ -785,12 +789,22 @@ function familyCast(engine,source,targets,skillId,reaction=false) {
   return performSkill(engine,source,{skill,skillId,targets,reaction});
 }
 
+function castEquipmentAction(engine,source,candidates,id,label,item) {
+  const {data,state}=engine,skill=data.skills[id];
+  if (dungeonAbilityReason(data,state,id,'battle.skill')) return false;
+  if (item ? statusActionReason(data,state,source,'items')||!dungeonEffectActive(data,state,'item',item)
+           : statusAbilityReason(data,state,source,id)) return false;
+  const target=candidates.find(unit=>!spatial(state)||targetPlan(engine,source,skill,id,unitKey(unit)).ok);
+  return target&&useSkill(engine,source,[target],{...skill,name:label},id,true,item);
+}
+
 function performEnemyAction(engine,enemy,bonus=false){
   const s=engine.state,b=s.battle;
     if(!battleAlive(s,enemy))return;
     const wasGuarding = enemy.guard;
     clearGuard(b,enemy,true);
     if(consumeStun(engine,enemy)||actionOverridden(engine,enemy))return;
+    if(enemy.monsterKit&&monsterEquipmentTurn(engine,enemy,(candidates,id,label,item)=>castEquipmentAction(engine,enemy,candidates,id,label,item)))return;
     if(b.bestiary&&bestiaryTurn(engine,enemy,(source,target,id,label,caster)=>instinctCast(engine,source,target,id,label,caster,false)))return;
     if (wasGuarding && hasMonsterHabit(engine.data,enemy,'armadillo_rampage') &&
         !statusAbilityReason(engine.data,s,enemy,'armadillo_rampage') && !dungeonAbilityReason(engine.data,s,'armadillo_rampage','battle.skill')) {

@@ -28,6 +28,7 @@ import {validateInspections} from './inspection.js';
 import {cellEntryId} from './cell-layers.js';
 import {validateFieldReactions} from './field-signals.js';
 import {castValid,castCueValid,transitionDuration} from './cast.js';
+import {validMonsterEquipment} from './monster-equipment.js';
 import {gearErrors} from './equipment.js';
 import {carriedErrors} from './inventory.js';
 import {voxelMapState,voxelOccupancyReason,voxelAt,voxelPoint} from './voxels.js';
@@ -514,6 +515,7 @@ export function validateSave(save,data){
         }))fail('戦闘離脱の記録不正');
       }
       if(!familySaveValid(data,s))fail('魔物職種の戦闘状態不正');
+      if(!validMonsterEquipment(data,s))fail('魔物の戦闘装備・所持品の所在不正');
       if(!validBestiaryState(data,s))fail('魔物の習性状態不正');
       if(b.reinforcements&&b.enemies.filter(u=>u?.hp>0&&!u.mirrorOf&&!battleDeparture(b,`enemy:${u.instance}`)).length>Math.max(5,e.enemies.length))fail('増援戦の生存数超過');
       if(b.pacedExperience!==undefined&&(b.pacedExperience!==true||!data.encounters[b.encounter]?.progression))fail('経験値設定不正');

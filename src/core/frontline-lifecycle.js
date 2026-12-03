@@ -1,3 +1,4 @@
+import {settleMonsterEquipment} from './monster-equipment.js';
 import {settleBestiaryBodies} from './bestiary-combat.js';
 import {slimeMoved} from './slime-actions.js';
 import {markFeignedDeaths,feigning} from './feigned-death.js';
@@ -51,7 +52,7 @@ export function removeFrontline(engine,unit,reason='skill'){
  s.battle.log.push(`${unit.name??engine.data.actors[unit.id].name}は戦闘から離脱した。`);return true;
 }
 export function syncFrontlineDefeats(engine){
- const s=engine.state;if(s.battle?.bestiary)settleBestiaryBodies(engine);markFeignedDeaths(engine);if(!front(s))return;
+ const s=engine.state;if(s.battle?.bestiary)settleBestiaryBodies(engine);markFeignedDeaths(engine);settleMonsterEquipment(engine);if(!front(s))return;
  for(const u of s.battle.enemies)if(u.hp<=0&&!feigning(u)&&(u.sealed||u.frontlineDefeat!=='remain'))removeFrontline(engine,u,'defeated');
 }
 // Only pre-lifecycle saves can contain overlapping bodies. Repair them on import.

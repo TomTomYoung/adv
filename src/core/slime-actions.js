@@ -254,8 +254,7 @@ export function slimeDeflect(engine,source,target,skill,id,projectile,reflect){
   return false;
 }
 
-export function slimeHitType(data,source,skill,id,physical,projectile){
-  const weapon=data.items[source.equipment?.weapon]?.equipmentType;
+export function slimeHitType(data,source,skill,id,physical,projectile,weapon=data.items[source.equipment?.weapon]?.equipmentType){
   const contact=physical&&!projectile&&abilityCategory(id)!=='magic'&&
     !['lob','indirect'].includes(skill.targeting?.trajectory);
   const thrust=physical&&(['pierce','exp_line_thrust','needle_lunge','meteor'].includes(id)||(id==='attack'&&['spear','dagger','bow'].includes(weapon)));
