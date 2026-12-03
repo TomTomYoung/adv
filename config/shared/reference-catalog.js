@@ -16166,6 +16166,216 @@ export const referenceData={
       "file": "battle-rewards.json",
       "path": [
         "drops",
+        "porter_ant",
+        "item"
+      ],
+      "kind": "items",
+      "id": "hard_thorn"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "leaf_ant",
+        "item"
+      ],
+      "kind": "items",
+      "id": "hard_thorn"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "soldier_ant",
+        "item"
+      ],
+      "kind": "items",
+      "id": "hard_thorn"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "honeypot_ant",
+        "item"
+      ],
+      "kind": "items",
+      "id": "hard_thorn"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "herald_ant",
+        "item"
+      ],
+      "kind": "items",
+      "id": "hard_thorn"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "salvage_ant",
+        "item"
+      ],
+      "kind": "items",
+      "id": "hard_thorn"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "door_ant",
+        "item"
+      ],
+      "kind": "items",
+      "id": "hard_thorn"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "acid_ant",
+        "item"
+      ],
+      "kind": "items",
+      "id": "hard_thorn"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "undertaker_ant",
+        "item"
+      ],
+      "kind": "items",
+      "id": "hard_thorn"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "queen_ant",
+        "item"
+      ],
+      "kind": "items",
+      "id": "hard_thorn"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "nectar_bee",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "barb_bee",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "gale_bee",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "stitch_bee",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "spark_bee",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "frost_bee",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "drowsy_bee",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "plate_bee",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "thunder_bee",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "queen_bee",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "honey_bear",
+        "item"
+      ],
+      "kind": "items",
+      "id": "rope"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
         "armament_outlaw_blade",
         "item"
       ],
@@ -33996,18 +34206,6 @@ export const referenceData={
       "file": "jobs.json",
       "path": [
         "skills",
-        "family_orc_5_drummer",
-        "effects",
-        0,
-        "buff"
-      ],
-      "kind": "buffs",
-      "id": "exp_breath30"
-    },
-    {
-      "file": "jobs.json",
-      "path": [
-        "skills",
         "family_orc_5_cook",
         "effects",
         0,
@@ -34087,18 +34285,6 @@ export const referenceData={
       ],
       "kind": "statuses",
       "id": "forge_burn"
-    },
-    {
-      "file": "jobs.json",
-      "path": [
-        "skills",
-        "family_orc_10_smith",
-        "effects",
-        0,
-        "buff"
-      ],
-      "kind": "buffs",
-      "id": "exp_breath30"
     },
     {
       "file": "jobs.json",
@@ -54009,6 +54195,39 @@ export const referenceData={
       },
       "armed_ring_octopus_special": {
         "name": "双潮輪"
+      },
+      "forge_twin": {
+        "name": "鍛冶奥義・二枚おろし"
+      },
+      "forge_crush": {
+        "name": "鍛冶奥義・鐘割り"
+      },
+      "forge_pierce": {
+        "name": "鍛冶奥義・縫い通し"
+      },
+      "forge_volley": {
+        "name": "鍛冶奥義・破片雨"
+      },
+      "colony_call": {
+        "name": "巣仲間を呼ぶ"
+      },
+      "colony_acid": {
+        "name": "蟻酸飛ばし"
+      },
+      "colony_sleep": {
+        "name": "眠り花粉"
+      },
+      "colony_stitch": {
+        "name": "針縫い"
+      },
+      "colony_barb": {
+        "name": "置き針"
+      },
+      "colony_mandible": {
+        "name": "弔い挟み"
+      },
+      "colony_guard": {
+        "name": "巣門を閉じる"
       }
     },
     "items": {
@@ -55278,6 +55497,90 @@ export const referenceData={
       "armed_ring_octopus": {
         "name": "輪刃ダコ",
         "sprite": "monster_armed_ring_octopus"
+      },
+      "porter_ant": {
+        "name": "荷運び蟻",
+        "sprite": "monster_porter_ant"
+      },
+      "leaf_ant": {
+        "name": "葉切り蟻",
+        "sprite": "monster_leaf_ant"
+      },
+      "soldier_ant": {
+        "name": "兵隊蟻",
+        "sprite": "monster_soldier_ant"
+      },
+      "honeypot_ant": {
+        "name": "蜜壺蟻",
+        "sprite": "monster_honeypot_ant"
+      },
+      "herald_ant": {
+        "name": "呼子蟻",
+        "sprite": "monster_herald_ant"
+      },
+      "salvage_ant": {
+        "name": "回収蟻",
+        "sprite": "monster_salvage_ant"
+      },
+      "door_ant": {
+        "name": "門番蟻",
+        "sprite": "monster_door_ant"
+      },
+      "acid_ant": {
+        "name": "酸吹き蟻",
+        "sprite": "monster_acid_ant"
+      },
+      "undertaker_ant": {
+        "name": "葬列蟻",
+        "sprite": "monster_undertaker_ant"
+      },
+      "queen_ant": {
+        "name": "女王蟻",
+        "sprite": "monster_queen_ant"
+      },
+      "nectar_bee": {
+        "name": "蜜運び蜂",
+        "sprite": "monster_nectar_bee"
+      },
+      "barb_bee": {
+        "name": "返し針蜂",
+        "sprite": "monster_barb_bee"
+      },
+      "gale_bee": {
+        "name": "風切り蜂",
+        "sprite": "monster_gale_bee"
+      },
+      "stitch_bee": {
+        "name": "縫い針蜂",
+        "sprite": "monster_stitch_bee"
+      },
+      "spark_bee": {
+        "name": "火花蜂",
+        "sprite": "monster_spark_bee"
+      },
+      "frost_bee": {
+        "name": "氷蜜蜂",
+        "sprite": "monster_frost_bee"
+      },
+      "drowsy_bee": {
+        "name": "眠粉蜂",
+        "sprite": "monster_drowsy_bee"
+      },
+      "plate_bee": {
+        "name": "鎧蜂",
+        "sprite": "monster_plate_bee"
+      },
+      "thunder_bee": {
+        "name": "雷鳴蜂",
+        "sprite": "monster_thunder_bee"
+      },
+      "queen_bee": {
+        "name": "女王蜂",
+        "sprite": "monster_queen_bee"
+      },
+      "honey_bear": {
+        "name": "蜜喰い熊",
+        "sprite": "monster_honey_bear"
       }
     },
     "encounters": {
@@ -91925,6 +92228,27 @@ export const referenceData={
   },
   "assets": {
     "images": {
+      "monster_porter_ant": "assets/images/monsters/colony/porter_ant.webp",
+      "monster_leaf_ant": "assets/images/monsters/colony/leaf_ant.webp",
+      "monster_soldier_ant": "assets/images/monsters/colony/soldier_ant.webp",
+      "monster_honeypot_ant": "assets/images/monsters/colony/honeypot_ant.webp",
+      "monster_herald_ant": "assets/images/monsters/colony/herald_ant.webp",
+      "monster_salvage_ant": "assets/images/monsters/colony/salvage_ant.webp",
+      "monster_door_ant": "assets/images/monsters/colony/door_ant.webp",
+      "monster_acid_ant": "assets/images/monsters/colony/acid_ant.webp",
+      "monster_undertaker_ant": "assets/images/monsters/colony/undertaker_ant.webp",
+      "monster_queen_ant": "assets/images/monsters/colony/queen_ant.webp",
+      "monster_nectar_bee": "assets/images/monsters/colony/nectar_bee.webp",
+      "monster_barb_bee": "assets/images/monsters/colony/barb_bee.webp",
+      "monster_gale_bee": "assets/images/monsters/colony/gale_bee.webp",
+      "monster_stitch_bee": "assets/images/monsters/colony/stitch_bee.webp",
+      "monster_spark_bee": "assets/images/monsters/colony/spark_bee.webp",
+      "monster_frost_bee": "assets/images/monsters/colony/frost_bee.webp",
+      "monster_drowsy_bee": "assets/images/monsters/colony/drowsy_bee.webp",
+      "monster_plate_bee": "assets/images/monsters/colony/plate_bee.webp",
+      "monster_thunder_bee": "assets/images/monsters/colony/thunder_bee.webp",
+      "monster_queen_bee": "assets/images/monsters/colony/queen_bee.webp",
+      "monster_honey_bear": "assets/images/monsters/colony/honey_bear.webp",
       "monster_armament_outlaw_blade": "assets/images/monsters/armory/armament_outlaw_blade.webp",
       "monster_armament_asura_cleaver": "assets/images/monsters/armory/armament_asura_cleaver.webp",
       "monster_armament_blood_bokken": "assets/images/monsters/armory/armament_blood_bokken.webp",

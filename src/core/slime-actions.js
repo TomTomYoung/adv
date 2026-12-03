@@ -4,7 +4,7 @@ import {abilityCategory} from './ability-category.js';
 import {depth, living, moveTo, profession, weakest} from './monster-family-field.js';
 import {applyStun} from './battle-turns.js';
 import {applyStatus, hasActiveStatus, removeStatus} from './status-effects.js';
-import {splitSlime, tryDropDivision} from './battle-reinforcements.js';
+import {callMonsterAlly, splitSlime, tryDropDivision} from './battle-reinforcements.js';
 import {recordDefeated} from './records.js';
 import {describeTarget, emitFeedback, playBattleCue} from './feedback.js';
 import {unitKey} from './buffs.js';
@@ -135,7 +135,9 @@ export function slimeTurn(engine,u,cast){
     case 'honey': {
       const status=kind(u)==='codliver'?'blindness':'poison';
       const patient=weakest([u,...mates].filter(v=>hasActiveStatus(engine.data,s,v,status)));
-      return patient?use(patient):attack();
+      if (patient) return use(patient);
+      if (kind(u)==='honey' && callMonsterAlly(engine,u)) return;
+      return attack();
     }
     case 'asphalt':
       return use(foes.find(v=>hasActiveStatus(engine.data,s,v,'sluggish'))??target);

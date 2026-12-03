@@ -170,7 +170,10 @@ export function validateJobState(data,state){
     const definition=data.buffs[record.id],skill=Object.hasOwn(record,'sourceEnemy')?enemySkill:source(record),key=`${record.target}/${record.id}`;
     if(!definition||!skill||!targets.has(record.target)||!integer(record.remaining,1,definition?.turns??0)||seen.has(key)){fail('バフ期限・対象・付与元不正');continue;}seen.add(key);
     const origin=enemy?`enemy:${record.sourceEnemy}`:`actor:${record.sourceActor}`;
-    const main=skill.effects.some(e=>e.type==='buff'&&e.buff===record.id),self=skill.selfEffects?.some(e=>e.type==='buff'&&e.buff===record.id)&&record.target===origin;
+    // Battles saved before the forge and drum gained distinct actions can finish their old one-hit bonus.
+    const legacyBlow=record.id==='exp_breath30' && enemy && def.classSkill===record.sourceSkill &&
+      ['family_orc_10_smith','family_orc_5_drummer'].includes(record.sourceSkill);
+    const main=legacyBlow||skill.effects.some(e=>e.type==='buff'&&e.buff===record.id),self=skill.selfEffects?.some(e=>e.type==='buff'&&e.buff===record.id)&&record.target===origin;
     const side=['enemy','all_enemies'].includes(skill.target)?(enemy?actorKeys:enemyKeys):skill.target==='self'?[origin]:(enemy?enemyKeys:actorKeys);
     if(!(self||main&&side.includes(record.target)))fail('バフ権限不正');
     const originFields=enemy?['sourceEnemy']:['sourceActor','sourceJob'];

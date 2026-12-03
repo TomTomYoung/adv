@@ -1,7 +1,7 @@
 import {portraitList, portraitRanks} from './view/encounter-portraits.js';
 import {damageExampleNote, monsterActionEffects} from './application/skill-effects.js';
 import {gearStages, guideActor, guideBands, loadGuide, monsterFloorText, monsterLevelRows} from './application/labyrinth-guide.js';
-import {conditionText, monsterGroups, targetText} from './application/monster-catalog.js';
+import {conditionText, monsterGroups, monsterInCategory, targetText} from './application/monster-catalog.js';
 import {STAT_KEYS} from './core/jobs.js';
 
 import {medicineChoices} from './core/medicines.js';
@@ -24,7 +24,7 @@ const image = src => {
 };
 let data;
 let listedFamily;
-const familyLabels = {goblin: 'ゴブリン', orc: 'オーク', ogre: 'オーガ', skeleton: 'スケルトン', slime: 'スライム'};
+const familyLabels = {goblin: 'ゴブリン', orc: 'オーク', ogre: 'オーガ', skeleton: 'スケルトン', slime: 'スライム', ant:'蟻', bee:'蜂', weapon:'武器', 'weapon-creature':'武器＋生き物'};
 const familyPath = family => family ? 'monsters/' + family : 'monsters';
 
 function fillBandOptions() {
@@ -144,8 +144,9 @@ function fillMonsterList(family) {
   listedFamily = family;
   $('monster').replaceChildren();
   $('monster-index').replaceChildren();
-  const enemies = Object.values(data.enemies).filter(e => !family || e.family === family);
-  const groups = family
+  const enemies = Object.values(data.enemies).filter(e => monsterInCategory(e,family));
+  const extraCategory = ['ant','bee','weapon','weapon-creature'].includes(family);
+  const groups = extraCategory ? [[familyLabels[family], enemies.slice().sort((a,b)=>(a.minEncounterLevel??a.levelBand??1)-(b.minEncounterLevel??b.levelBand??1))]] : family
     ? [...new Set(enemies.map(e => e.levelBand))].sort((a, b) => a - b).map(level => {
         const entries = enemies.filter(e => e.levelBand === level);
         return ['Lv' + level + '帯　' + entries[0].breed, entries];
@@ -167,7 +168,7 @@ function fillMonsterList(family) {
       const {id, name, sprite, stats, rewards} = enemy;
       const variant = duplicates.has(name) ? id : '';
       group.append(new Option(variant ? name + '（' + variant + '）' : name, id));
-      const subtitle = enemy.family ? 'Lv' + enemy.levelBand + '帯　' + enemy.breed : variant;
+      const subtitle = enemy.family ? 'Lv' + enemy.levelBand + '帯　' + enemy.breed : enemy.minEncounterLevel ? 'Lv'+enemy.minEncounterLevel+'から' : variant;
       const card = summaryCard(familyPath(family), id, name, data.assets.images[sprite], subtitle);
       updateSummary(card, stats, rewards.xp + ' EXP　' + rewards.gold + ' G');
       if (variant) card.querySelector('a').setAttribute('aria-label', name + '（' + variant + '）');
@@ -418,7 +419,7 @@ function switchPage(event) {
     }
   }
   const detail = Object.hasOwn(allies ? data.actors : data.enemies, entryId ?? '') &&
-    (!family || data.enemies[entryId].family === family);
+    monsterInCategory(data.enemies[entryId],family);
   const select = $(allies ? 'actor' : 'monster');
   const fromAllyGrid = allies && $('ally-detail').hidden;
   select.closest('label').hidden = !detail;

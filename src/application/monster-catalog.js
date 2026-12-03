@@ -1,5 +1,9 @@
 export function conditionText(value, data) {
   if(value===undefined||value===null)return '条件なし';
+  if(value.op==='eq' && value.right===true) {
+    const text={'self.hasBarb':'返し針をまだ使っていない','self.hurtAlly':'生存する魔物にHPが半分以下の個体がいる','self.deadAlly':'倒れた魔物がいる','self.partyTrap':'隊員が設置した罠が残っている'}[value.left?.ref];
+    if(text)return text;
+  }
   if(value.op==='eq'&&value.left?.ref==='self.monsterKit.piece.at'&&value.right?.ref==='self.instance')return '自分の得物を装備中';
   if(value.op==='lt'&&value.left?.ref==='self.guardTurns')return `連続防御が${value.right}手番未満`;
   if(value.op==='contains'&&value.left?.ref==='self.activeStatuses'&&value.right==='ablaze')return '自身が火だるまの間';
@@ -28,6 +32,7 @@ export function targetText(rule,skill) {
   if(skill.target==='all_allies')return '敵側の生存者全員';
   if(rule.target==='self'||skill.target==='self')return '自身';
   if(rule.target==='unbuffed')return '敵側の生存者のうち、技能が付ける補助を持たない1体（遭遇順）';
+  if(rule.target==='injured')return 'HPが半分以下の魔物のうち、残りHPの割合が最も低い1体';
   if(rule.target==='afflicted')return '敵側の生存者のうち、解除可能な状態異常を持つ1体（遭遇順）';
   if(rule.target==='guarding')return '防御中の隊員1人（いなければ別の行動）';
   if(rule.target==='bleeding')return '出血中の隊員1人（いなければ別の行動）';
@@ -35,6 +40,14 @@ export function targetText(rule,skill) {
   return rule.target==='weakest'?'探索隊で現在HPの実数が最も低い1人':'探索隊の生存者からランダムに1人';
 }
 
+export function monsterInCategory(enemy, category) {
+  if (!category) return true;
+  if (category === 'weapon') return enemy.armoryForm === 'living' || enemy.habits?.includes('living_blade') === true;
+  if (category === 'weapon-creature') return enemy.armoryForm === 'bearer' ||
+    enemy.habits?.some(id=>['rust_greatblade','scabbard_wait','blade_snatch','ossuary_shield'].includes(id)) === true;
+  if (category === 'bee') return enemy.ecology === 'bee' || ['armed_spiral_bee','garden_nectar_bee','candle_bee'].includes(enemy.species ?? enemy.id);
+  return enemy.ecology === category || enemy.family === category;
+}
 export function monsterGroups(enemies) {
   const special=['kuragari','salt_eater','valley_hexer','water_darter','water_predator','water_giant'];
   return [

@@ -2,7 +2,7 @@
 
 [ゲーム内の魔物図鑑を開く](https://tomtomyoung.github.io/adv/labyrinth-guide.html#monsters)
 
-作品版1.34.0。配布中の敵は266定義、遭遇編成は127定義、敵が参照する画像ファイルは265点です。敵の定義数と、独自の外見を持つ魔物の数は同じではありません。
+作品版1.34.0。配布中の敵は287定義、遭遇編成は127定義、敵が参照する画像ファイルは286点です。敵の定義数と、独自の外見を持つ魔物の数は同じではありません。
 
 敵・技能・画像・通常ロードのマップと迷宮・スクリプトから全文を生成します。数値を重ねて手書きせず、原稿を更新してから `npm run build:docs` で反映します。
 
@@ -10,7 +10,7 @@
 [武具を装備する魔物](#武具を装備する魔物)：10定義。
 [固有環境の敵](#固有環境の敵)：6定義。
 [個別デザインの通常魔物](#個別デザインの通常魔物)：170定義。
-[依頼に追加した敵](#依頼に追加した敵)：50定義。
+[依頼に追加した敵](#依頼に追加した敵)：71定義。
 [地域の迷宮獣と守護者](#地域の迷宮獣と守護者)：20定義。
 
 ## 現在の読み方
@@ -1776,7 +1776,7 @@ garden_root_guardian：大剪定虫×1・殻甲アルマジロ×1。逃走可。
 
 習性：なし。
 
-設計上の役割：仲間の次の一撃を強化します。一人になると自ら攻撃します。
+設計上の役割：骨太鼓を叩くたびに、自分以外の生存する仲間全員の最大HP・最大MP・力・耐久・素早さ・知力が基礎値の20%ずつ上がります。戦闘終了まで最大3段。現在HP・MPはそのままで、太鼓を受けた仲間は手番に通常攻撃だけを行います。
 
 基礎能力：HP 35 / MP 8 / STR 9 / VIT 5 / AGI 8 / INT 10。報酬：4G / 32EXP。
 宝箱：機関部品 1個 / 12.5％。
@@ -1784,7 +1784,7 @@ garden_root_guardian：大剪定虫×1・殻甲アルマジロ×1。逃走可。
 
 行動と使用条件（AIの選択順）：
 
-1. 骨太鼓 (family_orc_5_drummer)、MP0。仲間の次の一撃を強化します。一人になると自ら攻撃します。 再起の呼吸（次の行動）を付与（次の行動の物理威力 ×1.3 / 次の本人の行動機会に消費）。
+1. 骨太鼓 (family_orc_5_drummer)、MP0。骨太鼓を叩くたびに、自分以外の生存する仲間全員の最大HP・最大MP・力・耐久・素早さ・知力が基礎値の20%ずつ上がります。戦闘終了まで最大3段。現在HP・MPはそのままで、太鼓を受けた仲間は手番に通常攻撃だけを行います。
 2. 攻撃 (attack)、MP0。優先度0、条件なし、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安4）。
 
 遭遇と参照先：
@@ -2168,7 +2168,7 @@ garden_root_guardian：大剪定虫×1・殻甲アルマジロ×1。逃走可。
 
 習性：なし。
 
-設計上の役割：仲間の武器を打ち直し、次の一撃を強めます。
+設計上の役割：武器の魔物か武具を持った仲間1体を打ち直し、戦闘終了まで武器に応じた鍛冶奥義を解禁します。奥義は次の手番から2巡に1回。武具を失うと使えません。対象がいなければ、戦闘中1回だけ血濡れ木刀を呼びます。
 
 基礎能力：HP 60 / MP 8 / STR 14 / VIT 7 / AGI 9 / INT 16。報酬：6G / 32EXP。
 宝箱：機関部品 1個 / 12.5％。
@@ -2176,7 +2176,7 @@ garden_root_guardian：大剪定虫×1・殻甲アルマジロ×1。逃走可。
 
 行動と使用条件（AIの選択順）：
 
-1. 刃の打ち直し (family_orc_10_smith)、MP0。仲間の武器を打ち直し、次の一撃を強めます。 再起の呼吸（次の行動）を付与（次の行動の物理威力 ×1.3 / 次の本人の行動機会に消費）。
+1. 刃の打ち直し (family_orc_10_smith)、MP0。武器の魔物か武具を持った仲間1体を打ち直し、戦闘終了まで武器に応じた鍛冶奥義を解禁します。奥義は次の手番から2巡に1回。武具を失うと使えません。対象がいなければ、戦闘中1回だけ血濡れ木刀を呼びます。 剣：鍛冶奥義・二枚おろし。同じ隊員に通常攻撃と同じ威力で2回斬りつけます。2巡に1回使えます。 盾・槌・棍杖：鍛冶奥義・鐘割り。隊員1人に強打。防御中なら先に防御を崩し、続く2回の行動を封じます。 槍・短剣：鍛冶奥義・縫い通し。隊員1人を貫いて出血を1段付けます。 弓・投擲武器・扇：鍛冶奥義・破片雨。打ち直した武具から破片を飛ばし、隊員全員に物理ダメージ。
 2. 攻撃 (attack)、MP0。優先度0、条件なし、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安9）。
 
 遭遇と参照先：
@@ -5572,7 +5572,7 @@ ossuary_bone_carrier：納骨堂の残骸兵×1・骨虫×1。逃走可。
 
 習性：なし。
 
-設計上の役割：毒を受けた魔物1体に蜜を塗り、毒を解いてHPを回復します。自分にも使えます。毒を受けた魔物がいない手番は通常攻撃します。
+設計上の役割：毒を受けた仲間1体（自分を含む）を解毒してHPを回復します。患者がいなければ、戦闘中1回だけ蜜運び蜂を呼びます。手負いの蜜喰い熊に食べられると戦闘から退場します。
 
 基礎能力：HP 35 / MP 8 / STR 9 / VIT 5 / AGI 8 / INT 10。報酬：4G / 32EXP。
 宝箱：薬効葉 1個 / 12.5％。
@@ -5580,7 +5580,7 @@ ossuary_bone_carrier：納骨堂の残骸兵×1・骨虫×1。逃走可。
 
 行動と使用条件（AIの選択順）：
 
-1. 蜜の手当て (family_slime_5_honey)、MP0。毒を受けた魔物1体に蜜を塗り、毒を解いてHPを回復します。自分にも使えます。毒を受けた魔物がいない手番は通常攻撃します。 次の順に、かかっている状態を1つ解除（毒）。続いてHPを回復（基礎回復量29、最大HPまで）。
+1. 蜜の手当て (family_slime_5_honey)、MP0。毒を受けた仲間1体（自分を含む）を解毒してHPを回復します。患者がいなければ、戦闘中1回だけ蜜運び蜂を呼びます。手負いの蜜喰い熊に食べられると戦闘から退場します。 次の順に、かかっている状態を1つ解除（毒）。続いてHPを回復（基礎回復量29、最大HPまで）。
 2. 攻撃 (attack)、MP0。優先度0、条件なし、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安4）。
 
 遭遇と参照先：
@@ -7180,6 +7180,552 @@ kagaribi_oil_beetle_moth：油虫×1・灯蛾×1。逃走可。
 遭遇と参照先：
 
 千変の迷宮の通常遭遇：地下8〜9階。
+
+<a id="monster-porter_ant"></a>
+
+### 荷運び蟻 (porter_ant)
+
+<img src="../../assets/images/monsters/colony/porter_ant.webp" width="160" alt="荷運び蟻">
+
+画像ID：monster_porter_ant。実ファイル：[assets/images/monsters/colony/porter_ant.webp](../../assets/images/monsters/colony/porter_ant.webp)。
+画像共有：他の敵定義との共有なし。
+
+習性：なし。
+
+設計上の役割：仲間のHPが半分以下になると、運んできた種でHPが最も減った仲間を手当てします。
+
+基礎能力：HP 45 / MP 3 / STR 12 / VIT 6 / AGI 7 / INT 6。報酬：6G / 32EXP。
+宝箱：硬い茨 1個 / 6.25％。
+属性倍率：fire 1.25。
+
+行動と使用条件（AIの選択順）：
+
+1. 手当の祈り (heal)、MP4。優先度20、生存する魔物にHPが半分以下の個体がいる、対象はHPが半分以下の魔物のうち、残りHPの割合が最も低い1体。HPを回復（基礎回復量23、最大HPまで）。
+2. 攻撃 (attack)、MP0。優先度0、条件なし、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安7）。
+
+遭遇と参照先：
+
+千変の迷宮の通常遭遇：地下4階、地下6〜7階、地下18階。
+
+<a id="monster-leaf_ant"></a>
+
+### 葉切り蟻 (leaf_ant)
+
+<img src="../../assets/images/monsters/colony/leaf_ant.webp" width="160" alt="葉切り蟻">
+
+画像ID：monster_leaf_ant。実ファイル：[assets/images/monsters/colony/leaf_ant.webp](../../assets/images/monsters/colony/leaf_ant.webp)。
+画像共有：他の敵定義との共有なし。
+
+習性：なし。
+
+設計上の役割：奇数巡に隊員1人を切り、出血を1段付けます。
+
+基礎能力：HP 61 / MP 3 / STR 14 / VIT 7 / AGI 8 / INT 7。報酬：6G / 32EXP。
+宝箱：硬い茨 1個 / 6.25％。
+属性倍率：fire 1.25。
+
+行動と使用条件（AIの選択順）：
+
+1. 掛け刃 (saw_catch)、MP0。優先度20、奇数ラウンド、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安9）。続いて命中時100%で出血Lv1を付与（2ターン、再付与で1段階上昇、最大Lv3、巡末に最大HPの3％・6％・9％を失います。再付与で最大3段階まで深まり、残りが2巡に戻ります。防御するとその巡の出血が1段浅くなります。）。
+2. 攻撃 (attack)、MP0。優先度0、条件なし、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安9）。
+
+遭遇と参照先：
+
+千変の迷宮の通常遭遇：地下6〜7階、地下10階。
+
+<a id="monster-soldier_ant"></a>
+
+### 兵隊蟻 (soldier_ant)
+
+<img src="../../assets/images/monsters/colony/soldier_ant.webp" width="160" alt="兵隊蟻">
+
+画像ID：monster_soldier_ant。実ファイル：[assets/images/monsters/colony/soldier_ant.webp](../../assets/images/monsters/colony/soldier_ant.webp)。
+画像共有：他の敵定義との共有なし。
+
+習性：なし。
+
+設計上の役割：出血中の隊員を強打します。葉切り蟻の切り傷を狙います。
+
+基礎能力：HP 69 / MP 3 / STR 16 / VIT 8 / AGI 8 / INT 8。報酬：6G / 32EXP。
+宝箱：硬い茨 1個 / 6.25％。
+属性倍率：fire 1.25。
+
+行動と使用条件（AIの選択順）：
+
+1. 強打 (power)、MP3。優先度20、条件なし、対象は出血中の隊員1人（いなければ別の行動）。物理ダメージ（目安17）。
+2. 攻撃 (attack)、MP0。優先度0、条件なし、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安11）。
+
+遭遇と参照先：
+
+千変の迷宮の通常遭遇：地下7〜8階、地下12階。
+
+<a id="monster-honeypot_ant"></a>
+
+### 蜜壺蟻 (honeypot_ant)
+
+<img src="../../assets/images/monsters/colony/honeypot_ant.webp" width="160" alt="蜜壺蟻">
+
+画像ID：monster_honeypot_ant。実ファイル：[assets/images/monsters/colony/honeypot_ant.webp](../../assets/images/monsters/colony/honeypot_ant.webp)。
+画像共有：他の敵定義との共有なし。
+
+習性：なし。
+
+設計上の役割：自分のHPが半分を切ると、腹に蓄えた蜜で魔物全員を回復します。
+
+基礎能力：HP 50 / MP 8 / STR 12 / VIT 6 / AGI 9 / INT 13。報酬：6G / 32EXP。
+宝箱：硬い茨 1個 / 6.25％。
+属性倍率：fire 1.25。
+
+行動と使用条件（AIの選択順）：
+
+1. 薬草の霧 (group_heal)、MP8。優先度20、自身のHPが50％未満、対象は敵側の生存者全員。HPを回復（基礎回復量16、最大HPまで）。
+2. 攻撃 (attack)、MP0。優先度0、条件なし、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安7）。
+
+遭遇と参照先：
+
+千変の迷宮の通常遭遇：地下8階、地下13階。
+
+<a id="monster-herald_ant"></a>
+
+### 呼子蟻 (herald_ant)
+
+<img src="../../assets/images/monsters/colony/herald_ant.webp" width="160" alt="呼子蟻">
+
+画像ID：monster_herald_ant。実ファイル：[assets/images/monsters/colony/herald_ant.webp](../../assets/images/monsters/colony/herald_ant.webp)。
+画像共有：他の敵定義との共有なし。
+
+習性：なし。
+
+設計上の役割：最初の手番に兵隊蟻を1体呼びます。以降は3巡ごとに貫通突き。
+
+基礎能力：HP 93 / MP 3 / STR 20 / VIT 10 / AGI 9 / INT 10。報酬：6G / 32EXP。
+宝箱：硬い茨 1個 / 6.25％。
+属性倍率：fire 1.25。
+
+行動と使用条件（AIの選択順）：
+
+1. 貫通突き (pierce)、MP4。優先度20、第3ラウンドから3ラウンドごと、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安22）。
+2. 攻撃 (attack)、MP0。優先度0、条件なし、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安15）。
+
+遭遇と参照先：
+
+千変の迷宮の通常遭遇：地下10階。
+
+<a id="monster-salvage_ant"></a>
+
+### 回収蟻 (salvage_ant)
+
+<img src="../../assets/images/monsters/colony/salvage_ant.webp" width="160" alt="回収蟻">
+
+画像ID：monster_salvage_ant。実ファイル：[assets/images/monsters/colony/salvage_ant.webp](../../assets/images/monsters/colony/salvage_ant.webp)。
+画像共有：他の敵定義との共有なし。
+
+習性：なし。
+
+設計上の役割：隊員が仕掛けた罠を見つけると、攻撃をやめて1基取り除きます。ダミー罠を優先します。
+
+基礎能力：HP 123 / MP 4 / STR 19 / VIT 22 / AGI 6 / INT 13。報酬：6G / 32EXP。
+宝箱：硬い茨 1個 / 6.25％。
+属性倍率：fire 1.25。
+
+行動と使用条件（AIの選択順）：
+
+1. 罠解除 (battle_disarm)、MP2。優先度20、隊員が設置した罠が残っている、対象は自身。戦場の罠を1基解除する。敵側を優先し、その陣営のダミーがあれば先に1基取り除く。ダミーが尽きると、最も古い本物を解除する。。
+2. 攻撃 (attack)、MP0。優先度0、条件なし、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安14）。
+
+遭遇と参照先：
+
+千変の迷宮の通常遭遇：地下12階、地下24階。
+
+<a id="monster-door_ant"></a>
+
+### 門番蟻 (door_ant)
+
+<img src="../../assets/images/monsters/colony/door_ant.webp" width="160" alt="門番蟻">
+
+画像ID：monster_door_ant。実ファイル：[assets/images/monsters/colony/door_ant.webp](../../assets/images/monsters/colony/door_ant.webp)。
+画像共有：他の敵定義との共有なし。
+
+習性：なし。
+
+設計上の役割：奇数巡に門のような頭で防御し、偶数巡に攻撃します。
+
+基礎能力：HP 132 / MP 4 / STR 20 / VIT 23 / AGI 7 / INT 14。報酬：6G / 32EXP。
+宝箱：硬い茨 1個 / 6.25％。
+属性倍率：fire 1.25。
+
+行動と使用条件（AIの選択順）：
+
+1. 巣門を閉じる (colony_guard)、MP0。優先度20、奇数ラウンド、対象は自身。次の自分の手番まで防御し、受けるダメージを50%にする。
+2. 攻撃 (attack)、MP0。優先度0、条件なし、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安15）。
+
+遭遇と参照先：
+
+千変の迷宮の通常遭遇：地下13階、地下15階、地下24階。
+
+<a id="monster-acid_ant"></a>
+
+### 酸吹き蟻 (acid_ant)
+
+<img src="../../assets/images/monsters/colony/acid_ant.webp" width="160" alt="酸吹き蟻">
+
+画像ID：monster_acid_ant。実ファイル：[assets/images/monsters/colony/acid_ant.webp](../../assets/images/monsters/colony/acid_ant.webp)。
+画像共有：他の敵定義との共有なし。
+
+習性：なし。
+
+設計上の役割：偶数巡に隊員1人へ蟻酸を飛ばし、物理ダメージと弱体を与えます。
+
+基礎能力：HP 111 / MP 0 / STR 22 / VIT 12 / AGI 12 / INT 15。報酬：6G / 32EXP。
+宝箱：硬い茨 1個 / 6.25％。
+属性倍率：fire 1.25。
+
+行動と使用条件（AIの選択順）：
+
+1. 蟻酸飛ばし (colony_acid)、MP0。優先度20、偶数ラウンド、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安17）。続いて命中時100%で衰弱Lv1を付与（3ターン、Lv1は力と防御が75%。12歩または3ターンで解除。）。
+2. 攻撃 (attack)、MP0。優先度0、条件なし、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安17）。
+
+遭遇と参照先：
+
+千変の迷宮の通常遭遇：地下15階、地下18階。
+
+<a id="monster-undertaker_ant"></a>
+
+### 葬列蟻 (undertaker_ant)
+
+<img src="../../assets/images/monsters/colony/undertaker_ant.webp" width="160" alt="葬列蟻">
+
+画像ID：monster_undertaker_ant。実ファイル：[assets/images/monsters/colony/undertaker_ant.webp](../../assets/images/monsters/colony/undertaker_ant.webp)。
+画像共有：他の敵定義との共有なし。
+
+習性：なし。
+
+設計上の役割：仲間が1体でも倒れると、現在HPが最も低い隊員を2回噛みます。
+
+基礎能力：HP 157 / MP 3 / STR 30 / VIT 15 / AGI 11 / INT 16。報酬：6G / 32EXP。
+宝箱：硬い茨 1個 / 6.25％。
+属性倍率：fire 1.25。
+
+行動と使用条件（AIの選択順）：
+
+1. 弔い挟み (colony_mandible)、MP0。優先度20、倒れた魔物がいる、対象は探索隊で現在HPの実数が最も低い1人。物理ダメージ（目安25）。
+2. 攻撃 (attack)、MP0。優先度0、条件なし、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安25）。
+
+遭遇と参照先：
+
+千変の迷宮の通常遭遇：地下18階。
+
+<a id="monster-queen_ant"></a>
+
+### 女王蟻 (queen_ant)
+
+<img src="../../assets/images/monsters/colony/queen_ant.webp" width="160" alt="女王蟻">
+
+画像ID：monster_queen_ant。実ファイル：[assets/images/monsters/colony/queen_ant.webp](../../assets/images/monsters/colony/queen_ant.webp)。
+画像共有：他の敵定義との共有なし。
+
+習性：なし。
+
+設計上の役割：兵隊蟻を1体呼び、仲間のHPが半分以下になると巣全体を回復します。
+
+基礎能力：HP 130 / MP 8 / STR 27 / VIT 14 / AGI 14 / INT 33。報酬：6G / 32EXP。
+宝箱：硬い茨 1個 / 6.25％。
+属性倍率：fire 1.25。
+
+行動と使用条件（AIの選択順）：
+
+1. 薬草の霧 (group_heal)、MP8。優先度20、生存する魔物にHPが半分以下の個体がいる、対象は敵側の生存者全員。HPを回復（基礎回復量29、最大HPまで）。
+2. 攻撃 (attack)、MP0。優先度0、条件なし、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安22）。
+
+遭遇と参照先：
+
+千変の迷宮の通常遭遇：地下24階。
+
+<a id="monster-nectar_bee"></a>
+
+### 蜜運び蜂 (nectar_bee)
+
+<img src="../../assets/images/monsters/colony/nectar_bee.webp" width="160" alt="蜜運び蜂">
+
+画像ID：monster_nectar_bee。実ファイル：[assets/images/monsters/colony/nectar_bee.webp](../../assets/images/monsters/colony/nectar_bee.webp)。
+画像共有：他の敵定義との共有なし。
+
+習性：なし。
+
+設計上の役割：仲間のHPが半分以下になると花蜜で手当てします。はちみつに呼ばれて現れます。
+
+基礎能力：HP 35 / MP 8 / STR 9 / VIT 5 / AGI 8 / INT 10。報酬：6G / 32EXP。
+宝箱：柔らかな植物繊維 1個 / 6.25％。
+属性倍率：ice 1.25。
+
+行動と使用条件（AIの選択順）：
+
+1. 手当の祈り (heal)、MP4。優先度20、生存する魔物にHPが半分以下の個体がいる、対象はHPが半分以下の魔物のうち、残りHPの割合が最も低い1体。HPを回復（基礎回復量29、最大HPまで）。
+2. 攻撃 (attack)、MP0。優先度0、条件なし、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安4）。
+
+遭遇と参照先：
+
+千変の迷宮の通常遭遇：地下5階、地下7階、地下14階。
+
+<a id="monster-barb_bee"></a>
+
+### 返し針蜂 (barb_bee)
+
+<img src="../../assets/images/monsters/colony/barb_bee.webp" width="160" alt="返し針蜂">
+
+画像ID：monster_barb_bee。実ファイル：[assets/images/monsters/colony/barb_bee.webp](../../assets/images/monsters/colony/barb_bee.webp)。
+画像共有：他の敵定義との共有なし。
+
+習性：なし。
+
+設計上の役割：最初に刺した隊員1人に針を残して毒と出血を付け、以後は通常攻撃します。
+
+基礎能力：HP 59 / MP 0 / STR 13 / VIT 7 / AGI 9 / INT 8。報酬：6G / 32EXP。
+宝箱：柔らかな植物繊維 1個 / 6.25％。
+属性倍率：ice 1.25。
+
+行動と使用条件（AIの選択順）：
+
+1. 置き針 (colony_barb)、MP0。優先度20、返し針をまだ使っていない、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安8）。続いて命中時100%で毒Lv1を付与（巡の終わりにHP−3、移動1歩でHP−1）。続いて命中時100%で出血Lv1を付与（2ターン、再付与で1段階上昇、最大Lv3、巡末に最大HPの3％・6％・9％を失います。再付与で最大3段階まで深まり、残りが2巡に戻ります。防御するとその巡の出血が1段浅くなります。）。
+2. 攻撃 (attack)、MP0。優先度0、条件なし、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安8）。
+
+遭遇と参照先：
+
+千変の迷宮の通常遭遇：地下7階、地下9階、地下11階。
+
+<a id="monster-gale_bee"></a>
+
+### 風切り蜂 (gale_bee)
+
+<img src="../../assets/images/monsters/colony/gale_bee.webp" width="160" alt="風切り蜂">
+
+画像ID：monster_gale_bee。実ファイル：[assets/images/monsters/colony/gale_bee.webp](../../assets/images/monsters/colony/gale_bee.webp)。
+画像共有：他の敵定義との共有なし。
+
+習性：なし。
+
+設計上の役割：奇数巡に風の魔法を使い、命中した隊員の煙幕を吹き払います。
+
+基礎能力：HP 55 / MP 8 / STR 13 / VIT 7 / AGI 9 / INT 15。報酬：6G / 32EXP。
+宝箱：柔らかな植物繊維 1個 / 6.25％。
+属性倍率：ice 1.25。
+
+行動と使用条件（AIの選択順）：
+
+1. 風払い (gust_spell)、MP3。優先度20、奇数ラウンド、対象は探索隊の生存者からランダムに1人。風ダメージ（目安25）。
+2. 攻撃 (attack)、MP0。優先度0、条件なし、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安8）。
+
+遭遇と参照先：
+
+千変の迷宮の通常遭遇：地下9階、地下16階、地下20階。
+
+<a id="monster-stitch_bee"></a>
+
+### 縫い針蜂 (stitch_bee)
+
+<img src="../../assets/images/monsters/colony/stitch_bee.webp" width="160" alt="縫い針蜂">
+
+画像ID：monster_stitch_bee。実ファイル：[assets/images/monsters/colony/stitch_bee.webp](../../assets/images/monsters/colony/stitch_bee.webp)。
+画像共有：他の敵定義との共有なし。
+
+習性：なし。
+
+設計上の役割：出血した仲間を優先して縫い、出血を止めて回復します。
+
+基礎能力：HP 65 / MP 8 / STR 15 / VIT 8 / AGI 10 / INT 17。報酬：6G / 32EXP。
+宝箱：柔らかな植物繊維 1個 / 6.25％。
+属性倍率：ice 1.25。
+
+行動と使用条件（AIの選択順）：
+
+1. 針縫い (colony_stitch)、MP0。優先度20、条件なし、対象は敵側の生存者のうち、解除可能な状態異常を持つ1体（遭遇順）。次の順に、かかっている状態を1つ解除（出血）。続いてHPを回復（基礎回復量38、最大HPまで）。
+2. 攻撃 (attack)、MP0。優先度0、条件なし、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安10）。
+
+遭遇と参照先：
+
+千変の迷宮の通常遭遇：地下11階、地下17階、地下25階。
+
+<a id="monster-spark_bee"></a>
+
+### 火花蜂 (spark_bee)
+
+<img src="../../assets/images/monsters/colony/spark_bee.webp" width="160" alt="火花蜂">
+
+画像ID：monster_spark_bee。実ファイル：[assets/images/monsters/colony/spark_bee.webp](../../assets/images/monsters/colony/spark_bee.webp)。
+画像共有：他の敵定義との共有なし。
+
+習性：なし。
+
+設計上の役割：偶数巡に火の魔法を放ちます。油状態の隊員に当たると火だるまにします。
+
+基礎能力：HP 70 / MP 8 / STR 16 / VIT 8 / AGI 10 / INT 18。報酬：6G / 32EXP。
+宝箱：柔らかな植物繊維 1個 / 6.25％。
+属性倍率：ice 1.25。
+
+行動と使用条件（AIの選択順）：
+
+1. 灯火の術 (fire)、MP4。優先度20、偶数ラウンド、対象は探索隊の生存者からランダムに1人。炎ダメージ（目安29）。
+2. 攻撃 (attack)、MP0。優先度0、条件なし、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安11）。
+
+遭遇と参照先：
+
+千変の迷宮の通常遭遇：地下12階。
+
+<a id="monster-frost_bee"></a>
+
+### 氷蜜蜂 (frost_bee)
+
+<img src="../../assets/images/monsters/colony/frost_bee.webp" width="160" alt="氷蜜蜂">
+
+画像ID：monster_frost_bee。実ファイル：[assets/images/monsters/colony/frost_bee.webp](../../assets/images/monsters/colony/frost_bee.webp)。
+画像共有：他の敵定義との共有なし。
+
+習性：なし。
+
+設計上の役割：奇数巡に氷の魔法で現在HPが最も低い隊員を狙います。
+
+基礎能力：HP 80 / MP 8 / STR 18 / VIT 9 / AGI 11 / INT 21。報酬：6G / 32EXP。
+宝箱：柔らかな植物繊維 1個 / 6.25％。
+属性倍率：ice 1.25。
+
+行動と使用条件（AIの選択順）：
+
+1. 氷の符 (ice)、MP4。優先度20、奇数ラウンド、対象は探索隊で現在HPの実数が最も低い1人。氷ダメージ（目安34）。
+2. 攻撃 (attack)、MP0。優先度0、条件なし、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安13）。
+
+遭遇と参照先：
+
+千変の迷宮の通常遭遇：地下14階。
+
+<a id="monster-drowsy_bee"></a>
+
+### 眠粉蜂 (drowsy_bee)
+
+<img src="../../assets/images/monsters/colony/drowsy_bee.webp" width="160" alt="眠粉蜂">
+
+画像ID：monster_drowsy_bee。実ファイル：[assets/images/monsters/colony/drowsy_bee.webp](../../assets/images/monsters/colony/drowsy_bee.webp)。
+画像共有：他の敵定義との共有なし。
+
+習性：なし。
+
+設計上の役割：3巡ごとに隊員1人へ眠り花粉を振ります。
+
+基礎能力：HP 117 / MP 0 / STR 23 / VIT 13 / AGI 12 / INT 16。報酬：6G / 32EXP。
+宝箱：柔らかな植物繊維 1個 / 6.25％。
+属性倍率：ice 1.25。
+
+行動と使用条件（AIの選択順）：
+
+1. 眠り花粉 (colony_sleep)、MP0。優先度20、第3ラウンドから3ラウンドごと、対象は探索隊の生存者からランダムに1人。命中時100%でねむりLv1を付与。
+2. 攻撃 (attack)、MP0。優先度0、条件なし、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安18）。
+
+遭遇と参照先：
+
+千変の迷宮の通常遭遇：地下16階。
+
+<a id="monster-plate_bee"></a>
+
+### 鎧蜂 (plate_bee)
+
+<img src="../../assets/images/monsters/colony/plate_bee.webp" width="160" alt="鎧蜂">
+
+画像ID：monster_plate_bee。実ファイル：[assets/images/monsters/colony/plate_bee.webp](../../assets/images/monsters/colony/plate_bee.webp)。
+画像共有：他の敵定義との共有なし。
+
+習性：なし。
+
+設計上の役割：防御した隊員を優先し、防御を崩して2回分の行動を封じます。
+
+基礎能力：HP 168 / MP 4 / STR 25 / VIT 29 / AGI 7 / INT 17。報酬：6G / 32EXP。
+宝箱：柔らかな植物繊維 1個 / 6.25％。
+属性倍率：ice 1.25。
+
+行動と使用条件（AIの選択順）：
+
+1. スタンブレイク (stun_break)、MP3。優先度20、条件なし、対象は防御中の隊員1人（いなければ別の行動）。命中時100%でスタンさせ、行動機会を2回失わせる。続いて物理ダメージ（目安20）。
+2. 攻撃 (attack)、MP0。優先度0、条件なし、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安20）。
+
+遭遇と参照先：
+
+千変の迷宮の通常遭遇：地下17階、地下25階。
+
+<a id="monster-thunder_bee"></a>
+
+### 雷鳴蜂 (thunder_bee)
+
+<img src="../../assets/images/monsters/colony/thunder_bee.webp" width="160" alt="雷鳴蜂">
+
+画像ID：monster_thunder_bee。実ファイル：[assets/images/monsters/colony/thunder_bee.webp](../../assets/images/monsters/colony/thunder_bee.webp)。
+画像共有：他の敵定義との共有なし。
+
+習性：なし。
+
+設計上の役割：偶数巡に雷の魔法を放ちます。濡れた隊員は雷に弱くなります。
+
+基礎能力：HP 110 / MP 8 / STR 24 / VIT 12 / AGI 13 / INT 28。報酬：6G / 32EXP。
+宝箱：柔らかな植物繊維 1個 / 6.25％。
+属性倍率：ice 1.25。
+
+行動と使用条件（AIの選択順）：
+
+1. 雷の符 (lightning)、MP4。優先度20、偶数ラウンド、対象は探索隊の生存者からランダムに1人。雷ダメージ（目安45）。
+2. 攻撃 (attack)、MP0。優先度0、条件なし、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安19）。
+
+遭遇と参照先：
+
+千変の迷宮の通常遭遇：地下20階。
+
+<a id="monster-queen_bee"></a>
+
+### 女王蜂 (queen_bee)
+
+<img src="../../assets/images/monsters/colony/queen_bee.webp" width="160" alt="女王蜂">
+
+画像ID：monster_queen_bee。実ファイル：[assets/images/monsters/colony/queen_bee.webp](../../assets/images/monsters/colony/queen_bee.webp)。
+画像共有：他の敵定義との共有なし。
+
+習性：なし。
+
+設計上の役割：返し針蜂を1体呼び、3巡ごとに隊員全員をなぎ払います。
+
+基礎能力：HP 135 / MP 8 / STR 28 / VIT 15 / AGI 14 / INT 35。報酬：6G / 32EXP。
+宝箱：柔らかな植物繊維 1個 / 6.25％。
+属性倍率：ice 1.25。
+
+行動と使用条件（AIの選択順）：
+
+1. 大薙ぎ (sweep)、MP7。優先度20、第3ラウンドから3ラウンドごと、対象は探索隊の生存者全員。物理ダメージ（目安20）。
+2. 攻撃 (attack)、MP0。優先度0、条件なし、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安23）。
+
+遭遇と参照先：
+
+千変の迷宮の通常遭遇：地下25階。
+
+<a id="monster-honey_bear"></a>
+
+### 蜜喰い熊 (honey_bear)
+
+<img src="../../assets/images/monsters/colony/honey_bear.webp" width="160" alt="蜜喰い熊">
+
+画像ID：monster_honey_bear。実ファイル：[assets/images/monsters/colony/honey_bear.webp](../../assets/images/monsters/colony/honey_bear.webp)。
+画像共有：他の敵定義との共有なし。
+
+習性：なし。
+
+設計上の役割：HPが半分以下になると仲間のはちみつを1体丸ごと食べ、最大HPの50%を回復します。
+
+基礎能力：HP 87 / MP 4 / STR 15 / VIT 16 / AGI 6 / INT 9。報酬：6G / 32EXP。
+宝箱：補修用の縄 1個 / 6.25％。
+属性倍率：lightning 1.25。
+
+行動と使用条件（AIの選択順）：
+
+1. 強打 (power)、MP3。優先度20、第3ラウンドから3ラウンドごと、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安15）。
+2. 攻撃 (attack)、MP0。優先度0、条件なし、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安10）。
+
+遭遇と参照先：
+
+千変の迷宮の通常遭遇：地下8階。
 
 ## 地域の迷宮獣と守護者
 

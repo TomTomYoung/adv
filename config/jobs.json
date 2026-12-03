@@ -4624,14 +4624,9 @@
     "family_orc_5_drummer": {
       "name": "骨太鼓",
       "mp": 0,
-      "target": "ally",
-      "description": "仲間の次の一撃を強化します。一人になると自ら攻撃します。",
-      "effects": [
-        {
-          "type": "buff",
-          "buff": "exp_breath30"
-        }
-      ]
+      "target": "all_allies",
+      "description": "骨太鼓を叩くたびに、自分以外の生存する仲間全員の最大HP・最大MP・力・耐久・素早さ・知力が基礎値の20%ずつ上がります。戦闘終了まで最大3段。現在HP・MPはそのままで、太鼓を受けた仲間は手番に通常攻撃だけを行います。",
+      "effects": []
     },
     "family_orc_5_cook": {
       "name": "干し肉",
@@ -4775,13 +4770,8 @@
       "name": "刃の打ち直し",
       "mp": 0,
       "target": "ally",
-      "description": "仲間の武器を打ち直し、次の一撃を強めます。",
-      "effects": [
-        {
-          "type": "buff",
-          "buff": "exp_breath30"
-        }
-      ]
+      "description": "武器の魔物か武具を持った仲間1体を打ち直し、戦闘終了まで武器に応じた鍛冶奥義を解禁します。奥義は次の手番から2巡に1回。武具を失うと使えません。対象がいなければ、戦闘中1回だけ血濡れ木刀を呼びます。",
+      "effects": []
     },
     "family_orc_10_shieldsmith": {
       "name": "盾修理",
@@ -7140,7 +7130,7 @@
       "name": "蜜の手当て",
       "mp": 0,
       "target": "ally",
-      "description": "毒を受けた魔物1体に蜜を塗り、毒を解いてHPを回復します。自分にも使えます。毒を受けた魔物がいない手番は通常攻撃します。",
+      "description": "毒を受けた仲間1体（自分を含む）を解毒してHPを回復します。患者がいなければ、戦闘中1回だけ蜜運び蜂を呼びます。手負いの蜜喰い熊に食べられると戦闘から退場します。",
       "effects": [
         {
           "type": "cleanse",
@@ -10680,10 +10670,10 @@
       "aim": "unit",
       "range": {
         "min": 0,
-        "max": 4
+        "max": 5
       },
       "area": {
-        "shape": "single"
+        "shape": "side_all"
       },
       "trajectory": "indirect",
       "friendlyFire": false
@@ -16002,7 +15992,7 @@
         "max": 2
       },
       "area": {
-        "shape": "single"
+        "shape": "side_all"
       },
       "friendlyFire": false,
       "resolution": "simultaneous",

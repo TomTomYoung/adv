@@ -6011,14 +6011,9 @@
   "family_orc_5_drummer": {
     "name": "骨太鼓",
     "mp": 0,
-    "target": "ally",
-    "description": "仲間の次の一撃を強化します。一人になると自ら攻撃します。",
-    "effects": [
-      {
-        "type": "buff",
-        "buff": "exp_breath30"
-      }
-    ],
+    "target": "all_allies",
+    "description": "骨太鼓を叩くたびに、自分以外の生存する仲間全員の最大HP・最大MP・力・耐久・素早さ・知力が基礎値の20%ずつ上がります。戦闘終了まで最大3段。現在HP・MPはそのままで、太鼓を受けた仲間は手番に通常攻撃だけを行います。",
+    "effects": [],
     "frontlineTargeting": {
       "aim": "unit",
       "range": {
@@ -6030,7 +6025,7 @@
         "max": 2
       },
       "area": {
-        "shape": "single"
+        "shape": "side_all"
       },
       "friendlyFire": false,
       "resolution": "simultaneous",
@@ -6047,10 +6042,10 @@
       "aim": "unit",
       "range": {
         "min": 0,
-        "max": 4
+        "max": 5
       },
       "area": {
-        "shape": "single"
+        "shape": "side_all"
       },
       "trajectory": "indirect",
       "friendlyFire": false
@@ -6666,13 +6661,8 @@
     "name": "刃の打ち直し",
     "mp": 0,
     "target": "ally",
-    "description": "仲間の武器を打ち直し、次の一撃を強めます。",
-    "effects": [
-      {
-        "type": "buff",
-        "buff": "exp_breath30"
-      }
-    ],
+    "description": "武器の魔物か武具を持った仲間1体を打ち直し、戦闘終了まで武器に応じた鍛冶奥義を解禁します。奥義は次の手番から2巡に1回。武具を失うと使えません。対象がいなければ、戦闘中1回だけ血濡れ木刀を呼びます。",
+    "effects": [],
     "frontlineTargeting": {
       "aim": "unit",
       "range": {
@@ -16277,7 +16267,7 @@
     "name": "蜜の手当て",
     "mp": 0,
     "target": "ally",
-    "description": "毒を受けた魔物1体に蜜を塗り、毒を解いてHPを回復します。自分にも使えます。毒を受けた魔物がいない手番は通常攻撃します。",
+    "description": "毒を受けた仲間1体（自分を含む）を解毒してHPを回復します。患者がいなければ、戦闘中1回だけ蜜運び蜂を呼びます。手負いの蜜喰い熊に食べられると戦闘から退場します。",
     "effects": [
       {
         "type": "cleanse",
@@ -17673,5 +17663,562 @@
       "friendlyFire": false
     },
     "projectile": true
+  },
+  "forge_twin": {
+    "name": "鍛冶奥義・二枚おろし",
+    "mp": 0,
+    "target": "enemy",
+    "hitCount": 2,
+    "description": "同じ隊員に通常攻撃と同じ威力で2回斬りつけます。2巡に1回使えます。",
+    "effects": [
+      {
+        "type": "damage",
+        "formula": "physical",
+        "element": "physical"
+      }
+    ],
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 5
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 2
+      },
+      "area": {
+        "shape": "single"
+      },
+      "friendlyFire": false,
+      "resolution": "sequential",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    },
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 1
+      },
+      "area": {
+        "shape": "single"
+      },
+      "trajectory": "direct",
+      "friendlyFire": false
+    }
+  },
+  "forge_crush": {
+    "name": "鍛冶奥義・鐘割り",
+    "mp": 0,
+    "target": "enemy",
+    "description": "隊員1人に強打。防御中なら先に防御を崩し、続く2回の行動を封じます。",
+    "effects": [
+      {
+        "type": "stun",
+        "breakGuard": true,
+        "count": 2
+      },
+      {
+        "type": "damage",
+        "formula": "heavy",
+        "element": "physical"
+      }
+    ],
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 5
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 2
+      },
+      "area": {
+        "shape": "single"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    },
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 1
+      },
+      "area": {
+        "shape": "single"
+      },
+      "trajectory": "direct",
+      "friendlyFire": false
+    }
+  },
+  "forge_pierce": {
+    "name": "鍛冶奥義・縫い通し",
+    "mp": 0,
+    "target": "enemy",
+    "description": "隊員1人を貫いて出血を1段付けます。",
+    "effects": [
+      {
+        "type": "damage",
+        "formula": "pierce",
+        "element": "physical"
+      },
+      {
+        "type": "status",
+        "status": "bleeding"
+      }
+    ],
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 2
+      },
+      "area": {
+        "shape": "single"
+      },
+      "trajectory": "piercing",
+      "friendlyFire": false
+    },
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 5
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 2
+      },
+      "area": {
+        "shape": "single"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    }
+  },
+  "forge_volley": {
+    "name": "鍛冶奥義・破片雨",
+    "mp": 0,
+    "target": "all_enemies",
+    "effects": [
+      {
+        "type": "damage",
+        "formula": "job_sweep",
+        "element": "physical"
+      }
+    ],
+    "description": "打ち直した武具から破片を飛ばし、隊員全員に物理ダメージ。",
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 5
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 2
+      },
+      "area": {
+        "shape": "side_all"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    },
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 1
+      },
+      "area": {
+        "shape": "row"
+      },
+      "trajectory": "piercing",
+      "friendlyFire": false
+    },
+    "projectile": true
+  },
+  "colony_call": {
+    "name": "巣仲間を呼ぶ",
+    "mp": 0,
+    "target": "self",
+    "description": "空きがあれば同じ巣の魔物を1体呼びます。呼べるのは個体ごとに戦闘中1回です。",
+    "effects": [],
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 0
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 0
+      },
+      "area": {
+        "shape": "single"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    },
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 0
+      },
+      "area": {
+        "shape": "single"
+      },
+      "trajectory": "indirect",
+      "friendlyFire": false
+    }
+  },
+  "colony_acid": {
+    "name": "蟻酸飛ばし",
+    "mp": 0,
+    "target": "enemy",
+    "description": "隊員1人に物理ダメージを与え、弱体を付けます。",
+    "effects": [
+      {
+        "type": "damage",
+        "formula": "physical",
+        "element": "physical"
+      },
+      {
+        "type": "status",
+        "status": "weakened"
+      }
+    ],
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 1
+      },
+      "area": {
+        "shape": "single"
+      },
+      "trajectory": "direct",
+      "friendlyFire": false
+    },
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 5
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 2
+      },
+      "area": {
+        "shape": "single"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    }
+  },
+  "colony_sleep": {
+    "name": "眠り花粉",
+    "mp": 0,
+    "target": "enemy",
+    "description": "隊員1人に花粉を振り、睡眠を付けます。",
+    "effects": [
+      {
+        "type": "status",
+        "status": "sleep"
+      }
+    ],
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 1
+      },
+      "area": {
+        "shape": "single"
+      },
+      "trajectory": "direct",
+      "friendlyFire": false
+    },
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 5
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 2
+      },
+      "area": {
+        "shape": "single"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    }
+  },
+  "colony_stitch": {
+    "name": "針縫い",
+    "mp": 0,
+    "target": "ally",
+    "description": "出血中の魔物1体の出血を解除してHPを回復します。",
+    "effects": [
+      {
+        "type": "cleanse",
+        "statuses": ["bleeding"]
+      },
+      {
+        "type": "heal",
+        "formula": "heal"
+      }
+    ],
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 4
+      },
+      "area": {
+        "shape": "single"
+      },
+      "trajectory": "indirect",
+      "friendlyFire": false
+    },
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 2
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 2
+      },
+      "area": {
+        "shape": "single"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    }
+  },
+  "colony_barb": {
+    "name": "置き針",
+    "mp": 0,
+    "target": "enemy",
+    "description": "隊員1人を刺し、毒と出血を1段付けます。",
+    "effects": [
+      {
+        "type": "damage",
+        "formula": "physical",
+        "element": "physical"
+      },
+      {
+        "type": "status",
+        "status": "poison"
+      },
+      {
+        "type": "status",
+        "status": "bleeding"
+      }
+    ],
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 1
+      },
+      "area": {
+        "shape": "single"
+      },
+      "trajectory": "direct",
+      "friendlyFire": false
+    },
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 5
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 2
+      },
+      "area": {
+        "shape": "single"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    }
+  },
+  "colony_mandible": {
+    "name": "弔い挟み",
+    "mp": 0,
+    "target": "enemy",
+    "hitCount": 2,
+    "description": "隊員1人を大顎で2回噛みます。",
+    "effects": [
+      {
+        "type": "damage",
+        "formula": "physical",
+        "element": "physical"
+      }
+    ],
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 5
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 2
+      },
+      "area": {
+        "shape": "single"
+      },
+      "friendlyFire": false,
+      "resolution": "sequential",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    },
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 1
+      },
+      "area": {
+        "shape": "single"
+      },
+      "trajectory": "direct",
+      "friendlyFire": false
+    }
+  },
+  "colony_guard": {
+    "name": "巣門を閉じる",
+    "mp": 0,
+    "target": "self",
+    "description": "頭の盾で身を守り、受けるダメージを半減します。",
+    "effects": [
+      {
+        "type": "guard"
+      }
+    ],
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 0
+      },
+      "area": {
+        "shape": "single"
+      },
+      "trajectory": "indirect",
+      "friendlyFire": false
+    },
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 0
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 0
+      },
+      "area": {
+        "shape": "single"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    }
   }
 }
