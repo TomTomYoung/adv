@@ -54646,7 +54646,7 @@ export const referenceData={
         "sprite": "monster_slime_20_porter"
       },
       "slime_25_strata": {
-        "name": "地層スライム",
+        "name": "ミルフィーユ",
         "sprite": "monster_slime_25_strata"
       },
       "slime_25_gem": {
