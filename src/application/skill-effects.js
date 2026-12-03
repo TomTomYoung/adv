@@ -81,6 +81,10 @@ export function monsterActionEffects(data, enemy, skillId) {
     if (effects.length) lines.push((when ? when + '：' : '') + (variant.projectile ? '投射攻撃。' : '') + effects.join('。続いて') + '。');
     for (const effect of variant.selfEffects ?? []) lines.push('行動後、自身に' + effectText(data, enemy, effect, variant) + '。');
   }
+  if(skillId==='family_orc_10_smith'){
+    for(const [kind,id] of [['剣','forge_twin'],['盾・槌・棍杖','forge_crush'],['槍・短剣','forge_pierce'],['弓・投擲武器・扇','forge_volley']])
+      lines.push(kind+'：'+data.skills[id].name+'。'+data.skills[id].description);
+  }
   if(skillId==='family_goblin_5_piper')lines.push('Lv12 ハーメルン：'+data.skills.hamelin.description);
   if(skillId==='family_goblin_5_herbalist'){
     return [skill.description,...medicineChoices(data,data.system.maxLevel).map(id=>'Lv'+data.jobProfile.personalSkills.toma[id]+' '+data.skills[id].name+'：'+data.skills[id].description)];

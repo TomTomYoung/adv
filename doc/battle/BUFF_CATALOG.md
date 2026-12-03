@@ -114,7 +114,7 @@
 分類：バフ。
 効果：次の行動の物理威力×1.3。
 持続：次の本人の行動機会まで（移動・防御・行動不能でも消費）。
-付与元：再起の呼吸 (exp_second_breath) / 骨太鼓 (family_orc_5_drummer) / 刃の打ち直し (family_orc_10_smith) / 剛撃の噛み薬 (medicine_breaker)。
+付与元：再起の呼吸 (exp_second_breath) / 剛撃の噛み薬 (medicine_breaker)。
 
 ## 受け流し（物理1回） (exp_parry80)
 

@@ -10,7 +10,7 @@
 
 分類：身体・環境状態。
 持続：解除まで。
-付与元：毒の刃 (venom) / 毒牙 (poison_bite) / 毒針の急所 (toxin) / 不完全燃焼 (soot_combustion) / 螺旋刺し (armed_spiral_bee_special)。
+付与元：毒の刃 (venom) / 毒牙 (poison_bite) / 毒針の急所 (toxin) / 不完全燃焼 (soot_combustion) / 螺旋刺し (armed_spiral_bee_special) / 置き針 (colony_barb)。
 
 #### Lv1
 
@@ -64,7 +64,7 @@
 
 分類：パラメータ異常。
 持続：歩数12 または ターン3。
-付与元：標準トラップ：針 / 標準トラップ：矢。
+付与元：蟻酸飛ばし (colony_acid) / 標準トラップ：針 / 標準トラップ：矢。
 
 #### Lv1
 
@@ -264,7 +264,7 @@
 
 分類：身体異常。
 持続：解除まで。
-付与元：環境・スクリプト。
+付与元：眠り花粉 (colony_sleep)。
 
 #### Lv1
 
@@ -680,7 +680,7 @@
 
 分類：身体異常・戦闘限定。
 持続：各Lvの持続、または戦闘終了まで。
-付与元：引き鋸 (saw_cut) / 掛け刃 (saw_catch) / 血染め返し (armament_blood_bokken_special) / 地獄の裁ち落とし (armament_hell_shears_special) / 鉄扇の吹き下ろし (armed_iron_fan_bird_special) / 鮫の噛み傷 (reef_bite) / 月牙の跳ね刈り (armed_sickle_hare_special)。
+付与元：引き鋸 (saw_cut) / 掛け刃 (saw_catch) / 血染め返し (armament_blood_bokken_special) / 地獄の裁ち落とし (armament_hell_shears_special) / 鉄扇の吹き下ろし (armed_iron_fan_bird_special) / 鮫の噛み傷 (reef_bite) / 月牙の跳ね刈り (armed_sickle_hare_special) / 鍛冶奥義・縫い通し (forge_pierce) / 置き針 (colony_barb)。
 
 再付与が成功すると1段階上昇し、最大Lv3。解除後は初回の付与Lvから始まります。
 

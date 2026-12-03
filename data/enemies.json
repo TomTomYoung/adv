@@ -4934,7 +4934,7 @@
     "breed": "ファングオーク",
     "levelBand": 5,
     "classSkill": "family_orc_5_drummer",
-    "role": "仲間の次の一撃を強化します。一人になると自ら攻撃します。",
+    "role": "骨太鼓を叩くたびに、自分以外の生存する仲間全員の最大HP・最大MP・力・耐久・素早さ・知力が基礎値の20%ずつ上がります。戦闘終了まで最大3段。現在HP・MPはそのままで、太鼓を受けた仲間は手番に通常攻撃だけを行います。",
     "stats": {
       "hp": 35,
       "mp": 8,
@@ -5511,7 +5511,7 @@
     "breed": "フォージオーク",
     "levelBand": 10,
     "classSkill": "family_orc_10_smith",
-    "role": "仲間の武器を打ち直し、次の一撃を強めます。",
+    "role": "武器の魔物か武具を持った仲間1体を打ち直し、戦闘終了まで武器に応じた鍛冶奥義を解禁します。奥義は次の手番から2巡に1回。武具を失うと使えません。対象がいなければ、戦闘中1回だけ血濡れ木刀を呼びます。",
     "stats": {
       "hp": 60,
       "mp": 8,
@@ -5541,7 +5541,8 @@
     "drop": {
       "item": "machine_part",
       "chance": 0.125
-    }
+    },
+    "allyCall": "armament_blood_bokken"
   },
   "orc_10_shieldsmith": {
     "id": "orc_10_shieldsmith",
@@ -10876,7 +10877,7 @@
     "levelBand": 5,
     "combatRow": 2,
     "classSkill": "family_slime_5_honey",
-    "role": "毒を受けた魔物1体に蜜を塗り、毒を解いてHPを回復します。自分にも使えます。毒を受けた魔物がいない手番は通常攻撃します。",
+    "role": "毒を受けた仲間1体（自分を含む）を解毒してHPを回復します。患者がいなければ、戦闘中1回だけ蜜運び蜂を呼びます。手負いの蜜喰い熊に食べられると戦闘から退場します。",
     "resist": {},
     "ai": [
       {
@@ -10895,7 +10896,8 @@
     "drop": {
       "item": "medicinal_leaf",
       "chance": 0.125
-    }
+    },
+    "allyCall": "nectar_bee"
   },
   "slime_15_syrup": {
     "stats": {
@@ -12297,5 +12299,1040 @@
       "item": "machine_part",
       "chance": 0.0625
     }
+  },
+  "porter_ant": {
+    "id": "porter_ant",
+    "name": "荷運び蟻",
+    "ecology": "ant",
+    "sprite": "monster_porter_ant",
+    "minEncounterLevel": 4,
+    "combatRow": 1,
+    "role": "仲間のHPが半分以下になると、運んできた種でHPが最も減った仲間を手当てします。",
+    "stats": {
+      "hp": 45,
+      "mp": 3,
+      "str": 12,
+      "vit": 6,
+      "agi": 7,
+      "int": 6
+    },
+    "resist": {
+      "fire": 1.25
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "drop": {
+      "item": "hard_thorn",
+      "chance": 0.0625
+    },
+    "ai": [
+      {
+        "priority": 20,
+        "skill": "heal",
+        "target": "injured",
+        "condition": {
+          "op": "eq",
+          "left": {
+            "ref": "self.hurtAlly"
+          },
+          "right": true
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ]
+  },
+  "leaf_ant": {
+    "id": "leaf_ant",
+    "name": "葉切り蟻",
+    "ecology": "ant",
+    "sprite": "monster_leaf_ant",
+    "minEncounterLevel": 6,
+    "combatRow": 0,
+    "role": "奇数巡に隊員1人を切り、出血を1段付けます。",
+    "stats": {
+      "hp": 61,
+      "mp": 3,
+      "str": 14,
+      "vit": 7,
+      "agi": 8,
+      "int": 7
+    },
+    "resist": {
+      "fire": 1.25
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "drop": {
+      "item": "hard_thorn",
+      "chance": 0.0625
+    },
+    "ai": [
+      {
+        "priority": 20,
+        "skill": "saw_catch",
+        "target": "random",
+        "condition": {
+          "op": "eq",
+          "left": {
+            "op": "mod",
+            "args": [
+              {
+                "ref": "self.round"
+              },
+              2
+            ]
+          },
+          "right": 1
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ]
+  },
+  "soldier_ant": {
+    "id": "soldier_ant",
+    "name": "兵隊蟻",
+    "ecology": "ant",
+    "sprite": "monster_soldier_ant",
+    "minEncounterLevel": 7,
+    "combatRow": 0,
+    "role": "出血中の隊員を強打します。葉切り蟻の切り傷を狙います。",
+    "stats": {
+      "hp": 69,
+      "mp": 3,
+      "str": 16,
+      "vit": 8,
+      "agi": 8,
+      "int": 8
+    },
+    "resist": {
+      "fire": 1.25
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "drop": {
+      "item": "hard_thorn",
+      "chance": 0.0625
+    },
+    "ai": [
+      {
+        "priority": 20,
+        "skill": "power",
+        "target": "bleeding"
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ]
+  },
+  "honeypot_ant": {
+    "id": "honeypot_ant",
+    "name": "蜜壺蟻",
+    "ecology": "ant",
+    "sprite": "monster_honeypot_ant",
+    "minEncounterLevel": 8,
+    "combatRow": 2,
+    "role": "自分のHPが半分を切ると、腹に蓄えた蜜で魔物全員を回復します。",
+    "stats": {
+      "hp": 50,
+      "mp": 8,
+      "str": 12,
+      "vit": 6,
+      "agi": 9,
+      "int": 13
+    },
+    "resist": {
+      "fire": 1.25
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "drop": {
+      "item": "hard_thorn",
+      "chance": 0.0625
+    },
+    "ai": [
+      {
+        "priority": 20,
+        "skill": "group_heal",
+        "target": "random",
+        "condition": {
+          "op": "lt",
+          "left": {
+            "ref": "self.hp_ratio"
+          },
+          "right": 0.5
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ]
+  },
+  "herald_ant": {
+    "id": "herald_ant",
+    "name": "呼子蟻",
+    "ecology": "ant",
+    "sprite": "monster_herald_ant",
+    "minEncounterLevel": 10,
+    "combatRow": 2,
+    "role": "最初の手番に兵隊蟻を1体呼びます。以降は3巡ごとに貫通突き。",
+    "stats": {
+      "hp": 93,
+      "mp": 3,
+      "str": 20,
+      "vit": 10,
+      "agi": 9,
+      "int": 10
+    },
+    "resist": {
+      "fire": 1.25
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "drop": {
+      "item": "hard_thorn",
+      "chance": 0.0625
+    },
+    "ai": [
+      {
+        "priority": 20,
+        "skill": "pierce",
+        "target": "random",
+        "condition": {
+          "op": "eq",
+          "left": {
+            "op": "mod",
+            "args": [
+              {
+                "ref": "self.round"
+              },
+              3
+            ]
+          },
+          "right": 0
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ],
+    "allyCall": "soldier_ant"
+  },
+  "salvage_ant": {
+    "id": "salvage_ant",
+    "name": "回収蟻",
+    "ecology": "ant",
+    "sprite": "monster_salvage_ant",
+    "minEncounterLevel": 12,
+    "combatRow": 1,
+    "role": "隊員が仕掛けた罠を見つけると、攻撃をやめて1基取り除きます。ダミー罠を優先します。",
+    "stats": {
+      "hp": 123,
+      "mp": 4,
+      "str": 19,
+      "vit": 22,
+      "agi": 6,
+      "int": 13
+    },
+    "resist": {
+      "fire": 1.25
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "drop": {
+      "item": "hard_thorn",
+      "chance": 0.0625
+    },
+    "ai": [
+      {
+        "priority": 20,
+        "skill": "battle_disarm",
+        "target": "self",
+        "condition": {
+          "op": "eq",
+          "left": {
+            "ref": "self.partyTrap"
+          },
+          "right": true
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ]
+  },
+  "door_ant": {
+    "id": "door_ant",
+    "name": "門番蟻",
+    "ecology": "ant",
+    "sprite": "monster_door_ant",
+    "minEncounterLevel": 13,
+    "combatRow": 0,
+    "role": "奇数巡に門のような頭で防御し、偶数巡に攻撃します。",
+    "stats": {
+      "hp": 132,
+      "mp": 4,
+      "str": 20,
+      "vit": 23,
+      "agi": 7,
+      "int": 14
+    },
+    "resist": {
+      "fire": 1.25
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "drop": {
+      "item": "hard_thorn",
+      "chance": 0.0625
+    },
+    "ai": [
+      {
+        "priority": 20,
+        "skill": "colony_guard",
+        "target": "self",
+        "condition": {
+          "op": "eq",
+          "left": {
+            "op": "mod",
+            "args": [
+              {
+                "ref": "self.round"
+              },
+              2
+            ]
+          },
+          "right": 1
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ]
+  },
+  "acid_ant": {
+    "id": "acid_ant",
+    "name": "酸吹き蟻",
+    "ecology": "ant",
+    "sprite": "monster_acid_ant",
+    "minEncounterLevel": 15,
+    "combatRow": 1,
+    "role": "偶数巡に隊員1人へ蟻酸を飛ばし、物理ダメージと弱体を与えます。",
+    "stats": {
+      "hp": 111,
+      "mp": 0,
+      "str": 22,
+      "vit": 12,
+      "agi": 12,
+      "int": 15
+    },
+    "resist": {
+      "fire": 1.25
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "drop": {
+      "item": "hard_thorn",
+      "chance": 0.0625
+    },
+    "ai": [
+      {
+        "priority": 20,
+        "skill": "colony_acid",
+        "target": "random",
+        "condition": {
+          "op": "eq",
+          "left": {
+            "op": "mod",
+            "args": [
+              {
+                "ref": "self.round"
+              },
+              2
+            ]
+          },
+          "right": 0
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ]
+  },
+  "undertaker_ant": {
+    "id": "undertaker_ant",
+    "name": "葬列蟻",
+    "ecology": "ant",
+    "sprite": "monster_undertaker_ant",
+    "minEncounterLevel": 18,
+    "combatRow": 0,
+    "role": "仲間が1体でも倒れると、現在HPが最も低い隊員を2回噛みます。",
+    "stats": {
+      "hp": 157,
+      "mp": 3,
+      "str": 30,
+      "vit": 15,
+      "agi": 11,
+      "int": 16
+    },
+    "resist": {
+      "fire": 1.25
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "drop": {
+      "item": "hard_thorn",
+      "chance": 0.0625
+    },
+    "ai": [
+      {
+        "priority": 20,
+        "skill": "colony_mandible",
+        "target": "weakest",
+        "condition": {
+          "op": "eq",
+          "left": {
+            "ref": "self.deadAlly"
+          },
+          "right": true
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ]
+  },
+  "queen_ant": {
+    "id": "queen_ant",
+    "name": "女王蟻",
+    "ecology": "ant",
+    "sprite": "monster_queen_ant",
+    "minEncounterLevel": 24,
+    "combatRow": 2,
+    "role": "兵隊蟻を1体呼び、仲間のHPが半分以下になると巣全体を回復します。",
+    "stats": {
+      "hp": 130,
+      "mp": 8,
+      "str": 27,
+      "vit": 14,
+      "agi": 14,
+      "int": 33
+    },
+    "resist": {
+      "fire": 1.25
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "drop": {
+      "item": "hard_thorn",
+      "chance": 0.0625
+    },
+    "ai": [
+      {
+        "priority": 20,
+        "skill": "group_heal",
+        "target": "random",
+        "condition": {
+          "op": "eq",
+          "left": {
+            "ref": "self.hurtAlly"
+          },
+          "right": true
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ],
+    "allyCall": "soldier_ant"
+  },
+  "nectar_bee": {
+    "id": "nectar_bee",
+    "name": "蜜運び蜂",
+    "ecology": "bee",
+    "sprite": "monster_nectar_bee",
+    "minEncounterLevel": 5,
+    "combatRow": 2,
+    "role": "仲間のHPが半分以下になると花蜜で手当てします。はちみつに呼ばれて現れます。",
+    "stats": {
+      "hp": 35,
+      "mp": 8,
+      "str": 9,
+      "vit": 5,
+      "agi": 8,
+      "int": 10
+    },
+    "resist": {
+      "ice": 1.25
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "drop": {
+      "item": "soft_fiber",
+      "chance": 0.0625
+    },
+    "ai": [
+      {
+        "priority": 20,
+        "skill": "heal",
+        "target": "injured",
+        "condition": {
+          "op": "eq",
+          "left": {
+            "ref": "self.hurtAlly"
+          },
+          "right": true
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ]
+  },
+  "barb_bee": {
+    "id": "barb_bee",
+    "name": "返し針蜂",
+    "ecology": "bee",
+    "sprite": "monster_barb_bee",
+    "minEncounterLevel": 7,
+    "combatRow": 0,
+    "role": "最初に刺した隊員1人に針を残して毒と出血を付け、以後は通常攻撃します。",
+    "stats": {
+      "hp": 59,
+      "mp": 0,
+      "str": 13,
+      "vit": 7,
+      "agi": 9,
+      "int": 8
+    },
+    "resist": {
+      "ice": 1.25
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "drop": {
+      "item": "soft_fiber",
+      "chance": 0.0625
+    },
+    "ai": [
+      {
+        "priority": 20,
+        "skill": "colony_barb",
+        "target": "random",
+        "condition": {
+          "op": "eq",
+          "left": {
+            "ref": "self.hasBarb"
+          },
+          "right": true
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ]
+  },
+  "gale_bee": {
+    "id": "gale_bee",
+    "name": "風切り蜂",
+    "ecology": "bee",
+    "sprite": "monster_gale_bee",
+    "minEncounterLevel": 9,
+    "combatRow": 1,
+    "role": "奇数巡に風の魔法を使い、命中した隊員の煙幕を吹き払います。",
+    "stats": {
+      "hp": 55,
+      "mp": 8,
+      "str": 13,
+      "vit": 7,
+      "agi": 9,
+      "int": 15
+    },
+    "resist": {
+      "ice": 1.25
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "drop": {
+      "item": "soft_fiber",
+      "chance": 0.0625
+    },
+    "ai": [
+      {
+        "priority": 20,
+        "skill": "gust_spell",
+        "target": "random",
+        "condition": {
+          "op": "eq",
+          "left": {
+            "op": "mod",
+            "args": [
+              {
+                "ref": "self.round"
+              },
+              2
+            ]
+          },
+          "right": 1
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ]
+  },
+  "stitch_bee": {
+    "id": "stitch_bee",
+    "name": "縫い針蜂",
+    "ecology": "bee",
+    "sprite": "monster_stitch_bee",
+    "minEncounterLevel": 11,
+    "combatRow": 2,
+    "role": "出血した仲間を優先して縫い、出血を止めて回復します。",
+    "stats": {
+      "hp": 65,
+      "mp": 8,
+      "str": 15,
+      "vit": 8,
+      "agi": 10,
+      "int": 17
+    },
+    "resist": {
+      "ice": 1.25
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "drop": {
+      "item": "soft_fiber",
+      "chance": 0.0625
+    },
+    "ai": [
+      {
+        "priority": 20,
+        "skill": "colony_stitch",
+        "target": "afflicted"
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ]
+  },
+  "spark_bee": {
+    "id": "spark_bee",
+    "name": "火花蜂",
+    "ecology": "bee",
+    "sprite": "monster_spark_bee",
+    "minEncounterLevel": 12,
+    "combatRow": 1,
+    "role": "偶数巡に火の魔法を放ちます。油状態の隊員に当たると火だるまにします。",
+    "stats": {
+      "hp": 70,
+      "mp": 8,
+      "str": 16,
+      "vit": 8,
+      "agi": 10,
+      "int": 18
+    },
+    "resist": {
+      "ice": 1.25
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "drop": {
+      "item": "soft_fiber",
+      "chance": 0.0625
+    },
+    "ai": [
+      {
+        "priority": 20,
+        "skill": "fire",
+        "target": "random",
+        "condition": {
+          "op": "eq",
+          "left": {
+            "op": "mod",
+            "args": [
+              {
+                "ref": "self.round"
+              },
+              2
+            ]
+          },
+          "right": 0
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ]
+  },
+  "frost_bee": {
+    "id": "frost_bee",
+    "name": "氷蜜蜂",
+    "ecology": "bee",
+    "sprite": "monster_frost_bee",
+    "minEncounterLevel": 14,
+    "combatRow": 1,
+    "role": "奇数巡に氷の魔法で現在HPが最も低い隊員を狙います。",
+    "stats": {
+      "hp": 80,
+      "mp": 8,
+      "str": 18,
+      "vit": 9,
+      "agi": 11,
+      "int": 21
+    },
+    "resist": {
+      "ice": 1.25
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "drop": {
+      "item": "soft_fiber",
+      "chance": 0.0625
+    },
+    "ai": [
+      {
+        "priority": 20,
+        "skill": "ice",
+        "target": "weakest",
+        "condition": {
+          "op": "eq",
+          "left": {
+            "op": "mod",
+            "args": [
+              {
+                "ref": "self.round"
+              },
+              2
+            ]
+          },
+          "right": 1
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ]
+  },
+  "drowsy_bee": {
+    "id": "drowsy_bee",
+    "name": "眠粉蜂",
+    "ecology": "bee",
+    "sprite": "monster_drowsy_bee",
+    "minEncounterLevel": 16,
+    "combatRow": 2,
+    "role": "3巡ごとに隊員1人へ眠り花粉を振ります。",
+    "stats": {
+      "hp": 117,
+      "mp": 0,
+      "str": 23,
+      "vit": 13,
+      "agi": 12,
+      "int": 16
+    },
+    "resist": {
+      "ice": 1.25
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "drop": {
+      "item": "soft_fiber",
+      "chance": 0.0625
+    },
+    "ai": [
+      {
+        "priority": 20,
+        "skill": "colony_sleep",
+        "target": "random",
+        "condition": {
+          "op": "eq",
+          "left": {
+            "op": "mod",
+            "args": [
+              {
+                "ref": "self.round"
+              },
+              3
+            ]
+          },
+          "right": 0
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ]
+  },
+  "plate_bee": {
+    "id": "plate_bee",
+    "name": "鎧蜂",
+    "ecology": "bee",
+    "sprite": "monster_plate_bee",
+    "minEncounterLevel": 17,
+    "combatRow": 0,
+    "role": "防御した隊員を優先し、防御を崩して2回分の行動を封じます。",
+    "stats": {
+      "hp": 168,
+      "mp": 4,
+      "str": 25,
+      "vit": 29,
+      "agi": 7,
+      "int": 17
+    },
+    "resist": {
+      "ice": 1.25
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "drop": {
+      "item": "soft_fiber",
+      "chance": 0.0625
+    },
+    "ai": [
+      {
+        "priority": 20,
+        "skill": "stun_break",
+        "target": "guarding"
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ]
+  },
+  "thunder_bee": {
+    "id": "thunder_bee",
+    "name": "雷鳴蜂",
+    "ecology": "bee",
+    "sprite": "monster_thunder_bee",
+    "minEncounterLevel": 20,
+    "combatRow": 1,
+    "role": "偶数巡に雷の魔法を放ちます。濡れた隊員は雷に弱くなります。",
+    "stats": {
+      "hp": 110,
+      "mp": 8,
+      "str": 24,
+      "vit": 12,
+      "agi": 13,
+      "int": 28
+    },
+    "resist": {
+      "ice": 1.25
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "drop": {
+      "item": "soft_fiber",
+      "chance": 0.0625
+    },
+    "ai": [
+      {
+        "priority": 20,
+        "skill": "lightning",
+        "target": "random",
+        "condition": {
+          "op": "eq",
+          "left": {
+            "op": "mod",
+            "args": [
+              {
+                "ref": "self.round"
+              },
+              2
+            ]
+          },
+          "right": 0
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ]
+  },
+  "queen_bee": {
+    "id": "queen_bee",
+    "name": "女王蜂",
+    "ecology": "bee",
+    "sprite": "monster_queen_bee",
+    "minEncounterLevel": 25,
+    "combatRow": 2,
+    "role": "返し針蜂を1体呼び、3巡ごとに隊員全員をなぎ払います。",
+    "stats": {
+      "hp": 135,
+      "mp": 8,
+      "str": 28,
+      "vit": 15,
+      "agi": 14,
+      "int": 35
+    },
+    "resist": {
+      "ice": 1.25
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "drop": {
+      "item": "soft_fiber",
+      "chance": 0.0625
+    },
+    "ai": [
+      {
+        "priority": 20,
+        "skill": "sweep",
+        "target": "random",
+        "condition": {
+          "op": "eq",
+          "left": {
+            "op": "mod",
+            "args": [
+              {
+                "ref": "self.round"
+              },
+              3
+            ]
+          },
+          "right": 0
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ],
+    "allyCall": "barb_bee"
+  },
+  "honey_bear": {
+    "id": "honey_bear",
+    "name": "蜜喰い熊",
+    "ecology": "bear",
+    "sprite": "monster_honey_bear",
+    "minEncounterLevel": 8,
+    "combatRow": 0,
+    "role": "HPが半分以下になると仲間のはちみつを1体丸ごと食べ、最大HPの50%を回復します。",
+    "stats": {
+      "hp": 87,
+      "mp": 4,
+      "str": 15,
+      "vit": 16,
+      "agi": 6,
+      "int": 9
+    },
+    "resist": {
+      "lightning": 1.25
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "drop": {
+      "item": "rope",
+      "chance": 0.0625
+    },
+    "ai": [
+      {
+        "priority": 20,
+        "skill": "power",
+        "target": "random",
+        "condition": {
+          "op": "eq",
+          "left": {
+            "op": "mod",
+            "args": [
+              {
+                "ref": "self.round"
+              },
+              3
+            ]
+          },
+          "right": 0
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ]
   }
 }

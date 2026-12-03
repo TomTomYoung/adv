@@ -83,7 +83,7 @@ test('各行動に命中時の効果と自己効果を掲載し、召喚・休�
   assert.match(entry('guard_6_elite'),/物理ダメージ（目安\d+）。続いて命中時25%で毒Lv1.*巡の終わりにHP−3/);
   assert.match(entry('slime_5_oil'),/自爆.*倒れます。.*炎ダメージ/);
   assert.match(entry('slime_25_pot'),/赤い薬：炎ダメージ.*緑の薬：HPを回復/s);
-  assert.match(entry('orc_5_drummer'),/物理威力 ×1.3/);
+  assert.match(entry('orc_5_drummer'),/最大3段。.*通常攻撃だけ/);
   assert.match(entry('goblin_10_standard'),/魔物側全員.*75%/);
   assert.match(entry('orc_10_charcoal'),/中列・後列.*35ポイント/);
   assert.match(catalog,/行動後、自身に.*防御 ×0.7/);

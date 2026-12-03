@@ -65,6 +65,8 @@ export function familyBattleLabels(s,u) {
   const b=s.battle, f=b?.familyField;
   if (!f) return [];
   const t=u.tactics, labels=slimeLabels(u,b.frontline);
+  if (u.drumStacks) labels.push('骨太鼓 '+u.drumStacks+'/3・通常攻撃のみ');
+  if (u.forgedBy) labels.push('打ち直し済み');
   if (b.mode==='classic') labels.push(['前列','中列','後列'][depth(s,u)]);
   if(t?.wearsCrown)labels.push('王冠');
   if(t?.lostHead)labels.push('頭なし');
