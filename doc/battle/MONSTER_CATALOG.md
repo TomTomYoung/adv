@@ -2,12 +2,12 @@
 
 [ゲーム内の魔物図鑑を開く](https://tomtomyoung.github.io/adv/labyrinth-guide.html#monsters)
 
-作品版1.34.0。配布中の敵は232定義、遭遇編成は127定義、敵が参照する画像ファイルは231点です。敵の定義数と、独自の外見を持つ魔物の数は同じではありません。
+作品版1.34.0。配布中の敵は242定義、遭遇編成は127定義、敵が参照する画像ファイルは241点です。敵の定義数と、独自の外見を持つ魔物の数は同じではありません。
 
 敵・技能・画像・通常ロードのマップと迷宮・スクリプトから全文を生成します。数値を重ねて手書きせず、原稿を更新してから `npm run build:docs` で反映します。
 
 [固有環境の敵](#固有環境の敵)：6定義。
-[個別デザインの通常魔物](#個別デザインの通常魔物)：157定義。
+[個別デザインの通常魔物](#個別デザインの通常魔物)：167定義。
 [依頼に追加した敵](#依頼に追加した敵)：49定義。
 [地域の迷宮獣と守護者](#地域の迷宮獣と守護者)：20定義。
 
@@ -3871,9 +3871,9 @@ garden_root_guardian：大剪定虫×1・殻甲アルマジロ×1。逃走可。
 
 <a id="monster-slime_5_drop"></a>
 
-### しずくスライム (slime_5_drop)
+### おつゆ (slime_5_drop)
 
-<img src="../../assets/images/monsters/families/slime_5_drop.webp" width="160" alt="しずくスライム">
+<img src="../../assets/images/monsters/families/slime_5_drop.webp" width="160" alt="おつゆ">
 
 画像ID：monster_slime_5_drop。実ファイル：[assets/images/monsters/families/slime_5_drop.webp](../../assets/images/monsters/families/slime_5_drop.webp)。
 画像共有：他の敵定義との共有なし。
@@ -3882,7 +3882,7 @@ garden_root_guardian：大剪定虫×1・殻甲アルマジロ×1。逃走可。
 
 手番行動：命のしずく。残りHPの割合が最も低い他の魔物が半分以下のとき、自身の命を使い、その1体の最大HPの40％を回復する。
 
-手番行動：分裂。Lv8から、命のしずくと準備済みのしずく鞭を優先し、空きがあるときは手番に25％で分裂する。同じLvのしずくスライムがHP・MP全快で1体増え、次の巡から行動する。
+手番行動：分裂。Lv8から、命のしずくと準備済みのしずく鞭を優先し、空きがあるときは手番に25％で分裂する。同じLvのおつゆがHP・MP全快で1体増え、次の巡から行動する。
 
 設計上の役割：体当たりの後に長く伸び上がり、次の手番に鞭のように強打します。
 
@@ -3897,13 +3897,13 @@ garden_root_guardian：大剪定虫×1・殻甲アルマジロ×1。逃走可。
 
 遭遇と参照先：
 
-千変の迷宮の通常遭遇：地下5階、地下8〜9階。
+千変の迷宮の通常遭遇：地下5〜9階。
 
 <a id="monster-slime_5_mochi"></a>
 
-### もちスライム (slime_5_mochi)
+### おもち (slime_5_mochi)
 
-<img src="../../assets/images/monsters/families/slime_5_mochi.webp" width="160" alt="もちスライム">
+<img src="../../assets/images/monsters/families/slime_5_mochi.webp" width="160" alt="おもち">
 
 画像ID：monster_slime_5_mochi。実ファイル：[assets/images/monsters/families/slime_5_mochi.webp](../../assets/images/monsters/families/slime_5_mochi.webp)。
 画像共有：他の敵定義との共有なし。
@@ -3925,7 +3925,7 @@ garden_root_guardian：大剪定虫×1・殻甲アルマジロ×1。逃走可。
 
 遭遇と参照先：
 
-千変の迷宮の通常遭遇：地下6階。
+千変の迷宮の通常遭遇：地下5〜7階、地下34〜38階。
 
 <a id="monster-slime_5_sticky"></a>
 
@@ -3985,9 +3985,9 @@ garden_root_guardian：大剪定虫×1・殻甲アルマジロ×1。逃走可。
 
 <a id="monster-slime_5_bubble"></a>
 
-### 泡吹きスライム (slime_5_bubble)
+### シャボン玉 (slime_5_bubble)
 
-<img src="../../assets/images/monsters/families/slime_5_bubble.webp" width="160" alt="泡吹きスライム">
+<img src="../../assets/images/monsters/families/slime_5_bubble.webp" width="160" alt="シャボン玉">
 
 画像ID：monster_slime_5_bubble。実ファイル：[assets/images/monsters/families/slime_5_bubble.webp](../../assets/images/monsters/families/slime_5_bubble.webp)。
 画像共有：他の敵定義との共有なし。
@@ -4044,9 +4044,9 @@ garden_root_guardian：大剪定虫×1・殻甲アルマジロ×1。逃走可。
 
 <a id="monster-slime_10_stones"></a>
 
-### 石呑みスライム (slime_10_stones)
+### ガストロリス (slime_10_stones)
 
-<img src="../../assets/images/monsters/families/slime_10_stones.webp" width="160" alt="石呑みスライム">
+<img src="../../assets/images/monsters/families/slime_10_stones.webp" width="160" alt="ガストロリス">
 
 画像ID：monster_slime_10_stones。実ファイル：[assets/images/monsters/families/slime_10_stones.webp](../../assets/images/monsters/families/slime_10_stones.webp)。
 画像共有：他の敵定義との共有なし。
@@ -4100,9 +4100,9 @@ garden_root_guardian：大剪定虫×1・殻甲アルマジロ×1。逃走可。
 
 <a id="monster-slime_10_iron"></a>
 
-### 砂鉄スライム (slime_10_iron)
+### 磁性流体 (slime_10_iron)
 
-<img src="../../assets/images/monsters/families/slime_10_iron.webp" width="160" alt="砂鉄スライム">
+<img src="../../assets/images/monsters/families/slime_10_iron.webp" width="160" alt="磁性流体">
 
 画像ID：monster_slime_10_iron。実ファイル：[assets/images/monsters/families/slime_10_iron.webp](../../assets/images/monsters/families/slime_10_iron.webp)。
 画像共有：他の敵定義との共有なし。
@@ -4124,7 +4124,7 @@ garden_root_guardian：大剪定虫×1・殻甲アルマジロ×1。逃走可。
 
 遭遇と参照先：
 
-千変の迷宮の通常遭遇：地下12階。
+千変の迷宮の通常遭遇：地下12階、地下15〜18階。
 
 <a id="monster-slime_10_wick"></a>
 
@@ -4156,9 +4156,9 @@ garden_root_guardian：大剪定虫×1・殻甲アルマジロ×1。逃走可。
 
 <a id="monster-slime_10_chime"></a>
 
-### 鈴呑みスライム (slime_10_chime)
+### 風鈴 (slime_10_chime)
 
-<img src="../../assets/images/monsters/families/slime_10_chime.webp" width="160" alt="鈴呑みスライム">
+<img src="../../assets/images/monsters/families/slime_10_chime.webp" width="160" alt="風鈴">
 
 画像ID：monster_slime_10_chime。実ファイル：[assets/images/monsters/families/slime_10_chime.webp](../../assets/images/monsters/families/slime_10_chime.webp)。
 画像共有：他の敵定義との共有なし。
@@ -4212,9 +4212,9 @@ garden_root_guardian：大剪定虫×1・殻甲アルマジロ×1。逃走可。
 
 <a id="monster-slime_15_rubber"></a>
 
-### ゴムまりスライム (slime_15_rubber)
+### スーパーボール (slime_15_rubber)
 
-<img src="../../assets/images/monsters/families/slime_15_rubber.webp" width="160" alt="ゴムまりスライム">
+<img src="../../assets/images/monsters/families/slime_15_rubber.webp" width="160" alt="スーパーボール">
 
 画像ID：monster_slime_15_rubber。実ファイル：[assets/images/monsters/families/slime_15_rubber.webp](../../assets/images/monsters/families/slime_15_rubber.webp)。
 画像共有：他の敵定義との共有なし。
@@ -4236,7 +4236,7 @@ garden_root_guardian：大剪定虫×1・殻甲アルマジロ×1。逃走可。
 
 遭遇と参照先：
 
-千変の迷宮の通常遭遇：地下16階。
+千変の迷宮の通常遭遇：地下16階、地下18〜21階。
 
 <a id="monster-slime_15_thread"></a>
 
@@ -4352,9 +4352,9 @@ garden_root_guardian：大剪定虫×1・殻甲アルマジロ×1。逃走可。
 
 <a id="monster-slime_20_bandage"></a>
 
-### 包帯スライム (slime_20_bandage)
+### ナイチンゲール (slime_20_bandage)
 
-<img src="../../assets/images/monsters/families/slime_20_bandage.webp" width="160" alt="包帯スライム">
+<img src="../../assets/images/monsters/families/slime_20_bandage.webp" width="160" alt="ナイチンゲール">
 
 画像ID：monster_slime_20_bandage。実ファイル：[assets/images/monsters/families/slime_20_bandage.webp](../../assets/images/monsters/families/slime_20_bandage.webp)。
 画像共有：他の敵定義との共有なし。
@@ -4773,6 +4773,306 @@ mine_molt_burrow：地雷虫×1・深掘りモグラ（低位）×1・鉱脈の�
 
 ossuary_bone_carrier：納骨堂の残骸兵×1・骨虫×1。逃走可。
 通常遭遇候補：篝火の迷宮・9F 帰らずの納骨堂 (kagaribi_ossuary)、重み10。
+
+<a id="monster-slime_5_zoni"></a>
+
+### 雑煮 (slime_5_zoni)
+
+<img src="../../assets/images/monsters/families/slime_5_zoni.webp" width="160" alt="雑煮">
+
+画像ID：monster_slime_5_zoni。実ファイル：[assets/images/monsters/families/slime_5_zoni.webp](../../assets/images/monsters/families/slime_5_zoni.webp)。
+画像共有：他の敵定義との共有なし。
+
+外見：焼き目のついた餅と花形の人参が、だしの体に浮かんでいます。
+
+レベル帯：Lv5　種名：雑煮種。[種別図鑑で開く](https://tomtomyoung.github.io/adv/labyrinth-guide.html#monsters/slime/slime_5_zoni)。
+
+習性：なし。
+
+設計上の役割：傷ついた魔物1体のHPを回復し、鈍重を解きます。おもちとおつゆを優先し、その中で残りHPの割合が最も低い相手を選びます。
+
+基礎能力：HP 35 / MP 8 / STR 9 / VIT 5 / AGI 8 / INT 10。報酬：4G / 32EXP。
+宝箱：薬効葉 1個 / 12.5％。
+属性倍率：すべて既定値。
+
+行動と使用条件（AIの選択順）：
+
+1. だしを注ぐ (family_slime_5_zoni)、MP0。傷ついた魔物1体のHPを回復し、鈍重を解きます。おもちとおつゆを優先し、その中で残りHPの割合が最も低い相手を選びます。 HPを回復（基礎回復量29、最大HPまで）。続いて次の順に、かかっている状態を1つ解除（鈍重）。
+2. 攻撃 (attack)、MP0。優先度0、条件なし、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安4）。
+
+遭遇と参照先：
+
+千変の迷宮の通常遭遇：地下5〜7階、地下34〜38階。
+
+<a id="monster-slime_10_aspic"></a>
+
+### にこごり (slime_10_aspic)
+
+<img src="../../assets/images/monsters/families/slime_10_aspic.webp" width="160" alt="にこごり">
+
+画像ID：monster_slime_10_aspic。実ファイル：[assets/images/monsters/families/slime_10_aspic.webp](../../assets/images/monsters/families/slime_10_aspic.webp)。
+画像共有：他の敵定義との共有なし。
+
+外見：煮汁が角形に固まり、中に魚の身が透けて見えます。
+
+レベル帯：Lv10　種名：にこごり種。[種別図鑑で開く](https://tomtomyoung.github.io/adv/labyrinth-guide.html#monsters/slime/slime_10_aspic)。
+
+習性：なし。
+
+設計上の役割：HPが半分以下になった手番に一度だけ体を固め、HPを回復して防御します。炎で受けるダメージは1.5倍です。
+
+基礎能力：HP 105 / MP 4 / STR 17 / VIT 19 / AGI 6 / INT 11。報酬：6G / 32EXP。
+宝箱：赤い木の実 1個 / 100％。
+属性倍率：fire 1.5 / ice 0.5。
+
+行動と使用条件（AIの選択順）：
+
+1. 冷やし固め (family_slime_10_aspic)、MP0。HPが半分以下になった手番に一度だけ体を固め、HPを回復して防御します。炎で受けるダメージは1.5倍です。 HPを回復（基礎回復量30、最大HPまで）。続いて次の自分の手番まで防御し、受けるダメージを50%にする。
+2. 攻撃 (attack)、MP0。優先度0、条件なし、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安12）。
+
+遭遇と参照先：
+
+千変の迷宮の通常遭遇：地下10〜12階、地下34〜38階。
+
+<a id="monster-slime_10_marmalade"></a>
+
+### マーマレード (slime_10_marmalade)
+
+<img src="../../assets/images/monsters/families/slime_10_marmalade.webp" width="160" alt="マーマレード">
+
+画像ID：monster_slime_10_marmalade。実ファイル：[assets/images/monsters/families/slime_10_marmalade.webp](../../assets/images/monsters/families/slime_10_marmalade.webp)。
+画像共有：他の敵定義との共有なし。
+
+外見：橙色のゼリーの中を、巻いた柑橘の皮が巡ります。
+
+レベル帯：Lv10　種名：マーマレード種。[種別図鑑で開く](https://tomtomyoung.github.io/adv/labyrinth-guide.html#monsters/slime/slime_10_marmalade)。
+
+習性：なし。
+
+設計上の役割：防御力が最も高い隊員に皮を飛ばし、物理ダメージを与えます。命中すると2巡の間、防御力が25％下がります。
+
+基礎能力：HP 78 / MP 0 / STR 16 / VIT 9 / AGI 10 / INT 11。報酬：6G / 32EXP。
+宝箱：薬効葉 1個 / 12.5％。
+属性倍率：すべて既定値。
+
+行動と使用条件（AIの選択順）：
+
+1. 皮のつぶて (family_slime_10_marmalade)、MP0。防御力が最も高い隊員に皮を飛ばし、物理ダメージを与えます。命中すると2巡の間、防御力が25％下がります。 投射攻撃。物理ダメージ（目安11）。続いて狙いの印を付与（防御 ×0.75 / 持続 2ターン）。
+2. 攻撃 (attack)、MP0。優先度0、条件なし、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安11）。
+
+遭遇と参照先：
+
+千変の迷宮の通常遭遇：地下10〜12階、地下34〜38階。
+
+<a id="monster-slime_10_lard"></a>
+
+### ラード (slime_10_lard)
+
+<img src="../../assets/images/monsters/families/slime_10_lard.webp" width="160" alt="ラード">
+
+画像ID：monster_slime_10_lard。実ファイル：[assets/images/monsters/families/slime_10_lard.webp](../../assets/images/monsters/families/slime_10_lard.webp)。
+画像共有：他の敵定義との共有なし。
+
+外見：薄桃色の脂が渦を巻き、先端がくるりと反っています。
+
+レベル帯：Lv10　種名：ラード種。[種別図鑑で開く](https://tomtomyoung.github.io/adv/labyrinth-guide.html#monsters/slime/slime_10_lard)。
+
+習性：なし。
+
+設計上の役割：まだ油状態でも火だるまでもない隊員が最前列にいると、その列の該当者全員に油を浴びせます。次に受ける炎ダメージが2倍になります。
+
+基礎能力：HP 78 / MP 0 / STR 16 / VIT 9 / AGI 10 / INT 11。報酬：6G / 32EXP。
+宝箱：薬効葉 1個 / 12.5％。
+属性倍率：fire 1.5。
+
+行動と使用条件（AIの選択順）：
+
+1. 脂はね (family_slime_10_lard)、MP0。まだ油状態でも火だるまでもない隊員が最前列にいると、その列の該当者全員に油を浴びせます。次に受ける炎ダメージが2倍になります。 命中時100%で油状態Lv1を付与（3ターン、火属性ダメージを受けると、その一撃が2倍になり、油状態が火だるまに変わります。 自分が火属性攻撃を実行した場合も、攻撃後に油に引火して火だるまになります。）。
+2. 攻撃 (attack)、MP0。優先度0、条件なし、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安11）。
+
+遭遇と参照先：
+
+千変の迷宮の通常遭遇：地下12〜14階。
+
+<a id="monster-slime_15_tallow"></a>
+
+### 牛脂 (slime_15_tallow)
+
+<img src="../../assets/images/monsters/families/slime_15_tallow.webp" width="160" alt="牛脂">
+
+画像ID：monster_slime_15_tallow。実ファイル：[assets/images/monsters/families/slime_15_tallow.webp](../../assets/images/monsters/families/slime_15_tallow.webp)。
+画像共有：他の敵定義との共有なし。
+
+外見：赤い筋の入った白い脂の塊が、太い腕をついて歩きます。
+
+レベル帯：Lv15　種名：牛脂種。[種別図鑑で開く](https://tomtomyoung.github.io/adv/labyrinth-guide.html#monsters/slime/slime_15_tallow)。
+
+習性：なし。
+
+設計上の役割：傷ついた他の魔物のうち、残りHPの割合が最も低い1体を脂で覆い、2巡の間、防御力を30％上げます。すでに覆った相手は対象から外れます。
+
+基礎能力：HP 150 / MP 4 / STR 23 / VIT 26 / AGI 7 / INT 15。報酬：10G / 32EXP。
+宝箱：薬効葉 1個 / 12.5％。
+属性倍率：fire 1.5。
+
+行動と使用条件（AIの選択順）：
+
+1. 脂の鎧 (family_slime_15_tallow)、MP0。傷ついた他の魔物のうち、残りHPの割合が最も低い1体を脂で覆い、2巡の間、防御力を30％上げます。すでに覆った相手は対象から外れます。 不動の構えを付与（防御 ×1.3 / 持続 2ターン）。
+2. 攻撃 (attack)、MP0。優先度0、条件なし、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安18）。
+
+遭遇と参照先：
+
+千変の迷宮の通常遭遇：地下15〜18階、地下20〜24階。
+
+<a id="monster-slime_15_codliver"></a>
+
+### 肝油 (slime_15_codliver)
+
+<img src="../../assets/images/monsters/families/slime_15_codliver.webp" width="160" alt="肝油">
+
+画像ID：monster_slime_15_codliver。実ファイル：[assets/images/monsters/families/slime_15_codliver.webp](../../assets/images/monsters/families/slime_15_codliver.webp)。
+画像共有：他の敵定義との共有なし。
+
+外見：金色の油滴が魚の形をとり、小さな尾を振っています。
+
+レベル帯：Lv15　種名：肝油種。[種別図鑑で開く](https://tomtomyoung.github.io/adv/labyrinth-guide.html#monsters/slime/slime_15_codliver)。
+
+習性：なし。
+
+設計上の役割：くらやみの魔物1体を自分も含めて選び、くらやみを解き、この巡は必中にします。くらやみの仲間がいない手番は通常攻撃します。
+
+基礎能力：HP 85 / MP 8 / STR 19 / VIT 10 / AGI 11 / INT 22。報酬：10G / 32EXP。
+宝箱：薬効葉 1個 / 12.5％。
+属性倍率：すべて既定値。
+
+行動と使用条件（AIの選択順）：
+
+1. 目利きの一滴 (family_slime_15_codliver)、MP0。くらやみの魔物1体を自分も含めて選び、くらやみを解き、この巡は必中にします。くらやみの仲間がいない手番は通常攻撃します。 次の順に、かかっている状態を1つ解除（くらやみ）。続いて命中時100%で必中Lv1を付与（1ターン）。
+2. 攻撃 (attack)、MP0。優先度0、条件なし、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安14）。
+
+遭遇と参照先：
+
+千変の迷宮の通常遭遇：地下15〜18階、地下50〜55階。
+
+<a id="monster-slime_25_asphalt"></a>
+
+### アスファルト (slime_25_asphalt)
+
+<img src="../../assets/images/monsters/families/slime_25_asphalt.webp" width="160" alt="アスファルト">
+
+画像ID：monster_slime_25_asphalt。実ファイル：[assets/images/monsters/families/slime_25_asphalt.webp](../../assets/images/monsters/families/slime_25_asphalt.webp)。
+画像共有：他の敵定義との共有なし。
+
+外見：砂利を巻き込んだ黒い体が、路面を剝がすように進みます。
+
+レベル帯：Lv25　種名：アスファルト種。[種別図鑑で開く](https://tomtomyoung.github.io/adv/labyrinth-guide.html#monsters/slime/slime_25_asphalt)。
+
+習性：足裏のタール。戦闘中に一度、直接攻撃でダメージを与えた最初の隊員を鈍重にする。3巡の間、素早さが半分になる。
+
+設計上の役割：最初に直接攻撃を当てた隊員の足にタールが絡み、3巡の間、素早さが半減します。自分の手番には鈍重の隊員を優先して押し潰します。
+
+基礎能力：HP 240 / MP 4 / STR 34 / VIT 40 / AGI 9 / INT 24。報酬：18G / 32EXP。
+宝箱：薬効葉 1個 / 12.5％。
+属性倍率：fire 1.5。
+
+行動と使用条件（AIの選択順）：
+
+1. 舗装ローラー (family_slime_25_asphalt)、MP0。最初に直接攻撃を当てた隊員の足にタールが絡み、3巡の間、素早さが半減します。自分の手番には鈍重の隊員を優先して押し潰します。 物理ダメージ（目安47）。
+2. 攻撃 (attack)、MP0。優先度0、条件なし、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安29）。
+
+遭遇と参照先：
+
+千変の迷宮の通常遭遇：地下25〜29階、地下50〜55階。
+
+<a id="monster-slime_5_honey"></a>
+
+### はちみつ (slime_5_honey)
+
+<img src="../../assets/images/monsters/families/slime_5_honey.webp" width="160" alt="はちみつ">
+
+画像ID：monster_slime_5_honey。実ファイル：[assets/images/monsters/families/slime_5_honey.webp](../../assets/images/monsters/families/slime_5_honey.webp)。
+画像共有：他の敵定義との共有なし。
+
+外見：琥珀色の体から六角形の蜜房がのぞいています。
+
+レベル帯：Lv5　種名：はちみつ種。[種別図鑑で開く](https://tomtomyoung.github.io/adv/labyrinth-guide.html#monsters/slime/slime_5_honey)。
+
+習性：なし。
+
+設計上の役割：毒を受けた魔物1体に蜜を塗り、毒を解いてHPを回復します。自分にも使えます。毒を受けた魔物がいない手番は通常攻撃します。
+
+基礎能力：HP 35 / MP 8 / STR 9 / VIT 5 / AGI 8 / INT 10。報酬：4G / 32EXP。
+宝箱：薬効葉 1個 / 12.5％。
+属性倍率：すべて既定値。
+
+行動と使用条件（AIの選択順）：
+
+1. 蜜の手当て (family_slime_5_honey)、MP0。毒を受けた魔物1体に蜜を塗り、毒を解いてHPを回復します。自分にも使えます。毒を受けた魔物がいない手番は通常攻撃します。 次の順に、かかっている状態を1つ解除（毒）。続いてHPを回復（基礎回復量29、最大HPまで）。
+2. 攻撃 (attack)、MP0。優先度0、条件なし、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安4）。
+
+遭遇と参照先：
+
+千変の迷宮の通常遭遇：地下7〜9階、地下20〜24階。
+
+<a id="monster-slime_15_syrup"></a>
+
+### みずあめ (slime_15_syrup)
+
+<img src="../../assets/images/monsters/families/slime_15_syrup.webp" width="160" alt="みずあめ">
+
+画像ID：monster_slime_15_syrup。実ファイル：[assets/images/monsters/families/slime_15_syrup.webp](../../assets/images/monsters/families/slime_15_syrup.webp)。
+画像共有：他の敵定義との共有なし。
+
+外見：青緑色の透明な飴が、細長くねじれながら伸びています。
+
+レベル帯：Lv15　種名：みずあめ種。[種別図鑑で開く](https://tomtomyoung.github.io/adv/labyrinth-guide.html#monsters/slime/slime_15_syrup)。
+
+習性：なし。
+
+設計上の役割：鈍重になっていない隊員のうち最も素早い1人に飴糸を飛ばし、3巡の間、素早さを半減させます。全員が鈍重なら通常攻撃します。
+
+基礎能力：HP 111 / MP 0 / STR 22 / VIT 12 / AGI 12 / INT 15。報酬：10G / 32EXP。
+宝箱：薬効葉 1個 / 12.5％。
+属性倍率：すべて既定値。
+
+行動と使用条件（AIの選択順）：
+
+1. 飴糸引き (family_slime_15_syrup)、MP0。鈍重になっていない隊員のうち最も素早い1人に飴糸を飛ばし、3巡の間、素早さを半減させます。全員が鈍重なら通常攻撃します。 投射攻撃。命中時100%で鈍重Lv1を付与（3ターン）。
+2. 攻撃 (attack)、MP0。優先度0、条件なし、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安17）。
+
+遭遇と参照先：
+
+千変の迷宮の通常遭遇：地下18〜21階、地下25〜29階。
+
+<a id="monster-slime_20_azuki"></a>
+
+### 甘納豆 (slime_20_azuki)
+
+<img src="../../assets/images/monsters/families/slime_20_azuki.webp" width="160" alt="甘納豆">
+
+画像ID：monster_slime_20_azuki。実ファイル：[assets/images/monsters/families/slime_20_azuki.webp](../../assets/images/monsters/families/slime_20_azuki.webp)。
+画像共有：他の敵定義との共有なし。
+
+外見：砂糖をまぶした小豆の粒が寄り集まり、いちばん大きな粒に目が光ります。
+
+レベル帯：Lv20　種名：甘納豆種。[種別図鑑で開く](https://tomtomyoung.github.io/adv/labyrinth-guide.html#monsters/slime/slime_20_azuki)。
+
+習性：なし。
+
+設計上の役割：最初の手番は別々の隊員に最大3発、次は2発、その次は1発の豆を飛ばします。各隊員への物理ダメージは1発分で、豆が尽きると通常攻撃します。
+
+基礎能力：HP 173 / MP 3 / STR 33 / VIT 17 / AGI 12 / INT 18。報酬：10G / 32EXP。
+宝箱：薬効葉 1個 / 12.5％。
+属性倍率：すべて既定値。
+
+行動と使用条件（AIの選択順）：
+
+1. 豆つぶて (family_slime_20_azuki)、MP0。最初の手番は別々の隊員に最大3発、次は2発、その次は1発の豆を飛ばします。各隊員への物理ダメージは1発分で、豆が尽きると通常攻撃します。 投射攻撃。物理ダメージ（目安28）。
+2. 攻撃 (attack)、MP0。優先度0、条件なし、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安28）。
+
+遭遇と参照先：
+
+千変の迷宮の通常遭遇：地下20〜24階、地下50〜55階。
 
 ## 依頼に追加した敵
 

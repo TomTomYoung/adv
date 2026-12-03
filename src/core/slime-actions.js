@@ -39,6 +39,7 @@ export function slimeLabels(u,frontline=false){
   if(kind(u)==='strata')result.push(hpRatio(u)>2/3?'砂の層':hpRatio(u)>1/3?'粘土の層':'水の層');
   if(t.phase==='lean')result.push(partyRowName(frontline,t.row)+'列狙い');
   if(t.air)result.push('膨張 '+t.air+'/3');
+  if(kind(u)==='azuki')result.push('次の豆つぶて '+(3-(t.shots??0))+'発');
   if(kind(u)==='stones')result.push('腹石 '+(3-(t.shots??0)));
   if(t.link)result.push(({thread:'糸つなぎ',parasol:'傘開き',porter:'壺を配達中',bandage:'包帯巻き'})[kind(u)]);
   if(t.stuck)result.push('武器に密着');
@@ -71,6 +72,45 @@ export function slimeTurn(engine,u,cast){
   const attack=(v=target)=>use(v,'attack');
   const step=(v,delta)=>moveTo(engine,v,Math.max(0,Math.min(2,depth(s,v)+delta)));
   switch(kind(u)){
+    case 'zoni': {
+      const ingredients=mates.filter(v=>['mochi','drop'].includes(kind(v)) && v.hp<v.stats.hp);
+      const patient=weakest(ingredients)??hurt;
+      return patient?use(patient):attack();
+    }
+    case 'aspic':
+      if(t.spent || hpRatio(u)>.5)return attack();
+      t.spent=true;
+      return use(u);
+    case 'marmalade':
+      return use([...foes].sort((a,b)=>engine.stats(b.id).vit-engine.stats(a.id).vit)[0]);
+    case 'lard': {
+      const clean=frontRow.filter(v=>!v.statuses.includes('oiled') && !v.statuses.includes('ablaze'));
+      return clean.length?use(clean):attack();
+    }
+    case 'tallow': {
+      const patient=weakest(mates.filter(v=>v.hp<v.stats.hp &&
+        !b.buffs.some(buff=>buff.id==='steadfast' && buff.target===unitKey(v))));
+      return patient?use(patient):attack();
+    }
+    case 'codliver':
+    case 'honey': {
+      const status=kind(u)==='codliver'?'blindness':'poison';
+      const patient=weakest([u,...mates].filter(v=>hasActiveStatus(engine.data,s,v,status)));
+      return patient?use(patient):attack();
+    }
+    case 'asphalt':
+      return use(foes.find(v=>hasActiveStatus(engine.data,s,v,'sluggish'))??target);
+    case 'syrup': {
+      const mobile=foes.filter(v=>!hasActiveStatus(engine.data,s,v,'sluggish'));
+      return mobile.length?use(mobile.sort((a,b)=>engine.stats(b.id).agi-engine.stats(a.id).agi)[0]):attack();
+    }
+    case 'azuki': {
+      const beans=3-(t.shots??0);
+      if(!beans)return attack();
+      const first=foes.indexOf(target);
+      t.shots=(t.shots??0)+1;
+      return use([...foes.slice(first),...foes.slice(0,first)].slice(0,beans));
+    }
     case 'drop':
       if (hurt && hpRatio(hurt) <= MONSTER_HABITS.healing_drop.threshold && hasMonsterHabit(engine.data, u, 'healing_drop'))
         return sacrificeDrop(engine, u, hurt);
@@ -206,6 +246,10 @@ export function slimeAfterDamage(engine,source,target,id,element,hit,damage,cast
   }
   if(!target.instance)return;
   const has=id=>hasMonsterHabit(data,target,id);
+  if(has('sticky_tar') && !t.spent && !source.instance && hit.contact){
+    t.spent=true;
+    if(applyStatus(data,s,source,'sluggish'))say(engine,target,engine.data.actors[source.id].name+'の足にタールが絡んだ。');
+  }
   if(has('sticky_hide')&&!source.instance&&hit.contact&&!t.stickyUsed&&target.hp>0){
     t.stickyUsed=true;t.stuck=source.id;say(engine,target,'武器にくっついた。');
   }

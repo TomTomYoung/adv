@@ -18483,6 +18483,106 @@ export const referenceData={
       "id": "medicinal_leaf"
     },
     {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "slime_5_zoni",
+        "item"
+      ],
+      "kind": "items",
+      "id": "medicinal_leaf"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "slime_10_aspic",
+        "item"
+      ],
+      "kind": "items",
+      "id": "slime_berry"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "slime_10_marmalade",
+        "item"
+      ],
+      "kind": "items",
+      "id": "medicinal_leaf"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "slime_10_lard",
+        "item"
+      ],
+      "kind": "items",
+      "id": "medicinal_leaf"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "slime_15_tallow",
+        "item"
+      ],
+      "kind": "items",
+      "id": "medicinal_leaf"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "slime_15_codliver",
+        "item"
+      ],
+      "kind": "items",
+      "id": "medicinal_leaf"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "slime_25_asphalt",
+        "item"
+      ],
+      "kind": "items",
+      "id": "medicinal_leaf"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "slime_5_honey",
+        "item"
+      ],
+      "kind": "items",
+      "id": "medicinal_leaf"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "slime_15_syrup",
+        "item"
+      ],
+      "kind": "items",
+      "id": "medicinal_leaf"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "slime_20_azuki",
+        "item"
+      ],
+      "kind": "items",
+      "id": "medicinal_leaf"
+    },
+    {
       "file": "cell-layers.json",
       "path": [
         "presets",
@@ -24862,6 +24962,346 @@ export const referenceData={
       "path": [
         "enemies",
         "slime_25_abyss",
+        "ai",
+        1,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "attack"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "slime_5_zoni",
+        "sprite"
+      ],
+      "kind": "images",
+      "id": "monster_slime_5_zoni"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "slime_5_zoni",
+        "ai",
+        0,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "family_slime_5_zoni"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "slime_5_zoni",
+        "ai",
+        1,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "attack"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "slime_10_aspic",
+        "sprite"
+      ],
+      "kind": "images",
+      "id": "monster_slime_10_aspic"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "slime_10_aspic",
+        "ai",
+        0,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "family_slime_10_aspic"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "slime_10_aspic",
+        "ai",
+        1,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "attack"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "slime_10_marmalade",
+        "sprite"
+      ],
+      "kind": "images",
+      "id": "monster_slime_10_marmalade"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "slime_10_marmalade",
+        "ai",
+        0,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "family_slime_10_marmalade"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "slime_10_marmalade",
+        "ai",
+        1,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "attack"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "slime_10_lard",
+        "sprite"
+      ],
+      "kind": "images",
+      "id": "monster_slime_10_lard"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "slime_10_lard",
+        "ai",
+        0,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "family_slime_10_lard"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "slime_10_lard",
+        "ai",
+        1,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "attack"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "slime_15_tallow",
+        "sprite"
+      ],
+      "kind": "images",
+      "id": "monster_slime_15_tallow"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "slime_15_tallow",
+        "ai",
+        0,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "family_slime_15_tallow"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "slime_15_tallow",
+        "ai",
+        1,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "attack"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "slime_15_codliver",
+        "sprite"
+      ],
+      "kind": "images",
+      "id": "monster_slime_15_codliver"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "slime_15_codliver",
+        "ai",
+        0,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "family_slime_15_codliver"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "slime_15_codliver",
+        "ai",
+        1,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "attack"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "slime_25_asphalt",
+        "sprite"
+      ],
+      "kind": "images",
+      "id": "monster_slime_25_asphalt"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "slime_25_asphalt",
+        "ai",
+        0,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "family_slime_25_asphalt"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "slime_25_asphalt",
+        "ai",
+        1,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "attack"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "slime_5_honey",
+        "sprite"
+      ],
+      "kind": "images",
+      "id": "monster_slime_5_honey"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "slime_5_honey",
+        "ai",
+        0,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "family_slime_5_honey"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "slime_5_honey",
+        "ai",
+        1,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "attack"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "slime_15_syrup",
+        "sprite"
+      ],
+      "kind": "images",
+      "id": "monster_slime_15_syrup"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "slime_15_syrup",
+        "ai",
+        0,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "family_slime_15_syrup"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "slime_15_syrup",
+        "ai",
+        1,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "attack"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "slime_20_azuki",
+        "sprite"
+      ],
+      "kind": "images",
+      "id": "monster_slime_20_azuki"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "slime_20_azuki",
+        "ai",
+        0,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "family_slime_20_azuki"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "slime_20_azuki",
         "ai",
         1,
         "skill"
@@ -34886,6 +35326,138 @@ export const referenceData={
       ],
       "kind": "items",
       "id": "potion"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "family_slime_5_zoni",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "heal"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "family_slime_10_aspic",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "heal"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "family_slime_10_marmalade",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "physical"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "family_slime_10_marmalade",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "mark"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "family_slime_10_lard",
+        "effects",
+        0,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "oiled"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "family_slime_15_tallow",
+        "effects",
+        0,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "steadfast"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "family_slime_15_codliver",
+        "effects",
+        1,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "sure_hit"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "family_slime_25_asphalt",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "heavy"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "family_slime_5_honey",
+        "effects",
+        1,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "heal"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "family_slime_15_syrup",
+        "effects",
+        0,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "sluggish"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "family_slime_20_azuki",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "physical"
     },
     {
       "file": "jobs.json",
@@ -52957,6 +53529,36 @@ export const referenceData={
       },
       "saw_catch": {
         "name": "掛け刃"
+      },
+      "family_slime_5_zoni": {
+        "name": "だしを注ぐ"
+      },
+      "family_slime_10_aspic": {
+        "name": "冷やし固め"
+      },
+      "family_slime_10_marmalade": {
+        "name": "皮のつぶて"
+      },
+      "family_slime_10_lard": {
+        "name": "脂はね"
+      },
+      "family_slime_15_tallow": {
+        "name": "脂の鎧"
+      },
+      "family_slime_15_codliver": {
+        "name": "目利きの一滴"
+      },
+      "family_slime_25_asphalt": {
+        "name": "舗装ローラー"
+      },
+      "family_slime_5_honey": {
+        "name": "蜜の手当て"
+      },
+      "family_slime_15_syrup": {
+        "name": "飴糸引き"
+      },
+      "family_slime_20_azuki": {
+        "name": "豆つぶて"
       }
     },
     "items": {
@@ -53960,11 +54562,11 @@ export const referenceData={
         "sprite": "monster_skeleton_25_crowned"
       },
       "slime_5_drop": {
-        "name": "しずくスライム",
+        "name": "おつゆ",
         "sprite": "monster_slime_5_drop"
       },
       "slime_5_mochi": {
-        "name": "もちスライム",
+        "name": "おもち",
         "sprite": "monster_slime_5_mochi"
       },
       "slime_5_sticky": {
@@ -53976,7 +54578,7 @@ export const referenceData={
         "sprite": "monster_slime_5_berry"
       },
       "slime_5_bubble": {
-        "name": "泡吹きスライム",
+        "name": "シャボン玉",
         "sprite": "monster_slime_5_bubble"
       },
       "slime_5_oil": {
@@ -53984,7 +54586,7 @@ export const referenceData={
         "sprite": "monster_slime_5_oil"
       },
       "slime_10_stones": {
-        "name": "石呑みスライム",
+        "name": "ガストロリス",
         "sprite": "monster_slime_10_stones"
       },
       "slime_10_bottle": {
@@ -53992,7 +54594,7 @@ export const referenceData={
         "sprite": "monster_slime_10_bottle"
       },
       "slime_10_iron": {
-        "name": "砂鉄スライム",
+        "name": "磁性流体",
         "sprite": "monster_slime_10_iron"
       },
       "slime_10_wick": {
@@ -54000,7 +54602,7 @@ export const referenceData={
         "sprite": "monster_slime_10_wick"
       },
       "slime_10_chime": {
-        "name": "鈴呑みスライム",
+        "name": "風鈴",
         "sprite": "monster_slime_10_chime"
       },
       "slime_15_parasol": {
@@ -54008,7 +54610,7 @@ export const referenceData={
         "sprite": "monster_slime_15_parasol"
       },
       "slime_15_rubber": {
-        "name": "ゴムまりスライム",
+        "name": "スーパーボール",
         "sprite": "monster_slime_15_rubber"
       },
       "slime_15_thread": {
@@ -54028,7 +54630,7 @@ export const referenceData={
         "sprite": "monster_slime_20_twins"
       },
       "slime_20_bandage": {
-        "name": "包帯スライム",
+        "name": "ナイチンゲール",
         "sprite": "monster_slime_20_bandage"
       },
       "slime_20_beads": {
@@ -54090,6 +54692,46 @@ export const referenceData={
       "bone_beetle": {
         "name": "骨虫",
         "sprite": "monster_bone_beetle"
+      },
+      "slime_5_zoni": {
+        "name": "雑煮",
+        "sprite": "monster_slime_5_zoni"
+      },
+      "slime_10_aspic": {
+        "name": "にこごり",
+        "sprite": "monster_slime_10_aspic"
+      },
+      "slime_10_marmalade": {
+        "name": "マーマレード",
+        "sprite": "monster_slime_10_marmalade"
+      },
+      "slime_10_lard": {
+        "name": "ラード",
+        "sprite": "monster_slime_10_lard"
+      },
+      "slime_15_tallow": {
+        "name": "牛脂",
+        "sprite": "monster_slime_15_tallow"
+      },
+      "slime_15_codliver": {
+        "name": "肝油",
+        "sprite": "monster_slime_15_codliver"
+      },
+      "slime_25_asphalt": {
+        "name": "アスファルト",
+        "sprite": "monster_slime_25_asphalt"
+      },
+      "slime_5_honey": {
+        "name": "はちみつ",
+        "sprite": "monster_slime_5_honey"
+      },
+      "slime_15_syrup": {
+        "name": "みずあめ",
+        "sprite": "monster_slime_15_syrup"
+      },
+      "slime_20_azuki": {
+        "name": "甘納豆",
+        "sprite": "monster_slime_20_azuki"
       }
     },
     "encounters": {
@@ -81224,6 +81866,76 @@ export const referenceData={
         "slime_25_abyss"
       ]
     },
+    "enemies/slime_5_zoni": {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "slime_5_zoni"
+      ]
+    },
+    "enemies/slime_10_aspic": {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "slime_10_aspic"
+      ]
+    },
+    "enemies/slime_10_marmalade": {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "slime_10_marmalade"
+      ]
+    },
+    "enemies/slime_10_lard": {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "slime_10_lard"
+      ]
+    },
+    "enemies/slime_15_tallow": {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "slime_15_tallow"
+      ]
+    },
+    "enemies/slime_15_codliver": {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "slime_15_codliver"
+      ]
+    },
+    "enemies/slime_25_asphalt": {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "slime_25_asphalt"
+      ]
+    },
+    "enemies/slime_5_honey": {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "slime_5_honey"
+      ]
+    },
+    "enemies/slime_15_syrup": {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "slime_15_syrup"
+      ]
+    },
+    "enemies/slime_20_azuki": {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "slime_20_azuki"
+      ]
+    },
     "encounters/garden_saw_pair": {
       "file": "dungeon-content.json",
       "path": [
@@ -83986,6 +84698,76 @@ export const referenceData={
       "path": [
         "skills",
         "trap_pendulum"
+      ]
+    },
+    "skills/family_slime_5_zoni": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "family_slime_5_zoni"
+      ]
+    },
+    "skills/family_slime_10_aspic": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "family_slime_10_aspic"
+      ]
+    },
+    "skills/family_slime_10_marmalade": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "family_slime_10_marmalade"
+      ]
+    },
+    "skills/family_slime_10_lard": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "family_slime_10_lard"
+      ]
+    },
+    "skills/family_slime_15_tallow": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "family_slime_15_tallow"
+      ]
+    },
+    "skills/family_slime_15_codliver": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "family_slime_15_codliver"
+      ]
+    },
+    "skills/family_slime_25_asphalt": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "family_slime_25_asphalt"
+      ]
+    },
+    "skills/family_slime_5_honey": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "family_slime_5_honey"
+      ]
+    },
+    "skills/family_slime_15_syrup": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "family_slime_15_syrup"
+      ]
+    },
+    "skills/family_slime_20_azuki": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "family_slime_20_azuki"
       ]
     },
     "fieldAbilities/survey": {
@@ -90986,7 +91768,17 @@ export const referenceData={
       "monster_mine_beetle": "assets/images/monsters/mine_beetle.webp",
       "monster_snow_bug": "assets/images/monsters/snow_bug.webp",
       "monster_ice_beetle": "assets/images/monsters/ice_beetle.webp",
-      "monster_bone_beetle": "assets/images/monsters/bone_beetle.webp"
+      "monster_bone_beetle": "assets/images/monsters/bone_beetle.webp",
+      "monster_slime_5_zoni": "assets/images/monsters/families/slime_5_zoni.webp",
+      "monster_slime_10_aspic": "assets/images/monsters/families/slime_10_aspic.webp",
+      "monster_slime_10_marmalade": "assets/images/monsters/families/slime_10_marmalade.webp",
+      "monster_slime_10_lard": "assets/images/monsters/families/slime_10_lard.webp",
+      "monster_slime_15_tallow": "assets/images/monsters/families/slime_15_tallow.webp",
+      "monster_slime_15_codliver": "assets/images/monsters/families/slime_15_codliver.webp",
+      "monster_slime_25_asphalt": "assets/images/monsters/families/slime_25_asphalt.webp",
+      "monster_slime_5_honey": "assets/images/monsters/families/slime_5_honey.webp",
+      "monster_slime_15_syrup": "assets/images/monsters/families/slime_15_syrup.webp",
+      "monster_slime_20_azuki": "assets/images/monsters/families/slime_20_azuki.webp"
     },
     "audio": {
       "exploration": "assets/audio/exploration-v2.ogg",

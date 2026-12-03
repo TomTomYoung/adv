@@ -4,6 +4,10 @@ import {bestiaryHabits} from './bestiary-habits.js';
 const sootHitChance = 0.25;
 export const MONSTER_HABITS = {
   ...bestiaryHabits,
+  sticky_tar: {
+    name: '足裏のタール',
+    description: '戦闘中に一度、直接攻撃でダメージを与えた最初の隊員を鈍重にする。3巡の間、素早さが半分になる。'
+  },
   healing_drop: {
     name: '命のしずく',
     onTurn: true,
@@ -16,7 +20,7 @@ export const MONSTER_HABITS = {
     onTurn: true,
     minLevel: 8,
     chance: 0.25,
-    description: 'Lv8から、命のしずくと準備済みのしずく鞭を優先し、空きがあるときは手番に25％で分裂する。同じLvのしずくスライムがHP・MP全快で1体増え、次の巡から行動する。'
+    description: 'Lv8から、命のしずくと準備済みのしずく鞭を優先し、空きがあるときは手番に25％で分裂する。同じLvのおつゆがHP・MP全快で1体増え、次の巡から行動する。'
   },
   soot_smoke: {
     name: '煤煙',

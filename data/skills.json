@@ -15912,5 +15912,513 @@
       "trajectory": "direct",
       "friendlyFire": false
     }
+  },
+  "family_slime_5_zoni": {
+    "name": "だしを注ぐ",
+    "mp": 0,
+    "target": "ally",
+    "description": "傷ついた魔物1体のHPを回復し、鈍重を解きます。おもちとおつゆを優先し、その中で残りHPの割合が最も低い相手を選びます。",
+    "effects": [
+      {
+        "type": "heal",
+        "formula": "heal"
+      },
+      {
+        "type": "cleanse",
+        "statuses": ["sluggish"]
+      }
+    ],
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 2
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 2
+      },
+      "area": {
+        "shape": "single"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    },
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 4
+      },
+      "area": {
+        "shape": "single"
+      },
+      "trajectory": "indirect",
+      "friendlyFire": false
+    }
+  },
+  "family_slime_10_aspic": {
+    "name": "冷やし固め",
+    "mp": 0,
+    "target": "self",
+    "description": "HPが半分以下になった手番に一度だけ体を固め、HPを回復して防御します。炎で受けるダメージは1.5倍です。",
+    "effects": [
+      {
+        "type": "heal",
+        "formula": "heal"
+      },
+      {
+        "type": "guard"
+      }
+    ],
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 0
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 0
+      },
+      "area": {
+        "shape": "single"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    },
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 0
+      },
+      "area": {
+        "shape": "single"
+      },
+      "trajectory": "indirect",
+      "friendlyFire": false
+    }
+  },
+  "family_slime_10_marmalade": {
+    "name": "皮のつぶて",
+    "mp": 0,
+    "target": "enemy",
+    "description": "防御力が最も高い隊員に皮を飛ばし、物理ダメージを与えます。命中すると2巡の間、防御力が25％下がります。",
+    "effects": [
+      {
+        "type": "damage",
+        "element": "physical",
+        "formula": "physical"
+      },
+      {
+        "type": "buff",
+        "buff": "mark"
+      }
+    ],
+    "projectile": true,
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 5
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 2
+      },
+      "area": {
+        "shape": "single"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    },
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 5
+      },
+      "area": {
+        "shape": "single"
+      },
+      "trajectory": "lob",
+      "friendlyFire": false
+    }
+  },
+  "family_slime_10_lard": {
+    "name": "脂はね",
+    "mp": 0,
+    "target": "all_enemies",
+    "description": "まだ油状態でも火だるまでもない隊員が最前列にいると、その列の該当者全員に油を浴びせます。次に受ける炎ダメージが2倍になります。",
+    "effects": [
+      {
+        "type": "status",
+        "status": "oiled",
+        "chance": 1
+      }
+    ],
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 5
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 2
+      },
+      "area": {
+        "shape": "row"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    },
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 5
+      },
+      "area": {
+        "shape": "row"
+      },
+      "trajectory": "piercing",
+      "friendlyFire": false
+    }
+  },
+  "family_slime_15_tallow": {
+    "name": "脂の鎧",
+    "mp": 0,
+    "target": "ally",
+    "description": "傷ついた他の魔物のうち、残りHPの割合が最も低い1体を脂で覆い、2巡の間、防御力を30％上げます。すでに覆った相手は対象から外れます。",
+    "effects": [
+      {
+        "type": "buff",
+        "buff": "steadfast"
+      }
+    ],
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 2
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 2
+      },
+      "area": {
+        "shape": "single"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    },
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 4
+      },
+      "area": {
+        "shape": "single"
+      },
+      "trajectory": "indirect",
+      "friendlyFire": false
+    }
+  },
+  "family_slime_15_codliver": {
+    "name": "目利きの一滴",
+    "mp": 0,
+    "target": "ally",
+    "description": "くらやみの魔物1体を自分も含めて選び、くらやみを解き、この巡は必中にします。くらやみの仲間がいない手番は通常攻撃します。",
+    "effects": [
+      {
+        "type": "cleanse",
+        "statuses": ["blindness"]
+      },
+      {
+        "type": "status",
+        "status": "sure_hit",
+        "chance": 1
+      }
+    ],
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 2
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 2
+      },
+      "area": {
+        "shape": "single"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    },
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 4
+      },
+      "area": {
+        "shape": "single"
+      },
+      "trajectory": "indirect",
+      "friendlyFire": false
+    }
+  },
+  "family_slime_25_asphalt": {
+    "name": "舗装ローラー",
+    "mp": 0,
+    "target": "enemy",
+    "description": "最初に直接攻撃を当てた隊員の足にタールが絡み、3巡の間、素早さが半減します。自分の手番には鈍重の隊員を優先して押し潰します。",
+    "effects": [
+      {
+        "type": "damage",
+        "element": "physical",
+        "formula": "heavy"
+      }
+    ],
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 5
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 2
+      },
+      "area": {
+        "shape": "single"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    },
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 1
+      },
+      "area": {
+        "shape": "single"
+      },
+      "trajectory": "direct",
+      "friendlyFire": false
+    }
+  },
+  "family_slime_5_honey": {
+    "name": "蜜の手当て",
+    "mp": 0,
+    "target": "ally",
+    "description": "毒を受けた魔物1体に蜜を塗り、毒を解いてHPを回復します。自分にも使えます。毒を受けた魔物がいない手番は通常攻撃します。",
+    "effects": [
+      {
+        "type": "cleanse",
+        "statuses": ["poison"]
+      },
+      {
+        "type": "heal",
+        "formula": "heal"
+      }
+    ],
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 2
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 2
+      },
+      "area": {
+        "shape": "single"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    },
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 4
+      },
+      "area": {
+        "shape": "single"
+      },
+      "trajectory": "indirect",
+      "friendlyFire": false
+    }
+  },
+  "family_slime_15_syrup": {
+    "name": "飴糸引き",
+    "mp": 0,
+    "target": "enemy",
+    "description": "鈍重になっていない隊員のうち最も素早い1人に飴糸を飛ばし、3巡の間、素早さを半減させます。全員が鈍重なら通常攻撃します。",
+    "effects": [
+      {
+        "type": "status",
+        "status": "sluggish",
+        "chance": 1
+      }
+    ],
+    "projectile": true,
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 5
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 2
+      },
+      "area": {
+        "shape": "single"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    },
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 5
+      },
+      "area": {
+        "shape": "single"
+      },
+      "trajectory": "lob",
+      "friendlyFire": false
+    }
+  },
+  "family_slime_20_azuki": {
+    "name": "豆つぶて",
+    "mp": 0,
+    "target": "enemy",
+    "description": "最初の手番は別々の隊員に最大3発、次は2発、その次は1発の豆を飛ばします。各隊員への物理ダメージは1発分で、豆が尽きると通常攻撃します。",
+    "effects": [
+      {
+        "type": "damage",
+        "element": "physical",
+        "formula": "physical"
+      }
+    ],
+    "projectile": true,
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 5
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 2
+      },
+      "area": {
+        "shape": "single"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    },
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 5
+      },
+      "area": {
+        "shape": "single"
+      },
+      "trajectory": "lob",
+      "friendlyFire": false
+    }
   }
 }
