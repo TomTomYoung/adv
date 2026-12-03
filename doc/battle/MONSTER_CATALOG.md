@@ -4464,9 +4464,9 @@ garden_root_guardian：大剪定虫×1・殻甲アルマジロ×1。逃走可。
 
 <a id="monster-slime_25_strata"></a>
 
-### 地層スライム (slime_25_strata)
+### ミルフィーユ (slime_25_strata)
 
-<img src="../../assets/images/monsters/families/slime_25_strata.webp" width="160" alt="地層スライム">
+<img src="../../assets/images/monsters/families/slime_25_strata.webp" width="160" alt="ミルフィーユ">
 
 画像ID：monster_slime_25_strata。実ファイル：[assets/images/monsters/families/slime_25_strata.webp](../../assets/images/monsters/families/slime_25_strata.webp)。
 画像共有：他の敵定義との共有なし。

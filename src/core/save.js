@@ -256,7 +256,8 @@ const previousSlimeNames = {
   "slime_10_stones": "石呑みスライム",
   "slime_5_bubble": "泡吹きスライム",
   "slime_15_rubber": "ゴムまりスライム",
-  "slime_20_bandage": "包帯スライム"
+  "slime_20_bandage": "包帯スライム",
+  "slime_25_strata": "地層スライム"
 };
 function migrateMonsterActions(save,data){
   const units=save?.state?.battle?.enemies;
