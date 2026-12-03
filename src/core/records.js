@@ -16,7 +16,7 @@ export function recordDefeated(engine,victory=false,attacker=null,deferLinkedDam
   syncFrontlineDefeats(engine);b.recordedKills??=[];
   if(b.traps)settleTrapDeaths(engine,deferLinkedDamage);
   for(const enemy of b.enemies)if((victory||!enemy.reviveRound)&&(enemy.hp===0||frontlineState(engine.state,enemy)==='removed')&&!b.recordedKills.includes(enemy.instance)){
-    b.recordedKills.push(enemy.instance);if(enemy.mirrorOf)continue;
+    b.recordedKills.push(enemy.instance);if(enemy.mirrorOf||enemy.instinct?.ran)continue;
     r.kills[enemy.id]=(r.kills[enemy.id]??0)+1;
     sootOnDeath(engine,enemy,attacker);
   }

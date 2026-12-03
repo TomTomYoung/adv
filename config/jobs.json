@@ -715,6 +715,7 @@
       },
       "limitation": "直接火力より行軍の安全を重視します。",
       "grants": [
+        {"skill":"throw_smoke","level":3,"api":"battle.skill","target":"self","maxTargets":1,"lifetime":"equipped"},
         {
           "skill": "venom",
           "level": 1,
@@ -842,6 +843,7 @@
       },
       "limitation": "物理防御とHPの成長が低めです。",
       "grants": [
+        {"skill":"gust_spell","level":1,"api":"battle.skill","target":"enemy","maxTargets":1,"lifetime":"equipped"},
         {
           "skill": "fire",
           "level": 1,
@@ -3130,6 +3132,11 @@
     }
   },
   "skills": {
+    "saw_catch": {"name":"掛け刃","mp":0,"target":"enemy","description":"隊員1人に通常攻撃と同じ威力で斬りかかり、出血を1段付けて鎌を掛けます。","effects":[{"type":"damage","element":"physical","formula":"physical"},{"type":"status","status":"bleeding"}]},
+    "gust_spell": {"name":"風払い","mp":3,"target":"enemy","description":"MP3。敵1体の煙幕を命中判定前に吹き払い、風属性ダメージを与えます。","effects":[{"type":"damage","element":"wind","formula":"fire"}]},
+    "throw_smoke": {"name":"煙幕","mp":4,"target":"self","description":"MP4。自分を2巡隠します。攻撃を回避し、風系の魔法で解除されます。","effects":[{"type":"status","status":"smokescreen"}]},
+    "oil_blast": {"name":"油自爆","mp":0,"target":"all_enemies","description":"3巡のカウントが尽きると爆発し、全隊員に基本15のダメージを与え、その後に油を付けます。","effects":[{"type":"damage","element":"physical","amount":15},{"type":"status","status":"oiled"}]},
+    "soot_combustion": {"name":"不完全燃焼","mp":0,"target":"all_enemies","description":"油をまとった煤ネズミが炎を受けると全隊員に基本8のダメージと毒・くらやみ。防御中は煙のダメージ半減、毒を防ぎます。ネズミ自身に煙幕が付きます。","effects":[{"type":"damage","element":"dark","amount":8},{"type":"status","status":"poison"},{"type":"status","status":"blindness"}],"selfEffects":[{"type":"status","status":"smokescreen"}]},
     "trap_dummy": {
       "name": "ダミー罠",
       "mp": 3,
@@ -8784,6 +8791,11 @@
     }
   ],
   "skillCues": {
+    "saw_catch": "skill_cleave",
+    "gust_spell": "skill_fire",
+    "throw_smoke": "guard",
+    "oil_blast": "skill_fire",
+    "soot_combustion": "skill_fire",
     "trap_dummy": "skill_root",
     "trigger_trap": "skill_root",
     "battle_cry": "skill_chant",
@@ -9064,6 +9076,11 @@
     "trap_pendulum": "skill_root"
   },
   "gridProfiles": {
+    "saw_catch": {"aim":"unit","range":{"min":1,"max":1},"area":{"shape":"single"},"trajectory":"direct","friendlyFire":false},
+    "gust_spell": {"aim":"unit","range":{"min":1,"max":5},"area":{"shape":"single"},"trajectory":"direct","friendlyFire":false},
+    "throw_smoke": {"aim":"unit","range":{"min":0,"max":0},"area":{"shape":"single"},"trajectory":"indirect","friendlyFire":false},
+    "oil_blast": {"aim":"unit","range":{"min":1,"max":5},"area":{"shape":"side_all"},"trajectory":"indirect","friendlyFire":false},
+    "soot_combustion": {"aim":"unit","range":{"min":1,"max":5},"area":{"shape":"side_all"},"trajectory":"indirect","friendlyFire":false},
     "trap_dummy": {
       "aim": "unit",
       "range": {
@@ -12842,6 +12859,11 @@
     }
   },
   "frontlineProfiles": {
+    "saw_catch": {"aim":"unit","range":{"min":1,"max":5},"allyRange":{"min":0,"max":2},"area":{"shape":"single"},"friendlyFire":false,"resolution":"simultaneous","order":"front_to_back","reevaluate":"alive","damageSeries":{"mode":"constant","basis":"power","start":1,"step":0}},
+    "gust_spell": {"aim":"unit","range":{"min":1,"max":5},"allyRange":{"min":0,"max":2},"area":{"shape":"single"},"friendlyFire":false,"resolution":"simultaneous","order":"front_to_back","reevaluate":"alive","damageSeries":{"mode":"constant","basis":"power","start":1,"step":0}},
+    "throw_smoke": {"aim":"unit","range":{"min":0,"max":0},"allyRange":{"min":0,"max":0},"area":{"shape":"single"},"friendlyFire":false,"resolution":"simultaneous","order":"front_to_back","reevaluate":"alive","damageSeries":{"mode":"constant","basis":"power","start":1,"step":0}},
+    "oil_blast": {"aim":"unit","range":{"min":1,"max":5},"allyRange":{"min":0,"max":2},"area":{"shape":"side_all"},"friendlyFire":false,"resolution":"simultaneous","order":"front_to_back","reevaluate":"alive","damageSeries":{"mode":"constant","basis":"power","start":1,"step":0}},
+    "soot_combustion": {"aim":"unit","range":{"min":1,"max":5},"allyRange":{"min":0,"max":2},"area":{"shape":"side_all"},"friendlyFire":false,"resolution":"simultaneous","order":"front_to_back","reevaluate":"alive","damageSeries":{"mode":"constant","basis":"power","start":1,"step":0}},
     "trap_dummy": {
       "aim": "unit",
       "range": {

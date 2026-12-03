@@ -195,7 +195,7 @@ export function validateContent(data){
       reference(data.scripts,object.script,id);for(const key of ['condition','visibleWhen','markerWhen'])if(object[key]!==undefined)expression(object[key],id);
     }
     reference(data.encounters,map.encounter,id);reference(data.assets.images,map.background,id);reference(data.assets.audio,map.music,id);
-    if(map.encounterPool!==undefined){if(!Array.isArray(map.encounterPool)||!map.encounterPool.length)fail(id,'遭遇候補が必要です');else for(const e of map.encounterPool){reference(data.encounters,e.encounter,id);if(!Number.isFinite(e.weight)||e.weight<=0)fail(id,'遭遇重みは正数です');}}
+    for(const pool of [map.encounterPool,map.frontlineEncounterPool])if(pool!==undefined){if(!Array.isArray(pool)||!pool.length)fail(id,'遭遇候補が必要です');else for(const e of pool){reference(data.encounters,e.encounter,id);if(!Number.isFinite(e.weight)||e.weight<=0)fail(id,'遭遇重みは正数です');}}
     const start=map.entrance;if(map.voxels?voxelAt(map,null,{x:start.x,y:start.y,z:start.z??0})!=='.':map.tiles[start.y]?.[start.x]!=='.')fail(id,'入口不正');
     // Ignore locked objects when checking geometric connectivity; their scripts unlock them.
     const seen=new Set([`${start.x},${start.y}`]),queue=[[start.x,start.y]];

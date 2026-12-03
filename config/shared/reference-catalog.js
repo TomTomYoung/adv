@@ -24873,6 +24873,28 @@ export const referenceData={
       "file": "dungeon-content.json",
       "path": [
         "encounters",
+        "garden_saw_pair",
+        "enemies",
+        0
+      ],
+      "kind": "enemies",
+      "id": "saw_mantis"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "encounters",
+        "garden_saw_pair",
+        "enemies",
+        1
+      ],
+      "kind": "enemies",
+      "id": "saw_mantis"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "encounters",
         "mine_molt_burrow",
         "enemies",
         0
@@ -26879,6 +26901,54 @@ export const referenceData={
       "path": [
         "maps",
         "region_3_f4",
+        "frontlineEncounterPool",
+        0,
+        "encounter"
+      ],
+      "kind": "encounters",
+      "id": "wild_candle_bee"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "maps",
+        "region_3_f4",
+        "frontlineEncounterPool",
+        1,
+        "encounter"
+      ],
+      "kind": "encounters",
+      "id": "wild_saw_mantis"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "maps",
+        "region_3_f4",
+        "frontlineEncounterPool",
+        2,
+        "encounter"
+      ],
+      "kind": "encounters",
+      "id": "wild_pair_3"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "maps",
+        "region_3_f4",
+        "frontlineEncounterPool",
+        3,
+        "encounter"
+      ],
+      "kind": "encounters",
+      "id": "garden_saw_pair"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "maps",
+        "region_3_f4",
         "dungeon"
       ],
       "kind": "dungeons",
@@ -26973,6 +27043,54 @@ export const referenceData={
       ],
       "kind": "scripts",
       "id": "garden.seed_reserve.4"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "maps",
+        "region_3_f5",
+        "frontlineEncounterPool",
+        0,
+        "encounter"
+      ],
+      "kind": "encounters",
+      "id": "wild_candle_bee"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "maps",
+        "region_3_f5",
+        "frontlineEncounterPool",
+        1,
+        "encounter"
+      ],
+      "kind": "encounters",
+      "id": "wild_saw_mantis"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "maps",
+        "region_3_f5",
+        "frontlineEncounterPool",
+        2,
+        "encounter"
+      ],
+      "kind": "encounters",
+      "id": "wild_pair_3"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "maps",
+        "region_3_f5",
+        "frontlineEncounterPool",
+        3,
+        "encounter"
+      ],
+      "kind": "encounters",
+      "id": "garden_saw_pair"
     },
     {
       "file": "dungeon-content.json",
@@ -30273,7 +30391,7 @@ export const referenceData={
         "skill"
       ],
       "kind": "skills",
-      "id": "venom"
+      "id": "throw_smoke"
     },
     {
       "file": "jobs.json",
@@ -30285,7 +30403,7 @@ export const referenceData={
         "skill"
       ],
       "kind": "skills",
-      "id": "trip"
+      "id": "venom"
     },
     {
       "file": "jobs.json",
@@ -30296,8 +30414,8 @@ export const referenceData={
         2,
         "skill"
       ],
-      "kind": "fieldAbilities",
-      "id": "survey"
+      "kind": "skills",
+      "id": "trip"
     },
     {
       "file": "jobs.json",
@@ -30309,7 +30427,7 @@ export const referenceData={
         "skill"
       ],
       "kind": "fieldAbilities",
-      "id": "climb_route"
+      "id": "survey"
     },
     {
       "file": "jobs.json",
@@ -30321,7 +30439,7 @@ export const referenceData={
         "skill"
       ],
       "kind": "fieldAbilities",
-      "id": "trap_disarm"
+      "id": "climb_route"
     },
     {
       "file": "jobs.json",
@@ -30333,7 +30451,7 @@ export const referenceData={
         "skill"
       ],
       "kind": "fieldAbilities",
-      "id": "trap_detect"
+      "id": "trap_disarm"
     },
     {
       "file": "jobs.json",
@@ -30345,7 +30463,7 @@ export const referenceData={
         "skill"
       ],
       "kind": "fieldAbilities",
-      "id": "ambush"
+      "id": "trap_detect"
     },
     {
       "file": "jobs.json",
@@ -30357,7 +30475,7 @@ export const referenceData={
         "skill"
       ],
       "kind": "fieldAbilities",
-      "id": "seek_enemy"
+      "id": "ambush"
     },
     {
       "file": "jobs.json",
@@ -30369,7 +30487,7 @@ export const referenceData={
         "skill"
       ],
       "kind": "fieldAbilities",
-      "id": "patrol"
+      "id": "seek_enemy"
     },
     {
       "file": "jobs.json",
@@ -30381,7 +30499,7 @@ export const referenceData={
         "skill"
       ],
       "kind": "fieldAbilities",
-      "id": "camouflage"
+      "id": "patrol"
     },
     {
       "file": "jobs.json",
@@ -30393,7 +30511,7 @@ export const referenceData={
         "skill"
       ],
       "kind": "fieldAbilities",
-      "id": "recon"
+      "id": "camouflage"
     },
     {
       "file": "jobs.json",
@@ -30402,6 +30520,18 @@ export const referenceData={
         "scout",
         "grants",
         11,
+        "skill"
+      ],
+      "kind": "fieldAbilities",
+      "id": "recon"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "scout",
+        "grants",
+        12,
         "skill"
       ],
       "kind": "skills",
@@ -30417,7 +30547,7 @@ export const referenceData={
         "skill"
       ],
       "kind": "skills",
-      "id": "fire"
+      "id": "gust_spell"
     },
     {
       "file": "jobs.json",
@@ -30429,7 +30559,7 @@ export const referenceData={
         "skill"
       ],
       "kind": "skills",
-      "id": "ice"
+      "id": "fire"
     },
     {
       "file": "jobs.json",
@@ -30441,7 +30571,7 @@ export const referenceData={
         "skill"
       ],
       "kind": "skills",
-      "id": "lightning"
+      "id": "ice"
     },
     {
       "file": "jobs.json",
@@ -30450,6 +30580,18 @@ export const referenceData={
         "mage",
         "grants",
         3,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "lightning"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "mage",
+        "grants",
+        4,
         "skill"
       ],
       "kind": "fieldAbilities",
@@ -31620,6 +31762,102 @@ export const referenceData={
       ],
       "kind": "eventCues",
       "id": "light"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "saw_catch",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "physical"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "saw_catch",
+        "effects",
+        1,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "bleeding"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "gust_spell",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "fire"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "throw_smoke",
+        "effects",
+        0,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "smokescreen"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "oil_blast",
+        "effects",
+        1,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "oiled"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "soot_combustion",
+        "effects",
+        1,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "poison"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "soot_combustion",
+        "effects",
+        2,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "blindness"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "soot_combustion",
+        "selfEffects",
+        0,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "smokescreen"
     },
     {
       "file": "jobs.json",
@@ -52704,6 +52942,21 @@ export const referenceData={
       },
       "trigger_trap": {
         "name": "罠誘発"
+      },
+      "gust_spell": {
+        "name": "風払い"
+      },
+      "throw_smoke": {
+        "name": "煙幕"
+      },
+      "oil_blast": {
+        "name": "油自爆"
+      },
+      "soot_combustion": {
+        "name": "不完全燃焼"
+      },
+      "saw_catch": {
+        "name": "掛け刃"
       }
     },
     "items": {
@@ -52904,6 +53157,9 @@ export const referenceData={
       },
       "slime_berry": {
         "name": "赤い木の実"
+      },
+      "doused_torch_stub": {
+        "name": "火の消えた松明"
       }
     },
     "enemies": {
@@ -54214,6 +54470,9 @@ export const referenceData={
       },
       "ossuary_bone_carrier": {
         "name": "納骨堂の骨運び"
+      },
+      "garden_saw_pair": {
+        "name": "garden_saw_pair"
       }
     },
     "encounterGroups": {
@@ -54335,6 +54594,12 @@ export const referenceData={
       },
       "drug_insight": {
         "name": "思考明晰"
+      },
+      "smokescreen": {
+        "name": "煙幕"
+      },
+      "bleeding": {
+        "name": "出血"
       }
     },
     "shops": {
@@ -80959,6 +81224,13 @@ export const referenceData={
         "slime_25_abyss"
       ]
     },
+    "encounters/garden_saw_pair": {
+      "file": "dungeon-content.json",
+      "path": [
+        "encounters",
+        "garden_saw_pair"
+      ]
+    },
     "encounters/mine_molt_burrow": {
       "file": "dungeon-content.json",
       "path": [
@@ -81733,6 +82005,41 @@ export const referenceData={
       "path": [
         "jobs",
         "pilgrim"
+      ]
+    },
+    "skills/saw_catch": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "saw_catch"
+      ]
+    },
+    "skills/gust_spell": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "gust_spell"
+      ]
+    },
+    "skills/throw_smoke": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "throw_smoke"
+      ]
+    },
+    "skills/oil_blast": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "oil_blast"
+      ]
+    },
+    "skills/soot_combustion": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "soot_combustion"
       ]
     },
     "skills/trap_dummy": {
@@ -84092,6 +84399,13 @@ export const referenceData={
       "path": [
         "buffs",
         "mine_vein_ward"
+      ]
+    },
+    "items/doused_torch_stub": {
+      "file": "kagaribi-content.json",
+      "path": [
+        "items",
+        "doused_torch_stub"
       ]
     },
     "items/kagaribi_torch": {

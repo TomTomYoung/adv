@@ -8,7 +8,7 @@ import {preemptiveValid} from './battle-turns.js';
 function* levelVariants(spec){yield spec;if(!isRecord(spec))return;let current={...spec};for(let n=2;n<=Math.min(20,maxSkillLevel(spec));n++){current={...current,...spec.levels?.[n]};yield current;}}
 import {isRecord} from './expression.js';
 import {STAT_KEYS,FIELD_APIS,SKILL_EFFECTS,grantsFor} from './jobs.js';
-export const ELEMENTS=['physical','fire','ice','lightning','water','light','earth','dark'];
+export const ELEMENTS=['physical','fire','ice','lightning','water','light','earth','wind','dark'];
 const integer=(n,min,max)=>Number.isInteger(n)&&n>=min&&n<=max;
 const own=(object,key)=>typeof key==='string'&&Object.hasOwn(object??{},key);
 const list=(value)=>Array.isArray(value)&&new Set(value).size===value.length;

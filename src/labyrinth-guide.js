@@ -247,7 +247,7 @@ function drawMonster(id) {
   const loot = enemy.drop?.chance ? data.items[enemy.drop.item].name + '（' + percent.format(enemy.drop.chance) + '）' : 'なし';
   rewards.append(el('p', enemy.rewards.gold + 'G ／ ' + enemy.rewards.xp + 'EXP　宝箱　' + loot));
   const affinity = block('属性倍率');
-  const elements = {physical:'物理', fire:'炎', ice:'氷', lightning:'雷', water:'水', light:'光', earth:'地', dark:'闇'};
+  const elements = {physical:'物理', fire:'炎', ice:'氷', lightning:'雷', water:'水', light:'光', earth:'地',wind:'風', dark:'闇'};
   const modified = Object.entries(enemy.resist ?? {}).filter(([,rate]) => rate !== 1);
   affinity.append(el('p', modified.length
     ? modified.map(([key, rate]) => (elements[key] ?? key) + ' ×' + rate).join(' ／ ') + '　その他 ×1'

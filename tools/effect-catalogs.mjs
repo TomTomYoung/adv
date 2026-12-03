@@ -1,7 +1,7 @@
 import {BATTLE_STATUS_DEFINITIONS,guardDamageRate} from '../src/core/battle-turns.js';
 
 const statLabels={str:'力',vit:'防御',agi:'速さ',int:'知力'};
-const elementLabels={physical:'物理',fire:'炎',ice:'氷',lightning:'雷',water:'水',light:'光',earth:'地',dark:'闇'};
+const elementLabels={physical:'物理',fire:'炎',ice:'氷',lightning:'雷',water:'水',light:'光',earth:'地',wind:'風',dark:'闇'};
 const categoryLabels={parameter:'パラメータ異常',magic:'魔術系',physical:'身体異常'};
 const trapSources={weakened:['針','矢'],enfeebled:['ガス'],arcane_malaise:['魔法陣']};
 
@@ -56,6 +56,8 @@ const statusLevelText=(id,def,level)=>{
   if(effect.medicineTrigger)parts.push((effect.medicineTrigger.on==='expiry'?'持続終了時':'次の魔法使用時')+'に一度だけMP−'+effect.medicineTrigger.mpLoss);
   if(effect.actionDisabled)parts.push('戦闘中は行動不能（行動枠のみ消費）');
   if(effect.damageWakeChance!==undefined)parts.push(`攻撃によるHPダメージで${percent(effect.damageWakeChance)}の確率で解除`);
+  if(effect.evadesAttacks)parts.push('使用者が攻撃を回避し、'+elementLabels[effect.dispelMagicElement]+'系魔法で命中判定前に解除');
+  if(effect.refreshOnReapply)parts.push('再付与で持続をリセット（最大段階でも更新）');
   if(effect.sureHit)parts.push('命中判定のある攻撃・効果が必中（くらやみより優先）');
   if(effect.forcedAttack)parts.push('操作不能となり、生存する敵へ通常攻撃');
   if(effect.misfireChance!==undefined)parts.push(`魔法・スキル使用時${percent(effect.misfireChance)}で対象を変更（通常攻撃・防御・アイテムは対象外、追加消費・反動なし）`);
