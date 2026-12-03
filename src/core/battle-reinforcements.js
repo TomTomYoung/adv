@@ -99,6 +99,7 @@ function freePositions(s, preferred) {
 function appendReinforcement(engine, species, position, record) {
   const b = engine.state.battle;
   const unit = scaledEnemy(engine.data.enemies[species], b.enemies.length, b.enemyScale ?? 1);
+  if (record.kind==='image') delete unit.monsterKit;
   b.enemies.push(unit);
   if(record.kind!=='image'&&unit.habits?.some(id=>Object.hasOwn(bestiaryHabits,id))){b.bestiary=true;beginRegionalMonster(engine,unit);}
   if (b.mode === 'grid') b.grid.positions[unitKey(unit)] = {...position};

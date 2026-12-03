@@ -1,3 +1,4 @@
+import {recoverMonsterLoot} from './monster-equipment.js';
 import {SHIFTING_DUNGEON,shiftingDungeonData,savedShiftingSeed} from './shifting-dungeon.js';
 import {freshWorldTravel,rememberDeparture,returnLocation,crossWorldRoute,publicSupply,rideShuttle,questReceptionReason,departureSettlementReason} from './world-travel.js';
 import {craftWeapon} from './expedition-workshop.js';
@@ -192,6 +193,7 @@ export class GameEngine {
   }
   arriveSettlement(location){this.#arriveTown(false,false,location);}
   #arriveTown(emergency=false,quiet=false,location=returnLocation(this.data,this.state)){
+    recoverMonsterLoot(this);
     clearScoutingTrip(this);clearExpeditionTrip(this.state);
     collapseAfterLeaving(this,this.state.location,null);
     rememberOil(this.data,this.state);leaveDungeon(this);

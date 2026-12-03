@@ -16166,6 +16166,16 @@ export const referenceData={
       "file": "battle-rewards.json",
       "path": [
         "drops",
+        "scabbard_hermit",
+        "item"
+      ],
+      "kind": "items",
+      "id": "rope"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
         "iron_beetle",
         "item"
       ],
@@ -54921,6 +54931,10 @@ export const referenceData={
       "slime_15_glacage": {
         "name": "グラサージュ",
         "sprite": "monster_slime_15_glacage"
+      },
+      "scabbard_hermit": {
+        "name": "鞘ヤドカリ",
+        "sprite": "monster_scabbard_hermit"
       }
     },
     "encounters": {
@@ -92012,7 +92026,8 @@ export const referenceData={
       "monster_slime_20_azuki": "assets/images/monsters/families/slime_20_azuki.webp",
       "monster_slime_10_tapioca": "assets/images/monsters/families/slime_10_tapioca.webp",
       "monster_slime_25_oilking": "assets/images/monsters/families/slime_25_oilking.webp",
-      "monster_slime_15_glacage": "assets/images/monsters/families/slime_15_glacage.webp"
+      "monster_slime_15_glacage": "assets/images/monsters/families/slime_15_glacage.webp",
+      "monster_scabbard_hermit": "assets/images/monsters/scabbard_hermit.webp"
     },
     "audio": {
       "exploration": "assets/audio/exploration-v2.ogg",

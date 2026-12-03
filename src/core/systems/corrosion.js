@@ -16,7 +16,8 @@ function clamp(ctx){for(const a of Object.values(ctx.state.actors)){const stats=
 function wash(ctx){let changed=false;for(const [,copy] of copies(ctx))if(copy.salt){copy.salt=0;changed=true;}return changed;}
 function battleRound(ctx){
  if(!ctx.state.battle?.enemies.some(e=>e.id===ctx.spec.eater.enemy&&battleAlive(ctx.state,e)))return;
- const target=copies(ctx).filter(([,c])=>c.salt>=ctx.spec.eater.threshold).sort((a,b)=>b[1].salt-a[1].salt||a[0].localeCompare(b[0]))[0];
+ const stolen=new Set(ctx.state.battle.enemies.map(e=>e.monsterKit?.piece?.copy).filter(Boolean));
+ const target=copies(ctx).filter(([id,c])=>!stolen.has(id)&&c.salt>=ctx.spec.eater.threshold).sort((a,b)=>b[1].salt-a[1].salt||a[0].localeCompare(b[0]))[0];
  if(!target)return;destroyGear(ctx.state,target[0]);clamp(ctx);ctx.state.battle.log.push(`ソルトイーターが塩の積もった${ctx.data.items[target[1].item].name}を食べた。装備が失われた。`);
 }
 function project(ctx){
