@@ -200,6 +200,7 @@ test('五騎は通常遭遇に加わり、フロントラインには複数列�
     assert.equal(def.minEncounterLevel,floor);
     assert.ok(monsterInCategory(def,'bee') && monsterInCategory(def,'weapon-creature'));
     const pool=floorEncounterGroups(d,{id:'knight_trial',dungeon:'shifting_labyrinth',floor,recommendedLevel:floor});
+    assert.ok(!pool.encounter.endsWith('_order_'+id));
     assert.ok(pool.encounterPool.some(e=>e.weight>0 && e.encounter.endsWith('_order_'+id)));
     const ranked=pool.frontlineEncounterPool.find(e=>e.weight>0 && e.encounter.endsWith('_fl_order_'+id));
     const encounter=d.encounters[ranked.encounter];
