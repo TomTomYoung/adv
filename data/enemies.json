@@ -11155,5 +11155,1147 @@
       "item": "rope",
       "chance": 0.0625
     }
+  },
+  "armament_outlaw_blade": {
+    "id": "armament_outlaw_blade",
+    "name": "外道だんびら",
+    "armoryForm": "living",
+    "sprite": "monster_armament_outlaw_blade",
+    "appearance": "分厚い黒刃の刃こぼれから、黄目が傷口を探す。",
+    "role": "出血中の隊員1人を重い斬撃で狙う。",
+    "minEncounterLevel": 15,
+    "stats": {
+      "hp": 133,
+      "mp": 3,
+      "str": 26,
+      "vit": 13,
+      "agi": 10,
+      "int": 14
+    },
+    "resist": {
+      "light": 1.35
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "ai": [
+      {
+        "priority": 20,
+        "skill": "armament_outlaw_blade_special",
+        "target": "bleeding"
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ],
+    "bodyWeaponType": "sword",
+    "drop": {
+      "item": "focus",
+      "chance": 0.0625
+    }
+  },
+  "armament_asura_cleaver": {
+    "id": "armament_asura_cleaver",
+    "name": "修羅包丁",
+    "armoryForm": "living",
+    "sprite": "monster_armament_asura_cleaver",
+    "appearance": "紫の目が光る角型包丁。身を削られるほど速くなる。",
+    "role": "残りHPが半分を切ると、現在HPが最も低い隊員に二連撃。",
+    "minEncounterLevel": 17,
+    "stats": {
+      "hp": 149,
+      "mp": 3,
+      "str": 29,
+      "vit": 15,
+      "agi": 11,
+      "int": 16
+    },
+    "resist": {
+      "light": 1.35
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "ai": [
+      {
+        "priority": 20,
+        "skill": "armament_asura_cleaver_special",
+        "target": "weakest",
+        "condition": {
+          "op": "lt",
+          "left": {
+            "ref": "self.hp_ratio"
+          },
+          "right": 0.5
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ],
+    "bodyWeaponType": "sword",
+    "drop": {
+      "item": "focus",
+      "chance": 0.0625
+    }
+  },
+  "armament_blood_bokken": {
+    "id": "armament_blood_bokken",
+    "name": "血濡れ木刀",
+    "armoryForm": "living",
+    "sprite": "monster_armament_blood_bokken",
+    "appearance": "赤い組紐を巻いた木刀。打ち跡から血の雫がにじむ。",
+    "role": "残りHPが半分を切ると、打ち据えた隊員に出血を付ける。",
+    "minEncounterLevel": 11,
+    "stats": {
+      "hp": 101,
+      "mp": 3,
+      "str": 21,
+      "vit": 11,
+      "agi": 9,
+      "int": 11
+    },
+    "resist": {
+      "fire": 1.35
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "ai": [
+      {
+        "priority": 20,
+        "skill": "armament_blood_bokken_special",
+        "target": "random",
+        "condition": {
+          "op": "lt",
+          "left": {
+            "ref": "self.hp_ratio"
+          },
+          "right": 0.5
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ],
+    "bodyWeaponType": "staff",
+    "drop": {
+      "item": "soft_fiber",
+      "chance": 0.0625
+    }
+  },
+  "armament_wrath_hammer": {
+    "id": "armament_wrath_hammer",
+    "name": "怒りかなづち",
+    "armoryForm": "living",
+    "sprite": "monster_armament_wrath_hammer",
+    "appearance": "鉄の角頭を震わせ、眉間の鋲を寄せて怒る。",
+    "role": "残りHPが半分を切ると重い一撃。命中時に一手スタンさせる。",
+    "minEncounterLevel": 13,
+    "stats": {
+      "hp": 132,
+      "mp": 4,
+      "str": 20,
+      "vit": 23,
+      "agi": 7,
+      "int": 14
+    },
+    "resist": {
+      "water": 1.35
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "ai": [
+      {
+        "priority": 20,
+        "skill": "armament_wrath_hammer_special",
+        "target": "random",
+        "condition": {
+          "op": "lt",
+          "left": {
+            "ref": "self.hp_ratio"
+          },
+          "right": 0.5
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ],
+    "bodyWeaponType": "tool",
+    "drop": {
+      "item": "rope",
+      "chance": 0.0625
+    }
+  },
+  "armament_oni_bat": {
+    "id": "armament_oni_bat",
+    "name": "鬼バット",
+    "armoryForm": "living",
+    "sprite": "monster_armament_oni_bat",
+    "appearance": "鬼の顔が浮いた紫のバット。三巡かけて大振りする。",
+    "role": "3巡ごとに強打。フロントラインでは命中した相手を一列押し戻す。",
+    "minEncounterLevel": 14,
+    "stats": {
+      "hp": 125,
+      "mp": 3,
+      "str": 25,
+      "vit": 13,
+      "agi": 10,
+      "int": 13
+    },
+    "resist": {
+      "light": 1.35
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "ai": [
+      {
+        "priority": 20,
+        "skill": "armament_oni_bat_special",
+        "target": "random",
+        "condition": {
+          "op": "eq",
+          "left": {
+            "op": "mod",
+            "args": [
+              {
+                "ref": "self.round"
+              },
+              3
+            ]
+          },
+          "right": 0
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ],
+    "bodyWeaponType": "staff",
+    "drop": {
+      "item": "focus",
+      "chance": 0.0625
+    }
+  },
+  "armament_nether_bamboo": {
+    "id": "armament_nether_bamboo",
+    "name": "魔界の竹槍",
+    "armoryForm": "living",
+    "sprite": "monster_armament_nether_bamboo",
+    "appearance": "紫の飾り紐を巻いた青竹。節が開いて目をのぞかせる。",
+    "role": "初巡に防御を一部貫く突き。その後は通常攻撃。",
+    "minEncounterLevel": 12,
+    "stats": {
+      "hp": 91,
+      "mp": 0,
+      "str": 19,
+      "vit": 11,
+      "agi": 11,
+      "int": 12
+    },
+    "resist": {
+      "fire": 1.35
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "ai": [
+      {
+        "priority": 20,
+        "skill": "armament_nether_bamboo_special",
+        "target": "random",
+        "condition": {
+          "op": "eq",
+          "left": {
+            "ref": "self.round"
+          },
+          "right": 1
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ],
+    "bodyWeaponType": "spear",
+    "drop": {
+      "item": "soft_fiber",
+      "chance": 0.0625
+    }
+  },
+  "armament_hell_shears": {
+    "id": "armament_hell_shears",
+    "name": "地獄バサミ",
+    "armoryForm": "living",
+    "sprite": "monster_armament_hell_shears",
+    "appearance": "左右の持ち手に目が一つずつある大鋏。開いては閉じる。",
+    "role": "偶数巡に相手を深く切って出血させる。",
+    "minEncounterLevel": 16,
+    "stats": {
+      "hp": 141,
+      "mp": 3,
+      "str": 28,
+      "vit": 14,
+      "agi": 11,
+      "int": 15
+    },
+    "resist": {
+      "water": 1.35
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "ai": [
+      {
+        "priority": 20,
+        "skill": "armament_hell_shears_special",
+        "target": "random",
+        "condition": {
+          "op": "eq",
+          "left": {
+            "op": "mod",
+            "args": [
+              {
+                "ref": "self.round"
+              },
+              2
+            ]
+          },
+          "right": 0
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ],
+    "bodyWeaponType": "sword",
+    "drop": {
+      "item": "rope",
+      "chance": 0.0625
+    }
+  },
+  "armament_convict_kanabo": {
+    "id": "armament_convict_kanabo",
+    "name": "罪人金棒",
+    "armoryForm": "living",
+    "sprite": "monster_armament_convict_kanabo",
+    "appearance": "手枷と鎖を引きずる鋲付き金棒。固めた守りに鎖が鳴る。",
+    "role": "防御中の隊員に防御崩し。防御を解除し、二手スタンさせて殴る。",
+    "minEncounterLevel": 18,
+    "stats": {
+      "hp": 177,
+      "mp": 4,
+      "str": 26,
+      "vit": 30,
+      "agi": 8,
+      "int": 18
+    },
+    "resist": {
+      "light": 1.35
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "ai": [
+      {
+        "priority": 20,
+        "skill": "armament_convict_kanabo_special",
+        "target": "guarding"
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ],
+    "bodyWeaponType": "tool",
+    "drop": {
+      "item": "focus",
+      "chance": 0.0625
+    }
+  },
+  "armament_despair_star": {
+    "id": "armament_despair_star",
+    "name": "絶望手裏剣",
+    "armoryForm": "living",
+    "sprite": "monster_armament_despair_star",
+    "appearance": "藍の目を中心に黒い四枚刃が回り、細かな影を飛ばす。",
+    "role": "3巡ごとに影の手裏剣を一斉に投げ、命中した対象にくらやみを付ける。",
+    "minEncounterLevel": 19,
+    "stats": {
+      "hp": 137,
+      "mp": 0,
+      "str": 26,
+      "vit": 15,
+      "agi": 13,
+      "int": 18
+    },
+    "resist": {
+      "light": 1.35
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "ai": [
+      {
+        "priority": 20,
+        "skill": "armament_despair_star_special",
+        "target": "random",
+        "condition": {
+          "op": "eq",
+          "left": {
+            "op": "mod",
+            "args": [
+              {
+                "ref": "self.round"
+              },
+              3
+            ]
+          },
+          "right": 0
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ],
+    "bodyWeaponType": "thrown",
+    "drop": {
+      "item": "focus",
+      "chance": 0.0625
+    }
+  },
+  "armament_dragon_boomerang": {
+    "id": "armament_dragon_boomerang",
+    "name": "竜骨ブーメラン",
+    "armoryForm": "living",
+    "sprite": "monster_armament_dragon_boomerang",
+    "appearance": "白い竜骨の折れ目に髑髏があり、飛び去ると向きを変えて戻る。",
+    "role": "偶数巡に同じ相手へ往路・復路の二度当たる飛び道具。",
+    "minEncounterLevel": 20,
+    "stats": {
+      "hp": 173,
+      "mp": 3,
+      "str": 33,
+      "vit": 17,
+      "agi": 12,
+      "int": 18
+    },
+    "resist": {
+      "fire": 1.35
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "ai": [
+      {
+        "priority": 20,
+        "skill": "armament_dragon_boomerang_special",
+        "target": "random",
+        "condition": {
+          "op": "eq",
+          "left": {
+            "op": "mod",
+            "args": [
+              {
+                "ref": "self.round"
+              },
+              2
+            ]
+          },
+          "right": 0
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ],
+    "bodyWeaponType": "thrown",
+    "drop": {
+      "item": "soft_fiber",
+      "chance": 0.0625
+    }
+  },
+  "armed_iron_fan_bird": {
+    "id": "armed_iron_fan_bird",
+    "name": "鉄扇鳥",
+    "armoryForm": "bearer",
+    "sprite": "monster_armed_iron_fan_bird",
+    "appearance": "群青の冠羽を逆立て、両翼の前で黒鉄扇を開く。",
+    "role": "偶数巡に鉄扇で探索隊を風で薙ぎ、命中した相手に50％で出血を付ける。",
+    "minEncounterLevel": 15,
+    "stats": {
+      "hp": 85,
+      "mp": 8,
+      "str": 19,
+      "vit": 10,
+      "agi": 11,
+      "int": 22
+    },
+    "resist": {
+      "lightning": 1.35
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "ai": [
+      {
+        "priority": 20,
+        "skill": "armed_iron_fan_bird_special",
+        "target": "random",
+        "condition": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "self.monsterKit.piece.at"
+              },
+              "right": {
+                "ref": "self.instance"
+              }
+            },
+            {
+              "op": "eq",
+              "left": {
+                "op": "mod",
+                "args": [
+                  {
+                    "ref": "self.round"
+                  },
+                  2
+                ]
+              },
+              "right": 0
+            }
+          ]
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ],
+    "habits": [
+      "iron_fan"
+    ],
+    "drop": {
+      "item": "machine_part",
+      "chance": 0.0625
+    }
+  },
+  "armed_shield_turtle": {
+    "id": "armed_shield_turtle",
+    "name": "盾亀",
+    "armoryForm": "bearer",
+    "sprite": "monster_armed_shield_turtle",
+    "appearance": "苔むした甲羅の前に、鋲の打たれた丸盾を抱える。",
+    "role": "防御中の隊員に盾を押し当て、防御を解除して一手スタンさせる。盾を失っても本体の甲羅は残る。",
+    "minEncounterLevel": 12,
+    "stats": {
+      "hp": 123,
+      "mp": 4,
+      "str": 19,
+      "vit": 22,
+      "agi": 6,
+      "int": 13
+    },
+    "resist": {
+      "ice": 1.35
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "ai": [
+      {
+        "priority": 20,
+        "skill": "armed_shield_turtle_special",
+        "target": "guarding",
+        "condition": {
+          "op": "eq",
+          "left": {
+            "ref": "self.monsterKit.piece.at"
+          },
+          "right": {
+            "ref": "self.instance"
+          }
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "shell_roll",
+        "target": "random"
+      }
+    ],
+    "habits": [
+      "turtle_shield"
+    ],
+    "drop": {
+      "item": "hard_thorn",
+      "chance": 0.0625
+    }
+  },
+  "armed_telbuche": {
+    "id": "armed_telbuche",
+    "name": "テルビューチェ",
+    "armoryForm": "bearer",
+    "sprite": "monster_armed_telbuche",
+    "appearance": "青いサメが胸びれで波切剣を構え、血の匂いを追う。",
+    "role": "初巡に噛み傷を付け、出血中の隊員には波切剣で二連撃。",
+    "minEncounterLevel": 17,
+    "stats": {
+      "hp": 149,
+      "mp": 3,
+      "str": 29,
+      "vit": 15,
+      "agi": 11,
+      "int": 16
+    },
+    "resist": {
+      "lightning": 1.35
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "ai": [
+      {
+        "priority": 20,
+        "skill": "armed_telbuche_special",
+        "target": "bleeding",
+        "condition": {
+          "op": "eq",
+          "left": {
+            "ref": "self.monsterKit.piece.at"
+          },
+          "right": {
+            "ref": "self.instance"
+          }
+        }
+      },
+      {
+        "priority": 10,
+        "skill": "reef_bite",
+        "target": "random",
+        "condition": {
+          "op": "eq",
+          "left": {
+            "ref": "self.round"
+          },
+          "right": 1
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ],
+    "habits": [
+      "reef_sword"
+    ],
+    "drop": {
+      "item": "machine_part",
+      "chance": 0.0625
+    }
+  },
+  "armed_spiral_bee": {
+    "id": "armed_spiral_bee",
+    "name": "螺旋蜂",
+    "armoryForm": "bearer",
+    "sprite": "monster_armed_spiral_bee",
+    "appearance": "縞模様の腹の下に、ねじれた刃のナイフを抱えて飛ぶ。",
+    "role": "奇数巡に螺旋ナイフで防御を一部貫き、25％で毒を付ける。",
+    "minEncounterLevel": 16,
+    "stats": {
+      "hp": 117,
+      "mp": 0,
+      "str": 23,
+      "vit": 13,
+      "agi": 12,
+      "int": 16
+    },
+    "resist": {
+      "ice": 1.35
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "ai": [
+      {
+        "priority": 20,
+        "skill": "armed_spiral_bee_special",
+        "target": "random",
+        "condition": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "self.monsterKit.piece.at"
+              },
+              "right": {
+                "ref": "self.instance"
+              }
+            },
+            {
+              "op": "eq",
+              "left": {
+                "op": "mod",
+                "args": [
+                  {
+                    "ref": "self.round"
+                  },
+                  2
+                ]
+              },
+              "right": 1
+            }
+          ]
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ],
+    "habits": [
+      "spiral_knife"
+    ],
+    "drop": {
+      "item": "hard_thorn",
+      "chance": 0.0625
+    }
+  },
+  "armed_axe_crayfish": {
+    "id": "armed_axe_crayfish",
+    "name": "斧ザリガニ",
+    "armoryForm": "bearer",
+    "sprite": "monster_armed_axe_crayfish",
+    "appearance": "赤い大鋏で片刃の鉄斧をつかみ、守りを固めた相手を待つ。",
+    "role": "防御中の隊員の防御を解除し、一手スタンさせて重い一撃を与える。",
+    "minEncounterLevel": 13,
+    "stats": {
+      "hp": 132,
+      "mp": 4,
+      "str": 20,
+      "vit": 23,
+      "agi": 7,
+      "int": 14
+    },
+    "resist": {
+      "lightning": 1.35
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "ai": [
+      {
+        "priority": 20,
+        "skill": "armed_axe_crayfish_special",
+        "target": "guarding",
+        "condition": {
+          "op": "eq",
+          "left": {
+            "ref": "self.monsterKit.piece.at"
+          },
+          "right": {
+            "ref": "self.instance"
+          }
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ],
+    "habits": [
+      "crayfish_axe"
+    ],
+    "drop": {
+      "item": "machine_part",
+      "chance": 0.0625
+    }
+  },
+  "armed_sickle_hare": {
+    "id": "armed_sickle_hare",
+    "name": "月鎌ウサギ",
+    "armoryForm": "bearer",
+    "sprite": "monster_armed_sickle_hare",
+    "appearance": "白い野ウサギが、長い耳の間に三日月形の鎌を立てる。",
+    "role": "初巡に現在HPが最も低い隊員を斬り、出血させる。",
+    "minEncounterLevel": 11,
+    "stats": {
+      "hp": 85,
+      "mp": 0,
+      "str": 18,
+      "vit": 10,
+      "agi": 11,
+      "int": 12
+    },
+    "resist": {
+      "earth": 1.35
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "ai": [
+      {
+        "priority": 20,
+        "skill": "armed_sickle_hare_special",
+        "target": "weakest",
+        "condition": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "self.monsterKit.piece.at"
+              },
+              "right": {
+                "ref": "self.instance"
+              }
+            },
+            {
+              "op": "eq",
+              "left": {
+                "ref": "self.round"
+              },
+              "right": 1
+            }
+          ]
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ],
+    "habits": [
+      "moon_sickle"
+    ],
+    "drop": {
+      "item": "rope",
+      "chance": 0.0625
+    }
+  },
+  "armed_crossbow_bat": {
+    "id": "armed_crossbow_bat",
+    "name": "弩コウモリ",
+    "armoryForm": "bearer",
+    "sprite": "monster_armed_crossbow_bat",
+    "appearance": "枝の色をした木弩を後ろ足で支え、逆さに狙いを付ける。",
+    "role": "奇数巡に、現在HPが最も低い隊員を木弩の重い一射で狙う。",
+    "minEncounterLevel": 14,
+    "stats": {
+      "hp": 104,
+      "mp": 0,
+      "str": 21,
+      "vit": 12,
+      "agi": 12,
+      "int": 14
+    },
+    "resist": {
+      "wind": 1.35
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "ai": [
+      {
+        "priority": 20,
+        "skill": "armed_crossbow_bat_special",
+        "target": "weakest",
+        "condition": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "self.monsterKit.piece.at"
+              },
+              "right": {
+                "ref": "self.instance"
+              }
+            },
+            {
+              "op": "eq",
+              "left": {
+                "op": "mod",
+                "args": [
+                  {
+                    "ref": "self.round"
+                  },
+                  2
+                ]
+              },
+              "right": 1
+            }
+          ]
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ],
+    "habits": [
+      "bat_crossbow"
+    ],
+    "drop": {
+      "item": "rope",
+      "chance": 0.0625
+    }
+  },
+  "armed_lance_woodpecker": {
+    "id": "armed_lance_woodpecker",
+    "name": "骨槍キツツキ",
+    "armoryForm": "bearer",
+    "sprite": "monster_armed_lance_woodpecker",
+    "appearance": "赤い冠羽を振り、白骨の長槍で岩を三拍子に叩く。",
+    "role": "3巡ごとに同じ隊員を槍で三度突く。",
+    "minEncounterLevel": 20,
+    "stats": {
+      "hp": 173,
+      "mp": 3,
+      "str": 33,
+      "vit": 17,
+      "agi": 12,
+      "int": 18
+    },
+    "resist": {
+      "wind": 1.35
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "ai": [
+      {
+        "priority": 20,
+        "skill": "armed_lance_woodpecker_special",
+        "target": "random",
+        "condition": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "self.monsterKit.piece.at"
+              },
+              "right": {
+                "ref": "self.instance"
+              }
+            },
+            {
+              "op": "eq",
+              "left": {
+                "op": "mod",
+                "args": [
+                  {
+                    "ref": "self.round"
+                  },
+                  3
+                ]
+              },
+              "right": 0
+            }
+          ]
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ],
+    "habits": [
+      "beak_lance"
+    ],
+    "drop": {
+      "item": "rope",
+      "chance": 0.0625
+    }
+  },
+  "armed_maul_pangolin": {
+    "id": "armed_maul_pangolin",
+    "name": "戦槌センザンコウ",
+    "armoryForm": "bearer",
+    "sprite": "monster_armed_maul_pangolin",
+    "appearance": "金色の鱗に鉄帯の戦槌を隠し、体を開く勢いで振り出す。",
+    "role": "偶数巡に重い戦槌を振るい、一手スタンさせる。",
+    "minEncounterLevel": 18,
+    "stats": {
+      "hp": 177,
+      "mp": 4,
+      "str": 26,
+      "vit": 30,
+      "agi": 8,
+      "int": 18
+    },
+    "resist": {
+      "water": 1.35
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "ai": [
+      {
+        "priority": 20,
+        "skill": "armed_maul_pangolin_special",
+        "target": "random",
+        "condition": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "self.monsterKit.piece.at"
+              },
+              "right": {
+                "ref": "self.instance"
+              }
+            },
+            {
+              "op": "eq",
+              "left": {
+                "op": "mod",
+                "args": [
+                  {
+                    "ref": "self.round"
+                  },
+                  2
+                ]
+              },
+              "right": 0
+            }
+          ]
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ],
+    "habits": [
+      "scale_maul"
+    ],
+    "drop": {
+      "item": "rope",
+      "chance": 0.0625
+    }
+  },
+  "armed_ring_octopus": {
+    "id": "armed_ring_octopus",
+    "name": "輪刃ダコ",
+    "armoryForm": "bearer",
+    "sprite": "monster_armed_ring_octopus",
+    "appearance": "二本の腕に輪刃を掛けた青いタコ。左右から時間差で投げる。",
+    "role": "偶数巡に同じ隊員へ二枚の輪刃を続けて投げる。",
+    "minEncounterLevel": 19,
+    "stats": {
+      "hp": 165,
+      "mp": 3,
+      "str": 32,
+      "vit": 16,
+      "agi": 12,
+      "int": 17
+    },
+    "resist": {
+      "lightning": 1.35
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "ai": [
+      {
+        "priority": 20,
+        "skill": "armed_ring_octopus_special",
+        "target": "random",
+        "condition": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "self.monsterKit.piece.at"
+              },
+              "right": {
+                "ref": "self.instance"
+              }
+            },
+            {
+              "op": "eq",
+              "left": {
+                "op": "mod",
+                "args": [
+                  {
+                    "ref": "self.round"
+                  },
+                  2
+                ]
+              },
+              "right": 0
+            }
+          ]
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ],
+    "habits": [
+      "twin_rings"
+    ],
+    "drop": {
+      "item": "machine_part",
+      "chance": 0.0625
+    }
   }
 }

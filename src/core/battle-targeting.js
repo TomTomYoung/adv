@@ -3,11 +3,15 @@ import {unitKey} from './buffs.js';
 import {isRecord} from './expression.js';
 import {sameCell,validCell} from './battle-formation.js';
 import {battleUnits,position,distance,gridCells,cellId} from './battle-grid.js';
+import {unitWeaponType} from './monster-loadouts.js';
 export const WEAPON_RANGES={sword:[1,1],axe:[1,1],dagger:[1,1],fist:[1,1],gauntlet:[1,1],staff:[1,1],spear:[1,2],bow:[2,5]};
 export function targetingProfile(data,source,skill,skillId){
   if(skill.targeting)return skill.targeting;
   let range=skill.target==='self'?[0,0]:skill.target==='ally'?[0,4]:skill.target.startsWith('all_')?[0,5]:[1,5];
-  if(skillId==='attack')range=source.instance?[1,1]:(data.game.battle?.weaponRanges??WEAPON_RANGES)[data.items[source.equipment?.weapon]?.equipmentType]??[1,1];
+  if(skillId==='attack'){
+    const type=unitWeaponType(data,source);
+    range=(data.game.battle?.weaponRanges??WEAPON_RANGES)[type==='thrown'?'bow':type]??[1,1];
+  }
   return {aim:'unit',range:{min:range[0],max:range[1]},area:{shape:skill.target.startsWith('all_')?'side_all':'single'},trajectory:skillId==='attack'?'direct':'indirect',friendlyFire:false};
 }
 // Supercover: an exact corner crossing touches both orthogonal cells. Endpoints

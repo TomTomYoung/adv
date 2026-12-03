@@ -2,10 +2,12 @@
 
 [ゲーム内の魔物図鑑を開く](https://tomtomyoung.github.io/adv/labyrinth-guide.html#monsters)
 
-作品版1.34.0。配布中の敵は246定義、遭遇編成は127定義、敵が参照する画像ファイルは245点です。敵の定義数と、独自の外見を持つ魔物の数は同じではありません。
+作品版1.34.0。配布中の敵は266定義、遭遇編成は127定義、敵が参照する画像ファイルは265点です。敵の定義数と、独自の外見を持つ魔物の数は同じではありません。
 
 敵・技能・画像・通常ロードのマップと迷宮・スクリプトから全文を生成します。数値を重ねて手書きせず、原稿を更新してから `npm run build:docs` で反映します。
 
+[武器そのものの魔物](#武器そのものの魔物)：10定義。
+[武具を装備する魔物](#武具を装備する魔物)：10定義。
 [固有環境の敵](#固有環境の敵)：6定義。
 [個別デザインの通常魔物](#個別デザインの通常魔物)：170定義。
 [依頼に追加した敵](#依頼に追加した敵)：50定義。
@@ -34,6 +36,571 @@ AIは優先度の高い順に、条件成立・MP充足・環境による使用�
 [kagaribi-content.json](../../config/kagaribi-content.json)：くらがり、煤ネズミとその仲間を含む篝火の迷宮の通常魔物、炉守りの亡霊。[dungeon-content.json](../../config/dungeon-content.json)：水路の魚・ソルトイーター・境渡りの呪詠み。出現・特殊処理の設定は各 `config/dungeons/*.json` です。
 
 [build-content.mjs](../../tools/build-content.mjs)：地域の迷宮獣・守護者。[build-scenarios.mjs](../../tools/build-scenarios.mjs)と `authoring/scenarios-*.mjs`：依頼ごとの追加敵。通常遭遇の原稿は[編集先の対応](../authoring/CONFIG_EDITOR_SOURCES.md)、画像IDと実ファイルの対応は[data/assets.json](../../data/assets.json)を確認してください。
+
+## 武器そのものの魔物
+
+<a id="monster-armament_outlaw_blade"></a>
+
+### 外道だんびら (armament_outlaw_blade)
+
+<img src="../../assets/images/monsters/armory/armament_outlaw_blade.webp" width="160" alt="外道だんびら">
+
+画像ID：monster_armament_outlaw_blade。実ファイル：[assets/images/monsters/armory/armament_outlaw_blade.webp](../../assets/images/monsters/armory/armament_outlaw_blade.webp)。
+画像共有：他の敵定義との共有なし。
+
+外見：分厚い黒刃の刃こぼれから、黄目が傷口を探す。
+
+習性：なし。
+
+設計上の役割：出血中の隊員1人を重い斬撃で狙う。
+
+基礎能力：HP 133 / MP 3 / STR 26 / VIT 13 / AGI 10 / INT 14。報酬：6G / 32EXP。
+宝箱：青石の護符 1個 / 6.25％。
+属性倍率：light 1.35。
+
+行動と使用条件（AIの選択順）：
+
+1. 傷口狙い (armament_outlaw_blade_special)、MP0。優先度20、条件なし、対象は出血中の隊員1人（いなければ別の行動）。物理ダメージ（目安34）。
+2. 攻撃 (attack)、MP0。優先度0、条件なし、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安21）。
+
+遭遇と参照先：
+
+千変の迷宮の通常遭遇：地下15階。
+
+<a id="monster-armament_asura_cleaver"></a>
+
+### 修羅包丁 (armament_asura_cleaver)
+
+<img src="../../assets/images/monsters/armory/armament_asura_cleaver.webp" width="160" alt="修羅包丁">
+
+画像ID：monster_armament_asura_cleaver。実ファイル：[assets/images/monsters/armory/armament_asura_cleaver.webp](../../assets/images/monsters/armory/armament_asura_cleaver.webp)。
+画像共有：他の敵定義との共有なし。
+
+外見：紫の目が光る角型包丁。身を削られるほど速くなる。
+
+習性：なし。
+
+設計上の役割：残りHPが半分を切ると、現在HPが最も低い隊員に二連撃。
+
+基礎能力：HP 149 / MP 3 / STR 29 / VIT 15 / AGI 11 / INT 16。報酬：6G / 32EXP。
+宝箱：青石の護符 1個 / 6.25％。
+属性倍率：light 1.35。
+
+行動と使用条件（AIの選択順）：
+
+1. 修羅の二枚おろし (armament_asura_cleaver_special)、MP0。優先度20、自身のHPが50％未満、対象は探索隊で現在HPの実数が最も低い1人。物理ダメージ（目安24）。
+2. 攻撃 (attack)、MP0。優先度0、条件なし、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安24）。
+
+遭遇と参照先：
+
+千変の迷宮の通常遭遇：地下17階。
+
+<a id="monster-armament_blood_bokken"></a>
+
+### 血濡れ木刀 (armament_blood_bokken)
+
+<img src="../../assets/images/monsters/armory/armament_blood_bokken.webp" width="160" alt="血濡れ木刀">
+
+画像ID：monster_armament_blood_bokken。実ファイル：[assets/images/monsters/armory/armament_blood_bokken.webp](../../assets/images/monsters/armory/armament_blood_bokken.webp)。
+画像共有：他の敵定義との共有なし。
+
+外見：赤い組紐を巻いた木刀。打ち跡から血の雫がにじむ。
+
+習性：なし。
+
+設計上の役割：残りHPが半分を切ると、打ち据えた隊員に出血を付ける。
+
+基礎能力：HP 101 / MP 3 / STR 21 / VIT 11 / AGI 9 / INT 11。報酬：6G / 32EXP。
+宝箱：柔らかな植物繊維 1個 / 6.25％。
+属性倍率：fire 1.35。
+
+行動と使用条件（AIの選択順）：
+
+1. 血染め返し (armament_blood_bokken_special)、MP0。優先度20、自身のHPが50％未満、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安16）。続いて命中時100%で出血Lv1を付与（2ターン、再付与で1段階上昇、最大Lv3、巡末に最大HPの3％・6％・9％を失います。再付与で最大3段階まで深まり、残りが2巡に戻ります。防御するとその巡の出血が1段浅くなります。）。
+2. 攻撃 (attack)、MP0。優先度0、条件なし、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安16）。
+
+遭遇と参照先：
+
+千変の迷宮の通常遭遇：地下11階。
+
+<a id="monster-armament_wrath_hammer"></a>
+
+### 怒りかなづち (armament_wrath_hammer)
+
+<img src="../../assets/images/monsters/armory/armament_wrath_hammer.webp" width="160" alt="怒りかなづち">
+
+画像ID：monster_armament_wrath_hammer。実ファイル：[assets/images/monsters/armory/armament_wrath_hammer.webp](../../assets/images/monsters/armory/armament_wrath_hammer.webp)。
+画像共有：他の敵定義との共有なし。
+
+外見：鉄の角頭を震わせ、眉間の鋲を寄せて怒る。
+
+習性：なし。
+
+設計上の役割：残りHPが半分を切ると重い一撃。命中時に一手スタンさせる。
+
+基礎能力：HP 132 / MP 4 / STR 20 / VIT 23 / AGI 7 / INT 14。報酬：6G / 32EXP。
+宝箱：補修用の縄 1個 / 6.25％。
+属性倍率：water 1.35。
+
+行動と使用条件（AIの選択順）：
+
+1. 怒髪の一撃 (armament_wrath_hammer_special)、MP0。優先度20、自身のHPが50％未満、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安24）。続いて命中時100%でスタンさせ、行動機会を1回失わせる。
+2. 攻撃 (attack)、MP0。優先度0、条件なし、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安15）。
+
+遭遇と参照先：
+
+千変の迷宮の通常遭遇：地下13階。
+
+<a id="monster-armament_oni_bat"></a>
+
+### 鬼バット (armament_oni_bat)
+
+<img src="../../assets/images/monsters/armory/armament_oni_bat.webp" width="160" alt="鬼バット">
+
+画像ID：monster_armament_oni_bat。実ファイル：[assets/images/monsters/armory/armament_oni_bat.webp](../../assets/images/monsters/armory/armament_oni_bat.webp)。
+画像共有：他の敵定義との共有なし。
+
+外見：鬼の顔が浮いた紫のバット。三巡かけて大振りする。
+
+習性：なし。
+
+設計上の役割：3巡ごとに強打。フロントラインでは命中した相手を一列押し戻す。
+
+基礎能力：HP 125 / MP 3 / STR 25 / VIT 13 / AGI 10 / INT 13。報酬：6G / 32EXP。
+宝箱：青石の護符 1個 / 6.25％。
+属性倍率：light 1.35。
+
+行動と使用条件（AIの選択順）：
+
+1. 鬼の場外打 (armament_oni_bat_special)、MP0。優先度20、第3ラウンドから3ラウンドごと、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安32）。続いてフロントラインで後方へ1列押す。
+2. 攻撃 (attack)、MP0。優先度0、条件なし、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安20）。
+
+遭遇と参照先：
+
+千変の迷宮の通常遭遇：地下14階。
+
+<a id="monster-armament_nether_bamboo"></a>
+
+### 魔界の竹槍 (armament_nether_bamboo)
+
+<img src="../../assets/images/monsters/armory/armament_nether_bamboo.webp" width="160" alt="魔界の竹槍">
+
+画像ID：monster_armament_nether_bamboo。実ファイル：[assets/images/monsters/armory/armament_nether_bamboo.webp](../../assets/images/monsters/armory/armament_nether_bamboo.webp)。
+画像共有：他の敵定義との共有なし。
+
+外見：紫の飾り紐を巻いた青竹。節が開いて目をのぞかせる。
+
+習性：なし。
+
+設計上の役割：初巡に防御を一部貫く突き。その後は通常攻撃。
+
+基礎能力：HP 91 / MP 0 / STR 19 / VIT 11 / AGI 11 / INT 12。報酬：6G / 32EXP。
+宝箱：柔らかな植物繊維 1個 / 6.25％。
+属性倍率：fire 1.35。
+
+行動と使用条件（AIの選択順）：
+
+1. 鬼門の一突き (armament_nether_bamboo_special)、MP0。優先度20、第1ラウンド、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安21）。
+2. 攻撃 (attack)、MP0。優先度0、条件なし、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安14）。
+
+遭遇と参照先：
+
+千変の迷宮の通常遭遇：地下12階。
+
+<a id="monster-armament_hell_shears"></a>
+
+### 地獄バサミ (armament_hell_shears)
+
+<img src="../../assets/images/monsters/armory/armament_hell_shears.webp" width="160" alt="地獄バサミ">
+
+画像ID：monster_armament_hell_shears。実ファイル：[assets/images/monsters/armory/armament_hell_shears.webp](../../assets/images/monsters/armory/armament_hell_shears.webp)。
+画像共有：他の敵定義との共有なし。
+
+外見：左右の持ち手に目が一つずつある大鋏。開いては閉じる。
+
+習性：なし。
+
+設計上の役割：偶数巡に相手を深く切って出血させる。
+
+基礎能力：HP 141 / MP 3 / STR 28 / VIT 14 / AGI 11 / INT 15。報酬：6G / 32EXP。
+宝箱：補修用の縄 1個 / 6.25％。
+属性倍率：water 1.35。
+
+行動と使用条件（AIの選択順）：
+
+1. 地獄の裁ち落とし (armament_hell_shears_special)、MP0。優先度20、偶数ラウンド、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安37）。続いて命中時100%で出血Lv1を付与（2ターン、再付与で1段階上昇、最大Lv3、巡末に最大HPの3％・6％・9％を失います。再付与で最大3段階まで深まり、残りが2巡に戻ります。防御するとその巡の出血が1段浅くなります。）。
+2. 攻撃 (attack)、MP0。優先度0、条件なし、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安23）。
+
+遭遇と参照先：
+
+千変の迷宮の通常遭遇：地下16階。
+
+<a id="monster-armament_convict_kanabo"></a>
+
+### 罪人金棒 (armament_convict_kanabo)
+
+<img src="../../assets/images/monsters/armory/armament_convict_kanabo.webp" width="160" alt="罪人金棒">
+
+画像ID：monster_armament_convict_kanabo。実ファイル：[assets/images/monsters/armory/armament_convict_kanabo.webp](../../assets/images/monsters/armory/armament_convict_kanabo.webp)。
+画像共有：他の敵定義との共有なし。
+
+外見：手枷と鎖を引きずる鋲付き金棒。固めた守りに鎖が鳴る。
+
+習性：なし。
+
+設計上の役割：防御中の隊員に防御崩し。防御を解除し、二手スタンさせて殴る。
+
+基礎能力：HP 177 / MP 4 / STR 26 / VIT 30 / AGI 8 / INT 18。報酬：6G / 32EXP。
+宝箱：青石の護符 1個 / 6.25％。
+属性倍率：light 1.35。
+
+行動と使用条件（AIの選択順）：
+
+1. 刑の執行 (armament_convict_kanabo_special)、MP0。優先度20、条件なし、対象は防御中の隊員1人（いなければ別の行動）。命中時100%でスタンさせ、行動機会を2回失わせる。続いて物理ダメージ（目安21）。
+2. 攻撃 (attack)、MP0。優先度0、条件なし、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安21）。
+
+遭遇と参照先：
+
+千変の迷宮の通常遭遇：地下18階。
+
+<a id="monster-armament_despair_star"></a>
+
+### 絶望手裏剣 (armament_despair_star)
+
+<img src="../../assets/images/monsters/armory/armament_despair_star.webp" width="160" alt="絶望手裏剣">
+
+画像ID：monster_armament_despair_star。実ファイル：[assets/images/monsters/armory/armament_despair_star.webp](../../assets/images/monsters/armory/armament_despair_star.webp)。
+画像共有：他の敵定義との共有なし。
+
+外見：藍の目を中心に黒い四枚刃が回り、細かな影を飛ばす。
+
+習性：なし。
+
+設計上の役割：3巡ごとに影の手裏剣を一斉に投げ、命中した対象にくらやみを付ける。
+
+基礎能力：HP 137 / MP 0 / STR 26 / VIT 15 / AGI 13 / INT 18。報酬：6G / 32EXP。
+宝箱：青石の護符 1個 / 6.25％。
+属性倍率：light 1.35。
+
+行動と使用条件（AIの選択順）：
+
+1. 宵闇の流星 (armament_despair_star_special)、MP0。優先度20、第3ラウンドから3ラウンドごと、対象は探索隊の生存者全員。投射攻撃。物理ダメージ（目安18）。続いて命中時100%でくらやみLv1を付与（命中率×0.5、再付与で1段階上昇、最大Lv3）。
+2. 攻撃 (attack)、MP0。優先度0、条件なし、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安21）。
+
+遭遇と参照先：
+
+千変の迷宮の通常遭遇：地下19階。
+
+<a id="monster-armament_dragon_boomerang"></a>
+
+### 竜骨ブーメラン (armament_dragon_boomerang)
+
+<img src="../../assets/images/monsters/armory/armament_dragon_boomerang.webp" width="160" alt="竜骨ブーメラン">
+
+画像ID：monster_armament_dragon_boomerang。実ファイル：[assets/images/monsters/armory/armament_dragon_boomerang.webp](../../assets/images/monsters/armory/armament_dragon_boomerang.webp)。
+画像共有：他の敵定義との共有なし。
+
+外見：白い竜骨の折れ目に髑髏があり、飛び去ると向きを変えて戻る。
+
+習性：なし。
+
+設計上の役割：偶数巡に同じ相手へ往路・復路の二度当たる飛び道具。
+
+基礎能力：HP 173 / MP 3 / STR 33 / VIT 17 / AGI 12 / INT 18。報酬：6G / 32EXP。
+宝箱：柔らかな植物繊維 1個 / 6.25％。
+属性倍率：fire 1.35。
+
+行動と使用条件（AIの選択順）：
+
+1. 竜骨の往復 (armament_dragon_boomerang_special)、MP0。優先度20、偶数ラウンド、対象は探索隊の生存者からランダムに1人。投射攻撃。物理ダメージ（目安28）。
+2. 攻撃 (attack)、MP0。優先度0、条件なし、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安28）。
+
+遭遇と参照先：
+
+千変の迷宮の通常遭遇：地下20階。
+
+## 武具を装備する魔物
+
+<a id="monster-armed_iron_fan_bird"></a>
+
+### 鉄扇鳥 (armed_iron_fan_bird)
+
+<img src="../../assets/images/monsters/armory/armed_iron_fan_bird.webp" width="160" alt="鉄扇鳥">
+
+画像ID：monster_armed_iron_fan_bird。実ファイル：[assets/images/monsters/armory/armed_iron_fan_bird.webp](../../assets/images/monsters/armory/armed_iron_fan_bird.webp)。
+画像共有：他の敵定義との共有なし。
+
+外見：群青の冠羽を逆立て、両翼の前で黒鉄扇を開く。
+
+習性：黒鉄扇装備。黒鉄扇（鉄）を装備して出現。力＋5。炎で赤熱して落下。水で補正が半減し、再び水を受けると壊れる。スタンブレイクでも落とせる。装備を失うと専用技を使えない。
+
+設計上の役割：偶数巡に鉄扇で探索隊を風で薙ぎ、命中した相手に50％で出血を付ける。
+
+基礎能力：HP 85 / MP 8 / STR 19 / VIT 10 / AGI 11 / INT 22。報酬：6G / 32EXP。
+宝箱：機関部品 1個 / 6.25％。
+属性倍率：lightning 1.35。
+
+行動と使用条件（AIの選択順）：
+
+1. 鉄扇の吹き下ろし (armed_iron_fan_bird_special)、MP0。優先度20、自分の得物を装備中、かつ偶数ラウンド、対象は探索隊の生存者全員。風ダメージ（目安12）。続いて命中時50%で出血Lv1を付与（2ターン、再付与で1段階上昇、最大Lv3、巡末に最大HPの3％・6％・9％を失います。再付与で最大3段階まで深まり、残りが2巡に戻ります。防御するとその巡の出血が1段浅くなります。）。
+2. 攻撃 (attack)、MP0。優先度0、条件なし、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安14）。
+
+遭遇と参照先：
+
+千変の迷宮の通常遭遇：地下15階。
+
+<a id="monster-armed_shield_turtle"></a>
+
+### 盾亀 (armed_shield_turtle)
+
+<img src="../../assets/images/monsters/armory/armed_shield_turtle.webp" width="160" alt="盾亀">
+
+画像ID：monster_armed_shield_turtle。実ファイル：[assets/images/monsters/armory/armed_shield_turtle.webp](../../assets/images/monsters/armory/armed_shield_turtle.webp)。
+画像共有：他の敵定義との共有なし。
+
+外見：苔むした甲羅の前に、鋲の打たれた丸盾を抱える。
+
+習性：円鉄盾装備。円鉄盾（鉄）を装備して出現。耐久＋12。炎で赤熱して落下。水で補正が半減し、再び水を受けると壊れる。スタンブレイクでも落とせる。装備を失うと専用技を使えない。
+
+設計上の役割：防御中の隊員に盾を押し当て、防御を解除して一手スタンさせる。盾を失っても本体の甲羅は残る。
+
+基礎能力：HP 123 / MP 4 / STR 19 / VIT 22 / AGI 6 / INT 13。報酬：6G / 32EXP。
+宝箱：硬い茨 1個 / 6.25％。
+属性倍率：ice 1.35。
+
+行動と使用条件（AIの選択順）：
+
+1. 円盾押し (armed_shield_turtle_special)、MP0。優先度20、自分の得物を装備中、対象は防御中の隊員1人（いなければ別の行動）。命中時100%でスタンさせ、行動機会を1回失わせる。続いて物理ダメージ（目安14）。
+2. 殻の体当たり (shell_roll)、MP0。優先度0、条件なし、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安14）。
+
+遭遇と参照先：
+
+千変の迷宮の通常遭遇：地下12階。
+
+<a id="monster-armed_telbuche"></a>
+
+### テルビューチェ (armed_telbuche)
+
+<img src="../../assets/images/monsters/armory/armed_telbuche.webp" width="160" alt="テルビューチェ">
+
+画像ID：monster_armed_telbuche。実ファイル：[assets/images/monsters/armory/armed_telbuche.webp](../../assets/images/monsters/armory/armed_telbuche.webp)。
+画像共有：他の敵定義との共有なし。
+
+外見：青いサメが胸びれで波切剣を構え、血の匂いを追う。
+
+習性：波切剣装備。波切剣（鉄）を装備して出現。力＋9。炎で赤熱して落下。水で補正が半減し、再び水を受けると壊れる。スタンブレイクでも落とせる。装備を失うと専用技を使えない。
+
+設計上の役割：初巡に噛み傷を付け、出血中の隊員には波切剣で二連撃。
+
+基礎能力：HP 149 / MP 3 / STR 29 / VIT 15 / AGI 11 / INT 16。報酬：6G / 32EXP。
+宝箱：機関部品 1個 / 6.25％。
+属性倍率：lightning 1.35。
+
+行動と使用条件（AIの選択順）：
+
+1. 鮫肌の追い太刀 (armed_telbuche_special)、MP0。優先度20、自分の得物を装備中、対象は出血中の隊員1人（いなければ別の行動）。物理ダメージ（目安24）。
+2. 鮫の噛み傷 (reef_bite)、MP0。優先度10、第1ラウンド、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安24）。続いて命中時100%で出血Lv1を付与（2ターン、再付与で1段階上昇、最大Lv3、巡末に最大HPの3％・6％・9％を失います。再付与で最大3段階まで深まり、残りが2巡に戻ります。防御するとその巡の出血が1段浅くなります。）。
+3. 攻撃 (attack)、MP0。優先度0、条件なし、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安24）。
+
+遭遇と参照先：
+
+千変の迷宮の通常遭遇：地下17階。
+
+<a id="monster-armed_spiral_bee"></a>
+
+### 螺旋蜂 (armed_spiral_bee)
+
+<img src="../../assets/images/monsters/armory/armed_spiral_bee.webp" width="160" alt="螺旋蜂">
+
+画像ID：monster_armed_spiral_bee。実ファイル：[assets/images/monsters/armory/armed_spiral_bee.webp](../../assets/images/monsters/armory/armed_spiral_bee.webp)。
+画像共有：他の敵定義との共有なし。
+
+外見：縞模様の腹の下に、ねじれた刃のナイフを抱えて飛ぶ。
+
+習性：螺旋ナイフ装備。螺旋ナイフ（鉄）を装備して出現。力＋6。炎で赤熱して落下。水で補正が半減し、再び水を受けると壊れる。スタンブレイクでも落とせる。装備を失うと専用技を使えない。
+
+設計上の役割：奇数巡に螺旋ナイフで防御を一部貫き、25％で毒を付ける。
+
+基礎能力：HP 117 / MP 0 / STR 23 / VIT 13 / AGI 12 / INT 16。報酬：6G / 32EXP。
+宝箱：硬い茨 1個 / 6.25％。
+属性倍率：ice 1.35。
+
+行動と使用条件（AIの選択順）：
+
+1. 螺旋刺し (armed_spiral_bee_special)、MP0。優先度20、自分の得物を装備中、かつ奇数ラウンド、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安26）。続いて命中時25%で毒Lv1を付与（巡の終わりにHP−3、移動1歩でHP−1）。
+2. 攻撃 (attack)、MP0。優先度0、条件なし、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安18）。
+
+遭遇と参照先：
+
+千変の迷宮の通常遭遇：地下16階。
+
+<a id="monster-armed_axe_crayfish"></a>
+
+### 斧ザリガニ (armed_axe_crayfish)
+
+<img src="../../assets/images/monsters/armory/armed_axe_crayfish.webp" width="160" alt="斧ザリガニ">
+
+画像ID：monster_armed_axe_crayfish。実ファイル：[assets/images/monsters/armory/armed_axe_crayfish.webp](../../assets/images/monsters/armory/armed_axe_crayfish.webp)。
+画像共有：他の敵定義との共有なし。
+
+外見：赤い大鋏で片刃の鉄斧をつかみ、守りを固めた相手を待つ。
+
+習性：片鋏斧装備。片鋏斧（鉄）を装備して出現。力＋8。炎で赤熱して落下。水で補正が半減し、再び水を受けると壊れる。スタンブレイクでも落とせる。装備を失うと専用技を使えない。
+
+設計上の役割：防御中の隊員の防御を解除し、一手スタンさせて重い一撃を与える。
+
+基礎能力：HP 132 / MP 4 / STR 20 / VIT 23 / AGI 7 / INT 14。報酬：6G / 32EXP。
+宝箱：機関部品 1個 / 6.25％。
+属性倍率：lightning 1.35。
+
+行動と使用条件（AIの選択順）：
+
+1. 片鋏の盾割り (armed_axe_crayfish_special)、MP0。優先度20、自分の得物を装備中、対象は防御中の隊員1人（いなければ別の行動）。命中時100%でスタンさせ、行動機会を1回失わせる。続いて物理ダメージ（目安24）。
+2. 攻撃 (attack)、MP0。優先度0、条件なし、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安15）。
+
+遭遇と参照先：
+
+千変の迷宮の通常遭遇：地下13階。
+
+<a id="monster-armed_sickle_hare"></a>
+
+### 月鎌ウサギ (armed_sickle_hare)
+
+<img src="../../assets/images/monsters/armory/armed_sickle_hare.webp" width="160" alt="月鎌ウサギ">
+
+画像ID：monster_armed_sickle_hare。実ファイル：[assets/images/monsters/armory/armed_sickle_hare.webp](../../assets/images/monsters/armory/armed_sickle_hare.webp)。
+画像共有：他の敵定義との共有なし。
+
+外見：白い野ウサギが、長い耳の間に三日月形の鎌を立てる。
+
+習性：月牙鎌装備。月牙鎌（鉄）を装備して出現。素早さ＋5。炎で赤熱して落下。水で補正が半減し、再び水を受けると壊れる。スタンブレイクでも落とせる。装備を失うと専用技を使えない。
+
+設計上の役割：初巡に現在HPが最も低い隊員を斬り、出血させる。
+
+基礎能力：HP 85 / MP 0 / STR 18 / VIT 10 / AGI 11 / INT 12。報酬：6G / 32EXP。
+宝箱：補修用の縄 1個 / 6.25％。
+属性倍率：earth 1.35。
+
+行動と使用条件（AIの選択順）：
+
+1. 月牙の跳ね刈り (armed_sickle_hare_special)、MP0。優先度20、自分の得物を装備中、かつ第1ラウンド、対象は探索隊で現在HPの実数が最も低い1人。物理ダメージ（目安13）。続いて命中時100%で出血Lv1を付与（2ターン、再付与で1段階上昇、最大Lv3、巡末に最大HPの3％・6％・9％を失います。再付与で最大3段階まで深まり、残りが2巡に戻ります。防御するとその巡の出血が1段浅くなります。）。
+2. 攻撃 (attack)、MP0。優先度0、条件なし、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安13）。
+
+遭遇と参照先：
+
+千変の迷宮の通常遭遇：地下11階。
+
+<a id="monster-armed_crossbow_bat"></a>
+
+### 弩コウモリ (armed_crossbow_bat)
+
+<img src="../../assets/images/monsters/armory/armed_crossbow_bat.webp" width="160" alt="弩コウモリ">
+
+画像ID：monster_armed_crossbow_bat。実ファイル：[assets/images/monsters/armory/armed_crossbow_bat.webp](../../assets/images/monsters/armory/armed_crossbow_bat.webp)。
+画像共有：他の敵定義との共有なし。
+
+外見：枝の色をした木弩を後ろ足で支え、逆さに狙いを付ける。
+
+習性：梢の小弩装備。梢の小弩（木）を装備して出現。力＋5。炎で燃え尽きる。スタンブレイクでも落とせる。装備を失うと専用技を使えない。
+
+設計上の役割：奇数巡に、現在HPが最も低い隊員を木弩の重い一射で狙う。
+
+基礎能力：HP 104 / MP 0 / STR 21 / VIT 12 / AGI 12 / INT 14。報酬：6G / 32EXP。
+宝箱：補修用の縄 1個 / 6.25％。
+属性倍率：wind 1.35。
+
+行動と使用条件（AIの選択順）：
+
+1. 逆さ狙撃 (armed_crossbow_bat_special)、MP0。優先度20、自分の得物を装備中、かつ奇数ラウンド、対象は探索隊で現在HPの実数が最も低い1人。投射攻撃。物理ダメージ（目安25）。
+2. 攻撃 (attack)、MP0。優先度0、条件なし、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安16）。
+
+遭遇と参照先：
+
+千変の迷宮の通常遭遇：地下14階。
+
+<a id="monster-armed_lance_woodpecker"></a>
+
+### 骨槍キツツキ (armed_lance_woodpecker)
+
+<img src="../../assets/images/monsters/armory/armed_lance_woodpecker.webp" width="160" alt="骨槍キツツキ">
+
+画像ID：monster_armed_lance_woodpecker。実ファイル：[assets/images/monsters/armory/armed_lance_woodpecker.webp](../../assets/images/monsters/armory/armed_lance_woodpecker.webp)。
+画像共有：他の敵定義との共有なし。
+
+外見：赤い冠羽を振り、白骨の長槍で岩を三拍子に叩く。
+
+習性：白骨の長槍装備。白骨の長槍（骨）を装備して出現。力＋8。打撃で砕ける。スタンブレイクでも落とせる。装備を失うと専用技を使えない。
+
+設計上の役割：3巡ごとに同じ隊員を槍で三度突く。
+
+基礎能力：HP 173 / MP 3 / STR 33 / VIT 17 / AGI 12 / INT 18。報酬：6G / 32EXP。
+宝箱：補修用の縄 1個 / 6.25％。
+属性倍率：wind 1.35。
+
+行動と使用条件（AIの選択順）：
+
+1. 三拍子突き (armed_lance_woodpecker_special)、MP0。優先度20、自分の得物を装備中、かつ第3ラウンドから3ラウンドごと、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安28）。
+2. 攻撃 (attack)、MP0。優先度0、条件なし、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安28）。
+
+遭遇と参照先：
+
+千変の迷宮の通常遭遇：地下20階。
+
+<a id="monster-armed_maul_pangolin"></a>
+
+### 戦槌センザンコウ (armed_maul_pangolin)
+
+<img src="../../assets/images/monsters/armory/armed_maul_pangolin.webp" width="160" alt="戦槌センザンコウ">
+
+画像ID：monster_armed_maul_pangolin。実ファイル：[assets/images/monsters/armory/armed_maul_pangolin.webp](../../assets/images/monsters/armory/armed_maul_pangolin.webp)。
+画像共有：他の敵定義との共有なし。
+
+外見：金色の鱗に鉄帯の戦槌を隠し、体を開く勢いで振り出す。
+
+習性：鉄帯の戦槌装備。鉄帯の戦槌（鉄）を装備して出現。力＋10。炎で赤熱して落下。水で補正が半減し、再び水を受けると壊れる。スタンブレイクでも落とせる。装備を失うと専用技を使えない。
+
+設計上の役割：偶数巡に重い戦槌を振るい、一手スタンさせる。
+
+基礎能力：HP 177 / MP 4 / STR 26 / VIT 30 / AGI 8 / INT 18。報酬：6G / 32EXP。
+宝箱：補修用の縄 1個 / 6.25％。
+属性倍率：water 1.35。
+
+行動と使用条件（AIの選択順）：
+
+1. 鱗返しの大槌 (armed_maul_pangolin_special)、MP0。優先度20、自分の得物を装備中、かつ偶数ラウンド、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安34）。続いて命中時100%でスタンさせ、行動機会を1回失わせる。
+2. 攻撃 (attack)、MP0。優先度0、条件なし、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安21）。
+
+遭遇と参照先：
+
+千変の迷宮の通常遭遇：地下18階。
+
+<a id="monster-armed_ring_octopus"></a>
+
+### 輪刃ダコ (armed_ring_octopus)
+
+<img src="../../assets/images/monsters/armory/armed_ring_octopus.webp" width="160" alt="輪刃ダコ">
+
+画像ID：monster_armed_ring_octopus。実ファイル：[assets/images/monsters/armory/armed_ring_octopus.webp](../../assets/images/monsters/armory/armed_ring_octopus.webp)。
+画像共有：他の敵定義との共有なし。
+
+外見：二本の腕に輪刃を掛けた青いタコ。左右から時間差で投げる。
+
+習性：潮輪二枚装備。潮輪二枚（鉄）を装備して出現。力＋6。炎で赤熱して落下。水で補正が半減し、再び水を受けると壊れる。スタンブレイクでも落とせる。装備を失うと専用技を使えない。
+
+設計上の役割：偶数巡に同じ隊員へ二枚の輪刃を続けて投げる。
+
+基礎能力：HP 165 / MP 3 / STR 32 / VIT 16 / AGI 12 / INT 17。報酬：6G / 32EXP。
+宝箱：機関部品 1個 / 6.25％。
+属性倍率：lightning 1.35。
+
+行動と使用条件（AIの選択順）：
+
+1. 双潮輪 (armed_ring_octopus_special)、MP0。優先度20、自分の得物を装備中、かつ偶数ラウンド、対象は探索隊の生存者からランダムに1人。投射攻撃。物理ダメージ（目安27）。
+2. 攻撃 (attack)、MP0。優先度0、条件なし、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安27）。
+
+遭遇と参照先：
+
+千変の迷宮の通常遭遇：地下19階。
 
 ## 固有環境の敵
 

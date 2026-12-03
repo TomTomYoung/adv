@@ -1,5 +1,6 @@
 export function conditionText(value, data) {
   if(value===undefined||value===null)return '条件なし';
+  if(value.op==='eq'&&value.left?.ref==='self.monsterKit.piece.at'&&value.right?.ref==='self.instance')return '自分の得物を装備中';
   if(value.op==='lt'&&value.left?.ref==='self.guardTurns')return `連続防御が${value.right}手番未満`;
   if(value.op==='contains'&&value.left?.ref==='self.activeStatuses'&&value.right==='ablaze')return '自身が火だるまの間';
   if(value.op==='contains'&&value.left?.ref==='self.buffs')return `自身に「${data?.buffs?.[value.right]?.name ?? value.right}」がある間`;
@@ -28,6 +29,8 @@ export function targetText(rule,skill) {
   if(rule.target==='self'||skill.target==='self')return '自身';
   if(rule.target==='unbuffed')return '敵側の生存者のうち、技能が付ける補助を持たない1体（遭遇順）';
   if(rule.target==='afflicted')return '敵側の生存者のうち、解除可能な状態異常を持つ1体（遭遇順）';
+  if(rule.target==='guarding')return '防御中の隊員1人（いなければ別の行動）';
+  if(rule.target==='bleeding')return '出血中の隊員1人（いなければ別の行動）';
   if(skill.target==='ally')return '敵側でHP割合が最も低い1体';
   return rule.target==='weakest'?'探索隊で現在HPの実数が最も低い1人':'探索隊の生存者からランダムに1人';
 }
@@ -35,9 +38,11 @@ export function targetText(rule,skill) {
 export function monsterGroups(enemies) {
   const special=['kuragari','salt_eater','valley_hexer','water_darter','water_predator','water_giant'];
   return [
+    ['武器そのものの魔物',enemies.filter(e=>e.armoryForm==='living')],
+    ['武具を装備する魔物',enemies.filter(e=>e.armoryForm==='bearer')],
     ['固有環境の敵',enemies.filter(e=>special.includes(e.id))],
     ['個別デザインの通常魔物',enemies.filter(e=>e.source)],
-    ['依頼に追加した敵',enemies.filter(e=>!e.source&&!special.includes(e.id)&&!/^guard_\d+(?:_elite)?$/.test(e.id))],
+    ['依頼に追加した敵',enemies.filter(e=>!e.armoryForm&&!e.source&&!special.includes(e.id)&&!/^guard_\d+(?:_elite)?$/.test(e.id))],
     ['地域の迷宮獣と守護者',enemies.filter(e=>/^guard_\d+(?:_elite)?$/.test(e.id))]
   ];
 }

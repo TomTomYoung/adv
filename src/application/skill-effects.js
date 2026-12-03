@@ -54,6 +54,7 @@ function effectText(data, enemy, effect, skill) {
     case 'guard': return '次の自分の手番まで防御し、受けるダメージを' + guardDamageRate(data, effect.level) * 100 + '%にする';
     case 'buff': return data.buffs[effect.buff].name + 'を付与（' + buffEffectText(data, effect.buff) + '）';
     case 'stun': return '命中時' + (effect.chance ?? 1) * 100 + '%でスタンさせ、行動機会を' + (effect.count ?? 1) + '回失わせる';
+    case 'frontline_knockback': return 'フロントラインで後方へ' + effect.distance + '列押す' + (effect.collisionDamage ? '。衝突時は追加' + effect.collisionDamage + 'ダメージ' : '');
     case 'cleanse': return '次の順に、かかっている状態を1つ解除（' + effect.statuses.map(id => data.statuses[id].name).join('・') + '）';
     default: throw Error('魔物図鑑で未対応の行動効果 ' + effect.type);
   }

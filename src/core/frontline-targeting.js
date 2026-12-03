@@ -3,11 +3,13 @@ import {battleAlive,frontlineRows,frontlineTargetState} from './frontline-lifecy
 import {unitKey} from './buffs.js';
 import {isRecord} from './expression.js';
 import {frontlineUnits,frontPosition,validFrontPosition} from './battle-frontline.js';
+import {unitWeaponType} from './monster-loadouts.js';
 export const FRONTLINE_SHAPES=['single','cross4','around8','row','column','side_all'];
 export const FRONTLINE_ORDERS=['front_to_back','back_to_front','left_to_right','right_to_left'];
 export function frontlineProfile(data,source,skill,id){
  if(skill.frontlineTargeting)return skill.frontlineTargeting;
- const r=id==='attack'?(data.game.battle?.frontlineWeaponRanges?.[data.items[source.equipment?.weapon]?.equipmentType]??[1,1]):skill.target==='self'?[0,0]:skill.target.includes('all')?[0,5]:skill.target==='ally'?[0,2]:[1,5];
+ const type=unitWeaponType(data,source);
+ const r=id==='attack'?(data.game.battle?.frontlineWeaponRanges?.[type==='thrown'?'bow':type]??[1,1]):skill.target==='self'?[0,0]:skill.target.includes('all')?[0,5]:skill.target==='ally'?[0,2]:[1,5];
  return {aim:'unit',range:{min:r[0],max:r[1]},allyRange:{min:0,max:2},area:{shape:skill.target.startsWith('all_')?'side_all':'single'},friendlyFire:false,resolution:'simultaneous',order:'front_to_back',reevaluate:'alive',damageSeries:{mode:'constant',basis:'power',start:1,step:0}};
 }
 // A dedicated shared coordinate is used only for area adjacency, never range.

@@ -1,4 +1,5 @@
 import {monsterEquipmentHit,monsterEquipmentStats,monsterEquipmentTurn,monsterWeaponType,recoverMonsterLoot} from './monster-equipment.js';
+import {unitWeaponType} from './monster-loadouts.js';
 import {regionalRoundEnd,regionalStopBleeding,regionalHit,regionalGuardHit,regionalIntercept,regionalDeflect,regionalRestriction,breakWaxSeal,regionalBuff,takeEmber} from './regional-monsters.js';
 import {beginBestiary, bestiaryTurn, bestiaryHit, ironIntercept, collectLoans, claimedMedicine, rememberSpell, afterBestiaryAttack, onPartyHealed} from './bestiary-combat.js';
 import {bestiaryHabits} from './bestiary-habits.js';
@@ -219,8 +220,8 @@ function regionalBurst(g,source,id){
 function isProjectile(data,source,skill,skillId) {
   if (skill.projectile) return true;
   if (skillId !== 'attack') return false;
-  if (source.instance) return source.classSkill === 'family_orc_10_cart' && source.tactics?.spent;
-  return data.items[source.equipment?.weapon]?.equipmentType === 'bow';
+  if (source.instance && source.classSkill === 'family_orc_10_cart' && source.tactics?.spent) return true;
+  return ['bow','thrown'].includes(unitWeaponType(data,source));
 }
 export function applySkill(engine,source,target,skill,skillId,enemySource=false,itemId=null,checkAccuracy=true,series=null,physicalPower=1,feedback=null,habitImpacts=null,trapAction=null){
   // One-off effects (including a monster's death burst) resolve as their own action.
@@ -758,6 +759,11 @@ function unbuffedTargets(engine,skill){
 }
 function supportTargets(engine,rule){
   const skill=engine.data.skills[rule.skill];
+  if(rule.target==='guarding'||rule.target==='bleeding'){
+    const s=engine.state;
+    return s.members.map(id=>s.actors[id]).filter(u=>battleAlive(s,u) &&
+      (rule.target==='guarding'?guardLevel(s.battle,u)>0:hasActiveStatus(engine.data,s,u,'bleeding')));
+  }
   return rule.target==='afflicted'?afflictedTargets(engine,skill):rule.target==='unbuffed'?unbuffedTargets(engine,skill):null;
 }
 function enemyContext(engine,enemy){
@@ -1097,6 +1103,7 @@ export function stepBattle(engine,intent={}){
  const actor=activeActor(engine);if(actor)return battleAction(engine,{action:stunned(b,s.actors[actor])||statusControl(engine.data,s,s.actors[actor])?'wait':'skill',skill:'guard',target:actor});
  const enemy=b.preemptive?.side==='enemies'?[...b.enemies].filter(e=>battleAlive(s,e)).sort((a,c)=>enemyStats(engine,c).agi-enemyStats(engine,a).agi)[0]:b.enemies.find(e=>unitKey(e)===b.turnQueue?.[b.turnIndex]);
  if(!enemy)return false;
+ if(intent.skill && enemy.armoryForm && !availableEnemySkills(engine,enemy).includes(intent.skill))return false;
  let selected;if(intent.skill){selected=gridEnemyChoices(engine,enemy,intent.skill).find(p=>p.id===intent.target);if(!selected)return false;}
  const act=()=>{if(!selected)enemyAction(engine,enemy);else consumeEnemyActionBuffs(engine,enemy,()=>{clearGuard(b,enemy,true);if(!consumeStun(engine,enemy)&&!actionOverridden(engine,enemy))performSkill(engine,enemy,selected);});};
  if(b.preemptive){act();if(--b.preemptive.remaining===0)delete b.preemptive;}
