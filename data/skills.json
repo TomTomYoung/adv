@@ -19320,5 +19320,328 @@
       "trajectory": "piercing",
       "friendlyFire": false
     }
+  },
+  "wax_shield_bash": {
+    "name": "蜜蝋盾の押し返し",
+    "mp": 0,
+    "target": "enemy",
+    "description": "防御中の隊員1人の防御を崩し、次の行動を1回封じて物理大ダメージを与えます。",
+    "effects": [
+      {
+        "type": "stun",
+        "breakGuard": true,
+        "count": 1
+      },
+      {
+        "type": "damage",
+        "formula": "heavy",
+        "element": "physical"
+      }
+    ],
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 1
+      },
+      "area": {
+        "shape": "single"
+      },
+      "trajectory": "direct",
+      "friendlyFire": false
+    },
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 5
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 2
+      },
+      "area": {
+        "shape": "single"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    }
+  },
+  "flower_lance_dive": {
+    "name": "花槍の急降下",
+    "mp": 0,
+    "target": "enemy",
+    "description": "構えた槍で隊員1人を貫き、出血を1段付けます。フロントラインでは後衛にも届きます。",
+    "effects": [
+      {
+        "type": "damage",
+        "formula": "pierce",
+        "element": "physical"
+      },
+      {
+        "type": "status",
+        "status": "bleeding"
+      }
+    ],
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 2
+      },
+      "area": {
+        "shape": "single"
+      },
+      "trajectory": "piercing",
+      "friendlyFire": false
+    },
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 5
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 2
+      },
+      "area": {
+        "shape": "single"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    }
+  },
+  "needle_first": {
+    "name": "決闘の初太刀",
+    "mp": 0,
+    "target": "enemy",
+    "description": "隊員1人を細剣で突き、出血を1段付けます。",
+    "effects": [
+      {
+        "type": "damage",
+        "formula": "physical",
+        "element": "physical"
+      },
+      {
+        "type": "status",
+        "status": "bleeding"
+      }
+    ],
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 2
+      },
+      "area": {
+        "shape": "single"
+      },
+      "trajectory": "piercing",
+      "friendlyFire": false
+    },
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 5
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 2
+      },
+      "area": {
+        "shape": "single"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    }
+  },
+  "needle_reprise": {
+    "name": "返しの二突き",
+    "mp": 0,
+    "target": "enemy",
+    "hitCount": 2,
+    "description": "出血中の隊員1人を狙い、細剣で2回攻撃します。",
+    "effects": [
+      {
+        "type": "damage",
+        "formula": "physical",
+        "element": "physical"
+      }
+    ],
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 5
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 2
+      },
+      "area": {
+        "shape": "single"
+      },
+      "friendlyFire": false,
+      "resolution": "sequential",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    },
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 1
+      },
+      "area": {
+        "shape": "single"
+      },
+      "trajectory": "direct",
+      "friendlyFire": false
+    }
+  },
+  "amber_communion": {
+    "name": "琥珀杯の聖蜜",
+    "mp": 2,
+    "target": "ally",
+    "description": "HPが半分以下の魔物1体の毒と出血を取り除き、HPを回復します。",
+    "effects": [
+      {
+        "type": "cleanse",
+        "statuses": [
+          "poison"
+        ]
+      },
+      {
+        "type": "cleanse",
+        "statuses": [
+          "bleeding"
+        ]
+      },
+      {
+        "type": "heal",
+        "formula": "heal"
+      }
+    ],
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 4
+      },
+      "area": {
+        "shape": "single"
+      },
+      "trajectory": "indirect",
+      "friendlyFire": false
+    },
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 2
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 2
+      },
+      "area": {
+        "shape": "single"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    }
+  },
+  "mourning_vow": {
+    "name": "喪章の弔剣",
+    "mp": 0,
+    "target": "enemy",
+    "description": "隊員1人に物理大ダメージを与え、次の行動を1回封じます。",
+    "effects": [
+      {
+        "type": "damage",
+        "formula": "heavy",
+        "element": "physical"
+      },
+      {
+        "type": "stun",
+        "count": 1
+      }
+    ],
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 1
+      },
+      "area": {
+        "shape": "single"
+      },
+      "trajectory": "direct",
+      "friendlyFire": false
+    },
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 5
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 2
+      },
+      "area": {
+        "shape": "single"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    }
   }
 }

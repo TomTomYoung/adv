@@ -16166,6 +16166,56 @@ export const referenceData={
       "file": "battle-rewards.json",
       "path": [
         "drops",
+        "mourning_knight_bee",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "amber_grail_bee",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "needle_duelist_bee",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "flower_errant_bee",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "wax_knight_bee",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
         "ashigaru_ant",
         "item"
       ],
@@ -54491,6 +54541,24 @@ export const referenceData={
       },
       "reg_sortie": {
         "name": "騎士団突撃"
+      },
+      "wax_shield_bash": {
+        "name": "蜜蝋盾の押し返し"
+      },
+      "flower_lance_dive": {
+        "name": "花槍の急降下"
+      },
+      "needle_first": {
+        "name": "決闘の初太刀"
+      },
+      "needle_reprise": {
+        "name": "返しの二突き"
+      },
+      "amber_communion": {
+        "name": "琥珀杯の聖蜜"
+      },
+      "mourning_vow": {
+        "name": "喪章の弔剣"
       }
     },
     "items": {
@@ -55924,6 +55992,26 @@ export const referenceData={
       "marshal_bee": {
         "name": "蜂騎士団長",
         "sprite": "monster_marshal_bee"
+      },
+      "wax_knight_bee": {
+        "name": "蜜蝋の白騎士",
+        "sprite": "monster_wax_knight_bee"
+      },
+      "flower_errant_bee": {
+        "name": "花遍歴の槍騎士",
+        "sprite": "monster_flower_errant_bee"
+      },
+      "needle_duelist_bee": {
+        "name": "針折りの決闘卿",
+        "sprite": "monster_needle_duelist_bee"
+      },
+      "amber_grail_bee": {
+        "name": "琥珀杯の聖騎士",
+        "sprite": "monster_amber_grail_bee"
+      },
+      "mourning_knight_bee": {
+        "name": "蜂后の喪章騎士",
+        "sprite": "monster_mourning_knight_bee"
       }
     },
     "encounters": {
@@ -92571,6 +92659,11 @@ export const referenceData={
   },
   "assets": {
     "images": {
+      "monster_mourning_knight_bee": "assets/images/monsters/regiments/mourning_knight_bee.webp",
+      "monster_amber_grail_bee": "assets/images/monsters/regiments/amber_grail_bee.webp",
+      "monster_needle_duelist_bee": "assets/images/monsters/regiments/needle_duelist_bee.webp",
+      "monster_flower_errant_bee": "assets/images/monsters/regiments/flower_errant_bee.webp",
+      "monster_wax_knight_bee": "assets/images/monsters/regiments/wax_knight_bee.webp",
       "monster_ashigaru_ant": "assets/images/monsters/regiments/ashigaru_ant.webp",
       "monster_bulwark_ant": "assets/images/monsters/regiments/bulwark_ant.webp",
       "monster_bowyer_ant": "assets/images/monsters/regiments/bowyer_ant.webp",

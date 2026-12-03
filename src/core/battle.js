@@ -486,7 +486,7 @@ function physicalGuardIntercept(engine,source,targets,skill,id){
     unit.rollingShellRound!==b.round && battleAlive(s,unit) && !stunned(b,unit) && !statusControl(data,s,unit));
   const guard=shell??b.enemies.find(unit=>{
     const kit=unit.monsterKit;
-    if(unit===target || !['pavise','azure_shield'].includes(kit?.role) || kit.piece?.at!==unit.instance ||
+    if(unit===target || !['pavise','azure_shield','wax_shield'].includes(kit?.role) || kit.piece?.at!==unit.instance ||
        data.enemies[unit.id].ecology!==data.enemies[target.id].ecology ||
        !battleAlive(s,unit) || stunned(b,unit) || statusControl(data,s,unit))return false;
     return b.buffs.some(entry=>entry.target===unitKey(unit) && entry.id==='exp_parry80' && entry.sourceSkill==='reg_guard_line' && entry.remaining>0);
