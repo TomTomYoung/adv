@@ -5,9 +5,11 @@ import {isFrontline} from '../core/battle-frontline.js';
 import {isGrid} from '../core/battle-grid.js';
 import {gridSkillView} from './battle-grid-projection.js';
 import {effectiveSkill,skillGrowthView} from '../core/skill-levels.js';
+import {classLevel,classBattleCount,weaponProficiency} from '../core/skill-progression.js';
+import {commandGroupDefinition,skillCommandFields} from '../core/skill-commands.js';
 import {dungeonEffectActive} from '../core/dungeons.js';
 import {clone} from '../core/expression.js';
-import {actorJob,grantsFor,jobChangePlan,fieldActionPlan,canEquip} from '../core/jobs.js';
+import {actorJob,grantsFor,grantAvailable,jobChangePlan,fieldActionPlan,canEquip} from '../core/jobs.js';
 import {buffView} from '../core/buffs.js';
 import {battleSkillPlan,enemyStats} from '../core/battle.js';
 import {abilityCategory} from './character-profile.js';
@@ -24,18 +26,23 @@ export function passiveText(values){
 }
 export function jobCatalog(engine){
   const d=engine.data;
-  return Object.values(d.jobs??{}).map(job=>({id:job.id,name:job.name,role:job.role,limitation:job.limitation,growth:clone(job.growth),equipment:clone(job.equipment),passives:passiveText(job.passives),grants:job.grants.map(g=>({id:g.skill,level:g.level,api:g.api,name:(g.api==='battle.skill'?d.skills[g.skill]:d.fieldAbilities[g.skill]).name}))}));
+  return Object.values(d.jobs??{}).map(job=>({id:job.id,name:job.name,role:job.role,limitation:job.limitation,growth:clone(job.growth),equipment:clone(job.equipment),passives:passiveText(job.passives),commandGroups:(job.commandGroups??[]).map(id=>commandGroupDefinition(d,id)),grants:job.grants.map(g=>({id:g.skill,level:g.level,classLevel:g.classLevel??null,api:g.api,name:(g.api==='battle.skill'?d.skills[g.skill]:d.fieldAbilities[g.skill]).name}))}));
+}
+export function projectSkillCommand(engine,id,skillId,field=false){
+  const grant=grantsFor(engine.data,engine.state,id).find(g=>g.skill===skillId&&(g.api==='battle.skill')!==field&&grantAvailable(engine.data,engine.state,id,g));
+  return skillCommandFields(engine.data,engine.state,id,skillId,{grant,field});
 }
 export function projectActorJob(engine,id){
   const d=engine.data,s=engine.state,a=s.actors[id],job=actorJob(d,s,id);
   if(!job)return {};
   return {
-    job:job.id,class:job.name,role:job.role,passives:passiveText(job.passives),growth:clone(job.growth),
+    job:job.id,class:job.name,role:job.role,passives:passiveText(job.passives),growth:clone(job.growth),classLevel:classLevel(d,s,id,job.id),classBattles:classBattleCount(s,id,job.id),
+    weaponProficiencies:(d.jobProfile?.equipmentTypes?.weapon??[]).map(type=>({type,uses:weaponProficiency(s,id,type)})),
     growthHistory:Object.entries(a.growthHistory).filter(([,count])=>count>0).map(([id,count])=>({id,name:id==='legacy'?'旧版の成長':d.jobs[id].name,count})),
     buffs:buffView(d,s.battle,`actor:${id}`).map(b=>({...b,name:b.name+(dungeonEffectActive(d,s,'buff',b.id)?'':'（停止中）')})),
     covering:(s.battle?.covers??[]).filter(c=>c.sourceActor===id).map(c=>({name:d.actors[c.target.slice(6)].name,remaining:c.remaining})),
-    jobOptions:Object.values(d.jobs).map(j=>{const plan=jobChangePlan(d,s,id,j.id);return {id:j.id,current:j.id===a.job,enabled:plan.ok,reason:plan.reason??'',stats:plan.ok?clone(plan.stats):null,returned:(plan.returned??[]).map(item=>d.items[item].name)};}),
-    fieldAbilities:grantsFor(d,s,id).filter(g=>g.api!=='battle.skill'&&a.level>=g.level).map(g=>{const spec=effectiveSkill(d,s,id,g.skill),plan=fieldActionPlan(d,s,id,g.skill);return {id:g.skill,...skillGrowthView(d,s,id,g.skill),targets:(plan.targets??[]).map(t=>({...t,enabled:fieldActionPlan(d,s,id,g.skill,t.id).ok})),category:abilityCategory(g.skill,true),name:spec.name,level:g.level,mp:spec.mp,description:spec.description,enabled:plan.ok,reason:plan.reason??''};})
+    jobOptions:Object.values(d.jobs).map(j=>{const plan=jobChangePlan(d,s,id,j.id);return {id:j.id,current:j.id===a.job,classLevel:classLevel(d,s,id,j.id),battles:classBattleCount(s,id,j.id),enabled:plan.ok,reason:plan.reason??'',stats:plan.ok?clone(plan.stats):null,returned:(plan.returned??[]).map(item=>d.items[item].name)};}),
+    fieldAbilities:grantsFor(d,s,id).filter(g=>g.api!=='battle.skill'&&grantAvailable(d,s,id,g)).map(g=>{const spec=effectiveSkill(d,s,id,g.skill),plan=fieldActionPlan(d,s,id,g.skill);return {id:g.skill,field:true,...skillCommandFields(d,s,id,g.skill,{grant:g,field:true,skill:spec}),...skillGrowthView(d,s,id,g.skill),targets:(plan.targets??[]).map(t=>({...t,enabled:fieldActionPlan(d,s,id,g.skill,t.id).ok})),category:abilityCategory(g.skill,true),name:spec.name,level:g.level,classLevel:g.classLevel??null,mp:spec.mp,description:spec.description,enabled:plan.ok,reason:plan.reason??''};})
   };
 }
 export function projectBattleSkills(engine,id){
@@ -48,7 +55,7 @@ export function projectBattleSkills(engine,id){
     const paid=trapSpellCost(engine,s.actors[id],skillId,skill);
     const cost=[skillId==='trap_chime'?'15G':'',skill.mp?`MP${paid.mp}`:'',skill.hp?`HP${skill.hp}`:'',...Object.entries(skill.materials??{}).map(([item,n])=>`${d.items[item].name}×${n}`)].filter(Boolean).join(' / ');
     const trapChoices=skill.effects.some(e=>e.type==='trigger_trap')?inducibleTraps(s).map(t=>({id:trapKey(t),label:trapLabel(engine,t)})):null;
-    return {id:skillId,...(trapChoices?{trapChoices}:{}),...clone(skill),...skillGrowthView(d,s,id,skillId),enabled,availability,...(grid??{}),cost,reason:enabled?'':values[0]?.reason??'対象がありません。'};
+    return {id:skillId,...(trapChoices?{trapChoices}:{}),...clone(skill),...projectSkillCommand(engine,id,skillId),...skillGrowthView(d,s,id,skillId),enabled,availability,...(grid??{}),cost,reason:enabled?'':values[0]?.reason??'対象がありません。'};
   });
 }
 export function projectEnemyJob(engine,enemy){

@@ -12,6 +12,8 @@ import {resumeFrontlineAsClassic} from './frontline-lifecycle.js';
 import {resumeGridAsClassic} from './battle-grid.js';
 import {nextFormation,setFormation} from './battle-formation.js';
 import {syncSkillGrowth} from './skill-levels.js';
+import {recordWeaponUse} from './skill-progression.js';
+import {learnAfterAction} from './skill-learning.js';
 import {oilStepSaved,expireOilSaving,clearExpeditionTrip} from './expedition-field.js';
 import {advanceCampRoute} from './camp-route.js';
 import {stepScouting,returnRecon,clearScoutingTrip,camouflageRate,expireScoutingEffects} from './scouting.js';
@@ -447,7 +449,11 @@ export class GameEngine {
     const item=this.data.items[itemId];if(!item||!item.field||!(this.state.inventory[itemId]>0)||!this.state.members.includes(actorId))return false;
     if(!dungeonEffectActive(this.data,this.state,'item',itemId)||item.battleSkill&&dungeonAbilityReason(this.data,this.state,item.battleSkill,'battle.skill')){this.notify('この場所では道具の術を使用できません。');return false;}
     const wetReason=ignitionReason(this.data,this.state);if(wetReason&&this.data.scripts[item.script]?.commands.some(c=>c.op==='light.refill')){this.notify(wetReason);return false;}
-    this.give(itemId,-1);this.eventCue('item');this.run(item.script,{target:actorId});return true;
+    this.give(itemId,-1);this.eventCue('item');this.run(item.script,{target:actorId});
+    // Medicinal items reuse their battle effects to identify the tool action.
+    // Attribute it to the actual user, never to the treatment recipient.
+    if(item.battleSkill&&recordWeaponUse(this,user.actor,item.battleSkill,{itemId,skill:this.data.skills[item.battleSkill]}))learnAfterAction(this,user.actor,item.battleSkill,{itemId});
+    return true;
   }
   setPortableFire(command){setPortableFire(this.data,this.state,command,this);}
   save(){return JSON.stringify({saveVersion:1,...(Object.values(this.state.actors).some(a=>a.level>=30)?{levelCap:this.data.system.maxLevel}:{}),gameId:this.data.game.id,contentVersion:this.data.game.version,scenarioEdition:this.state.scenarioEdition,...(this.state.scenarioRevision?{scenarioRevision:this.state.scenarioRevision}:{}),state:clone(this.state)});}

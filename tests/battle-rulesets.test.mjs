@@ -83,6 +83,19 @@ test('mode tables identify operands, costs and bounds, including inherited value
  same('trap_disarm','解除した罠を回収','あり','技能Lv3　探索効果');
 });
 
+test('skill references distinguish class level, character level, weapon learning and class/equipment permission',()=>{
+ const entries=battleRuleEntries(data),rows=id=>entries.find(entry=>entry.id===id&&['skill','magic'].includes(entry.category)).groups.flatMap(group=>group.rows);
+ const value=(id,label)=>rows(id).find(row=>row.label===label)?.classic;
+ assert.match(value('class_rearguard','職業での習得'),/戦士 クラスLv2/);
+ assert.match(value('water_wall','人物固有の習得'),/アダ 人物Lv3/);
+ assert.equal(value('watergate_spellblade','使用できるクラス'),'魔法剣士');
+ assert.equal(value('watergate_spellblade','必要な装備品'),data.items.exp_t2_sword.name);
+ assert.equal(value('watergate_spellblade','表示するコマンド'),'剣技');
+ assert.match(value('watergate_spellblade','必要な使用経験'),/20回/);
+ assert.equal(value('spark_sword_flash','確定習得'),'なし');
+ assert.equal(value('spark_sword_flash','実行時の閃き確率'),'4%');
+});
+
 test('every configured effect at every learned level has a labeled pair of cells, including its formula and self effects',()=>{
  const list=battleRuleEntries(data);
  for(const [id,base] of Object.entries(data.skills)){

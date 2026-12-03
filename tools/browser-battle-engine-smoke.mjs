@@ -187,7 +187,8 @@ try{
   for(const layout of ['normal','scene']){
    await page.selectOption('#engine-layout',layout);await frame.waitForFunction(l=>battlePlaytest.layout===l,layout);
    assert.equal(await frame.evaluate(()=>battlePlaytest.engine.save()),initial);
-   await frame.locator('[data-focus="battle-menu:skills"]').click();await frame.locator('[data-focus="skill:lab_strike"]').click();
+   const group=await frame.evaluate(()=>battlePlaytest.model.battle.commandGroups.find(group=>group.skills.includes('lab_strike')).id);
+   await frame.locator(`[data-focus="battle-menu:${group}"]`).click();await frame.locator('[data-focus="skill:lab_strike"]').click();
    const target=frame.locator('[data-focus="front:choice:enemy:enemy_0"]');
    await frame.locator('[data-focus="battle:back"]').focus();
    await target.focus();
@@ -207,7 +208,7 @@ try{
   }
   // Two player commands then the production queue automatically executes enemies.
   for(let i=0;i<2;i++){
-   if(!await frame.locator('[data-focus="skill:lab_strike"]').count())await frame.locator('[data-focus="battle-menu:skills"]').click();
+   if(!await frame.locator('[data-focus="skill:lab_strike"]').count()){const group=await frame.evaluate(()=>battlePlaytest.model.battle.commandGroups.find(group=>group.skills.includes('lab_strike')).id);await frame.locator(`[data-focus="battle-menu:${group}"]`).click();}
    await frame.locator('[data-focus="skill:lab_strike"]').click();await frame.locator('[data-focus="front:choice:enemy:enemy_0"]').press('Enter');
   }
   assert.equal(await frame.evaluate(()=>battlePlaytest.engine.state.battle.round),2);

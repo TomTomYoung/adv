@@ -3,6 +3,7 @@ import {damageExampleNote, monsterActionEffects} from './application/skill-effec
 import {gearStages, guideActor, guideBands, loadGuide, monsterFloorText, monsterLevelRows} from './application/labyrinth-guide.js';
 import {conditionText, monsterGroups, targetText} from './application/monster-catalog.js';
 import {STAT_KEYS} from './core/jobs.js';
+import {classBattleThresholds} from './core/skill-progression.js';
 
 import {medicineChoices} from './core/medicines.js';
 import {trapSkillChoices} from './core/trap-skills.js';
@@ -107,7 +108,7 @@ function updateSummary(card, stats, footer) {
   card.querySelector('.entry-footer').textContent = footer;
 }
 
-function drawAllyGrid(level, mode) {
+function drawAllyGrid(level, mode, trainingLevel) {
   const grid = $('ally-grid');
   for (const [id, actor] of Object.entries(data.actors)) {
     const job = actor.initialJob;
@@ -117,7 +118,7 @@ function drawAllyGrid(level, mode) {
       card.id = 'ally-card-' + id;
       grid.append(card);
     }
-    const {stats, gear} = guideActor(data, id, job, level, mode);
+    const {stats, gear} = guideActor(data, id, job, level, mode, trainingLevel);
     updateSummary(card, stats, equipmentText(gear));
   }
 }
@@ -286,10 +287,10 @@ function drawMonster(id) {
   card.append(actions, habits, detail);
   $('monster-sheet').replaceChildren(card);
 }
-function drawActor(id, job, level, mode) {
-  const def = data.actors[id], row = guideActor(data, id, job, level, mode);
+function drawActor(id, job, level, mode, trainingLevel) {
+  const def = data.actors[id], row = guideActor(data, id, job, level, mode, trainingLevel);
   const card = el('article', undefined, 'card'), header = el('div', undefined, 'card-head'), heading = el('div');
-  heading.append(el('h3', def.name + '　Lv' + level), el('p', '育成職　' + data.jobs[job].name + '（Lv1から継続）'));
+  heading.append(el('h3', def.name + '　人物Lv' + level), el('p', '育成職　' + data.jobs[job].name + '（人物Lv1から継続）'),el('p','クラスLv'+row.classLevel+'（実戦'+row.classBattles+'回を想定）'));
   header.append(image(data.assets.images[def.portrait]), heading);
   const params = block(), stats = el('dl', undefined, 'stats');
   for (const key of STAT_KEYS) {
@@ -309,13 +310,14 @@ function drawActor(id, job, level, mode) {
   if (row.gear.requirement) gear.append(el('p', '武器の解放条件　' + row.gear.requirement));
   if (mode !== 'none' && row.gear.stage !== 'none') gear.append(el('p', job === def.initialJob
     ? '武器種と防具はクエスト試遊の人物別装備に準拠します。' : '転職時は、育成職が装備できる武器・防具を想定しています。'));
-  const skills = block('このレベルまでに習得するスキル');
+  const skills = block('指定した人物Lv・クラスLvで習得するスキル');
   for (const [label, grants] of [['戦闘', row.grants.filter(g => g.api === 'battle.skill')], ['探索', row.grants.filter(g => g.api !== 'battle.skill')]]) {
     const group = el('div', undefined, 'skillrow'), list = el('div', undefined, 'skills');
     group.append(el('strong', label, 'tag'));
-    for (const g of grants.slice().sort((a,b) => a.level - b.level)) {
+    for (const g of grants.slice().sort((a,b) => (a.classLevel??a.level) - (b.classLevel??b.level))) {
       const item = el('span');
-      item.append(el('small', 'Lv' + g.level, 'tag'), document.createTextNode(skillName(g)));
+      const requirement=[g.classLevel?'クラスLv'+g.classLevel:'',!g.classLevel||g.level>1?'人物Lv'+g.level:''].filter(Boolean).join('・');
+      item.append(el('small', requirement, 'tag'), document.createTextNode(skillName(g)));
       list.append(item);
     }
     if (!grants.length) list.append(el('span', 'なし'));
@@ -333,23 +335,23 @@ function drawActor(id, job, level, mode) {
 function equipmentText(gear) {
   return Object.values(gear.equipment).map(id => data.items[id].name).join('・') || '装備なし';
 }
-function drawGrowth(id, job, selected, mode) {
+function drawGrowth(id, job, selected, mode, trainingLevel) {
   const container = $('growth');
   if (!$('levels').open) return;
   const scroll = el('div', undefined, 'scroll'), table = el('table'), head = table.createTHead().insertRow();
   scroll.tabIndex = 0; scroll.setAttribute('aria-label', 'レベルごとの成長一覧');
-  table.createCaption().textContent = data.actors[id].name + '・' + data.jobs[job].name + '／装備込みの能力値';
-  for (const label of ['Lv', ...STAT_KEYS.map(k => data.jobProfile.statNames[k]), '想定装備', '新規習得']) {
+  table.createCaption().textContent = data.actors[id].name + '・' + data.jobs[job].name + ' クラスLv'+trainingLevel+'固定／装備込みの能力値';
+  for (const label of ['人物Lv', ...STAT_KEYS.map(k => data.jobProfile.statNames[k]), '想定装備', '人物Lvで解放される技能']) {
     const th = el('th', label); th.scope = 'col'; head.append(th);
   }
   const body = table.createTBody();
   for (let level = 1; level <= data.system.maxLevel; level++) {
-    const row = guideActor(data, id, job, level, mode);
+    const row = guideActor(data, id, job, level, mode, trainingLevel);
     const tr = body.insertRow(), th = el('th', String(level)); th.scope = 'row'; tr.append(th);
     if (level === selected) tr.classList.add('picked');
     for (const k of STAT_KEYS) tr.insertCell().textContent = row.stats[k];
     tr.insertCell().textContent = equipmentText(row.gear);
-    tr.insertCell().textContent = row.grants.filter(g => g.level === level).map(skillName).join('、') || '―';
+    tr.insertCell().textContent = row.grants.filter(g => g.level === level&&(!g.classLevel||g.level>1)).map(skillName).join('、') || '―';
   }
   scroll.append(table);
   container.replaceChildren(scroll);
@@ -359,14 +361,16 @@ function refreshAlly() {
   const input = $('level');
   const level = input.valueAsNumber;
   if (!Number.isInteger(level) || level < 1 || level > data.system.maxLevel) return;
+  const trainingLevel=$('class-level').valueAsNumber;
+  if(!Number.isInteger(trainingLevel)||trainingLevel<1||trainingLevel>classBattleThresholds(data).length)return;
   const mode = $('gear').value;
   if ($('ally-detail').hidden) {
-    drawAllyGrid(level, mode);
+    drawAllyGrid(level, mode, trainingLevel);
     return;
   }
   const id = $('actor').value, job = $('job').value;
-  drawActor(id, job, level, mode);
-  drawGrowth(id, job, level, mode);
+  drawActor(id, job, level, mode, trainingLevel);
+  drawGrowth(id, job, level, mode, trainingLevel);
 }
 function changeActor() {
   const initial = data.actors[$('actor').value].initialJob;
@@ -458,6 +462,7 @@ async function init() {
   $('monster-search').addEventListener('input', filterMonsters);
   $('monster').addEventListener('change', () => { location.hash = familyPath(listedFamily) + '/' + $('monster').value; });
   $('level').max = data.system.maxLevel;
+  $('class-level').max=classBattleThresholds(data).length;
   $('group-mode').addEventListener('change', () => { fillBandOptions(); drawGroups(); });
   $('source').addEventListener('change', () => { fillBandOptions(); drawGroups(); });
   $('band').addEventListener('change', drawGroups);
@@ -472,6 +477,8 @@ async function init() {
     input.value = Math.min(data.system.maxLevel, Math.max(1, Math.trunc(input.valueAsNumber) || 1));
     refreshAlly();
   });
+  $('class-level').addEventListener('input',refreshAlly);
+  $('class-level').addEventListener('change',()=>{const input=$('class-level');input.value=Math.min(classBattleThresholds(data).length,Math.max(1,Math.trunc(input.valueAsNumber)||1));refreshAlly();});
   $('levels').addEventListener('toggle', refreshAlly);
   window.addEventListener('hashchange', switchPage);
   drawBattleReferences(); drawGroups(); switchPage(); $('status').hidden = true;

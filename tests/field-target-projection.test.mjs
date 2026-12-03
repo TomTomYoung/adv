@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {newGame} from './helpers.mjs';
+import {newGame,setClassLevelForTest} from './helpers.mjs';
 import {projectGame} from '../src/application/projection.js';
 import {projectFieldSkillTargets} from '../src/application/character-profile.js';
 
@@ -16,7 +16,7 @@ test('field targets retain names, party order and ability restrictions without m
 });
 
 test('group targets provide one party operation while self skills name only the caster',()=>{
-  const g=newGame();g.award(0,3600);assert.ok(g.dispatch({type:'job.change',actor:'ada',job:'monk'}));g.state.actors.ada.hp=1;g.state.actors.ada.statuses=['wet'];g.state.actors.nio.hp=0;
+  const g=newGame();setClassLevelForTest(g,'sera',10);setClassLevelForTest(g,'ada',10,'monk');g.award(0,3600);assert.ok(g.dispatch({type:'job.change',actor:'ada',job:'monk'}));g.state.actors.ada.hp=1;g.state.actors.ada.statuses=['wet'];g.state.actors.nio.hp=0;
   const saved=g.save(),groups=projectFieldSkillTargets(g,'sera','purify'),[group]=groups;
   assert.equal(groups.length,1);
   assert.equal(group.name,'仲間全員');assert.equal(group.id,'sera');assert.equal(group.enabled,true);

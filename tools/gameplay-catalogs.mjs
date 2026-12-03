@@ -20,12 +20,14 @@ const costText=(data,spec)=>{
   return values.length?values.join(' / '):'なし';
 };
 const compact=(values,limit=6)=>values.length<=limit?values.join('・'):`${values.slice(0,limit).join('・')}ほか${values.length-limit}件`;
-const grants=(data,id,api=null)=>Object.values(data.jobs??{}).flatMap(job=>(job.grants??[]).filter(g=>g.skill===id&&(!api||g.api===api)).map(g=>`${job.name} Lv${g.level}`));
+const grants=(data,id,api=null)=>Object.values(data.jobs??{}).flatMap(job=>(job.grants??[]).filter(g=>g.skill===id&&(!api||g.api===api)).map(g=>`${job.name} ${g.classLevel?`クラスLv${g.classLevel}`:`人物Lv${g.level}`}`));
 const enemyUsers=(data,id)=>Object.values(data.enemies??{}).filter(enemy=>(enemy.ai??[]).some(rule=>rule.skill===id)).map(enemy=>enemy.name);
 const itemUsers=(data,id)=>Object.values(data.items??{}).filter(item=>item.battleSkill===id).map(item=>item.name);
 const usage=(data,id,api)=>{
   const values=[];
   const product=data.expedition?.products[id];if(product)values.push(`技能教習所：宝石${product.price}、${product.tier===1?'給油修理':'中継起動'}後。対応職：${compact(product.jobs.map(j=>data.jobs[j].name))}`);
+  const learning=data.skills?.[id]?.learn;
+  if(learning){const weapon=learning.weapon?data.items[learning.weapon].name:learning.weaponType;values.push(`${weapon}の関係行動${learning.uses}回${learning.mode==='spark'?`以後、${learning.skills.map(s=>data.skills[s].name).join('・')}の戦闘使用時${learning.chance*100}%で閃き（確定習得なし）`:'で習得'}`);}
   if(api==='battle.skill'&&(data.jobProfile?.commonSkills??[]).includes(id))values.push('全職共通');
   for (const [actor, skills] of Object.entries(data.jobProfile?.personalSkills ?? {})) {
     if (skills[id]) values.push(`${data.actors[actor].name} Lv${skills[id]}`);

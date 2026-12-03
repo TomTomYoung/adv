@@ -28,6 +28,8 @@
 
 [JOB_SYSTEM.md](JOB_SYSTEM.md)：30職、技能・成長・装備・探索特技。
 
+[SKILL_ACQUISITION_AND_COMMANDS.md](SKILL_ACQUISITION_AND_COMMANDS.md)：2026-12-03更新。武器の関係行動回数、戦闘回数によるクラスLv、確定習得と閃き専用の区別、クラス・本人ごとの最上位コマンド、複合使用制約と旧セーブの権限保持。
+
 [SCOUT_SKILLS.md](SCOUT_SKILLS.md)：斥候の罠解除・罠発見・奇襲・索敵・哨戒・迷彩・偵察の採用仕様。
 
 [SKILL_LEVELS.md](SKILL_LEVELS.md)：技能Lvと人物Lv・使用回数・武器回数・イベント等を組み合わせる成長条件。

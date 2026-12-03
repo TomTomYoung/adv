@@ -50,7 +50,7 @@ for(const View of [GameView,SceneView])test(`${View.name}: party cards show both
   const v=new View(root,intent=>{const ok=g.dispatch(intent);v.render(projectGame(g));return ok;},{status(){},soundEnabled:()=>false,effectsMode:()=> 'off',menu(){},help(){}});v.tab='location';v.render(projectGame(g));
   const el=key=>[...root.querySelectorAll('[data-focus]')].find(e=>e.dataset.focus===key),click=key=>{assert.ok(el(key),key);assert.ok(!el(key).disabled,key);el(key).click();};
   const cards=[...root.querySelectorAll('.frontline-member')];assert.equal(cards.length,6);assert.match(cards[5].textContent,/後衛.*HP.*MP.*戦闘不能/);
-  const ids=g.state.members;click('battle-menu:skills');click('skill:lab_revive');assert.equal(el('front:choice:actor:'+ids[5]).disabled,false);const before=g.save();click('front:choice:actor:'+ids[1]);assert.notEqual(g.save(),before);assert.equal(g.state.battle.frontline.rows,2);
+  const ids=g.state.members,reviveGroup=v.model.battle.commandGroups.find(group=>group.skills.includes('lab_revive')).id;click('battle-menu:'+reviveGroup);click('skill:lab_revive');assert.equal(el('front:choice:actor:'+ids[5]).disabled,false);const before=g.save();click('front:choice:actor:'+ids[1]);assert.notEqual(g.save(),before);assert.equal(g.state.battle.frontline.rows,2);
   click('battle:move');
   const current=el('front:choice:depth:0');assert.equal(current.disabled,true);
   const beforeMove=g.save();current.click();assert.equal(g.save(),beforeMove);
@@ -64,6 +64,6 @@ for(const View of [GameView,SceneView])test(`${View.name}: retained enemy body s
   const g=createTesterEngine(data,testerPreset(data,'zombies'),{manualTurns:false}),root=document.createElement('div');document.body.append(root);
   const v=new View(root,intent=>{const ok=g.dispatch(intent);v.render(projectGame(g));return ok;},{status(){},soundEnabled:()=>false,effectsMode:()=> 'off',menu(){},help(){}});v.tab='location';v.render(projectGame(g));
   const click=key=>{const e=[...root.querySelectorAll('[data-focus]')].find(e=>e.dataset.focus===key);assert.ok(e&&!e.disabled,key);e.click();};
-  assert.equal(root.querySelectorAll('.frontline-down').length,1);click('battle-menu:skills');click('skill:lab_remove');click('front:choice:enemy:enemy_0');assert.equal(root.querySelectorAll('.frontline-down').length,0);v.destroy?.();
+  assert.equal(root.querySelectorAll('.frontline-down').length,1);const removeGroup=v.model.battle.commandGroups.find(group=>group.skills.includes('lab_remove')).id;click('battle-menu:'+removeGroup);click('skill:lab_remove');click('front:choice:enemy:enemy_0');assert.equal(root.querySelectorAll('.frontline-down').length,0);v.destroy?.();
  }finally{dom.restore();}
 });

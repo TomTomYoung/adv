@@ -17,6 +17,14 @@ const button=(text,callback,className='',disabled=false)=>{const b=node('button'
 const heading=(kicker,title)=>{const e=node('div','section-heading');e.append(node('span','eyebrow',kicker),node('h2','',title));return e;};
 const meter=(value,max,className)=>{const e=node('div',`meter ${className}`),fill=node('span');fill.style.width=`${Math.max(0,Math.min(100,value/max*100))}%`;e.append(fill);e.setAttribute('role','meter');e.setAttribute('aria-valuenow',value);e.setAttribute('aria-valuemin',0);e.setAttribute('aria-valuemax',max);return e;};
 const canSelectCombatant=unit=>unit.state!=='removed'&&(unit.hp>0||unit.feign);
+function battleCommandGroups(battle){
+  const skills=battle.skills.filter(skill=>!['attack','guard'].includes(skill.id));
+  if(battle.commandGroups)return battle.commandGroups.filter(group=>group.declared||group.skills.some(id=>skills.some(skill=>skill.id===id)));
+  // Detached fixtures and older display models have no command catalogue.
+  const groups=new Map();
+  for(const skill of skills){const id=skill.commandGroup??'skills';if(!groups.has(id))groups.set(id,{id,name:skill.commandName??(id==='magic'?'魔法':'スキル'),order:skill.commandOrder??50,skills:[]});groups.get(id).skills.push(skill.id);}
+  return [...groups.values()].sort((a,b)=>a.order-b.order);
+}
 export class GameView {
   constructor(root,dispatch,ui){this.bagActor=null;this.root=root;this.effects=new EffectsRenderer(root);this.playback=new BattlePlayback(this);this.castRenderer=new SceneCastRenderer();this.dispatch=dispatch;this.ui=ui;this.tab='location';this.dungeonFilter='all';this.query='';this.filter='open';this.selectedTarget=null;this.selectedAlly=null;}
   destroy(){this.playback.cancel();this.closeMap({restore:false});this.effects.destroy();this.castRenderer.destroy();}
@@ -66,7 +74,7 @@ export class GameView {
     this.tabNavigation=false;
     prepareControls(this.root);
     for(const scroll of snapshot.scrolls??[]){const e=[...this.root.querySelectorAll('[data-scroll]')].find(e=>e.dataset.scroll===scroll.key);if(e){e.scrollTop=scroll.top;e.scrollLeft=scroll.left;}}
-    const m=this.model,key=JSON.stringify([m.mode,m.town?.id,this.tab,m.dialog?[m.feedback?.session,m.feedback?.revision,m.dialog,this.page]:null,m.battle?[m.battle.round,m.battle.actorId,m.battle.event,m.battle.preemptive,m.battle.stunned,m.battle.control]:null,this.battleMenu,this.pendingBattleAction,this.inventoryAction,this.bagActor]);
+    const m=this.model,key=JSON.stringify([m.mode,m.town?.id,this.tab,m.dialog?[m.feedback?.session,m.feedback?.revision,m.dialog,this.page]:null,m.battle?[m.battle.round,m.battle.actorId,m.battle.event,m.battle.preemptive,m.battle.stunned,m.battle.control,this.battleTurn]:null,this.battleMenu,this.pendingBattleAction,this.inventoryAction,this.bagActor]);
     const same=key===this.inputKey;this.inputKey=key;
     if(same)for(const d of this.root.querySelectorAll('details')){const toggle=d.querySelector('summary button');if(snapshot.details.includes(toggle?.dataset.focus)){d.open=true;toggle.setAttribute('aria-expanded','true');}}
     if(this.ui.modalOpen?.())return;
@@ -304,8 +312,10 @@ export class GameView {
   battle(parent,m){
     if(!m.battle.enemies.some(e=>e.id===this.selectedTarget&&canSelectCombatant(e)))this.selectedTarget=m.battle.enemies.find(e=>e.hp>0&&canSelectCombatant(e))?.id;
     if(!m.party.some(a=>a.id===this.selectedAlly&&canSelectCombatant(a)))this.selectedAlly=m.party.find(canSelectCombatant)?.id;
-    const turn=JSON.stringify([m.feedback?.session,m.battle.round,m.battle.actorId,m.battle.event,m.battle.preemptive,m.battle.stunned,m.battle.control]);
+    const groups=battleCommandGroups(m.battle),actor=m.party.find(a=>a.id===m.battle.actorId);
+    const turn=JSON.stringify([m.feedback?.session,m.battle.mode,m.battle.round,m.battle.actorId,actor?.job,actor?.equipmentSlots,m.battle.event,m.battle.preemptive,m.battle.stunned,m.battle.control,groups.map(group=>[group.id,group.skills])]);
     if(turn!==this.battleTurn){this.pendingBattleAction=null;this.battleMenu=null;this.gridChoice=null;this.battleTurn=turn;}
+    if(this.battleMenu&&this.battleMenu!=='items'&&!groups.some(group=>group.id===this.battleMenu)){this.battleMenu=null;this.pendingBattleAction=null;this.gridChoice=null;}
     this.scene(parent,m);if(m.battle.event&&m.dialog){this.dialog(parent,m.dialog);return;}
     const section=node('div','battle-panel'),commands=node('section','battle-commands');section.dataset.mode=m.battle.mode;commands.setAttribute('aria-label','戦闘コマンド');
     if(m.battle.grid||m.battle.frontline){
@@ -349,16 +359,16 @@ export class GameView {
       }
       const back=button('戻る',()=>this.cancel());back.dataset.focus='battle:back';targets.append(back);commands.append(targets);
     }else{
-      const actions=node('div','battle-actions'),basic=new Set(['attack','guard']);
-      const label=this.battleMenu==='skills'?'スキル':this.battleMenu==='items'?'アイテム':'行動';actions.setAttribute('aria-label',label);
+      const actions=node('div','battle-actions'),basic=new Set(['attack','guard']),menu=groups.find(group=>group.id===this.battleMenu);
+      const label=menu?.name??(this.battleMenu==='items'?'アイテム':'行動');actions.setAttribute('aria-label',label);if(menu)actions.dataset.commandGroup=menu.id;
       if(this.battleMenu||!m.battle.frontline)commands.append(node('h3','battle-menu-title',this.battleMenu?label:'行動？'));
-      const appendSkill=s=>{const focus=`skill:${s.id}`,b=button(`${s.name}${s.skillLevel>1?` Lv${s.skillLevel}`:''}${s.cost?' '+s.cost:s.mp?' MP'+s.mp:''}`,()=>chooseAction('skill',s.id,s.trapChoices?'trap':s.target,s.name,focus),'',!s.enabled);b.dataset.focus=focus;b.title=s.reason||s.description||s.name;actions.append(b);};
-      if(this.battleMenu==='skills')for(const s of m.battle.skills.filter(s=>!basic.has(s.id)))appendSkill(s);
+      const appendSkill=s=>{const focus=`skill:${s.id}`,b=button(`${s.name}${s.skillLevel>1?` Lv${s.skillLevel}`:''}${s.cost?' '+s.cost:s.mp?' MP'+s.mp:''}`,()=>chooseAction('skill',s.id,s.trapChoices?'trap':s.target,s.name,focus),'',!s.enabled);b.dataset.focus=focus;b.title=s.reason||s.description||s.name;actions.append(b);if(!s.enabled&&s.reason){const reason=node('small','battle-skill-reason requirement',s.reason);reason.id=`battle-skill-reason-${s.id}`;b.setAttribute('aria-describedby',reason.id);actions.append(reason);}};
+      if(menu)for(const id of menu.skills){const skill=m.battle.skills.find(skill=>skill.id===id);if(skill)appendSkill(skill);}
       else if(this.battleMenu==='items')for(const item of m.battle.items){const focus=`battle-item:${item.id}`,b=button(`${item.name} ×${item.count}`,()=>chooseAction('item',item.id,item.target??'ally',item.name,focus),'',item.enabled===false);b.dataset.focus=focus;b.title=item.reason??'';actions.append(b);}
       else{
         for(const id of basic){const s=m.battle.skills.find(s=>s.id===id);if(s)appendSkill(s);}
-        for(const [id,title,hasEntries] of [['skills','スキル',m.battle.skills.some(s=>!basic.has(s.id))],['items','アイテム',m.battle.items.length>0]]){
-          const b=button(title,()=>{this.battleMenu=id;this.render(m);},'',!hasEntries);b.dataset.focus=`battle-menu:${id}`;actions.append(b);
+        for(const [id,title,hasEntries] of [...groups.map(group=>[group.id,group.name,group.skills.length>0]),['items','アイテム',m.battle.items.length>0]]){
+          const b=button(title,()=>{this.battleMenu=id;this.render(m);},'',!hasEntries);b.dataset.focus=`battle-menu:${id}`;if(!hasEntries)b.title=id==='items'?'使用できるアイテムがありません。':'まだ習得していません。';actions.append(b);
         }
         if(m.battle.frontline||m.battle.grid?.movement==='step'){const move=button(m.battle.frontline?'移動（専用）':'移動',()=>{this.gridChoice=null;this.pendingBattleAction={intent:{type:'battle',action:'move'},name:'移動',focus:'battle:move'};this.render(m);});if(m.battle.frontline)move.title='フロントライン専用。1手番を使い、味方の前衛・後衛を移動します。';move.dataset.focus='battle:move';actions.append(move);}
         const escape=button('逃走',()=>this.act({type:'battle',action:'escape'}),'',!m.battle.canEscape);escape.dataset.focus='battle:escape';actions.append(escape);

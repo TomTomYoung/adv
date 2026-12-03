@@ -2,6 +2,8 @@
 
 状態異常の共通処理は [STATUS_EFFECTS.md](STATUS_EFFECTS.md) を参照してください。戦闘技能・トラップ・探索の解除は同じ状態を扱います。
 
+2026-12-03: [技能の習得・武器熟練度・クラスLvと戦闘コマンド](SKILL_ACQUISITION_AND_COMMANDS.md)を追加しました。職業技能の段階をクラスごとの参加戦闘回数から判定し、クラス項と本人固有項を戦闘の最上位コマンドへ配置します。人物Lv・技能Lv・武器回数は別に保持します。
+
 2026-10-13: [斥候の7技能](SCOUT_SKILLS.md)、盗賊の罠解除、[技能Lvと成長条件](SKILL_LEVELS.md)、スタン・先制を実装しました。同版セーブを継続でき、人物ごとの技能Lvは転職後も保持します。使用権限は現在職のままです。
 
 初版の確認日: 2026-09-25（作品版1.20.0）。現行確認日: 2026-10-20、作品版1.26.0。30職と、転職・技能・バフ・装備制限・履歴成長の仕様です。検証状況は[PROGRESS.md](../development/PROGRESS.md)を参照してください。
@@ -14,9 +16,9 @@
 
 ## 基本方針
 
-30職すべてを開始時から酒場で選べます。主職は1つ、転職は無料で、町の非会話・非戦闘時のみ行います。待機中の仲間も変更できます。個人の肖像・素の能力・負傷・毒・所持品は保持します。職業技能の持ち越しと副職は採用しません。
+30職すべてを開始時から酒場で選べます。主職は1つ、転職は無料で、町の非会話・非戦闘時のみ行います。待機中の仲間も変更できます。個人の肖像・素の能力・負傷・毒・所持品は保持します。職業由来の使用許可は現職に従い、副職は採用しません。武器の関係行動回数・クラスごとの参加戦闘回数・習得記録・技能Lvは転職後も保持します。
 
-Lv・EXPは個人単位で保存し、職業の技能段階は本人のLv1/5/10で判定します。独立した職業EXPや周回稼ぎを要求しません。共通技能は攻撃・防御、共通の道具使用と逃走は既存の条件に従います。職業由来の技能は現在の職業・必要Lv・装備・MP・HP・材料・対象を検査してから使います。
+人物Lv・EXPは個人単位で保存し、職業の技能段階は `grant.classLevel` とクラスごとの参加戦闘回数で判定します。クラスLvは戦闘数だけから求め、人物Lv・EXP・敵の強さ・技能使用回数で増加させません。本人固有技能の `personalSkills` は人物Lvで判定します。共通技能は攻撃・防御、共通の道具使用と逃走は既存の条件に従います。職業由来の技能は現在の職業・必要クラスLv・装備・MP・HP・材料・対象を検査してから使います。旧セーブで既に許可されていた職業技能は `legacyJobSkills` で保持し、記録のない過去の戦闘数は補充しません。
 
 成長は仲間ごとの職業履歴へ「どの職で何回Lvが上がったか」を記録します。経験値獲得時に生存している出撃メンバーだけが成長し、酒場の待機者には経験値も成長もありません。[経験値と報酬](PROGRESSION_AND_REWARDS.md)。能力値は素の値に、履歴から求めた成長（各能力について合算後切捨て）、現在職の加算補正、腐食・効果停止を反映した装備補正を加えます。整数化と下限処理の後、ダンジョンの能力補正、戦闘バフの順に適用します。最大HPは1以上、他能力は0以上です。転職では過去の成長を再配分しません。HP・MPは新しい上限まで切り詰めるだけで回復しません。
 
@@ -24,7 +26,7 @@ Lv・EXPは個人単位で保存し、職業の技能段階は本人のLv1/5/10�
 
 ## 対応する処理と境界
 
-fieldUseを許可した回復技能は人物の魔法／スキル画面から戦闘外でも使えます。セラの解毒は毒だけ、清浄の祈りは全状態異常を取り除きます。本人の職業・個人レベル・MP・材料・生存対象・環境の制限を満たす必要があり、回復不要なら消費しません。
+fieldUseを許可した回復技能は人物画面の該当コマンド項から戦闘外でも使えます。戦闘では魔法・歌・剣技などのクラス項と本人固有項を最上位に表示します。表示先は使用許可と独立しています。セラの解毒は毒だけ、清浄の祈りは全状態異常を取り除きます。本人の職業・技能ごとに必要な人物LvまたはクラスLv・MP・材料・生存対象・環境の制限を満たす必要があり、回復不要なら消費しません。
 
 戦闘技能は既存のダメージ・回復・防御・毒・解毒・MP操作を利用し、能力補正、かばう、魔物解析を追加しています。職業JSONのgrantsは技能ID・API・対象種別・最大対象数・装備中という寿命を一つの許可節として束ねます。別の職の許可節を寄せ集めません。未実装API、未習得技能、未知の補正項目は登録時・使用時に拒否します。任意JavaScriptは実行しません。
 
@@ -44,13 +46,13 @@ fieldUseを許可した回復技能は人物の魔法／スキル画面から戦
 
 JobSpecとactor.job / actor.growthHistoryを分離します。職業変更はjob.change意図、探索特技はjob.action意図で要求します。スクリプト側も同名命令から同じ条件検査を通します。移動・装備・戦闘と同様、一般変数setによる自由書込みは許可しません。
 
-正常な1.25.0のセーブは1.26.0へ移行します。その他の内容版は移行対象外で、読込失敗時は新規開始します。同版の職業・成長履歴・装備個体・戦闘補正・継続位置を保存検証します。
+現行の内容版1.34.0と、対応する旧内容版1.25.0〜1.33.0の正常なセーブを扱います。既存の内容版移行に加え、クラス戦闘数を記録していないセーブには空の `classBattles` と旧習得許可の `legacyJobSkills` を追加します。人物Lvから過去の戦闘数を作らず、旧技能の使用許可を保持します。職業・能力成長履歴・装備個体・戦闘補正・継続位置も検証し、未対応版や不正な保存内容は読み込みを拒否します。
 
 ## 検証方針
 
-30職すべてに転職し、Lv1/5/10/30の成長・習得・許可装備・実行を検査します。通常資源による本編100クエストの回帰試験を維持します。単発遭遇と職業差し替えの測定条件、および1.3.0の旧測定値は[BALANCE_PLAN.md](BALANCE_PLAN.md)を参照してください。単職一人で全域を攻略できる保証はしません。
+30職すべてに転職し、人物Lvによる能力成長とクラスLvの閾値による習得を分け、許可装備・実行・旧許可の保持を検査します。通常資源による本編100クエストの回帰試験を維持します。単発遭遇と職業差し替えの測定条件、および1.3.0の旧測定値は[BALANCE_PLAN.md](BALANCE_PLAN.md)を参照してください。単職一人で全域を攻略できる保証はしません。
 
-未習得、媒体不足、対象不正、MP不足、HP不足、材料不足、袋満杯、職業変更連打、かばう競合、バフ期限、薬の漏出、保存再開を境界テストにします。成長と演出が乱数を消費しないこと、異なる補正の付与元が混ざらないこと、失敗時に一部だけ消費しないことを検査します。実ブラウザの表示・操作確認は別の検証として記録します。
+未習得、媒体不足、対象不正、MP不足、HP不足、材料不足、袋満杯、職業変更連打、かばう競合、バフ期限、薬の漏出、保存再開を境界テストにします。習得・技能成長の乱数は指定した実行契機だけで消費し、人物Lvの能力成長・演出・表示・保存・読込を抽選契機にしません。閃き専用技には確定経路を設けません。異なる補正の付与元が混ざらないこと、失敗時に一部だけ消費しないことも検査します。実ブラウザの表示・操作確認は別の検証として記録します。
 
 ## 固有環境との接続
 
@@ -70,270 +72,270 @@ JobSpecとactor.job / actor.growthHistoryを分離します。職業変更はjob
 
 構えで力を高め、強打で硬い相手を崩す。
 
-成長/Lv：HP 8 / MP 1.5 / STR 2.4 / VIT 1.2 / AGI 0.2 / INT 1。現在職の加算：なし。
+人物Lvごとの成長：HP 8 / MP 1.5 / STR 2.4 / VIT 1.2 / AGI 0.2 / INT 1。現在職の加算：なし。
 装備：weapon＝sword・axe / armor＝heavy・light / charm＝charm。
-習得：Lv1 強打 (battle.skill) / Lv5 戦意高揚 (battle.skill) / Lv10 大薙ぎ (battle.skill) / Lv1 岩砕き (wall.break)。
+習得：クラスLv1 強打 (battle.skill) / クラスLv5 戦意高揚 (battle.skill) / クラスLv10 大薙ぎ (battle.skill) / クラスLv1 岩砕き (wall.break) / クラスLv2 後詰め (battle.skill)。
 特性：{"physicalPower":1.05}。術と回復は仲間に頼ります。
 
 ### 騎士 (knight)
 
 守る相手を指定し、単体攻撃を引き受けて立て直す。
 
-成長/Lv：HP 9 / MP 1.5 / STR 1.8 / VIT 1.5 / AGI 0.1 / INT 1。現在職の加算：なし。
+人物Lvごとの成長：HP 9 / MP 1.5 / STR 1.8 / VIT 1.5 / AGI 0.1 / INT 1。現在職の加算：なし。
 装備：weapon＝sword・spear / armor＝heavy / charm＝charm。
-習得：Lv1 強打 (battle.skill) / Lv1 かばう (battle.skill) / Lv1 盾の壁 (battle.skill) / Lv5 不動の構え (battle.skill)。
+習得：クラスLv1 強打 (battle.skill) / クラスLv1 かばう (battle.skill) / クラスLv1 盾の壁 (battle.skill) / クラスLv5 不動の構え (battle.skill) / クラスLv2 後詰め (battle.skill)。
 特性：{"damageTaken":0.95}。全体攻撃はかばえません。
 
 ### 狂戦士 (berserker)
 
 強烈な一撃で削り、自身の守りが落ちる時間を仲間に託す。
 
-成長/Lv：HP 9 / MP 1 / STR 2.8 / VIT 0.8 / AGI 0.3 / INT 0.8。現在職の加算：なし。
+人物Lvごとの成長：HP 9 / MP 1 / STR 2.8 / VIT 0.8 / AGI 0.3 / INT 0.8。現在職の加算：なし。
 装備：weapon＝axe・sword / armor＝light / charm＝charm。
-習得：Lv1 強打 (battle.skill) / Lv5 捨て身の一撃 (battle.skill) / Lv10 戦意高揚 (battle.skill)。
+習得：クラスLv1 強打 (battle.skill) / クラスLv5 捨て身の一撃 (battle.skill) / クラスLv10 戦意高揚 (battle.skill)。
 特性：{"physicalPower":1.12,"damageTaken":1.1}。被害が増し、長期戦では消耗します。
 
 ### 決闘士 (duelist)
 
 速度を整え、身のこなしを用いた一撃を狙う。
 
-成長/Lv：HP 6.5 / MP 2 / STR 1.9 / VIT 0.9 / AGI 0.8 / INT 1.2。現在職の加算：なし。
+人物Lvごとの成長：HP 6.5 / MP 2 / STR 1.9 / VIT 0.9 / AGI 0.8 / INT 1.2。現在職の加算：なし。
 装備：weapon＝sword・dagger / armor＝light / charm＝charm。
-習得：Lv1 流星突き (battle.skill) / Lv5 軽身の構え (battle.skill) / Lv10 貫通突き (battle.skill)。
+習得：クラスLv1 流星突き (battle.skill) / クラスLv5 軽身の構え (battle.skill) / クラスLv10 貫通突き (battle.skill)。
 特性：{"physicalPower":1.04}。重装が使えず、集団戦は不得意です。
 
 ### 槍使い (lancer)
 
 単体には貫通、複数には槍を装備して横薙ぎを選ぶ。
 
-成長/Lv：HP 7.5 / MP 1.8 / STR 2.3 / VIT 1 / AGI 0.5 / INT 1。現在職の加算：なし。
+人物Lvごとの成長：HP 7.5 / MP 1.8 / STR 2.3 / VIT 1 / AGI 0.5 / INT 1。現在職の加算：なし。
 装備：weapon＝spear / armor＝light・heavy / charm＝charm。
-習得：Lv1 貫通突き (battle.skill) / Lv5 槍の横薙ぎ (battle.skill) / Lv10 不動の構え (battle.skill)。
+習得：クラスLv1 貫通突き (battle.skill) / クラスLv5 槍の横薙ぎ (battle.skill) / クラスLv10 不動の構え (battle.skill)。
 特性：{"physicalPower":1.04}。横薙ぎは槍が必要です。
 
 ### 拳闘士 (monk)
 
 掌打で攻め、呼吸で自分を治療して前線に残る。
 
-成長/Lv：HP 8 / MP 1.5 / STR 2.2 / VIT 1.1 / AGI 0.6 / INT 1。現在職の加算：なし。
+人物Lvごとの成長：HP 8 / MP 1.5 / STR 2.2 / VIT 1.1 / AGI 0.6 / INT 1。現在職の加算：なし。
 装備：weapon＝fist / armor＝light / charm＝charm。
-習得：Lv1 崩し掌 (battle.skill) / Lv5 調息 (battle.skill) / Lv10 軽身の構え (battle.skill) / Lv1 岩砕き (wall.break)。
+習得：クラスLv1 崩し掌 (battle.skill) / クラスLv5 調息 (battle.skill) / クラスLv10 軽身の構え (battle.skill) / クラスLv1 岩砕き (wall.break)。
 特性：{"healingPower":1.08}。味方全体の救命はできません。
 
 ### 狩人 (ranger)
 
 周囲を読み、弓で標的の防御を落として集中攻撃する。
 
-成長/Lv：HP 7 / MP 1.8 / STR 2.1 / VIT 0.9 / AGI 0.7 / INT 1.2。現在職の加算：なし。
+人物Lvごとの成長：HP 7 / MP 1.8 / STR 2.1 / VIT 0.9 / AGI 0.7 / INT 1.2。現在職の加算：なし。
 装備：weapon＝bow・dagger / armor＝light / charm＝charm。
-習得：Lv1 貫通突き (battle.skill) / Lv5 狙いの矢 (battle.skill) / Lv10 一斉射撃 (battle.skill) / Lv1 登攀誘導 (voxel.traverse)。
+習得：クラスLv1 貫通突き (battle.skill) / クラスLv5 狙いの矢 (battle.skill) / クラスLv10 一斉射撃 (battle.skill) / クラスLv1 登攀誘導 (voxel.traverse)。
 特性：{"revealRadius":2}。印と一斉射撃には弓が必要です。
 
 ### 盗賊 (rogue)
 
 罠を解除し、敵の攻撃力を削って損失を減らす。
 
-成長/Lv：HP 6.5 / MP 2 / STR 1.9 / VIT 0.8 / AGI 0.8 / INT 1.3。現在職の加算：なし。
+人物Lvごとの成長：HP 6.5 / MP 2 / STR 1.9 / VIT 0.8 / AGI 0.8 / INT 1.3。現在職の加算：なし。
 装備：weapon＝dagger・sword / armor＝light / charm＝charm。
-習得：Lv1 毒の刃 (battle.skill) / Lv5 武器落とし (battle.skill) / Lv10 軽身の構え (battle.skill) / Lv1 罠解除 (trap.disarm) / Lv1 罠解除 (battle.skill)。
+習得：クラスLv1 毒の刃 (battle.skill) / クラスLv5 武器落とし (battle.skill) / クラスLv10 軽身の構え (battle.skill) / クラスLv1 罠解除 (trap.disarm) / クラスLv1 罠解除 (battle.skill)。
 特性：{"trapDamage":0.7}。鍵や物語条件を無視する解錠・盗品複製は行いません。
 
 ### 暗殺者 (assassin)
 
 確実な毒を与え、素早い一撃と継続損耗を重ねる。
 
-成長/Lv：HP 6 / MP 2 / STR 2.3 / VIT 0.7 / AGI 0.8 / INT 1.3。現在職の加算：なし。
+人物Lvごとの成長：HP 6 / MP 2 / STR 2.3 / VIT 0.7 / AGI 0.8 / INT 1.3。現在職の加算：なし。
 装備：weapon＝dagger / armor＝light / charm＝charm。
-習得：Lv1 毒の刃 (battle.skill) / Lv5 毒針の急所 (battle.skill) / Lv10 流星突き (battle.skill)。
+習得：クラスLv1 毒の刃 (battle.skill) / クラスLv5 毒針の急所 (battle.skill) / クラスLv10 流星突き (battle.skill)。
 特性：{"physicalPower":1.06}。防御成長が低く、毒が効かない敵に弱いです。
 
 ### 斥候 (scout)
 
 罠と未探索域を調べ、敵との接触順を整えて隊を導く。
 
-成長/Lv：HP 6.5 / MP 2 / STR 1.8 / VIT 0.9 / AGI 0.8 / INT 1.3。現在職の加算：なし。
+人物Lvごとの成長：HP 6.5 / MP 2 / STR 1.8 / VIT 0.9 / AGI 0.8 / INT 1.3。現在職の加算：なし。
 装備：weapon＝dagger・bow / armor＝light / charm＝charm。
-習得：Lv1 毒の刃 (battle.skill) / Lv5 足払い (battle.skill) / Lv10 周辺測量 (map.reveal) / Lv1 登攀誘導 (voxel.traverse) / Lv1 罠解除 (trap.disarm) / Lv1 罠発見 (trap.detect) / Lv5 奇襲 (party.ambush) / Lv1 索敵 (encounter.seek) / Lv1 哨戒 (party.patrol) / Lv5 迷彩 (party.camouflage) / Lv10 偵察 (party.recon) / Lv1 罠解除 (battle.skill)。
+習得：クラスLv3 煙幕 (battle.skill) / クラスLv1 毒の刃 (battle.skill) / クラスLv5 足払い (battle.skill) / クラスLv10 周辺測量 (map.reveal) / クラスLv1 登攀誘導 (voxel.traverse) / クラスLv1 罠解除 (trap.disarm) / クラスLv1 罠発見 (trap.detect) / クラスLv5 奇襲 (party.ambush) / クラスLv1 索敵 (encounter.seek) / クラスLv1 哨戒 (party.patrol) / クラスLv5 迷彩 (party.camouflage) / クラスLv10 偵察 (party.recon) / クラスLv1 罠解除 (battle.skill)。
 特性：{"encounterRate":0.9,"escapeBonus":0.08}。直接火力より行軍の安全を重視します。
 
 ### 魔術師 (mage)
 
 相手に合う属性を選び、MPを配分しながら攻める。
 
-成長/Lv：HP 5.5 / MP 3 / STR 1 / VIT 0.7 / AGI 0.3 / INT 2.8。現在職の加算：なし。
+人物Lvごとの成長：HP 5.5 / MP 3 / STR 1 / VIT 0.7 / AGI 0.3 / INT 2.8。現在職の加算：なし。
 装備：weapon＝staff / armor＝robe / charm＝charm。
-習得：Lv1 灯火の術 (battle.skill) / Lv5 氷の符 (battle.skill) / Lv10 雷の符 (battle.skill) / Lv1 乾かしの火 (party.dry)。
+習得：クラスLv1 風払い (battle.skill) / クラスLv1 灯火の術 (battle.skill) / クラスLv5 氷の符 (battle.skill) / クラスLv10 雷の符 (battle.skill) / クラスLv1 乾かしの火 (party.dry)。
 特性：{"magicPower":1.04}。物理防御とHPの成長が低めです。
 
 ### 火術師 (pyromancer)
 
 単体炎術で節約し、敵が多いときに炎嵐へ切り替える。
 
-成長/Lv：HP 5.5 / MP 3 / STR 1 / VIT 0.7 / AGI 0.3 / INT 2.8。現在職の加算：なし。
+人物Lvごとの成長：HP 5.5 / MP 3 / STR 1 / VIT 0.7 / AGI 0.3 / INT 2.8。現在職の加算：なし。
 装備：weapon＝staff / armor＝robe / charm＝charm。
-習得：Lv1 灯火の術 (battle.skill) / Lv5 炎嵐 (battle.skill) / Lv10 戦意高揚 (battle.skill) / Lv1 乾かしの火 (party.dry)。
+習得：クラスLv1 灯火の術 (battle.skill) / クラスLv5 炎嵐 (battle.skill) / クラスLv10 戦意高揚 (battle.skill) / クラスLv1 乾かしの火 (party.dry)。
 特性：{"elementPower":{"fire":1.15}}。炎耐性の相手には効率が落ちます。
 
 ### 氷術師 (cryomancer)
 
 氷で攻撃力を落とし、守りを維持して消耗を抑える。
 
-成長/Lv：HP 6 / MP 2.8 / STR 1 / VIT 0.9 / AGI 0.3 / INT 2.5。現在職の加算：なし。
+人物Lvごとの成長：HP 6 / MP 2.8 / STR 1 / VIT 0.9 / AGI 0.3 / INT 2.5。現在職の加算：なし。
 装備：weapon＝staff / armor＝robe / charm＝charm。
-習得：Lv1 氷の符 (battle.skill) / Lv5 氷縛 (battle.skill) / Lv10 護甲刻印 (battle.skill)。
+習得：クラスLv1 氷の符 (battle.skill) / クラスLv5 氷縛 (battle.skill) / クラスLv10 護甲刻印 (battle.skill)。
 特性：{"elementPower":{"ice":1.12}}。拘束は行動停止ではなく能力低下です。
 
 ### 雷術師 (stormcaller)
 
 雷を一点へ落とすか、雷雲を敵全員へ広げるか選ぶ。
 
-成長/Lv：HP 5.5 / MP 3 / STR 1 / VIT 0.7 / AGI 0.5 / INT 2.6。現在職の加算：なし。
+人物Lvごとの成長：HP 5.5 / MP 3 / STR 1 / VIT 0.7 / AGI 0.5 / INT 2.6。現在職の加算：なし。
 装備：weapon＝staff / armor＝robe / charm＝charm。
-習得：Lv1 雷の符 (battle.skill) / Lv5 雷雲 (battle.skill) / Lv10 軽身の構え (battle.skill)。
+習得：クラスLv1 雷の符 (battle.skill) / クラスLv5 雷雲 (battle.skill) / クラスLv10 軽身の構え (battle.skill)。
 特性：{"elementPower":{"lightning":1.12}}。範囲術はMP消費が大きくなります。
 
 ### 魔法剣士 (spellblade)
 
 剣を装備して力と知力を一撃へ合わせ、炎を載せる。
 
-成長/Lv：HP 7 / MP 2.3 / STR 1.9 / VIT 1 / AGI 0.3 / INT 1.9。現在職の加算：なし。
+人物Lvごとの成長：HP 7 / MP 2.3 / STR 1.9 / VIT 1 / AGI 0.3 / INT 1.9。現在職の加算：なし。
 装備：weapon＝sword / armor＝light・heavy / charm＝charm。
-習得：Lv1 灯火の術 (battle.skill) / Lv1 強打 (battle.skill) / Lv5 灯火の魔法剣 (battle.skill) / Lv10 護甲刻印 (battle.skill)。
+習得：クラスLv1 灯火の術 (battle.skill) / クラスLv1 強打 (battle.skill) / クラスLv5 灯火の魔法剣 (battle.skill) / クラスLv10 護甲刻印 (battle.skill)。
 特性：{"magicPower":1.04}。魔法剣には剣が必要で、特化職ほど一軸は伸びません。
 
 ### 祈祷師 (priest)
 
 生存者の傷と毒を見て、単体治療と全体治療を選ぶ。
 
-成長/Lv：HP 6.5 / MP 2.8 / STR 1 / VIT 1 / AGI 0.2 / INT 2.5。現在職の加算：なし。
+人物Lvごとの成長：HP 6.5 / MP 2.8 / STR 1 / VIT 1 / AGI 0.2 / INT 2.5。現在職の加算：なし。
 装備：weapon＝staff・tool / armor＝robe・light / charm＝charm。
-習得：Lv1 手当の祈り (battle.skill) / Lv1 解毒 (battle.skill) / Lv5 救護の祈り (battle.skill) / Lv10 清浄の祈り (battle.skill) / Lv1 旅の回復祈祷 (party.heal) / Lv8 鎮魂 (battle.skill)。
+習得：クラスLv1 手当の祈り (battle.skill) / クラスLv1 解毒 (battle.skill) / クラスLv5 救護の祈り (battle.skill) / クラスLv10 清浄の祈り (battle.skill) / クラスLv1 旅の回復祈祷 (party.heal) / クラスLv8 鎮魂 (battle.skill)。
 特性：{"healingPower":1.08}。戦闘中の蘇生には対応しません。
 
 ### 聖騎士 (paladin)
 
 庇う相手を治療し、隊の守りを整えながら光で反撃する。
 
-成長/Lv：HP 8 / MP 2 / STR 1.7 / VIT 1.3 / AGI 0.1 / INT 1.6。現在職の加算：なし。
+人物Lvごとの成長：HP 8 / MP 2 / STR 1.7 / VIT 1.3 / AGI 0.1 / INT 1.6。現在職の加算：なし。
 装備：weapon＝sword・spear / armor＝heavy / charm＝charm。
-習得：Lv1 手当の祈り (battle.skill) / Lv1 かばう (battle.skill) / Lv5 聖護の祈り (battle.skill) / Lv10 祓いの光 (battle.skill)。
+習得：クラスLv1 手当の祈り (battle.skill) / クラスLv1 かばう (battle.skill) / クラスLv5 聖護の祈り (battle.skill) / クラスLv10 祓いの光 (battle.skill) / クラスLv2 後詰め (battle.skill)。
 特性：{"damageTaken":0.97,"healingPower":1.04}。攻撃・回復の専業よりMP効率を抑えています。
 
 ### 薬師 (apothecary)
 
 傷薬を一人へ増幅投与するか、薬箱で最大三人へ分ける。
 
-成長/Lv：HP 6.5 / MP 2.6 / STR 1 / VIT 1 / AGI 0.5 / INT 2.2。現在職の加算：なし。
+人物Lvごとの成長：HP 6.5 / MP 2.6 / STR 1 / VIT 1 / AGI 0.5 / INT 2.2。現在職の加算：なし。
 装備：weapon＝tool・dagger / armor＝robe・light / charm＝charm。
-習得：Lv1 手当の祈り (battle.skill) / Lv1 薬草の霧 (battle.skill) / Lv1 解毒 (battle.skill) / Lv5 傷薬散布 (battle.skill) / Lv10 救護の祈り (battle.skill)。
+習得：クラスLv1 手当の祈り (battle.skill) / クラスLv1 薬草の霧 (battle.skill) / クラスLv1 解毒 (battle.skill) / クラスLv5 傷薬散布 (battle.skill) / クラスLv10 救護の祈り (battle.skill)。
 特性：{"itemHealing":1.25}。増幅は本人の戦闘中の傷薬使用だけです。散布は薬箱と傷薬が必要です。
 
 ### 錬金術師 (alchemist)
 
 探索中に薬と解毒薬から糧食を調合し、戦闘では灯油を炎へ使う。
 
-成長/Lv：HP 6 / MP 2.7 / STR 1.2 / VIT 0.9 / AGI 0.4 / INT 2.4。現在職の加算：なし。
+人物Lvごとの成長：HP 6 / MP 2.7 / STR 1.2 / VIT 0.9 / AGI 0.4 / INT 2.4。現在職の加算：なし。
 装備：weapon＝tool・staff / armor＝robe / charm＝charm。
-習得：Lv1 灯火の術 (battle.skill) / Lv1 携行食の調合 (inventory.convert) / Lv5 爆炎調合 (battle.skill) / Lv10 解毒 (battle.skill) / Lv1 庭園薬の調合 (inventory.convert) / Lv1 植物繊維の縄編み (inventory.convert)。
+習得：クラスLv1 灯火の術 (battle.skill) / クラスLv1 携行食の調合 (inventory.convert) / クラスLv5 爆炎調合 (battle.skill) / クラスLv10 解毒 (battle.skill) / クラスLv1 庭園薬の調合 (inventory.convert) / クラスLv1 植物繊維の縄編み (inventory.convert)。
 特性：{"itemHealing":1.1}。材料・MPを消費します。売却や無料生成はありません。
 
 ### 吟遊詩人 (bard)
 
 味方のMPを補い、歌の効果が切れる前後で支援を切り替える。
 
-成長/Lv：HP 6.5 / MP 2.6 / STR 1.3 / VIT 0.9 / AGI 0.6 / INT 1.9。現在職の加算：なし。
+人物Lvごとの成長：HP 6.5 / MP 2.6 / STR 1.3 / VIT 0.9 / AGI 0.6 / INT 1.9。現在職の加算：なし。
 装備：weapon＝instrument・dagger / armor＝light・robe / charm＝charm。
-習得：Lv1 気付けの節 (battle.skill) / Lv1 手当の祈り (battle.skill) / Lv5 勇戦歌 (battle.skill) / Lv10 行進歌 (battle.skill)。
+習得：クラスLv1 気付けの節 (battle.skill) / クラスLv1 手当の祈り (battle.skill) / クラスLv5 勇戦歌 (battle.skill) / クラスLv10 行進歌 (battle.skill)。
 特性：{"healingPower":1.04}。MP補給は消費より少なく、魔力を増殖できません。
 
 ### 軍師 (tactician)
 
 味方の力や速さを引き上げ、未行動の仲間の順番を整える。
 
-成長/Lv：HP 6.5 / MP 2.5 / STR 1.4 / VIT 1 / AGI 0.5 / INT 2。現在職の加算：なし。
+人物Lvごとの成長：HP 6.5 / MP 2.5 / STR 1.4 / VIT 1 / AGI 0.5 / INT 2。現在職の加算：なし。
 装備：weapon＝sword・tool / armor＝light / charm＝charm。
-習得：Lv1 奮起の指示 (battle.skill) / Lv5 攻勢指揮 (battle.skill) / Lv10 魔物解析 (battle.skill)。
+習得：クラスLv1 奮起の指示 (battle.skill) / クラスLv5 攻勢指揮 (battle.skill) / クラスLv10 魔物解析 (battle.skill)。
 特性：{"revealRadius":2}。行動回数は増えず、仲間に未習得の術を命じられません。
 
 ### 測量士 (surveyor)
 
 現在地の周囲を測り、地図を広げて守りや経路を考える。
 
-成長/Lv：HP 6.5 / MP 2 / STR 1.5 / VIT 1 / AGI 0.6 / INT 1.8。現在職の加算：なし。
+人物Lvごとの成長：HP 6.5 / MP 2 / STR 1.5 / VIT 1 / AGI 0.6 / INT 1.8。現在職の加算：なし。
 装備：weapon＝tool・bow / armor＝light / charm＝charm。
-習得：Lv1 周辺測量 (map.reveal) / Lv5 地形を読む (battle.skill) / Lv10 貫通突き (battle.skill)。
+習得：クラスLv1 周辺測量 (map.reveal) / クラスLv5 地形を読む (battle.skill) / クラスLv10 貫通突き (battle.skill)。
 特性：{"revealRadius":2}。遠隔移動や依頼の真相・鍵の取得はできません。
 
 ### 灯番 (lantern_keeper)
 
 灯と隊を守る。篝火の迷宮では携帯松明や台座を点火し、くらがりを撃退する。
 
-成長/Lv：HP 7 / MP 2.4 / STR 1.4 / VIT 1.1 / AGI 0.2 / INT 2。現在職の加算：なし。
+人物Lvごとの成長：HP 7 / MP 2.4 / STR 1.4 / VIT 1.1 / AGI 0.2 / INT 2。現在職の加算：なし。
 装備：weapon＝tool・staff / armor＝light・robe / charm＝charm。
-習得：Lv1 手当の祈り (battle.skill) / Lv5 灯下の庇護 (battle.skill) / Lv10 祓いの光 (battle.skill) / Lv1 くらがり除けの火 (fire.kindling) / Lv5 鎮めの火 (fire.kindling) / Lv10 呼び寄せの火 (fire.kindling) / Lv1 くらがり除けの火 (battle.skill)。
+習得：クラスLv1 手当の祈り (battle.skill) / クラスLv5 灯下の庇護 (battle.skill) / クラスLv10 祓いの光 (battle.skill) / クラスLv1 くらがり除けの火 (fire.kindling) / クラスLv5 鎮めの火 (fire.kindling) / クラスLv10 呼び寄せの火 (fire.kindling) / クラスLv1 くらがり除けの火 (battle.skill)。
 特性：{"lightSaveEvery":3}。節約は成功した移動だけに適用され、灯油は増えません。
 
 ### 商人 (merchant)
 
 生存した状態で隊に加わり、割引価格で補給して旅を支える。
 
-成長/Lv：HP 7 / MP 2 / STR 1.5 / VIT 1 / AGI 0.4 / INT 1.8。現在職の加算：なし。
+人物Lvごとの成長：HP 7 / MP 2 / STR 1.5 / VIT 1 / AGI 0.4 / INT 1.8。現在職の加算：なし。
 装備：weapon＝tool・dagger / armor＝light / charm＝charm。
-習得：Lv1 応急配給 (battle.skill) / Lv5 奮起の指示 (battle.skill) / Lv10 解毒 (battle.skill)。
+習得：クラスLv1 応急配給 (battle.skill) / クラスLv5 奮起の指示 (battle.skill) / クラスLv10 解毒 (battle.skill)。
 特性：{"shopDiscount":0.1}。割引は店の購入だけで、重複せず、換金手段もありません。
 
 ### 学者 (scholar)
 
 敵を解析して耐性を記録し、解析済みの敵の守りを崩す。
 
-成長/Lv：HP 5.5 / MP 3 / STR 1 / VIT 0.8 / AGI 0.4 / INT 2.6。現在職の加算：なし。
+人物Lvごとの成長：HP 5.5 / MP 3 / STR 1 / VIT 0.8 / AGI 0.4 / INT 2.6。現在職の加算：なし。
 装備：weapon＝staff・tool / armor＝robe / charm＝charm。
-習得：Lv1 魔物解析 (battle.skill) / Lv1 灯火の術 (battle.skill) / Lv5 弱点注記 (battle.skill) / Lv10 周辺測量 (map.reveal)。
+習得：クラスLv1 魔物解析 (battle.skill) / クラスLv1 灯火の術 (battle.skill) / クラスLv5 弱点注記 (battle.skill) / クラスLv10 周辺測量 (map.reveal)。
 特性：{"magicPower":1.03}。弱点注記には先行する解析が必要です。
 
 ### 祓魔師 (exorcist)
 
 光で攻め、毒を隊全体から取り除いて立て直す。
 
-成長/Lv：HP 6 / MP 2.8 / STR 1.1 / VIT 0.9 / AGI 0.3 / INT 2.4。現在職の加算：なし。
+人物Lvごとの成長：HP 6 / MP 2.8 / STR 1.1 / VIT 0.9 / AGI 0.3 / INT 2.4。現在職の加算：なし。
 装備：weapon＝staff・sword / armor＝robe・light / charm＝charm。
-習得：Lv1 祓いの光 (battle.skill) / Lv1 解毒 (battle.skill) / Lv5 清浄の祈り (battle.skill) / Lv10 聖護の祈り (battle.skill)。
+習得：クラスLv1 祓いの光 (battle.skill) / クラスLv1 解毒 (battle.skill) / クラスLv5 清浄の祈り (battle.skill) / クラスLv10 聖護の祈り (battle.skill)。
 特性：{"elementPower":{"light":1.12}}。光耐性の相手には通常攻撃などへ切り替えます。
 
 ### 樹術師 (druid)
 
 毒と根の弱体化で敵の勢いを削り、回復を挟む。
 
-成長/Lv：HP 6.5 / MP 2.6 / STR 1.2 / VIT 1 / AGI 0.3 / INT 2.2。現在職の加算：なし。
+人物Lvごとの成長：HP 6.5 / MP 2.6 / STR 1.2 / VIT 1 / AGI 0.3 / INT 2.2。現在職の加算：なし。
 装備：weapon＝staff・tool / armor＝robe・light / charm＝charm。
-習得：Lv1 毒の刃 (battle.skill) / Lv1 手当の祈り (battle.skill) / Lv5 根の拘束 (battle.skill) / Lv10 救護の祈り (battle.skill) / Lv1 水中行軍 (water.traverse)。
+習得：クラスLv1 毒の刃 (battle.skill) / クラスLv1 手当の祈り (battle.skill) / クラスLv5 根の拘束 (battle.skill) / クラスLv10 救護の祈り (battle.skill) / クラスLv1 水中行軍 (water.traverse)。
 特性：{"healingPower":1.06}。即時火力や重装には向きません。
 
 ### 刻印師 (runesmith)
 
 氷と雷を使い分け、刻印で味方の防御と雷耐性を補う。
 
-成長/Lv：HP 7 / MP 2.4 / STR 1.5 / VIT 1.2 / AGI 0.1 / INT 1.8。現在職の加算：なし。
+人物Lvごとの成長：HP 7 / MP 2.4 / STR 1.5 / VIT 1.2 / AGI 0.1 / INT 1.8。現在職の加算：なし。
 装備：weapon＝tool・staff / armor＝heavy・robe / charm＝charm。
-習得：Lv1 氷の符 (battle.skill) / Lv1 雷の符 (battle.skill) / Lv5 護甲刻印 (battle.skill) / Lv10 不動の構え (battle.skill)。
+習得：クラスLv1 氷の符 (battle.skill) / クラスLv1 雷の符 (battle.skill) / クラスLv5 護甲刻印 (battle.skill) / クラスLv10 不動の構え (battle.skill)。
 特性：{"damageTaken":0.97}。刻印の重ね掛けで倍率は増殖しません。
 
 ### 血術師 (bloodmage)
 
 自分のHPを先払いして闇の術を撃ち、少量を自己回復する。
 
-成長/Lv：HP 7 / MP 2.8 / STR 1 / VIT 0.8 / AGI 0.2 / INT 2.5。現在職の加算：なし。
+人物Lvごとの成長：HP 7 / MP 2.8 / STR 1 / VIT 0.8 / AGI 0.2 / INT 2.5。現在職の加算：なし。
 装備：weapon＝staff・dagger / armor＝robe / charm＝charm。
-習得：Lv1 灯火の術 (battle.skill) / Lv5 血の灯 (battle.skill) / Lv10 祓いの光 (battle.skill)。
+習得：クラスLv1 灯火の術 (battle.skill) / クラスLv5 血の灯 (battle.skill) / クラスLv10 祓いの光 (battle.skill)。
 特性：{"magicPower":1.07}。HPが代償以下なら発動できず、MPも必要です。
 
 ### 巡礼者 (pilgrim)
 
 傷を癒やし、隊が消耗したら帰還印の救援費を抑えて戻る。
 
-成長/Lv：HP 7 / MP 2.3 / STR 1.4 / VIT 1.1 / AGI 0.4 / INT 1.7。現在職の加算：なし。
+人物Lvごとの成長：HP 7 / MP 2.3 / STR 1.4 / VIT 1.1 / AGI 0.4 / INT 1.7。現在職の加算：なし。
 装備：weapon＝staff・tool / armor＝light・robe / charm＝charm。
-習得：Lv1 手当の祈り (battle.skill) / Lv5 帰路の祈り (battle.skill) / Lv10 解毒 (battle.skill) / Lv1 旅の回復祈祷 (party.heal)。
+習得：クラスLv1 手当の祈り (battle.skill) / クラスLv5 帰路の祈り (battle.skill) / クラスLv10 解毒 (battle.skill) / クラスLv1 旅の回復祈祷 (party.heal)。
 特性：{"retreatCost":0.5}。割引は帰還印のみで、敗北時の救援費は変わりません。
 
 ## 探索特技23定義
