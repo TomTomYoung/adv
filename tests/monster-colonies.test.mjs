@@ -105,12 +105,12 @@ for(const mode of ['classic','frontline']){
     assert.equal(reinforcementRoster({enemies:ids},[{kind:'ally_call',caller:'enemy_4',round:1}],1,data.enemies),null);
   });
 }
-test('蟻と蜂を各20種収録し、螺旋蜂は蜂と武器＋生き物の両ページに載る',()=>{
+test('蟻20種と蜂25種を収録し、螺旋蜂は蜂と武器＋生き物の両ページに載る',()=>{
   const enemies=Object.values(data.enemies);
-  for(const category of ['ant','bee']){
+  for(const [category,count] of [['ant',20],['bee',25]]){
     const colony=enemies.filter(e=>e.ecology===category);
-    assert.equal(colony.length,20);
-    assert.equal(new Set(colony.map(e=>data.assets.images[e.sprite])).size,20);
+    assert.equal(colony.length,count);
+    assert.equal(new Set(colony.map(e=>data.assets.images[e.sprite])).size,count);
     for(const e of colony)assert.ok(monsterInCategory(e,category));
   }
   for(const category of ['bee','weapon-creature'])assert.ok(monsterInCategory(data.enemies.armed_spiral_bee,category));
@@ -189,5 +189,50 @@ for(const mode of ['classic','frontline']){
       assert.equal(reload(g)[1].id,troop);
       turn(g,0);assert.equal(g.state.battle.enemies.length,2);
     }
+  });
+}
+
+const knightFloors = {wax_knight_bee:13,flower_errant_bee:18,needle_duelist_bee:22,amber_grail_bee:28,mourning_knight_bee:34};
+test('五騎は通常遭遇に加わり、フロントラインには複数列の専用編成がある',()=>{
+  const d={...data,enemies:{...data.enemies},encounters:{...data.encounters}};
+  for(const [id,floor] of Object.entries(knightFloors)){
+    const def=data.enemies[id];
+    assert.equal(def.minEncounterLevel,floor);
+    assert.ok(monsterInCategory(def,'bee') && monsterInCategory(def,'weapon-creature'));
+    const pool=floorEncounterGroups(d,{id:'knight_trial',dungeon:'shifting_labyrinth',floor,recommendedLevel:floor});
+    assert.ok(pool.encounterPool.some(e=>e.weight>0 && e.encounter.endsWith('_order_'+id)));
+    const ranked=pool.frontlineEncounterPool.find(e=>e.weight>0 && e.encounter.endsWith('_fl_order_'+id));
+    const encounter=d.encounters[ranked.encounter];
+    const index=encounter.enemies.findIndex(key=>d.enemies[key].species===id);
+    assert.equal(encounter.frontlinePositions[index].depth,def.combatRow);
+    assert.ok(new Set(encounter.frontlinePositions.map(p=>p.depth)).size>1);
+  }
+});
+for(const mode of ['classic','frontline']){
+  test(mode+' 蜜蝋の盾は蜂をかばい、火で焼くと護衛できない',()=>{
+    const g=game(mode,['wax_knight_bee','pike_bee']);
+    turn(g,0);
+    const [guard,ally]=g.state.battle.enemies,ada=g.state.actors.ada,hp=ally.hp;
+    instinctCast(g,ada,ally,'attack','盾を試す');assert.equal(ally.hp,hp);
+    assert.ok(guard.hp<guard.stats.hp);
+    instinctCast(g,ada,guard,'fire','盾を焼く');assert.equal(guard.monsterKit.piece.at,'spent');
+    turn(g,0);instinctCast(g,ada,ally,'attack','もう一度突く');assert.ok(ally.hp<hp);
+  });
+  test(mode+' 花槍は構えた次の手番に出血を与え、決闘卿は出血中の隊員を狙う',()=>{
+    const g=game(mode,['flower_errant_bee','needle_duelist_bee']);
+    for(const id of g.state.members)g.state.actors[id].hp=500;
+    turn(g,0);assert.ok(g.state.battle.buffs.some(b=>b.sourceSkill==='reg_charge'));
+    turn(g,0);const target=g.state.members.map(id=>g.state.actors[id]).find(u=>u.statuses.includes('bleeding'));
+    assert.ok(target);const hp=target.hp;
+    turn(g,1);assert.ok(target.hp<hp);
+    assert.ok(g.state.battle.log.some(l=>l.includes('返しの二突き')));
+  });
+  test(mode+' 琥珀杯は負傷した魔物を治療し、喪章騎士は仲間の戦死後に弔剣を使う',()=>{
+    const g=game(mode,['amber_grail_bee','mourning_knight_bee','pike_bee']);
+    const b=g.state.battle,patient=b.enemies[2];patient.hp=1;
+    patient.statuses.push('poison','bleeding');
+    turn(g,0);assert.ok(patient.hp>1);assert.ok(!patient.statuses.includes('poison') && !patient.statuses.includes('bleeding'));
+    b.round=2;turn(g,1);assert.ok(!b.log.some(l=>l.includes('喪章の弔剣')));
+    patient.hp=0;turn(g,1);assert.ok(b.log.some(l=>l.includes('喪章の弔剣')));
   });
 }
