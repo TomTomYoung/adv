@@ -137,10 +137,10 @@ test('千変6〜9階は各階の専用編成を抽選し、共通候補と他の
   }
 });
 
-test('千変5〜10階の亜人は指定の系統だけが出現し、従来のスライム26種は混成で散らばり、新しい群れには10種が加わる', () => {
+test('千変5〜10階の亜人は指定の系統だけが出現し、従来のスライム26種は混成で散らばり、新しい群れには13種が加わる', () => {
   const sections = guideBands(guide, false);
   const featured = ['goblin','goblin','orc','orc','ogre','ogre'];
-  const pantryGroups = new Set(['soup_pot','honey_guard','gel_peel','grease_fire','fat_mender','syrup_brood','sugar_beans','tar_candy']);
+  const pantryGroups = new Set(['soup_pot','honey_guard','gel_peel','grease_fire','fat_mender','syrup_brood','sugar_beans','tar_candy','pearl_spring','glazed_guard','royal_oil']);
   const slimes = new Set(), allSlimes = new Set();
   for (let floor = 5; floor <= 29; floor++) {
     const {groups} = sections.find(s => s.first <= floor && floor <= s.last);
@@ -169,7 +169,7 @@ test('千変5〜10階の亜人は指定の系統だけが出現し、従来の�
     }
   }
   assert.equal(slimes.size,26);
-  assert.equal(allSlimes.size,36);
+  assert.equal(allSlimes.size,39);
 });
 
 test('虫6種の生息階が両方式の通常抽選にあり、雪虫と氷虫は別々に初登場した後で同時に出る',()=>{
@@ -186,8 +186,10 @@ test('虫6種の生息階が両方式の通常抽選にあり、雪虫と氷虫�
   }
 });
 
-test('新種10体が両戦闘方式の指定階に出現し、下層でも同じ種を引ける',()=>{
+test('新種13体が両戦闘方式の指定階に出現し、下層でも同じ種を引ける',()=>{
   const ranges={
+    slime_10_tapioca:'地下11〜13階、地下39〜42階',slime_15_glacage:'地下16〜19階、地下39〜42階',
+    slime_25_oilking:'地下25〜29階、地下56〜59階',
     slime_5_zoni:'地下5〜7階、地下34〜38階',slime_5_honey:'地下7〜9階、地下20〜24階',
     slime_10_aspic:'地下10〜12階、地下34〜38階',slime_10_marmalade:'地下10〜12階、地下34〜38階',
     slime_10_lard:'地下12〜14階',slime_15_tallow:'地下15〜18階、地下20〜24階',

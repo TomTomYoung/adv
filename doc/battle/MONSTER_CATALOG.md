@@ -2,12 +2,12 @@
 
 [ゲーム内の魔物図鑑を開く](https://tomtomyoung.github.io/adv/labyrinth-guide.html#monsters)
 
-作品版1.34.0。配布中の敵は242定義、遭遇編成は127定義、敵が参照する画像ファイルは241点です。敵の定義数と、独自の外見を持つ魔物の数は同じではありません。
+作品版1.34.0。配布中の敵は245定義、遭遇編成は127定義、敵が参照する画像ファイルは244点です。敵の定義数と、独自の外見を持つ魔物の数は同じではありません。
 
 敵・技能・画像・通常ロードのマップと迷宮・スクリプトから全文を生成します。数値を重ねて手書きせず、原稿を更新してから `npm run build:docs` で反映します。
 
 [固有環境の敵](#固有環境の敵)：6定義。
-[個別デザインの通常魔物](#個別デザインの通常魔物)：167定義。
+[個別デザインの通常魔物](#個別デザインの通常魔物)：170定義。
 [依頼に追加した敵](#依頼に追加した敵)：49定義。
 [地域の迷宮獣と守護者](#地域の迷宮獣と守護者)：20定義。
 
@@ -3929,9 +3929,9 @@ garden_root_guardian：大剪定虫×1・殻甲アルマジロ×1。逃走可。
 
 <a id="monster-slime_5_sticky"></a>
 
-### くっつきスライム (slime_5_sticky)
+### チューインガム (slime_5_sticky)
 
-<img src="../../assets/images/monsters/families/slime_5_sticky.webp" width="160" alt="くっつきスライム">
+<img src="../../assets/images/monsters/families/slime_5_sticky.webp" width="160" alt="チューインガム">
 
 画像ID：monster_slime_5_sticky。実ファイル：[assets/images/monsters/families/slime_5_sticky.webp](../../assets/images/monsters/families/slime_5_sticky.webp)。
 画像共有：他の敵定義との共有なし。
@@ -3957,9 +3957,9 @@ garden_root_guardian：大剪定虫×1・殻甲アルマジロ×1。逃走可。
 
 <a id="monster-slime_5_berry"></a>
 
-### 木の実スライム (slime_5_berry)
+### ベリーゼリー (slime_5_berry)
 
-<img src="../../assets/images/monsters/families/slime_5_berry.webp" width="160" alt="木の実スライム">
+<img src="../../assets/images/monsters/families/slime_5_berry.webp" width="160" alt="ベリーゼリー">
 
 画像ID：monster_slime_5_berry。実ファイル：[assets/images/monsters/families/slime_5_berry.webp](../../assets/images/monsters/families/slime_5_berry.webp)。
 画像共有：他の敵定義との共有なし。
@@ -4072,9 +4072,9 @@ garden_root_guardian：大剪定虫×1・殻甲アルマジロ×1。逃走可。
 
 <a id="monster-slime_10_bottle"></a>
 
-### 瓶詰めスライム (slime_10_bottle)
+### ラムネ (slime_10_bottle)
 
-<img src="../../assets/images/monsters/families/slime_10_bottle.webp" width="160" alt="瓶詰めスライム">
+<img src="../../assets/images/monsters/families/slime_10_bottle.webp" width="160" alt="ラムネ">
 
 画像ID：monster_slime_10_bottle。実ファイル：[assets/images/monsters/families/slime_10_bottle.webp](../../assets/images/monsters/families/slime_10_bottle.webp)。
 画像共有：他の敵定義との共有なし。
@@ -4128,9 +4128,9 @@ garden_root_guardian：大剪定虫×1・殻甲アルマジロ×1。逃走可。
 
 <a id="monster-slime_10_wick"></a>
 
-### 灯芯スライム (slime_10_wick)
+### キャンドルサービス (slime_10_wick)
 
-<img src="../../assets/images/monsters/families/slime_10_wick.webp" width="160" alt="灯芯スライム">
+<img src="../../assets/images/monsters/families/slime_10_wick.webp" width="160" alt="キャンドルサービス">
 
 画像ID：monster_slime_10_wick。実ファイル：[assets/images/monsters/families/slime_10_wick.webp](../../assets/images/monsters/families/slime_10_wick.webp)。
 画像共有：他の敵定義との共有なし。
@@ -4184,9 +4184,9 @@ garden_root_guardian：大剪定虫×1・殻甲アルマジロ×1。逃走可。
 
 <a id="monster-slime_15_parasol"></a>
 
-### 傘スライム (slime_15_parasol)
+### アンブレラ (slime_15_parasol)
 
-<img src="../../assets/images/monsters/families/slime_15_parasol.webp" width="160" alt="傘スライム">
+<img src="../../assets/images/monsters/families/slime_15_parasol.webp" width="160" alt="アンブレラ">
 
 画像ID：monster_slime_15_parasol。実ファイル：[assets/images/monsters/families/slime_15_parasol.webp](../../assets/images/monsters/families/slime_15_parasol.webp)。
 画像共有：他の敵定義との共有なし。
@@ -4240,9 +4240,9 @@ garden_root_guardian：大剪定虫×1・殻甲アルマジロ×1。逃走可。
 
 <a id="monster-slime_15_thread"></a>
 
-### 糸引きスライム (slime_15_thread)
+### 糸電話 (slime_15_thread)
 
-<img src="../../assets/images/monsters/families/slime_15_thread.webp" width="160" alt="糸引きスライム">
+<img src="../../assets/images/monsters/families/slime_15_thread.webp" width="160" alt="糸電話">
 
 画像ID：monster_slime_15_thread。実ファイル：[assets/images/monsters/families/slime_15_thread.webp](../../assets/images/monsters/families/slime_15_thread.webp)。
 画像共有：他の敵定義との共有なし。
@@ -4268,9 +4268,9 @@ garden_root_guardian：大剪定虫×1・殻甲アルマジロ×1。逃走可。
 
 <a id="monster-slime_15_mirror"></a>
 
-### 鏡面スライム (slime_15_mirror)
+### 魔鏡 (slime_15_mirror)
 
-<img src="../../assets/images/monsters/families/slime_15_mirror.webp" width="160" alt="鏡面スライム">
+<img src="../../assets/images/monsters/families/slime_15_mirror.webp" width="160" alt="魔鏡">
 
 画像ID：monster_slime_15_mirror。実ファイル：[assets/images/monsters/families/slime_15_mirror.webp](../../assets/images/monsters/families/slime_15_mirror.webp)。
 画像共有：他の敵定義との共有なし。
@@ -4296,9 +4296,9 @@ garden_root_guardian：大剪定虫×1・殻甲アルマジロ×1。逃走可。
 
 <a id="monster-slime_15_molt"></a>
 
-### 抜け殻スライム (slime_15_molt)
+### 湯葉 (slime_15_molt)
 
-<img src="../../assets/images/monsters/families/slime_15_molt.webp" width="160" alt="抜け殻スライム">
+<img src="../../assets/images/monsters/families/slime_15_molt.webp" width="160" alt="湯葉">
 
 画像ID：monster_slime_15_molt。実ファイル：[assets/images/monsters/families/slime_15_molt.webp](../../assets/images/monsters/families/slime_15_molt.webp)。
 画像共有：他の敵定義との共有なし。
@@ -4324,9 +4324,9 @@ garden_root_guardian：大剪定虫×1・殻甲アルマジロ×1。逃走可。
 
 <a id="monster-slime_20_twins"></a>
 
-### 双子スライム (slime_20_twins)
+### ジェミニ (slime_20_twins)
 
-<img src="../../assets/images/monsters/families/slime_20_twins.webp" width="160" alt="双子スライム">
+<img src="../../assets/images/monsters/families/slime_20_twins.webp" width="160" alt="ジェミニ">
 
 画像ID：monster_slime_20_twins。実ファイル：[assets/images/monsters/families/slime_20_twins.webp](../../assets/images/monsters/families/slime_20_twins.webp)。
 画像共有：他の敵定義との共有なし。
@@ -4380,9 +4380,9 @@ garden_root_guardian：大剪定虫×1・殻甲アルマジロ×1。逃走可。
 
 <a id="monster-slime_20_beads"></a>
 
-### こぼれ玉スライム (slime_20_beads)
+### すじこ (slime_20_beads)
 
-<img src="../../assets/images/monsters/families/slime_20_beads.webp" width="160" alt="こぼれ玉スライム">
+<img src="../../assets/images/monsters/families/slime_20_beads.webp" width="160" alt="すじこ">
 
 画像ID：monster_slime_20_beads。実ファイル：[assets/images/monsters/families/slime_20_beads.webp](../../assets/images/monsters/families/slime_20_beads.webp)。
 画像共有：他の敵定義との共有なし。
@@ -4408,9 +4408,9 @@ garden_root_guardian：大剪定虫×1・殻甲アルマジロ×1。逃走可。
 
 <a id="monster-slime_20_balloon"></a>
 
-### 風船スライム (slime_20_balloon)
+### フーセンガム (slime_20_balloon)
 
-<img src="../../assets/images/monsters/families/slime_20_balloon.webp" width="160" alt="風船スライム">
+<img src="../../assets/images/monsters/families/slime_20_balloon.webp" width="160" alt="フーセンガム">
 
 画像ID：monster_slime_20_balloon。実ファイル：[assets/images/monsters/families/slime_20_balloon.webp](../../assets/images/monsters/families/slime_20_balloon.webp)。
 画像共有：他の敵定義との共有なし。
@@ -4436,9 +4436,9 @@ garden_root_guardian：大剪定虫×1・殻甲アルマジロ×1。逃走可。
 
 <a id="monster-slime_20_porter"></a>
 
-### 壺運びスライム (slime_20_porter)
+### アリエス (slime_20_porter)
 
-<img src="../../assets/images/monsters/families/slime_20_porter.webp" width="160" alt="壺運びスライム">
+<img src="../../assets/images/monsters/families/slime_20_porter.webp" width="160" alt="アリエス">
 
 画像ID：monster_slime_20_porter。実ファイル：[assets/images/monsters/families/slime_20_porter.webp](../../assets/images/monsters/families/slime_20_porter.webp)。
 画像共有：他の敵定義との共有なし。
@@ -4492,9 +4492,9 @@ garden_root_guardian：大剪定虫×1・殻甲アルマジロ×1。逃走可。
 
 <a id="monster-slime_25_gem"></a>
 
-### 宝石核スライム (slime_25_gem)
+### ブルーハワイ (slime_25_gem)
 
-<img src="../../assets/images/monsters/families/slime_25_gem.webp" width="160" alt="宝石核スライム">
+<img src="../../assets/images/monsters/families/slime_25_gem.webp" width="160" alt="ブルーハワイ">
 
 画像ID：monster_slime_25_gem。実ファイル：[assets/images/monsters/families/slime_25_gem.webp](../../assets/images/monsters/families/slime_25_gem.webp)。
 画像共有：他の敵定義との共有なし。
@@ -4520,9 +4520,9 @@ garden_root_guardian：大剪定虫×1・殻甲アルマジロ×1。逃走可。
 
 <a id="monster-slime_25_pot"></a>
 
-### 大釜スライム (slime_25_pot)
+### 闇鍋 (slime_25_pot)
 
-<img src="../../assets/images/monsters/families/slime_25_pot.webp" width="160" alt="大釜スライム">
+<img src="../../assets/images/monsters/families/slime_25_pot.webp" width="160" alt="闇鍋">
 
 画像ID：monster_slime_25_pot。実ファイル：[assets/images/monsters/families/slime_25_pot.webp](../../assets/images/monsters/families/slime_25_pot.webp)。
 画像共有：他の敵定義との共有なし。
@@ -4548,9 +4548,9 @@ garden_root_guardian：大剪定虫×1・殻甲アルマジロ×1。逃走可。
 
 <a id="monster-slime_25_falls"></a>
 
-### 滝スライム (slime_25_falls)
+### 北斎 (slime_25_falls)
 
-<img src="../../assets/images/monsters/families/slime_25_falls.webp" width="160" alt="滝スライム">
+<img src="../../assets/images/monsters/families/slime_25_falls.webp" width="160" alt="北斎">
 
 画像ID：monster_slime_25_falls。実ファイル：[assets/images/monsters/families/slime_25_falls.webp](../../assets/images/monsters/families/slime_25_falls.webp)。
 画像共有：他の敵定義との共有なし。
@@ -4576,9 +4576,9 @@ garden_root_guardian：大剪定虫×1・殻甲アルマジロ×1。逃走可。
 
 <a id="monster-slime_25_abyss"></a>
 
-### 底なしスライム (slime_25_abyss)
+### 魔界の福袋 (slime_25_abyss)
 
-<img src="../../assets/images/monsters/families/slime_25_abyss.webp" width="160" alt="底なしスライム">
+<img src="../../assets/images/monsters/families/slime_25_abyss.webp" width="160" alt="魔界の福袋">
 
 画像ID：monster_slime_25_abyss。実ファイル：[assets/images/monsters/families/slime_25_abyss.webp](../../assets/images/monsters/families/slime_25_abyss.webp)。
 画像共有：他の敵定義との共有なし。
@@ -5073,6 +5073,96 @@ ossuary_bone_carrier：納骨堂の残骸兵×1・骨虫×1。逃走可。
 遭遇と参照先：
 
 千変の迷宮の通常遭遇：地下20〜24階、地下51〜55階。
+
+<a id="monster-slime_10_tapioca"></a>
+
+### タピオカ (slime_10_tapioca)
+
+<img src="../../assets/images/monsters/families/slime_10_tapioca.webp" width="160" alt="タピオカ">
+
+画像ID：monster_slime_10_tapioca。実ファイル：[assets/images/monsters/families/slime_10_tapioca.webp](../../assets/images/monsters/families/slime_10_tapioca.webp)。
+画像共有：他の敵定義との共有なし。
+
+外見：ミルクティー色の体に、つやのある黒い粒が浮かんでいます。
+
+レベル帯：Lv10　種名：タピオカ種。[種別図鑑で開く](https://tomtomyoung.github.io/adv/labyrinth-guide.html#monsters/slime/slime_10_tapioca)。
+
+習性：こぼれる黒真珠。直接物理攻撃でダメージを受けるたび、手元の粒を1個落とす。飛び道具や魔法では粒を落とさない。
+
+設計上の役割：戦闘開始時は黒い粒を3個持っています。手番に残りをすべて隊員1人へ飛ばし、1粒につき物理ダメージを1回与えます。粒がない手番は3個補充します。直接物理攻撃でダメージを与えるたび、発射前の粒を1個落とせます。
+
+基礎能力：HP 93 / MP 3 / STR 20 / VIT 10 / AGI 9 / INT 10。報酬：6G / 32EXP。
+宝箱：薬効葉 1個 / 12.5％。
+属性倍率：すべて既定値。
+
+行動と使用条件（AIの選択順）：
+
+1. 黒真珠の連弾 (family_slime_10_tapioca)、MP0。戦闘開始時は黒い粒を3個持っています。手番に残りをすべて隊員1人へ飛ばし、1粒につき物理ダメージを1回与えます。粒がない手番は3個補充します。直接物理攻撃でダメージを与えるたび、発射前の粒を1個落とせます。 投射攻撃。物理ダメージ（目安15）。
+2. 攻撃 (attack)、MP0。優先度0、条件なし、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安15）。
+
+遭遇と参照先：
+
+千変の迷宮の通常遭遇：地下11〜13階、地下39〜42階。
+
+<a id="monster-slime_25_oilking"></a>
+
+### 石油王 (slime_25_oilking)
+
+<img src="../../assets/images/monsters/families/slime_25_oilking.webp" width="160" alt="石油王">
+
+画像ID：monster_slime_25_oilking。実ファイル：[assets/images/monsters/families/slime_25_oilking.webp](../../assets/images/monsters/families/slime_25_oilking.webp)。
+画像共有：他の敵定義との共有なし。
+
+外見：小さな冠をかぶった黒い油の塊です。虹色の油膜の下に金貨が透けています。
+
+レベル帯：Lv25　種名：石油王種。[種別図鑑で開く](https://tomtomyoung.github.io/adv/labyrinth-guide.html#monsters/slime/slime_25_oilking)。
+
+手番行動：油の買い戻し。自分のHPが半分以下なら、油状態の生きている隊員全員から油を取り除く。回収した人数×最大HPの12.5％を回復し、その手番を終える。
+
+設計上の役割：油状態でも火だるまでもない隊員1人に物理ダメージを与え、命中すると油状態にします。HPが半分以下で油状態の隊員がいれば、その全員から油を回収し、1人につき自分の最大HPの8分の1を回復します。
+
+基礎能力：HP 240 / MP 4 / STR 34 / VIT 40 / AGI 9 / INT 24。報酬：18G / 32EXP。
+宝箱：予備灯油 1個 / 12.5％。
+属性倍率：fire 1.5。
+
+行動と使用条件（AIの選択順）：
+
+1. 原油噴き (family_slime_25_oilking)、MP0。油状態でも火だるまでもない隊員1人に物理ダメージを与え、命中すると油状態にします。HPが半分以下で油状態の隊員がいれば、その全員から油を回収し、1人につき自分の最大HPの8分の1を回復します。 投射攻撃。物理ダメージ（目安29）。続いて命中時100%で油状態Lv1を付与（3ターン、火属性ダメージを受けると、その一撃が2倍になり、油状態が火だるまに変わります。 自分が火属性攻撃を実行した場合も、攻撃後に油に引火して火だるまになります。）。
+2. 攻撃 (attack)、MP0。優先度0、条件なし、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安29）。
+
+遭遇と参照先：
+
+千変の迷宮の通常遭遇：地下25〜29階、地下56〜59階。
+
+<a id="monster-slime_15_glacage"></a>
+
+### グラサージュ (slime_15_glacage)
+
+<img src="../../assets/images/monsters/families/slime_15_glacage.webp" width="160" alt="グラサージュ">
+
+画像ID：monster_slime_15_glacage。実ファイル：[assets/images/monsters/families/slime_15_glacage.webp](../../assets/images/monsters/families/slime_15_glacage.webp)。
+画像共有：他の敵定義との共有なし。
+
+外見：木苺色の艶やかな糖衣が、淡いムースを丸く覆っています。
+
+レベル帯：Lv15　種名：グラサージュ種。[種別図鑑で開く](https://tomtomyoung.github.io/adv/labyrinth-guide.html#monsters/slime/slime_15_glacage)。
+
+習性：なし。
+
+設計上の役割：自分を含む傷ついた魔物のうち、まだ糖衣がなく残りHPの割合が最も低い1体を包みます。次に直接物理攻撃でダメージを受けて生き残ると、糖衣が割れて最大HPの4分の1を回復します。炎でダメージを受けると糖衣だけが溶けます。
+
+基礎能力：HP 85 / MP 8 / STR 19 / VIT 10 / AGI 11 / INT 22。報酬：10G / 32EXP。
+宝箱：薬効葉 1個 / 12.5％。
+属性倍率：すべて既定値。
+
+行動と使用条件（AIの選択順）：
+
+1. 艶がけ (family_slime_15_glacage)、MP0。自分を含む傷ついた魔物のうち、まだ糖衣がなく残りHPの割合が最も低い1体を包みます。次に直接物理攻撃でダメージを受けて生き残ると、糖衣が割れて最大HPの4分の1を回復します。炎でダメージを受けると糖衣だけが溶けます。
+2. 攻撃 (attack)、MP0。優先度0、条件なし、対象は探索隊の生存者からランダムに1人。物理ダメージ（目安14）。
+
+遭遇と参照先：
+
+千変の迷宮の通常遭遇：地下16〜19階、地下39〜42階。
 
 ## 依頼に追加した敵
 
@@ -5694,6 +5784,8 @@ kagaribi_altar_guardian：祭壇の火守×1。逃走可。
 
 遭遇と参照先：
 
+千変の迷宮の通常遭遇：地下25〜29階、地下56〜59階。
+
 kagaribi_oil_roaming：油染みの煤ネズミ×1。逃走可。
 通常遭遇候補：篝火の迷宮・2F 油蔵 (kagaribi_oilstore)、重み35 / 篝火の迷宮・4F 交差路の詰所前 (kagaribi_crossroads)、重み20 / 篝火の迷宮・3F 配油分岐室 (kagaribi_manifold)、重み20。
 
@@ -5723,6 +5815,8 @@ kagaribi_shallow_manifold_pair：油染みの煤ネズミ×1・煤けた灯蛾×
 1. 攻撃 (attack)、MP0。優先度0、条件なし、対象は探索隊で現在HPの実数が最も低い1人。物理ダメージ（目安6）。
 
 遭遇と参照先：
+
+千変の迷宮の通常遭遇：地下56〜59階。
 
 kagaribi_oil_slime：油蔵の燭蝋スライム×1。逃走可。
 通常遭遇候補：篝火の迷宮・2F 油蔵 (kagaribi_oilstore)、重み35 / 篝火の迷宮・4F 交差路の詰所前 (kagaribi_crossroads)、重み35。
@@ -5977,7 +6071,7 @@ garden_root_guardian：大剪定虫×1・殻甲アルマジロ×1。逃走可。
 
 遭遇と参照先：
 
-千変の迷宮の通常遭遇：地下4〜10階、地下45〜69階。
+千変の迷宮の通常遭遇：地下4〜13階、地下45〜69階。
 
 garden_root_guardian：大剪定虫×1・殻甲アルマジロ×1。逃走可。
 有限増援予定：蜜蝋ランプバチ（最短3巡、enemy_1撃破後、enemy_0生存中）。初期配置には含めません。
@@ -6151,7 +6245,7 @@ waterway_shallow_b：深水門ワニ（低位）×1・大水車ビーバー（�
 
 遭遇と参照先：
 
-千変の迷宮の通常遭遇：地下25〜44階。
+千変の迷宮の通常遭遇：地下16〜19階、地下25〜44階。
 
 mine_shallow_a：厚殻アルマジロ（低位）×1・深掘りモグラ（低位）×1・塩噴き蟹（低位）×1。逃走可。
 通常遭遇候補：塩哭きの廃坑・7F 巻上詰所 (region_2_f7)、重み60 / 塩哭きの廃坑・8F 割晶坑 (region_2_f8)、重み40。

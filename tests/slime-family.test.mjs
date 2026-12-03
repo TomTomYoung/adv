@@ -310,3 +310,72 @@ test('通常の敵手番でも豆つぶては同じ隊員に二重に当たら�
     }
   }
 });
+
+const formerSlimeNames=[
+  [5,'sticky','くっつきスライム','チューインガム'],[5,'berry','木の実スライム','ベリーゼリー'],
+  [10,'bottle','瓶詰めスライム','ラムネ'],[10,'wick','灯芯スライム','キャンドルサービス'],
+  [15,'parasol','傘スライム','アンブレラ'],[15,'thread','糸引きスライム','糸電話'],
+  [15,'mirror','鏡面スライム','魔鏡'],[15,'molt','抜け殻スライム','湯葉'],
+  [20,'twins','双子スライム','ジェミニ'],[20,'beads','こぼれ玉スライム','すじこ'],
+  [20,'balloon','風船スライム','フーセンガム'],[20,'porter','壺運びスライム','アリエス'],
+  [25,'gem','宝石核スライム','ブルーハワイ'],[25,'pot','大釜スライム','闇鍋'],
+  [25,'falls','滝スライム','北斎'],[25,'abyss','底なしスライム','魔界の福袋']
+];
+for(const mode of ['classic','frontline']){
+  test(mode+' 改名した16種は旧名の戦闘セーブからHPと個体IDを保って復元する',()=>{
+    assert.equal(data.enemies.slime_5_oil.name,'油玉');
+    for(const [lv,kind,old,name] of formerSlimeNames){
+      const id='slime_'+lv+'_'+kind;
+      assert.equal(data.enemies[id].name,name);
+      const floor=Array.from({length:5},(_,i)=>lv+i).find(f=>catalog.maps['shifting_labyrinth_f'+f].encounterPool.some(e=>
+        catalog.encounters[e.encounter].enemies.some(x=>catalog.enemies[x].species===id)));
+      const g=start(mode,floor,kind+'_escort'),enemy=unit(g,kind);enemy.hp--;
+      const save=JSON.parse(g.save());
+      save.state.battle.enemies.find(v=>v.instance===enemy.instance).name=old+' Lv'+floor;
+      g.load(JSON.stringify(save));assert.deepEqual(unit(g,kind),enemy);
+    }
+  });
+
+  test(mode+' タピオカは一人に残りの黒真珠を連射し、粒がなければ補充だけする',()=>{
+    const g=start(mode,11,'pearl_spring');
+    const shotCount=()=>{
+      const u=unit(g,'tapioca'),b=g.state.battle,key='enemy:'+u.instance;
+      while(b.turnQueue[b.turnIndex]!==key)assert.ok(g.dispatch({type:'battle.step'}));
+      const at=b.log.length,hp=g.state.members.map(id=>g.state.actors[id].hp);
+      assert.ok(g.dispatch({type:'battle.step'}));
+      const hits=b.log.slice(at).filter(line=>line.includes('の黒真珠の連弾。')).length;
+      assert.equal(g.state.members.filter((id,i)=>g.state.actors[id].hp<hp[i]).length,Number(hits>0));
+      return hits;
+    };
+    assert.equal(shotCount(),3);assert.equal(shotCount(),0);
+    let u=unit(g,'tapioca');hit(g,u,'light',1,'fire');hit(g,u,'physical',1,'volley',{projectile:true});
+    assert.equal(u.tactics.pearls,3);hit(g,u);assert.equal(u.tactics.pearls,2);
+    g.load(g.save());assert.equal(shotCount(),2);assert.equal(shotCount(),0);
+    u=unit(g,'tapioca');for(let i=0;i<4;i++)hit(g,u);
+    assert.equal(u.tactics.pearls,0);assert.equal(shotCount(),0);assert.equal(u.tactics.pearls,3);
+  });
+
+  test(mode+' 石油王はHP半分以下で油だけを回収し、人数に応じて回復する',()=>{
+    const g=start(mode,25,'royal_oil'),u=unit(g,'oilking'),team=g.state.members.map(k=>g.state.actors[k]);
+    const oil=slimeAction(g,u).targets[0];assert.ok(oil.statuses.includes('oiled'));
+    const [second,burning]=team.filter(v=>v!==oil);
+    applyStatus(g.data,g.state,second,'oiled');applyStatus(g.data,g.state,burning,'ablaze');
+    u.hp=Math.floor(u.stats.hp/2);const hp=u.hp;
+    slimeTurn(g,u,()=>assert.fail('買い戻しの手番は攻撃しない'));
+    assert.equal(u.hp,hp+Math.ceil(u.stats.hp*2/8));
+    assert.ok(team.every(v=>!v.statuses.includes('oiled')));assert.ok(burning.statuses.includes('ablaze'));
+    g.load(g.save());assert.equal(unit(g,'oilking').hp,u.hp);
+  });
+
+  test(mode+' 糖衣は直接攻撃の後に一度だけ回復し、炎や致命傷では回復しない',()=>{
+    const g=start(mode,16,'glazed_guard');let u=unit(g,'glacage');
+    const mate=()=>g.state.battle.enemies.find(v=>v.instance!==u.instance);
+    mate().hp=Math.floor(mate().stats.hp/2);
+    assert.deepEqual(slimeAction(g,u).targets,[mate()]);g.load(g.save());u=unit(g,'glacage');
+    const v=mate();assert.equal(v.tactics.glazeSource,u.instance);
+    hit(g,v,'physical',1,'volley',{projectile:true});assert.equal(v.tactics.glazeSource,u.instance);
+    const hp=v.hp,damage=hit(g,v);assert.ok(damage>0);assert.equal(v.hp,hp-damage+Math.ceil(v.stats.hp/4));assert.equal(v.tactics.glazeSource,undefined);
+    slimeAction(g,u);const before=v.hp;const fire=hit(g,v,'fire',1,'fire');assert.equal(v.hp,before-fire);assert.equal(v.tactics.glazeSource,undefined);
+    slimeAction(g,u);hit(g,v,'physical',2*v.stats.hp);assert.equal(v.hp,0);assert.equal(v.tactics.glazeSource,undefined);
+  });
+}

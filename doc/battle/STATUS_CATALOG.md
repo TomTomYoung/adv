@@ -444,7 +444,7 @@
 
 分類：身体異常・戦闘限定。
 持続：各Lvの持続、または戦闘終了まで。
-付与元：油吹き (oil_spray) / 油まみれ体当たり (family_slime_5_oil) / 油自爆 (oil_blast) / 脂はね (family_slime_10_lard)。
+付与元：油吹き (oil_spray) / 油まみれ体当たり (family_slime_5_oil) / 油自爆 (oil_blast) / 脂はね (family_slime_10_lard) / 原油噴き (family_slime_25_oilking)。
 
 #### Lv1
 
