@@ -53,6 +53,7 @@ test('武器の魔物10種と装備持ち10種は固有の姿で千変11〜20階
   const d={...data,enemies:{...data.enemies},encounters:{...data.encounters}};
   for(let floor=11;floor<=20;floor++){
     const pool=floorEncounterGroups(d,{id:'trial',dungeon:'shifting_labyrinth',floor,recommendedLevel:floor});
+    assert.ok(!pool.encounter.endsWith('_armory_'+floor),'既定戦は既存の編成を維持する');
     for(const list of [pool.encounterPool,pool.frontlineEncounterPool]){
       const group=list.find(g=>g.encounter.endsWith('_armory_'+floor));
       assert.equal(group.weight,4);
