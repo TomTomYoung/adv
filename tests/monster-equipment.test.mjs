@@ -10,6 +10,9 @@ import {projectGame} from '../src/application/projection.js';
 import {GameView} from '../src/view/view.js';
 import {installDOM} from './view-dom.mjs';
 import {unitKey} from '../src/core/buffs.js';
+import {applyGuard} from '../src/core/battle-turns.js';
+import {applyStatus} from '../src/core/status-effects.js';
+import {battlePieces} from '../src/core/monster-loadouts.js';
 
 function game(mode,ids,weapon) {
   const d={...data,encounters:{...data.encounters,armory_trial:{enemies:ids,escape:true,text:'装備戦'}}};
@@ -38,6 +41,79 @@ function reload(g) {
   g.load(prior);
   assert.equal(g.save(),prior);
   return g.state.battle.enemies;
+}
+const livingWeapons=Object.values(data.enemies).filter(e=>e.armoryForm==='living');
+const weaponBearers=Object.values(data.enemies).filter(e=>e.armoryForm==='bearer');
+
+test('武器の魔物10種と装備持ち10種は固有の姿で千変11〜20階の低頻度編成に出る',()=>{
+  assert.equal(livingWeapons.length,10);
+  assert.equal(weaponBearers.length,10);
+  const all=[...livingWeapons,...weaponBearers],seen=new Set();
+  assert.equal(new Set(all.map(e=>data.assets.images[e.sprite])).size,20);
+  const d={...data,enemies:{...data.enemies},encounters:{...data.encounters}};
+  for(let floor=11;floor<=20;floor++){
+    const pool=floorEncounterGroups(d,{id:'trial',dungeon:'shifting_labyrinth',floor,recommendedLevel:floor});
+    for(const list of [pool.encounterPool,pool.frontlineEncounterPool]){
+      const group=list.find(g=>g.encounter.endsWith('_armory_'+floor));
+      assert.equal(group.weight,4);
+      const pair=d.encounters[group.encounter].enemies.map(id=>d.enemies[id]);
+      assert.deepEqual(pair.map(e=>e.armoryForm).sort(),['bearer','living']);
+      pair.forEach(e=>{assert.equal(e.minEncounterLevel,floor);seen.add(e.species);});
+    }
+  }
+  assert.equal(seen.size,20);
+});
+
+for(const mode of ['classic','frontline']){
+  test(mode+' 武器の魔物10種はそれぞれの巡・残りHP・相手の状態で固有技を選ぶ',()=>{
+    for(const def of livingWeapons){
+      const g=game(mode,[def.id,'stone_beetle']),b=g.state.battle;
+      const e=b.enemies[0],rule=e.ai[0],c=rule.condition;
+      if(c?.left?.op==='mod')b.round=c.right||c.left.args[1];
+      if(c?.left?.ref==='self.hp_ratio')e.hp=Math.floor(e.stats.hp*.4);
+      if(rule.target==='guarding')applyGuard(b,g.state.actors.ada);
+      if(rule.target==='bleeding')applyStatus(g.data,g.state,g.state.actors.ada,'bleeding');
+      enemyTurn(g,0);
+      assert.ok(b.log.some(line=>line.includes(data.skills[rule.skill].name)),def.name);
+    }
+  });
+  test(mode+' 装備持ちは条件が揃った時だけ専用技を使い、武装解除後のセーブでも封じられる',()=>{
+    for(const def of weaponBearers){
+      const g=game(mode,[def.id,'stone_beetle']);
+      const b=g.state.battle,e=b.enemies[0],spec=battlePieces[e.monsterKit.role];
+      const rule=def.ai[0],special=data.skills[rule.skill].name;
+      const round=rule.condition.args?.[1];
+      b.round=round?.left?.op==='mod'?(round.right||round.left.args[1]):1;
+      if(rule.target==='guarding')applyGuard(b,g.state.actors.ada);
+      if(rule.target==='bleeding')applyStatus(g.data,g.state,g.state.actors.ada,'bleeding');
+      assert.equal(e.monsterKit.piece.at,e.instance);
+      assert.equal(enemyStats(g,e)[spec.stat],e.stats[spec.stat]+spec.bonus);
+      const saved=g.save();
+      enemyTurn(g,0);
+      assert.ok(b.log.some(line=>line.includes(special)),def.name+' '+b.log.join(' '));
+      g.load(saved);
+      let unit=g.state.battle.enemies[0];
+      hit(g,unit,spec.material==='bone'?'physical':'fire',spec.material==='bone'?'power':'fire');
+      [unit]=reload(g);
+      assert.equal(unit.monsterKit.piece.at,spec.material==='iron'?'floor':'spent',def.name);
+      assert.deepEqual(monsterEquipmentLabels(g,unit),[spec.slot==='shield'?'盾なし':'武器なし']);
+      assert.equal(enemyStats(g,unit)[spec.stat],unit.stats[spec.stat]);
+      const start=g.state.battle.log.length;enemyTurn(g,0);
+      assert.ok(!g.state.battle.log.slice(start).some(line=>line.includes(special)),def.name);
+    }
+  });
+  test(mode+' 武器そのものは叩き落とせず、鞘は床の扇と盾を飛ばして剣だけを拾う',()=>{
+    for(const def of livingWeapons){
+      const g=game(mode,[def.id]);const e=g.state.battle.enemies[0];
+      hit(g,e,'physical','stun_break');
+      assert.equal(e.monsterKit,undefined);assert.deepEqual(groundPieceLabels(g),[]);
+    }
+    const g=game(mode,['armed_iron_fan_bird','armed_shield_turtle','armed_telbuche','scabbard_hermit']);
+    const [bird,turtle,shark,crab]=g.state.battle.enemies;
+    for(const unit of [bird,turtle,shark])hit(g,unit,'physical','stun_break');
+    enemyTurn(g,3);assert.equal(shark.monsterKit.piece.at,crab.instance);
+    assert.deepEqual(groundPieceLabels(g),['黒鉄扇','円鉄盾']);reload(g);
+  });
 }
 for (const mode of ['classic','frontline']) {
   test(mode+' 鉄の大剣は水で錆び、炎で落ち、その巡は拾えない',()=>{

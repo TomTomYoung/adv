@@ -16166,6 +16166,206 @@ export const referenceData={
       "file": "battle-rewards.json",
       "path": [
         "drops",
+        "armament_outlaw_blade",
+        "item"
+      ],
+      "kind": "items",
+      "id": "focus"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "armament_asura_cleaver",
+        "item"
+      ],
+      "kind": "items",
+      "id": "focus"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "armament_blood_bokken",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "armament_wrath_hammer",
+        "item"
+      ],
+      "kind": "items",
+      "id": "rope"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "armament_oni_bat",
+        "item"
+      ],
+      "kind": "items",
+      "id": "focus"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "armament_nether_bamboo",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "armament_hell_shears",
+        "item"
+      ],
+      "kind": "items",
+      "id": "rope"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "armament_convict_kanabo",
+        "item"
+      ],
+      "kind": "items",
+      "id": "focus"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "armament_despair_star",
+        "item"
+      ],
+      "kind": "items",
+      "id": "focus"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "armament_dragon_boomerang",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "armed_iron_fan_bird",
+        "item"
+      ],
+      "kind": "items",
+      "id": "machine_part"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "armed_shield_turtle",
+        "item"
+      ],
+      "kind": "items",
+      "id": "hard_thorn"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "armed_telbuche",
+        "item"
+      ],
+      "kind": "items",
+      "id": "machine_part"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "armed_spiral_bee",
+        "item"
+      ],
+      "kind": "items",
+      "id": "hard_thorn"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "armed_axe_crayfish",
+        "item"
+      ],
+      "kind": "items",
+      "id": "machine_part"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "armed_sickle_hare",
+        "item"
+      ],
+      "kind": "items",
+      "id": "rope"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "armed_crossbow_bat",
+        "item"
+      ],
+      "kind": "items",
+      "id": "rope"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "armed_lance_woodpecker",
+        "item"
+      ],
+      "kind": "items",
+      "id": "rope"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "armed_maul_pangolin",
+        "item"
+      ],
+      "kind": "items",
+      "id": "rope"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "armed_ring_octopus",
+        "item"
+      ],
+      "kind": "items",
+      "id": "machine_part"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
         "scabbard_hermit",
         "item"
       ],
@@ -53746,6 +53946,69 @@ export const referenceData={
       },
       "family_slime_15_glacage": {
         "name": "艶がけ"
+      },
+      "armament_outlaw_blade_special": {
+        "name": "傷口狙い"
+      },
+      "armament_asura_cleaver_special": {
+        "name": "修羅の二枚おろし"
+      },
+      "armament_blood_bokken_special": {
+        "name": "血染め返し"
+      },
+      "armament_wrath_hammer_special": {
+        "name": "怒髪の一撃"
+      },
+      "armament_oni_bat_special": {
+        "name": "鬼の場外打"
+      },
+      "armament_nether_bamboo_special": {
+        "name": "鬼門の一突き"
+      },
+      "armament_hell_shears_special": {
+        "name": "地獄の裁ち落とし"
+      },
+      "armament_convict_kanabo_special": {
+        "name": "刑の執行"
+      },
+      "armament_despair_star_special": {
+        "name": "宵闇の流星"
+      },
+      "armament_dragon_boomerang_special": {
+        "name": "竜骨の往復"
+      },
+      "armed_iron_fan_bird_special": {
+        "name": "鉄扇の吹き下ろし"
+      },
+      "armed_shield_turtle_special": {
+        "name": "円盾押し"
+      },
+      "armed_telbuche_special": {
+        "name": "鮫肌の追い太刀"
+      },
+      "reef_bite": {
+        "name": "鮫の噛み傷"
+      },
+      "armed_spiral_bee_special": {
+        "name": "螺旋刺し"
+      },
+      "armed_axe_crayfish_special": {
+        "name": "片鋏の盾割り"
+      },
+      "armed_sickle_hare_special": {
+        "name": "月牙の跳ね刈り"
+      },
+      "armed_crossbow_bat_special": {
+        "name": "逆さ狙撃"
+      },
+      "armed_lance_woodpecker_special": {
+        "name": "三拍子突き"
+      },
+      "armed_maul_pangolin_special": {
+        "name": "鱗返しの大槌"
+      },
+      "armed_ring_octopus_special": {
+        "name": "双潮輪"
       }
     },
     "items": {
@@ -54935,6 +55198,86 @@ export const referenceData={
       "scabbard_hermit": {
         "name": "鞘ヤドカリ",
         "sprite": "monster_scabbard_hermit"
+      },
+      "armament_outlaw_blade": {
+        "name": "外道だんびら",
+        "sprite": "monster_armament_outlaw_blade"
+      },
+      "armament_asura_cleaver": {
+        "name": "修羅包丁",
+        "sprite": "monster_armament_asura_cleaver"
+      },
+      "armament_blood_bokken": {
+        "name": "血濡れ木刀",
+        "sprite": "monster_armament_blood_bokken"
+      },
+      "armament_wrath_hammer": {
+        "name": "怒りかなづち",
+        "sprite": "monster_armament_wrath_hammer"
+      },
+      "armament_oni_bat": {
+        "name": "鬼バット",
+        "sprite": "monster_armament_oni_bat"
+      },
+      "armament_nether_bamboo": {
+        "name": "魔界の竹槍",
+        "sprite": "monster_armament_nether_bamboo"
+      },
+      "armament_hell_shears": {
+        "name": "地獄バサミ",
+        "sprite": "monster_armament_hell_shears"
+      },
+      "armament_convict_kanabo": {
+        "name": "罪人金棒",
+        "sprite": "monster_armament_convict_kanabo"
+      },
+      "armament_despair_star": {
+        "name": "絶望手裏剣",
+        "sprite": "monster_armament_despair_star"
+      },
+      "armament_dragon_boomerang": {
+        "name": "竜骨ブーメラン",
+        "sprite": "monster_armament_dragon_boomerang"
+      },
+      "armed_iron_fan_bird": {
+        "name": "鉄扇鳥",
+        "sprite": "monster_armed_iron_fan_bird"
+      },
+      "armed_shield_turtle": {
+        "name": "盾亀",
+        "sprite": "monster_armed_shield_turtle"
+      },
+      "armed_telbuche": {
+        "name": "テルビューチェ",
+        "sprite": "monster_armed_telbuche"
+      },
+      "armed_spiral_bee": {
+        "name": "螺旋蜂",
+        "sprite": "monster_armed_spiral_bee"
+      },
+      "armed_axe_crayfish": {
+        "name": "斧ザリガニ",
+        "sprite": "monster_armed_axe_crayfish"
+      },
+      "armed_sickle_hare": {
+        "name": "月鎌ウサギ",
+        "sprite": "monster_armed_sickle_hare"
+      },
+      "armed_crossbow_bat": {
+        "name": "弩コウモリ",
+        "sprite": "monster_armed_crossbow_bat"
+      },
+      "armed_lance_woodpecker": {
+        "name": "骨槍キツツキ",
+        "sprite": "monster_armed_lance_woodpecker"
+      },
+      "armed_maul_pangolin": {
+        "name": "戦槌センザンコウ",
+        "sprite": "monster_armed_maul_pangolin"
+      },
+      "armed_ring_octopus": {
+        "name": "輪刃ダコ",
+        "sprite": "monster_armed_ring_octopus"
       }
     },
     "encounters": {
@@ -91582,6 +91925,26 @@ export const referenceData={
   },
   "assets": {
     "images": {
+      "monster_armament_outlaw_blade": "assets/images/monsters/armory/armament_outlaw_blade.webp",
+      "monster_armament_asura_cleaver": "assets/images/monsters/armory/armament_asura_cleaver.webp",
+      "monster_armament_blood_bokken": "assets/images/monsters/armory/armament_blood_bokken.webp",
+      "monster_armament_wrath_hammer": "assets/images/monsters/armory/armament_wrath_hammer.webp",
+      "monster_armament_oni_bat": "assets/images/monsters/armory/armament_oni_bat.webp",
+      "monster_armament_nether_bamboo": "assets/images/monsters/armory/armament_nether_bamboo.webp",
+      "monster_armament_hell_shears": "assets/images/monsters/armory/armament_hell_shears.webp",
+      "monster_armament_convict_kanabo": "assets/images/monsters/armory/armament_convict_kanabo.webp",
+      "monster_armament_despair_star": "assets/images/monsters/armory/armament_despair_star.webp",
+      "monster_armament_dragon_boomerang": "assets/images/monsters/armory/armament_dragon_boomerang.webp",
+      "monster_armed_iron_fan_bird": "assets/images/monsters/armory/armed_iron_fan_bird.webp",
+      "monster_armed_shield_turtle": "assets/images/monsters/armory/armed_shield_turtle.webp",
+      "monster_armed_telbuche": "assets/images/monsters/armory/armed_telbuche.webp",
+      "monster_armed_spiral_bee": "assets/images/monsters/armory/armed_spiral_bee.webp",
+      "monster_armed_axe_crayfish": "assets/images/monsters/armory/armed_axe_crayfish.webp",
+      "monster_armed_sickle_hare": "assets/images/monsters/armory/armed_sickle_hare.webp",
+      "monster_armed_crossbow_bat": "assets/images/monsters/armory/armed_crossbow_bat.webp",
+      "monster_armed_lance_woodpecker": "assets/images/monsters/armory/armed_lance_woodpecker.webp",
+      "monster_armed_maul_pangolin": "assets/images/monsters/armory/armed_maul_pangolin.webp",
+      "monster_armed_ring_octopus": "assets/images/monsters/armory/armed_ring_octopus.webp",
       "corridor": "assets/images/dungeon-corridor.png",
       "slime": "assets/images/monsters/slime.webp",
       "skeleton": "assets/images/monsters/skeleton.webp",

@@ -1,6 +1,30 @@
 // Only species assigned one of these habits participate. A piece stays on its
 // source instance even when a different monster picks it up.
+const carriedArms = {
+  iron_fan:     {name:'黒鉄扇',material:'iron',type:'fan',stat:'str',bonus:5},
+  turtle_shield:{name:'円鉄盾',material:'iron',type:'shield',stat:'vit',bonus:12},
+  reef_sword:   {name:'波切剣',material:'iron',type:'sword',stat:'str',bonus:9},
+  spiral_knife: {name:'螺旋ナイフ',material:'iron',type:'dagger',stat:'str',bonus:6},
+  crayfish_axe: {name:'片鋏斧',material:'iron',type:'axe',stat:'str',bonus:8},
+  moon_sickle:  {name:'月牙鎌',material:'iron',type:'sickle',stat:'agi',bonus:5},
+  bat_crossbow: {name:'梢の小弩',material:'wood',type:'bow',stat:'str',bonus:5},
+  beak_lance:   {name:'白骨の長槍',material:'bone',type:'spear',stat:'str',bonus:8},
+  scale_maul:   {name:'鉄帯の戦槌',material:'iron',type:'tool',stat:'str',bonus:10},
+  twin_rings:   {name:'潮輪二枚',material:'iron',type:'thrown',stat:'str',bonus:6}
+};
+export const materialNames = {iron:'鉄',bone:'骨',wood:'木'};
+const materialRules = {
+  iron:'炎で赤熱して落下。水で補正が半減し、再び水を受けると壊れる。',
+  bone:'打撃で砕ける。',
+  wood:'炎で燃え尽きる。'
+};
 export const loadoutHabits = {
+  ...Object.fromEntries(Object.entries(carriedArms).map(([id,arm])=>[id,{
+    name:arm.name+'装備',
+    description:arm.name+'（'+materialNames[arm.material]+'）を装備して出現。'+
+      ({str:'力',agi:'素早さ',vit:'耐久'})[arm.stat]+'＋'+arm.bonus+'。'+materialRules[arm.material]+
+      'スタンブレイクでも落とせる。装備を失うと専用技を使えない。'
+  }])),
   rust_greatblade: {name:'身の丈を超す大剣',description:'鉄の番兵大剣を装備して出現。本体の力は基礎値の半分、大剣は力＋16。水で錆びて補正が半減し、もう一度で壊れる。炎で落とし、スタンブレイクでも叩き落とせる。'},
   ossuary_shield: {name:'肋骨の大盾',description:'骨の大盾を装備して出現し、耐久＋18。打撃を当てると一撃で砕ける。炎や水では変化しない。'},
   field_surgeon: {name:'工兵の救急袋',description:'傷薬を1個携帯。HPが3分の1以下の生きた仲間のうち、残りHP割合が最も低い1体に使い、45回復する。使い切ると通常の工兵の行動に戻る。'},
@@ -10,6 +34,7 @@ export const loadoutHabits = {
 };
 
 export const battlePieces = {
+  ...Object.fromEntries(Object.entries(carriedArms).map(([id,arm])=>[id,{...arm,slot:arm.type==='shield'?'shield':'weapon'}])),
   rust_greatblade:{name:'番兵大剣', material:'iron', slot:'weapon', stat:'str', bonus:16},
   ossuary_shield:{name:'肋骨の大盾', material:'bone', slot:'shield', stat:'vit', bonus:18},
   living_blade:{name:'燕刃', material:'iron', slot:'weapon', stat:'str', bonus:14},
@@ -17,13 +42,26 @@ export const battlePieces = {
 };
 
 export const stealableBlades = ['iron_sword','dagger'];
-export const materialNames = {iron:'鉄',bone:'骨'};
+
+export function unitWeaponType(data,unit) {
+  const kit=unit.monsterKit;
+  if (kit?.piece && kit.piece.at===unit.instance) {
+    const spec=battlePieces[kit.role];
+    if (spec.slot==='weapon') return kit.piece.item?data.items[kit.piece.item].equipmentType:spec.type??'sword';
+  }
+  return unit.bodyWeaponType??data.items[unit.equipment?.weapon]?.equipmentType;
+}
+
+export function canSheathe(role) {
+  const piece=battlePieces[role];
+  return piece?.slot==='weapon' && (piece.type??'sword')==='sword';
+}
 
 export function initialMonsterKit(definition, instance) {
   const role=definition.habits?.find(id=>Object.hasOwn(loadoutHabits,id));
   if (!role) return;
   const kit={role};
-  if (role==='rust_greatblade'||role==='ossuary_shield') kit.piece={at:instance,wear:0};
+  if (battlePieces[role] && role!=='living_blade' && role!=='blade_snatch') kit.piece={at:instance,wear:0};
   if (role==='field_surgeon') kit.items={potion:1};
   return kit;
 }

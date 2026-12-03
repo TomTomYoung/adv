@@ -1,5 +1,5 @@
 import {battleAlive} from './frontline-lifecycle.js';
-import {battlePieces,initialMonsterKit,materialNames,stealableBlades} from './monster-loadouts.js';
+import {battlePieces,canSheathe,initialMonsterKit,materialNames,stealableBlades,unitWeaponType} from './monster-loadouts.js';
 import {isRecord} from './expression.js';
 
 const nameOf=(data,kit)=>battlePieces[kit.role].name??data.items[kit.piece.item].name;
@@ -7,9 +7,8 @@ const say=(g,text)=>g.state.battle.log.push(text);
 const equipped=(battle,unit)=>battle?.enemies.find(e=>e.monsterKit?.piece?.at===unit.instance)?.monsterKit;
 
 export function monsterWeaponType(g,e) {
-  if (!e.monsterKit) return;
-  const kit=equipped(g.state.battle,e);
-  if (kit&&battlePieces[kit.role].slot==='weapon') return kit.piece.item?g.data.items[kit.piece.item].equipmentType:'sword';
+  if (e.monsterKit?.role==='scabbard_wait' && equipped(g.state.battle,e)) return 'sword';
+  return unitWeaponType(g.data,e);
 }
 
 export function monsterEquipmentStats(g,e,stats) {
@@ -68,6 +67,7 @@ export function monsterEquipmentHit(g,target,element,hit,skillId) {
   if (!kit) return;
   const {material}=battlePieces[kit.role];
   if (material==='iron'&&element==='fire') releasePiece(g,kit,'が赤熱し、地面に落ちた。',false,true);
+  else if (material==='wood'&&element==='fire') releasePiece(g,kit,'が燃え尽きた。',true);
   else if (skillId==='stun_break'||skillId==='exp_stance_break') releasePiece(g,kit,'を叩き落とした。');
   else if (material==='bone'&&hit.blunt) releasePiece(g,kit,'が打撃で砕けた。',true);
   else if (material==='iron'&&element==='water') {
@@ -122,7 +122,7 @@ export function monsterEquipmentTurn(g,e,cast) {
     }
     case 'scabbard_wait': {
       if (equipped(b,e)) break;
-      const source=b.enemies.find(u=>u.monsterKit?.piece?.at==='floor'&&battlePieces[u.monsterKit.role].slot==='weapon'&&u.monsterKit.piece.hotRound!==b.round);
+      const source=b.enemies.find(u=>u.monsterKit?.piece?.at==='floor'&&canSheathe(u.monsterKit.role)&&u.monsterKit.piece.hotRound!==b.round);
       if (source) {
         const other=source.monsterKit;
         other.piece.at=e.instance;delete other.piece.hotRound;
@@ -145,6 +145,7 @@ export function monsterEquipmentLabels(g,e) {
   if (!own) return [];
   const held=equipped(g.state.battle,e),labels=[];
   if (held) labels.push(nameOf(g.data,held)+'（'+materialNames[battlePieces[held.role].material]+(held.piece.wear?'・錆':'')+'）');
+  else if (e.armoryForm==='bearer') labels.push(battlePieces[own.role]?.slot==='shield'?'盾なし':'武器なし');
   else if (own.role==='scabbard_wait') labels.push('空の鞘');
   if (own.items?.potion) labels.push('傷薬×'+own.items.potion);
   if (own.role==='living_blade'&&own.piece&&own.piece.at!=='spent') labels.push('燕刃に変身中');
@@ -176,7 +177,7 @@ export function validMonsterEquipment(data,s) {
     if (p.at!=='floor'&&p.at!=='spent') {
       const holder=b.enemies.find(u=>u?.instance===p.at);
       if (!holder||!battleAlive(s,holder)||holders.has(p.at)) return false;
-      if (holder!==e&&(holder.monsterKit?.role!=='scabbard_wait'||battlePieces[kit.role].slot!=='weapon')||holder===e&&kit.role==='living_blade') return false;
+      if (holder!==e&&(holder.monsterKit?.role!=='scabbard_wait'||!canSheathe(kit.role))||holder===e&&kit.role==='living_blade') return false;
       holders.add(p.at);
     }
     if (kit.role==='living_blade'&&p.at!=='spent'&&!battleAlive(s,e)) return false;
