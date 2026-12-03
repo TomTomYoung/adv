@@ -18583,6 +18583,36 @@ export const referenceData={
       "id": "medicinal_leaf"
     },
     {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "slime_10_tapioca",
+        "item"
+      ],
+      "kind": "items",
+      "id": "medicinal_leaf"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "slime_25_oilking",
+        "item"
+      ],
+      "kind": "items",
+      "id": "torch"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "slime_15_glacage",
+        "item"
+      ],
+      "kind": "items",
+      "id": "medicinal_leaf"
+    },
+    {
       "file": "cell-layers.json",
       "path": [
         "presets",
@@ -25302,6 +25332,108 @@ export const referenceData={
       "path": [
         "enemies",
         "slime_20_azuki",
+        "ai",
+        1,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "attack"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "slime_10_tapioca",
+        "sprite"
+      ],
+      "kind": "images",
+      "id": "monster_slime_10_tapioca"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "slime_10_tapioca",
+        "ai",
+        0,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "family_slime_10_tapioca"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "slime_10_tapioca",
+        "ai",
+        1,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "attack"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "slime_25_oilking",
+        "sprite"
+      ],
+      "kind": "images",
+      "id": "monster_slime_25_oilking"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "slime_25_oilking",
+        "ai",
+        0,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "family_slime_25_oilking"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "slime_25_oilking",
+        "ai",
+        1,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "attack"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "slime_15_glacage",
+        "sprite"
+      ],
+      "kind": "images",
+      "id": "monster_slime_15_glacage"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "slime_15_glacage",
+        "ai",
+        0,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "family_slime_15_glacage"
+    },
+    {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "slime_15_glacage",
         "ai",
         1,
         "skill"
@@ -35458,6 +35590,42 @@ export const referenceData={
       ],
       "kind": "formulas",
       "id": "physical"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "family_slime_10_tapioca",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "physical"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "family_slime_25_oilking",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "physical"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "family_slime_25_oilking",
+        "effects",
+        1,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "oiled"
     },
     {
       "file": "jobs.json",
@@ -53559,6 +53727,15 @@ export const referenceData={
       },
       "family_slime_20_azuki": {
         "name": "豆つぶて"
+      },
+      "family_slime_10_tapioca": {
+        "name": "黒真珠の連弾"
+      },
+      "family_slime_25_oilking": {
+        "name": "原油噴き"
+      },
+      "family_slime_15_glacage": {
+        "name": "艶がけ"
       }
     },
     "items": {
@@ -54570,11 +54747,11 @@ export const referenceData={
         "sprite": "monster_slime_5_mochi"
       },
       "slime_5_sticky": {
-        "name": "くっつきスライム",
+        "name": "チューインガム",
         "sprite": "monster_slime_5_sticky"
       },
       "slime_5_berry": {
-        "name": "木の実スライム",
+        "name": "ベリーゼリー",
         "sprite": "monster_slime_5_berry"
       },
       "slime_5_bubble": {
@@ -54590,7 +54767,7 @@ export const referenceData={
         "sprite": "monster_slime_10_stones"
       },
       "slime_10_bottle": {
-        "name": "瓶詰めスライム",
+        "name": "ラムネ",
         "sprite": "monster_slime_10_bottle"
       },
       "slime_10_iron": {
@@ -54598,7 +54775,7 @@ export const referenceData={
         "sprite": "monster_slime_10_iron"
       },
       "slime_10_wick": {
-        "name": "灯芯スライム",
+        "name": "キャンドルサービス",
         "sprite": "monster_slime_10_wick"
       },
       "slime_10_chime": {
@@ -54606,7 +54783,7 @@ export const referenceData={
         "sprite": "monster_slime_10_chime"
       },
       "slime_15_parasol": {
-        "name": "傘スライム",
+        "name": "アンブレラ",
         "sprite": "monster_slime_15_parasol"
       },
       "slime_15_rubber": {
@@ -54614,19 +54791,19 @@ export const referenceData={
         "sprite": "monster_slime_15_rubber"
       },
       "slime_15_thread": {
-        "name": "糸引きスライム",
+        "name": "糸電話",
         "sprite": "monster_slime_15_thread"
       },
       "slime_15_mirror": {
-        "name": "鏡面スライム",
+        "name": "魔鏡",
         "sprite": "monster_slime_15_mirror"
       },
       "slime_15_molt": {
-        "name": "抜け殻スライム",
+        "name": "湯葉",
         "sprite": "monster_slime_15_molt"
       },
       "slime_20_twins": {
-        "name": "双子スライム",
+        "name": "ジェミニ",
         "sprite": "monster_slime_20_twins"
       },
       "slime_20_bandage": {
@@ -54634,15 +54811,15 @@ export const referenceData={
         "sprite": "monster_slime_20_bandage"
       },
       "slime_20_beads": {
-        "name": "こぼれ玉スライム",
+        "name": "すじこ",
         "sprite": "monster_slime_20_beads"
       },
       "slime_20_balloon": {
-        "name": "風船スライム",
+        "name": "フーセンガム",
         "sprite": "monster_slime_20_balloon"
       },
       "slime_20_porter": {
-        "name": "壺運びスライム",
+        "name": "アリエス",
         "sprite": "monster_slime_20_porter"
       },
       "slime_25_strata": {
@@ -54650,19 +54827,19 @@ export const referenceData={
         "sprite": "monster_slime_25_strata"
       },
       "slime_25_gem": {
-        "name": "宝石核スライム",
+        "name": "ブルーハワイ",
         "sprite": "monster_slime_25_gem"
       },
       "slime_25_pot": {
-        "name": "大釜スライム",
+        "name": "闇鍋",
         "sprite": "monster_slime_25_pot"
       },
       "slime_25_falls": {
-        "name": "滝スライム",
+        "name": "北斎",
         "sprite": "monster_slime_25_falls"
       },
       "slime_25_abyss": {
-        "name": "底なしスライム",
+        "name": "魔界の福袋",
         "sprite": "monster_slime_25_abyss"
       },
       "plague_rat": {
@@ -54732,6 +54909,18 @@ export const referenceData={
       "slime_20_azuki": {
         "name": "甘納豆",
         "sprite": "monster_slime_20_azuki"
+      },
+      "slime_10_tapioca": {
+        "name": "タピオカ",
+        "sprite": "monster_slime_10_tapioca"
+      },
+      "slime_25_oilking": {
+        "name": "石油王",
+        "sprite": "monster_slime_25_oilking"
+      },
+      "slime_15_glacage": {
+        "name": "グラサージュ",
+        "sprite": "monster_slime_15_glacage"
       }
     },
     "encounters": {
@@ -81936,6 +82125,27 @@ export const referenceData={
         "slime_20_azuki"
       ]
     },
+    "enemies/slime_10_tapioca": {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "slime_10_tapioca"
+      ]
+    },
+    "enemies/slime_25_oilking": {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "slime_25_oilking"
+      ]
+    },
+    "enemies/slime_15_glacage": {
+      "file": "dungeon-content.json",
+      "path": [
+        "enemies",
+        "slime_15_glacage"
+      ]
+    },
     "encounters/garden_saw_pair": {
       "file": "dungeon-content.json",
       "path": [
@@ -84768,6 +84978,27 @@ export const referenceData={
       "path": [
         "skills",
         "family_slime_20_azuki"
+      ]
+    },
+    "skills/family_slime_10_tapioca": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "family_slime_10_tapioca"
+      ]
+    },
+    "skills/family_slime_25_oilking": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "family_slime_25_oilking"
+      ]
+    },
+    "skills/family_slime_15_glacage": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "family_slime_15_glacage"
       ]
     },
     "fieldAbilities/survey": {
@@ -91778,7 +92009,10 @@ export const referenceData={
       "monster_slime_25_asphalt": "assets/images/monsters/families/slime_25_asphalt.webp",
       "monster_slime_5_honey": "assets/images/monsters/families/slime_5_honey.webp",
       "monster_slime_15_syrup": "assets/images/monsters/families/slime_15_syrup.webp",
-      "monster_slime_20_azuki": "assets/images/monsters/families/slime_20_azuki.webp"
+      "monster_slime_20_azuki": "assets/images/monsters/families/slime_20_azuki.webp",
+      "monster_slime_10_tapioca": "assets/images/monsters/families/slime_10_tapioca.webp",
+      "monster_slime_25_oilking": "assets/images/monsters/families/slime_25_oilking.webp",
+      "monster_slime_15_glacage": "assets/images/monsters/families/slime_15_glacage.webp"
     },
     "audio": {
       "exploration": "assets/audio/exploration-v2.ogg",

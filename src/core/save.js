@@ -257,7 +257,23 @@ const previousSlimeNames = {
   "slime_5_bubble": "泡吹きスライム",
   "slime_15_rubber": "ゴムまりスライム",
   "slime_20_bandage": "包帯スライム",
-  "slime_25_strata": "地層スライム"
+  "slime_25_strata": "地層スライム",
+  "slime_5_sticky": "くっつきスライム",
+  "slime_5_berry": "木の実スライム",
+  "slime_10_bottle": "瓶詰めスライム",
+  "slime_10_wick": "灯芯スライム",
+  "slime_15_parasol": "傘スライム",
+  "slime_15_thread": "糸引きスライム",
+  "slime_15_mirror": "鏡面スライム",
+  "slime_15_molt": "抜け殻スライム",
+  "slime_20_twins": "双子スライム",
+  "slime_20_beads": "こぼれ玉スライム",
+  "slime_20_balloon": "風船スライム",
+  "slime_20_porter": "壺運びスライム",
+  "slime_25_gem": "宝石核スライム",
+  "slime_25_pot": "大釜スライム",
+  "slime_25_falls": "滝スライム",
+  "slime_25_abyss": "底なしスライム"
 };
 function migrateMonsterActions(save,data){
   const units=save?.state?.battle?.enemies;

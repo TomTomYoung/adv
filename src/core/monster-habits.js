@@ -4,6 +4,17 @@ import {bestiaryHabits} from './bestiary-habits.js';
 const sootHitChance = 0.25;
 export const MONSTER_HABITS = {
   ...bestiaryHabits,
+  loose_tapioca: {
+    name: 'こぼれる黒真珠',
+    description: '直接物理攻撃でダメージを受けるたび、手元の粒を1個落とす。飛び道具や魔法では粒を落とさない。'
+  },
+  oil_buyback: {
+    name: '油の買い戻し',
+    onTurn: true,
+    threshold: 0.5,
+    healRatio: 0.125,
+    description: '自分のHPが半分以下なら、油状態の生きている隊員全員から油を取り除く。回収した人数×最大HPの12.5％を回復し、その手番を終える。'
+  },
   sticky_tar: {
     name: '足裏のタール',
     description: '戦闘中に一度、直接攻撃でダメージを与えた最初の隊員を鈍重にする。3巡の間、素早さが半分になる。'

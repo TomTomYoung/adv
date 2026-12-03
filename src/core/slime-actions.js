@@ -40,12 +40,23 @@ export function slimeLabels(u,frontline=false){
   if(t.phase==='lean')result.push(partyRowName(frontline,t.row)+'列狙い');
   if(t.air)result.push('膨張 '+t.air+'/3');
   if(kind(u)==='azuki')result.push('次の豆つぶて '+(3-(t.shots??0))+'発');
+  if(kind(u)==='tapioca')result.push('黒い粒 '+(t.pearls??3)+'/3');
+  if(t.glazeSource!==undefined)result.push('艶がけの糖衣');
   if(kind(u)==='stones')result.push('腹石 '+(3-(t.shots??0)));
   if(t.link)result.push(({thread:'糸つなぎ',parasol:'傘開き',porter:'壺を配達中',bandage:'包帯巻き'})[kind(u)]);
   if(t.stuck)result.push('武器に密着');
   if(t.foam)result.push('泡の盾');
   if(t.half)result.push(t.half==='front'?'前の分体':'後ろの分体');
   return result.filter(Boolean);
+}
+
+function healWithSlime(engine, source, patient, fraction, label) {
+  const amount=Math.ceil(patient.stats.hp*fraction);
+  const healed=passHealing(engine,source,patient,amount,patient.stats.hp);
+  patient.hp+=healed;
+  say(engine,source,label+'で'+patient.name+'のHPが'+healed+'回復した。');
+  const target={...describeTarget(engine,unitKey(patient)),healing:healed,hpAfter:patient.hp};
+  playBattleCue(engine,'skill_heal',describeTarget(engine,unitKey(source)),[target],false,label);
 }
 
 function sacrificeDrop(engine, slime, ally) {
@@ -72,6 +83,34 @@ export function slimeTurn(engine,u,cast){
   const attack=(v=target)=>use(v,'attack');
   const step=(v,delta)=>moveTo(engine,v,Math.max(0,Math.min(2,depth(s,v)+delta)));
   switch(kind(u)){
+    case 'tapioca': {
+      const pearls=t.pearls??3;
+      if(!pearls){
+        t.pearls=3;
+        say(engine,u,'黒い粒を3個蓄えた。');
+        return;
+      }
+      t.pearls=0;
+      return use(Array(pearls).fill(target));
+    }
+    case 'oilking': {
+      const oiled=foes.filter(v=>hasActiveStatus(engine.data,s,v,'oiled'));
+      const habit=MONSTER_HABITS.oil_buyback;
+      if(oiled.length && hpRatio(u)<=habit.threshold && hasMonsterHabit(engine.data,u,'oil_buyback')){
+        for(const v of oiled)removeStatus(v,'oiled');
+        say(engine,u,oiled.map(v=>engine.data.actors[v.id].name).join('・')+'から油を回収した。');
+        return healWithSlime(engine,u,u,oiled.length*habit.healRatio,habit.name);
+      }
+      const dry=foes.filter(v=>!v.statuses.includes('oiled') && !v.statuses.includes('ablaze'));
+      return dry.length?use(dry[Math.floor(engine.random()*dry.length)]):attack();
+    }
+    case 'glacage': {
+      const patient=weakest([u,...mates].filter(v=>v.hp<v.stats.hp && v.tactics.glazeSource===undefined));
+      if(!patient)return attack();
+      patient.tactics.glazeSource=u.instance;
+      say(engine,u,patient.name+'を糖衣で包んだ。');
+      return use(patient);
+    }
     case 'zoni': {
       const ingredients=mates.filter(v=>['mochi','drop'].includes(kind(v)) && v.hp<v.stats.hp);
       const patient=weakest(ingredients)??hurt;
@@ -246,6 +285,16 @@ export function slimeAfterDamage(engine,source,target,id,element,hit,damage,cast
   }
   if(!target.instance)return;
   const has=id=>hasMonsterHabit(data,target,id);
+  if(t.glazeSource!==undefined && (element==='fire' || hit.contact || target.hp===0)){
+    const glazer=b.enemies.find(v=>v.instance===t.glazeSource);
+    delete t.glazeSource;
+    if(element==='fire')say(engine,target,'炎で糖衣が溶けた。');
+    else if(glazer && target.hp>0)healWithSlime(engine,glazer,target,.25,'艶がけの糖衣');
+  }
+  if(has('loose_tapioca') && hit.contact && target.hp>0 && (t.pearls??3)>0){
+    t.pearls=(t.pearls??3)-1;
+    say(engine,target,'黒い粒が1個こぼれた。残り'+t.pearls+'個。');
+  }
   if(has('sticky_tar') && !t.spent && !source.instance && hit.contact){
     t.spent=true;
     if(applyStatus(data,s,source,'sluggish'))say(engine,target,engine.data.actors[source.id].name+'の足にタールが絡んだ。');
@@ -321,6 +370,9 @@ export function slimeSaveValid(state,u,field){
   const t=u.tactics, units=state.battle.enemies;
   const sameBattle=id=>units.some(e=>e?.instance===id&&e!==u);
   const inRange=(n,max)=>Number.isInteger(n)&&n>=0&&n<=max;
+  if(t.pearls!==undefined && (kind(u)!=='tapioca' || !inRange(t.pearls,3)))return false;
+  if(t.glazeSource!==undefined && (typeof t.glazeSource!=='string' ||
+     !units.some(v=>v?.instance===t.glazeSource && kind(v)==='glacage')))return false;
   if(t.foam!==undefined&&typeof t.foam!=='boolean')return false;
   if(['stickyUsed','shedSkinUsed','meltedWax'].some(k=>t[k]!==undefined&&typeof t[k]!=='boolean'))return false;
   if(['open','spent','nextGreen'].some(k=>t[k]!==undefined&&typeof t[k]!=='boolean'))return false;
