@@ -16,7 +16,7 @@
 分類：バフ。
 効果：防御×1.3。
 持続：2ターン。
-付与元：不動の構え (steadfast) / 石皮の塗り薬 (medicine_stoneskin)。
+付与元：不動の構え (steadfast) / 石皮の塗り薬 (medicine_stoneskin) / 脂の鎧 (family_slime_15_tallow)。
 
 ## 軽身 (agility)
 

@@ -6,7 +6,7 @@ import {applySkill,endBattle} from '../src/core/battle.js';
 import {applyStun} from '../src/core/battle-turns.js';
 import {applyStatus,removeStatus} from '../src/core/status-effects.js';
 import {depth,moveTo} from '../src/core/monster-family-field.js';
-import {slimeSprite} from '../src/core/slime-actions.js';
+import {slimeSprite,slimeTurn} from '../src/core/slime-actions.js';
 import {reinforcementRoster} from '../src/core/battle-reinforcements.js';
 import {validateSave} from '../src/core/save.js';
 import {shiftingDungeonData,SHIFTING_DUNGEON} from '../src/core/shifting-dungeon.js';
@@ -209,7 +209,7 @@ test('油膜と易燃体を外すと被弾反応だけが消え、旧戦闘の�
   assert.ok(g.state.battle.log.some(x=>x.includes('自爆して燃え尽きた')));
 });
 
-test('しずくスライム1体だけでは自滅せず、ちょうど半分の仲間の回復は分裂に優先する',()=>{
+test('おつゆ1体だけでは自滅せず、ちょうど半分の仲間の回復は分裂に優先する',()=>{
   const g=start('classic',8,'drop_stone_escort'), [slime,mate]=g.state.battle.enemies;
   g.random=()=>.24;
   while(g.state.battle.turnQueue[g.state.battle.turnIndex]!=='enemy:'+slime.instance) assert.ok(g.dispatch({type:'battle.step'}));
@@ -224,4 +224,89 @@ test('しずくスライム1体だけでは自滅せず、ちょうど半分の�
   turn(solo,last);
   assert.equal(last.hp,1);
   assert.equal(last.tactics.phase,'stretch');
+});
+
+function slimeAction(g,u){
+  let action;
+  slimeTurn(g,u,(source,targets,id)=>{
+    action={id,targets};
+    for(const target of targets)applySkill(g,source,target,g.data.skills[id],id,true,null,false);
+  });
+  assert.ok(action);
+  return action;
+}
+
+for(const mode of ['classic','frontline']){
+  test(mode+' 雑煮はおもちを手当てし、旧名で保存したおつゆの戦闘を続けられる',()=>{
+    const g=start(mode,5,'soup_pot'),zoni=unit(g,'zoni'),mochi=unit(g,'mochi'),drop=unit(g,'drop');
+    mochi.hp=1;drop.hp=drop.stats.hp-1;
+    applyStatus(g.data,g.state,mochi,'sluggish');
+    assert.deepEqual(slimeAction(g,zoni).targets,[mochi]);
+    assert.ok(mochi.hp>1 && !mochi.statuses.includes('sluggish'));
+    const save=JSON.parse(g.save()),old=save.state.battle.enemies.find(e=>e.instance===drop.instance);
+    old.name='しずくスライム Lv5';
+    g.load(JSON.stringify(save));
+    assert.equal(unit(g,'drop').name,'おつゆ Lv5');
+    assert.equal(unit(g,'drop').hp,old.hp);
+  });
+  test(mode+' にこごりは半分で一度だけ固まり、マーマレードは最も硬い隊員の防御を下げる',()=>{
+    const g=start(mode,10,'gel_peel'),aspic=unit(g,'aspic'),jam=unit(g,'marmalade');
+    aspic.hp=Math.floor(aspic.stats.hp/2);const before=aspic.hp;
+    slimeAction(g,aspic);assert.ok(aspic.hp>before && aspic.guard);
+    aspic.hp=1;assert.equal(slimeAction(g,aspic).id,'attack');
+    const strongest=g.state.members.map(k=>g.state.actors[k]).sort((a,b)=>g.stats(b.id).vit-g.stats(a.id).vit)[0];
+    assert.deepEqual(slimeAction(g,jam).targets,[strongest]);
+    assert.ok(g.state.battle.buffs.some(b=>b.id==='mark'&&b.target==='actor:'+strongest.id));
+    g.load(g.save());
+  });
+  test(mode+' ラードが最前列を油で覆い、牛脂と肝油は効果が必要な仲間に使う',()=>{
+    const g=start(mode,12,'grease_fire'),lard=unit(g,'lard'),team=g.state.members.map(k=>g.state.actors[k]);
+    const front=team.filter(u=>depth(g.state,u)===Math.min(...team.map(v=>depth(g.state,v))));
+    assert.deepEqual(slimeAction(g,lard).targets,front);
+    for(const u of team)assert.equal(u.statuses.includes('oiled'),front.includes(u));
+    assert.equal(slimeAction(g,lard).id,'attack');
+    const h=start(mode,15,'fat_mender'),fat=unit(h,'tallow'),oil=unit(h,'codliver'),iron=unit(h,'iron');
+    iron.hp--;assert.deepEqual(slimeAction(h,fat).targets,[iron]);
+    assert.ok(h.state.battle.buffs.some(b=>b.target==='enemy:'+iron.instance && b.id==='steadfast'));
+    assert.equal(slimeAction(h,fat).id,'attack');
+    applyStatus(h.data,h.state,iron,'blindness');assert.deepEqual(slimeAction(h,oil).targets,[iron]);
+    assert.ok(!iron.statuses.includes('blindness') && iron.statuses.includes('sure_hit'));h.load(h.save());
+  });
+  test(mode+' 甘納豆の斉射は3人、2人、1人。はちみつは毒を治しながら回復する',()=>{
+    const g=start(mode,20,'sugar_beans');
+    for(const count of [3,2,1]){
+      const move=slimeAction(g,unit(g,'azuki'));assert.equal(new Set(move.targets).size,count);
+      assert.ok(move.targets.every(v=>!v.instance));g.load(g.save());
+    }
+    const beans=unit(g,'azuki');assert.equal(slimeAction(g,beans).id,'attack');
+    beans.hp--;applyStatus(g.data,g.state,beans,'poison');
+    assert.deepEqual(slimeAction(g,unit(g,'honey')).targets,[beans]);
+    assert.equal(beans.hp,beans.stats.hp);assert.ok(!beans.statuses.includes('poison'));
+  });
+  test(mode+' アスファルトへの接触と飴糸は違う隊員に鈍重を与える',()=>{
+    const g=start(mode,25,'tar_candy'),tar=unit(g,'asphalt'),syrup=unit(g,'syrup');
+    const team=g.state.members.map(k=>g.state.actors[k]),ada=g.state.actors.ada;
+    hit(g,tar,'physical',1,'volley',{projectile:true});assert.ok(!ada.statuses.includes('sluggish'));
+    hit(g,tar);assert.ok(ada.statuses.includes('sluggish'));
+    const fastest=team.filter(v=>v!==ada).sort((a,b)=>g.stats(b.id).agi-g.stats(a.id).agi)[0];
+    assert.deepEqual(slimeAction(g,syrup).targets,[fastest]);assert.ok(fastest.statuses.includes('sluggish'));
+    removeStatus(ada,'sluggish');hit(g,tar);assert.ok(!ada.statuses.includes('sluggish'));
+    assert.deepEqual(slimeAction(g,tar).targets,[fastest]);g.load(g.save());
+  });
+}
+
+test('通常の敵手番でも豆つぶては同じ隊員に二重に当たらず、3手で豆が尽きる',()=>{
+  for(const mode of ['classic','frontline']){
+    const g=start(mode,20,'sugar_beans');
+    for(const expected of [3,2,1,0]){
+      const b=g.state.battle,u=unit(g,'azuki'),key='enemy:'+u.instance;
+      while(b.turnQueue[b.turnIndex]!==key)assert.ok(g.dispatch({type:'battle.step'}));
+      const hp=g.state.members.map(id=>g.state.actors[id].hp),at=b.log.length;
+      assert.ok(g.dispatch({type:'battle.step'}));
+      const shots=b.log.slice(at).filter(line=>line.includes('の豆つぶて。'));
+      assert.equal(shots.length,expected);
+      if(expected)assert.equal(g.state.members.filter((id,i)=>g.state.actors[id].hp<hp[i]).length,expected);
+      g.load(g.save());
+    }
+  }
 });

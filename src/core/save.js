@@ -248,6 +248,16 @@ const previousMonsterAI = {
     {priority:0,skill:'attack',target:'random'}
   ]
 };
+const previousSlimeNames = {
+  "slime_5_drop": "しずくスライム",
+  "slime_5_mochi": "もちスライム",
+  "slime_10_chime": "鈴呑みスライム",
+  "slime_10_iron": "砂鉄スライム",
+  "slime_10_stones": "石呑みスライム",
+  "slime_5_bubble": "泡吹きスライム",
+  "slime_15_rubber": "ゴムまりスライム",
+  "slime_20_bandage": "包帯スライム"
+};
 function migrateMonsterActions(save,data){
   const units=save?.state?.battle?.enemies;
   if(!Array.isArray(units))return save;
@@ -259,13 +269,17 @@ function migrateMonsterActions(save,data){
     const current=data.enemies[id]?.ai;
     const oldRules=previous && current && JSON.stringify(u.ai)===JSON.stringify(previous) && JSON.stringify(current)!==JSON.stringify(previous);
     const t=u?.tactics;
+    const oldName=Object.hasOwn(previousSlimeNames,id) && previousSlimeNames[id];
+    const levelSuffix=u.id===id?'':' Lv'+u.level;
+    const renamed=oldName && u.name===oldName+levelSuffix && data.enemies[id]?.name;
     const oldWax=id==='slime_10_wick'&&t?.phase==='wax';
     const flag=id==='slime_5_sticky'?'stickyUsed':id==='slime_15_molt'?'shedSkinUsed':null;
     const oldGuard=u.rollingShellTurns!==undefined && u.guardTurns===undefined;
     const oldPiper=id==='goblin_5_piper'&&u.levelBand===5&&data.enemies[id]?.levelBand===12;
-    if(!oldPiper && !oldRules && !oldGuard && !oldWax && !(flag&&t?.spent===true&&t[flag]===undefined))continue;
+    if(!renamed && !oldPiper && !oldRules && !oldGuard && !oldWax && !(flag&&t?.spent===true&&t[flag]===undefined))continue;
     updated??=clone(save);
     const unit=updated.state.battle.enemies[i];
+    if(renamed)unit.name=renamed+levelSuffix;
     if(oldPiper)unit.levelBand=12;
     if(oldRules)unit.ai=clone(current);
     if(oldGuard){unit.guardTurns=unit.rollingShellTurns;delete unit.rollingShellTurns;}

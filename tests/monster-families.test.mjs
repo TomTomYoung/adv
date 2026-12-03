@@ -8,21 +8,25 @@ import {validateSave} from '../src/core/save.js';
 import {guideBands,monsterFloorText} from '../src/application/labyrinth-guide.js';
 
 const playable=shiftingDungeonData(data), classes=Object.values(data.enemies).filter(e=>e.family);
-test('five bestiary families include the sixth Lv5 slime and a distinct sprite for every class',()=>{
-  assert.equal(classes.length,126);
-  assert.equal(new Set(classes.map(e=>data.assets.images[e.sprite])).size,126);
+test('five bestiary families include 36 slime species and a distinct sprite for every class',()=>{
+  assert.equal(classes.length,136);
+  assert.equal(new Set(classes.map(e=>data.assets.images[e.sprite])).size,136);
   const sections=guideBands(data,false);
+  const sharedFloors={
+    slime_5_drop:'地下5〜9階', slime_5_mochi:'地下5〜7階、地下34〜38階',
+    slime_10_iron:'地下12階、地下15〜18階', slime_15_rubber:'地下16階、地下18〜21階'
+  };
   assert.equal(monsterFloorText(sections,'goblin_5_piper'),'地下12〜29階');
   for(const family of ['goblin','orc','ogre','skeleton','slime'])for(const lv of [5,10,15,20,25]){
     const entries=classes.filter(e=>e.family===family&&e.levelBand===lv);
-    assert.equal(entries.length,lv===5?({goblin:4,slime:6}[family]??5):5);
+    assert.equal(entries.length,family==='slime'?{5:8,10:8,15:8,20:6,25:6}[lv]:family==='goblin'&&lv===5?4:5);
     for(const e of entries){
       const floors = monsterFloorText(sections,e.id);
       assert.ok(floors, e.id);
       if (family==='skeleton' || (family!=='slime' && lv>=15))
         assert.equal(floors,'地下'+lv+'〜'+(lv+4)+'階');
-      if (e.id==='slime_5_drop') assert.equal(floors, '地下5階、地下8〜9階');
-      else if (family==='slime') assert.match(floors,/^地下\d+階$/, e.id);
+      if (sharedFloors[e.id]) assert.equal(floors,sharedFloors[e.id]);
+      else if (family==='slime' && !e.minEncounterLevel) assert.match(floors,/^地下\d+階$/, e.id);
       if(e.id!=='slime_5_berry')assert.equal(e.name.includes('の'),false,e.name);
       if(family==='goblin')assert.ok(e.name.startsWith('ゴブリン'),e.name);
       assert.ok(data.skills[e.classSkill]?.description,e.name);
@@ -60,7 +64,7 @@ for(const mode of ['classic','grid','frontline'])test(mode+' runs each class in 
       g.load(checkpoint);
     }
   }
-  assert.equal(encountered.size,126);
+  assert.equal(encountered.size,classes.length);
 });
 
 function stage(lv, group) {

@@ -282,7 +282,7 @@
 
 分類：魔術系・有利な状態・戦闘限定。
 持続：各Lvの持続、または戦闘終了まで。
-付与元：的見の点眼液 (medicine_hawk_eye)。
+付与元：的見の点眼液 (medicine_hawk_eye) / 目利きの一滴 (family_slime_15_codliver)。
 
 #### Lv1
 
@@ -300,7 +300,7 @@
 
 分類：パラメータ異常。
 持続：歩数12 または ターン3。
-付与元：環境・スクリプト。
+付与元：飴糸引き (family_slime_15_syrup)。
 
 #### Lv1
 
@@ -444,7 +444,7 @@
 
 分類：身体異常・戦闘限定。
 持続：各Lvの持続、または戦闘終了まで。
-付与元：油吹き (oil_spray) / 油まみれ体当たり (family_slime_5_oil) / 油自爆 (oil_blast)。
+付与元：油吹き (oil_spray) / 油まみれ体当たり (family_slime_5_oil) / 油自爆 (oil_blast) / 脂はね (family_slime_10_lard)。
 
 #### Lv1
 
