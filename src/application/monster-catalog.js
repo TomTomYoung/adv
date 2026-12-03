@@ -1,13 +1,14 @@
 export function conditionText(value, data) {
   if(value===undefined||value===null)return '条件なし';
   if(value.op==='eq' && value.right===true) {
-    const text={'self.hasBarb':'返し針をまだ使っていない','self.hurtAlly':'生存する魔物にHPが半分以下の個体がいる','self.deadAlly':'倒れた魔物がいる','self.partyTrap':'隊員が設置した罠が残っている'}[value.left?.ref];
+    const text={'self.colonyMate':'ほかに同じ種族の魔物が生きている','self.hasBarb':'返し針をまだ使っていない','self.hurtAlly':'生存する魔物にHPが半分以下の個体がいる','self.deadAlly':'倒れた魔物がいる','self.partyTrap':'隊員が設置した罠が残っている'}[value.left?.ref];
     if(text)return text;
   }
   if(value.op==='eq'&&value.left?.ref==='self.monsterKit.piece.at'&&value.right?.ref==='self.instance')return '自分の得物を装備中';
   if(value.op==='lt'&&value.left?.ref==='self.guardTurns')return `連続防御が${value.right}手番未満`;
   if(value.op==='contains'&&value.left?.ref==='self.activeStatuses'&&value.right==='ablaze')return '自身が火だるまの間';
   if(value.op==='contains'&&value.left?.ref==='self.buffs')return `自身に「${data?.buffs?.[value.right]?.name ?? value.right}」がある間`;
+  if(value.op==='or')return value.args.map(term=>conditionText(term,data)).join('、または');
   if(value.op==='and')return value.args.map(term => conditionText(term, data)).join('、かつ');
   if(value.op==='eq'&&value.left?.op==='mod'&&value.left.args?.[0]?.ref==='self.round'&&value.left.args[1]===2)return value.right===0?'偶数ラウンド':'奇数ラウンド';
   if(value.op==='eq' && value.left?.op==='mod' && value.left.args?.[0]?.ref==='self.round'){

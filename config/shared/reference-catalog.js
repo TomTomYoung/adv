@@ -16166,6 +16166,206 @@ export const referenceData={
       "file": "battle-rewards.json",
       "path": [
         "drops",
+        "ashigaru_ant",
+        "item"
+      ],
+      "kind": "items",
+      "id": "hard_thorn"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "bulwark_ant",
+        "item"
+      ],
+      "kind": "items",
+      "id": "hard_thorn"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "bowyer_ant",
+        "item"
+      ],
+      "kind": "items",
+      "id": "hard_thorn"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "banner_ant",
+        "item"
+      ],
+      "kind": "items",
+      "id": "hard_thorn"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "ration_ant",
+        "item"
+      ],
+      "kind": "items",
+      "id": "hard_thorn"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "sapper_ant",
+        "item"
+      ],
+      "kind": "items",
+      "id": "hard_thorn"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "iai_ant",
+        "item"
+      ],
+      "kind": "items",
+      "id": "hard_thorn"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "crimson_ant",
+        "item"
+      ],
+      "kind": "items",
+      "id": "hard_thorn"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "rearguard_ant",
+        "item"
+      ],
+      "kind": "items",
+      "id": "hard_thorn"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "shogun_ant",
+        "item"
+      ],
+      "kind": "items",
+      "id": "hard_thorn"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "squire_bee",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "pike_bee",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "aegis_bee",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "lancer_bee",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "pennon_bee",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "twinlance_bee",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "billhook_bee",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "blacklance_bee",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "paladin_bee",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "marshal_bee",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
         "porter_ant",
         "item"
       ],
@@ -54228,6 +54428,69 @@ export const referenceData={
       },
       "colony_guard": {
         "name": "巣門を閉じる"
+      },
+      "reg_pike_wall": {
+        "name": "槍衾"
+      },
+      "reg_guard_line": {
+        "name": "盾列"
+      },
+      "reg_bodkin": {
+        "name": "雁股矢"
+      },
+      "reg_standard": {
+        "name": "軍旗掲揚"
+      },
+      "reg_bivouac": {
+        "name": "塹壕固め"
+      },
+      "reg_sheathe": {
+        "name": "鯉口を切る"
+      },
+      "reg_iai": {
+        "name": "抜き打ち"
+      },
+      "reg_crimson": {
+        "name": "朱槍の追い突き"
+      },
+      "reg_last_stand": {
+        "name": "殿の足止め"
+      },
+      "reg_fan": {
+        "name": "軍配返し"
+      },
+      "reg_squire": {
+        "name": "従騎の手当て"
+      },
+      "reg_longpike": {
+        "name": "長柄突き"
+      },
+      "reg_charge": {
+        "name": "突撃準備"
+      },
+      "reg_lance": {
+        "name": "騎槍突撃"
+      },
+      "reg_pennon": {
+        "name": "進軍の槍旗"
+      },
+      "reg_twin": {
+        "name": "交差突き"
+      },
+      "reg_hook": {
+        "name": "鉤絡め"
+      },
+      "reg_black": {
+        "name": "黒槍の封印"
+      },
+      "reg_holy": {
+        "name": "聖槍の天蓋"
+      },
+      "reg_sun": {
+        "name": "陽光の穂先"
+      },
+      "reg_sortie": {
+        "name": "騎士団突撃"
       }
     },
     "items": {
@@ -55581,6 +55844,86 @@ export const referenceData={
       "honey_bear": {
         "name": "蜜喰い熊",
         "sprite": "monster_honey_bear"
+      },
+      "ashigaru_ant": {
+        "name": "足軽蟻",
+        "sprite": "monster_ashigaru_ant"
+      },
+      "bulwark_ant": {
+        "name": "陣笠蟻",
+        "sprite": "monster_bulwark_ant"
+      },
+      "bowyer_ant": {
+        "name": "弓取り蟻",
+        "sprite": "monster_bowyer_ant"
+      },
+      "banner_ant": {
+        "name": "軍旗蟻",
+        "sprite": "monster_banner_ant"
+      },
+      "ration_ant": {
+        "name": "糧秣蟻",
+        "sprite": "monster_ration_ant"
+      },
+      "sapper_ant": {
+        "name": "工兵蟻",
+        "sprite": "monster_sapper_ant"
+      },
+      "iai_ant": {
+        "name": "抜刀蟻",
+        "sprite": "monster_iai_ant"
+      },
+      "crimson_ant": {
+        "name": "赤備え蟻",
+        "sprite": "monster_crimson_ant"
+      },
+      "rearguard_ant": {
+        "name": "殿軍蟻",
+        "sprite": "monster_rearguard_ant"
+      },
+      "shogun_ant": {
+        "name": "蟻大将",
+        "sprite": "monster_shogun_ant"
+      },
+      "squire_bee": {
+        "name": "従騎蜂",
+        "sprite": "monster_squire_bee"
+      },
+      "pike_bee": {
+        "name": "長槍蜂",
+        "sprite": "monster_pike_bee"
+      },
+      "aegis_bee": {
+        "name": "盾騎蜂",
+        "sprite": "monster_aegis_bee"
+      },
+      "lancer_bee": {
+        "name": "馬上槍蜂",
+        "sprite": "monster_lancer_bee"
+      },
+      "pennon_bee": {
+        "name": "旗槍蜂",
+        "sprite": "monster_pennon_bee"
+      },
+      "twinlance_bee": {
+        "name": "双槍蜂",
+        "sprite": "monster_twinlance_bee"
+      },
+      "billhook_bee": {
+        "name": "鉤槍蜂",
+        "sprite": "monster_billhook_bee"
+      },
+      "blacklance_bee": {
+        "name": "黒槍蜂",
+        "sprite": "monster_blacklance_bee"
+      },
+      "paladin_bee": {
+        "name": "聖槍蜂",
+        "sprite": "monster_paladin_bee"
+      },
+      "marshal_bee": {
+        "name": "蜂騎士団長",
+        "sprite": "monster_marshal_bee"
       }
     },
     "encounters": {
@@ -92228,6 +92571,26 @@ export const referenceData={
   },
   "assets": {
     "images": {
+      "monster_ashigaru_ant": "assets/images/monsters/regiments/ashigaru_ant.webp",
+      "monster_bulwark_ant": "assets/images/monsters/regiments/bulwark_ant.webp",
+      "monster_bowyer_ant": "assets/images/monsters/regiments/bowyer_ant.webp",
+      "monster_banner_ant": "assets/images/monsters/regiments/banner_ant.webp",
+      "monster_ration_ant": "assets/images/monsters/regiments/ration_ant.webp",
+      "monster_sapper_ant": "assets/images/monsters/regiments/sapper_ant.webp",
+      "monster_iai_ant": "assets/images/monsters/regiments/iai_ant.webp",
+      "monster_crimson_ant": "assets/images/monsters/regiments/crimson_ant.webp",
+      "monster_rearguard_ant": "assets/images/monsters/regiments/rearguard_ant.webp",
+      "monster_shogun_ant": "assets/images/monsters/regiments/shogun_ant.webp",
+      "monster_squire_bee": "assets/images/monsters/regiments/squire_bee.webp",
+      "monster_pike_bee": "assets/images/monsters/regiments/pike_bee.webp",
+      "monster_aegis_bee": "assets/images/monsters/regiments/aegis_bee.webp",
+      "monster_lancer_bee": "assets/images/monsters/regiments/lancer_bee.webp",
+      "monster_pennon_bee": "assets/images/monsters/regiments/pennon_bee.webp",
+      "monster_twinlance_bee": "assets/images/monsters/regiments/twinlance_bee.webp",
+      "monster_billhook_bee": "assets/images/monsters/regiments/billhook_bee.webp",
+      "monster_blacklance_bee": "assets/images/monsters/regiments/blacklance_bee.webp",
+      "monster_paladin_bee": "assets/images/monsters/regiments/paladin_bee.webp",
+      "monster_marshal_bee": "assets/images/monsters/regiments/marshal_bee.webp",
       "monster_porter_ant": "assets/images/monsters/colony/porter_ant.webp",
       "monster_leaf_ant": "assets/images/monsters/colony/leaf_ant.webp",
       "monster_soldier_ant": "assets/images/monsters/colony/soldier_ant.webp",

@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {data,drain} from './helpers.mjs';
 import {GameEngine} from '../src/core/engine.js';
-import {stepBattle} from '../src/core/battle.js';
+import {floorEncounterGroups} from '../src/core/encounter-groups.js';
+import {instinctCast,stepBattle} from '../src/core/battle.js';
 import {unitKey} from '../src/core/buffs.js';
 import {monsterInCategory} from '../src/application/monster-catalog.js';
 import {drumStats} from '../src/core/monster-workshop.js';
@@ -104,12 +105,12 @@ for(const mode of ['classic','frontline']){
     assert.equal(reinforcementRoster({enemies:ids},[{kind:'ally_call',caller:'enemy_4',round:1}],1,data.enemies),null);
   });
 }
-test('蟻と蜂を各10種追加し、螺旋蜂は蜂と武器＋生き物の両ページに載る',()=>{
+test('蟻と蜂を各20種収録し、螺旋蜂は蜂と武器＋生き物の両ページに載る',()=>{
   const enemies=Object.values(data.enemies);
   for(const category of ['ant','bee']){
     const colony=enemies.filter(e=>e.ecology===category);
-    assert.equal(colony.length,10);
-    assert.equal(new Set(colony.map(e=>data.assets.images[e.sprite])).size,10);
+    assert.equal(colony.length,20);
+    assert.equal(new Set(colony.map(e=>data.assets.images[e.sprite])).size,20);
     for(const e of colony)assert.ok(monsterInCategory(e,category));
   }
   for(const category of ['bee','weapon-creature'])assert.ok(monsterInCategory(data.enemies.armed_spiral_bee,category));
@@ -117,3 +118,76 @@ test('蟻と蜂を各10種追加し、螺旋蜂は蜂と武器＋生き物の両
   assert.ok(!monsterInCategory(data.enemies.armed_spiral_bee,'weapon'));
 });
 
+
+const regimentIds = {
+  ant:['ashigaru','bulwark','bowyer','banner','ration','sapper','iai','crimson','rearguard','shogun'],
+  bee:['squire','pike','aegis','lancer','pennon','twinlance','billhook','blacklance','paladin','marshal']
+};
+test('軍蟻10種と騎士蜂10種は両方式で抽選でき、兵科に応じた列と個別画像を持つ',()=>{
+  const d={...data,enemies:{...data.enemies},encounters:{...data.encounters}},sprites=new Set();
+  for(const [kind,prefixes] of Object.entries(regimentIds))for(const prefix of prefixes){
+    const id=prefix+'_'+kind,def=data.enemies[id],floor=def.minEncounterLevel;
+    assert.ok(monsterInCategory(def,kind),id);
+    const sprite=data.assets.images[def.sprite];
+    assert.ok(sprite && !sprites.has(sprite),id);
+    sprites.add(sprite);
+    const pools=floorEncounterGroups(d,{id:'regiment_trial',dungeon:'shifting_labyrinth',floor,recommendedLevel:floor});
+    for(const pool of [pools.encounterPool,pools.frontlineEncounterPool]){
+      const group=pool.find(row=>row.encounter.endsWith('_regiment_'+id));
+      assert.ok(group?.weight>0,id);
+      assert.ok(d.encounters[group.encounter].enemies.some(e=>d.enemies[e].species===id),id);
+    }
+    assert.ok([0,1,2].includes(def.combatRow));
+    if(id!=='ration_ant')assert.ok(monsterInCategory(def,'weapon-creature'),id);
+  }
+  assert.equal(sprites.size,20);
+});
+for(const mode of ['classic','frontline']){
+  test(mode+' 槍衾は同族がいる時だけ、居合は構えの後だけ使える',()=>{
+    const g=game(mode,['ashigaru_ant','iai_ant','squire_bee']),b=g.state.battle;
+    turn(g,0);assert.ok(b.log.some(x=>x.includes('槍衾')));
+    turn(g,1);assert.ok(b.buffs.some(e=>e.sourceSkill==='reg_sheathe'));
+    reload(g);
+    turn(g,1);assert.ok(g.state.battle.log.some(x=>x.includes('抜き打ち')));
+    const solo=game(mode,['ashigaru_ant','squire_bee']);turn(solo,0);
+    assert.ok(!solo.state.battle.log.some(x=>x.includes('槍衾')));
+  });
+  test(mode+' 盾列は同族への物理単体攻撃を受け流し、盾を失うと割り込めない',()=>{
+    for(const [guardId,friend] of [['bulwark_ant','ashigaru_ant'],['aegis_bee','pike_bee']]){
+      const g=game(mode,[guardId,friend]);turn(g,0);
+      const [guard,other]=reload(g),ada=g.state.actors.ada,otherHp=other.hp;
+      instinctCast(g,ada,other,'attack','試験の単体攻撃');
+      assert.equal(other.hp,otherHp);
+      assert.ok(guard.hp<guard.stats.hp);
+      assert.ok(!g.state.battle.buffs.some(e=>e.sourceSkill==='reg_guard_line'));
+      turn(g,0);
+      instinctCast(g,ada,guard,'fire','試験の火');
+      assert.notEqual(guard.monsterKit.piece.at,guard.instance);
+      instinctCast(g,ada,other,'attack','試験の単体攻撃');
+      assert.ok(other.hp<otherHp);
+    }
+  });
+  test(mode+' 盾騎蜂だけになったら護衛から通常攻撃に移る',()=>{
+    const g=game(mode,['aegis_bee']);
+    turn(g,0);
+    assert.ok(g.state.battle.log.some(line=>line.includes('攻撃')));
+    assert.equal(g.state.battle.buffs.length,0);
+  });
+  test(mode+' 工兵は返し針を設置し、旗は装備している間だけ部隊を強化する',()=>{
+    const g=game(mode,['sapper_ant','banner_ant','ashigaru_ant']);
+    turn(g,0);assert.equal(g.state.battle.traps[0].skill,'trap_barb');
+    turn(g,1);assert.equal(g.state.battle.buffs.filter(e=>e.sourceSkill==='reg_standard').length,3);
+    reload(g);
+    const lone=game(mode,['banner_ant','ashigaru_ant']),flag=lone.state.battle.enemies[0];
+    instinctCast(lone,lone.state.actors.ada,flag,'fire','旗を焼く');
+    assert.equal(flag.monsterKit.piece.at,'spent');turn(lone,0);
+    assert.ok(!lone.state.battle.buffs.some(e=>e.sourceSkill==='reg_standard'));
+  });
+  test(mode+' 軍配と騎士団長は一戦に一度だけ自軍の兵を呼ぶ',()=>{
+    for(const [leader,troop] of [['shogun_ant','ashigaru_ant'],['marshal_bee','pike_bee']]){
+      const g=game(mode,[leader]);turn(g,0);
+      assert.equal(reload(g)[1].id,troop);
+      turn(g,0);assert.equal(g.state.battle.enemies.length,2);
+    }
+  });
+}

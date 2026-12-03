@@ -13334,5 +13334,1530 @@
         "target": "random"
       }
     ]
+  },
+  "ashigaru_ant": {
+    "id": "ashigaru_ant",
+    "name": "足軽蟻",
+    "ecology": "ant",
+    "sprite": "monster_ashigaru_ant",
+    "minEncounterLevel": 11,
+    "combatRow": 0,
+    "role": "ほかの蟻が生きている間は槍衾を組みます。最後の1体になると通常攻撃に戻ります。",
+    "habits": [
+      "reed_yari"
+    ],
+    "stats": {
+      "hp": 101,
+      "mp": 3,
+      "str": 21,
+      "vit": 11,
+      "agi": 9,
+      "int": 11
+    },
+    "resist": {
+      "fire": 1.25
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "drop": {
+      "item": "hard_thorn",
+      "chance": 0.0625
+    },
+    "ai": [
+      {
+        "priority": 30,
+        "skill": "reg_pike_wall",
+        "target": "random",
+        "condition": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "self.monsterKit.piece.at"
+              },
+              "right": {
+                "ref": "self.instance"
+              }
+            },
+            {
+              "op": "eq",
+              "left": {
+                "ref": "self.colonyMate"
+              },
+              "right": true
+            }
+          ]
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ],
+    "armoryForm": "bearer"
+  },
+  "bulwark_ant": {
+    "id": "bulwark_ant",
+    "name": "陣笠蟻",
+    "ecology": "ant",
+    "sprite": "monster_bulwark_ant",
+    "minEncounterLevel": 12,
+    "combatRow": 0,
+    "role": "奇数巡に大盾を構え、ほかの蟻への単体物理攻撃を引き受けます。受け流しが切れるか盾を落とすと護衛が終わります。",
+    "habits": [
+      "pavise"
+    ],
+    "stats": {
+      "hp": 123,
+      "mp": 4,
+      "str": 19,
+      "vit": 22,
+      "agi": 6,
+      "int": 13
+    },
+    "resist": {
+      "fire": 1.25
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "drop": {
+      "item": "hard_thorn",
+      "chance": 0.0625
+    },
+    "ai": [
+      {
+        "priority": 30,
+        "skill": "reg_guard_line",
+        "target": "self",
+        "condition": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "self.monsterKit.piece.at"
+              },
+              "right": {
+                "ref": "self.instance"
+              }
+            },
+            {
+              "op": "eq",
+              "left": {
+                "op": "mod",
+                "args": [
+                  {
+                    "ref": "self.round"
+                  },
+                  2
+                ]
+              },
+              "right": 1
+            }
+          ]
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ],
+    "armoryForm": "bearer"
+  },
+  "bowyer_ant": {
+    "id": "bowyer_ant",
+    "name": "弓取り蟻",
+    "ecology": "ant",
+    "sprite": "monster_bowyer_ant",
+    "minEncounterLevel": 13,
+    "combatRow": 2,
+    "role": "奇数巡に現在HPが最も低い隊員を雁股矢で射て、出血を付けます。兵隊蟻や赤備え蟻が傷口を狙います。",
+    "habits": [
+      "war_yumi"
+    ],
+    "stats": {
+      "hp": 117,
+      "mp": 3,
+      "str": 24,
+      "vit": 12,
+      "agi": 10,
+      "int": 13
+    },
+    "resist": {
+      "fire": 1.25
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "drop": {
+      "item": "hard_thorn",
+      "chance": 0.0625
+    },
+    "ai": [
+      {
+        "priority": 30,
+        "skill": "reg_bodkin",
+        "target": "weakest",
+        "condition": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "self.monsterKit.piece.at"
+              },
+              "right": {
+                "ref": "self.instance"
+              }
+            },
+            {
+              "op": "eq",
+              "left": {
+                "op": "mod",
+                "args": [
+                  {
+                    "ref": "self.round"
+                  },
+                  2
+                ]
+              },
+              "right": 1
+            }
+          ]
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ],
+    "armoryForm": "bearer"
+  },
+  "banner_ant": {
+    "id": "banner_ant",
+    "name": "軍旗蟻",
+    "ecology": "ant",
+    "sprite": "monster_banner_ant",
+    "minEncounterLevel": 14,
+    "combatRow": 2,
+    "role": "第1巡と3の倍数の巡に軍旗を掲げ、魔物全員の力を20％上げます。軍旗を焼かれると号令が止まります。",
+    "habits": [
+      "ant_standard"
+    ],
+    "stats": {
+      "hp": 80,
+      "mp": 8,
+      "str": 18,
+      "vit": 9,
+      "agi": 11,
+      "int": 21
+    },
+    "resist": {
+      "fire": 1.25
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "drop": {
+      "item": "hard_thorn",
+      "chance": 0.0625
+    },
+    "ai": [
+      {
+        "priority": 30,
+        "skill": "reg_standard",
+        "target": "random",
+        "condition": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "self.monsterKit.piece.at"
+              },
+              "right": {
+                "ref": "self.instance"
+              }
+            },
+            {
+              "op": "or",
+              "args": [
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "self.round"
+                  },
+                  "right": 1
+                },
+                {
+                  "op": "eq",
+                  "left": {
+                    "op": "mod",
+                    "args": [
+                      {
+                        "ref": "self.round"
+                      },
+                      3
+                    ]
+                  },
+                  "right": 0
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ],
+    "armoryForm": "bearer"
+  },
+  "ration_ant": {
+    "id": "ration_ant",
+    "name": "糧秣蟻",
+    "ecology": "ant",
+    "sprite": "monster_ration_ant",
+    "minEncounterLevel": 15,
+    "combatRow": 2,
+    "role": "救急袋に傷薬を1個持っています。HPが3分の1以下になった仲間のうち残りHP割合が最も低い1体を選び、45回復します。",
+    "habits": [
+      "field_surgeon"
+    ],
+    "stats": {
+      "hp": 150,
+      "mp": 4,
+      "str": 23,
+      "vit": 26,
+      "agi": 7,
+      "int": 15
+    },
+    "resist": {
+      "fire": 1.25
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "drop": {
+      "item": "hard_thorn",
+      "chance": 0.0625
+    },
+    "ai": [
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ]
+  },
+  "sapper_ant": {
+    "id": "sapper_ant",
+    "name": "工兵蟻",
+    "ecology": "ant",
+    "sprite": "monster_sapper_ant",
+    "minEncounterLevel": 17,
+    "combatRow": 1,
+    "role": "隊員の罠があれば先に1基解除します。第1巡に解除する罠がなければ自分に返し針を設置。3巡ごとに塹壕で守りを固めます。",
+    "habits": [
+      "trench_spade"
+    ],
+    "stats": {
+      "hp": 168,
+      "mp": 4,
+      "str": 25,
+      "vit": 29,
+      "agi": 7,
+      "int": 17
+    },
+    "resist": {
+      "fire": 1.25
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "drop": {
+      "item": "hard_thorn",
+      "chance": 0.0625
+    },
+    "ai": [
+      {
+        "priority": 30,
+        "skill": "battle_disarm",
+        "target": "self",
+        "condition": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "self.monsterKit.piece.at"
+              },
+              "right": {
+                "ref": "self.instance"
+              }
+            },
+            {
+              "op": "eq",
+              "left": {
+                "ref": "self.partyTrap"
+              },
+              "right": true
+            }
+          ]
+        }
+      },
+      {
+        "priority": 25,
+        "skill": "trap_barb",
+        "target": "self",
+        "condition": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "self.monsterKit.piece.at"
+              },
+              "right": {
+                "ref": "self.instance"
+              }
+            },
+            {
+              "op": "eq",
+              "left": {
+                "ref": "self.round"
+              },
+              "right": 1
+            }
+          ]
+        }
+      },
+      {
+        "priority": 20,
+        "skill": "reg_bivouac",
+        "target": "self",
+        "condition": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "self.monsterKit.piece.at"
+              },
+              "right": {
+                "ref": "self.instance"
+              }
+            },
+            {
+              "op": "eq",
+              "left": {
+                "op": "mod",
+                "args": [
+                  {
+                    "ref": "self.round"
+                  },
+                  3
+                ]
+              },
+              "right": 0
+            }
+          ]
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ],
+    "armoryForm": "bearer"
+  },
+  "iai_ant": {
+    "id": "iai_ant",
+    "name": "抜刀蟻",
+    "ecology": "ant",
+    "sprite": "monster_iai_ant",
+    "minEncounterLevel": 19,
+    "combatRow": 0,
+    "role": "刀を構えて1手待ち、次の手番で現在HPが最も低い隊員を居合で狙います。構えを見て刀を落とせば抜き打ちを防げます。",
+    "habits": [
+      "field_katana"
+    ],
+    "stats": {
+      "hp": 165,
+      "mp": 3,
+      "str": 32,
+      "vit": 16,
+      "agi": 12,
+      "int": 17
+    },
+    "resist": {
+      "fire": 1.25
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "drop": {
+      "item": "hard_thorn",
+      "chance": 0.0625
+    },
+    "ai": [
+      {
+        "priority": 30,
+        "skill": "reg_iai",
+        "target": "weakest",
+        "condition": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "self.monsterKit.piece.at"
+              },
+              "right": {
+                "ref": "self.instance"
+              }
+            },
+            {
+              "op": "contains",
+              "left": {
+                "ref": "self.buffs"
+              },
+              "right": "exp_breath20"
+            }
+          ]
+        }
+      },
+      {
+        "priority": 25,
+        "skill": "reg_sheathe",
+        "target": "self",
+        "condition": {
+          "op": "eq",
+          "left": {
+            "ref": "self.monsterKit.piece.at"
+          },
+          "right": {
+            "ref": "self.instance"
+          }
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ],
+    "armoryForm": "bearer"
+  },
+  "crimson_ant": {
+    "id": "crimson_ant",
+    "name": "赤備え蟻",
+    "ecology": "ant",
+    "sprite": "monster_crimson_ant",
+    "minEncounterLevel": 22,
+    "combatRow": 0,
+    "role": "出血した隊員を朱槍で2回突きます。出血中の隊員がいなければ、3巡ごとに自ら傷を付けます。",
+    "habits": [
+      "red_naginata"
+    ],
+    "stats": {
+      "hp": 189,
+      "mp": 3,
+      "str": 36,
+      "vit": 18,
+      "agi": 12,
+      "int": 19
+    },
+    "resist": {
+      "fire": 1.25
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "drop": {
+      "item": "hard_thorn",
+      "chance": 0.0625
+    },
+    "ai": [
+      {
+        "priority": 30,
+        "skill": "reg_crimson",
+        "target": "bleeding",
+        "condition": {
+          "op": "eq",
+          "left": {
+            "ref": "self.monsterKit.piece.at"
+          },
+          "right": {
+            "ref": "self.instance"
+          }
+        }
+      },
+      {
+        "priority": 25,
+        "skill": "reg_iai",
+        "target": "random",
+        "condition": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "self.monsterKit.piece.at"
+              },
+              "right": {
+                "ref": "self.instance"
+              }
+            },
+            {
+              "op": "eq",
+              "left": {
+                "op": "mod",
+                "args": [
+                  {
+                    "ref": "self.round"
+                  },
+                  3
+                ]
+              },
+              "right": 0
+            }
+          ]
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ],
+    "armoryForm": "bearer"
+  },
+  "rearguard_ant": {
+    "id": "rearguard_ant",
+    "name": "殿軍蟻",
+    "ecology": "ant",
+    "sprite": "monster_rearguard_ant",
+    "minEncounterLevel": 26,
+    "combatRow": 0,
+    "role": "仲間が倒れるまでは奇数巡に防御。誰かが倒れた後は偶数巡に現在HPが最も低い隊員を強打し、次の行動を1回封じます。",
+    "habits": [
+      "rear_axe"
+    ],
+    "stats": {
+      "hp": 249,
+      "mp": 4,
+      "str": 35,
+      "vit": 42,
+      "agi": 9,
+      "int": 25
+    },
+    "resist": {
+      "fire": 1.25
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "drop": {
+      "item": "hard_thorn",
+      "chance": 0.0625
+    },
+    "ai": [
+      {
+        "priority": 30,
+        "skill": "reg_last_stand",
+        "target": "weakest",
+        "condition": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "self.monsterKit.piece.at"
+              },
+              "right": {
+                "ref": "self.instance"
+              }
+            },
+            {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "self.deadAlly"
+                  },
+                  "right": true
+                },
+                {
+                  "op": "eq",
+                  "left": {
+                    "op": "mod",
+                    "args": [
+                      {
+                        "ref": "self.round"
+                      },
+                      2
+                    ]
+                  },
+                  "right": 0
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "priority": 25,
+        "skill": "reg_bivouac",
+        "target": "self",
+        "condition": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "self.monsterKit.piece.at"
+              },
+              "right": {
+                "ref": "self.instance"
+              }
+            },
+            {
+              "op": "eq",
+              "left": {
+                "op": "mod",
+                "args": [
+                  {
+                    "ref": "self.round"
+                  },
+                  2
+                ]
+              },
+              "right": 1
+            }
+          ]
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ],
+    "armoryForm": "bearer"
+  },
+  "shogun_ant": {
+    "id": "shogun_ant",
+    "name": "蟻大将",
+    "ecology": "ant",
+    "sprite": "monster_shogun_ant",
+    "minEncounterLevel": 32,
+    "combatRow": 2,
+    "role": "一戦に1回、足軽蟻を呼びます。その後は奇数巡に軍配を返し、魔物全員の次の物理攻撃を強めます。",
+    "habits": [
+      "command_fan"
+    ],
+    "stats": {
+      "hp": 170,
+      "mp": 8,
+      "str": 35,
+      "vit": 18,
+      "agi": 16,
+      "int": 43
+    },
+    "resist": {
+      "fire": 1.25
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "drop": {
+      "item": "hard_thorn",
+      "chance": 0.0625
+    },
+    "ai": [
+      {
+        "priority": 30,
+        "skill": "reg_fan",
+        "target": "random",
+        "condition": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "self.monsterKit.piece.at"
+              },
+              "right": {
+                "ref": "self.instance"
+              }
+            },
+            {
+              "op": "eq",
+              "left": {
+                "op": "mod",
+                "args": [
+                  {
+                    "ref": "self.round"
+                  },
+                  2
+                ]
+              },
+              "right": 1
+            }
+          ]
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ],
+    "allyCall": "ashigaru_ant",
+    "armoryForm": "bearer"
+  },
+  "squire_bee": {
+    "id": "squire_bee",
+    "name": "従騎蜂",
+    "ecology": "bee",
+    "sprite": "monster_squire_bee",
+    "minEncounterLevel": 11,
+    "combatRow": 2,
+    "role": "負傷した仲間に駆け寄り、出血を止めてHPを回復します。HPが半分以下の仲間のうち、残りHP割合が最も低い1体を選びます。",
+    "habits": [
+      "squire_buckler"
+    ],
+    "stats": {
+      "hp": 65,
+      "mp": 8,
+      "str": 15,
+      "vit": 8,
+      "agi": 10,
+      "int": 17
+    },
+    "resist": {
+      "ice": 1.25
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "drop": {
+      "item": "soft_fiber",
+      "chance": 0.0625
+    },
+    "ai": [
+      {
+        "priority": 30,
+        "skill": "reg_squire",
+        "target": "injured",
+        "condition": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "self.monsterKit.piece.at"
+              },
+              "right": {
+                "ref": "self.instance"
+              }
+            },
+            {
+              "op": "eq",
+              "left": {
+                "ref": "self.hurtAlly"
+              },
+              "right": true
+            }
+          ]
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ],
+    "armoryForm": "bearer"
+  },
+  "pike_bee": {
+    "id": "pike_bee",
+    "name": "長槍蜂",
+    "ecology": "bee",
+    "sprite": "monster_pike_bee",
+    "minEncounterLevel": 12,
+    "combatRow": 1,
+    "role": "長柄の槍で現在HPが最も低い隊員を狙います。前後衛のどちらにも穂先が届きます。",
+    "habits": [
+      "wing_pike"
+    ],
+    "stats": {
+      "hp": 109,
+      "mp": 3,
+      "str": 22,
+      "vit": 11,
+      "agi": 10,
+      "int": 12
+    },
+    "resist": {
+      "ice": 1.25
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "drop": {
+      "item": "soft_fiber",
+      "chance": 0.0625
+    },
+    "ai": [
+      {
+        "priority": 30,
+        "skill": "reg_longpike",
+        "target": "weakest",
+        "condition": {
+          "op": "eq",
+          "left": {
+            "ref": "self.monsterKit.piece.at"
+          },
+          "right": {
+            "ref": "self.instance"
+          }
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ],
+    "armoryForm": "bearer"
+  },
+  "aegis_bee": {
+    "id": "aegis_bee",
+    "name": "盾騎蜂",
+    "ecology": "bee",
+    "sprite": "monster_aegis_bee",
+    "minEncounterLevel": 14,
+    "combatRow": 0,
+    "role": "仲間の蜂がいる間は青盾を構え、同族への単体物理攻撃を引き受けます。範囲攻撃や魔法なら後続を直接狙えます。最後の1体になると通常攻撃に移ります。",
+    "habits": [
+      "azure_shield"
+    ],
+    "stats": {
+      "hp": 141,
+      "mp": 4,
+      "str": 21,
+      "vit": 25,
+      "agi": 7,
+      "int": 15
+    },
+    "resist": {
+      "ice": 1.25
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "drop": {
+      "item": "soft_fiber",
+      "chance": 0.0625
+    },
+    "ai": [
+      {
+        "priority": 30,
+        "skill": "reg_guard_line",
+        "target": "self",
+        "condition": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "self.monsterKit.piece.at"
+              },
+              "right": {
+                "ref": "self.instance"
+              }
+            },
+            {
+              "op": "eq",
+              "left": {
+                "ref": "self.colonyMate"
+              },
+              "right": true
+            }
+          ]
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ],
+    "armoryForm": "bearer"
+  },
+  "lancer_bee": {
+    "id": "lancer_bee",
+    "name": "馬上槍蜂",
+    "ecology": "bee",
+    "sprite": "monster_lancer_bee",
+    "minEncounterLevel": 16,
+    "combatRow": 0,
+    "role": "象牙槍を構えて1手後に突撃。防御中の隊員に当たると防御を崩して1回スタンさせます。",
+    "habits": [
+      "ivory_lance"
+    ],
+    "stats": {
+      "hp": 159,
+      "mp": 4,
+      "str": 24,
+      "vit": 28,
+      "agi": 7,
+      "int": 16
+    },
+    "resist": {
+      "ice": 1.25
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "drop": {
+      "item": "soft_fiber",
+      "chance": 0.0625
+    },
+    "ai": [
+      {
+        "priority": 30,
+        "skill": "reg_lance",
+        "target": "random",
+        "condition": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "self.monsterKit.piece.at"
+              },
+              "right": {
+                "ref": "self.instance"
+              }
+            },
+            {
+              "op": "contains",
+              "left": {
+                "ref": "self.buffs"
+              },
+              "right": "exp_breath20"
+            }
+          ]
+        }
+      },
+      {
+        "priority": 25,
+        "skill": "reg_charge",
+        "target": "self",
+        "condition": {
+          "op": "eq",
+          "left": {
+            "ref": "self.monsterKit.piece.at"
+          },
+          "right": {
+            "ref": "self.instance"
+          }
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ],
+    "armoryForm": "bearer"
+  },
+  "pennon_bee": {
+    "id": "pennon_bee",
+    "name": "旗槍蜂",
+    "ecology": "bee",
+    "sprite": "monster_pennon_bee",
+    "minEncounterLevel": 18,
+    "combatRow": 1,
+    "role": "奇数巡に槍旗を振り、生存する魔物全員の素早さを上げます。先に動く槍兵が増えます。",
+    "habits": [
+      "pennon_lance"
+    ],
+    "stats": {
+      "hp": 100,
+      "mp": 8,
+      "str": 22,
+      "vit": 11,
+      "agi": 12,
+      "int": 26
+    },
+    "resist": {
+      "ice": 1.25
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "drop": {
+      "item": "soft_fiber",
+      "chance": 0.0625
+    },
+    "ai": [
+      {
+        "priority": 30,
+        "skill": "reg_pennon",
+        "target": "random",
+        "condition": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "self.monsterKit.piece.at"
+              },
+              "right": {
+                "ref": "self.instance"
+              }
+            },
+            {
+              "op": "eq",
+              "left": {
+                "op": "mod",
+                "args": [
+                  {
+                    "ref": "self.round"
+                  },
+                  2
+                ]
+              },
+              "right": 1
+            }
+          ]
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ],
+    "armoryForm": "bearer"
+  },
+  "twinlance_bee": {
+    "id": "twinlance_bee",
+    "name": "双槍蜂",
+    "ecology": "bee",
+    "sprite": "monster_twinlance_bee",
+    "minEncounterLevel": 20,
+    "combatRow": 0,
+    "role": "仲間の蜂が生きている間は左右の槍で2連撃。現在HPが最も低い隊員を狙います。",
+    "habits": [
+      "paired_lances"
+    ],
+    "stats": {
+      "hp": 173,
+      "mp": 3,
+      "str": 33,
+      "vit": 17,
+      "agi": 12,
+      "int": 18
+    },
+    "resist": {
+      "ice": 1.25
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "drop": {
+      "item": "soft_fiber",
+      "chance": 0.0625
+    },
+    "ai": [
+      {
+        "priority": 30,
+        "skill": "reg_twin",
+        "target": "weakest",
+        "condition": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "self.monsterKit.piece.at"
+              },
+              "right": {
+                "ref": "self.instance"
+              }
+            },
+            {
+              "op": "eq",
+              "left": {
+                "ref": "self.colonyMate"
+              },
+              "right": true
+            }
+          ]
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ],
+    "armoryForm": "bearer"
+  },
+  "billhook_bee": {
+    "id": "billhook_bee",
+    "name": "鉤槍蜂",
+    "ecology": "bee",
+    "sprite": "monster_billhook_bee",
+    "minEncounterLevel": 23,
+    "combatRow": 1,
+    "role": "奇数巡に鉤槍を絡め、狙った隊員の素早さを35％下げます。旗槍蜂と組むと敵味方の行動順が大きく変わります。",
+    "habits": [
+      "hook_lance"
+    ],
+    "stats": {
+      "hp": 197,
+      "mp": 3,
+      "str": 37,
+      "vit": 19,
+      "agi": 13,
+      "int": 20
+    },
+    "resist": {
+      "ice": 1.25
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "drop": {
+      "item": "soft_fiber",
+      "chance": 0.0625
+    },
+    "ai": [
+      {
+        "priority": 30,
+        "skill": "reg_hook",
+        "target": "random",
+        "condition": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "self.monsterKit.piece.at"
+              },
+              "right": {
+                "ref": "self.instance"
+              }
+            },
+            {
+              "op": "eq",
+              "left": {
+                "op": "mod",
+                "args": [
+                  {
+                    "ref": "self.round"
+                  },
+                  2
+                ]
+              },
+              "right": 1
+            }
+          ]
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ],
+    "armoryForm": "bearer"
+  },
+  "blacklance_bee": {
+    "id": "blacklance_bee",
+    "name": "黒槍蜂",
+    "ecology": "bee",
+    "sprite": "monster_blacklance_bee",
+    "minEncounterLevel": 25,
+    "combatRow": 1,
+    "role": "偶数巡に黒槍で貫き、刺した隊員の魔法を封じます。回復役に当たる前に槍を落とす手があります。",
+    "habits": [
+      "black_lance"
+    ],
+    "stats": {
+      "hp": 176,
+      "mp": 0,
+      "str": 33,
+      "vit": 19,
+      "agi": 15,
+      "int": 23
+    },
+    "resist": {
+      "ice": 1.25
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "drop": {
+      "item": "soft_fiber",
+      "chance": 0.0625
+    },
+    "ai": [
+      {
+        "priority": 30,
+        "skill": "reg_black",
+        "target": "random",
+        "condition": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "self.monsterKit.piece.at"
+              },
+              "right": {
+                "ref": "self.instance"
+              }
+            },
+            {
+              "op": "eq",
+              "left": {
+                "op": "mod",
+                "args": [
+                  {
+                    "ref": "self.round"
+                  },
+                  2
+                ]
+              },
+              "right": 0
+            }
+          ]
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ],
+    "armoryForm": "bearer"
+  },
+  "paladin_bee": {
+    "id": "paladin_bee",
+    "name": "聖槍蜂",
+    "ecology": "bee",
+    "sprite": "monster_paladin_bee",
+    "minEncounterLevel": 28,
+    "combatRow": 1,
+    "role": "第1巡と3の倍数の巡に生存する魔物全員を投射・投擲から1回守ります。それ以外は光で攻撃し、どちらもMPを消費します。",
+    "habits": [
+      "sun_lance"
+    ],
+    "stats": {
+      "hp": 150,
+      "mp": 8,
+      "str": 31,
+      "vit": 16,
+      "agi": 15,
+      "int": 38
+    },
+    "resist": {
+      "ice": 1.25
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "drop": {
+      "item": "soft_fiber",
+      "chance": 0.0625
+    },
+    "ai": [
+      {
+        "priority": 30,
+        "skill": "reg_holy",
+        "target": "random",
+        "condition": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "self.monsterKit.piece.at"
+              },
+              "right": {
+                "ref": "self.instance"
+              }
+            },
+            {
+              "op": "or",
+              "args": [
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "self.round"
+                  },
+                  "right": 1
+                },
+                {
+                  "op": "eq",
+                  "left": {
+                    "op": "mod",
+                    "args": [
+                      {
+                        "ref": "self.round"
+                      },
+                      3
+                    ]
+                  },
+                  "right": 0
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "priority": 25,
+        "skill": "reg_sun",
+        "target": "weakest",
+        "condition": {
+          "op": "eq",
+          "left": {
+            "ref": "self.monsterKit.piece.at"
+          },
+          "right": {
+            "ref": "self.instance"
+          }
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ],
+    "armoryForm": "bearer"
+  },
+  "marshal_bee": {
+    "id": "marshal_bee",
+    "name": "蜂騎士団長",
+    "ecology": "bee",
+    "sprite": "monster_marshal_bee",
+    "minEncounterLevel": 34,
+    "combatRow": 1,
+    "role": "一戦に1回、長槍蜂を招集します。3巡ごとに槍で隊員全員を薙ぎ、それ以外は弱った隊員を長柄突きで狙います。",
+    "habits": [
+      "marshal_lance"
+    ],
+    "stats": {
+      "hp": 285,
+      "mp": 3,
+      "str": 52,
+      "vit": 27,
+      "agi": 16,
+      "int": 28
+    },
+    "resist": {
+      "ice": 1.25
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "drop": {
+      "item": "soft_fiber",
+      "chance": 0.0625
+    },
+    "ai": [
+      {
+        "priority": 30,
+        "skill": "reg_sortie",
+        "target": "random",
+        "condition": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "self.monsterKit.piece.at"
+              },
+              "right": {
+                "ref": "self.instance"
+              }
+            },
+            {
+              "op": "eq",
+              "left": {
+                "op": "mod",
+                "args": [
+                  {
+                    "ref": "self.round"
+                  },
+                  3
+                ]
+              },
+              "right": 0
+            }
+          ]
+        }
+      },
+      {
+        "priority": 25,
+        "skill": "reg_longpike",
+        "target": "weakest",
+        "condition": {
+          "op": "eq",
+          "left": {
+            "ref": "self.monsterKit.piece.at"
+          },
+          "right": {
+            "ref": "self.instance"
+          }
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ],
+    "allyCall": "pike_bee",
+    "armoryForm": "bearer"
   }
 }
