@@ -14,6 +14,10 @@ export function encounterReferences(data) {
   for(const map of Object.values(data.maps))for(const entry of map.encounterPool?.length?map.encounterPool:[{encounter:map.encounter,weight:null}]){
     if(refs[entry.encounter])refs[entry.encounter].maps.push({id:map.id,name:map.name,weight:entry.weight});
   }
+  for(const map of Object.values(data.maps))for(const entry of map.frontlineEncounterPool??[]){
+    if(!map.encounterPool?.some(row=>row.encounter===entry.encounter)&&refs[entry.encounter])
+      refs[entry.encounter].maps.push({id:map.id,name:map.name+'（フロントライン）',weight:entry.weight});
+  }
   for(const dungeon of Object.values(data.dungeons))for(const [id,system] of Object.entries(dungeon.systems)){
     if(system.enabled===false)continue;
     walk(system,(value,path)=>{

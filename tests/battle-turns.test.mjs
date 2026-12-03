@@ -20,7 +20,7 @@ test('preemptive recalculates speed and living membership at each opportunity',(
 });
 test('enemy preemptive N uses only the fastest enemy and does not advance the normal round',()=>{
   const {g,d}=game();d.encounters.wild_pair_10.preemptive={side:'enemies',actions:3};
-  for(const id of d.encounters.wild_pair_10.enemies){d.enemies[id].ai=[{priority:1,skill:'guard',target:'self'}];d.enemies[id].stats.agi=1;}
+  for(const id of d.encounters.wild_pair_10.enemies){delete d.enemies[id].habits;d.enemies[id].ai=[{priority:1,skill:'guard',target:'self'}];d.enemies[id].stats.agi=1;}
   d.enemies[d.encounters.wild_pair_10.enemies[1]].stats.agi=40;start(g);
   const fastest=[...g.state.battle.enemies].sort((a,b)=>enemyStats(g,b).agi-enemyStats(g,a).agi)[0];
   const ordinary=g.state.battle.turnQueue.slice(0,g.state.battle.turnIndex).filter(key=>key==='enemy:'+fastest.instance).length;
@@ -32,7 +32,7 @@ test('ambush is consumed exactly once; enemy and ally candidates resolve exclusi
   g.finishBattle('escape');start(g);assert.equal(g.state.battle.preemptive,undefined);
 });
 test('start event saves the resolved enemy phase and resumes it once after the dialog',()=>{
-  const {g,d}=game();const id=d.encounters.wild_pair_10.enemies[0];d.enemies[id].ai=[{priority:1,skill:'guard',target:'self'}];d.enemies[id].stats.agi=99;
+  const {g,d}=game();const id=d.encounters.wild_pair_10.enemies[0];delete d.enemies[id].habits;d.enemies[id].ai=[{priority:1,skill:'guard',target:'self'}];d.enemies[id].stats.agi=99;
   d.scripts.preempt={commands:[{op:'battle.start',encounter:'wild_pair_10',preemptive:{side:'enemies',actions:2},on_win:[],on_lose:[],on_escape:[],on_interrupt:[],events:[{id:'intro',triggers:['start'],commands:[{op:'narrate',text:'戦闘開始'}]}]}]};
   g.run('preempt');assert.equal(g.state.waiting.type,'text');assert.equal(g.state.battle.preemptive.remaining,2);roundtrip(g);drain(g);assert.equal(g.state.battle.preemptive,undefined);const ordinary=g.state.battle.turnQueue.slice(0,g.state.battle.turnIndex).filter(key=>key==='enemy:enemy_0').length;assert.equal(g.state.battle.log.filter(t=>t===`${d.enemies[id].name}は守りを固めた。`).length,2+ordinary);roundtrip(g);
 });
@@ -71,7 +71,7 @@ function mixedGame({fastEnemy=false,tie=false}={}){
   g.stats=id=>({...native(id),agi:id===members[0]?80:id===members[1]?30:1});
   d.encounters.wild_pair_10.enemies.forEach((id,i)=>{
     d.enemies[id].stats.agi=i===0?(fastEnemy?120:tie?80:50):10;
-    d.enemies[id].ai=[{priority:1,skill:'guard',target:'self'}];
+    delete d.enemies[id].habits;d.enemies[id].ai=[{priority:1,skill:'guard',target:'self'}];
   });
   start(g);return {g,d,members};
 }

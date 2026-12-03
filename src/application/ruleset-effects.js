@@ -7,6 +7,7 @@ import {expression,formulaParameters,percent,section,times,yesNo} from './rulese
 
 export const effects={damage:'ダメージ',heal:'HP回復',restore_mp:'MP回復',drain_mp:'MP減少',status:'状態付与',cleanse:'状態解除',buff:'戦闘中の能力変化',guard:'防御',cover:'かばう',analyze:'魔物解析',repel:'くらがりを撃退',purge_undead:'不死者を祓う',lay_to_rest:'仮死からの復活を阻止',stun:'スタン',set_trap:'罠を設置',disarm_trap:'罠を解除',trigger_trap:'罠を誘発',medicine:'薬の作用'};
 const statusValues={
+  evadesAttacks:['使用者が攻撃を回避',yesNo],dispelMagicElement:['命中判定前に解除する魔法の属性',k=>elementLabels[k]],refreshOnReapply:['再付与で残り巡数を初期値に戻す',yesNo],
   stepDamage:['1歩ごとのHP減少'],turnDamage:['1巡ごとのHP減少'],stepMpDamage:['1歩ごとのMP減少'],turnMpDamage:['1巡ごとのMP減少'],
   stepHpRate:['1歩ごとに失う最大HPの割合',percent],turnHpRate:['1巡ごとに失う最大HPの割合',percent],
   actionFailureChance:['手番を失う確率',percent],accuracyRate:['命中率に掛ける係数',times],

@@ -80,9 +80,10 @@ export function applyStatus(data,state,target,id,duration,level=1){
   if(next!==undefined){
     if(!statusDurationValid(next))throw Error('状態異常の持続が不正です');
     const timers=target.statusDurations??={},priorTimer=timers[id];
-    if(fresh||priorTimer)timers[id]=Object.fromEntries(Object.entries(next).map(([k,n])=>[k,Math.max(n,priorTimer?.[k]??0)]));
+    if(data.statuses[id].refreshOnReapply)timers[id]={...next};
+    else if(fresh||priorTimer)timers[id]=Object.fromEntries(Object.entries(next).map(([k,n])=>[k,Math.max(n,priorTimer?.[k]??0)]));
   }else if(target.statusDurations)delete target.statusDurations[id];
-  return fresh||nextLevel>prior;
+  return fresh||nextLevel>prior||data.statuses[id].refreshOnReapply===true;
 }
 export function removeStatus(target,id){
   target.statuses=id?target.statuses.filter(s=>s!==id):[];
@@ -183,9 +184,10 @@ function effectErrors(e){
   if(['stepDamage','turnDamage','stepMpDamage','turnMpDamage'].some(k=>e[k]!==undefined&&(!Number.isSafeInteger(e[k])||e[k]<0||e[k]>1e6)))return true;
   if(['stepHpRate','turnHpRate','stepMpRate','turnMpRate'].some(k=>e[k]!==undefined&&(!Number.isFinite(e[k])||e[k]<0||e[k]>1)))return true;
   if(['actionFailureChance','confusionChance','accuracyRate','damageWakeChance','misfireChance','criticalChance','criticalTakenChance'].some(k=>e[k]!==undefined&&(!Number.isFinite(e[k])||e[k]<0||e[k]>1)))return true;
-  if(['battleOnly','beneficial','actionDisabled','forcedAttack','sureHit','guaranteedCritical','guaranteedCriticalTaken'].some(k=>e[k]!==undefined&&typeof e[k]!=='boolean'))return true;
+  if(['evadesAttacks','refreshOnReapply','battleOnly','beneficial','actionDisabled','forcedAttack','sureHit','guaranteedCritical','guaranteedCriticalTaken'].some(k=>e[k]!==undefined&&typeof e[k]!=='boolean'))return true;
   if(e.blockedActions!==undefined&&(!Array.isArray(e.blockedActions)||!e.blockedActions.length||new Set(e.blockedActions).size!==e.blockedActions.length||e.blockedActions.some(k=>!['magic','skills','items'].includes(k))))return true;
   if(e.recovery!==undefined&&(!record(e.recovery)||Object.keys(e.recovery).some(k=>!['initialChance','increment'].includes(k))||!Number.isFinite(e.recovery.initialChance)||e.recovery.initialChance<=0||e.recovery.initialChance>1||!Number.isFinite(e.recovery.increment)||e.recovery.increment<=0||e.recovery.increment>1))return true;
+  if(e.dispelMagicElement!==undefined&&(!e.evadesAttacks||e.dispelMagicElement!=='wind'))return true;
   if(e.fireDamageTaken!==undefined&&(!Number.isFinite(e.fireDamageTaken)||e.fireDamageTaken<0||e.fireDamageTaken>5))return true;
   if(e.wetDamageScale!==undefined&&(!Number.isFinite(e.wetDamageScale)||e.wetDamageScale<0||e.wetDamageScale>5))return true;
   if(e.wetBacklashRate!==undefined&&(!Number.isFinite(e.wetBacklashRate)||e.wetBacklashRate<0||e.wetBacklashRate>1))return true;

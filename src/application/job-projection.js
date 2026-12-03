@@ -12,7 +12,7 @@ import {buffView} from '../core/buffs.js';
 import {battleSkillPlan,enemyStats} from '../core/battle.js';
 import {abilityCategory} from './character-profile.js';
 const labels={physicalPower:'物理威力',magicPower:'魔法威力',damageTaken:'被ダメージ',healingPower:'回復威力',itemHealing:'戦闘中の傷薬',revealRadius:'探索視界',trapDamage:'罠ダメージ',encounterRate:'遭遇率',escapeBonus:'逃走率加算',lightSaveEvery:'灯油節約',shopDiscount:'商店割引',retreatCost:'帰還費用'};
-const elements={physical:'物理',fire:'炎',ice:'氷',lightning:'雷',water:'水',light:'光',earth:'地',dark:'闇'};
+const elements={physical:'物理',fire:'炎',ice:'氷',lightning:'雷',water:'水',light:'光',earth:'地',wind:'風',dark:'闇'};
 export function passiveText(values){
   return Object.entries(values).map(([key,n])=>{
     if(key==='elementPower')return Object.entries(n).map(([el,rate])=>`${elements[el]}威力 ×${rate}`).join(' / ');

@@ -4,7 +4,7 @@ import {guardDamageRate} from '../core/battle-turns.js';
 import {statusEffectAtLevel} from '../core/status-effects.js';
 
 export const statLabels={hp:'HP',mp:'MP',str:'力',vit:'防御',agi:'速さ',int:'知力'};
-export const elementLabels={physical:'物理',fire:'炎',ice:'氷',lightning:'雷',water:'水',light:'光',earth:'地',dark:'闇'};
+export const elementLabels={physical:'物理',fire:'炎',ice:'氷',lightning:'雷',water:'水',light:'光',earth:'地',wind:'風',dark:'闇'};
 export const buffEffectText=(data,id)=>{
   const b=data.buffs?.[id];if(!b)return `補正 ${id}`;
   const values=[];

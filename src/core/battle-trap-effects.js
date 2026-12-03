@@ -179,7 +179,7 @@ export function fireBeacon(engine,t,strike){
   const s=engine.state,target=unit(s,t.target);
   if(battleAlive(s,target)){
     const resist=target.resist??engine.data.actors[target.id]?.resist??{};
-    const weakness=s.battle.analyzed.includes(target.instance) && ['fire','ice','lightning','water','light','earth','dark'].filter(e=>resist[e]>1).sort((a,b)=>resist[b]-resist[a])[0];
+    const weakness=s.battle.analyzed.includes(target.instance) && ['fire','ice','lightning','water','light','earth','wind','dark'].filter(e=>resist[e]>1).sort((a,b)=>resist[b]-resist[a])[0];
     strike(unit(s,t.owner),target,t.skill,.65,weakness||'physical');
   }else s.battle.log.push('灯台は標的を失い、空撃ちした。');
   if(--t.remaining===0)remove(s,t);

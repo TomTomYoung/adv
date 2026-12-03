@@ -1,3 +1,4 @@
+import {beginRegionalMonster,settleRegionalMonster,regionalStunned,regionalTurn,regionalLabels,regionalFields} from './regional-monsters.js';
 import {hasMonsterHabit} from './monster-habits.js';
 import {battleAlive,battleDeparture} from './frontline-lifecycle.js';
 import {unitKey} from './buffs.js';
@@ -43,6 +44,7 @@ function shock(g,target,amount,label,source){
 }
 export function beginBestiary(g) {
   for(const enemy of [...g.state.battle.enemies]){
+    beginRegionalMonster(g,enemy);
     if(has(g,enemy,'mirror_double'))spawnMirrorImage(g,enemy);
     if(has(g,enemy,'stone_belly'))memory(enemy).stones=2;
   }
@@ -50,6 +52,7 @@ export function beginBestiary(g) {
 export function settleBestiaryBodies(g){
   const battle=g.state.battle;
   for(const u of battle.enemies){
+    settleRegionalMonster(g,u);
     if(has(g,u,'play_dead')&&alive(g,u)&&u.hp*2<=u.stats.hp&&!u.instinct?.feigned){
       const st=memory(u);st.feigned=true;st.rise=battle.round+2;log(g,u.name+'が倒れ込んだ。まだ息がある。');
     }
@@ -67,6 +70,7 @@ function releaseBeetle(g,e){
 }
 export function bestiaryStunned(g,e,cast){
   if(!e.instance)return;
+  regionalStunned(g,e);
   const bug=releaseBeetle(g,e);
   if(!bug)return;
   log(g,e.name+'は石虫を魔物側に吐き落とした。');
@@ -173,6 +177,7 @@ export function ironIntercept(g,source,targets,skill,id,projectile){
   return [shield];
 }
 export function bestiaryTurn(g,e,cast){
+  if(regionalTurn(g,e,cast))return true;
   const odd=g.state.battle.round%2===1;
   if(has(g,e,'stitch_bones'))return carryBones(g,e);
   if(has(g,e,'mine_molt')&&odd&&!traps(g.state).some(t=>t.owner===unitKey(e))){
@@ -304,7 +309,7 @@ export function afterBestiaryAttack(g,source,results,id,reaction,cast){
   }
 }
 export function bestiaryLabels(g,u){
-  const st=u.instinct??{},labels=[];
+  const st=u.instinct??{},labels=regionalLabels(g,u);
   if(st.cracked)labels.push('ガラス殻が破損');
   if(st.melted)labels.push('綿毛が溶けた');
   if(st.carriedBone)labels.push('骨を組み直す・'+name(g,find(g,st.carriedBone)));
@@ -335,6 +340,7 @@ export function validBestiaryState(data,state) {
   const flag=v=>v===true;
   const count=(v,max)=>Number.isInteger(v)&&v>=0&&v<=max;
   const fields={
+    ...regionalFields(data,state,liveKey),
     cracked:['glass_carapace',flag],melted:['snow_dust',flag],
     carriedBone:['stitch_bones',k=>b.enemies.some(u=>u&&unitKey(u)===k&&hasMonsterHabit(data,u,'bone_revival'))],
     stones:['stone_belly',v=>count(v,2)],knowsDummy:['eat_needles',flag],
@@ -358,7 +364,7 @@ export function validBestiaryState(data,state) {
     const t=u.instinct;
     if(t===undefined)return true;
     return !image&&t!==null&&typeof t==='object'&&!Array.isArray(t)&&Object.entries(t).every(([k,v])=>{
-      const field=Object.hasOwn(fields,k)&&fields[k];return field&&hasMonsterHabit(data,u,field[0])&&field[1](v);
+      const field=Object.hasOwn(fields,k)&&fields[k];return field&&[field[0]].flat().some(id=>hasMonsterHabit(data,u,id))&&field[1](v);
     }) && (!t.spell&&!t.caster || Boolean(t.open&&t.spell&&t.caster)) && (!t.rise||t.feigned) && (!t.reverse||Boolean(t.aim));
   });
 }

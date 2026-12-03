@@ -1,3 +1,5 @@
+import {beginRegionalMonster} from './regional-monsters.js';
+import {bestiaryHabits} from './bestiary-habits.js';
 import {bindSplit} from './battle-trap-effects.js';
 import {moveTo,syncFamilyBattle} from './monster-family-field.js';
 import {isRecord} from './expression.js';
@@ -98,6 +100,7 @@ function appendReinforcement(engine, species, position, record) {
   const b = engine.state.battle;
   const unit = scaledEnemy(engine.data.enemies[species], b.enemies.length, b.enemyScale ?? 1);
   b.enemies.push(unit);
+  if(record.kind!=='image'&&unit.habits?.some(id=>Object.hasOwn(bestiaryHabits,id))){b.bestiary=true;beginRegionalMonster(engine,unit);}
   if (b.mode === 'grid') b.grid.positions[unitKey(unit)] = {...position};
   if (b.mode === 'frontline') b.frontline.positions[unitKey(unit)] = {...position};
   (b.reinforcements ??= []).push({...record, round:b.round});
