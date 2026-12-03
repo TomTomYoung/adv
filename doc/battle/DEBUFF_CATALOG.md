@@ -30,7 +30,7 @@
 分類：デバフ。
 効果：速さ×0.65。
 持続：2ターン。
-付与元：足払い (trip) / 泥まき (family_orc_15_mud)。
+付与元：足払い (trip) / 泥まき (family_orc_15_mud) / 鉤絡め (reg_hook)。
 
 ## 氷縛 (ice_bind)
 

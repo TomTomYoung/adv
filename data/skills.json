@@ -18220,5 +18220,1105 @@
         "step": 0
       }
     }
+  },
+  "reg_pike_wall": {
+    "name": "槍衾",
+    "mp": 0,
+    "target": "enemy",
+    "description": "ほかの蟻が生きていれば槍をそろえ、隊員1人に貫通ダメージを与えます。",
+    "effects": [
+      {
+        "type": "damage",
+        "formula": "pierce",
+        "element": "physical"
+      }
+    ],
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 2
+      },
+      "area": {
+        "shape": "single"
+      },
+      "trajectory": "piercing",
+      "friendlyFire": false
+    },
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 5
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 2
+      },
+      "area": {
+        "shape": "single"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    }
+  },
+  "reg_guard_line": {
+    "name": "盾列",
+    "mp": 0,
+    "target": "self",
+    "description": "自身に受け流しを付けます。構えている間、ほかの同種族に向けられた単体の物理攻撃を盾で引き受けます。盾を失うと護衛できません。",
+    "effects": [
+      {
+        "type": "buff",
+        "buff": "exp_parry80"
+      }
+    ],
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 0
+      },
+      "area": {
+        "shape": "single"
+      },
+      "trajectory": "indirect",
+      "friendlyFire": false
+    },
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 0
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 0
+      },
+      "area": {
+        "shape": "single"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    }
+  },
+  "reg_bodkin": {
+    "name": "雁股矢",
+    "mp": 0,
+    "target": "enemy",
+    "description": "隊員1人に矢を放ち、出血を1段付けます。",
+    "effects": [
+      {
+        "type": "damage",
+        "formula": "physical",
+        "element": "physical"
+      },
+      {
+        "type": "status",
+        "status": "bleeding"
+      }
+    ],
+    "projectile": true,
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 5
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 2
+      },
+      "area": {
+        "shape": "single"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    },
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 5
+      },
+      "area": {
+        "shape": "single"
+      },
+      "trajectory": "lob",
+      "friendlyFire": false
+    }
+  },
+  "reg_standard": {
+    "name": "軍旗掲揚",
+    "mp": 0,
+    "target": "all_allies",
+    "effects": [
+      {
+        "type": "buff",
+        "buff": "command"
+      }
+    ],
+    "description": "生存する魔物全員の力を2巡の間20％上げます。",
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 2
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 2
+      },
+      "area": {
+        "shape": "side_all"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    },
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 5
+      },
+      "area": {
+        "shape": "side_all"
+      },
+      "trajectory": "indirect",
+      "friendlyFire": false
+    }
+  },
+  "reg_bivouac": {
+    "name": "塹壕固め",
+    "mp": 0,
+    "target": "self",
+    "description": "自身を防御状態にして、耐久を2巡の間30％上げます。",
+    "effects": [
+      {
+        "type": "guard"
+      },
+      {
+        "type": "buff",
+        "buff": "steadfast"
+      }
+    ],
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 0
+      },
+      "area": {
+        "shape": "single"
+      },
+      "trajectory": "indirect",
+      "friendlyFire": false
+    },
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 0
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 0
+      },
+      "area": {
+        "shape": "single"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    }
+  },
+  "reg_sheathe": {
+    "name": "鯉口を切る",
+    "mp": 0,
+    "target": "self",
+    "maxTargets": 1,
+    "effects": [
+      {
+        "type": "guard"
+      },
+      {
+        "type": "buff",
+        "buff": "exp_breath20"
+      }
+    ],
+    "description": "防御して刀を構えます。次の行動の物理威力が20％上がり、刀が手元にあれば居合を使えます。",
+    "maxSkillLevel": 3,
+    "levels": {
+      "2": {
+        "effects": [
+          {
+            "type": "guard"
+          },
+          {
+            "type": "buff",
+            "buff": "exp_breath30"
+          }
+        ]
+      },
+      "3": {
+        "mp": 4
+      }
+    },
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 0
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 0
+      },
+      "area": {
+        "shape": "single"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    },
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 0
+      },
+      "area": {
+        "shape": "single"
+      },
+      "trajectory": "indirect",
+      "friendlyFire": false
+    }
+  },
+  "reg_iai": {
+    "name": "抜き打ち",
+    "mp": 0,
+    "target": "enemy",
+    "description": "隊員1人を強打し、出血を1段付けます。",
+    "effects": [
+      {
+        "type": "damage",
+        "formula": "heavy",
+        "element": "physical"
+      },
+      {
+        "type": "status",
+        "status": "bleeding"
+      }
+    ],
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 5
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 2
+      },
+      "area": {
+        "shape": "single"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    },
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 1
+      },
+      "area": {
+        "shape": "single"
+      },
+      "trajectory": "direct",
+      "friendlyFire": false
+    }
+  },
+  "reg_crimson": {
+    "name": "朱槍の追い突き",
+    "mp": 0,
+    "target": "enemy",
+    "hitCount": 2,
+    "description": "出血した隊員1人を2回突きます。",
+    "effects": [
+      {
+        "type": "damage",
+        "formula": "physical",
+        "element": "physical"
+      }
+    ],
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 5
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 2
+      },
+      "area": {
+        "shape": "single"
+      },
+      "friendlyFire": false,
+      "resolution": "sequential",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    },
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 1
+      },
+      "area": {
+        "shape": "single"
+      },
+      "trajectory": "direct",
+      "friendlyFire": false
+    }
+  },
+  "reg_last_stand": {
+    "name": "殿の足止め",
+    "mp": 0,
+    "target": "enemy",
+    "description": "隊員1人を強打し、次の行動を1回スタンで封じます。",
+    "effects": [
+      {
+        "type": "damage",
+        "formula": "heavy",
+        "element": "physical"
+      },
+      {
+        "type": "stun",
+        "count": 1
+      }
+    ],
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 1
+      },
+      "area": {
+        "shape": "single"
+      },
+      "trajectory": "direct",
+      "friendlyFire": false
+    },
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 5
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 2
+      },
+      "area": {
+        "shape": "single"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    }
+  },
+  "reg_fan": {
+    "name": "軍配返し",
+    "mp": 0,
+    "target": "all_allies",
+    "effects": [
+      {
+        "type": "buff",
+        "buff": "exp_breath30"
+      }
+    ],
+    "description": "生存する魔物全員の次の行動の物理威力を30％上げます。",
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 2
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 2
+      },
+      "area": {
+        "shape": "side_all"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    },
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 5
+      },
+      "area": {
+        "shape": "side_all"
+      },
+      "trajectory": "indirect",
+      "friendlyFire": false
+    }
+  },
+  "reg_squire": {
+    "name": "従騎の手当て",
+    "mp": 2,
+    "target": "ally",
+    "description": "HPが半分以下の魔物1体を手当てし、出血を止めてHPを回復します。",
+    "effects": [
+      {
+        "type": "cleanse",
+        "statuses": [
+          "bleeding"
+        ]
+      },
+      {
+        "type": "heal",
+        "formula": "heal"
+      }
+    ],
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 4
+      },
+      "area": {
+        "shape": "single"
+      },
+      "trajectory": "indirect",
+      "friendlyFire": false
+    },
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 2
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 2
+      },
+      "area": {
+        "shape": "single"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    }
+  },
+  "reg_longpike": {
+    "name": "長柄突き",
+    "mp": 0,
+    "target": "enemy",
+    "description": "隊員1人に貫通ダメージ。フロントラインでは後衛にも届きます。",
+    "effects": [
+      {
+        "type": "damage",
+        "formula": "pierce",
+        "element": "physical"
+      }
+    ],
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 2
+      },
+      "area": {
+        "shape": "single"
+      },
+      "trajectory": "piercing",
+      "friendlyFire": false
+    },
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 5
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 2
+      },
+      "area": {
+        "shape": "single"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    }
+  },
+  "reg_charge": {
+    "name": "突撃準備",
+    "mp": 0,
+    "target": "self",
+    "maxTargets": 1,
+    "effects": [
+      {
+        "type": "guard"
+      },
+      {
+        "type": "buff",
+        "buff": "exp_breath20"
+      }
+    ],
+    "description": "槍を構えて防御し、次の行動の物理威力を20％上げます。",
+    "maxSkillLevel": 3,
+    "levels": {
+      "2": {
+        "effects": [
+          {
+            "type": "guard"
+          },
+          {
+            "type": "buff",
+            "buff": "exp_breath30"
+          }
+        ]
+      },
+      "3": {
+        "mp": 4
+      }
+    },
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 0
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 0
+      },
+      "area": {
+        "shape": "single"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    },
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 0
+      },
+      "area": {
+        "shape": "single"
+      },
+      "trajectory": "indirect",
+      "friendlyFire": false
+    }
+  },
+  "reg_lance": {
+    "name": "騎槍突撃",
+    "mp": 0,
+    "target": "enemy",
+    "description": "隊員1人を強打します。防御中なら先に防御を崩し、次の行動を1回封じます。",
+    "effects": [
+      {
+        "type": "stun",
+        "breakGuard": true,
+        "count": 1
+      },
+      {
+        "type": "damage",
+        "formula": "heavy",
+        "element": "physical"
+      }
+    ],
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 1
+      },
+      "area": {
+        "shape": "single"
+      },
+      "trajectory": "direct",
+      "friendlyFire": false
+    },
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 5
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 2
+      },
+      "area": {
+        "shape": "single"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    }
+  },
+  "reg_pennon": {
+    "name": "進軍の槍旗",
+    "mp": 0,
+    "target": "all_allies",
+    "effects": [
+      {
+        "type": "buff",
+        "buff": "agility"
+      }
+    ],
+    "description": "生存する魔物全員の素早さを2巡上げます。",
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 2
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 2
+      },
+      "area": {
+        "shape": "side_all"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    },
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 5
+      },
+      "area": {
+        "shape": "side_all"
+      },
+      "trajectory": "indirect",
+      "friendlyFire": false
+    }
+  },
+  "reg_twin": {
+    "name": "交差突き",
+    "mp": 0,
+    "target": "enemy",
+    "hitCount": 2,
+    "description": "左右の槍で隊員1人を2回攻撃します。",
+    "effects": [
+      {
+        "type": "damage",
+        "formula": "physical",
+        "element": "physical"
+      }
+    ],
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 5
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 2
+      },
+      "area": {
+        "shape": "single"
+      },
+      "friendlyFire": false,
+      "resolution": "sequential",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    },
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 1
+      },
+      "area": {
+        "shape": "single"
+      },
+      "trajectory": "direct",
+      "friendlyFire": false
+    }
+  },
+  "reg_hook": {
+    "name": "鉤絡め",
+    "mp": 0,
+    "target": "enemy",
+    "description": "隊員1人に貫通ダメージを与え、素早さを2巡の間35％下げます。",
+    "effects": [
+      {
+        "type": "damage",
+        "formula": "pierce",
+        "element": "physical"
+      },
+      {
+        "type": "buff",
+        "buff": "trip"
+      }
+    ],
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 2
+      },
+      "area": {
+        "shape": "single"
+      },
+      "trajectory": "piercing",
+      "friendlyFire": false
+    },
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 5
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 2
+      },
+      "area": {
+        "shape": "single"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    }
+  },
+  "reg_black": {
+    "name": "黒槍の封印",
+    "mp": 0,
+    "target": "enemy",
+    "description": "隊員1人に貫通ダメージを与え、魔法を封じます。",
+    "effects": [
+      {
+        "type": "damage",
+        "formula": "pierce",
+        "element": "physical"
+      },
+      {
+        "type": "status",
+        "status": "spell_seal"
+      }
+    ],
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 2
+      },
+      "area": {
+        "shape": "single"
+      },
+      "trajectory": "piercing",
+      "friendlyFire": false
+    },
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 5
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 2
+      },
+      "area": {
+        "shape": "single"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    }
+  },
+  "reg_holy": {
+    "name": "聖槍の天蓋",
+    "mp": 4,
+    "target": "all_allies",
+    "maxTargets": 5,
+    "description": "生存する魔物全員に、次に受ける投射・投擲を1回防ぐ結界を張ります。",
+    "effects": [
+      {
+        "type": "status",
+        "status": "aegis_ward"
+      }
+    ],
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 2
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 2
+      },
+      "area": {
+        "shape": "side_all"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    },
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 5
+      },
+      "area": {
+        "shape": "side_all"
+      },
+      "trajectory": "indirect",
+      "friendlyFire": false
+    }
+  },
+  "reg_sun": {
+    "name": "陽光の穂先",
+    "mp": 2,
+    "target": "enemy",
+    "effects": [
+      {
+        "type": "damage",
+        "formula": "fire",
+        "element": "light"
+      }
+    ],
+    "description": "隊員1人を光属性で攻撃します。",
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 5
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 2
+      },
+      "area": {
+        "shape": "single"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    },
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 5
+      },
+      "area": {
+        "shape": "single"
+      },
+      "trajectory": "direct",
+      "friendlyFire": false
+    }
+  },
+  "reg_sortie": {
+    "name": "騎士団突撃",
+    "mp": 0,
+    "target": "all_enemies",
+    "effects": [
+      {
+        "type": "damage",
+        "formula": "job_sweep",
+        "element": "physical"
+      }
+    ],
+    "description": "槍を横薙ぎに振り、隊員全員に物理ダメージを与えます。",
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 5
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 2
+      },
+      "area": {
+        "shape": "side_all"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    },
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 1
+      },
+      "area": {
+        "shape": "row"
+      },
+      "trajectory": "piercing",
+      "friendlyFire": false
+    }
   }
 }

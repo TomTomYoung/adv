@@ -43,7 +43,7 @@ function reload(g) {
   return g.state.battle.enemies;
 }
 const livingWeapons=Object.values(data.enemies).filter(e=>e.armoryForm==='living');
-const weaponBearers=Object.values(data.enemies).filter(e=>e.armoryForm==='bearer');
+const weaponBearers=Object.values(data.enemies).filter(e=>e.armoryForm==='bearer' && e.id.startsWith('armed_'));
 
 test('武器の魔物10種と装備持ち10種は固有の姿で千変11〜20階の低頻度編成に出る',()=>{
   assert.equal(livingWeapons.length,10);

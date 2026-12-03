@@ -475,7 +475,7 @@ function sampleSkillTargets(engine,source,skill,skillId,targets) {
   return selected;
 }
 
-function rollingShellIntercept(engine,source,targets,skill,id){
+function physicalGuardIntercept(engine,source,targets,skill,id){
   const {state:s,data}=engine,b=s.battle,target=targets[0];
   if(source.instance || targets.length!==1 || !target.instance || !battleAlive(s,target) ||
      skill.target!=='enemy' || abilityCategory(id)==='magic' ||
@@ -484,11 +484,17 @@ function rollingShellIntercept(engine,source,targets,skill,id){
   if(profile.area.shape!=='single')return targets;
   const shell=b.enemies.find(unit=>unit!==target && unit.guard && hasMonsterHabit(data,unit,'rolling_shell') &&
     unit.rollingShellRound!==b.round && battleAlive(s,unit) && !stunned(b,unit) && !statusControl(data,s,unit));
-  if(!shell)return targets;
-  if(b.traps && viseStopsCover(engine,shell))return targets;
-  shell.rollingShellRound=b.round;
-  b.log.push(`${shell.name}は転がり甲羅で${target.name}への攻撃に割り込んだ。`);
-  return [shell];
+  const guard=shell??b.enemies.find(unit=>{
+    const kit=unit.monsterKit;
+    if(unit===target || !['pavise','azure_shield'].includes(kit?.role) || kit.piece?.at!==unit.instance ||
+       data.enemies[unit.id].ecology!==data.enemies[target.id].ecology ||
+       !battleAlive(s,unit) || stunned(b,unit) || statusControl(data,s,unit))return false;
+    return b.buffs.some(entry=>entry.target===unitKey(unit) && entry.id==='exp_parry80' && entry.sourceSkill==='reg_guard_line' && entry.remaining>0);
+  });
+  if(!guard || (b.traps && viseStopsCover(engine,guard)))return targets;
+  if(shell)shell.rollingShellRound=b.round;
+  b.log.push(guard.name+'は'+(shell?'転がり甲羅':'盾列')+'で'+target.name+'への攻撃に割り込んだ。');
+  return [guard];
 }
 
 function trapContact(engine,source,skill,id) {
@@ -550,7 +556,7 @@ function useSkill(engine,source,targets,skill,skillId,enemySource=false,itemId=n
     rememberSpell(engine,source,skill,skillId,itemId);
   }
   const defended=familyIntercept(engine,source,targets,skill);
-  targets=defended[0]===targets[0]?rollingShellIntercept(engine,source,defended,skill,skillId):defended;
+  targets=defended[0]===targets[0]?physicalGuardIntercept(engine,source,defended,skill,skillId):defended;
   const trapAction=selectedTrap?{selectedTrap}:{};
   if(engine.state.battle.traps && snareAttack(engine,source,targets,trapContact(engine,source,skill,skillId)))return false;
   const singleOpponent=targets.length===1 && skill.target==='enemy' && Boolean(source.instance)!==Boolean(targets[0].instance) && (skill.targeting?.area?.shape??'single')==='single';
@@ -788,6 +794,7 @@ function supportTargets(engine,rule){
 function enemyContext(engine,enemy){
   const b=engine.state.battle;
   const colony = engine.data.enemies[enemy.id]?.ecology ? {
+    colonyMate:b.enemies.some(u=>u!==enemy && battleAlive(engine.state,u) && engine.data.enemies[u.id].ecology===engine.data.enemies[enemy.id].ecology),
     hasBarb:!enemy.barbSpent,
     hurtAlly:b.enemies.some(u=>battleAlive(engine.state,u) && u.hp*2<=u.stats.hp),
     deadAlly:b.enemies.some(u=>u.hp===0),
@@ -1110,7 +1117,7 @@ function frontlineReact(engine,reactor,on,attacker){
   // Reactions use shared effects but do not recursively trigger onHit reactions.
   const wasOiled=hasActiveStatus(d,s,reactor,'oiled');
   const selected=sampleSkillTargets(engine,reactor,skill,rule.skill,plan.targets);
-  const actual=rollingShellIntercept(engine,reactor,selected,skill,rule.skill),trapAction={},results=[];
+  const actual=physicalGuardIntercept(engine,reactor,selected,skill,rule.skill),trapAction={},results=[];
   if(b.traps && snareAttack(engine,reactor,actual,trapContact(engine,reactor,skill,rule.skill)))continue;
   for(const target of actual){
     for(let hit=0;hit<(skill.hitCount??1);hit++){
