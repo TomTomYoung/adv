@@ -20,7 +20,7 @@ test('全100階で方式別の出現率・図鑑の絵と隊列が実際の編�
         assert.deepEqual(shown.map(g => ({encounter: map.id + '_lv' + floor + '_' + g.id, weight: g.weight})), pool);
         assert.equal(section.total, map.encounterPool.reduce((n, e) => n + e.weight, 0));
         for (const group of shown.filter(g => g.exclusive)) {
-          seen.add(group.id);
+          seen.add(section.band.minLevel+'/'+group.id);
           assert.equal(mode, 'frontline');
           const enc = playable.encounters[map.id + '_lv' + floor + '_' + group.id];
           assert.ok(group.ranks.filter(row => row.length).length >= 2);
@@ -34,7 +34,7 @@ test('全100階で方式別の出現率・図鑑の絵と隊列が実際の編�
       }
     }
   }
-  assert.deepEqual([...seen].sort(), data.encounterGroups.bands.flatMap(b => Object.keys(b.frontlineGroups)).sort());
+  assert.deepEqual([...seen].sort(), data.encounterGroups.bands.flatMap(b => Object.keys(b.frontlineGroups).map(id=>b.minLevel+'/'+id)).sort());
   const entry = battleRuleEntries(data).find(e => e.id === 'band11/fl_rat_column');
   assert.match(entry.name, /^Lv12.*フロントライン専用/);
   assert.equal(entry.groups[0].rows.find(r => r.label === '出現する敵').classic, '出現しない');

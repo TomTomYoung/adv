@@ -128,7 +128,8 @@ test('千変6〜9階は各階の専用編成を抽選し、共通候補と他の
     const floor = index + 6;
     const section = sections.find(s => s.first === floor);
     assert.equal(section.last, floor);
-    assert.deepEqual(section.groups.filter(g => !g.base && g.weight > 0).map(g => g.id), ids);
+    const pantry = {6:['soup_pot'],7:['soup_pot','honey_guard'],8:['honey_guard'],9:['honey_guard']};
+    assert.deepEqual(section.groups.filter(g => !g.base && g.weight > 0).map(g => g.id), [...ids,...pantry[floor]]);
     for (const id of ids) {
       assert.ok(common.groups.some(g => g.id === id));
       assert.deepEqual(sections.filter(s => s.groups.some(g => g.id === id && g.weight > 0)).map(s => s.first), [floor]);
@@ -136,10 +137,11 @@ test('千変6〜9階は各階の専用編成を抽選し、共通候補と他の
   }
 });
 
-test('千変5〜10階の亜人は指定の系統だけが出現し、スライム26種は別種との混成で散らばる', () => {
+test('千変5〜10階の亜人は指定の系統だけが出現し、従来のスライム26種は混成で散らばり、新しい群れには10種が加わる', () => {
   const sections = guideBands(guide, false);
   const featured = ['goblin','goblin','orc','orc','ogre','ogre'];
-  const slimes = new Set();
+  const pantryGroups = new Set(['soup_pot','honey_guard','gel_peel','grease_fire','fat_mender','syrup_brood','sugar_beans','tar_candy']);
+  const slimes = new Set(), allSlimes = new Set();
   for (let floor = 5; floor <= 29; floor++) {
     const {groups} = sections.find(s => s.first <= floor && floor <= s.last);
     const present = groups.filter(g => g.weight > 0);
@@ -152,19 +154,22 @@ test('千変5〜10階の亜人は指定の系統だけが出現し、スライ�
       }
       assert.ok(members.some(m=>m.family===featured[floor-5]));
     }
-    const local = members.filter(m => m.family === 'slime');
+    for (const m of members) if (m.family==='slime') allSlimes.add(m.id);
+    const originalGroups=present.filter(g=>!pantryGroups.has(g.id));
+    const local=originalGroups.flatMap(g=>g.members.map(m=>guide.enemies[m.id])).filter(m=>m.family==='slime');
     assert.ok(local.length > 0, floor);
     for (const slime of new Set(local)) {
       if (slime.id === 'slime_5_drop') assert.ok([5,8,9].includes(floor));
       else assert.ok(!slimes.has(slime.id), slime.id);
       slimes.add(slime.id);
     }
-    for (const g of present) {
+    for (const g of originalGroups) {
       const count = g.members.filter(m => guide.enemies[m.id].family === 'slime').reduce((n,m) => n+m.count,0);
       if (count) assert.ok(count === 1 && g.count > 1, g.id);
     }
   }
   assert.equal(slimes.size,26);
+  assert.equal(allSlimes.size,36);
 });
 
 test('虫6種の生息階が両方式の通常抽選にあり、雪虫と氷虫は別々に初登場した後で同時に出る',()=>{
@@ -178,5 +183,19 @@ test('虫6種の生息階が両方式の通常抽選にあり、雪虫と氷虫�
     for(const [id,range] of Object.entries(habitats))assert.equal(monsterFloorText(sections,id),range);
     const mixed=sections.find(s=>s.first===22).groups.find(g=>g.id==='frost_brood');
     assert.ok(mixed.weight>0);assert.ok(['snow_bug','ice_beetle'].every(id=>mixed.members.some(m=>m.id===id)));
+  }
+});
+
+test('新種10体が両戦闘方式の指定階に出現し、下層でも同じ種を引ける',()=>{
+  const ranges={
+    slime_5_zoni:'地下5〜7階、地下34〜38階',slime_5_honey:'地下7〜9階、地下20〜24階',
+    slime_10_aspic:'地下10〜12階、地下34〜38階',slime_10_marmalade:'地下10〜12階、地下34〜38階',
+    slime_10_lard:'地下12〜14階',slime_15_tallow:'地下15〜18階、地下20〜24階',
+    slime_15_codliver:'地下15〜18階、地下51〜55階',slime_15_syrup:'地下18〜21階、地下25〜29階',
+    slime_20_azuki:'地下20〜24階、地下51〜55階',slime_25_asphalt:'地下25〜29階、地下51〜55階'
+  };
+  for(const mode of ['classic','frontline']){
+    const sections=guideBands(guide,false,mode);
+    for(const [id,expected] of Object.entries(ranges))assert.equal(monsterFloorText(sections,id),expected);
   }
 });
