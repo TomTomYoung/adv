@@ -6909,7 +6909,7 @@ export const RELOCATED_CAST_REVIEW={
   "next": "テラと墓守の精霊を実所在へ接続済み。3結末・双方の同意・旧保存を保持した。q174の娘と足を傷めた人たちの監査も完了し、次はその表示とq175の出演監査。"
 },
   q174:{
-  "sourceSha256": "c8960ef9bda164b98718e71776d93a26dcf52a3ed42d617e201f1f72377da8ed",
+  "sourceSha256": "0deb6387b2f37e6f76e3ac66c650e570284a9d97a2c19c7c6a260024709be14f",
   "identityNotes": [
     "原稿authoring/reference/volume-08.mdのGQ074、初版q174、現場接続後の全6場面と所在・受渡し・3結末を精読した。村長は依頼人名義で、受付や葬列への本人の同席は確定しない。",
     "娘は既存person daughterPersonでprocessionに残る。列に加わっていないことと、葬列の現場で話すことを区別し、負傷者集団に含めない。名前・年齢・容貌は補わない。",
