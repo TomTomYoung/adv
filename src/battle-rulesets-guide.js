@@ -1,9 +1,8 @@
 import {portraitRanks} from './view/encounter-portraits.js';
-import {battleGuideCatalog} from './battle-guide-catalog.js';
+import {abilityKinds,battleGuideCatalog} from './battle-guide-catalog.js';
 import {matrixKind,matrixSections,performanceMatrix} from './application/battle-ruleset-matrix.js';
 const $=id=>document.getElementById(id);
 const element=(tag,text)=>{const node=document.createElement(tag);if(text!==undefined)node.textContent=text;return node;};
-const size=25;
 let entries=[],page=0,request=0,loading=false;
 const params=new URLSearchParams(location.search);
 const mode=['classic','frontline'].includes(params.get('mode'))?params.get('mode'):'compare';
@@ -23,9 +22,28 @@ function selectValue(id,value){
   if([...$(id).options].some(option=>option.value===value))$(id).value=value;
 }
 selectValue('kind',params.get('kind'));selectValue('edition',params.get('edition'));
+selectValue('source',params.get('source'));selectValue('page-size',params.get('size'));
 $('query').value=params.get('q')??'';
 let requestedId=params.get('id'),requestedSection=params.get('section');
-let matrixEntries=[],matrix={columns:[],rows:[]};
+let requestedOwner=params.get('owner'),filteredEntries=[],matrix={columns:[],rows:[]};
+const ownerLabels={personal:'キャラクター',class:'クラス',training:'教習を受けられるクラス',weapon:'必要な武器'};
+function abilityFilterActive(){
+  return $('kind').value==='abilities'||abilityKinds.includes($('kind').value);
+}
+
+function updateOwners(){
+  const source=$('source').value,show=abilityFilterActive();
+  $('source-label').hidden=!show;
+  $('owner-label').hidden=!show||!Object.hasOwn(ownerLabels,source);
+  if($('owner-label').hidden){$('owner').replaceChildren(new Option('すべて',''));requestedOwner=null;return;}
+  $('owner-title').textContent=ownerLabels[source];
+  const chosen=requestedOwner??$('owner').value,names=new Map();
+  for(const entry of entries)for(const [id,name] of Object.entries(entry.skillSources?.[source]??{}))names.set(id,name);
+  if(chosen&&!names.has(chosen))names.set(chosen,$('owner').selectedOptions[0]?.value===chosen?$('owner').selectedOptions[0].textContent:chosen);
+  const options=[...names].sort((a,b)=>a[1].localeCompare(b[1],'ja')).map(([id,name])=>new Option(name,id));
+  $('owner').replaceChildren(new Option('すべて',''),...options);
+  selectValue('owner',chosen);requestedOwner=null;
+}
 
 function updateLinks(){
   for(const link of document.querySelectorAll('[data-mode]')){
@@ -35,6 +53,11 @@ function updateLinks(){
     if(kind!=='magic')next.searchParams.set('kind',kind);
     if($('query').value)next.searchParams.set('q',$('query').value);
     if($('edition').value!=='e2')next.searchParams.set('edition',$('edition').value);
+    if(abilityFilterActive()&&$('source').value){
+      next.searchParams.set('source',$('source').value);
+      if($('owner').value)next.searchParams.set('owner',$('owner').value);
+    }
+    if($('page-size').value!=='25')next.searchParams.set('size',$('page-size').value);
     if(target!=='compare'&&$('matrix-section').value)next.searchParams.set('section',$('matrix-section').value);
     link.href=next.href;
   }
@@ -44,16 +67,24 @@ function rememberFilters(){
   history.replaceState(null,'',modeLink.href);
 }
 
-function prepareMatrix(){
-  matrixEntries=entries.filter(entry=>matrixKind(entry)===$('kind').value&&!(mode==='classic'&&entry.frontlineOnly));
+function prepareResults(){
+  const kind=$('kind').value,source=abilityFilterActive()?$('source').value:'',owner=$('owner').value;
+  filteredEntries=entries.filter(entry=>{
+    if(kind!=='abilities'&&(singleMode?matrixKind(entry):entry.category)!==kind)return false;
+    if(mode==='classic'&&entry.frontlineOnly)return false;
+    if(!source)return true;
+    const owners=entry.skillSources?.[source];
+    return owners&&(!owner||Object.hasOwn(owners,owner));
+  });
+  if(!singleMode)return;
   const section=$('matrix-section'),selected=requestedSection??section.value;
   requestedSection=null;
-  section.replaceChildren(new Option('主な性能',''),...matrixSections(matrixEntries).map(title=>new Option(title,title)));
+  section.replaceChildren(new Option('主な性能',''),...matrixSections(filteredEntries).map(title=>new Option(title,title)));
   selectValue('matrix-section',selected);
   buildMatrix();
 }
 function buildMatrix(){
-  matrix=performanceMatrix(matrixEntries,$('kind').value,mode,$('matrix-section').value);
+  matrix=performanceMatrix(filteredEntries,$('kind').value,mode,$('matrix-section').value);
 }
 
 function matrixView(rows){
@@ -114,7 +145,8 @@ function render(){
   if(loading)return;
   const term=$('query').value.trim().toLowerCase(),kind=$('kind').value;
   $('group-note').hidden=kind!=='encounter'||singleMode;
-  const rows=singleMode?matrix.rows.filter(row=>row.entry.search.includes(term)):entries.filter(e=>e.category===kind&&e.search.includes(term));
+  const rows=singleMode?matrix.rows.filter(row=>row.entry.search.includes(term)):filteredEntries.filter(e=>e.search.includes(term));
+  const size=$('page-size').value==='all'?Math.max(1,rows.length):Number($('page-size').value);
   const start=page*size,end=Math.min(start+size,rows.length);
   $('summary').textContent=rows.length?rows.length+'件中 '+(start+1)+'〜'+end+'件':'該当なし';
   $('previous').disabled=page===0;$('next').disabled=end>=rows.length;
@@ -125,18 +157,26 @@ function render(){
 async function load(){
   const current=++request,edition=$('edition').value;
   loading=true;
-  $('summary').textContent='読み込み中…';$('results').replaceChildren();$('previous').disabled=$('next').disabled=true;entries=[];matrixEntries=[];matrix={columns:[],rows:[]};
+  $('summary').textContent='読み込み中…';$('results').replaceChildren();$('previous').disabled=$('next').disabled=true;entries=[];filteredEntries=[];matrix={columns:[],rows:[]};
+  $('source-label').hidden=!abilityFilterActive();$('owner-label').hidden=true;
   try{
     const result=await readCategory(edition,$('kind').value,requestedId);if(current!==request)return;
     entries=result;page=0;loading=false;
     if(requestedId){const entry=entries.find(e=>e.id===requestedId);if(entry){$('kind').value=singleMode?matrixKind(entry):entry.category;$('query').value=entry.id;}requestedId=null;}
-    if(singleMode)prepareMatrix();
+    updateOwners();prepareResults();
     updateLinks();render();
   }catch(error){if(current===request){loading=false;$('summary').textContent=error.message;}}
 }
 $('kind').addEventListener('change',()=>{
-  requestedId=null;requestedSection=null;$('matrix-section').value='';rememberFilters();load();
+  requestedId=null;requestedSection=null;$('matrix-section').value='';
+  if(!abilityFilterActive())$('source').value='';
+  rememberFilters();load();
 });
+$('source').addEventListener('change',()=>{
+  page=0;requestedOwner=null;$('owner').value='';updateOwners();prepareResults();rememberFilters();render();
+});
+$('owner').addEventListener('change',()=>{page=0;prepareResults();rememberFilters();render();});
+$('page-size').addEventListener('change',()=>{page=0;rememberFilters();render();});
 $('matrix-section').addEventListener('change',()=>{page=0;buildMatrix();rememberFilters();render();});
 $('query').addEventListener('input',()=>{page=0;rememberFilters();render();});
 $('edition').addEventListener('change',()=>{rememberFilters();load();});
