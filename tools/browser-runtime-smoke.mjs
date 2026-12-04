@@ -114,7 +114,14 @@ try{
   ]);
   guide.on('pageerror',error=>errors.push(error.message));
   await guide.locator('#allies').waitFor();
-  assert.deepEqual(await guide.getByRole('navigation',{name:'図鑑のページ'}).getByRole('link').allTextContents(), ['キャラ図鑑','魔物図鑑','魔物編成','罠表','薬表']);
+  const guideNav=guide.getByRole('navigation',{name:'図鑑のページ'});
+  assert.deepEqual(await guideNav.getByRole('link').allTextContents(), [
+    'キャラ図鑑','魔物図鑑','魔物編成','罠表','薬表','戦闘方式別の一覧','クラシック専用表','フロントライン専用表'
+  ]);
+  for(const [name,mode] of [['クラシック専用表','classic'],['フロントライン専用表','frontline']]){
+    const link=guideNav.getByRole('link',{name,exact:true});
+    assert.equal(await link.getAttribute('href'),'doc/battle/BATTLE_RULESETS.html?mode='+mode);
+  }
   await guide.locator('#nav-traps').click();
   await guide.locator('#traps').waitFor();
   assert.equal(await guide.locator('#trap-table tbody tr').count(),25);
