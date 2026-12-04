@@ -16166,6 +16166,56 @@ export const referenceData={
       "file": "battle-rewards.json",
       "path": [
         "drops",
+        "bellows_knight_bee",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "windlass_bee",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "vesper_knight_bee",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "battering_ram_bee",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "gatewarden_bee",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
         "mourning_knight_bee",
         "item"
       ],
@@ -54559,6 +54609,33 @@ export const referenceData={
       },
       "mourning_vow": {
         "name": "喪章の弔剣"
+      },
+      "gate_wall": {
+        "name": "四枚城門"
+      },
+      "ram_brace": {
+        "name": "破城の照準"
+      },
+      "ram_charge": {
+        "name": "破城突貫"
+      },
+      "ram_recover": {
+        "name": "破城槌の引き抜き"
+      },
+      "vesper_ring": {
+        "name": "晩鐘"
+      },
+      "anchor_cast": {
+        "name": "巻き錨"
+      },
+      "anchor_reel": {
+        "name": "巻き取り殴打"
+      },
+      "furnace_stoke": {
+        "name": "踏鞴踏み"
+      },
+      "furnace_fists": {
+        "name": "双炉拳"
       }
     },
     "items": {
@@ -56012,6 +56089,26 @@ export const referenceData={
       "mourning_knight_bee": {
         "name": "蜂后の喪章騎士",
         "sprite": "monster_mourning_knight_bee"
+      },
+      "gatewarden_bee": {
+        "name": "城門の大盾卿",
+        "sprite": "monster_gatewarden_bee"
+      },
+      "battering_ram_bee": {
+        "name": "破城槌の突貫騎士",
+        "sprite": "monster_battering_ram_bee"
+      },
+      "vesper_knight_bee": {
+        "name": "晩鐘の重騎士",
+        "sprite": "monster_vesper_knight_bee"
+      },
+      "windlass_bee": {
+        "name": "巻き錨の鎖騎士",
+        "sprite": "monster_windlass_bee"
+      },
+      "bellows_knight_bee": {
+        "name": "踏鞴の炉騎士",
+        "sprite": "monster_bellows_knight_bee"
       }
     },
     "encounters": {
@@ -92659,6 +92756,11 @@ export const referenceData={
   },
   "assets": {
     "images": {
+      "monster_bellows_knight_bee": "assets/images/monsters/regiments/bellows_knight_bee.webp",
+      "monster_windlass_bee": "assets/images/monsters/regiments/windlass_bee.webp",
+      "monster_vesper_knight_bee": "assets/images/monsters/regiments/vesper_knight_bee.webp",
+      "monster_battering_ram_bee": "assets/images/monsters/regiments/battering_ram_bee.webp",
+      "monster_gatewarden_bee": "assets/images/monsters/regiments/gatewarden_bee.webp",
       "monster_mourning_knight_bee": "assets/images/monsters/regiments/mourning_knight_bee.webp",
       "monster_amber_grail_bee": "assets/images/monsters/regiments/amber_grail_bee.webp",
       "monster_needle_duelist_bee": "assets/images/monsters/regiments/needle_duelist_bee.webp",

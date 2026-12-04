@@ -1,3 +1,4 @@
+import {followsAnchor} from './heavy-bee-knights.js';
 import {feigning,finishOnly} from './feigned-death.js';
 import {battleAlive,frontlineRows,frontlineTargetState} from './frontline-lifecycle.js';
 import {unitKey} from './buffs.js';
@@ -29,7 +30,7 @@ export function frontlineProfile(data,source,skill,id,battle){
 export const areaPoint=(p,enemy)=>({x:p.lane,y:enemy?2-p.depth:3+p.depth});
 export const requiredFrontlineRange=(a,b,sameSide=false)=>sameSide?Math.abs(a.depth-b.depth):1+a.depth+b.depth;
 export function frontlineAttackFactor(data,state,source,target){
- if(Boolean(source.instance)===Boolean(target.instance))return 1;
+ if(Boolean(source.instance)===Boolean(target.instance)||followsAnchor(data,source,target))return 1;
  const from=frontPosition(state,source),to=frontPosition(state,target);
  const type=attackWeaponType(data,source,state.battle);
  return rangeDamageFactor(type,requiredFrontlineRange(from,to));
@@ -67,7 +68,8 @@ export function frontlineTargetPlan(engine,source,skill,id,selection,{limit=skil
  targets=orderFrontlineTargets(s,targets,profile.order);
  if(skill.selection==='lowest_hp_ratio')targets.sort((a,b)=>a.hp/(a.instance?a.stats.hp:engine.stats(a.id).hp)-b.hp/(b.instance?b.stats.hp:engine.stats(b.id).hp));
  if (skill.selection !== 'random_distinct') targets=targets.slice(0,profile.maxAffected??limit);
- const sameSide=enemy===Boolean(source.instance),range=sameSide?(profile.allyRange??{min:0,max:2}):profile.range,d=skill.target==='self'?0:requiredFrontlineRange(from,aim,sameSide),details={skill,targets,aim:{...aim,side:enemy?'enemies':'allies'},cells,profile,requiredRange:d,range};
+ const viaAnchor=id==='attack' && followsAnchor(engine.data,source,selected);
+ const sameSide=enemy===Boolean(source.instance),range=sameSide?(profile.allyRange??{min:0,max:2}):profile.range,d=skill.target==='self'?0:viaAnchor?1:requiredFrontlineRange(from,aim,sameSide),details={skill,targets,aim:{...aim,side:enemy?'enemies':'allies'},cells,profile,requiredRange:d,range};
  if(d<range.min||d>range.max)return fail(`射程外です（必要レンジ${d}／レンジ${range.min}–${range.max}）。`,details);
  if(profile.aim==='unit'&&(!selected||!acceptsTarget(s,source,skill,profile,selected)||!allowed(selected)))return fail('技能の対象状態に合う相手を選んでください。',details);
  if(!targets.length)return fail('範囲内に有効な対象がいません。',details);

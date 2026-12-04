@@ -1,4 +1,5 @@
 import {monsterEquipmentHit,monsterEquipmentStats,monsterEquipmentTurn,monsterWeaponType,recoverMonsterLoot} from './monster-equipment.js';
+import {closedGate,fixedKnightTarget,followsAnchor,heavyKnightSkill,knightHit,prepareKnightAction} from './heavy-bee-knights.js';
 import {unitWeaponType} from './monster-loadouts.js';
 import {regionalRoundEnd,regionalStopBleeding,regionalHit,regionalGuardHit,regionalIntercept,regionalDeflect,regionalRestriction,breakWaxSeal,regionalBuff,takeEmber} from './regional-monsters.js';
 import {beginBestiary, bestiaryTurn, bestiaryHit, ironIntercept, collectLoans, claimedMedicine, rememberSpell, afterBestiaryAttack, onPartyHealed} from './bestiary-combat.js';
@@ -378,6 +379,10 @@ function applySkillEffects(engine,source,target,skill,skillId,enemySource,itemId
       target.hp-=lost;damageTotal+=damage;
       if(b?.traps)afterIncomingHit(engine,source,target,lost);
       (b?.log??s.log).push(`${enemySource?source.name:engine.data.actors[source.id].name}の${skill.name}。${critical?(enemySource?'痛恨の一撃！':'会心の一撃！'):''}${targetName}に${damage}。`);
+      if (skillId==='ram_charge' && guardLevel(b,target)>0 && !target.instance) {
+        source.ramRecovery=true;b.log.push(targetName+'が破城槌を受け止めた。騎士は次の手番に槌を引き抜く。');
+      }
+      if (lost>0 && target.monsterKit) knightHit(engine,target,element,slimeHit.contact);
       if (lost>0 && target.monsterKit) monsterEquipmentHit(engine,target,element,slimeHit,skillId);
       recordDefeated(engine,false,source,Boolean(feedback?.linkedLoss));
       if(b?.bestiary&&(lost>0||guardRate===0))regionalGuardHit(engine,source,target,skillId);
@@ -544,6 +549,8 @@ function useSkill(engine,source,targets,skill,skillId,enemySource=false,itemId=n
       engine.state.battle.log.push(`${sourceName}の火祭り。灯蛾${targets.length}体に一斉に松明をかざした。`);
     }
   } else targets=misfireTargets(engine,source,targets,skill,skillId,itemId);
+  const chain=skillId==='attack' && targets.length===1 && followsAnchor(engine.data,source,targets[0]) ? targets[0] : null;
+  if(chain)engine.state.battle.log.push(engine.data.actors[source.id].name+'は錨鎖をたどり、'+chain.name+'に飛び込んだ。');
   if(!torchPool&&targets.length===1&&!targets[0].instance)targets=[coveredTarget(engine,targets[0],skill)];
   targets=sampleSkillTargets(engine,source,skill,skillId,targets);
   if(engine.state.battle.bestiary){
@@ -570,12 +577,24 @@ function useSkill(engine,source,targets,skill,skillId,enemySource=false,itemId=n
     if(count===2 && singleOpponent && skill.hitCount>1)fork=turnFork(engine,source);
     return fork && count<=3 ? source : target;
   };
+  const gateAttack=singleOpponent && !source.instance && abilityCategory(skillId)!=='magic' &&
+    skill.effects.some(e=>e.type==='damage' && e.element==='physical') &&
+    engine.state.battle.enemies.some(u=>u.gatePlates>0) &&
+    (!isFrontline(engine.state) || frontlineProfile(engine.data,source,skill,skillId,engine.state.battle).area.shape==='single');
+  const selectHitTarget=target=>{
+    const victim=selectTarget(target);
+    if(!gateAttack || !victim.instance || !battleAlive(engine.state,victim) || closedGate(engine,victim))return victim;
+    const gate=engine.state.battle.enemies.find(u=>closedGate(engine,u) && (!engine.state.battle.traps || !viseStopsCover(engine,u)));
+    if(gate)engine.state.battle.log.push(gate.name+'が城門盾で'+victim.name+'をかばった。');
+    return gate??victim;
+  };
   const strikes = skill.hitCount ? targets.flatMap(target => Array(skill.hitCount).fill(target)) : targets;
   const ignitesSource = hasActiveStatus(engine.data,engine.state,source,'oiled') && (trapAction.regionalFlame || skill.effects.some(e=>e.type==='damage' && e.element==='fire'));
   const habitImpacts=[];
   const hit=(target,context)=>{
     const result={...describeTarget(engine,unitKey(target)),hpBefore:target.hp,mpBefore:target.mp};
     if(blank){blank=false;result.hpAfter=target.hp;result.mpAfter=target.mp;result.hit=false;result.missed=true;return result;}
+    const opensPlate=gateAttack && closedGate(engine,target);
     const statuses=[...target.statuses];
     const damage=applySkill(engine,source,target,skill,skillId,enemySource,itemId,skillId!=='soot_beetle_dust',context,physicalPower,result,habitImpacts,trapAction);
     if(damage>0)result.damage=damage;
@@ -585,20 +604,24 @@ function useSkill(engine,source,targets,skill,skillId,enemySource=false,itemId=n
     result.statusAdded=target.statuses.filter(id=>!statuses.includes(id)).map(id=>engine.data.statuses[id].name);
     result.statusRemoved=statuses.filter(id=>!target.statuses.includes(id)).map(id=>engine.data.statuses[id].name);
     result.hit=!result.missed&&!result.blocked&&context?.didHit!==false&&skill.effects.some(e=>['damage','stun','drain_mp','frontline_remove','frontline_knockback'].includes(e.type));
+    if(opensPlate && result.hit){
+      target.gatePlates--;engine.state.battle.log.push(target.name+'の城門盾が1枚開いた。残り'+target.gatePlates+'枚。');
+    }
     return result;
   };
   const results = [];
   if (isFrontline(engine.state)) {
     results.push(...resolveFrontlineAttack(engine,source,strikes,skill,skillId,{
-      snapshot:target=>damageSnapshot(engine,source,target,enemySource),hit,selectTarget,
+      snapshot:target=>damageSnapshot(engine,source,target,enemySource),hit,selectTarget:selectHitTarget,
       react:(unit,on,attacker)=>frontlineReact(engine,unit,on,attacker)
     }));
   } else {
     for (const target of strikes) {
       if (skill.hitCount && (target.hp<=0 || source.hp<=0)) break;
-      results.push(hit(selectTarget(target),null));
+      results.push(hit(selectHitTarget(target),null));
     }
   }
+  if(chain)delete chain.anchorTarget;
   finishHitEffects(engine,trapAction);
   const attacking=skill.effects.some(effect=>effect.type==='damage');
   const bindings=engine.data.presentation?.bindings;
@@ -664,6 +687,8 @@ function performSkill(engine,source,selection){
     selection={...selection,skill:engine.data.skills[dose.id],skillId:dose.id,targets:[dose.target]};
   }
   const {skill,skillId,targets,itemId}=selection,enemySource=Boolean(source.instance),s=engine.state;
+  const lockedTarget=enemySource && fixedKnightTarget(source,skillId);
+  if (lockedTarget && targets?.[0]?.id!==lockedTarget) return false;
   if (enemySource && source.classSkill===skillId && skillId==='family_orc_5_drummer') {
     const allies=s.battle.enemies.filter(u=>u!==source && battleAlive(s,u));
     beatDrum(engine,source,allies);
@@ -691,6 +716,10 @@ function performSkill(engine,source,selection){
   }
   if(!itemId)magicPaid(engine,source,skillId,paid.mp);
   medicineOnMagic(engine.data,s,source,skillId,itemId);
+  if(enemySource && heavyKnightSkill(source)===skillId){
+    const utility=prepareKnightAction(engine,source,skillId,targets?.[0]);
+    if(utility!==undefined)return utility;
+  }
   if(skill.effects.some(e=>e.type==='repel')){
     const lit=kindlePortable(engine.data,s,skill.fireEffect,engine);
     if(s.battle&&lit){
@@ -795,6 +824,7 @@ function supportTargets(engine,rule){
 function enemyContext(engine,enemy){
   const b=engine.state.battle;
   const colony = engine.data.enemies[enemy.id]?.ecology ? {
+    heavySkill:heavyKnightSkill(enemy),
     colonyMate:b.enemies.some(u=>u!==enemy && battleAlive(engine.state,u) && engine.data.enemies[u.id].ecology===engine.data.enemies[enemy.id].ecology),
     hasBarb:!enemy.barbSpent,
     hurtAlly:b.enemies.some(u=>battleAlive(engine.state,u) && u.hp*2<=u.stats.hp),
@@ -906,13 +936,15 @@ function chooseEnemyRule(engine,enemy,rules){
     if (torchPool) { performSkill(engine,enemy,{skill,skillId:rule.skill,targets:torchPool}); return; }
     const targetId=rule.target==='weakest'?alive.reduce((a,c)=>s.actors[c].hp<s.actors[a].hp?c:a):alive[Math.floor(engine.random()*alive.length)];
     let targets;
-    if(supportTargets(engine,rule))targets=supportTargets(engine,rule).slice(0,1);
+    const locked=fixedKnightTarget(enemy,rule.skill);
+    if(locked)targets=[s.actors[locked]];
+    else if(supportTargets(engine,rule))targets=supportTargets(engine,rule).slice(0,1);
     else if(skill.target==='all_enemies')targets=alive.map(id=>s.actors[id]);
     else if(skill.target==='all_allies')targets=b.enemies.filter(e=>battleAlive(s,e));
     else if(rule.target==='self'||skill.target==='self')targets=[enemy];
     else if(skill.target==='ally')targets=[b.enemies.filter(e=>battleAlive(s,e)).sort((a,c)=>a.hp/a.stats.hp-c.hp/c.stats.hp)[0]];
     else targets=[s.actors[targetId]];
-    if(!skill.effects.length)b.log.push(`${enemy.name}は${skill.name}。`);
+    if(!skill.effects.length && heavyKnightSkill(enemy)!==rule.skill)b.log.push(`${enemy.name}は${skill.name}。`);
     performSkill(engine,enemy,{skill,skillId:rule.skill,targets});
 }
 // The mixed queue is a snapshot of the living units' AGI at each round start.
@@ -1057,7 +1089,8 @@ function gridEnemyChoices(engine,enemy,skillId,{anySide=false,origin=null}={}){
   }
   const targets = torchTargets(engine, enemy, skillId);
   if (targets) return targets.length ? [{ok:true, id:unitKey(targets[0]), targets, skill, skillId}] : [];
-  return targetSelections(engine,enemy,skill,skillId,{limit:skill.maxTargets??(skill.target.startsWith('all_')?8:1),anySide,origin}).filter(p=>p.ok).map(p=>({...p,skillId}));
+  const locked=fixedKnightTarget(enemy,skillId);
+  return targetSelections(engine,enemy,skill,skillId,{limit:skill.maxTargets??(skill.target.startsWith('all_')?8:1),anySide,origin}).filter(p=>p.ok && (!locked || p.targets[0]?.id===locked)).map(p=>({...p,skillId}));
 }
 function gridConfusedAction(engine,source){
   const {state:s,data:d}=engine,enemy=Boolean(source.instance),choices=[];
