@@ -12,7 +12,7 @@ export async function loadGuide(read = readContentJson) {
     Promise.all(types.map(async key => [key, await read(game.files.databases[key])])),
     read('playtests/quest-parties.json')
   ]);
-  return {...Object.fromEntries(entries), loadouts: parties.loadouts};
+  return {game, ...Object.fromEntries(entries), loadouts: parties.loadouts};
 }
 
 // The labyrinth's recommended level is its floor. Keep ranges compact, but split at every floor override.

@@ -1,9 +1,13 @@
 import {passiveText} from './application/job-passives.js';
-import {weapons} from './application/ruleset-values.js';
+import {frontlineWeaponRange} from './core/frontline-targeting.js';
+import {lessonPrice} from './core/expedition.js';
+import {rangeText, weapons} from './application/ruleset-values.js';
 import {abilityKind} from './core/ability-category.js';
 import {guideLink, tableLink} from './view/guide-links.js';
 
 const kindNames = {skill:'戦闘スキル', magic:'戦闘魔法', 'field-skill':'探索スキル', 'field-magic':'探索魔法'};
+
+const slotNames = {weapon:'武器', armor:'防具', charm:'装飾'};
 
 function node(tag, text, className) {
   const element = document.createElement(tag);
@@ -18,24 +22,93 @@ function section(title, ...children) {
   return block;
 }
 
-function skillTable(data, job) {
+function comparisonTable(id, label, columns, rows) {
   const table = node('table'), header = table.createTHead().insertRow(), body = table.createTBody();
-  for (const title of ['技能名', '習得Lv', '種別', '消費MP']) {
+  table.id = id;
+  table.setAttribute('aria-label', label);
+  for (const title of columns) {
     const cell = node('th', title);
     cell.scope = 'col';
     header.append(cell);
   }
-  for (const grant of [...job.grants].sort((a, b) => a.level - b.level)) {
-    const id = grant.skill, field = grant.api !== 'battle.skill', kind = abilityKind(id, field);
-    const spec = (field ? data.fieldAbilities : data.skills)[id];
+  for (const [link, ...values] of rows) {
     const row = body.insertRow(), name = node('th');
     name.scope = 'row';
-    name.append(tableLink(spec.name, {kind, id, source:'class', owner:job.id}));
-    row.append(name, node('td', grant.level), node('td', kindNames[kind]), node('td', spec.mp));
+    name.append(link);
+    row.append(name, ...values.map(value => node('td', value)));
   }
-  const scroll = node('div', undefined, 'scroll');
+  const scroll = node('div', undefined, 'scroll class-table');
+  scroll.tabIndex = 0;
+  scroll.setAttribute('role', 'region');
+  scroll.setAttribute('aria-label', label + 'のスクロール領域');
   scroll.append(table);
   return scroll;
+}
+
+function skillTable(data, job) {
+  const rows = [...job.grants].sort((a, b) => a.level - b.level).map(grant => {
+    const id = grant.skill, field = grant.api !== 'battle.skill', kind = abilityKind(id, field);
+    const spec = (field ? data.fieldAbilities : data.skills)[id];
+    return [tableLink(spec.name, {kind, id, source:'class', owner:job.id}), grant.level, kindNames[kind], spec.mp];
+  });
+  return comparisonTable('class-skills', 'クラススキル', ['技能名', '習得Lv', '種別', '消費MP'], rows);
+}
+
+function equipmentTable(data, job) {
+  const stats = Object.entries(data.jobProfile.statNames), rows = [];
+  for (const [slot, label] of Object.entries(slotNames)) {
+    for (const [id, item] of Object.entries(data.items)) {
+      if (item.slot !== slot || !job.equipment[slot].includes(item.equipmentType)) continue;
+      const bonuses = stats.map(([key]) => {
+        const amount = item.stats?.[key] ?? 0;
+        return amount > 0 ? '+' + amount : amount;
+      });
+      let range = '—';
+      if (slot === 'weapon') {
+        const [min, max] = frontlineWeaponRange(data, item.equipmentType);
+        range = rangeText({min, max});
+      }
+      const sale = data.shops.goods.find(good => good.item === id);
+      rows.push([tableLink(item.name, {kind:'item', id}), label, weapons[item.equipmentType],
+        ...bonuses, range, sale ? sale.price + 'G' : '店売りなし']);
+    }
+  }
+  const details = node('details');
+  details.open = true;
+  details.append(node('summary', '装備品の性能表（' + rows.length + '件）'),
+    comparisonTable('class-equipment', '装備品の性能表', ['装備名', '部位', '種類', ...stats.map(([, label]) => label),
+      '通常攻撃の射程（フロントライン）', '店頭基本価格'], rows));
+  return details;
+}
+
+function lessonRequirements(data, product) {
+  const conditions = [product.tier === 1 ? '給油設備を修理' : '中継設備を起動'];
+  if (product.unlockTier) {
+    const example = product.unlockTier === 1 ? '篝火4Fの給油設備を修理' : '篝火7Fの中継を起動';
+    conditions.push('販売段階' + product.unlockTier + '以上（例：' + example + '）');
+  }
+  if (product.requiresCamp) {
+    const camp = data.expedition.camps.find(c => c.id === product.requiresCamp);
+    conditions.push(camp.name + (product.requiresRelay ? 'の中継を起動' : 'を修理'));
+  }
+  return conditions.join('／');
+}
+
+function lessonTable(data, job) {
+  const rows = [];
+  for (const [id, product] of Object.entries(data.expedition.products)) {
+    if (!product.jobs.includes(job.id)) continue;
+    const field = !Object.hasOwn(data.skills, id), kind = abilityKind(id, field);
+    const spec = (field ? data.fieldAbilities : data.skills)[id];
+    const costs = [1, 2, 3].map(level =>
+      level === 1 || spec.levels?.[level] ? lessonPrice(product, level) + '個' : '—');
+    rows.push([tableLink(spec.name, {kind, id, source:'training', owner:job.id}), kindNames[kind],
+      spec.weaponTypes.map(type => weapons[type]).join('・'), spec.mp, ...costs,
+      spec.description.replace(/^MP\d+。/, ''), lessonRequirements(data, product)]);
+  }
+  if (!rows.length) return node('p', 'このクラス向けの教習はありません。');
+  return comparisonTable('class-lessons', '技能店で習得できるスキル', ['技能名', '種別', '必要武器', '消費MP（Lv1）',
+    'Lv1の技能宝石', 'Lv2の技能宝石', 'Lv3の技能宝石', '効果（Lv1）', '販売の解放条件'], rows);
 }
 
 function classSheet(data, job) {
@@ -49,30 +122,13 @@ function classSheet(data, job) {
     pair.append(node('dt', label), node('dd', '+' + job.growth[key]));
     growth.append(pair);
   }
-  const equip = Object.entries({weapon:'武器', armor:'防具', charm:'装飾'}).map(([slot, label]) =>
+  const equip = Object.entries(slotNames).map(([slot, label]) =>
     node('p', label + '　' + (job.equipment[slot].map(type => weapons[type]).join('・') || 'なし')));
-  const gear = node('details'), gearList = node('ul');
-  for (const [id, item] of Object.entries(data.items)) {
-    if (!job.equipment[item.slot]?.includes(item.equipmentType)) continue;
-    const row = node('li');
-    row.append(tableLink(item.name, {kind:'item', id}));
-    gearList.append(row);
-  }
-  gear.append(node('summary', '装備品の性能表（' + gearList.childElementCount + '件）'), gearList);
   const all = tableLink(job.name + 'のスキル性能表', {kind:'abilities', source:'class', owner:job.id});
   card.append(head, section('在職中の特性', node('p', passiveText(job.passives).join(' ／ ') || 'なし')),
     section('人物Lvが1上がるごとの成長', growth, node('small', '小数は累積し、合計の整数部分が能力に加算されます。')),
-    section('装備できる種類', ...equip, gear), section('クラススキル', all, skillTable(data, job)));
-  const lessons = node('ul');
-  for (const [id, product] of Object.entries(data.expedition.products)) {
-    if (!product.jobs.includes(job.id)) continue;
-    const field = !Object.hasOwn(data.skills, id), spec = (field ? data.fieldAbilities : data.skills)[id];
-    const item = node('li');
-    item.append(tableLink(spec.name, {kind:abilityKind(id, field), id, source:'training', owner:job.id}),
-      '（初回 宝石' + product.price + '個）');
-    lessons.append(item);
-  }
-  if (lessons.childElementCount) card.append(section('技能店で習得', lessons));
+    section('装備できる種類', ...equip, equipmentTable(data, job)), section('クラススキル', all, skillTable(data, job)));
+  card.append(section('技能店で習得', lessonTable(data, job)));
   const actors = node('div', undefined, 'guide-links');
   for (const [id, actor] of Object.entries(data.actors)) {
     if (actor.initialJob === job.id) actors.append(guideLink(actor.name, 'allies', id));

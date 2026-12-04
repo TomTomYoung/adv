@@ -124,6 +124,17 @@ try{
   }
   await guideNav.getByRole('link',{name:'クラス図鑑'}).click();
   await guide.locator('#class-grid').getByRole('link',{name:'盗賊',exact:true}).click();
+  const gearTable=guide.getByRole('table',{name:'装備品の性能表'});
+  const sword=gearTable.getByRole('row',{name:/鉄の剣/});
+  assert.equal(await sword.getByRole('rowheader').innerText(),'鉄の剣');
+  const gearColumns=await gearTable.getByRole('columnheader').allTextContents();
+  assert.equal(await sword.locator('td').nth(gearColumns.indexOf('力')-1).innerText(),'+5');
+  const lessons=guide.getByRole('table',{name:'技能店で習得できるスキル'});
+  const lessonLink=lessons.getByRole('rowheader').first().getByRole('link');
+  assert.match(await lessonLink.getAttribute('href'),/source=training&owner=rogue/);
+  await lessonLink.click();
+  await guide.locator('#results summary strong').waitFor();
+  await guide.locator('#owner-guide a').click();
   await guide.locator('#class-sheet').getByRole('link',{name:'毒の刃',exact:true}).click();
   await guide.locator('#results summary strong').waitFor();
   assert.equal(await guide.locator('#results summary strong').textContent(),'毒の刃');
