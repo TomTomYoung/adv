@@ -6,6 +6,7 @@ import {battleModes} from '../src/core/battle-modes.js';
 import {battleSkillPlan,battleItemPlan} from '../src/core/battle.js';
 import {battleRuleEntries} from '../src/application/battle-rulesets.js';
 import {matrixKind,matrixSections,performanceMatrix} from '../src/application/battle-ruleset-matrix.js';
+import {skillEntry} from '../src/application/ruleset-skills.js';
 import {createTesterEngine,testerPreset} from '../src/application/battle-tester-model.js';
 
 test('the adventure uses the saved player choice even for a scripted encounter with a different mode',()=>{
@@ -129,4 +130,24 @@ test('mode matrices align entities by performance, preserve repeated values and 
  assert.deepEqual(performanceMatrix([withNotes],matrixKind(withNotes),'classic',notes.title).rows[0].values.get('固有の処理'),notes.rows.map(r=>r.classic));
  assert.ok(entries.find(entry=>entry.id==='move').frontlineOnly);
  assert.ok(entries.some(entry=>entry.category==='encounter'&&entry.frontlineOnly));
+});
+
+test('status chances appear beside skill names in both mode overviews and in the comparison summary',()=>{
+ const venom=data.skills.venom;
+ const entries=[
+  skillEntry(data,'venom',venom),
+  skillEntry(data,'soot_combustion',data.skills.soot_combustion),
+  skillEntry(data,'venom',{...venom,maxSkillLevel:2,levels:{2:{effects:[{type:'status',status:'poison',chance:0}]}}})
+ ];
+ assert.match(entries[0].detail,/命中した対象に80%の確率で毒を付与/);
+ for(const mode of ['classic','frontline']){
+  const table=performanceMatrix(entries,'skill',mode);
+  assert.equal(table.columns[0],'状態付与率');
+  assert.deepEqual(table.rows[0].values.get('状態付与率'),['命中した対象に80%の確率で毒を付与']);
+  assert.deepEqual(table.rows[1].values.get('状態付与率'),[
+   '命中した対象に100%の確率で毒を付与','命中した対象に100%の確率でくらやみを付与','使用者自身に100%の確率で煙幕を付与'
+  ]);
+  const level2=performanceMatrix([entries[2]],'skill',mode,'技能Lv2　対象・射程');
+  assert.deepEqual(level2.rows[0].values.get('状態付与率'),['命中した対象に0%の確率で毒を付与']);
+ }
 });
