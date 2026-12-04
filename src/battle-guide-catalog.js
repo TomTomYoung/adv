@@ -1,4 +1,5 @@
 const directory=new URL('../doc/battle/catalog/',import.meta.url);
+export const abilityKinds=['skill','magic','field-skill','field-magic'];
 
 export function unpackCategory({rows,entries}){
   const values=rows.map(([label,classic,frontline=classic])=>({label,classic,frontline}));
@@ -22,13 +23,13 @@ export function battleGuideCatalog(mode){
   return async (edition,kind,id)=>{
     const index=await cached('index.json',()=>read('index.json'));
     const routes=index.editions[edition];
-    let file=routes[kind==='equipment'?'item':kind];
+    let files=kind==='abilities'?abilityKinds.map(key=>routes[key]):[routes[kind==='equipment'?'item':kind]];
     if(id){
       for(const url of Object.values(routes)){
-        if(index.ids[url.split('?')[0]].includes(id)){file=url;break;}
+        if(index.ids[url.split('?')[0]].includes(id)){files=[url];break;}
       }
     }
-    return cached(file,async()=>{
+    const categories=files.map(file=>cached(file,async()=>{
       const entries=unpackCategory(await read(file));
       for(const entry of entries){
         const fields=[entry.name,entry.detail,entry.id];
@@ -39,6 +40,7 @@ export function battleGuideCatalog(mode){
         entry.search=fields.join(' ').toLowerCase();
       }
       return entries;
-    });
+    }));
+    return categories.length===1?categories[0]:(await Promise.all(categories)).flat();
   };
 }

@@ -37,3 +37,26 @@ test('a skill deep link only fetches the index and skills, retries a failed fetc
   assert.equal(await category('e2','skill'),skills);
   assert.deepEqual(paths,['index.json','skill.json','skill.json']);
 });
+
+test('all abilities exposes overlapping character and class grants and keeps purchase and equipment requirements distinct',async t=>{
+  const files=[];
+  t.mock.method(globalThis,'fetch',async url=>{
+    files.push(url.pathname.split('/').at(-1));
+    return Response.json(await read(url));
+  });
+  const category=battleGuideCatalog('frontline'),all=await category('e2','abilities');
+  const skill=id=>all.find(entry=>entry.id===id);
+  assert.ok(skill('trip').skillSources.personal.nio);
+  assert.ok(Object.keys(skill('trip').skillSources.class).length);
+  assert.ok(skill('ambush').skillSources.personal.nio);
+  assert.equal(skill('ambush').category,'field-skill');
+  assert.ok(skill('venom').skillSources.class.rogue);
+  assert.equal(skill('venom').skillSources.personal,undefined);
+  assert.ok(skill('water_edge').skillSources.personal.ada);
+  assert.ok(skill('guard').skillSources.common);
+  assert.ok(all.some(entry=>entry.skillSources?.weapon?.medicine_kit));
+  assert.ok(all.some(entry=>entry.skillSources?.training&&!entry.skillSources.class));
+  const subset=await category('e2','skill');
+  assert.equal(subset.find(entry=>entry.id==='trip'),skill('trip'));
+  assert.deepEqual(files.sort(),['field-magic.json','field-skill.json','index.json','magic.json','skill.json']);
+});
