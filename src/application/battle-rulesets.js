@@ -1,3 +1,4 @@
+import {frontlineWeaponRange,rangeDamageFactor} from '../core/frontline-targeting.js';
 import {abilityCategory} from '../core/ability-category.js';
 import {enemyFormation} from '../core/battle-frontline.js';
 import {encounterPortraits} from './encounter-portraits.js';
@@ -19,7 +20,11 @@ function itemEntry(data,id,item){
   }else if(item.slot){
     info.add('装備箇所',({weapon:'武器',armor:'防具',charm:'護符'})[item.slot]);info.add('装備種別',weapons[item.equipmentType]);
     for(const [k,n] of Object.entries(item.stats??{}))info.add('装備で変わる'+statLabels[k],(n>0?'＋':'')+n);
-    if(item.slot==='weapon'){const [low,high]=data.game.battle.frontlineWeaponRanges[item.equipmentType]??[1,1];info.add('通常攻撃の対象','敵1体');info.add('通常攻撃の射程','距離制限なし',low+'〜'+high);}
+    if(item.slot==='weapon'){
+      const [low,high]=frontlineWeaponRange(data,item.equipmentType);
+      info.add('通常攻撃の対象','敵1体');info.add('通常攻撃の射程','距離制限なし',low+'〜'+high);
+      if(low<=2&&high>=2)info.add('距離2の通常攻撃ダメージ','100%',percent(rangeDamageFactor(item.equipmentType,2)));
+    }
     detail=weapons[item.equipmentType]+'として装備します。';
   }else detail=item.description?.split('。')[0]+'。';
   if(item.description&&item.description!==detail)info.add('道具の用途',item.description);

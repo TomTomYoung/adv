@@ -23,7 +23,7 @@ export function beatDrum(engine, drummer, allies) {
 }
 
 const techniques = {
-  shield:'forge_crush', tool:'forge_crush', staff:'forge_crush',
+  shield:'forge_crush', hammer:'forge_crush', tool:'forge_crush', staff:'forge_crush',
   bow:'forge_volley', thrown:'forge_volley', fan:'forge_volley',
   spear:'forge_pierce', dagger:'forge_pierce'
 };

@@ -9,7 +9,7 @@ export const percent=n=>Number((n*100).toFixed(4))+'%';
 export const times=n=>n+'倍';
 export const yesNo=b=>b?'あり':'なし';
 export const rangeText=({min,max})=>min===max?String(min):min+'〜'+max;
-export const weapons={sword:'剣',axe:'斧',spear:'槍',dagger:'短剣',fist:'拳',bow:'弓',staff:'杖',tool:'道具',instrument:'楽器',heavy:'重装',light:'軽装',robe:'ローブ',charm:'護符'};
+export const weapons={sword:'剣',axe:'斧',spear:'槍',dagger:'短剣',hammer:'ハンマー',fist:'拳',bow:'弓',staff:'杖',tool:'道具',instrument:'楽器',heavy:'重装',light:'軽装',robe:'ローブ',charm:'護符'};
 export const targets={self:'自分',ally:'味方1人',all_allies:'味方全体',enemy:'敵1体',all_enemies:'敵全体',location:'現在地'};
 export const ranks=['前衛','中衛','後衛'];
 export const amountList=(defs,items)=>Object.entries(items??{}).map(([k,n])=>defs[k].name+' × '+n+'個').join('、')||'なし';

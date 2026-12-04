@@ -92,7 +92,7 @@ export function renderParty(view,parent,m){
     if(!actors.some(a=>a.id===view.partySelection[group])){view.partySelection[group]=actors[0]?.id??null;view.partyPages[group]='overview';}
     const selected=actors.find(a=>a.id===view.partySelection[group]),choices=make('section',`party-picker ${group}-picker`);choices.setAttribute('aria-label',`${title}キャラクター選択`);
     choices.append(make('h3','',`${title}　${actors.length}${group==='party'?` / ${m.tavern?.maxParty??5}`:''}人`));
-    if(group==='party'&&m.frontlineFormation)choices.append(button('前中後衛の陣形','front-formation:open',()=>{view.frontlineFormationOpen=true;view.render(m);}));
+    if(group==='party'&&m.frontlineFormation)choices.append(button('隊列変更','front-formation:open',()=>{view.frontlineFormationActor=selected?.id;view.frontlineFormationOpen=true;view.render(m);}));
     if(group==='party'&&m.formation)choices.append(button('戦闘陣形','formation:open',()=>{view.formationOpen=true;view.formationActor=null;view.render(m);}));
     const cards=make('div','party-card-list');cards.dataset.scroll=`roster:${group}`;
     for(const actor of actors){const key=`roster:${group}:${actor.id}`;cards.append(characterCard(view,actor,key,actor===selected,()=>{view.partySelection[group]=actor.id;view.partyPages[group]='overview';view.render(view.model);refocus(view,key);}));}choices.append(cards);

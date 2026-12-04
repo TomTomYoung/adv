@@ -6,7 +6,7 @@ import {frontlineProfile,orderFrontlineTargets,seriesFactor} from './frontline-t
 // A committed attack is atomic. Diagnostic events expose every hit and reaction;
 // presentation replay never advances the engine or spends its cost again.
 export function resolveFrontlineAttack(engine,source,targets,skill,id,{snapshot,hit,react,selectTarget=target=>target}){
- const b=engine.state.battle,s=engine.state,profile=frontlineProfile(engine.data,source,skill,id),ordered=orderFrontlineTargets(s,targets,profile.order),initial=new Map(ordered.map(u=>[unitKey(u),{...frontPosition(s,u)}])),finalBase={},results=[];
+ const b=engine.state.battle,s=engine.state,profile=frontlineProfile(engine.data,source,skill,id,b),ordered=orderFrontlineTargets(s,targets,profile.order),initial=new Map(ordered.map(u=>[unitKey(u),{...frontPosition(s,u)}])),finalBase={},results=[];
  const snapshots=new Map(ordered.map(u=>[unitKey(u),snapshot(u)]));
  traceFrontline(engine,'attack_start',{source:unitKey(source),skill:id,resolution:profile.resolution,targets:ordered.map(unitKey),order:profile.order});
  let stopped=false,hitIndex=0;

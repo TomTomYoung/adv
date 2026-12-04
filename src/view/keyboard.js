@@ -42,7 +42,7 @@ export function handleGameKey(event,{view,model,dispatch,bindings=DEFAULT_BINDIN
   // Unassigned Enter/Space must not activate a focused native button anyway.
   if(['Enter','Space'].includes(eventCode(event)))event.preventDefault();
   if(view.handleKey?.(event)||view.blocksGameInput())return;
-  if(!action&&!event.shiftKey&&model.dialog?.type==='choice'&&/^[1-9]$/.test(event.key)){
+  if(!action&&!event.shiftKey&&view.tab!=='party'&&model.dialog?.type==='choice'&&/^[1-9]$/.test(event.key)){
     event.preventDefault();if(view.canChoose?.()===false)return;
     const option=model.dialog.options[Number(event.key)-1];if(option?.enabled)dispatch({type:'choose',id:option.id});return;
   }

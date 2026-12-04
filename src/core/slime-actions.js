@@ -261,7 +261,7 @@ export function slimeHitType(data,source,skill,id,physical,projectile,weapon=dat
     !['lob','indirect'].includes(skill.targeting?.trajectory);
   const thrust=physical&&(['pierce','exp_line_thrust','needle_lunge','meteor'].includes(id)||(id==='attack'&&['spear','dagger','bow'].includes(weapon)));
   const heavy=contact&&(id==='power'||id==='stun_break'||skill.effects.some(e=>e.formula==='heavy'));
-  const blunt=contact&&(heavy||['fist','staff','tool'].includes(weapon)||(!weapon&&id==='attack'));
+  const blunt=contact&&(heavy||['fist','staff','tool','hammer'].includes(weapon)||(!weapon&&id==='attack'));
   return {contact,thrust,heavy,blunt};
 }
 export function slimePower(data,u,hit){
