@@ -33,6 +33,7 @@ export function battleGuideCatalog(mode){
       const entries=unpackCategory(await read(file));
       for(const entry of entries){
         const fields=[entry.name,entry.detail,entry.id];
+        for(const source of entry.skillRefs??[])fields.push(source.name,source.note??'');
         for(const group of entry.groups)for(const row of group.rows){
           fields.push(row.label,mode==='compare'?row.classic:row[mode]);
           if(mode==='compare')fields.push(row.frontline);

@@ -1,3 +1,4 @@
+import {mechanicEntries} from './mechanic-tables.js';
 import {frontlineWeaponRange,rangeDamageFactor} from '../core/frontline-targeting.js';
 import {abilityKind} from '../core/ability-category.js';
 import {enemyFormation} from '../core/battle-frontline.js';
@@ -93,5 +94,5 @@ export function battleRuleEntries(data){
     const name=group.name?group.name+'（フロントライン専用）':data.enemies[ids[0]].name+'の編成';
     add('encounter',encounterEntry(data,'band'+band.minLevel+'/'+id,'Lv'+minLevel+'　'+name,enc,positions,{...band,minLevel},Boolean(from)));
   }
-  return entries;
+  return entries.concat(mechanicEntries(data));
 }
