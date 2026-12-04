@@ -2,6 +2,8 @@ import {portraitList, portraitRanks} from './view/encounter-portraits.js';
 import {damageExampleNote, monsterActionEffects} from './application/skill-effects.js';
 import {gearStages, guideActor, guideBands, loadGuide, monsterFloorText, monsterLevelRows} from './application/labyrinth-guide.js';
 import {conditionText, monsterGroups, monsterInCategory, targetText} from './application/monster-catalog.js';
+import {showClassGuide} from './view/class-guide.js';
+import {abilityKind, guideLink, tableLink} from './view/guide-links.js';
 import {STAT_KEYS} from './core/jobs.js';
 
 import {medicineChoices} from './core/medicines.js';
@@ -66,16 +68,20 @@ function drawGroups() {
       const share = common ? '' : percent.format(group.weight / total);
       const rate = el('span', share, 'chance');
       rate.setAttribute('aria-label', '出現率 ' + share);
-      row.append(roster, el('span', group.count + '匹', 'number'), rate);
+      const count = el('span', undefined, 'number');
+      const performance = tableLink('性能表', {kind:'encounter', mode:$('group-mode').value, id:'band' + section.band.minLevel + '/' + group.id});
+      performance.setAttribute('aria-label', group.members.map(m => m.name).join('・') + 'の編成性能表');
+      count.append(group.count + '匹', el('br'), performance);
+      row.append(roster, count, rate);
       panel.append(row);
     }
     groups.append(panel);
   }
 }
 
-function skillName(grant) {
-  const spec = grant.api === 'battle.skill' ? data.skills[grant.skill] : data.fieldAbilities[grant.skill];
-  return spec.name;
+function skillLink(id, field = false, filters = {}) {
+  const spec = (field ? data.fieldAbilities : data.skills)[id];
+  return tableLink(spec.name, {kind:abilityKind(id, field), id, ...filters});
 }
 function block(title) {
   const div = el('div', undefined, 'block');
@@ -230,7 +236,7 @@ function drawMonster(id) {
   const enemy = data.enemies[id];
   const card = el('article', undefined, 'card');
   const header = el('div', undefined, 'card-head'), heading = el('div');
-  heading.append(el('h3', enemy.name));
+  heading.append(el('h3', enemy.name), tableLink(enemy.name + 'の性能表', {kind:'enemy', id:enemy.species ?? id}));
   if (enemy.family) heading.append(el('small', 'Lv' + enemy.levelBand + '帯　' + enemy.breed));
   if (enemy.description) heading.append(el('p', enemy.description));
   if (enemy.role) heading.append(el('p', enemy.role));
@@ -245,8 +251,10 @@ function drawMonster(id) {
   }
   parameters.append(stats);
   const rewards = block('報酬・宝箱');
-  const loot = enemy.drop?.chance ? data.items[enemy.drop.item].name + '（' + percent.format(enemy.drop.chance) + '）' : 'なし';
-  rewards.append(el('p', enemy.rewards.gold + 'G ／ ' + enemy.rewards.xp + 'EXP　宝箱　' + loot));
+  const loot = el('p', enemy.rewards.gold + 'G ／ ' + enemy.rewards.xp + 'EXP　宝箱　');
+  if (enemy.drop?.chance) loot.append(tableLink(data.items[enemy.drop.item].name, {kind:'item', id:enemy.drop.item}), '（' + percent.format(enemy.drop.chance) + '）');
+  else loot.append('なし');
+  rewards.append(loot);
   const affinity = block('属性倍率');
   const elements = {physical:'物理', fire:'炎', ice:'氷', lightning:'雷', water:'水', light:'光', earth:'地',wind:'風', dark:'闇'};
   const modified = Object.entries(enemy.resist ?? {}).filter(([,rate]) => rate !== 1);
@@ -266,7 +274,9 @@ function drawMonster(id) {
   for (const rule of [...enemy.ai].sort((a, b) => b.priority - a.priority)) {
     const skill = data.skills[rule.skill];
     const item = el('li');
-    item.append(el('strong', skill.name), el('small', 'MP' + skill.mp, 'tag'));
+    const name = el('strong');
+    name.append(skillLink(rule.skill));
+    item.append(name, el('small', 'MP' + skill.mp, 'tag'));
     if (enemy.classSkill !== rule.skill || enemy.actionMode === 'rules')
       item.append(el('p', conditionText(rule.condition, data) + ' ／ 対象　' + targetText(rule, skill)));
     for (const line of monsterActionEffects(data, enemy, rule.skill)) item.append(el('p', line));
@@ -290,7 +300,11 @@ function drawMonster(id) {
 function drawActor(id, job, level, mode) {
   const def = data.actors[id], row = guideActor(data, id, job, level, mode);
   const card = el('article', undefined, 'card'), header = el('div', undefined, 'card-head'), heading = el('div');
-  heading.append(el('h3', def.name + '　Lv' + level), el('p', '育成職　' + data.jobs[job].name + '（Lv1から継続）'));
+  const profession = el('p', '育成職　');
+  profession.append(guideLink(data.jobs[job].name, 'classes', job), '（Lv1から継続）');
+  heading.append(el('h3', def.name + '　Lv' + level), profession);
+  if (Object.keys(data.jobProfile.personalSkills[id] ?? {}).length)
+    heading.append(tableLink(def.name + 'のキャラスキル表', {kind:'abilities', source:'personal', owner:id}));
   header.append(image(data.assets.images[def.portrait]), heading);
   const params = block(), stats = el('dl', undefined, 'stats');
   for (const key of STAT_KEYS) {
@@ -303,7 +317,7 @@ function drawActor(id, job, level, mode) {
   const gear = block('想定装備'), kit = el('div', undefined, 'kit');
   for (const [slot, label] of Object.entries(slotNames)) {
     const item = data.items[row.gear.equipment[slot]], part = el('span');
-    part.append(el('small', label, 'tag'), document.createTextNode(item?.name ?? 'なし')); kit.append(part);
+    part.append(el('small', label, 'tag'), item ? tableLink(item.name, {kind:'item', id:row.gear.equipment[slot]}) : 'なし'); kit.append(part);
   }
   gear.append(kit);
   if (mode === 'auto') gear.append(el('p', '攻略想定はLv1〜2が装備なし、Lv3〜5が町の店売り、Lv6〜10が第1段階、Lv11以降が第2段階です。'));
@@ -316,7 +330,10 @@ function drawActor(id, job, level, mode) {
     group.append(el('strong', label, 'tag'));
     for (const g of grants.slice().sort((a,b) => a.level - b.level)) {
       const item = el('span');
-      item.append(el('small', 'Lv' + g.level, 'tag'), document.createTextNode(skillName(g)));
+      let filters = {};
+      if (Object.hasOwn(data.jobProfile.personalSkills[id] ?? {}, g.skill)) filters = {source:'personal', owner:id};
+      else if (data.jobs[job].grants.some(grant => grant.skill === g.skill)) filters = {source:'class', owner:job};
+      item.append(el('small', 'Lv' + g.level, 'tag'), skillLink(g.skill, g.api !== 'battle.skill', filters));
       list.append(item);
     }
     if (!grants.length) list.append(el('span', 'なし'));
@@ -324,7 +341,11 @@ function drawActor(id, job, level, mode) {
   }
   const purchases = Object.entries(data.expedition.products).filter(([,p]) => p.jobs.includes(job));
   if (purchases.length) {
-    const purchase = el('p', '技能店で別途習得　' + purchases.map(([key]) => (data.skills[key] ?? data.fieldAbilities[key]).name).join('、'));
+    const purchase = el('p', '技能店で別途習得　');
+    purchases.forEach(([key], index) => {
+      if (index) purchase.append('、');
+      purchase.append(skillLink(key, !Object.hasOwn(data.skills, key), {source:'training', owner:job}));
+    });
     skills.append(purchase);
   }
   card.append(header, params, gear, skills);
@@ -381,7 +402,7 @@ function referenceTable(container, headings, rows) {
   for(const title of headings){const cell=el('th',title);cell.scope='col';header.append(cell);}
   for(const values of rows){
     const row=body.insertRow();
-    for(const value of values)row.insertCell().textContent=value;
+    for(const value of values)row.insertCell().append(value);
   }
   $(container).replaceChildren(table);
 }
@@ -391,23 +412,27 @@ function drawBattleReferences(){
   referenceTable('trap-table',['習得Lv','罠','発動条件','発動時の効果'],traps.map(id=>{
     const skill=data.skills[id];
     const [condition,reward]=skill.description.replace(/^1手で設置。| 設置者につき1基、1回発動。$/g,'').split(' → ');
-    return [levels.nio[id],skill.name,condition,reward??''];
+    return [levels.nio[id],skillLink(id),condition,reward??''];
   }));
   referenceTable('medicine-table',['習得Lv','薬','主効果','副作用・発動条件'],medicineChoices(data,data.system.maxLevel).map(id=>{
     const skill=data.skills[id];
     const [main,side]=skill.description.split(' 副作用：');
-    return [levels.toma[id],skill.name,main,side??''];
+    return [levels.toma[id],skillLink(id),main,side??''];
   }));
 }
 function switchPage(event) {
   const [section, key, child] = location.hash.slice(1).split('/');
   const family = section === 'monsters' && Object.hasOwn(familyLabels, key ?? '') ? key : '';
   const entryId = family ? child : key;
-  const active = ['monsters', 'enemies', 'traps', 'medicines'].includes(section) ? section : 'allies';
-  for (const id of ['allies', 'monsters', 'enemies', 'traps', 'medicines']) {
+  const pages = ['allies', 'monsters', 'enemies', 'classes', 'traps', 'medicines'];
+  const active = pages.includes(section) ? section : 'allies';
+  for (const id of pages) {
     $(id).hidden = id !== active;
     $('nav-' + id).setAttribute('aria-current', id === active ? 'page' : 'false');
   }
+  if (active === 'classes') showClassGuide(data, key, child, event);
+  if (active === 'enemies' && !$('groups').childElementCount) { fillBandOptions(); drawGroups(); }
+  if (['traps', 'medicines'].includes(active) && !$('trap-table').childElementCount) drawBattleReferences();
   if (!['allies','monsters'].includes(active)) return;
   const allies = active === 'allies';
   if (!allies) {
@@ -453,7 +478,6 @@ function switchPage(event) {
 }
 async function init() {
   data = await loadGuide();
-  fillBandOptions();
   for (const [key, def] of Object.entries(data.actors)) option($('actor'), key, def.name);
   for (const [key, label] of Object.entries(gearStages)) option($('gear'), key, label);
   $('monster-search').addEventListener('input', filterMonsters);
@@ -475,6 +499,6 @@ async function init() {
   });
   $('levels').addEventListener('toggle', refreshAlly);
   window.addEventListener('hashchange', switchPage);
-  drawBattleReferences(); drawGroups(); switchPage(); $('status').hidden = true;
+  switchPage(); $('status').hidden = true;
 }
 init().catch(error => { $('status').textContent = '図鑑を読み込めませんでした。' + error.message; });

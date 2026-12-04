@@ -25,7 +25,7 @@ export function battleGuideCatalog(mode){
     const routes=index.editions[edition];
     let files=kind==='abilities'?abilityKinds.map(key=>routes[key]):[routes[kind==='equipment'?'item':kind]];
     if(id){
-      for(const url of Object.values(routes)){
+      for(const url of new Set([...files,...Object.values(routes)])){
         if(index.ids[url.split('?')[0]].includes(id)){files=[url];break;}
       }
     }
