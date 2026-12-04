@@ -10,7 +10,7 @@
 
 分類：身体・環境状態。
 持続：解除まで。
-付与元：毒の刃 (venom) / 毒牙 (poison_bite) / 毒針の急所 (toxin) / 不完全燃焼 (soot_combustion) / 螺旋刺し (armed_spiral_bee_special) / 置き針 (colony_barb)。
+付与元：毒の刃 (venom) / 毒牙 (poison_bite) / 毒針の急所 (toxin) / 不完全燃焼 (soot_combustion) / 螺旋刺し (armed_spiral_bee_special) / 置き針 (colony_barb) / 蛇牙返し (class_skill_rogue_sting) / 二蛇の咬み (class_skill_assassin_twin)。
 
 #### Lv1
 
@@ -46,7 +46,7 @@
 
 分類：身体・環境状態。
 持続：解除まで。
-付与元：雨呼び矢 (ant_rain_arrow)。
+付与元：雨呼び矢 (ant_rain_arrow) / 水煙の輪 (class_magic_mage_mist) / みぞれ打ち (class_magic_cryomancer_sleet) / 急冷の雨 (class_skill_alchemist_quench)。
 
 #### Lv1
 
@@ -154,7 +154,7 @@
 
 分類：身体異常。
 持続：解除まで。
-付与元：環境・スクリプト。
+付与元：九天の雷網 (class_magic_stormcaller_tempest) / 痺れ粉筒 (class_skill_apothecary_powder) / 稲妻の鋲 (class_magic_runesmith_spark)。
 
 #### Lv1
 
@@ -172,7 +172,7 @@
 
 分類：身体異常。
 持続：解除まで。
-付与元：灰かぶせ (family_ogre_20_quarrel) / 煤の自爆突撃 (soot_beetle_dust) / 地層崩し (family_slime_25_strata) / 不完全燃焼 (soot_combustion) / 宵闇の流星 (armament_despair_star_special) / 正面照射 (ant_lamp_glare) / 魔物の習性「煤煙」（Lv5以上）。
+付与元：灰かぶせ (family_ogre_20_quarrel) / 煤の自爆突撃 (soot_beetle_dust) / 地層崩し (family_slime_25_strata) / 不完全燃焼 (soot_combustion) / 宵闇の流星 (armament_despair_star_special) / 正面照射 (ant_lamp_glare) / 扇矢 (class_skill_ranger_scatter) / 砂払い (class_skill_rogue_sand) / 宵闇の投刃 (class_skill_assassin_dusk) / 墨玉散らし (class_skill_scout_ink) / 夜光信号弾 (class_skill_scout_flare) / 閃光芯 (class_magic_pyromancer_flash) / 灰吹雪 (class_magic_pyromancer_ash) / 断罪の眩光 (class_magic_paladin_wrath) / 灯皿の反射 (class_skill_lantern_keeper_lantern) / 釣銭弾き (class_skill_merchant_change) / 胞子の靄 (class_magic_druid_spore) / 魔物の習性「煤煙」（Lv5以上）。
 
 再付与が成功すると1段階上昇し、最大Lv3。解除後は初回の付与Lvから始まります。
 
@@ -192,7 +192,7 @@
 
 分類：魔術系。
 持続：解除まで。
-付与元：黒槍の封印 (reg_black)。
+付与元：黒槍の封印 (reg_black) / 喉元押さえ (class_skill_rogue_silence) / 封声の針 (class_skill_assassin_choke) / 魂送りの燈 (class_magic_priest_lantern) / 休符の檻 (class_skill_bard_silence) / 禁則の朱線 (class_magic_scholar_binding) / 鈴振り (class_magic_exorcist_rattle) / 祓詞の連唱 (class_magic_exorcist_litany) / 封字の槌 (class_skill_runesmith_seal)。
 
 #### Lv1
 
@@ -210,7 +210,7 @@
 
 分類：身体異常。
 持続：解除まで。
-付与元：環境・スクリプト。
+付与元：門衛の一喝 (class_skill_knight_seal) / 草陰からの一矢 (class_skill_scout_blind)。
 
 #### Lv1
 
@@ -246,7 +246,7 @@
 
 分類：身体異常。
 持続：解除まで。
-付与元：環境・スクリプト。
+付与元：指揮系統攪乱 (class_skill_tactician_jamming)。
 
 #### Lv1
 
@@ -264,7 +264,7 @@
 
 分類：身体異常。
 持続：解除まで。
-付与元：眠り花粉 (colony_sleep)。
+付与元：眠り花粉 (colony_sleep) / 眠り針 (class_skill_assassin_lull) / 麻酔の煙筒 (class_skill_apothecary_smoke) / 子守の一節 (class_skill_bard_pillow) / 眠り花の種 (class_magic_druid_seed)。
 
 #### Lv1
 
@@ -282,7 +282,7 @@
 
 分類：魔術系・有利な状態・戦闘限定。
 持続：各Lvの持続、または戦闘終了まで。
-付与元：的見の点眼液 (medicine_hawk_eye) / 目利きの一滴 (family_slime_15_codliver) / 遮光灯の合図 (ant_lamp_clear)。
+付与元：的見の点眼液 (medicine_hawk_eye) / 目利きの一滴 (family_slime_15_codliver) / 遮光灯の合図 (ant_lamp_clear) / 間合い見切り (class_skill_duelist_measure) / 満月引き (class_skill_ranger_draw) / 死角取り (class_skill_assassin_opening) / 反射鏡の合図 (class_skill_scout_glint) / 電光歩 (class_magic_stormcaller_flashstep) / 暁の研ぎ (class_magic_spellblade_light) / 決戦の軍配 (class_skill_tactician_decision) / 三角標の信号 (class_skill_surveyor_beacon) / 磨紋 (class_magic_runesmith_polish)。
 
 #### Lv1
 
@@ -300,7 +300,7 @@
 
 分類：パラメータ異常。
 持続：歩数12 または ターン3。
-付与元：飴糸引き (family_slime_15_syrup)。
+付与元：飴糸引き (family_slime_15_syrup) / 足絡め糸 (class_skill_rogue_tripwire)。
 
 #### Lv1
 
@@ -354,7 +354,7 @@
 
 分類：身体異常・有利な状態・戦闘限定。
 持続：各Lvの持続、または戦闘終了まで。
-付与元：切先の銘酒 (medicine_razor_wine)。
+付与元：切先の銘酒 (medicine_razor_wine) / 赤眼の構え (class_skill_berserker_frenzy) / 死角取り (class_skill_assassin_opening)。
 
 #### Lv1
 
@@ -444,7 +444,7 @@
 
 分類：身体異常・戦闘限定。
 持続：各Lvの持続、または戦闘終了まで。
-付与元：油吹き (oil_spray) / 油まみれ体当たり (family_slime_5_oil) / 油自爆 (oil_blast) / 脂はね (family_slime_10_lard) / 原油噴き (family_slime_25_oilking)。
+付与元：油吹き (oil_spray) / 油まみれ体当たり (family_slime_5_oil) / 油自爆 (oil_blast) / 脂はね (family_slime_10_lard) / 原油噴き (family_slime_25_oilking) / 油引き刷毛 (class_skill_alchemist_wick) / 油壺返し (class_skill_lantern_keeper_oil)。
 
 #### Lv1
 
@@ -662,7 +662,7 @@
 
 分類：魔術系・有利な状態・戦闘限定。
 持続：各Lvの持続、または戦闘終了まで。
-付与元：煙幕 (throw_smoke) / 不完全燃焼 (soot_combustion)。
+付与元：煙幕 (throw_smoke) / 不完全燃焼 (soot_combustion) / 茂みの誘導 (class_skill_ranger_screen) / 袖の仕込み (class_skill_rogue_pocket) / 路地裏の身代わり (class_skill_rogue_sidestep) / 袖煙 (class_skill_assassin_shroud) / 撤収路確保 (class_skill_scout_line) / 陽動の旗 (class_skill_tactician_feint) / 紅衣の幕 (class_magic_bloodmage_veil)。
 
 #### Lv1
 
@@ -680,7 +680,7 @@
 
 分類：身体異常・戦闘限定。
 持続：各Lvの持続、または戦闘終了まで。
-付与元：引き鋸 (saw_cut) / 掛け刃 (saw_catch) / 血染め返し (armament_blood_bokken_special) / 地獄の裁ち落とし (armament_hell_shears_special) / 鉄扇の吹き下ろし (armed_iron_fan_bird_special) / 鮫の噛み傷 (reef_bite) / 月牙の跳ね刈り (armed_sickle_hare_special) / 鍛冶奥義・縫い通し (forge_pierce) / 置き針 (colony_barb) / 雁股矢 (reg_bodkin) / 抜き打ち (reg_iai) / 花槍の急降下 (flower_lance_dive) / 決闘の初太刀 (needle_first) / 大袖薙ぎ (ant_blade_sweep)。
+付与元：引き鋸 (saw_cut) / 掛け刃 (saw_catch) / 血染め返し (armament_blood_bokken_special) / 地獄の裁ち落とし (armament_hell_shears_special) / 鉄扇の吹き下ろし (armed_iron_fan_bird_special) / 鮫の噛み傷 (reef_bite) / 月牙の跳ね刈り (armed_sickle_hare_special) / 鍛冶奥義・縫い通し (forge_pierce) / 置き針 (colony_barb) / 雁股矢 (reg_bodkin) / 抜き打ち (reg_iai) / 花槍の急降下 (flower_lance_dive) / 決闘の初太刀 (needle_first) / 大袖薙ぎ (ant_blade_sweep) / 車輪薙ぎ (class_skill_warrior_wheel) / 傷裂き (class_skill_berserker_wound) / 袖口裂き (class_skill_duelist_nick) / 串留め (class_skill_lancer_pin) / 茨の鏃 (class_skill_ranger_briar) / 逆手鉤 (class_skill_assassin_hook) / 月蝕刺し (class_skill_assassin_finish) / 硝子撒き (class_skill_alchemist_glass) / 芯切り鎌 (class_skill_lantern_keeper_wick) / 白木の杭 (class_skill_exorcist_stake) / 棘垣の芽吹き (class_magic_druid_thorn) / 赤糸の縛り (class_magic_bloodmage_bind) / 緋潮の満ち (class_magic_bloodmage_tide)。
 
 再付与が成功すると1段階上昇し、最大Lv3。解除後は初回の付与Lvから始まります。
 
