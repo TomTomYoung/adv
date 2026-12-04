@@ -132,7 +132,9 @@ function slimeJoinCell(engine, preferred) {
 }
 
 export function callMonsterAlly(engine, caller) {
-  const b = engine.state.battle, species = engine.data.enemies[caller.id]?.allyCall;
+  const b = engine.state.battle, definition=engine.data.enemies[caller.id], species=definition?.allyCall;
+  if (definition?.allyCallWhen==='equipped_wounded_ally' &&
+      (caller.monsterKit?.piece?.at!==caller.instance || !b.enemies.some(unit=>battleAlive(engine.state,unit) && unit.hp*2<=unit.stats.hp))) return false;
   if (!species || b.reinforcements?.some(r => r.kind === 'ally_call' && r.caller === caller.instance)) return false;
   const cell = slimeJoinCell(engine);
   if (!cell) return false;

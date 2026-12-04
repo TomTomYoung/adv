@@ -16,7 +16,7 @@
 分類：デバフ。
 効果：防御×0.75。
 持続：2ターン。
-付与元：狙いの矢 (mark) / 皮のつぶて (family_slime_10_marmalade)。
+付与元：狙いの矢 (mark) / 皮のつぶて (family_slime_10_marmalade) / 赤旗の集中指示 (ant_field_signal)。
 
 ## 武器落とし (disarm)
 
@@ -30,7 +30,7 @@
 分類：デバフ。
 効果：速さ×0.65。
 持続：2ターン。
-付与元：足払い (trip) / 泥まき (family_orc_15_mud) / 鉤絡め (reg_hook)。
+付与元：足払い (trip) / 泥まき (family_orc_15_mud) / 鉤絡め (reg_hook) / 十手絡み (ant_jitte_bind)。
 
 ## 氷縛 (ice_bind)
 
@@ -100,7 +100,7 @@
 分類：デバフ。
 効果：本人の移動を封じる。隊列交代には参加 / Classic命中率−10ポイント。
 持続：1ターン。
-付与元：根留め (exp_root_bind) / 足くくり (family_goblin_5_trapper) / 影縫い (family_goblin_15_shadow)。
+付与元：根留め (exp_root_bind) / 足くくり (family_goblin_5_trapper) / 影縫い (family_goblin_15_shadow) / 早縄 (ant_rope_catch)。
 
 ## 突進後の隙 (mine_drill_exposed)
 

@@ -46,7 +46,7 @@
 
 分類：身体・環境状態。
 持続：解除まで。
-付与元：環境・スクリプト。
+付与元：雨呼び矢 (ant_rain_arrow)。
 
 #### Lv1
 
@@ -172,7 +172,7 @@
 
 分類：身体異常。
 持続：解除まで。
-付与元：灰かぶせ (family_ogre_20_quarrel) / 煤の自爆突撃 (soot_beetle_dust) / 地層崩し (family_slime_25_strata) / 不完全燃焼 (soot_combustion) / 宵闇の流星 (armament_despair_star_special) / 魔物の習性「煤煙」（Lv5以上）。
+付与元：灰かぶせ (family_ogre_20_quarrel) / 煤の自爆突撃 (soot_beetle_dust) / 地層崩し (family_slime_25_strata) / 不完全燃焼 (soot_combustion) / 宵闇の流星 (armament_despair_star_special) / 正面照射 (ant_lamp_glare) / 魔物の習性「煤煙」（Lv5以上）。
 
 再付与が成功すると1段階上昇し、最大Lv3。解除後は初回の付与Lvから始まります。
 
@@ -282,7 +282,7 @@
 
 分類：魔術系・有利な状態・戦闘限定。
 持続：各Lvの持続、または戦闘終了まで。
-付与元：的見の点眼液 (medicine_hawk_eye) / 目利きの一滴 (family_slime_15_codliver)。
+付与元：的見の点眼液 (medicine_hawk_eye) / 目利きの一滴 (family_slime_15_codliver) / 遮光灯の合図 (ant_lamp_clear)。
 
 #### Lv1
 
@@ -680,7 +680,7 @@
 
 分類：身体異常・戦闘限定。
 持続：各Lvの持続、または戦闘終了まで。
-付与元：引き鋸 (saw_cut) / 掛け刃 (saw_catch) / 血染め返し (armament_blood_bokken_special) / 地獄の裁ち落とし (armament_hell_shears_special) / 鉄扇の吹き下ろし (armed_iron_fan_bird_special) / 鮫の噛み傷 (reef_bite) / 月牙の跳ね刈り (armed_sickle_hare_special) / 鍛冶奥義・縫い通し (forge_pierce) / 置き針 (colony_barb) / 雁股矢 (reg_bodkin) / 抜き打ち (reg_iai) / 花槍の急降下 (flower_lance_dive) / 決闘の初太刀 (needle_first)。
+付与元：引き鋸 (saw_cut) / 掛け刃 (saw_catch) / 血染め返し (armament_blood_bokken_special) / 地獄の裁ち落とし (armament_hell_shears_special) / 鉄扇の吹き下ろし (armed_iron_fan_bird_special) / 鮫の噛み傷 (reef_bite) / 月牙の跳ね刈り (armed_sickle_hare_special) / 鍛冶奥義・縫い通し (forge_pierce) / 置き針 (colony_barb) / 雁股矢 (reg_bodkin) / 抜き打ち (reg_iai) / 花槍の急降下 (flower_lance_dive) / 決闘の初太刀 (needle_first) / 大袖薙ぎ (ant_blade_sweep)。
 
 再付与が成功すると1段階上昇し、最大Lv3。解除後は初回の付与Lvから始まります。
 

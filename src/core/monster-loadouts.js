@@ -1,6 +1,16 @@
 // Only species assigned one of these habits participate. A piece stays on its
 // source instance even when a different monster picks it up.
 const carriedArms = {
+  rainmantle_archer_kit: {name:'雨蓑の和弓',material:'wood',type:'bow',stat:'agi',bonus:4},
+  satchel_medic_kit: {name:'白鞄の薬箱',material:'wood',type:'tool',stat:'vit',bonus:4},
+  nagamaki_kit: {name:'赤備えの長巻',material:'iron',type:'sword',stat:'str',bonus:7},
+  jitte_officer_kit: {name:'捕方の鉄十手',material:'iron',type:'tool',stat:'agi',bonus:6},
+  bayonet_rifle_kit: {name:'灰青隊の歩兵銃',material:'iron',type:'bow',stat:'str',bonus:6},
+  wire_signaller_kit: {name:'野戦電話と巻線機',material:'iron',type:'tool',stat:'vit',bonus:7},
+  shutter_lamp_kit: {name:'真鍮の遮光灯',material:'iron',type:'tool',stat:'vit',bonus:5},
+  conch_captain_kit: {name:'白陣の法螺貝',material:'bone',type:'instrument',stat:'vit',bonus:8},
+  horo_courier_kit: {name:'黒母衣の伝令刀',material:'iron',type:'sword',stat:'agi',bonus:11},
+  trestle_pioneer_kit: {name:'渡板と木槌',material:'wood',type:'hammer',stat:'str',bonus:8},
   gate_plates: {name:'四連の城門盾',material:'iron',type:'shield',stat:'vit',bonus:12},
   siege_ram: {name:'抱え式の破城槌',material:'iron',type:'hammer',stat:'str',bonus:10},
   vesper_bracers: {name:'晩鐘の腕甲',material:'iron',type:'hammer',stat:'vit',bonus:8},

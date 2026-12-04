@@ -814,10 +814,10 @@ function supportTargets(engine,rule){
     const s=engine.state;
     return s.battle.enemies.filter(u=>battleAlive(s,u)&&u.hp*2<=u.stats.hp).sort((a,b)=>a.hp/a.stats.hp-b.hp/b.stats.hp).slice(0,1);
   }
-  if(rule.target==='guarding'||rule.target==='bleeding'){
+  if(['guarding','bleeding','wet'].includes(rule.target)){
     const s=engine.state;
     return s.members.map(id=>s.actors[id]).filter(u=>battleAlive(s,u) &&
-      (rule.target==='guarding'?guardLevel(s.battle,u)>0:hasActiveStatus(engine.data,s,u,'bleeding')));
+      (rule.target==='guarding'?guardLevel(s.battle,u)>0:hasActiveStatus(engine.data,s,u,rule.target)));
   }
   return rule.target==='afflicted'?afflictedTargets(engine,skill):rule.target==='unbuffed'?unbuffedTargets(engine,skill):null;
 }
@@ -825,6 +825,8 @@ function enemyContext(engine,enemy){
   const b=engine.state.battle;
   const colony = engine.data.enemies[enemy.id]?.ecology ? {
     heavySkill:heavyKnightSkill(enemy),
+    blindedAlly:b.enemies.some(u=>battleAlive(engine.state,u) && hasActiveStatus(engine.data,engine.state,u,'blindness')),
+    incapacitatedAlly:b.enemies.some(u=>battleAlive(engine.state,u) && (hasActiveStatus(engine.data,engine.state,u,'sleep') || hasActiveStatus(engine.data,engine.state,u,'paralysis'))),
     colonyMate:b.enemies.some(u=>u!==enemy && battleAlive(engine.state,u) && engine.data.enemies[u.id].ecology===engine.data.enemies[enemy.id].ecology),
     hasBarb:!enemy.barbSpent,
     hurtAlly:b.enemies.some(u=>battleAlive(engine.state,u) && u.hp*2<=u.stats.hp),
