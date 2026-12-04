@@ -106,9 +106,9 @@ for(const mode of ['classic','frontline']){
     assert.equal(reinforcementRoster({enemies:ids},[{kind:'ally_call',caller:'enemy_4',round:1}],1,data.enemies),null);
   });
 }
-test('蟻20種と蜂30種を収録し、螺旋蜂は蜂と武器＋生き物の両ページに載る',()=>{
+test('蟻30種と蜂30種を収録し、螺旋蜂は蜂と武器＋生き物の両ページに載る',()=>{
   const enemies=Object.values(data.enemies);
-  for(const [category,count] of [['ant',20],['bee',30]]){
+  for(const [category,count] of [['ant',30],['bee',30]]){
     const colony=enemies.filter(e=>e.ecology===category);
     assert.equal(colony.length,count);
     assert.equal(new Set(colony.map(e=>data.assets.images[e.sprite])).size,count);
@@ -314,5 +314,98 @@ for (const mode of ['classic','frontline']) {
     for(const id of g.state.members)g.state.actors[id].hp=500;
     turn(g,0);assert.equal(furnace.furnaceHeat,0);
     assert.equal(b.log.filter(l=>l.includes('の双炉拳。')).length,2);
+  });
+}
+
+const companyFloors = {
+  rainmantle_archer_ant:9,satchel_medic_ant:12,nagamaki_ant:15,jitte_officer_ant:18,
+  bayonet_rifle_ant:20,wire_signaller_ant:23,shutter_lamp_ant:26,conch_captain_ant:29,
+  horo_courier_ant:34,trestle_pioneer_ant:38
+};
+test('蟻兵十種は各出現階の両遭遇表に入り、専用画像と装備を持つ',()=>{
+  const d={...data,enemies:{...data.enemies},encounters:{...data.encounters}};
+  for(const [id,floor] of Object.entries(companyFloors)){
+    const def=d.enemies[id];
+    assert.equal(def.minEncounterLevel,floor);
+    assert.ok(monsterInCategory(def,'ant') && monsterInCategory(def,'weapon-creature'));
+    assert.ok(d.assets.images[def.sprite].endsWith('/'+id+'.webp'));
+    const pool=floorEncounterGroups(d,{id:'company_trial',dungeon:'shifting_labyrinth',floor,recommendedLevel:floor});
+    assert.ok(!pool.encounter.endsWith('_company_'+id));
+    assert.ok(pool.encounterPool.some(g=>g.weight>0 && g.encounter.endsWith('_company_'+id)));
+    const group=pool.frontlineEncounterPool.find(g=>g.weight>0 && g.encounter.endsWith('_fl_company_'+id));
+    const encounter=d.encounters[group.encounter];
+    const i=encounter.enemies.findIndex(k=>d.enemies[k].species===id);
+    assert.equal(encounter.frontlinePositions[i].depth,def.combatRow);
+    assert.ok(new Set(encounter.frontlinePositions.map(p=>p.depth)).size>1);
+  }
+});
+for(const mode of ['classic','frontline']){
+  test(mode+' 雨呼び矢の濡れを霜羽が二度狙い、和弓を失うと射てない',()=>{
+    const g=game(mode,['rainmantle_archer_ant','soldier_ant']),b=g.state.battle;
+    turn(g,0);const victim=g.state.members.map(k=>g.state.actors[k]).find(a=>a.statuses.includes('wet'));
+    assert.ok(victim);victim.hp=500;turn(g,0);
+    assert.equal(b.log.filter(l=>l.includes('霜羽の二矢。')).length,2);
+    assert.ok(victim.hp<500);
+    instinctCast(g,victim,b.enemies[0],'fire','和弓を焼く');turn(g,0);
+    assert.equal(b.log.filter(l=>l.includes('霜羽の二矢。')).length,2);
+  });
+  test(mode+' 長巻は一手構え、同じ列をまとめて出血させる',()=>{
+    const g=game(mode,['nagamaki_ant']),b=g.state.battle;
+    turn(g,0);reload(g);
+    const actors=g.state.members.map(k=>g.state.actors[k]);
+    assert.ok(actors.length>=2);
+    if(mode==='frontline')actors.forEach((a,i)=>{g.state.battle.frontline.positions[unitKey(a)]={depth:i===actors.length-1?1:0,lane:i};});
+    actors.forEach(a=>{a.hp=500;});
+    turn(g,0);const hit=actors.filter(a=>a.statuses.includes('bleeding'));
+    assert.ok(hit.length>0);
+    if(mode==='classic')assert.equal(hit.length,actors.length);
+    else{
+      const pos=g.state.battle.frontline.positions,depth=pos[unitKey(hit[0])].depth;
+      assert.deepEqual(hit,actors.filter(a=>pos[unitKey(a)].depth===depth));
+    }
+  });
+  test(mode+' 歩兵は装填後に最もHPの少ない相手を狙撃し、十手は防御中の隊員を捕らえる',()=>{
+    const g=game(mode,['bayonet_rifle_ant','jitte_officer_ant']),b=g.state.battle;
+    const team=g.state.members.map(k=>g.state.actors[k]),victim=team.at(-1);
+    team.forEach(a=>{a.hp=501;});victim.hp=450;
+    turn(g,0);assert.ok(b.buffs.some(x=>x.sourceSkill==='ant_rifle_load'));
+    turn(g,0);assert.ok(victim.hp<450);
+    applyGuard(b,victim);turn(g,1);assert.equal(b.stuns[unitKey(victim)],1);assert.ok(!b.guards.includes(victim.id));
+    assert.ok(b.buffs.some(x=>x.id==='trip'&&x.target===unitKey(victim)));
+  });
+  test(mode+' 通信工兵が負傷時だけ衛生兵を一度呼び、衛生兵の包帯は二回使える',()=>{
+    const g=game(mode,['wire_signaller_ant','bayonet_rifle_ant']),b=g.state.battle;
+    turn(g,0);assert.equal(b.enemies.length,2);
+    const patient=b.enemies[1];patient.hp=1;turn(g,0);
+    const [caller,wounded,medic]=reload(g);
+    assert.equal(medic.id,'satchel_medic_ant');
+    assert.equal(callMonsterAlly(g,caller),false);
+    wounded.statuses.push('poison','bleeding');turn(g,2);
+    assert.ok(wounded.hp>1 && !wounded.statuses.includes('bleeding') && !wounded.statuses.includes('poison'));
+    assert.equal(medic.mp,4);wounded.hp=1;turn(g,2);assert.equal(medic.mp,0);
+    wounded.hp=1;turn(g,2);assert.equal(wounded.hp,1);
+    const broken=game(mode,['wire_signaller_ant','soldier_ant']),lost=broken.state.battle.enemies[0];
+    instinctCast(broken,broken.state.actors.ada,lost,'fire','電話を落とす');lost.hp=1;turn(broken,0);
+    assert.equal(broken.state.battle.enemies.length,2);
+  });
+  test(mode+' 法螺は複数の味方を起こし、遮光灯は味方のくらやみを消して必中を付ける',()=>{
+    const g=game(mode,['conch_captain_ant','shutter_lamp_ant','ashigaru_ant']),b=g.state.battle;
+    const [captain,lamp,soldier]=b.enemies;
+    lamp.statuses.push('sleep');soldier.statuses.push('paralysis','blindness');
+    turn(g,0);assert.ok(!lamp.statuses.includes('sleep')&&!soldier.statuses.includes('paralysis'));
+    turn(g,1);assert.ok(!soldier.statuses.includes('blindness'));
+    for(const u of [captain,lamp,soldier])assert.ok(u.statuses.includes('sure_hit'));
+    b.round=3;turn(g,0);assert.equal(b.buffs.filter(x=>x.sourceSkill==='ant_conch_march').length,3);
+  });
+  test(mode+' 黒母衣は損害が出るまで遺令を温存し、架橋工兵の渡板と罠外しは状況で切り替わる',()=>{
+    const g=game(mode,['horo_courier_ant','trestle_pioneer_ant','ashigaru_ant']),b=g.state.battle;
+    turn(g,0);assert.equal(b.enemies[0].mp,8);
+    turn(g,1);assert.equal(b.buffs.filter(x=>x.sourceSkill==='ant_bridge_cross').length,3);
+    b.enemies[2].hp=0;turn(g,0);assert.equal(b.enemies[0].mp,2);
+    assert.ok(b.buffs.some(x=>x.id==='exp_breath30'&&x.target===unitKey(b.enemies[1])));
+    const actor=g.state.actors.ada;instinctCast(g,actor,actor,'trap_dummy','偽の踏板');
+    const dummy=b.traps.find(t=>t.skill==='trap_dummy'),count=dummy.remaining;
+    turn(g,1);assert.equal(dummy.remaining,count-1);
+    assert.ok(b.buffs.some(x=>x.sourceSkill==='ant_bridge_clear'&&x.target===unitKey(b.enemies[1])));
   });
 }

@@ -6,7 +6,7 @@ export function conditionText(value, data) {
     anchor_reel:'錨鎖を掛けた隊員がいる',furnace_stoke:'炉熱が2段未満',furnace_fists:'炉熱が2段'
   })[value.right];
   if(value.op==='eq' && value.right===true) {
-    const text={'self.colonyMate':'ほかに同じ種族の魔物が生きている','self.hasBarb':'返し針をまだ使っていない','self.hurtAlly':'生存する魔物にHPが半分以下の個体がいる','self.deadAlly':'倒れた魔物がいる','self.partyTrap':'隊員が設置した罠が残っている'}[value.left?.ref];
+    const text={'self.colonyMate':'ほかに同じ種族の魔物が生きている','self.hasBarb':'返し針をまだ使っていない','self.hurtAlly':'生存する魔物にHPが半分以下の個体がいる','self.deadAlly':'倒れた魔物がいる','self.partyTrap':'隊員が設置した罠が残っている','self.blindedAlly':'生存中の魔物にくらやみの個体がいる','self.incapacitatedAlly':'生存中の魔物に睡眠または麻痺の個体がいる'}[value.left?.ref];
     if(text)return text;
   }
   if(value.op==='eq'&&value.left?.ref==='self.monsterKit.piece.at'&&value.right?.ref==='self.instance')return '自分の得物を装備中';
@@ -41,6 +41,7 @@ export function targetText(rule,skill) {
   if(rule.target==='injured')return 'HPが半分以下の魔物のうち、残りHPの割合が最も低い1体';
   if(rule.target==='afflicted')return '敵側の生存者のうち、解除可能な状態異常を持つ1体（遭遇順）';
   if(rule.target==='guarding')return '防御中の隊員1人（いなければ別の行動）';
+  if(rule.target==='wet')return '濡れている隊員1人（いなければ別の行動）';
   if(rule.target==='bleeding')return '出血中の隊員1人（いなければ別の行動）';
   if(skill.target==='ally')return '敵側でHP割合が最も低い1体';
   return rule.target==='weakest'?'探索隊で現在HPの実数が最も低い1人':'探索隊の生存者からランダムに1人';

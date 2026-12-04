@@ -15567,5 +15567,829 @@
       }
     ],
     "armoryForm": "bearer"
+  },
+  "rainmantle_archer_ant": {
+    "id": "rainmantle_archer_ant",
+    "name": "雨蓑の陣弓侍",
+    "ecology": "ant",
+    "armoryForm": "bearer",
+    "sprite": "monster_rainmantle_archer_ant",
+    "minEncounterLevel": 9,
+    "combatRow": 1,
+    "role": "雨呼び矢で隊員を濡らし、濡れた隊員がいる間は霜羽の二矢で氷弱点を突きます。弓を焼くと両方の矢を封じられます。",
+    "habits": [
+      "rainmantle_archer_kit"
+    ],
+    "stats": {
+      "hp": 85,
+      "mp": 3,
+      "str": 18,
+      "vit": 9,
+      "agi": 9,
+      "int": 10
+    },
+    "resist": {
+      "ice": 1.15
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "drop": {
+      "item": "soft_fiber",
+      "chance": 0.0625
+    },
+    "ai": [
+      {
+        "priority": 35,
+        "skill": "ant_cold_fletch",
+        "target": "wet",
+        "condition": {
+          "op": "eq",
+          "left": {
+            "ref": "self.monsterKit.piece.at"
+          },
+          "right": {
+            "ref": "self.instance"
+          }
+        }
+      },
+      {
+        "priority": 30,
+        "skill": "ant_rain_arrow",
+        "target": "random",
+        "condition": {
+          "op": "eq",
+          "left": {
+            "ref": "self.monsterKit.piece.at"
+          },
+          "right": {
+            "ref": "self.instance"
+          }
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ]
+  },
+  "satchel_medic_ant": {
+    "id": "satchel_medic_ant",
+    "name": "白鞄の衛生兵",
+    "ecology": "ant",
+    "armoryForm": "bearer",
+    "sprite": "monster_satchel_medic_ant",
+    "minEncounterLevel": 12,
+    "combatRow": 1,
+    "role": "毒または出血のある魔物を優先し、両方を全段解除してHPも戻します。次にHP半分以下の重傷者を選びます。初期MP8で包帯を2回使えます。",
+    "habits": [
+      "satchel_medic_kit"
+    ],
+    "stats": {
+      "hp": 70,
+      "mp": 8,
+      "str": 16,
+      "vit": 8,
+      "agi": 10,
+      "int": 18
+    },
+    "resist": {
+      "ice": 1.15
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "drop": {
+      "item": "soft_fiber",
+      "chance": 0.0625
+    },
+    "ai": [
+      {
+        "priority": 35,
+        "skill": "ant_medic_dress",
+        "target": "afflicted",
+        "condition": {
+          "op": "eq",
+          "left": {
+            "ref": "self.monsterKit.piece.at"
+          },
+          "right": {
+            "ref": "self.instance"
+          }
+        }
+      },
+      {
+        "priority": 30,
+        "skill": "ant_medic_dress",
+        "target": "injured",
+        "condition": {
+          "op": "eq",
+          "left": {
+            "ref": "self.monsterKit.piece.at"
+          },
+          "right": {
+            "ref": "self.instance"
+          }
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ]
+  },
+  "nagamaki_ant": {
+    "id": "nagamaki_ant",
+    "name": "赤備えの長巻武者",
+    "ecology": "ant",
+    "armoryForm": "bearer",
+    "sprite": "monster_nagamaki_ant",
+    "minEncounterLevel": 15,
+    "combatRow": 0,
+    "role": "長巻を下段に構えて防御し、次の手番に大袖薙ぎを放ちます。薙がれた隊員は出血します。フロントラインでは同じ列の隊員がまとめて狙われます。",
+    "habits": [
+      "nagamaki_kit"
+    ],
+    "stats": {
+      "hp": 150,
+      "mp": 4,
+      "str": 23,
+      "vit": 26,
+      "agi": 7,
+      "int": 15
+    },
+    "resist": {
+      "ice": 1.15
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "drop": {
+      "item": "soft_fiber",
+      "chance": 0.0625
+    },
+    "ai": [
+      {
+        "priority": 35,
+        "skill": "ant_blade_sweep",
+        "target": "random",
+        "condition": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "self.monsterKit.piece.at"
+              },
+              "right": {
+                "ref": "self.instance"
+              }
+            },
+            {
+              "op": "contains",
+              "left": {
+                "ref": "self.buffs"
+              },
+              "right": "exp_breath20"
+            }
+          ]
+        }
+      },
+      {
+        "priority": 30,
+        "skill": "ant_blade_set",
+        "target": "self",
+        "condition": {
+          "op": "eq",
+          "left": {
+            "ref": "self.monsterKit.piece.at"
+          },
+          "right": {
+            "ref": "self.instance"
+          }
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ]
+  },
+  "jitte_officer_ant": {
+    "id": "jitte_officer_ant",
+    "name": "鎖帷子の十手同心",
+    "ecology": "ant",
+    "armoryForm": "bearer",
+    "sprite": "monster_jitte_officer_ant",
+    "minEncounterLevel": 18,
+    "combatRow": 0,
+    "role": "防御中の隊員には十手で防御を崩し、次の一手を封じます。防御する者がいなければ奇数巡に早縄で隊員を足止めします。",
+    "habits": [
+      "jitte_officer_kit"
+    ],
+    "stats": {
+      "hp": 157,
+      "mp": 3,
+      "str": 30,
+      "vit": 15,
+      "agi": 11,
+      "int": 16
+    },
+    "resist": {
+      "ice": 1.15
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "drop": {
+      "item": "soft_fiber",
+      "chance": 0.0625
+    },
+    "ai": [
+      {
+        "priority": 35,
+        "skill": "ant_jitte_bind",
+        "target": "guarding",
+        "condition": {
+          "op": "eq",
+          "left": {
+            "ref": "self.monsterKit.piece.at"
+          },
+          "right": {
+            "ref": "self.instance"
+          }
+        }
+      },
+      {
+        "priority": 30,
+        "skill": "ant_rope_catch",
+        "target": "random",
+        "condition": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "self.monsterKit.piece.at"
+              },
+              "right": {
+                "ref": "self.instance"
+              }
+            },
+            {
+              "op": "eq",
+              "left": {
+                "op": "mod",
+                "args": [
+                  {
+                    "ref": "self.round"
+                  },
+                  2
+                ]
+              },
+              "right": 1
+            }
+          ]
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ]
+  },
+  "bayonet_rifle_ant": {
+    "id": "bayonet_rifle_ant",
+    "name": "灰青外套の銃剣歩兵",
+    "ecology": "ant",
+    "armoryForm": "bearer",
+    "sprite": "monster_bayonet_rifle_ant",
+    "minEncounterLevel": 20,
+    "combatRow": 1,
+    "role": "装填姿勢で一手使い、次の手番に残りHPが最も少ない隊員を狙撃します。後衛も射程内です。装填中に銃を落とせば狙撃を止められます。",
+    "habits": [
+      "bayonet_rifle_kit"
+    ],
+    "stats": {
+      "hp": 173,
+      "mp": 3,
+      "str": 33,
+      "vit": 17,
+      "agi": 12,
+      "int": 18
+    },
+    "resist": {
+      "ice": 1.15
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "drop": {
+      "item": "soft_fiber",
+      "chance": 0.0625
+    },
+    "ai": [
+      {
+        "priority": 35,
+        "skill": "ant_rifle_shot",
+        "target": "weakest",
+        "condition": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "self.monsterKit.piece.at"
+              },
+              "right": {
+                "ref": "self.instance"
+              }
+            },
+            {
+              "op": "contains",
+              "left": {
+                "ref": "self.buffs"
+              },
+              "right": "exp_breath20"
+            }
+          ]
+        }
+      },
+      {
+        "priority": 30,
+        "skill": "ant_rifle_load",
+        "target": "self",
+        "condition": {
+          "op": "eq",
+          "left": {
+            "ref": "self.monsterKit.piece.at"
+          },
+          "right": {
+            "ref": "self.instance"
+          }
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ]
+  },
+  "wire_signaller_ant": {
+    "id": "wire_signaller_ant",
+    "name": "巻線の通信工兵",
+    "ecology": "ant",
+    "armoryForm": "bearer",
+    "sprite": "monster_wire_signaller_ant",
+    "minEncounterLevel": 23,
+    "combatRow": 2,
+    "role": "生存中の魔物のHPが半分以下になると、電話で白鞄の衛生兵を一戦に1回呼びます。電話を落とすと呼べません。通常は奇数巡に残りHPの少ない隊員へ赤旗で印を付けます。",
+    "habits": [
+      "wire_signaller_kit"
+    ],
+    "stats": {
+      "hp": 222,
+      "mp": 4,
+      "str": 32,
+      "vit": 37,
+      "agi": 8,
+      "int": 22
+    },
+    "resist": {
+      "ice": 1.15
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "drop": {
+      "item": "soft_fiber",
+      "chance": 0.0625
+    },
+    "ai": [
+      {
+        "priority": 35,
+        "skill": "ant_field_signal",
+        "target": "weakest",
+        "condition": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "self.monsterKit.piece.at"
+              },
+              "right": {
+                "ref": "self.instance"
+              }
+            },
+            {
+              "op": "eq",
+              "left": {
+                "op": "mod",
+                "args": [
+                  {
+                    "ref": "self.round"
+                  },
+                  2
+                ]
+              },
+              "right": 1
+            }
+          ]
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ],
+    "allyCall": "satchel_medic_ant",
+    "allyCallWhen": "equipped_wounded_ally"
+  },
+  "shutter_lamp_ant": {
+    "id": "shutter_lamp_ant",
+    "name": "遮光灯の照明兵",
+    "ecology": "ant",
+    "armoryForm": "bearer",
+    "sprite": "monster_shutter_lamp_ant",
+    "minEncounterLevel": 26,
+    "combatRow": 1,
+    "role": "くらやみを受けた魔物がいると自軍全員のくらやみを消して必中を付けます。それ以外は奇数巡に隊員へ正面照射し、くらやみを重ねます。",
+    "habits": [
+      "shutter_lamp_kit"
+    ],
+    "stats": {
+      "hp": 140,
+      "mp": 8,
+      "str": 29,
+      "vit": 15,
+      "agi": 15,
+      "int": 36
+    },
+    "resist": {
+      "ice": 1.15
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "drop": {
+      "item": "soft_fiber",
+      "chance": 0.0625
+    },
+    "ai": [
+      {
+        "priority": 35,
+        "skill": "ant_lamp_clear",
+        "target": "random",
+        "condition": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "self.monsterKit.piece.at"
+              },
+              "right": {
+                "ref": "self.instance"
+              }
+            },
+            {
+              "op": "eq",
+              "left": {
+                "ref": "self.blindedAlly"
+              },
+              "right": true
+            }
+          ]
+        }
+      },
+      {
+        "priority": 30,
+        "skill": "ant_lamp_glare",
+        "target": "random",
+        "condition": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "self.monsterKit.piece.at"
+              },
+              "right": {
+                "ref": "self.instance"
+              }
+            },
+            {
+              "op": "eq",
+              "left": {
+                "op": "mod",
+                "args": [
+                  {
+                    "ref": "self.round"
+                  },
+                  2
+                ]
+              },
+              "right": 1
+            }
+          ]
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ]
+  },
+  "conch_captain_ant": {
+    "id": "conch_captain_ant",
+    "name": "白陣羽織の法螺大将",
+    "ecology": "ant",
+    "armoryForm": "bearer",
+    "sprite": "monster_conch_captain_ant",
+    "minEncounterLevel": 29,
+    "combatRow": 2,
+    "role": "眠りか麻痺を受けた魔物がいると、自分の手番に法螺貝で自軍全員の眠りと麻痺を解きます。平時は同族がいれば3巡ごとに全軍の力を上げます。",
+    "habits": [
+      "conch_captain_kit"
+    ],
+    "stats": {
+      "hp": 276,
+      "mp": 4,
+      "str": 39,
+      "vit": 46,
+      "agi": 10,
+      "int": 27
+    },
+    "resist": {
+      "ice": 1.15
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "drop": {
+      "item": "soft_fiber",
+      "chance": 0.0625
+    },
+    "ai": [
+      {
+        "priority": 35,
+        "skill": "ant_conch_wake",
+        "target": "random",
+        "condition": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "self.monsterKit.piece.at"
+              },
+              "right": {
+                "ref": "self.instance"
+              }
+            },
+            {
+              "op": "eq",
+              "left": {
+                "ref": "self.incapacitatedAlly"
+              },
+              "right": true
+            }
+          ]
+        }
+      },
+      {
+        "priority": 30,
+        "skill": "ant_conch_march",
+        "target": "random",
+        "condition": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "self.monsterKit.piece.at"
+              },
+              "right": {
+                "ref": "self.instance"
+              }
+            },
+            {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "self.colonyMate"
+                  },
+                  "right": true
+                },
+                {
+                  "op": "eq",
+                  "left": {
+                    "op": "mod",
+                    "args": [
+                      {
+                        "ref": "self.round"
+                      },
+                      3
+                    ]
+                  },
+                  "right": 0
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ]
+  },
+  "horo_courier_ant": {
+    "id": "horo_courier_ant",
+    "name": "黒母衣の早駆け武者",
+    "ecology": "ant",
+    "armoryForm": "bearer",
+    "sprite": "monster_horo_courier_ant",
+    "minEncounterLevel": 34,
+    "combatRow": 1,
+    "role": "仲間が倒れると遺令を届け、魔物全員の次の物理攻撃を1.3倍にします。MP8のうち6を使うので通常は一戦に1回です。",
+    "habits": [
+      "horo_courier_kit"
+    ],
+    "stats": {
+      "hp": 180,
+      "mp": 8,
+      "str": 37,
+      "vit": 19,
+      "agi": 17,
+      "int": 46
+    },
+    "resist": {
+      "ice": 1.15
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "drop": {
+      "item": "soft_fiber",
+      "chance": 0.0625
+    },
+    "ai": [
+      {
+        "priority": 35,
+        "skill": "ant_last_orders",
+        "target": "random",
+        "condition": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "self.monsterKit.piece.at"
+              },
+              "right": {
+                "ref": "self.instance"
+              }
+            },
+            {
+              "op": "eq",
+              "left": {
+                "ref": "self.deadAlly"
+              },
+              "right": true
+            }
+          ]
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ]
+  },
+  "trestle_pioneer_ant": {
+    "id": "trestle_pioneer_ant",
+    "name": "折尺の架橋工兵",
+    "ecology": "ant",
+    "armoryForm": "bearer",
+    "sprite": "monster_trestle_pioneer_ant",
+    "minEncounterLevel": 38,
+    "combatRow": 0,
+    "role": "隊員が罠を仕掛けると1基ずつ取り外し、自分への次の物理攻撃を軽減します。初巡に罠がなく同族がいれば、渡板を架けて魔物全員の素早さを上げます。",
+    "habits": [
+      "trestle_pioneer_kit"
+    ],
+    "stats": {
+      "hp": 357,
+      "mp": 4,
+      "str": 49,
+      "vit": 58,
+      "agi": 11,
+      "int": 35
+    },
+    "resist": {
+      "ice": 1.15
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "drop": {
+      "item": "soft_fiber",
+      "chance": 0.0625
+    },
+    "ai": [
+      {
+        "priority": 35,
+        "skill": "ant_bridge_clear",
+        "target": "self",
+        "condition": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "self.monsterKit.piece.at"
+              },
+              "right": {
+                "ref": "self.instance"
+              }
+            },
+            {
+              "op": "eq",
+              "left": {
+                "ref": "self.partyTrap"
+              },
+              "right": true
+            }
+          ]
+        }
+      },
+      {
+        "priority": 30,
+        "skill": "ant_bridge_cross",
+        "target": "random",
+        "condition": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "left": {
+                "ref": "self.monsterKit.piece.at"
+              },
+              "right": {
+                "ref": "self.instance"
+              }
+            },
+            {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "self.colonyMate"
+                  },
+                  "right": true
+                },
+                {
+                  "op": "eq",
+                  "left": {
+                    "ref": "self.round"
+                  },
+                  "right": 1
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ]
   }
 }

@@ -16166,6 +16166,106 @@ export const referenceData={
       "file": "battle-rewards.json",
       "path": [
         "drops",
+        "trestle_pioneer_ant",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "horo_courier_ant",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "conch_captain_ant",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "shutter_lamp_ant",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "wire_signaller_ant",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "bayonet_rifle_ant",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "jitte_officer_ant",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "nagamaki_ant",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "satchel_medic_ant",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "rainmantle_archer_ant",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
         "bellows_knight_bee",
         "item"
       ],
@@ -54636,6 +54736,57 @@ export const referenceData={
       },
       "furnace_fists": {
         "name": "双炉拳"
+      },
+      "ant_blade_set": {
+        "name": "長巻の下段構え"
+      },
+      "ant_blade_sweep": {
+        "name": "大袖薙ぎ"
+      },
+      "ant_rain_arrow": {
+        "name": "雨呼び矢"
+      },
+      "ant_cold_fletch": {
+        "name": "霜羽の二矢"
+      },
+      "ant_conch_wake": {
+        "name": "山越えの起こし貝"
+      },
+      "ant_conch_march": {
+        "name": "進めの二吹き"
+      },
+      "ant_rifle_load": {
+        "name": "装填姿勢"
+      },
+      "ant_rifle_shot": {
+        "name": "狙撃"
+      },
+      "ant_field_signal": {
+        "name": "赤旗の集中指示"
+      },
+      "ant_jitte_bind": {
+        "name": "十手絡み"
+      },
+      "ant_rope_catch": {
+        "name": "早縄"
+      },
+      "ant_last_orders": {
+        "name": "遺令の早駆け"
+      },
+      "ant_medic_dress": {
+        "name": "白鞄の圧迫包帯"
+      },
+      "ant_lamp_clear": {
+        "name": "遮光灯の合図"
+      },
+      "ant_lamp_glare": {
+        "name": "正面照射"
+      },
+      "ant_bridge_clear": {
+        "name": "渡板で罠外し"
+      },
+      "ant_bridge_cross": {
+        "name": "渡板の一斉前進"
       }
     },
     "items": {
@@ -56109,6 +56260,46 @@ export const referenceData={
       "bellows_knight_bee": {
         "name": "踏鞴の炉騎士",
         "sprite": "monster_bellows_knight_bee"
+      },
+      "rainmantle_archer_ant": {
+        "name": "雨蓑の陣弓侍",
+        "sprite": "monster_rainmantle_archer_ant"
+      },
+      "satchel_medic_ant": {
+        "name": "白鞄の衛生兵",
+        "sprite": "monster_satchel_medic_ant"
+      },
+      "nagamaki_ant": {
+        "name": "赤備えの長巻武者",
+        "sprite": "monster_nagamaki_ant"
+      },
+      "jitte_officer_ant": {
+        "name": "鎖帷子の十手同心",
+        "sprite": "monster_jitte_officer_ant"
+      },
+      "bayonet_rifle_ant": {
+        "name": "灰青外套の銃剣歩兵",
+        "sprite": "monster_bayonet_rifle_ant"
+      },
+      "wire_signaller_ant": {
+        "name": "巻線の通信工兵",
+        "sprite": "monster_wire_signaller_ant"
+      },
+      "shutter_lamp_ant": {
+        "name": "遮光灯の照明兵",
+        "sprite": "monster_shutter_lamp_ant"
+      },
+      "conch_captain_ant": {
+        "name": "白陣羽織の法螺大将",
+        "sprite": "monster_conch_captain_ant"
+      },
+      "horo_courier_ant": {
+        "name": "黒母衣の早駆け武者",
+        "sprite": "monster_horo_courier_ant"
+      },
+      "trestle_pioneer_ant": {
+        "name": "折尺の架橋工兵",
+        "sprite": "monster_trestle_pioneer_ant"
       }
     },
     "encounters": {
@@ -92756,6 +92947,16 @@ export const referenceData={
   },
   "assets": {
     "images": {
+      "monster_trestle_pioneer_ant": "assets/images/monsters/regiments/trestle_pioneer_ant.webp",
+      "monster_horo_courier_ant": "assets/images/monsters/regiments/horo_courier_ant.webp",
+      "monster_conch_captain_ant": "assets/images/monsters/regiments/conch_captain_ant.webp",
+      "monster_shutter_lamp_ant": "assets/images/monsters/regiments/shutter_lamp_ant.webp",
+      "monster_wire_signaller_ant": "assets/images/monsters/regiments/wire_signaller_ant.webp",
+      "monster_bayonet_rifle_ant": "assets/images/monsters/regiments/bayonet_rifle_ant.webp",
+      "monster_jitte_officer_ant": "assets/images/monsters/regiments/jitte_officer_ant.webp",
+      "monster_nagamaki_ant": "assets/images/monsters/regiments/nagamaki_ant.webp",
+      "monster_satchel_medic_ant": "assets/images/monsters/regiments/satchel_medic_ant.webp",
+      "monster_rainmantle_archer_ant": "assets/images/monsters/regiments/rainmantle_archer_ant.webp",
       "monster_bellows_knight_bee": "assets/images/monsters/regiments/bellows_knight_bee.webp",
       "monster_windlass_bee": "assets/images/monsters/regiments/windlass_bee.webp",
       "monster_vesper_knight_bee": "assets/images/monsters/regiments/vesper_knight_bee.webp",

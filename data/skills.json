@@ -20049,5 +20049,877 @@
       "trajectory": "direct",
       "friendlyFire": false
     }
+  },
+  "ant_blade_set": {
+    "name": "長巻の下段構え",
+    "mp": 0,
+    "target": "self",
+    "description": "防御し、次の手番の物理攻撃を1.2倍にします。長巻を失うと薙ぎ払いを使えません。",
+    "effects": [
+      {
+        "type": "guard"
+      },
+      {
+        "type": "buff",
+        "buff": "exp_breath20"
+      }
+    ],
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 0
+      },
+      "area": {
+        "shape": "single"
+      },
+      "trajectory": "indirect",
+      "friendlyFire": false
+    },
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 0
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 0
+      },
+      "area": {
+        "shape": "single"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    }
+  },
+  "ant_blade_sweep": {
+    "name": "大袖薙ぎ",
+    "mp": 0,
+    "target": "all_enemies",
+    "effects": [
+      {
+        "type": "damage",
+        "formula": "job_sweep",
+        "element": "physical"
+      },
+      {
+        "type": "status",
+        "status": "bleeding"
+      }
+    ],
+    "description": "長巻を構えた次の手番に隊員を薙ぎ、物理ダメージと出血1段を与えます。クラシックでは隊員全員、フロントラインでは選んだ隊員と同じ列が対象です。",
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 5
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 2
+      },
+      "area": {
+        "shape": "row"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    },
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 1
+      },
+      "area": {
+        "shape": "row"
+      },
+      "trajectory": "piercing",
+      "friendlyFire": false
+    }
+  },
+  "ant_rain_arrow": {
+    "name": "雨呼び矢",
+    "mp": 0,
+    "target": "enemy",
+    "description": "隊員1人に水属性ダメージを与え、濡れLv1を付与します。",
+    "effects": [
+      {
+        "type": "damage",
+        "formula": "physical",
+        "element": "water"
+      },
+      {
+        "type": "status",
+        "status": "wet"
+      }
+    ],
+    "projectile": true,
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 5
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 2
+      },
+      "area": {
+        "shape": "single"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    },
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 5
+      },
+      "area": {
+        "shape": "single"
+      },
+      "trajectory": "lob",
+      "friendlyFire": false
+    }
+  },
+  "ant_cold_fletch": {
+    "name": "霜羽の二矢",
+    "mp": 0,
+    "target": "enemy",
+    "description": "濡れている隊員1人を氷属性の矢で2回射ます。各矢に対象の濡れによる氷弱点が適用されます。",
+    "effects": [
+      {
+        "type": "damage",
+        "formula": "physical",
+        "element": "ice"
+      }
+    ],
+    "projectile": true,
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 5
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 2
+      },
+      "area": {
+        "shape": "single"
+      },
+      "friendlyFire": false,
+      "resolution": "sequential",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    },
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 5
+      },
+      "area": {
+        "shape": "single"
+      },
+      "trajectory": "lob",
+      "friendlyFire": false
+    },
+    "hitCount": 2
+  },
+  "ant_conch_wake": {
+    "name": "山越えの起こし貝",
+    "mp": 0,
+    "target": "all_allies",
+    "effects": [
+      {
+        "type": "cleanse",
+        "statuses": [
+          "sleep"
+        ]
+      },
+      {
+        "type": "cleanse",
+        "statuses": [
+          "paralysis"
+        ]
+      }
+    ],
+    "description": "生存している魔物全員の睡眠と麻痺を同時に取り除きます。",
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 2
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 2
+      },
+      "area": {
+        "shape": "side_all"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    },
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 5
+      },
+      "area": {
+        "shape": "side_all"
+      },
+      "trajectory": "indirect",
+      "friendlyFire": false
+    }
+  },
+  "ant_conch_march": {
+    "name": "進めの二吹き",
+    "mp": 0,
+    "target": "all_allies",
+    "effects": [
+      {
+        "type": "buff",
+        "buff": "command"
+      }
+    ],
+    "description": "同族がいるとき、3巡ごとに生存する魔物全員の力を2巡の間20％上げます。",
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 2
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 2
+      },
+      "area": {
+        "shape": "side_all"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    },
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 5
+      },
+      "area": {
+        "shape": "side_all"
+      },
+      "trajectory": "indirect",
+      "friendlyFire": false
+    }
+  },
+  "ant_rifle_load": {
+    "name": "装填姿勢",
+    "mp": 0,
+    "target": "self",
+    "description": "装填しながら防御し、次の手番の物理攻撃を1.2倍にします。",
+    "effects": [
+      {
+        "type": "guard"
+      },
+      {
+        "type": "buff",
+        "buff": "exp_breath20"
+      }
+    ],
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 0
+      },
+      "area": {
+        "shape": "single"
+      },
+      "trajectory": "indirect",
+      "friendlyFire": false
+    },
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 0
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 0
+      },
+      "area": {
+        "shape": "single"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    }
+  },
+  "ant_rifle_shot": {
+    "name": "狙撃",
+    "mp": 0,
+    "target": "enemy",
+    "description": "装填後、残りHPが最も少ない隊員1人に物理大ダメージを与えます。後列にも届く飛び道具です。",
+    "effects": [
+      {
+        "type": "damage",
+        "formula": "heavy",
+        "element": "physical"
+      }
+    ],
+    "projectile": true,
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 5
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 2
+      },
+      "area": {
+        "shape": "single"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    },
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 5
+      },
+      "area": {
+        "shape": "single"
+      },
+      "trajectory": "lob",
+      "friendlyFire": false
+    }
+  },
+  "ant_field_signal": {
+    "name": "赤旗の集中指示",
+    "mp": 0,
+    "target": "enemy",
+    "description": "隊員1人に狙いの印を付け、耐久を2巡の間25％下げます。",
+    "effects": [
+      {
+        "type": "buff",
+        "buff": "mark"
+      }
+    ],
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 2
+      },
+      "area": {
+        "shape": "single"
+      },
+      "trajectory": "piercing",
+      "friendlyFire": false
+    },
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 5
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 2
+      },
+      "area": {
+        "shape": "single"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    }
+  },
+  "ant_jitte_bind": {
+    "name": "十手絡み",
+    "mp": 0,
+    "target": "enemy",
+    "description": "防御中の隊員1人の防御を崩し、行動を1回封じます。足払いで素早さも2巡の間35％下げます。",
+    "effects": [
+      {
+        "type": "stun",
+        "breakGuard": true,
+        "count": 1
+      },
+      {
+        "type": "buff",
+        "buff": "trip"
+      }
+    ],
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 1
+      },
+      "area": {
+        "shape": "single"
+      },
+      "trajectory": "direct",
+      "friendlyFire": false
+    },
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 5
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 2
+      },
+      "area": {
+        "shape": "single"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    }
+  },
+  "ant_rope_catch": {
+    "name": "早縄",
+    "mp": 0,
+    "target": "enemy",
+    "description": "隊員1人に1巡の根留めを付けます。フロントラインでは移動を封じ、クラシックでは命中率を10ポイント下げます。",
+    "effects": [
+      {
+        "type": "buff",
+        "buff": "exp_rooted"
+      }
+    ],
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 2
+      },
+      "area": {
+        "shape": "single"
+      },
+      "trajectory": "piercing",
+      "friendlyFire": false
+    },
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 5
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 2
+      },
+      "area": {
+        "shape": "single"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    }
+  },
+  "ant_last_orders": {
+    "name": "遺令の早駆け",
+    "mp": 6,
+    "target": "all_allies",
+    "effects": [
+      {
+        "type": "buff",
+        "buff": "exp_breath30"
+      }
+    ],
+    "description": "戦死者が出た後、MP6で生存する魔物全員の次の物理攻撃を1.3倍にします。各個体の次の行動で効果を使い切ります。",
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 2
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 2
+      },
+      "area": {
+        "shape": "side_all"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    },
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 5
+      },
+      "area": {
+        "shape": "side_all"
+      },
+      "trajectory": "indirect",
+      "friendlyFire": false
+    }
+  },
+  "ant_medic_dress": {
+    "name": "白鞄の圧迫包帯",
+    "mp": 4,
+    "target": "ally",
+    "description": "出血または毒のある魔物を優先し、両方を全段解除してHPを治療式で回復します。該当者がいなければHP半分以下の重傷者を手当てします。MP4。",
+    "effects": [
+      {
+        "type": "cleanse",
+        "statuses": [
+          "bleeding"
+        ]
+      },
+      {
+        "type": "cleanse",
+        "statuses": [
+          "poison"
+        ]
+      },
+      {
+        "type": "heal",
+        "formula": "heal"
+      }
+    ],
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 4
+      },
+      "area": {
+        "shape": "single"
+      },
+      "trajectory": "indirect",
+      "friendlyFire": false
+    },
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 2
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 2
+      },
+      "area": {
+        "shape": "single"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    }
+  },
+  "ant_lamp_clear": {
+    "name": "遮光灯の合図",
+    "mp": 0,
+    "target": "all_allies",
+    "effects": [
+      {
+        "type": "cleanse",
+        "statuses": [
+          "blindness"
+        ]
+      },
+      {
+        "type": "status",
+        "status": "sure_hit"
+      }
+    ],
+    "description": "生存する魔物全員のくらやみを全段解除し、1巡の必中を付与します。",
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 2
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 2
+      },
+      "area": {
+        "shape": "side_all"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    },
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 5
+      },
+      "area": {
+        "shape": "side_all"
+      },
+      "trajectory": "indirect",
+      "friendlyFire": false
+    }
+  },
+  "ant_lamp_glare": {
+    "name": "正面照射",
+    "mp": 0,
+    "target": "enemy",
+    "description": "隊員1人にくらやみを1段付けます。重ね掛けは最大3段。",
+    "effects": [
+      {
+        "type": "status",
+        "status": "blindness"
+      }
+    ],
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 2
+      },
+      "area": {
+        "shape": "single"
+      },
+      "trajectory": "piercing",
+      "friendlyFire": false
+    },
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 5
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 2
+      },
+      "area": {
+        "shape": "single"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    }
+  },
+  "ant_bridge_clear": {
+    "name": "渡板で罠外し",
+    "mp": 0,
+    "target": "self",
+    "description": "探索隊の罠を1基解除し、自分への次の物理ダメージを20％軽減します。ダミーがあれば先に1基消費します。",
+    "effects": [
+      {
+        "type": "disarm_trap"
+      },
+      {
+        "type": "buff",
+        "buff": "exp_parry80"
+      }
+    ],
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 0
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 0
+      },
+      "area": {
+        "shape": "single"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    },
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 0
+      },
+      "area": {
+        "shape": "single"
+      },
+      "trajectory": "indirect",
+      "friendlyFire": false
+    }
+  },
+  "ant_bridge_cross": {
+    "name": "渡板の一斉前進",
+    "mp": 0,
+    "target": "all_allies",
+    "effects": [
+      {
+        "type": "buff",
+        "buff": "agility"
+      }
+    ],
+    "description": "初巡に同族がいると渡板を掛け、生存する魔物全員の素早さを2巡の間50％上げます。",
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 2
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 2
+      },
+      "area": {
+        "shape": "side_all"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    },
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 5
+      },
+      "area": {
+        "shape": "side_all"
+      },
+      "trajectory": "indirect",
+      "friendlyFire": false
+    }
   }
 }

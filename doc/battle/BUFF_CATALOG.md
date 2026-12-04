@@ -23,7 +23,7 @@
 分類：バフ。
 効果：速さ×1.5。
 持続：2ターン。
-付与元：軽身の構え (agility) / 矢羽根の滴 (medicine_swiftfeather) / 進軍の槍旗 (reg_pennon)。
+付与元：軽身の構え (agility) / 矢羽根の滴 (medicine_swiftfeather) / 進軍の槍旗 (reg_pennon) / 渡板の一斉前進 (ant_bridge_cross)。
 
 ## 護甲刻印 (rune_armor)
 
@@ -65,7 +65,7 @@
 分類：バフ。
 効果：力×1.2。
 持続：2ターン。
-付与元：攻勢指揮 (command) / 軍旗掲揚 (reg_standard)。
+付与元：攻勢指揮 (command) / 軍旗掲揚 (reg_standard) / 進めの二吹き (ant_conch_march)。
 
 ## 地形の備え (terrain)
 
@@ -107,21 +107,21 @@
 分類：バフ。
 効果：次の行動の物理威力×1.2。
 持続：次の本人の行動機会まで（移動・防御・行動不能でも消費）。
-付与元：再起の呼吸 (exp_second_breath) / 鯉口を切る (reg_sheathe) / 突撃準備 (reg_charge)。
+付与元：再起の呼吸 (exp_second_breath) / 鯉口を切る (reg_sheathe) / 突撃準備 (reg_charge) / 長巻の下段構え (ant_blade_set) / 装填姿勢 (ant_rifle_load)。
 
 ## 再起の呼吸（次の行動） (exp_breath30)
 
 分類：バフ。
 効果：次の行動の物理威力×1.3。
 持続：次の本人の行動機会まで（移動・防御・行動不能でも消費）。
-付与元：再起の呼吸 (exp_second_breath) / 剛撃の噛み薬 (medicine_breaker) / 鯉口を切る (reg_sheathe) / 軍配返し (reg_fan) / 突撃準備 (reg_charge)。
+付与元：再起の呼吸 (exp_second_breath) / 剛撃の噛み薬 (medicine_breaker) / 鯉口を切る (reg_sheathe) / 軍配返し (reg_fan) / 突撃準備 (reg_charge) / 遺令の早駆け (ant_last_orders)。
 
 ## 受け流し（物理1回） (exp_parry80)
 
 分類：バフ。
 効果：次の物理被害1回×0.8。
 持続：2ターン以内の物理被害1回。
-付与元：受け流しの号令 (exp_parry_command) / 盾列 (reg_guard_line)。
+付与元：受け流しの号令 (exp_parry_command) / 盾列 (reg_guard_line) / 渡板で罠外し (ant_bridge_clear)。
 
 ## 受け流し（物理1回） (exp_parry70)
 
