@@ -263,6 +263,12 @@
             "text": "レンと客と集会所へ向かう",
             "to": "secret_party",
             "action": "invite_escort"
+          },
+          {
+            "id": "explain",
+            "text": "レンに事情を話し、一緒に送辞の準備をする",
+            "to": "rehearse",
+            "action": "invite_explain"
           }
         ]
       },
@@ -864,6 +870,22 @@
                   "op": "story.journey",
                   "quest": "q164",
                   "action": "invite_escort"
+                }
+              ]
+            },
+            {
+              "id": "explain",
+              "text": "レンに事情を話し、一緒に送辞の準備をする",
+              "storyAction": {
+                "quest": "q164",
+                "action": "invite_explain"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q164",
+                  "action": "invite_explain"
                 }
               ]
             }
@@ -1641,6 +1663,38 @@
         "once": false,
         "journey": {
           "to": "hall",
+          "companions": [
+            "renGuest",
+            "guests"
+          ]
+        },
+        "depart": []
+      },
+      "invite_explain": {
+        "from": [
+          "invite"
+        ],
+        "to": "rehearse",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "renGuest",
+              "guests"
+            ],
+            "path": [
+              "transit",
+              "prepare"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "prepare",
           "companions": [
             "renGuest",
             "guests"

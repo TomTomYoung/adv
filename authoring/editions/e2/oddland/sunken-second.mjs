@@ -23,6 +23,8 @@ export function sunkenSecondSource(q,{cast=true}={}){
   end('treat_clinic','clinic','剣士と施療所へ来た。本人の同意を再確認し、イネの治療に立ち会う。','heal');
   end('treat_recorded','clinic','剣士と施療所へ来た。記録具を本人へ渡してから、治療に立ち会う。','recorded',[give('recorder','party','patient')]);
   if(cast){
+   const available=eq(v('recorderAt'),'archive');
+   node('consent').options.push(opt('borrow','記録具を借りに行く','borrow',{when:available,visible:available}));
    x.entities.patient.character='q161_patient';
    entity('ine','clinic','person');x.entities.ine.character='q161_ine';
    for(const id of ['entry','consent','treat_sera','treat_recorded'])node(id).cast=[{entity:'patient',display:{x:50,scale:.86}}];
@@ -65,6 +67,7 @@ export function sunkenSecondSource(q,{cast=true}={}){
   route('entry','explain','rehearse',{companions:['renGuest','guests']});add('rehearse','prepare','レンにも事情を説明し、客の言葉を最後まで聞く練習をした。',[opt('party','皆で集会所へ向かう','explained',{companions:['renGuest','guests']})]);end('explained','hall','練習した皆が集会所へ来た。送辞を聞き、最後に短い歌を頼む。','explain');
   choice('entry','bring').companions=['renGuest','guests'];
   if(cast){
+   node('invite').options.push(opt('explain','レンに事情を話し、一緒に送辞の準備をする','rehearse',{companions:['renGuest','guests']}));
    x.entities.guests.character='q164_guests';
    x.entities.renGuest.character='q164_ren';
    for(const id of ['entry','prepare'])node(id).cast=[{entity:'guests',display:{x:50}}];
@@ -176,6 +179,7 @@ export function sunkenSecondSource(q,{cast=true}={}){
   }
   add('cargo','supply','セフと約束した一便の補給を受け取る。これを港へ届けてから送り出す。',[opt('carry','一便の荷をセフと港へ運ぶ','farewell_role',{companions:['sef'],depart:[give('cargo','supply','party')]})]);
   if(cast){
+   node('role').options.push({...choice('camp','holiday')});
    x.entities.sef.character='q170_sef';
    for(const id of ['camp','role','entry','shore','ashore_send','farewell_send','ashore_holiday','farewell_holiday','ashore_role','farewell_role','cargo'])node(id).cast=[{entity:'sef',display:{x:50}}];
   }
