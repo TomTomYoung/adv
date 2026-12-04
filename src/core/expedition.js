@@ -22,6 +22,9 @@ export function purchasedGrants(data,state,actor){
 }
 export function addGems(state,amount){if(state.expedition)state.expedition.gems=Math.min(1e9,state.expedition.gems+amount);}
 export function battleGems(data,battle){return data.expedition?battle.enemies.reduce((sum,e)=>sum+(data.expedition.enemyGems[e.id]??0),0):0;}
+export function lessonPrice(product,level){
+  return product.price*(level===1?1:level===2?2:4);
+}
 export function skillPurchasePlan(data,state,actor,id,level){
   const e=state.expedition,p=data.expedition?.products[id],a=state.actors[actor],skill=skillDefinition(data,id);
   if(!e||!own(data.expedition.products,id)||!own(state.actors,actor)||!p||!a||!int(level,1,3))return {ok:false,reason:'技能・人物・段階を選び直してください。'};
@@ -36,7 +39,7 @@ export function skillPurchasePlan(data,state,actor,id,level){
   if(!bought&&(data.jobs[a.job]?.grants??[]).some(g=>g.skill===id&&g.level<=a.level))return {ok:false,reason:'この技能は職業で習得済みです。'};
   if(level!==current+1)return {ok:false,reason:level<=current?'この段階は習得済みです。':'一つ前の段階を習得してください。'};
   if(level>1&&!skill.levels?.[level])return {ok:false,reason:'この技能の上位教習はまだありません。'};
-  const price=p.price*(level===1?1:level===2?2:4);
+  const price=lessonPrice(p,level);
   return e.gems<price?{ok:false,reason:`技能宝石が${price-e.gems}個足りません。`,price}:{ok:true,price};
 }
 export function buySkill(engine,intent){
@@ -112,7 +115,7 @@ export function projectExpedition(engine){
   const e=state.expedition;
   const shop=expeditionFacility(data,state,'shopLocation'),skillShop=expeditionFacility(data,state,'skillShopLocation'),depot=oilStore(data,state);
   const capacity=data.expedition.workshop?.capacity,upgrade=capacity?{value:capacity.value,price:capacity.price,known:Boolean(e.workshop?.claims.length),done:Boolean(e.workshop?.upgraded),...capacityUpgradePlan(data,state)}:null;
-  return {gems:e.gems,shop,skillShop,upgrade,storedOil:depot.storedOil+depot.storedBottles*90,canWithdraw:shop&&!state.waiting&&!state.battle&&managesOil(state)&&oilRoom(data,state)>0&&(depot.storedOil+depot.storedBottles)>0,checkpoints:data.expedition.camps.filter(c=>e.camps[c.id]?.relay).map(c=>({id:c.id,dungeon:c.dungeon,name:c.name,...checkpointPlan(engine,c.id)})).map(({c,...row})=>row),products:skillShop?Object.entries(data.expedition.products).map(([id,p])=>({id,...clone(p),name:skillDefinition(data,id).name,description:skillDefinition(data,id).description,mp:skillDefinition(data,id).mp,weapons:clone(skillDefinition(data,id).weaponTypes),actors:Object.keys(state.actors).map(actor=>{const current=e.learned[actor]?.[id]??0,level=current+1,maxed=current>=(skillDefinition(data,id).maxSkillLevel??1),plan=maxed?{ok:false,reason:'販売中の全段階を習得済みです。'}:skillPurchasePlan(data,state,actor,id,level);return {actor,name:data.actors[actor].name,current,level,maxed,upgrade:!maxed?p.upgrades?.[level]??'':'',price:plan.price??p.price*(level===1?1:level===2?2:4),enabled:plan.ok,reason:plan.reason??'',intent:{type:'skill.buy',actor,skill:id,level}};})})):[]};
+  return {gems:e.gems,shop,skillShop,upgrade,storedOil:depot.storedOil+depot.storedBottles*90,canWithdraw:shop&&!state.waiting&&!state.battle&&managesOil(state)&&oilRoom(data,state)>0&&(depot.storedOil+depot.storedBottles)>0,checkpoints:data.expedition.camps.filter(c=>e.camps[c.id]?.relay).map(c=>({id:c.id,dungeon:c.dungeon,name:c.name,...checkpointPlan(engine,c.id)})).map(({c,...row})=>row),products:skillShop?Object.entries(data.expedition.products).map(([id,p])=>({id,...clone(p),name:skillDefinition(data,id).name,description:skillDefinition(data,id).description,mp:skillDefinition(data,id).mp,weapons:clone(skillDefinition(data,id).weaponTypes),actors:Object.keys(state.actors).map(actor=>{const current=e.learned[actor]?.[id]??0,level=current+1,maxed=current>=(skillDefinition(data,id).maxSkillLevel??1),plan=maxed?{ok:false,reason:'販売中の全段階を習得済みです。'}:skillPurchasePlan(data,state,actor,id,level);return {actor,name:data.actors[actor].name,current,level,maxed,upgrade:!maxed?p.upgrades?.[level]??'':'',price:plan.price??lessonPrice(p,level),enabled:plan.ok,reason:plan.reason??'',intent:{type:'skill.buy',actor,skill:id,level}};})})):[]};
 }
 export function expeditionDefinitionErrors(data){
   if(!data.expedition)return [];

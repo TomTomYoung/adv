@@ -1,3 +1,4 @@
+import {lessonPrice} from '../core/expedition.js';
 import {frontlineProfile} from '../core/frontline-targeting.js';
 import {elementLabels} from './skill-effects.js';
 import {torchTargetLabels} from './monster-catalog.js';
@@ -60,7 +61,7 @@ function access(data,id,s,field){
   if(shop){g.add('教習所の対応職',shop.jobs.map(j=>data.jobs[j].name).join('、'));g.add('必要な設備',shop.tier===1?'給油設備を修理':'中継設備を起動');
     if(shop.unlockTier)g.add('篝火での解放条件',shop.unlockTier===1?'篝火4Fの給油設備を修理':'篝火7Fの給油設備を修理し中継を起動');
     if(shop.requiresCamp)g.add('指定キャンプ',data.expedition.camps.find(c=>c.id===shop.requiresCamp).name+(shop.requiresRelay?'の中継を起動':'の給油設備を修理'));
-    g.add('技能Lvごとの追加購入費',[1,2,4].flatMap((v,i)=>!i||s.levels?.[i+1]?['Lv'+(i+1)+' 宝石'+v*shop.price+'個']:[]).join('、'));caps.add(s.maxTargets??1);}
+    g.add('技能Lvごとの追加購入費',[1,2,3].filter(level=>level===1||s.levels?.[level]).map(level=>'Lv'+level+' 宝石'+lessonPrice(shop,level)+'個').join('、'));caps.add(s.maxTargets??1);}
   const enemies=Object.values(data.enemies).filter(e=>e.classSkill===id||e.ai?.some(a=>a.skill===id));
   if(enemies.length)g.add('使用する魔物（行動表）',enemies.map(e=>e.name).join('、'));
   if(id.startsWith('medicine_'))g.add('使用する魔物（習性）','ゴブリン薬草師。トーマと同じ習得Lvで候補に追加');
