@@ -1,6 +1,7 @@
-import {passiveText} from '../application/job-passives.js';
-import {weapons} from '../application/ruleset-values.js';
-import {abilityKind, guideLink, tableLink} from './guide-links.js';
+import {passiveText} from './application/job-passives.js';
+import {weapons} from './application/ruleset-values.js';
+import {abilityKind} from './core/ability-category.js';
+import {guideLink, tableLink} from './view/guide-links.js';
 
 const kindNames = {skill:'戦闘スキル', magic:'戦闘魔法', 'field-skill':'探索スキル', 'field-magic':'探索魔法'};
 

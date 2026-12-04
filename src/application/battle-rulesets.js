@@ -1,5 +1,5 @@
 import {frontlineWeaponRange,rangeDamageFactor} from '../core/frontline-targeting.js';
-import {abilityCategory} from '../core/ability-category.js';
+import {abilityKind} from '../core/ability-category.js';
 import {enemyFormation} from '../core/battle-frontline.js';
 import {encounterPortraits} from './encounter-portraits.js';
 import {bandEncounters,roleFormation,rosterMinimumLevel} from '../core/encounter-groups.js';
@@ -81,8 +81,8 @@ export function battleRuleEntries(data){
   const entries=[],add=(category,entry)=>entries.push({category,...entry});
   const move=section('使用条件・効果');move.add('使用可否','使用不可','フロントライン専用');move.add('消費する手番','該当なし','1手番');move.add('行き先','該当なし','味方の前衛または後衛');move.add('横位置','該当なし','原則維持。塞がっていれば一番近い空き位置（同距離は左）');
   add('command',{id:'move',name:'移動（フロントライン専用）',frontlineOnly:true,detail:'自分が立つ隊列を変えます。',groups:[move]});
-  for(const [id,s] of Object.entries(data.skills))add(abilityCategory(id)==='magic'?'magic':'skill',skillEntry(data,id,s));
-  for(const [id,s] of Object.entries(data.fieldAbilities))add(abilityCategory(id,true)==='magic'?'field-magic':'field-skill',skillEntry(data,id,s,true));
+  for(const [id,s] of Object.entries(data.skills))add(abilityKind(id),skillEntry(data,id,s));
+  for(const [id,s] of Object.entries(data.fieldAbilities))add(abilityKind(id,true),skillEntry(data,id,s,true));
   for(const [id,item] of Object.entries(data.items))add('item',itemEntry(data,id,item));
   for(const [id,e] of Object.entries(data.enemies))if(!e.species||e.species===id||!data.enemies[e.species])add('enemy',enemyEntry(data,id,e));
   for(const [id,enc] of Object.entries(data.encounters))add('encounter',encounterEntry(data,id,enc.text||id,enc,enemyFormation(enc,data.enemies)));

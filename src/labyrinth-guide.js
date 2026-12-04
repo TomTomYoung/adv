@@ -2,8 +2,9 @@ import {portraitList, portraitRanks} from './view/encounter-portraits.js';
 import {damageExampleNote, monsterActionEffects} from './application/skill-effects.js';
 import {gearStages, guideActor, guideBands, loadGuide, monsterFloorText, monsterLevelRows} from './application/labyrinth-guide.js';
 import {conditionText, monsterGroups, monsterInCategory, targetText} from './application/monster-catalog.js';
-import {showClassGuide} from './view/class-guide.js';
-import {abilityKind, guideLink, tableLink} from './view/guide-links.js';
+import {showClassGuide} from './labyrinth-class-guide.js';
+import {abilityKind} from './core/ability-category.js';
+import {guideLink, tableLink} from './view/guide-links.js';
 import {STAT_KEYS} from './core/jobs.js';
 
 import {medicineChoices} from './core/medicines.js';
