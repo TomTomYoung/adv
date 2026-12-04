@@ -6,15 +6,34 @@ import {frontlineUnits,frontPosition,validFrontPosition} from './battle-frontlin
 import {unitWeaponType} from './monster-loadouts.js';
 export const FRONTLINE_SHAPES=['single','cross4','around8','row','column','side_all'];
 export const FRONTLINE_ORDERS=['front_to_back','back_to_front','left_to_right','right_to_left'];
-export function frontlineProfile(data,source,skill,id){
- if(skill.frontlineTargeting)return skill.frontlineTargeting;
+export function frontlineWeaponRange(data,type){
+ return data.game.battle?.frontlineWeaponRanges?.[type==='thrown'?'bow':type]??[1,2];
+}
+export function rangeDamageFactor(type,distance){
+ return distance===2&&!['spear','bow','thrown'].includes(type)?0.75:1;
+}
+function attackWeaponType(data,source,battle){
+ // A scabbard can carry a blade whose piece is tracked on a different enemy.
+ if(source.monsterKit?.role==='scabbard_wait'&&battle?.enemies.some(e=>e.monsterKit?.piece?.at===source.instance))return 'sword';
  const type=unitWeaponType(data,source);
- const r=id==='attack'?(data.game.battle?.frontlineWeaponRanges?.[type==='thrown'?'bow':type]??[1,1]):skill.target==='self'?[0,0]:skill.target.includes('all')?[0,5]:skill.target==='ally'?[0,2]:[1,5];
+ // Existing battles saved the living hammer under the former tool classification.
+ if(type==='tool'&&data.enemies[source.id]?.bodyWeaponType==='hammer')return 'hammer';
+ return type??(source.instance?'natural':'fist');
+}
+export function frontlineProfile(data,source,skill,id,battle){
+ if(skill.frontlineTargeting)return skill.frontlineTargeting;
+ const r=id==='attack'?frontlineWeaponRange(data,attackWeaponType(data,source,battle)):skill.target==='self'?[0,0]:skill.target.includes('all')?[0,5]:skill.target==='ally'?[0,2]:[1,5];
  return {aim:'unit',range:{min:r[0],max:r[1]},allyRange:{min:0,max:2},area:{shape:skill.target.startsWith('all_')?'side_all':'single'},friendlyFire:false,resolution:'simultaneous',order:'front_to_back',reevaluate:'alive',damageSeries:{mode:'constant',basis:'power',start:1,step:0}};
 }
 // A dedicated shared coordinate is used only for area adjacency, never range.
 export const areaPoint=(p,enemy)=>({x:p.lane,y:enemy?2-p.depth:3+p.depth});
 export const requiredFrontlineRange=(a,b,sameSide=false)=>sameSide?Math.abs(a.depth-b.depth):1+a.depth+b.depth;
+export function frontlineAttackFactor(data,state,source,target){
+ if(Boolean(source.instance)===Boolean(target.instance))return 1;
+ const from=frontPosition(state,source),to=frontPosition(state,target);
+ const type=attackWeaponType(data,source,state.battle);
+ return rangeDamageFactor(type,requiredFrontlineRange(from,to));
+}
 export function frontlineAreaCells(aim,shape){
  return Array.from({length:25},(_,i)=>({x:i%5,y:Math.floor(i/5)})).filter(p=>{
   const x=Math.abs(p.x-aim.x),y=Math.abs(p.y-aim.y);
@@ -29,7 +48,7 @@ function acceptsTarget(state,source,skill,profile,unit){
  return !finishOnly(skill)&&frontlineTargetState(state,unit,profile);
 }
 export function frontlineTargetPlan(engine,source,skill,id,selection,{limit=skill.maxTargets??1,anySide=false,origin=null}={}){
- const s=engine.state,profile=frontlineProfile(engine.data,source,skill,id),units=frontlineUnits(s),from=origin??frontPosition(s,source),fail=(reason,extra={})=>({ok:false,reason,profile,...extra});
+ const s=engine.state,profile=frontlineProfile(engine.data,source,skill,id,engine.state.battle),units=frontlineUnits(s),from=origin??frontPosition(s,source),fail=(reason,extra={})=>({ok:false,reason,profile,...extra});
  if(!battleAlive(s,source)||!from)return fail('行動者がいません。');
  let selected=units.find(u=>[unitKey(u),u.instance??u.id].includes(selection)),aim,enemy;
  if(skill.target==='self')selected=source;
@@ -55,7 +74,7 @@ export function frontlineTargetPlan(engine,source,skill,id,selection,{limit=skil
  return {ok:true,...details};
 }
 export function frontlineSelections(engine,source,skill,id,options={}){
- const p=frontlineProfile(engine.data,source,skill,id),units=frontlineUnits(engine.state).filter(u=>acceptsTarget(engine.state,source,skill,p,u)&&(options.anySide||p.friendlyFire||(Boolean(u.instance)===Boolean(source.instance))===['ally','all_allies'].includes(skill.target)));
+ const p=frontlineProfile(engine.data,source,skill,id,engine.state.battle),units=frontlineUnits(engine.state).filter(u=>acceptsTarget(engine.state,source,skill,p,u)&&(options.anySide||p.friendlyFire||(Boolean(u.instance)===Boolean(source.instance))===['ally','all_allies'].includes(skill.target)));
  if(skill.selection==='random_distinct'&&!options?.anySide){
    const plan=frontlineTargetPlan(engine,source,skill,id,undefined,options);
    return [{id:'random',...plan}];

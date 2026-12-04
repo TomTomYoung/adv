@@ -57,11 +57,22 @@ export function restorePartyRanks(s){
  f.objects=f.objects.filter((o,i,list)=>list.findIndex(p=>p.side===o.side&&p.depth===o.depth&&p.lane===o.lane)===i);
  f.rows=2;
 }
+// Berg joins as a guard. Keep everyone else's chosen slot and use the nearest free front lane.
+function defaultFrontRanks(cells,placingBerg){
+ const ranks=twoRankPositions(Object.fromEntries(Object.entries(cells).map(([id,p])=>[id,{lane:p.x,depth:p.y}])));
+ const berg=ranks.berg;
+ if(placingBerg&&berg?.depth===1){
+  const occupied=new Set(Object.values(ranks).filter(p=>p.depth===0).map(p=>p.lane));
+  const lane=[0,1,2,3,4].filter(n=>!occupied.has(n)).sort((a,b)=>Math.abs(a-berg.lane)-Math.abs(b-berg.lane)||a-b)[0];
+  if(lane!==undefined)ranks.berg={depth:0,lane};
+ }
+ return ranks;
+}
 export function nextFrontFormation(members,previous={},replace){
  const p=nextFormation(members,Object.fromEntries(Object.entries(previous).map(([id,p])=>[id,{x:p.lane,y:p.depth}])),replace);
- return p&&twoRankPositions(Object.fromEntries(Object.entries(p).map(([id,p])=>[id,{lane:p.x,depth:p.y}])));
+ return p&&defaultFrontRanks(p,!previous.berg);
 }
-export const startingFrontFormation=s=>s.partyFrontlineFormation??twoRankPositions(Object.fromEntries(Object.entries(s.partyFormation).map(([id,p])=>[id,{lane:p.x,depth:p.y}])));
+export const startingFrontFormation=s=>s.partyFrontlineFormation??defaultFrontRanks(s.partyFormation,true);
 export function syncFrontFormation(s,replace){if(s.partyFrontlineFormation)s.partyFrontlineFormation=nextFrontFormation(s.members,s.partyFrontlineFormation,replace);}
 export function setFrontFormation(engine,actor,depth,lane){
  if(!integer(depth,0,1)){engine.notify('味方の前衛か後衛を選んでください。');return false;}
@@ -161,6 +172,6 @@ export function frontlineDefinitionErrors(data){
   errors.push(...frontlineObjectErrors(e.frontlineObjects).map(x=>`${id}: ${x}`));
   errors.push(...frontReactionErrors(e.frontlineReactions,data).map(x=>`${id}: ${x}`));
  }
- const ranges=data.game?.battle?.frontlineWeaponRanges;if(ranges!==undefined&&(!isRecord(ranges)||Object.entries(ranges).some(([id,r])=>!data.jobProfile.equipmentTypes.weapon.includes(id)||!Array.isArray(r)||r.length!==2||!integer(r[0],0,5)||!integer(r[1],r[0],5))))errors.push('前中後衛の武器レンジ不正');
+ const ranges=data.game?.battle?.frontlineWeaponRanges;if(ranges!==undefined&&(!isRecord(ranges)||Object.entries(ranges).some(([id,r])=>(id!=='hammer'&&!data.jobProfile.equipmentTypes.weapon.includes(id))||!Array.isArray(r)||r.length!==2||!integer(r[0],0,5)||!integer(r[1],r[0],5))))errors.push('前中後衛の武器レンジ不正');
  return errors;
 }

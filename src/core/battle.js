@@ -20,7 +20,7 @@ import {EMBER_MOTH, hasWhistled, joinReinforcements, mothSummonPositions, summon
 import {cleanseCandidates, consumeWaterWard, hasActiveStatus, statusLevel} from './status-effects.js';
 import {battleAlive,frontlinePresent,frontlineState,removeFrontline,knockbackFrontline,syncFrontlineDefeats} from './frontline-lifecycle.js';
 import {isFrontline,frontPosition,frontlineUnits,frontlineMovePlan,moveFrontline,prepareFrontlineRound,traceFrontline,frontlineRevivePosition} from './battle-frontline.js';
-import {frontlineTargetPlan,frontlineSelections,frontlineProfile} from './frontline-targeting.js';
+import {frontlineTargetPlan,frontlineSelections,frontlineProfile,frontlineAttackFactor} from './frontline-targeting.js';
 import {resolveFrontlineAttack} from './frontline-resolution.js';
 const spatial=s=>isGrid(s)||isFrontline(s);
 const targetPlan=(...args)=>(isFrontline(args[0].state)?frontlineTargetPlan:gridTargetPlan)(...args);
@@ -366,6 +366,7 @@ function applySkillEffects(engine,source,target,skill,skillId,enemySource,itemId
         continue;
       }
       if (fireRate !== 1) damage = Math.floor(damage * fireRate);
+      if(damage>0&&physical&&skillId==='attack'&&isFrontline(s))damage=Math.max(1,Math.floor(damage*frontlineAttackFactor(engine.data,s,source,target)));
       if(physical)damage=takePhysicalHit(engine.data,b,unitKey(target),damage,dungeonBuffs(engine.data,s));
       if(damage>0 && (b?.traps || trapAction?.bells)){
         const rate=trapDamageRate(engine,source,target,element,projectile,trapAction??{});
@@ -480,7 +481,7 @@ function physicalGuardIntercept(engine,source,targets,skill,id){
   if(source.instance || targets.length!==1 || !target.instance || !battleAlive(s,target) ||
      skill.target!=='enemy' || abilityCategory(id)==='magic' ||
      !skill.effects.some(e=>e.type==='damage' && (e.element==='physical' || e.formula==='physical')))return targets;
-  const profile=isFrontline(s)?frontlineProfile(data,source,skill,id):targetingProfile(data,source,skill,id);
+  const profile=isFrontline(s)?frontlineProfile(data,source,skill,id,s.battle):targetingProfile(data,source,skill,id);
   if(profile.area.shape!=='single')return targets;
   const shell=b.enemies.find(unit=>unit!==target && unit.guard && hasMonsterHabit(data,unit,'rolling_shell') &&
     unit.rollingShellRound!==b.round && battleAlive(s,unit) && !stunned(b,unit) && !statusControl(data,s,unit));

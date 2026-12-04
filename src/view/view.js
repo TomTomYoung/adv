@@ -116,14 +116,14 @@ export class GameView {
     if(this.inventoryAction&&(this.inventoryAction.kind==='buy'?this.tab!=='shop':this.tab!=='bag'))this.inventoryAction=null;
     for(const [id,label] of allTabs){const b=button(label,()=>{this.tab=id;this.render(model);},id===this.tab?'active':'');b.setAttribute('aria-current',id===this.tab?'page':'false');tabs.append(b);}main.append(tabs);
     if(model.town)this.townScene(main,model);
-    // Narrative and battles stay visible even if the player opens a utility tab.
+    // Party management can be opened without dismissing a pending field dialog.
     if(model.battle)this.battle(main,model);
+    else if(this.tab==='party')this.party(main,model);
     else if(model.dialog){if(model.dungeon)this.scene(main,model);this.dialog(main,model.dialog);if(model.commands)this.commandWindow(main,model.commands);}
     else if(this.tab==='location')this.location(main,model);
     else if(this.tab==='explore')this.explore(main,model);
     else if(this.tab==='quests')this.quests(main,model);
     else if(this.tab==='regions')this.regions(main,model);
-    else if(this.tab==='party')this.party(main,model);
     else if(this.tab==='profile')this.profile(main,model);
     else if(this.tab==='bag')this.bag(main,model);
     else if(this.tab==='shop')this.shop(main,model);

@@ -3,7 +3,8 @@ import fs from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import {createQuestTrial,dispatchQuestTrial,questTrialReport} from '../src/application/quest-playtest.js';
 import {data,routes,drain,fight} from '../tests/q008-helpers.mjs';
-import {activeActor} from '../src/core/battle.js';
+import {frontlineMovePlan} from '../src/core/battle-frontline.js';
+import {activeActor,battleSkillPlan} from '../src/core/battle.js';
 import {pathTo,maintainParty} from '../tests/helpers.mjs';
 const catalog=JSON.parse(fs.readFileSync(new URL('../playtests/quest-parties.json',import.meta.url)));
 // Use the roles advertised by the trial presets, including the runesmith's
@@ -28,6 +29,19 @@ function partyFight(g){
         const options=magic.flatMap(k=>enemies.map(e=>({skill:k,target:e.instance,multiplier:e.resist?.[k]??1}))).sort((a,b)=>b.multiplier-a.multiplier);
         ({skill,target}=options[0]);
       }else skill=['pierce','power','venom'].find(k=>skills.includes(k)&&actor.mp>=g.data.skills[k].mp)??'attack';
+    }
+    if(g.state.battle.mode==='frontline'&&!battleSkillPlan(g,id,skill,target).ok){
+      // Retain the chosen attack whenever another opponent is in range.
+      const options=skill==='heal'?living:enemies.map(e=>e.instance);
+      target=options.find(key=>battleSkillPlan(g,id,skill,key).ok);
+      if(!target){
+        skill='attack';target=enemies.find(e=>battleSkillPlan(g,id,skill,e.instance).ok)?.instance;
+      }
+      if(!target){
+        const to={depth:0};
+        if(frontlineMovePlan(g.state,actor,to,g.data).ok){assert.ok(g.dispatch({type:'battle',action:'move',to}));continue;}
+        skill='guard';target=id;
+      }
     }
     assert.ok(g.dispatch({type:'battle',action:'skill',skill,target}),`${id}/${skill}: ${g.state.notice}`);
   }

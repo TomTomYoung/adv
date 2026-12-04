@@ -3,7 +3,7 @@ const button=(text,focus,fn,disabled=false)=>{const b=make('button','',text);b.t
 const refocus=(view,key)=>view.root.querySelector(`[data-focus="${key}"]`)?.focus({preventScroll:true});
 export function renderFormation(view,parent,m){
   const section=make('section','panel-content formation-editor');section.setAttribute('aria-label','戦闘陣形');
-  section.append(make('h2','','戦闘陣形'),make('p','',m.formation.editable?'人物を選び、配置先を選択してください。仲間のいるセルでは位置を交換します。':'保存済みの開始陣形です。変更できるのは町の通常滞在中です。'));
+  section.append(make('h2','','戦闘陣形'),make('p','',m.formation.editable?'人物を選び、配置先を選択してください。仲間のいるセルでは位置を交換します。':'保存済みの開始陣形です。戦闘中は変更できません。'));
   const members=make('div','formation-members');
   for(const a of m.party){const b=button(a.name,`formation:actor:${a.id}`,()=>{view.formationActor=a.id;view.render(m);refocus(view,`formation:actor:${a.id}`);},!m.formation.editable);b.setAttribute('aria-pressed',String(view.formationActor===a.id));members.append(b);}section.append(members);
   const grid=make('div','formation-grid');grid.setAttribute('aria-label','前衛・中衛・後衛、各5列');

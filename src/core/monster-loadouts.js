@@ -4,7 +4,7 @@ const carriedArms = {
   wax_shield: {name:'蜜蝋塗りの木盾',material:'wood',type:'shield',stat:'vit',bonus:11},
   flower_lance: {name:'花紋の長槍',material:'wood',type:'spear',stat:'str',bonus:9},
   needle_rapier: {name:'針折りの細剣',material:'iron',type:'sword',stat:'agi',bonus:6},
-  grail_mace: {name:'聖杯守の鎚',material:'iron',type:'tool',stat:'str',bonus:7},
+  grail_mace: {name:'聖杯守の鎚',material:'iron',type:'hammer',stat:'str',bonus:7},
   mourning_blade: {name:'喪章の大剣',material:'iron',type:'sword',stat:'str',bonus:12},
   reed_yari: {name:'竹柄の足軽槍',material:'wood',type:'spear',stat:'str',bonus:4},
   pavise: {name:'陣笠の大盾',material:'wood',type:'shield',stat:'vit',bonus:10},
@@ -33,7 +33,7 @@ const carriedArms = {
   moon_sickle:  {name:'月牙鎌',material:'iron',type:'sickle',stat:'agi',bonus:5},
   bat_crossbow: {name:'梢の小弩',material:'wood',type:'bow',stat:'str',bonus:5},
   beak_lance:   {name:'白骨の長槍',material:'bone',type:'spear',stat:'str',bonus:8},
-  scale_maul:   {name:'鉄帯の戦槌',material:'iron',type:'tool',stat:'str',bonus:10},
+  scale_maul:   {name:'鉄帯の戦槌',material:'iron',type:'hammer',stat:'str',bonus:10},
   twin_rings:   {name:'潮輪二枚',material:'iron',type:'thrown',stat:'str',bonus:6}
 };
 export const materialNames = {iron:'鉄',bone:'骨',wood:'木'};
