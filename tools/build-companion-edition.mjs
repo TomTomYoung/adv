@@ -1,3 +1,4 @@
+import {connectAdaField} from '../authoring/editions/e2/companions/ada-field-routes.mjs';
 import {addFieldCast} from './build-field-routes.mjs';
 import ferryQuest from '../authoring/editions/e2/story-q114.mjs';
 import snowQuest from '../authoring/editions/e2/story-q113.mjs';
@@ -60,6 +61,7 @@ export async function companionBundle(){
  const actors=JSON.parse(await fs.readFile(path.join(root,'data/actors.json'),'utf8'));
  const characters=Object.fromEntries(Object.keys(arcs).map(actor=>[`e2_${actor}`,{id:`e2_${actor}`,name:names[actor],portrait:actors[actor==='mika'?'mica':actor].portrait,role:'第2版・仲間連作',goal:arcs[actor][0].title,detail:'既存のプレイアブル人物と同一。能力・加入条件は変更しない。'}]));
  const quests=Object.entries(arcs).flatMap(([actor,episodes])=>episodes.map((s,index)=>compileEpisode(s,actor,index)));
+ for(const quest of quests.filter(q=>q.model.companion==='ada'))connectAdaField(quest,characters);
  if(quests.length!==80||Object.values(arcs).some(a=>a.length!==10))throw Error('仲間連作は8人各10件');
  characters[guideNoa.id]=guideNoa;
  characters[shelteredCrew.id]=shelteredCrew;
@@ -79,10 +81,11 @@ export async function companionBundle(){
 function document(actor,quests){
  const lines=[`# ${names[actor]}の第2版・全10クエスト`,'','[連作の入口](COMPANION_QUESTS.md)。作者用の分岐全文を含む。シナリオモデルv1.2bで設計し、[GAMEBOOK文章モデル](../../PROSE_MODEL_V1.md)で改稿。',
   '',`実行原稿：[${actor}.mjs](../../../../authoring/editions/e2/companions/${actor}.mjs)。表示される選択肢は編成・先行結果・所持金で判定する。`,''];
+ if(actor==='ada')lines.push('配管工の同行と訂正文の配達、風車の古い軸、妹の靴、子供と担架係、荷札と包みは、選んだ経路に応じて実際の所在を保存します。旧セーブも進行中の旅程から再開できます。','','[同行・受渡しの定義](../../../../authoring/editions/e2/companions/ada-field-routes.mjs)','');
  for(const q of quests){
   const source=arcs[actor].find(s=>s.number===q.number);
   lines.push(`## ${q.id} ${q.title}`,'',q.unlockHint,'',`開始：${q.story.places.base}。現場：${q.story.places.site}。`,'','### 依頼と現場','',source.entry,'',source.clue,'','### 選択・実行・帰還','');
-  for(const c of source.choices)lines.push(`#### ${c.id}：${c.label}`,'',...(c.when?[`条件：\`${JSON.stringify(c.when)}\`。`,'']:[]),...(c.cost?[`消費：\`${JSON.stringify(c.cost)}\`。`,'']:[]),c.action,'',c.result,'',c.closing,'');
+  for(const c of source.choices)lines.push(`#### ${c.id}：${c.label}`,'',...(c.when?[`条件：\`${JSON.stringify(c.when)}\`。`,'']:[]),...(c.cost?[`消費：\`${JSON.stringify(c.cost)}\`。`,'']:[]),c.action,'',c.result,'',...(c.returnLabel?['帰路：'+c.returnLabel,'']:[]),c.closing,'');
   lines.push('### 設計と保存される違い','',`作者が扱う事実：${q.model.world.truth}`,'',`判定前に渡す情報は現場本文。解決の行為と確認は各分岐の第1・第2段落、人物の返答は帰還段落。${q.id}のoutcomeに選択IDを保存し、帰還前の中断もresolution・所在・観察済み情報で保持する。`,'',`代案：${q.model.authoring.counterfactual}`,'','報酬は各結末10G・各参加者5EXP・宝石0。選択時の費用は別に一回消費する。','');
  }
  return lines.join('\n').trimEnd()+'\n';
