@@ -4,6 +4,7 @@ import test from 'node:test';
 import {guideActor, guideBands, guideGear, loadGuide, monsterFloorText, monsterLevelRows} from '../src/application/labyrinth-guide.js';
 import {floorEncounterGroups} from '../src/core/encounter-groups.js';
 import {hasMonsterHabit} from '../src/core/monster-habits.js';
+import {classSkillPreview} from '../src/application/class-skill-preview.js';
 import {canEquip} from '../src/core/jobs.js';
 import {xpThreshold} from '../src/core/progression.js';
 import {newGame} from './helpers.mjs';
@@ -200,4 +201,24 @@ test('新種13体が両戦闘方式の指定階に出現し、下層でも同じ
     const sections=guideBands(guide,false,mode);
     for(const [id,expected] of Object.entries(ranges))assert.equal(monsterFloorText(sections,id),expected);
   }
+});
+
+test('全クラスの習得表に技能Lv1の対象と性能を表示する', () => {
+  for (const job of Object.values(guide.jobs)) {
+    for (const grant of job.grants) {
+      const preview = classSkillPreview(guide, grant);
+      assert.ok(preview.length > 0, grant.skill);
+      assert.doesNotMatch(preview, /undefined|NaN|\[object Object\]/, grant.skill);
+    }
+  }
+  const preview = id => classSkillPreview(guide, Object.values(guide.jobs).flatMap(job => job.grants).find(g => g.skill === id));
+  assert.match(preview('venom'), /敵1体.*物理15ダメージ.*命中時80%で毒.*巡末HP−3/);
+  assert.match(preview('thundercloud'), /クラシックは敵最大8体.*縦一列の敵最大3体.*クラシック24／フロントライン30/);
+  assert.match(preview('class_skill_rogue_heist'), /物理25ダメージ × 2回/);
+  assert.match(preview('class_skill_bard_anthem'), /味方全体.*HP42回復.*速さ＋30%（3巡）/);
+  assert.match(preview('class_skill_rogue_sidestep'), /味方1人.*肩代わり.*自分に100%で煙幕.*2巡/);
+  assert.match(preview('class_skill_rogue_salvage'), /難度6以下.*Lv2から部品/);
+  assert.match(preview('class_skill_surveyor_chart'), /周囲8マス/);
+  assert.match(preview('ambush'), /40歩.*1回先制/);
+  assert.match(preview('blood_light'), /HP4回復.*HP12消費/);
 });
