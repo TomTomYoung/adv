@@ -60,3 +60,12 @@ test('all abilities exposes overlapping character and class grants and keeps pur
   assert.equal(subset.find(entry=>entry.id==='trip'),skill('trip'));
   assert.deepEqual(files.sort(),['field-magic.json','field-skill.json','index.json','magic.json','skill.json']);
 });
+
+test('typed links prefer the requested category when an item or encounter shares an ID',async t=>{
+  t.mock.method(globalThis,'fetch',async url=>Response.json(await read(url)));
+  const readCategory=battleGuideCatalog('compare');
+  for(const [kind,id] of [['item','potion'],['skill','potion'],['encounter','guard_1'],['enemy','guard_1']]){
+    const entries=await readCategory('e2',kind,id);
+    assert.equal(entries.find(e=>e.id===id)?.category,kind);
+  }
+});

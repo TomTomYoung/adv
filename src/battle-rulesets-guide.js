@@ -1,3 +1,4 @@
+import {guideLink} from './view/guide-links.js';
 import {portraitRanks} from './view/encounter-portraits.js';
 import {abilityKinds,battleGuideCatalog} from './battle-guide-catalog.js';
 import {matrixKind,matrixSections,performanceMatrix} from './application/battle-ruleset-matrix.js';
@@ -46,12 +47,21 @@ function updateOwners(){
 }
 
 function updateLinks(){
+  const source=$('source').value,owner=$('owner').value;
+  const related=$('owner-guide');
+  related.replaceChildren();
+  related.hidden=!abilityFilterActive()||!owner||!['personal','class','training'].includes(source);
+  if(!related.hidden){
+    const name=$('owner').selectedOptions[0].textContent;
+    related.append(source==='personal'?guideLink(name+'のキャラ図鑑','allies',owner):guideLink(name+'のクラス図鑑','classes',owner));
+  }
   for(const link of document.querySelectorAll('[data-mode]')){
     const next=new URL(location.pathname,location.href),target=link.dataset.mode;
     if(target!=='compare')next.searchParams.set('mode',target);
     const kind=target==='compare'&&$('kind').value==='equipment'?'item':$('kind').value;
     if(kind!=='magic')next.searchParams.set('kind',kind);
-    if($('query').value)next.searchParams.set('q',$('query').value);
+    if(requestedId)next.searchParams.set('id',requestedId);
+    else if($('query').value)next.searchParams.set('q',$('query').value);
     if($('edition').value!=='e2')next.searchParams.set('edition',$('edition').value);
     if(abilityFilterActive()&&$('source').value){
       next.searchParams.set('source',$('source').value);
@@ -87,6 +97,30 @@ function buildMatrix(){
   matrix=performanceMatrix(filteredEntries,$('kind').value,mode,$('matrix-section').value);
 }
 
+function entryGuideLinks(entry){
+  const links=[];
+  const add=(name,section,id)=>links.push(guideLink(name,section,id));
+  if(entry.equipment)add('装備できるクラス','classes/equipment',entry.id);
+  if(entry.category==='enemy')add(entry.name+'の魔物図鑑','monsters',entry.id);
+  if(entry.category==='encounter'){
+    add('魔物編成','enemies');
+    const members=new Map(entry.portraits?.flat().map(member=>[member.id,member.name]));
+    for(const [id,name] of members)add(name,'monsters',id);
+  }
+  const owners=entry.skillSources;
+  if(owners){
+    for(const [id,name] of Object.entries({...owners.class,...owners.training}))add(name,'classes',id);
+    for(const [id,name] of Object.entries(owners.personal??{}))add(name,'allies',id);
+    if(entry.category==='skill'&&entry.id.startsWith('trap_')&&owners.personal?.nio)add('罠表','traps');
+    if(entry.category==='skill'&&entry.id.startsWith('medicine_')&&owners.personal?.toma)add('薬表','medicines');
+  }
+  if(!links.length)return null;
+  const group=element('div');
+  group.className='guide-links';
+  group.append(...links);
+  return group;
+}
+
 function matrixView(rows){
   const kind=$('kind').selectedOptions[0].textContent;
   const region=element('div'),label=modeLink.textContent+'・'+kind;
@@ -94,13 +128,15 @@ function matrixView(rows){
   region.setAttribute('role','region');region.setAttribute('aria-label',label+'のスクロール領域');
   const table=element('table'),head=table.createTHead().insertRow();
   table.setAttribute('aria-label',label);
-  for(const column of ['名前',...matrix.columns]){
+  const links=rows.map(({entry})=>entryGuideLinks(entry)),withLinks=links.some(Boolean);
+  for(const column of ['名前',...matrix.columns,...(withLinks?['関連図鑑']:[])]){
     const cell=element('th',column);cell.scope='col';head.append(cell);
   }
   const body=table.createTBody();
-  for(const {entry,values} of rows){
+  for(const [index,{entry,values}] of rows.entries()){
     const tr=body.insertRow(),name=element('th',entry.name);name.scope='row';tr.append(name);
     for(const column of matrix.columns)tr.append(element('td',values.get(column)?.join(' ／ ')??'—'));
+    if(withLinks)tr.insertCell().append(links[index]??'—');
   }
   region.append(table);return region;
 }
@@ -138,14 +174,20 @@ function entryView(entry,open){
   const node=element('details');node.className='entry';
   const summary=element('summary');summary.append(element('strong',entry.name),element('span',entry.detail));node.append(summary);
   if(entry.portraits)summary.append(portraitRanks(entry.portraits,false));
-  const show=()=>{if(node.open&&!node.querySelector('table'))node.append(tableFor(entry));};
+  const show=()=>{
+    if(!node.open||node.querySelector('table'))return;
+    const links=entryGuideLinks(entry);
+    if(links){links.prepend(element('strong','関連図鑑'));node.append(links);}
+    node.append(tableFor(entry));
+  };
   node.addEventListener('toggle',show);node.open=open;show();return node;
 }
 function render(){
   if(loading)return;
   const term=$('query').value.trim().toLowerCase(),kind=$('kind').value;
   $('group-note').hidden=kind!=='encounter'||singleMode;
-  const rows=singleMode?matrix.rows.filter(row=>row.entry.search.includes(term)):filteredEntries.filter(e=>e.search.includes(term));
+  const matches=entry=>requestedId?entry.id===requestedId:entry.search.includes(term);
+  const rows=singleMode?matrix.rows.filter(row=>matches(row.entry)):filteredEntries.filter(matches);
   const size=$('page-size').value==='all'?Math.max(1,rows.length):Number($('page-size').value);
   const start=page*size,end=Math.min(start+size,rows.length);
   $('summary').textContent=rows.length?rows.length+'件中 '+(start+1)+'〜'+end+'件':'該当なし';
@@ -162,12 +204,13 @@ async function load(){
   try{
     const result=await readCategory(edition,$('kind').value,requestedId);if(current!==request)return;
     entries=result;page=0;loading=false;
-    if(requestedId){const entry=entries.find(e=>e.id===requestedId);if(entry){$('kind').value=singleMode?matrixKind(entry):entry.category;$('query').value=entry.id;}requestedId=null;}
+    if(requestedId){const entry=entries.find(e=>e.id===requestedId);if(entry){$('kind').value=singleMode?matrixKind(entry):entry.category;$('query').value=entry.id;}else $('query').value=requestedId;}
     updateOwners();prepareResults();
     updateLinks();render();
   }catch(error){if(current===request){loading=false;$('summary').textContent=error.message;}}
 }
 $('kind').addEventListener('change',()=>{
+  if(requestedId)$('query').value='';
   requestedId=null;requestedSection=null;$('matrix-section').value='';
   if(!abilityFilterActive())$('source').value='';
   rememberFilters();load();
@@ -178,7 +221,7 @@ $('source').addEventListener('change',()=>{
 $('owner').addEventListener('change',()=>{page=0;prepareResults();rememberFilters();render();});
 $('page-size').addEventListener('change',()=>{page=0;rememberFilters();render();});
 $('matrix-section').addEventListener('change',()=>{page=0;buildMatrix();rememberFilters();render();});
-$('query').addEventListener('input',()=>{page=0;rememberFilters();render();});
+$('query').addEventListener('input',()=>{requestedId=null;page=0;rememberFilters();render();});
 $('edition').addEventListener('change',()=>{rememberFilters();load();});
 function updateSharedVisibility(){
   $('results').classList.toggle('differences-only',$('hide-shared').checked);
