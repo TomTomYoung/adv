@@ -8691,7 +8691,7 @@ export const RELOCATED_CAST_REVIEW={
   "next": "9場面の表示、全10旅程、敗北後の再戦と入口帰還、逃走後の契約相談、3結末と改訂2保存を検証する。次工程はq188の原稿・全場面の出演監査。"
 },
   q188:{
-  "sourceSha256": "b3650034aadd8a5ad9e40ca46db7768098395363a65e10ecde7c06b17cfa8c40",
+  "sourceSha256": "6c4c2174af7a98ac7c21e798049a64e0ce3aa9e4638581fb2aca3e790b56586d",
   "identityNotes": [
     "原稿authoring/reference/volume-09.mdのGQ088、初版q188、現行全10場面・9旅程・4結末を精読した。",
     "帰還兵ラフは既存soldierの全行程に同行する。妻wifeと弟brotherの個別聞き取り・合流・別居後の所在を保持する。弟は妻の恋人ではなく、妻自身の怪我が棚と席を変えた理由である。",

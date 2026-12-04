@@ -293,3 +293,20 @@ for(const [q,travel,action,member] of [
   assert.equal(restored.state.stories[q].values[member],travel);
   assert.equal(restored.state.stories[q].values.partyAt,'transit');
 });
+
+test('q199 the council only proposes a price; Mill can answer at her repair desk after the return',()=>{
+  const q='q199',g=ready(q),v=()=>g.state.stories[q].values,gold=g.state.gold;
+  choose(g,q,'handoff');assert.equal(g.dispatch({type:'choose',id:'offer'}),false);
+  choose(g,q,'plan');choose(g,q,'back');assert.equal(g.dispatch({type:'choose',id:'offer'}),false);
+  choose(g,q,'plan');choose(g,q,'perform');checkpoint(g);
+  assert.equal(v().futureResidentAt,'future');assert.equal(v().partyAt,'council');assert.equal(v().consent,false);
+  depart(g,'continue');checkpoint(g);assert.equal(v().consent,false);
+  assert.equal(g.dispatch({type:'choose',id:'offer'}),false);arrive(g,q);
+  assert.equal(v().consent,false);assert.equal(g.dispatch({type:'choose',id:'tower'}),false);
+  const offered=g.save();
+  for(const ending of ['small','store']){g.load(offered);choose(g,q,ending);assert.equal(g.state.quests[q].outcome,ending);assert.equal(v().consent,false);}
+  g.load(offered);choose(g,q,'offer');assert.equal(v().consent,true);assert.equal(v().partyAt,'future');assert.equal(g.state.gold,gold);
+  choose(g,q,'continue');choose(g,q,'tower');choose(g,q,'back');assert.equal(g.state.gold,gold);
+  choose(g,q,'tower');choose(g,q,'perform');assert.equal(g.state.gold,gold-40+data.quests[q].outcomes.tower.gold);
+  assert.equal(g.state.quests[q].outcome,'tower');checkpoint(g);
+});

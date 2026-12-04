@@ -148,8 +148,8 @@
           }
         },
         {
-          "id": "future_plan_done",
-          "script": "q199.field.future_plan_done",
+          "id": "future_plan_site",
+          "script": "q199.field.future_plan_site",
           "assertion": {
             "title": "町の当番会所",
             "place": "council",
@@ -176,8 +176,8 @@
           }
         },
         {
-          "id": "future_plan_site",
-          "script": "q199.field.future_plan_site",
+          "id": "future_plan_done",
+          "script": "q199.field.future_plan_done",
           "assertion": {
             "title": "町の当番会所",
             "place": "council",
@@ -210,6 +210,34 @@
             "title": "大時計塔",
             "place": "tower",
             "cast": [],
+            "requires": true
+          }
+        },
+        {
+          "id": "future_agreed",
+          "script": "q199.field.future_agreed",
+          "assertion": {
+            "title": "ミルの修理机",
+            "place": "future",
+            "cast": [
+              {
+                "entity": "futureResident",
+                "when": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q199.values.futureResidentAt"
+                  },
+                  "right": "future"
+                },
+                "display": {
+                  "x": 50,
+                  "y": 10,
+                  "scale": 1,
+                  "cardScale": 1,
+                  "layer": 0
+                }
+              }
+            ],
             "requires": true
           }
         },
@@ -266,8 +294,8 @@
         }
       },
       {
-        "id": "future_plan_done",
-        "script": "q199.field.future_plan_done",
+        "id": "future_plan_site",
+        "script": "q199.field.future_plan_site",
         "assertion": {
           "title": "町の当番会所",
           "place": "council",
@@ -294,8 +322,8 @@
         }
       },
       {
-        "id": "future_plan_site",
-        "script": "q199.field.future_plan_site",
+        "id": "future_plan_done",
+        "script": "q199.field.future_plan_done",
         "assertion": {
           "title": "町の当番会所",
           "place": "council",
@@ -328,6 +356,34 @@
           "title": "大時計塔",
           "place": "tower",
           "cast": [],
+          "requires": true
+        }
+      },
+      {
+        "id": "future_agreed",
+        "script": "q199.field.future_agreed",
+        "assertion": {
+          "title": "ミルの修理机",
+          "place": "future",
+          "cast": [
+            {
+              "entity": "futureResident",
+              "when": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q199.values.futureResidentAt"
+                },
+                "right": "future"
+              },
+              "display": {
+                "x": 50,
+                "y": 10,
+                "scale": 1,
+                "cardScale": 1,
+                "layer": 0
+              }
+            }
+          ],
           "requires": true
         }
       },
@@ -455,40 +511,23 @@
         ]
       },
       {
-        "id": "future_plan_done",
-        "text": "維持当番が決まり、ミルは40Gでの譲渡なら自分の工房を続けられると同意した。",
-        "options": [
-          {
-            "id": "continue",
-            "text": "ミルの修理机へ",
-            "to": "future",
-            "action": "future_plan_done_continue"
-          }
-        ]
-      },
-      {
         "id": "future_plan_site",
         "text": "買い取りと塔の維持当番を相談する。",
         "options": [
           {
             "id": "perform",
-            "text": "町の維持当番を決め、娘へ買い取りを相談する",
+            "text": "町の維持当番と、40Gでの買い取り条件を決める",
             "to": "future_plan_done",
             "action": "future_plan_site_perform",
             "when": {
-              "op": "and",
-              "args": [
-                {
-                  "op": "not",
-                  "arg": {
-                    "op": "eq",
-                    "left": {
-                      "ref": "stories.q199.values.consent"
-                    },
-                    "right": true
-                  }
-                }
-              ]
+              "op": "not",
+              "arg": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q199.values.consent"
+                },
+                "right": true
+              }
             }
           },
           {
@@ -496,6 +535,18 @@
             "text": "ミルの修理机へ戻る",
             "to": "future",
             "action": "future_plan_site_back"
+          }
+        ]
+      },
+      {
+        "id": "future_plan_done",
+        "text": "町が塔の維持を引き受けた。40Gで買い取る案を持って、ミルの返事を聞きに戻る。",
+        "options": [
+          {
+            "id": "continue",
+            "text": "買い取り案を持ってミルの修理机へ戻る",
+            "to": "future",
+            "action": "future_plan_done_continue"
           }
         ]
       },
@@ -530,6 +581,18 @@
         ]
       },
       {
+        "id": "future_agreed",
+        "text": "「町が塔の面倒を見てくれるなら、私はここで小時計を直せます。部品は40Gでお譲りします」とミルが答えた。",
+        "options": [
+          {
+            "id": "continue",
+            "text": "部品の使い道を決める",
+            "to": "future",
+            "action": "future_agreed_continue"
+          }
+        ]
+      },
+      {
         "id": "future",
         "text": "部品を相続するのはミルだ。町が塔を望むなら部品の買い取りと維持当番を用意し、本人に選んでもらう。",
         "options": [
@@ -553,19 +616,14 @@
             "to": "future_plan_site",
             "action": "future_plan",
             "when": {
-              "op": "and",
-              "args": [
-                {
-                  "op": "not",
-                  "arg": {
-                    "op": "eq",
-                    "left": {
-                      "ref": "stories.q199.values.consent"
-                    },
-                    "right": true
-                  }
-                }
-              ]
+              "op": "not",
+              "arg": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q199.values.consent"
+                },
+                "right": true
+              }
             }
           },
           {
@@ -582,6 +640,56 @@
                     "ref": "stories.q199.values.consent"
                   },
                   "right": true
+                }
+              ]
+            }
+          },
+          {
+            "id": "offer",
+            "text": "町の維持当番と40Gの条件を伝え、ミルの返事を聞く",
+            "to": "future_agreed",
+            "action": "future_offer",
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "contains",
+                  "left": {
+                    "ref": "stories.q199.events"
+                  },
+                  "right": "future_plan_done_continue"
+                },
+                {
+                  "op": "not",
+                  "arg": {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q199.values.consent"
+                    },
+                    "right": true
+                  }
+                }
+              ]
+            },
+            "visibleWhen": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "contains",
+                  "left": {
+                    "ref": "stories.q199.events"
+                  },
+                  "right": "future_plan_done_continue"
+                },
+                {
+                  "op": "not",
+                  "arg": {
+                    "op": "eq",
+                    "left": {
+                      "ref": "stories.q199.values.consent"
+                    },
+                    "right": true
+                  }
                 }
               ]
             }
@@ -1073,41 +1181,6 @@
         }
       ]
     },
-    "q199.field.future_plan_done": {
-      "storyQuest": "q199",
-      "commands": [
-        {
-          "op": "story.scene",
-          "quest": "q199",
-          "scene": "future_plan_done"
-        },
-        {
-          "op": "narrate",
-          "text": "維持当番が決まり、ミルは40Gでの譲渡なら自分の工房を続けられると同意した。"
-        },
-        {
-          "op": "choice",
-          "options": [
-            {
-              "id": "continue",
-              "text": "ミルの修理机へ",
-              "storyAction": {
-                "quest": "q199",
-                "action": "future_plan_done_continue"
-              },
-              "requirement": "",
-              "commands": [
-                {
-                  "op": "story.journey",
-                  "quest": "q199",
-                  "action": "future_plan_done_continue"
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    },
     "q199.field.future_plan_site": {
       "storyQuest": "q199",
       "commands": [
@@ -1125,25 +1198,20 @@
           "options": [
             {
               "id": "perform",
-              "text": "町の維持当番を決め、娘へ買い取りを相談する",
+              "text": "町の維持当番と、40Gでの買い取り条件を決める",
               "storyAction": {
                 "quest": "q199",
                 "action": "future_plan_site_perform"
               },
               "condition": {
-                "op": "and",
-                "args": [
-                  {
-                    "op": "not",
-                    "arg": {
-                      "op": "eq",
-                      "left": {
-                        "ref": "stories.q199.values.consent"
-                      },
-                      "right": true
-                    }
-                  }
-                ]
+                "op": "not",
+                "arg": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q199.values.consent"
+                  },
+                  "right": true
+                }
               },
               "requirement": "",
               "commands": [
@@ -1171,6 +1239,41 @@
                   "op": "story.journey",
                   "quest": "q199",
                   "action": "future_plan_site_back"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "q199.field.future_plan_done": {
+      "storyQuest": "q199",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q199",
+          "scene": "future_plan_done"
+        },
+        {
+          "op": "narrate",
+          "text": "町が塔の維持を引き受けた。40Gで買い取る案を持って、ミルの返事を聞きに戻る。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "continue",
+              "text": "買い取り案を持ってミルの修理机へ戻る",
+              "storyAction": {
+                "quest": "q199",
+                "action": "future_plan_done_continue"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q199",
+                  "action": "future_plan_done_continue"
                 }
               ]
             }
@@ -1299,6 +1402,45 @@
         }
       ]
     },
+    "q199.field.future_agreed": {
+      "storyQuest": "q199",
+      "commands": [
+        {
+          "op": "story.scene",
+          "quest": "q199",
+          "scene": "future_agreed"
+        },
+        {
+          "op": "narrate",
+          "text": "「町が塔の面倒を見てくれるなら、私はここで小時計を直せます。部品は40Gでお譲りします」とミルが答えた。"
+        },
+        {
+          "op": "choice",
+          "options": [
+            {
+              "id": "continue",
+              "text": "部品の使い道を決める",
+              "storyAction": {
+                "quest": "q199",
+                "action": "future_agreed_continue"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q199",
+                  "action": "future_agreed_continue"
+                },
+                {
+                  "op": "jump",
+                  "script": "q199.field.future"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "q199.field.future": {
       "storyQuest": "q199",
       "commands": [
@@ -1364,19 +1506,14 @@
                 "action": "future_plan"
               },
               "condition": {
-                "op": "and",
-                "args": [
-                  {
-                    "op": "not",
-                    "arg": {
-                      "op": "eq",
-                      "left": {
-                        "ref": "stories.q199.values.consent"
-                      },
-                      "right": true
-                    }
-                  }
-                ]
+                "op": "not",
+                "arg": {
+                  "op": "eq",
+                  "left": {
+                    "ref": "stories.q199.values.consent"
+                  },
+                  "right": true
+                }
               },
               "requirement": "",
               "commands": [
@@ -1412,6 +1549,70 @@
                   "op": "story.journey",
                   "quest": "q199",
                   "action": "future_tower"
+                }
+              ]
+            },
+            {
+              "id": "offer",
+              "text": "町の維持当番と40Gの条件を伝え、ミルの返事を聞く",
+              "storyAction": {
+                "quest": "q199",
+                "action": "future_offer"
+              },
+              "condition": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "contains",
+                    "left": {
+                      "ref": "stories.q199.events"
+                    },
+                    "right": "future_plan_done_continue"
+                  },
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "stories.q199.values.consent"
+                      },
+                      "right": true
+                    }
+                  }
+                ]
+              },
+              "visibleWhen": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "contains",
+                    "left": {
+                      "ref": "stories.q199.events"
+                    },
+                    "right": "future_plan_done_continue"
+                  },
+                  {
+                    "op": "not",
+                    "arg": {
+                      "op": "eq",
+                      "left": {
+                        "ref": "stories.q199.values.consent"
+                      },
+                      "right": true
+                    }
+                  }
+                ]
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q199",
+                  "action": "future_offer"
+                },
+                {
+                  "op": "jump",
+                  "script": "q199.field.future_agreed"
                 }
               ]
             }
@@ -1546,15 +1747,6 @@
                           ]
                         },
                         {
-                          "equals": "future_plan_done",
-                          "commands": [
-                            {
-                              "op": "jump",
-                              "script": "q199.field.future_plan_done"
-                            }
-                          ]
-                        },
-                        {
                           "equals": "future_plan_site",
                           "commands": [
                             {
@@ -1564,11 +1756,29 @@
                           ]
                         },
                         {
+                          "equals": "future_plan_done",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q199.field.future_plan_done"
+                            }
+                          ]
+                        },
+                        {
                           "equals": "future_tower_site",
                           "commands": [
                             {
                               "op": "jump",
                               "script": "q199.field.future_tower_site"
+                            }
+                          ]
+                        },
+                        {
+                          "equals": "future_agreed",
+                          "commands": [
+                            {
+                              "op": "jump",
+                              "script": "q199.field.future_agreed"
                             }
                           ]
                         },
@@ -1736,7 +1946,7 @@
         "cast": [],
         "requires": true
       },
-      "future_plan_done": {
+      "future_plan_site": {
         "title": "町の当番会所",
         "place": "council",
         "cast": [
@@ -1760,7 +1970,7 @@
         ],
         "requires": true
       },
-      "future_plan_site": {
+      "future_plan_done": {
         "title": "町の当番会所",
         "place": "council",
         "cast": [
@@ -1788,6 +1998,30 @@
         "title": "大時計塔",
         "place": "tower",
         "cast": [],
+        "requires": true
+      },
+      "future_agreed": {
+        "title": "ミルの修理机",
+        "place": "future",
+        "cast": [
+          {
+            "entity": "futureResident",
+            "when": {
+              "op": "eq",
+              "left": {
+                "ref": "stories.q199.values.futureResidentAt"
+              },
+              "right": "future"
+            },
+            "display": {
+              "x": 50,
+              "y": 10,
+              "scale": 1,
+              "cardScale": 1,
+              "layer": 0
+            }
+          }
+        ],
         "requires": true
       },
       "future": {
@@ -1843,9 +2077,27 @@
         },
         "depart": []
       },
-      "future_plan_done_continue": {
+      "future_plan_site_perform": {
         "from": [
-          "future_plan_done"
+          "future_plan_site"
+        ],
+        "to": "future_plan_done",
+        "requires": {
+          "op": "not",
+          "arg": {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q199.values.consent"
+            },
+            "right": true
+          }
+        },
+        "effects": [],
+        "once": false
+      },
+      "future_plan_site_back": {
+        "from": [
+          "future_plan_site"
         ],
         "to": "future",
         "requires": true,
@@ -1870,38 +2122,9 @@
         },
         "depart": []
       },
-      "future_plan_site_perform": {
+      "future_plan_done_continue": {
         "from": [
-          "future_plan_site"
-        ],
-        "to": "future_plan_done",
-        "requires": {
-          "op": "and",
-          "args": [
-            {
-              "op": "not",
-              "arg": {
-                "op": "eq",
-                "left": {
-                  "ref": "stories.q199.values.consent"
-                },
-                "right": true
-              }
-            }
-          ]
-        },
-        "effects": [
-          {
-            "op": "set",
-            "key": "consent",
-            "value": true
-          }
-        ],
-        "once": false
-      },
-      "future_plan_site_back": {
-        "from": [
-          "future_plan_site"
+          "future_plan_done"
         ],
         "to": "future",
         "requires": true,
@@ -1982,6 +2205,15 @@
         },
         "depart": []
       },
+      "future_agreed_continue": {
+        "from": [
+          "future_agreed"
+        ],
+        "to": "future",
+        "requires": true,
+        "effects": [],
+        "once": false
+      },
       "future_small": {
         "from": [
           "future"
@@ -2018,19 +2250,14 @@
         ],
         "to": "future_plan_site",
         "requires": {
-          "op": "and",
-          "args": [
-            {
-              "op": "not",
-              "arg": {
-                "op": "eq",
-                "left": {
-                  "ref": "stories.q199.values.consent"
-                },
-                "right": true
-              }
-            }
-          ]
+          "op": "not",
+          "arg": {
+            "op": "eq",
+            "left": {
+              "ref": "stories.q199.values.consent"
+            },
+            "right": true
+          }
         },
         "effects": [
           {
@@ -2090,6 +2317,42 @@
           "companions": []
         },
         "depart": []
+      },
+      "future_offer": {
+        "from": [
+          "future"
+        ],
+        "to": "future_agreed",
+        "requires": {
+          "op": "and",
+          "args": [
+            {
+              "op": "contains",
+              "left": {
+                "ref": "stories.q199.events"
+              },
+              "right": "future_plan_done_continue"
+            },
+            {
+              "op": "not",
+              "arg": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q199.values.consent"
+                },
+                "right": true
+              }
+            }
+          ]
+        },
+        "effects": [
+          {
+            "op": "set",
+            "key": "consent",
+            "value": true
+          }
+        ],
+        "once": true
       }
     },
     "endings": {
