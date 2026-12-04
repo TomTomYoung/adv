@@ -2,7 +2,7 @@ import {frontlineProfile} from '../core/frontline-targeting.js';
 import {elementLabels} from './skill-effects.js';
 import {torchTargetLabels} from './monster-catalog.js';
 import {effectSection} from './ruleset-effects.js';
-import {amountList,rangeText,section,targets,times,weapons,yesNo} from './ruleset-values.js';
+import {amountList,percent,rangeText,section,targets,times,weapons,yesNo} from './ruleset-values.js';
 
 const shapes={single:'単体',row:'狙った敵と同じ前衛・中衛・後衛の一列',column:'狙った対象と横位置が同じ前後の全員',side_all:'対象側の全体',cross4:'中心と上下左右の隣',around8:'中心と周囲8か所'};
 const orders={front_to_back:'前衛から後衛。同じ列は左から',back_to_front:'後衛から前衛。同じ列は左から',left_to_right:'左から右。同じ横位置は前衛から',right_to_left:'右から左。同じ横位置は前衛から'};
@@ -110,17 +110,31 @@ function fieldSection(data,s){
   if(s.cue)g.add('演出',({light:'光',heal:'回復',unlock:'解放',item:'アイテム',guard:'防御'})[s.cue]);
   return g;
 }
+function statusApplications(data, effects, recipient){
+  return (effects??[]).filter(effect=>effect.type==='status').map(effect=>{
+    const name=data.statuses[effect.status].name;
+    const level=(effect.level??1)>1?'Lv'+effect.level:'';
+    return recipient+'に'+percent(effect.chance??1)+'の確率で'+name+level+'を付与';
+  });
+}
+
 export function skillEntry(data,id,s,field=false){
   const {group,caps}=access(data,id,s,field),groups=[];
   const levels=s.maxSkillLevel??(s.levels||s.levelUp?3:1);
-  let current={...s};
+  let current={...s},baseApplications=[];
   for(let n=1;n<=levels;n++){
     current={...current,...s.levels?.[n]};
     const spec=current,parts=[coreRows(data,id,spec,field)];
     if(field)parts.push(fieldSection(data,spec));
     else{
       const p=frontlineProfile(data,{equipment:{}},spec,id);
-      parts.push(targeting(data,id,spec,p,caps));
+      const targetGroup=targeting(data,id,spec,p,caps);
+      const recipient=['enemy','all_enemies'].includes(spec.target)?'命中した対象':targets[spec.target];
+      const applications=[...statusApplications(data,spec.effects,recipient),...statusApplications(data,spec.selfEffects,'使用者自身')];
+      if(n===1)baseApplications=applications;
+      for(const rate of applications)targetGroup.add('状態付与率',rate);
+      if(applications.length)targetGroup.add('状態付与の条件','付与を判定する時点で対象が生存し、その状態が有効であること。');
+      parts.push(targetGroup);
       const hits=section('攻撃の設定');hits.add(id==='armadillo_rampage'?'1行動の打撃回数':'対象ごとの打撃回数',id==='armadillo_rampage'?'2回または3回（各50%）':spec.hitCount??1);
       hits.add('投射・投擲に該当',id==='attack'?'弓装備時。魔物は弩車の発射時':yesNo(spec.projectile));
       if(spec.effects.some(e=>e.type==='damage')){
@@ -155,5 +169,6 @@ export function skillEntry(data,id,s,field=false){
   if(levels>1)group.add('技能レベル上限',levels);
   if(s.growthDisplay)group.add('成長情報の表示',s.growthDisplay==='full'?'全段階を表示':s.growthDisplay);
   group.add('識別ID',id);groups.push(group);
-  return {id,name:s.name,detail,groups};
+  const summary=baseApplications.length?detail+baseApplications.join('。')+'。':detail;
+  return {id,name:s.name,detail:summary,groups};
 }
