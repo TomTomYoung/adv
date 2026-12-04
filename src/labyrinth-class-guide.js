@@ -1,3 +1,4 @@
+import {classSkillExampleNote, classSkillPreview} from './application/class-skill-preview.js';
 import {passiveText} from './application/job-passives.js';
 import {frontlineWeaponRange} from './core/frontline-targeting.js';
 import {lessonPrice} from './core/expedition.js';
@@ -49,9 +50,9 @@ function skillTable(data, job) {
   const rows = [...job.grants].sort((a, b) => a.level - b.level).map(grant => {
     const id = grant.skill, field = grant.api !== 'battle.skill', kind = abilityKind(id, field);
     const spec = (field ? data.fieldAbilities : data.skills)[id];
-    return [tableLink(spec.name, {kind, id, source:'class', owner:job.id}), grant.level, kindNames[kind], spec.mp];
+    return [tableLink(spec.name, {kind, id, source:'class', owner:job.id}), classSkillPreview(data, grant), grant.level, kindNames[kind], spec.mp];
   });
-  return comparisonTable('class-skills', 'クラススキル', ['技能名', '習得Lv', '種別', '消費MP'], rows);
+  return comparisonTable('class-skills', 'クラススキル', ['技能名', '対象・効果の目安', '習得Lv', '種別', '消費MP'], rows);
 }
 
 function equipmentTable(data, job) {
@@ -127,7 +128,7 @@ function classSheet(data, job) {
   const all = tableLink(job.name + 'のスキル性能表', {kind:'abilities', source:'class', owner:job.id});
   card.append(head, section('在職中の特性', node('p', passiveText(job.passives).join(' ／ ') || 'なし')),
     section('人物Lvが1上がるごとの成長', growth, node('small', '小数は累積し、合計の整数部分が能力に加算されます。')),
-    section('装備できる種類', ...equip, equipmentTable(data, job)), section('クラススキル', all, skillTable(data, job)));
+    section('装備できる種類', ...equip, equipmentTable(data, job)), section('クラススキル', all, node('p', classSkillExampleNote, 'note'), skillTable(data, job)));
   card.append(section('技能店で習得', lessonTable(data, job)));
   const actors = node('div', undefined, 'guide-links');
   for (const [id, actor] of Object.entries(data.actors)) {
