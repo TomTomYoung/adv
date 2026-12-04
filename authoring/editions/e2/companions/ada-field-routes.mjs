@@ -82,7 +82,8 @@ export function connectAdaField(quest,characters){
   for(const [sceneId,scene] of Object.entries(story.scenes)){
     const group=scene.place==='site'?'site':sceneId.startsWith('home_')?'home':'entry';
     const participants=field.cast[sceneId]??field.cast[group]??[];
-    const cast=['companion',...participants],positions=cast.length===3?[22,50,78]:cast.length===2?[31,69]:[50];
+    // Keep the two guest nameplates on opposite sides of Ada's portrait.
+    const cast=['companion',...participants],positions=cast.length===3?[50,22,78]:cast.length===2?[31,69]:[50];
     scene.cast=cast.map((entity,i)=>({entity,display:{x:positions[i]}}));
   }
   function remember(entity,destination,when){
