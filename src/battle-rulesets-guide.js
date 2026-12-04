@@ -1,14 +1,14 @@
 import {portraitRanks} from './view/encounter-portraits.js';
-import {loadContent} from './core/loader.js';
-import {battleRuleEntries} from './application/battle-rulesets.js';
+import {battleGuideCatalog} from './battle-guide-catalog.js';
 import {matrixKind,matrixSections,performanceMatrix} from './application/battle-ruleset-matrix.js';
 const $=id=>document.getElementById(id);
 const element=(tag,text)=>{const node=document.createElement(tag);if(text!==undefined)node.textContent=text;return node;};
-const size=25,cache=new Map();
-let entries=[],page=0,request=0;
+const size=25;
+let entries=[],page=0,request=0,loading=false;
 const params=new URLSearchParams(location.search);
 const mode=['classic','frontline'].includes(params.get('mode'))?params.get('mode'):'compare';
 const singleMode=mode!=='compare';
+const readCategory=battleGuideCatalog(mode);
 const modeLink=document.querySelector('[data-mode="'+mode+'"]');
 modeLink.setAttribute('aria-current','page');
 if(singleMode){
@@ -111,6 +111,7 @@ function entryView(entry,open){
   node.addEventListener('toggle',show);node.open=open;show();return node;
 }
 function render(){
+  if(loading)return;
   const term=$('query').value.trim().toLowerCase(),kind=$('kind').value;
   $('group-note').hidden=kind!=='encounter'||singleMode;
   const rows=singleMode?matrix.rows.filter(row=>row.entry.search.includes(term)):entries.filter(e=>e.category===kind&&e.search.includes(term));
@@ -123,19 +124,18 @@ function render(){
 }
 async function load(){
   const current=++request,edition=$('edition').value;
+  loading=true;
   $('summary').textContent='読み込み中…';$('results').replaceChildren();$('previous').disabled=$('next').disabled=true;entries=[];matrixEntries=[];matrix={columns:[],rows:[]};
   try{
-    if(!cache.has(edition))cache.set(edition,loadContent(undefined,{edition}).then(data=>battleRuleEntries(data).map(e=>({
-      ...e,search:[e.name,e.detail,e.id,...e.groups.flatMap(g=>g.rows.flatMap(r=>singleMode?[r.label,r[mode]]:[r.label,r.classic,r.frontline]))].join(' ').toLowerCase()
-    }))));
-    const result=await cache.get(edition);if(current!==request)return;entries=result;page=0;
+    const result=await readCategory(edition,$('kind').value,requestedId);if(current!==request)return;
+    entries=result;page=0;loading=false;
     if(requestedId){const entry=entries.find(e=>e.id===requestedId);if(entry){$('kind').value=singleMode?matrixKind(entry):entry.category;$('query').value=entry.id;}requestedId=null;}
     if(singleMode)prepareMatrix();
     updateLinks();render();
-  }catch(error){cache.delete(edition);if(current===request)$('summary').textContent=error.message;}
+  }catch(error){if(current===request){loading=false;$('summary').textContent=error.message;}}
 }
 $('kind').addEventListener('change',()=>{
-  page=0;if(singleMode){$('matrix-section').value='';prepareMatrix();}rememberFilters();render();
+  requestedId=null;requestedSection=null;$('matrix-section').value='';rememberFilters();load();
 });
 $('matrix-section').addEventListener('change',()=>{page=0;buildMatrix();rememberFilters();render();});
 $('query').addEventListener('input',()=>{page=0;rememberFilters();render();});
