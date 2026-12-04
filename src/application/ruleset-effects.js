@@ -16,7 +16,7 @@ const statusValues={
   fireDamageTaken:['炎ダメージに掛ける係数',times],wetDamageScale:['濡れによる雷・氷の被ダメージ係数',times],wetBacklashRate:['雷・氷の術の反動（最大HP比）',percent],
   stackOnReapply:['再付与で段階上昇',yesNo],actionDisabled:['行動不能',yesNo],battleOnly:['戦闘終了時に解除',yesNo],beneficial:['有利な状態',yesNo],sureHit:['必中',yesNo],forcedAttack:['通常攻撃を強制',yesNo],guaranteedCritical:['会心が必ず発生',yesNo],guaranteedCriticalTaken:['必ず会心を受ける',yesNo],
 };
-function statusRows(g,status,prefix=''){
+export function statusRows(g,status,prefix=''){
   for(const [key,[name,format=String]] of Object.entries(statusValues))if(status[key]!==undefined)g.add(prefix+name,format(status[key]));
   for(const [stat,value] of Object.entries(status.stats??{}))g.add(prefix+statLabels[stat]+'に掛ける係数',times(value));
   for(const [unit,value] of Object.entries(status.duration??{}))g.add(prefix+({steps:'歩数での持続',turns:'戦闘での持続'}[unit]),value+(unit==='steps'?'歩':'巡'));
@@ -31,7 +31,7 @@ function statusDetail(g,data,id){
   statusRows(g,s);
   for(const [lv,delta] of Object.entries(s.levels??{}))statusRows(g,{...s,...delta},'状態Lv'+lv+'・');
 }
-function buffDetail(g,data,id){
+export function buffDetail(g,data,id){
   const b=data.buffs[id];g.add('付与する効果',b.name);
   for(const [k,v] of Object.entries(b.stats??{}))g.add(statLabels[k]+'に掛ける係数',times(v));
   for(const [k,v] of Object.entries(b.resist??{}))g.add(elementLabels[k]+'属性の被ダメージ係数',times(v));

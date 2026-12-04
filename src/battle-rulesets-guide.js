@@ -1,4 +1,4 @@
-import {guideLink} from './view/guide-links.js';
+import {guideLink, tableLink} from './view/guide-links.js';
 import {portraitRanks} from './view/encounter-portraits.js';
 import {abilityKinds,battleGuideCatalog} from './battle-guide-catalog.js';
 import {matrixKind,matrixSections,performanceMatrix} from './application/battle-ruleset-matrix.js';
@@ -100,6 +100,7 @@ function buildMatrix(){
 function entryGuideLinks(entry){
   const links=[];
   const add=(name,section,id)=>links.push(guideLink(name,section,id));
+  for(const [id,name] of Object.entries(entry.monsters??{}))add(name,'monsters',id);
   if(entry.equipment)add('装備できるクラス','classes/equipment',entry.id);
   if(entry.category==='enemy')add(entry.name+'の魔物図鑑','monsters',entry.id);
   if(entry.category==='encounter'){
@@ -121,6 +122,28 @@ function entryGuideLinks(entry){
   return group;
 }
 
+function sourceList(entry){
+  const sources=entry.skillRefs;
+  const title=entry.category==='status'?'付与技能と判定':'使用技能';
+  const details=element('details');
+  details.className='source-list';
+  details.append(element('summary',title+'（'+sources.length+'件）'));
+  details.addEventListener('toggle',()=>{
+    if(!details.open||details.querySelector('ul'))return;
+    const list=element('ul');
+    for(const source of sources){
+      const filters={kind:source.kind,id:source.id,edition:$('edition').value};
+      if(singleMode)filters.mode=mode;
+      const li=element('li');
+      li.append(tableLink(source.name,filters));
+      if(source.note)li.append('　'+source.note);
+      list.append(li);
+    }
+    details.append(list);
+  });
+  return details;
+}
+
 function matrixView(rows){
   const kind=$('kind').selectedOptions[0].textContent;
   const region=element('div'),label=modeLink.textContent+'・'+kind;
@@ -129,13 +152,15 @@ function matrixView(rows){
   const table=element('table'),head=table.createTHead().insertRow();
   table.setAttribute('aria-label',label);
   const links=rows.map(({entry})=>entryGuideLinks(entry)),withLinks=links.some(Boolean);
-  for(const column of ['名前',...matrix.columns,...(withLinks?['関連図鑑']:[])]){
+  const hasSources=rows.some(({entry})=>entry.skillRefs?.length);
+  for(const column of ['名前',...matrix.columns,...(hasSources?[kind==='状態異常'?'付与技能と判定':'使用技能']:[]),...(withLinks?[kind==='魔物の習性'?'この習性を持つ魔物':'関連図鑑']:[])]){
     const cell=element('th',column);cell.scope='col';head.append(cell);
   }
   const body=table.createTBody();
   for(const [index,{entry,values}] of rows.entries()){
     const tr=body.insertRow(),name=element('th',entry.name);name.scope='row';tr.append(name);
     for(const column of matrix.columns)tr.append(element('td',values.get(column)?.join(' ／ ')??'—'));
+    if(hasSources)tr.insertCell().append(entry.skillRefs?.length?sourceList(entry):'—');
     if(withLinks)tr.insertCell().append(links[index]??'—');
   }
   region.append(table);return region;
@@ -179,6 +204,7 @@ function entryView(entry,open){
     const links=entryGuideLinks(entry);
     if(links){links.prepend(element('strong','関連図鑑'));node.append(links);}
     node.append(tableFor(entry));
+    if(entry.skillRefs?.length)node.append(sourceList(entry));
   };
   node.addEventListener('toggle',show);node.open=open;show();return node;
 }

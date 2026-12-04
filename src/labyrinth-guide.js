@@ -266,11 +266,12 @@ function drawMonster(id) {
   const habits = block('習性');
   for (const id of enemy.habits ?? []) {
     const habit = MONSTER_HABITS[id];
+    const name = tableLink(habit.name, {kind:'habit', mode:'frontline', id});
     if (habit.onTurn) {
       const item = el('li');
-      item.append(el('strong', habit.name), el('p', habit.description));
+      item.append(name, el('p', habit.description));
       list.append(item);
-    } else habits.append(el('strong', habit.name), el('p', habit.description));
+    } else habits.append(name, el('p', habit.description));
   }
   for (const rule of [...enemy.ai].sort((a, b) => b.priority - a.priority)) {
     const skill = data.skills[rule.skill];

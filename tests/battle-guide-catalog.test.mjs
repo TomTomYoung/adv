@@ -69,3 +69,31 @@ test('typed links prefer the requested category when an item or encounter shares
     assert.equal(entries.find(e=>e.id===id)?.category,kind);
   }
 });
+
+test('mechanic tables preserve skill-specific rolls, status levels, mode differences and habit owners',async t=>{
+  t.mock.method(globalThis,'fetch',async url=>Response.json(await read(url)));
+  const catalog=battleGuideCatalog('frontline');
+  const field=(entry,label)=>entry.groups.flatMap(group=>group.rows).find(row=>row.label===label);
+  for(const edition of ['e1','e2']){
+    const [effects,statuses,habits]=await Promise.all(['effect','status','habit'].map(kind=>catalog(edition,kind)));
+    const poison=statuses.find(row=>row.id==='poison');
+    assert.match(poison.skillRefs.find(ref=>ref.id==='venom').note,/命中後 80%/);
+    assert.match(field(poison,'Lv1').classic,/HP−3/);
+    assert.match(field(poison,'Lv3').frontline,/HP−300/);
+    assert.match(poison.search,/毒の刃/);
+    const roots=field(effects.find(row=>row.id==='buff/exp_rooted'),'作用');
+    assert.match(roots.classic,/10ポイント/);
+    assert.match(roots.frontline,/隊列移動 禁止/);
+    const smoke=habits.find(row=>row.id==='soot_smoke');
+    assert.deepEqual(Object.values(smoke.monsters),['煤ネズミ']);
+    assert.equal(field(smoke,'有効になる魔物Lv').classic,'Lv5以上');
+    assert.match(field(smoke,'条件成立時の抽選').frontline,/25%.*必ず/);
+    for(const entry of effects.concat(statuses)){
+      for(const ref of entry.skillRefs){
+        const skills=await catalog(edition,ref.kind);
+        assert.equal(skills.find(s=>s.id===ref.id)?.name,ref.name);
+      }
+    }
+    assert.ok(habits.every(row=>Object.keys(row.monsters).length));
+  }
+});

@@ -17,7 +17,7 @@ const introductions={
  trap_gutter:'敵が受けた回復の一部を味方へ渡します。',trap_fork:'連撃の途中で攻撃を仕掛けた側に打撃を返します。',trap_return:'敵に先に狙われた味方が反撃します。',trap_cup:'余った回復を蓄え、後で瀕死の味方を救います。',
  trap_beacon:'巡の終わりに指定した敵を自動で撃ちます。',trap_chime:'味方のMPが尽きた時などに次の魔法の費用を肩代わりします。',trap_lifeline:'致命傷を受ける味方を繭で保護します。',trap_pendulum:'敵味方へ交互に振れ、直接攻撃を空振りさせます。',trap_dummy:'囮の罠をまとめて置いて、本物の罠の解除を遅らせます。'
 };
-const fieldApis={'map.reveal':'周囲の地形を地図に記録します。','inventory.convert':'材料を消費して道具を作ります。','fire.kindling':'探索中に火を使います。','wall.break':'壊せる壁に通路を開きます。','archive.unlock':'記録を読み解きます。','party.heal':'同行者のHPを回復します。','voxel.traverse':'段差を越えます。','water.traverse':'水中を進めるようにします。','party.dry':'仲間の濡れを取り除きます。','trap.disarm':'探索中に見つけた罠を解除します。','trap.detect':'周囲の隠された罠を探します。','party.ambush':'次の戦闘で味方が先手を取ります。','encounter.seek':'現在地の敵を探して戦闘に入ります。','party.patrol':'敵の先制を警戒します。','party.camouflage':'敵に遭遇しにくくします。','party.recon':'斥候を派遣して周囲を調べます。','party.oil_saving':'携行油を節約します。','camp.route':'給油設備までの道を調べます。','gear.wax':'装備を蝋で手入れします。'};
+export const fieldApis={'map.reveal':'周囲の地形を地図に記録します。','inventory.convert':'材料を消費して道具を作ります。','fire.kindling':'探索中に火を使います。','wall.break':'壊せる壁に通路を開きます。','archive.unlock':'記録を読み解きます。','party.heal':'同行者のHPを回復します。','voxel.traverse':'段差を越えます。','water.traverse':'水中を進めるようにします。','party.dry':'仲間の濡れを取り除きます。','trap.disarm':'探索中に見つけた罠を解除します。','trap.detect':'周囲の隠された罠を探します。','party.ambush':'次の戦闘で味方が先手を取ります。','encounter.seek':'現在地の敵を探して戦闘に入ります。','party.patrol':'敵の先制を警戒します。','party.camouflage':'敵に遭遇しにくくします。','party.recon':'斥候を派遣して周囲を調べます。','party.oil_saving':'携行油を節約します。','camp.route':'給油設備までの道を調べます。','gear.wax':'装備を蝋で手入れします。'};
 function brief(data,id,s){
   if(introductions[id])return introductions[id];
   if(s.api)return fieldApis[s.api];
