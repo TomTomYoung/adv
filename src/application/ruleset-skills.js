@@ -37,12 +37,26 @@ function growth(c){
 }
 function access(data,id,s,field){
   const g=section('習得・使用者'),api=field?s.api:'battle.skill',caps=new Set();
-  const jobs=Object.values(data.jobs).flatMap(j=>j.grants.filter(a=>a.skill===id&&a.api===api).map(a=>{caps.add(a.maxTargets);return j.name+' Lv'+a.level+'（対象上限'+a.maxTargets+'）';}));
+  const sources={},jobs=[];
+  for(const [jobId,job] of Object.entries(data.jobs)){
+    for(const grant of job.grants.filter(a=>a.skill===id&&a.api===api)){
+      (sources.class??={})[jobId]=job.name;
+      jobs.push(job.name+' Lv'+grant.level+'（対象上限'+grant.maxTargets+'）');
+      caps.add(grant.maxTargets);
+    }
+  }
   if(jobs.length)g.add('職業での習得',jobs.join('、'));
-  if(data.jobProfile.commonSkills.includes(id)){g.add('共通習得','全職業・Lv1');caps.add(1);}
-  const people=Object.entries(data.jobProfile.personalSkills).filter(([,skills])=>id in skills).map(([k,skills])=>data.actors[k].name+' Lv'+skills[id]);
+  if(!field&&data.jobProfile.commonSkills.includes(id)){sources.common={};g.add('共通習得','全職業・Lv1');caps.add(1);}
+  const people=Object.entries(data.jobProfile.personalSkills).filter(([,skills])=>Object.hasOwn(skills,id)).map(([k,skills])=>{
+    const name=data.actors[k].name;(sources.personal??={})[k]=name;
+    return name+' Lv'+skills[id];
+  });
   if(people.length){g.add('人物固有の習得',people.join('、'));caps.add(s.maxTargets??1);}
   const shop=data.expedition?.products[id];
+  if(shop)sources.training=Object.fromEntries(shop.jobs.map(k=>[k,data.jobs[k].name]));
+  const equipped=data.items[s.equippedItem];
+  if(equipped?.slot==='weapon')sources.weapon={[s.equippedItem]:equipped.name};
+  else if(s.weaponTypes?.length)sources.weapon=Object.fromEntries(s.weaponTypes.map(k=>[k,weapons[k]]));
   if(shop){g.add('教習所の対応職',shop.jobs.map(j=>data.jobs[j].name).join('、'));g.add('必要な設備',shop.tier===1?'給油設備を修理':'中継設備を起動');
     if(shop.unlockTier)g.add('篝火での解放条件',shop.unlockTier===1?'篝火4Fの給油設備を修理':'篝火7Fの給油設備を修理し中継を起動');
     if(shop.requiresCamp)g.add('指定キャンプ',data.expedition.camps.find(c=>c.id===shop.requiresCamp).name+(shop.requiresRelay?'の中継を起動':'の給油設備を修理'));
@@ -52,7 +66,7 @@ function access(data,id,s,field){
   if(id.startsWith('medicine_'))g.add('使用する魔物（習性）','ゴブリン薬草師。トーマと同じ習得Lvで候補に追加');
   if(id.startsWith('trap_')||id==='trigger_trap')g.add('使用する魔物（習性）','ゴブリン罠師。ニオの習得Lvに応じて解放');
   const items=Object.values(data.items).filter(i=>i.battleSkill===id);if(items.length)g.add('この効果を使う道具',items.map(i=>i.name).join('、'));
-  return {group:g,caps:[...caps].sort((a,b)=>a-b)};
+  return {group:g,caps:[...caps].sort((a,b)=>a-b),sources};
 }
 function targeting(data,id,s,p,caps){
   const g=section('対象・射程'),all=s.target.startsWith('all_'),ally=['ally','all_allies'].includes(s.target);
@@ -119,7 +133,7 @@ function statusApplications(data, effects, recipient){
 }
 
 export function skillEntry(data,id,s,field=false){
-  const {group,caps}=access(data,id,s,field),groups=[];
+  const {group,caps,sources}=access(data,id,s,field),groups=[];
   const levels=s.maxSkillLevel??(s.levels||s.levelUp?3:1);
   let current={...s},baseApplications=[];
   for(let n=1;n<=levels;n++){
@@ -170,5 +184,5 @@ export function skillEntry(data,id,s,field=false){
   if(s.growthDisplay)group.add('成長情報の表示',s.growthDisplay==='full'?'全段階を表示':s.growthDisplay);
   group.add('識別ID',id);groups.push(group);
   const summary=baseApplications.length?detail+baseApplications.join('。')+'。':detail;
-  return {id,name:s.name,detail:summary,groups};
+  return {id,name:s.name,detail:summary,groups,...(Object.keys(sources).length?{skillSources:sources}:{})};
 }

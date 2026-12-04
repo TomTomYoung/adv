@@ -1,6 +1,7 @@
 const battle = ['状態付与率', '消費MP', '対象', '敵への射程', '味方との段差', '属性', '基礎ダメージ式', '基礎HP回復量', '効果概要', '必要な武器'];
 const field = ['消費MP', '対象', '使用場所', '効果', '効果半径', '効果の持続', '消費素材'];
 const overview = {
+  abilities: [...new Set(['技能種別', ...battle, ...field, '人物固有の習得', '職業での習得'])],
   magic: battle,
   skill: battle,
   'field-magic': field,
@@ -31,6 +32,10 @@ export function performanceMatrix(entries, kind, mode, section = '') {
   const rows = [];
   for (const entry of entries) {
     const values = new Map();
+    if (!section && kind === 'abilities') {
+      const types = {skill:'戦闘スキル', magic:'戦闘魔法', 'field-skill':'探索スキル', 'field-magic':'探索魔法'};
+      values.set('技能種別', [types[entry.category]]);
+    }
     for (const group of entry.groups) {
       const title = sectionName(group);
       if (section ? title !== section : /^技能Lv\d+　/.test(title)) continue;
