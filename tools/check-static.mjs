@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
+import {fileURLToPath,pathToFileURL} from 'node:url';
 const root=path.resolve(import.meta.dirname,'..');
 async function walk(folder){const result=[];for(const f of await fs.readdir(folder,{withFileTypes:true})){if(f.name==='.git'||f.name==='node_modules')continue;const full=path.join(folder,f.name);if(f.isDirectory())result.push(...await walk(full));else result.push(full);}return result;}
 const files=await walk(root),known=new Set(files);
@@ -14,7 +15,13 @@ for(const file of files){
   if(file.endsWith('.webp')){const b=await fs.readFile(file);if(b.subarray(0,4).toString()!=='RIFF'||b.subarray(8,12).toString()!=='WEBP')throw Error(`Invalid WebP: ${file}`);}
   if(file.endsWith('.ogg')){const b=await fs.readFile(file);if(b.subarray(0,4).toString()!=='OggS')throw Error(`Invalid audio: ${file}`);}
   if(file.endsWith('.json'))JSON.parse(await fs.readFile(file,'utf8'));
-  if(file.endsWith('.html')){const html=await fs.readFile(file,'utf8');for(const match of html.matchAll(/(?:src|href)="([^"#]+)"/g)){if(!/^(?:https?:|data:)/.test(match[1])&&!known.has(path.resolve(path.dirname(file),match[1])))throw Error(`Missing HTML asset: ${match[1]}`);}}
+  if(file.endsWith('.html')){
+    const html=await fs.readFile(file,'utf8');
+    for(const [,reference] of html.matchAll(/(?:src|href)="([^"]+)"/g)){
+      const url=new URL(reference,pathToFileURL(file));
+      if(url.protocol==='file:'&&!known.has(fileURLToPath(url)))throw Error(`Missing HTML asset: ${reference}`);
+    }
+  }
 }
 for(const name of ['dungeon-corridor','slime','skeleton','wraith','construct','dragon']){const b=await fs.readFile(path.join(root,`assets/images/${name}.png`));if(b.subarray(1,4).toString()!=='PNG')throw Error('Invalid PNG');}
 for(const name of ['exploration','battle']){const b=await fs.readFile(path.join(root,`assets/audio/${name}.ogg`));if(b.subarray(0,4).toString()!=='OggS')throw Error('Invalid audio');}
