@@ -21,13 +21,30 @@
 .group-heading button:focus-visible{outline-offset:-3px}
 .all-shared-note,.differences-only .shared{display:none}.differences-only .all-shared-note{display:block}
 .entry th[scope=row]{font-weight:500}.entry summary:focus-visible{outline:2px solid var(--accent)}
+.filters #query{width:min(17rem,100%)}.filters select{max-width:100%}
+.matrix-scroll{overflow:auto;max-height:72vh;border:1px solid var(--line);background:#fffdf7}
+.matrix-scroll:focus-visible{outline:3px solid var(--accent)}
+.matrix-scroll table{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%}
+.matrix-scroll :is(th,td){text-align:left;vertical-align:top;white-space:normal;overflow-wrap:anywhere;
+  min-width:5rem;max-width:19rem;padding:.5rem .65rem;line-height:1.45;border:0;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+.matrix-scroll thead th{position:sticky;top:0;z-index:2;background:var(--ink);color:white}
+.matrix-scroll tr>:first-child{position:sticky;left:0;width:10rem;min-width:8rem;max-width:10rem}
+.matrix-scroll thead th:first-child{z-index:3}.matrix-scroll tbody th{z-index:1;background:#eaece2;color:var(--ink)}
+.matrix-scroll tbody tr:nth-child(even){background:#f6f4ed}
+@media(max-width:560px){.matrix-scroll tr>:first-child{width:7rem;min-width:6rem;max-width:7rem}.matrix-scroll :is(th,td){max-width:13rem}}
 @media(max-width:560px){.wrap{width:calc(100% - 20px)}.entry td,.entry th{padding:.35rem .3rem}.entry table{font-size:.88rem}}
 </style>
 </head>
 <body><header><div class="wrap mast"><a class="home" href="../../index.html">灯帰りの迷宮</a><h1>戦闘方式別の一覧</h1></div></header>
-<main class="wrap"><p>「記録」の戦闘方式で、次に始まる戦闘を選べます。習得した技能、所持品、報酬は両方式で共通です。</p>
+<main class="wrap"><nav aria-label="性能表の表示">
+<a href="BATTLE_RULESETS.html" data-mode="compare">両方式の比較表</a>
+<a href="?mode=classic" data-mode="classic">クラシック専用表</a>
+<a href="?mode=frontline" data-mode="frontline">フロントライン専用表</a>
+</nav>
+<p id="comparison-intro">「記録」の戦闘方式で、次に始まる戦闘を選べます。習得した技能、所持品、報酬は両方式で共通です。</p>
 <div class="filters"><label>種別<select id="kind"><option value="magic">戦闘魔法</option><option value="skill">スキル・薬・罠</option><option value="field-magic">探索魔法</option><option value="field-skill">探索スキル</option><option value="item">アイテム・装備</option><option value="enemy">魔物</option><option value="encounter">敵グループ</option><option value="command">専用行動</option></select></label><label>名前・効果・パラメータで検索<input type="search" id="query"></label><label>シナリオ版<select id="edition"><option value="e2">第2版</option><option value="e1">第1版</option></select></label>
-<label class="shared-option"><input id="hide-shared" type="checkbox">両方式で共通のパラメータを非表示</label></div>
+<label class="shared-option"><input id="hide-shared" type="checkbox">両方式で共通のパラメータを非表示</label>
+<label id="matrix-section-label" hidden>表示する性能<select id="matrix-section"><option value="">主な性能</option></select></label></div>
 <p id="group-note" hidden>画像はフロントラインでの初期配置です。ターン開始時に前衛が全員倒れているか空なら、生きた敵が前衛に来るまで列が回ります。</p>
 <p id="summary" role="status">読み込み中…</p><div id="results"></div><div class="paging"><button id="previous" disabled>前の25件</button><button id="next" disabled>次の25件</button></div>
 <a href="../../labyrinth-guide.html">迷宮図鑑へ</a></main><script type="module" src="../../src/battle-rulesets-guide.js"></script></body></html>
