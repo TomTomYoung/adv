@@ -1,5 +1,10 @@
 export function conditionText(value, data) {
   if(value===undefined||value===null)return '条件なし';
+  if(value.op==='eq' && value.left?.ref==='self.heavySkill')return ({
+    gate_wall:'城門盾をまだ組んでいない',ram_brace:'照準を合わせる前',ram_charge:'隊員に照準を合わせた次の手番',
+    ram_recover:'突撃を防御で受け止められた後',vesper_ring:'晩鐘の腕甲を装備中',anchor_cast:'錨鎖を掛けた隊員がいない',
+    anchor_reel:'錨鎖を掛けた隊員がいる',furnace_stoke:'炉熱が2段未満',furnace_fists:'炉熱が2段'
+  })[value.right];
   if(value.op==='eq' && value.right===true) {
     const text={'self.colonyMate':'ほかに同じ種族の魔物が生きている','self.hasBarb':'返し針をまだ使っていない','self.hurtAlly':'生存する魔物にHPが半分以下の個体がいる','self.deadAlly':'倒れた魔物がいる','self.partyTrap':'隊員が設置した罠が残っている'}[value.left?.ref];
     if(text)return text;

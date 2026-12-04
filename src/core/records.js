@@ -1,3 +1,4 @@
+import {settleKnightMarks} from './heavy-bee-knights.js';
 import {settleTrapDeaths} from './battle-traps.js';
 import {sootOnDeath} from './soot-smoke.js';
 import {frontlineState,syncFrontlineDefeats} from './frontline-lifecycle.js';
@@ -15,6 +16,7 @@ export function recordDefeated(engine,victory=false,attacker=null,deferLinkedDam
   const b=engine.state.battle,r=engine.state.records;
   syncFrontlineDefeats(engine);b.recordedKills??=[];
   if(b.traps)settleTrapDeaths(engine,deferLinkedDamage);
+  settleKnightMarks(engine.state);
   for(const enemy of b.enemies)if((victory||!enemy.reviveRound)&&(enemy.hp===0||frontlineState(engine.state,enemy)==='removed')&&!b.recordedKills.includes(enemy.instance)){
     b.recordedKills.push(enemy.instance);if(enemy.mirrorOf||enemy.instinct?.ran)continue;
     r.kills[enemy.id]=(r.kills[enemy.id]??0)+1;

@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import {data,drain} from './helpers.mjs';
 import {GameEngine} from '../src/core/engine.js';
 import {floorEncounterGroups} from '../src/core/encounter-groups.js';
-import {instinctCast,stepBattle} from '../src/core/battle.js';
+import {applyGuard} from '../src/core/battle-turns.js';
+import {battleAction,battleSkillPlan,instinctCast,stepBattle} from '../src/core/battle.js';
 import {unitKey} from '../src/core/buffs.js';
 import {monsterInCategory} from '../src/application/monster-catalog.js';
 import {drumStats} from '../src/core/monster-workshop.js';
@@ -105,9 +106,9 @@ for(const mode of ['classic','frontline']){
     assert.equal(reinforcementRoster({enemies:ids},[{kind:'ally_call',caller:'enemy_4',round:1}],1,data.enemies),null);
   });
 }
-test('蟻20種と蜂25種を収録し、螺旋蜂は蜂と武器＋生き物の両ページに載る',()=>{
+test('蟻20種と蜂30種を収録し、螺旋蜂は蜂と武器＋生き物の両ページに載る',()=>{
   const enemies=Object.values(data.enemies);
-  for(const [category,count] of [['ant',20],['bee',25]]){
+  for(const [category,count] of [['ant',20],['bee',30]]){
     const colony=enemies.filter(e=>e.ecology===category);
     assert.equal(colony.length,count);
     assert.equal(new Set(colony.map(e=>data.assets.images[e.sprite])).size,count);
@@ -192,8 +193,9 @@ for(const mode of ['classic','frontline']){
   });
 }
 
-const knightFloors = {wax_knight_bee:13,flower_errant_bee:18,needle_duelist_bee:22,amber_grail_bee:28,mourning_knight_bee:34};
-test('五騎は通常遭遇に加わり、フロントラインには複数列の専用編成がある',()=>{
+const knightFloors = {wax_knight_bee:13,flower_errant_bee:18,needle_duelist_bee:22,amber_grail_bee:28,mourning_knight_bee:34,
+  gatewarden_bee:16,battering_ram_bee:21,vesper_knight_bee:26,windlass_bee:32,bellows_knight_bee:38};
+test('蜂騎士は通常遭遇に加わり、フロントラインには複数列の専用編成がある',()=>{
   const d={...data,enemies:{...data.enemies},encounters:{...data.encounters}};
   for(const [id,floor] of Object.entries(knightFloors)){
     const def=data.enemies[id];
@@ -235,5 +237,82 @@ for(const mode of ['classic','frontline']){
     turn(g,0);assert.ok(patient.hp>1);assert.ok(!patient.statuses.includes('poison') && !patient.statuses.includes('bleeding'));
     b.round=2;turn(g,1);assert.ok(!b.log.some(l=>l.includes('喪章の弔剣')));
     patient.hp=0;turn(g,1);assert.ok(b.log.some(l=>l.includes('喪章の弔剣')));
+  });
+}
+
+for (const mode of ['classic','frontline']) {
+  test(mode+' 城門盾を五連撃で開け、五発目が元の標的に届く',()=>{
+    const g=game(mode,['gatewarden_bee','pike_bee']);
+    turn(g,0);
+    const [gate,ally]=reload(g),ada=g.state.actors.ada;
+    assert.equal(gate.gatePlates,4);
+    const hp=ally.hp,shieldHp=gate.hp;
+    g.data={...g.data,skills:{...g.data.skills,trial_combo:{...g.data.skills.reg_twin,hitCount:5}}};
+    instinctCast(g,ada,ally,'trial_combo','試験の五連撃');
+    assert.equal(gate.gatePlates,0);assert.ok(gate.hp<shieldHp);assert.ok(ally.hp<hp);
+    assert.equal(g.state.battle.log.filter(l=>l.includes('試験の五連撃') && l.includes(ally.name)).length,1);
+    turn(g,0);assert.equal(gate.gatePlates,0);
+  });
+  test(mode+' 破城槌は予告した隊員に突撃し、防御された時だけ引き抜きに一手使う',()=>{
+    for(const guard of [true,false]){
+      const g=game(mode,['battering_ram_bee']);turn(g,0);
+      const [ram]=reload(g),b=g.state.battle,target=g.state.actors[ram.ramTarget];
+      assert.ok(target);
+      if(guard)applyGuard(b,target);
+      const hp=target.hp;turn(g,0);
+      assert.ok(target.hp<hp);assert.equal(!!ram.ramRecovery,guard);
+      assert.equal(ram.ramTarget,undefined);
+      const after=target.hp;turn(g,0);
+      assert.equal(target.hp,after);assert.equal(ram.ramRecovery,undefined);assert.equal(!!ram.ramTarget,!guard);
+    }
+  });
+  test(mode+' 晩鐘は弓と術を数えず、三打目で敵味方が一手ずつ失う',()=>{
+    const g=game(mode,['vesper_knight_bee','pike_bee']);turn(g,0);
+    const [bell,ally]=reload(g),b=g.state.battle,ada=g.state.actors.ada;
+    g.data={...g.data,skills:{...g.data.skills,trial_arrow:{...g.data.skills.reg_longpike,projectile:true}}};
+    instinctCast(g,ada,bell,'trial_arrow','試験の矢');
+    instinctCast(g,ada,bell,'ice','試験の氷');
+    assert.equal(bell.bellCount,1);
+    instinctCast(g,ada,bell,'attack','一打');assert.equal(bell.bellCount,2);
+    instinctCast(g,ada,bell,'attack','二打');assert.equal(bell.bellCount,0);
+    assert.equal(b.stuns[unitKey(bell)],undefined);assert.equal(b.stuns[unitKey(ally)],1);
+    for(const id of g.state.members)assert.equal(b.stuns[unitKey(g.state.actors[id])],1);
+    turn(g,1);assert.equal(b.stuns[unitKey(ally)],undefined);
+  });
+  test(mode+' 錨鎖で後列から騎士を殴れる。反撃しなければ予告した隊員だけを殴る',()=>{
+    const g=game(mode,['pike_bee','windlass_bee']);turn(g,1);
+    const [ally,knight]=reload(g),s=g.state,b=s.battle,actor=s.actors[knight.anchorTarget];
+    if(mode==='frontline'){
+      b.frontline.positions[unitKey(actor)].depth=1;
+      b.frontline.positions[unitKey(knight)].depth=2;
+    }
+    const plan=battleSkillPlan(g,actor.id,'attack',knight.instance);
+    assert.ok(plan.ok);if(mode==='frontline')assert.equal(plan.requiredRange,1);
+    const hp=knight.hp;b.acted=[];b.turnQueue=[unitKey(actor),unitKey(ally)];b.turnIndex=0;
+    assert.ok(battleAction(g,{action:'skill',skill:'attack',target:knight.instance}));
+    assert.ok(knight.hp<hp);assert.equal(knight.anchorTarget,undefined);
+    if(mode==='frontline')assert.equal(battleSkillPlan(g,actor.id,'attack',knight.instance).ok,false);
+    turn(g,1);assert.ok(knight.anchorTarget);const marked=s.actors[knight.anchorTarget],before=marked.hp;
+    turn(g,1);assert.ok(marked.hp<before);assert.equal(knight.anchorTarget,undefined);
+  });
+  test(mode+' 鎖の相手が倒れるか籠手を落とすと巻き取れない',()=>{
+    const g=game(mode,['windlass_bee','pike_bee']);turn(g,0);
+    const [knight]=g.state.battle.enemies,actor=g.state.actors[knight.anchorTarget];
+    instinctCast(g,actor,knight,'fire','錨鎖を落とす');assert.equal(knight.anchorTarget,undefined);
+    const h=game(mode,['windlass_bee','pike_bee']);turn(h,0);
+    const [holder,soldier]=h.state.battle.enemies,victim=h.state.actors[holder.anchorTarget];
+    victim.hp=1;instinctCast(h,soldier,victim,'attack','とどめ');assert.equal(holder.anchorTarget,undefined);
+  });
+  test(mode+' 踏鞴と被火で炉熱2、水で全消去、双炉拳を二発放って空になる',()=>{
+    const g=game(mode,['bellows_knight_bee']);turn(g,0);
+    const [furnace]=reload(g),b=g.state.battle,ada=g.state.actors.ada;
+    assert.equal(furnace.furnaceHeat,1);
+    instinctCast(g,ada,furnace,'fire','炉に火を入れる');assert.equal(furnace.furnaceHeat,2);
+    instinctCast(g,ada,furnace,'water_bash','炉を冷ます');assert.equal(furnace.furnaceHeat,0);
+    turn(g,0);assert.equal(furnace.furnaceHeat,1);
+    turn(g,0);assert.equal(furnace.furnaceHeat,2);
+    for(const id of g.state.members)g.state.actors[id].hp=500;
+    turn(g,0);assert.equal(furnace.furnaceHeat,0);
+    assert.equal(b.log.filter(l=>l.includes('の双炉拳。')).length,2);
   });
 }

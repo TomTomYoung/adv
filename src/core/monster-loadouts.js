@@ -1,6 +1,11 @@
 // Only species assigned one of these habits participate. A piece stays on its
 // source instance even when a different monster picks it up.
 const carriedArms = {
+  gate_plates: {name:'四連の城門盾',material:'iron',type:'shield',stat:'vit',bonus:12},
+  siege_ram: {name:'抱え式の破城槌',material:'iron',type:'hammer',stat:'str',bonus:10},
+  vesper_bracers: {name:'晩鐘の腕甲',material:'iron',type:'hammer',stat:'vit',bonus:8},
+  anchor_winch: {name:'巻き錨の鎖籠手',material:'iron',type:'hammer',stat:'str',bonus:8},
+  furnace_gauntlets: {name:'双炉の耐火籠手',material:'refractory',type:'fist',stat:'str',bonus:9},
   wax_shield: {name:'蜜蝋塗りの木盾',material:'wood',type:'shield',stat:'vit',bonus:11},
   flower_lance: {name:'花紋の長槍',material:'wood',type:'spear',stat:'str',bonus:9},
   needle_rapier: {name:'針折りの細剣',material:'iron',type:'sword',stat:'agi',bonus:6},
@@ -36,8 +41,9 @@ const carriedArms = {
   scale_maul:   {name:'鉄帯の戦槌',material:'iron',type:'hammer',stat:'str',bonus:10},
   twin_rings:   {name:'潮輪二枚',material:'iron',type:'thrown',stat:'str',bonus:6}
 };
-export const materialNames = {iron:'鉄',bone:'骨',wood:'木'};
+export const materialNames = {iron:'鉄',bone:'骨',wood:'木',refractory:'耐火鋼'};
 const materialRules = {
+  refractory:'炎と水に耐える。',
   iron:'炎で赤熱して落下。水で補正が半減し、再び水を受けると壊れる。',
   bone:'打撃で砕ける。',
   wood:'炎で燃え尽きる。'

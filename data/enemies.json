@@ -15264,5 +15264,308 @@
       }
     ],
     "armoryForm": "bearer"
+  },
+  "gatewarden_bee": {
+    "id": "gatewarden_bee",
+    "name": "城門の大盾卿",
+    "ecology": "bee",
+    "sprite": "monster_gatewarden_bee",
+    "minEncounterLevel": 16,
+    "combatRow": 0,
+    "role": "四枚の盾を組んで仲間への単体物理攻撃を肩代わりします。連撃は命中するたびに盾を1枚ずつ開きます。4枚とも開くと、残りの攻撃は元の標的に届きます。",
+    "habits": [
+      "gate_plates"
+    ],
+    "stats": {
+      "hp": 159,
+      "mp": 4,
+      "str": 24,
+      "vit": 28,
+      "agi": 7,
+      "int": 16
+    },
+    "resist": {
+      "ice": 1.25
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "drop": {
+      "item": "soft_fiber",
+      "chance": 0.0625
+    },
+    "ai": [
+      {
+        "priority": 30,
+        "skill": "gate_wall",
+        "target": "self",
+        "condition": {
+          "op": "eq",
+          "left": {
+            "ref": "self.heavySkill"
+          },
+          "right": "gate_wall"
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ],
+    "armoryForm": "bearer"
+  },
+  "battering_ram_bee": {
+    "id": "battering_ram_bee",
+    "name": "破城槌の突貫騎士",
+    "ecology": "bee",
+    "sprite": "monster_battering_ram_bee",
+    "minEncounterLevel": 21,
+    "combatRow": 0,
+    "role": "狙った隊員を予告し、次の手番にその隊員へ突撃します。標的が防御で受け止めると槌が食い込み、騎士は次の手番を引き抜きに費やします。",
+    "habits": [
+      "siege_ram"
+    ],
+    "stats": {
+      "hp": 204,
+      "mp": 4,
+      "str": 30,
+      "vit": 35,
+      "agi": 8,
+      "int": 21
+    },
+    "resist": {
+      "ice": 1.25
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "drop": {
+      "item": "soft_fiber",
+      "chance": 0.0625
+    },
+    "ai": [
+      {
+        "priority": 30,
+        "skill": "ram_brace",
+        "target": "random",
+        "condition": {
+          "op": "eq",
+          "left": {
+            "ref": "self.heavySkill"
+          },
+          "right": "ram_brace"
+        }
+      },
+      {
+        "priority": 30,
+        "skill": "ram_charge",
+        "target": "random",
+        "condition": {
+          "op": "eq",
+          "left": {
+            "ref": "self.heavySkill"
+          },
+          "right": "ram_charge"
+        }
+      },
+      {
+        "priority": 30,
+        "skill": "ram_recover",
+        "target": "self",
+        "condition": {
+          "op": "eq",
+          "left": {
+            "ref": "self.heavySkill"
+          },
+          "right": "ram_recover"
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ],
+    "armoryForm": "bearer"
+  },
+  "vesper_knight_bee": {
+    "id": "vesper_knight_bee",
+    "name": "晩鐘の重騎士",
+    "ecology": "bee",
+    "sprite": "monster_vesper_knight_bee",
+    "minEncounterLevel": 26,
+    "combatRow": 1,
+    "role": "手番に鐘を1回鳴らします。直接攻撃でHPが減るたびにも1回鳴ります。3打目で自身を除く敵味方全員が次の行動を1回失います。弓や魔法なら鐘を鳴らさずに攻撃できます。",
+    "habits": [
+      "vesper_bracers"
+    ],
+    "stats": {
+      "hp": 249,
+      "mp": 4,
+      "str": 35,
+      "vit": 42,
+      "agi": 9,
+      "int": 25
+    },
+    "resist": {
+      "ice": 1.25
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "drop": {
+      "item": "soft_fiber",
+      "chance": 0.0625
+    },
+    "ai": [
+      {
+        "priority": 30,
+        "skill": "vesper_ring",
+        "target": "self",
+        "condition": {
+          "op": "eq",
+          "left": {
+            "ref": "self.heavySkill"
+          },
+          "right": "vesper_ring"
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ],
+    "armoryForm": "bearer"
+  },
+  "windlass_bee": {
+    "id": "windlass_bee",
+    "name": "巻き錨の鎖騎士",
+    "ecology": "bee",
+    "sprite": "monster_windlass_bee",
+    "minEncounterLevel": 32,
+    "combatRow": 2,
+    "role": "隊員1人に錨鎖を掛け、次の手番に巻き取って殴ります。掛けられた隊員が先に騎士へ近接の通常攻撃を選ぶと、鎖をたどって射程を無視し、巻き取りを阻止できます。",
+    "habits": [
+      "anchor_winch"
+    ],
+    "stats": {
+      "hp": 303,
+      "mp": 4,
+      "str": 42,
+      "vit": 50,
+      "agi": 10,
+      "int": 30
+    },
+    "resist": {
+      "ice": 1.25
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "drop": {
+      "item": "soft_fiber",
+      "chance": 0.0625
+    },
+    "ai": [
+      {
+        "priority": 30,
+        "skill": "anchor_cast",
+        "target": "random",
+        "condition": {
+          "op": "eq",
+          "left": {
+            "ref": "self.heavySkill"
+          },
+          "right": "anchor_cast"
+        }
+      },
+      {
+        "priority": 30,
+        "skill": "anchor_reel",
+        "target": "random",
+        "condition": {
+          "op": "eq",
+          "left": {
+            "ref": "self.heavySkill"
+          },
+          "right": "anchor_reel"
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ],
+    "armoryForm": "bearer"
+  },
+  "bellows_knight_bee": {
+    "id": "bellows_knight_bee",
+    "name": "踏鞴の炉騎士",
+    "ecology": "bee",
+    "sprite": "monster_bellows_knight_bee",
+    "minEncounterLevel": 38,
+    "combatRow": 0,
+    "role": "脚のふいごを踏むか火属性でHPが減ると炉熱が1段上がります。2段で迎えた手番に、火属性の拳を同じ隊員へ2発放ちます。水属性でHPを減らすと炉熱をすべて消せます。",
+    "habits": [
+      "furnace_gauntlets"
+    ],
+    "stats": {
+      "hp": 357,
+      "mp": 4,
+      "str": 49,
+      "vit": 58,
+      "agi": 11,
+      "int": 35
+    },
+    "resist": {
+      "ice": 1.25
+    },
+    "rewards": {
+      "xp": 32,
+      "gold": 6
+    },
+    "drop": {
+      "item": "soft_fiber",
+      "chance": 0.0625
+    },
+    "ai": [
+      {
+        "priority": 30,
+        "skill": "furnace_stoke",
+        "target": "self",
+        "condition": {
+          "op": "eq",
+          "left": {
+            "ref": "self.heavySkill"
+          },
+          "right": "furnace_stoke"
+        }
+      },
+      {
+        "priority": 30,
+        "skill": "furnace_fists",
+        "target": "random",
+        "condition": {
+          "op": "eq",
+          "left": {
+            "ref": "self.heavySkill"
+          },
+          "right": "furnace_fists"
+        }
+      },
+      {
+        "priority": 0,
+        "skill": "attack",
+        "target": "random"
+      }
+    ],
+    "armoryForm": "bearer"
   }
 }
