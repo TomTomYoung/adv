@@ -313,6 +313,12 @@
             "text": "今は弔わず棺を封じる",
             "to": "sealed",
             "action": "letter_seal"
+          },
+          {
+            "id": "back",
+            "text": "遺書を小屋に置き、葬列へ戻る",
+            "to": "onsite",
+            "action": "letter_back"
           }
         ]
       },
@@ -737,6 +743,22 @@
                   "op": "story.journey",
                   "quest": "q174",
                   "action": "letter_seal"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "遺書を小屋に置き、葬列へ戻る",
+              "storyAction": {
+                "quest": "q174",
+                "action": "letter_back"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q174",
+                  "action": "letter_back"
                 }
               ]
             }
@@ -1421,6 +1443,33 @@
           "letter"
         ],
         "to": "sealed",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "procession"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "procession",
+          "companions": []
+        },
+        "depart": []
+      },
+      "letter_back": {
+        "from": [
+          "letter"
+        ],
+        "to": "onsite",
         "requires": true,
         "effects": [
           {

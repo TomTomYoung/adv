@@ -5,9 +5,12 @@ import {projectGame} from '../src/application/projection.js';
 import {data,choose,go,drain,checkpoint} from './machine-helpers.mjs';
 import {previousQ174,q174Routes,q174Cast,q174Engine,q174AcceptedEngine,funeralArtFixtures} from '../tools/funeral-art-fixtures.mjs';
 
-test('q174 adds only two bindings and four casts, keeping prose, actions, items and save revision',()=>{
+test('q174 keeps the original funeral routes and offers a return from the hut',()=>{
  const q=structuredClone(data.quests.q174);delete q.story.entities.daughterPerson.character;delete q.story.entities.injured.character;
  for(const s of Object.values(q.story.scenes))s.cast=[];
+ assert.equal(q.model.graph.find(n=>n.id==='letter').options.pop().id,'back');
+ assert.equal(q.scripts['q174.machine.letter'].commands.at(-1).options.pop().id,'back');
+ delete q.story.actions.letter_back;
  assert.deepEqual(q,previousQ174);assert.equal(q.story.revision,1);
  assert.equal(q.story.entities.injured.kind,'group');assert.equal(q.story.entities.daughterPerson.kind,'person');
  assert.deepEqual(Object.keys(q.story.entities).sort(),['daughterPerson','injured','letterSheet','party']);
@@ -29,7 +32,7 @@ test('q174 current and previous saves retain every scene, journey and ending wit
    assert.equal(story.values.injuredAt,story.scene==='rescued'?'rescue':'procession');
   }
  }
- for(const legacy of [false,true])for(const route of q174Routes){
+ for(const legacy of [false,true])for(const route of legacy?q174Routes:[...q174Routes,{path:['visit','hut','back','people','finish'],outcome:'rescue'}]){
   const g=q174Engine({legacy}),members=[...g.state.members];let rewards=0;const award=g.award.bind(g);
   g.award=(gold,xp)=>{assert.deepEqual([gold,xp],[141,93]);rewards++;return award(gold,xp);};observe(g);
   for(const id of route.path){
@@ -43,6 +46,27 @@ test('q174 current and previous saves retain every scene, journey and ending wit
  assert.deepEqual([...scenes].sort(),Object.keys(data.quests.q174.story.scenes).sort());
  assert.deepEqual([...journeys].sort(),Object.entries(data.quests.q174.story.actions).filter(([,a])=>a.journey).map(([id])=>id).sort());
  assert.deepEqual([...outcomes].sort(),['name','rescue','seal']);
+});
+
+test('q174 an earlier save at the hut or on the way can return and collect the injured at the procession',()=>{
+ for(const inTransit of [false,true]){
+  const old=q174Engine({legacy:true});choose(old,'q174','visit');
+  assert.ok(old.dispatch({type:'choose',id:'hut'}));drain(old);
+  if(!inTransit){go(old,data.quests.q174.story.worldPlaces.hut);drain(old);}
+  const g=new GameEngine(data);g.load(old.save());
+  if(inTransit){go(g,data.quests.q174.story.worldPlaces.hut);drain(g);}
+  assert.ok(g.dispatch({type:'choose',id:'back'}));drain(g);
+  const save=g.save();g.load(save);assert.equal(g.save(),save);checkpoint(g);
+  const values=()=>g.state.stories.q174.values;
+  assert.equal(g.state.journey.action,'letter_back');assert.equal(values().letterSheetAt,'hut');
+  assert.equal(values().daughterPersonAt,'procession');assert.equal(values().injuredAt,'procession');
+  assert.equal(g.dispatch({type:'choose',id:'people'}),false);
+  go(g,data.quests.q174.story.worldPlaces.procession);drain(g);choose(g,'q174','people');
+  assert.equal(values().injuredAt,'rescue');assert.equal(values().daughterPersonAt,'procession');
+  assert.equal(g.state.quests.q174.stage,'active');choose(g,'q174','finish');
+  assert.equal(g.state.quests.q174.outcome,'rescue');assert.equal(values().letterSheetAt,'hut');
+  assert.equal(values().mourned,false);assert.equal(values().coffinSealed,false);
+ }
 });
 
 test('q174 letter custody changes at departure and the final handover; other endings leave it in the hut',()=>{
