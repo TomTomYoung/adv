@@ -43,7 +43,7 @@ export function compileEpisode(source,actor,index){
  s.node('entry','base',['companion'],x.entry,[O('go',x.depart??'現場へ向かう','survey')],member);
  s.node('survey','site',['companion'],x.clue,x.choices.map(c=>O(c.id,c.label,`result_${c.id}`,[set('resolution',c.id)],{when:and(member,s.known('finding'),...(c.when?[c.when]:[])),...(c.cost?{cost:c.cost}:{})})),and(member,s.is('examined')));
  for(const c of x.choices){
-   s.node(`result_${c.id}`,'site',['companion'],`${c.action}\n\n${c.result}`,[O('return',x.returnLabel??'依頼の出発地点へ戻る',`home_${c.id}`)],and(member,s.is('resolution',c.id)));
+   s.node(`result_${c.id}`,'site',['companion'],`${c.action}\n\n${c.result}`,[O('return',c.returnLabel??x.returnLabel??'依頼の出発地点へ戻る',`home_${c.id}`)],and(member,s.is('resolution',c.id)));
    s.node(`home_${c.id}`,'base',['companion'],c.closing,[O('finish','この件を終える',`@${c.id}`)],and(member,s.is('resolution',c.id)));
    s.end(c.id,c.label,c.closing,and(s.is('resolution',c.id),s.is('partyAt','base')));
  }
