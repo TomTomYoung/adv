@@ -88,6 +88,15 @@ function adapt(original,plan){
     };
     function buildChoice(n,o){
       const from=n.id,place=work[from+'.'+o.id]??work[o.id]??from;
+      if(id==='q199'&&o.id==='plan'){
+        const pending=not(s.is('consent'));
+        sceneAt('future_plan_site','council',sites.council[1],[
+          O('perform','町の維持当番と、40Gでの買い取り条件を決める','future_plan_done',[],{...walk,when:pending}),
+          O('back','ミルの修理机へ戻る','future',[],walk)]);
+        sceneAt('future_plan_done','council','町が塔の維持を引き受けた。40Gで買い取る案を持って、ミルの返事を聞きに戻る。',[
+          O('continue','買い取り案を持ってミルの修理机へ戻る','future',[],walk)]);
+        return O('plan','町の当番会所へ','future_plan_site',[],{...walk,when:pending});
+      }
       if(!Object.hasOwn(sites,place))throw Error(id+'/'+from+'/'+o.id+' unknown place '+place);
       const offsite=place!==from,stem=from+'_'+o.id,workScene=offsite?stem+'_site':from;
       const effects=flags(n,o),condition=fieldsFor(n,o),end=o.to.startsWith('@');
@@ -137,6 +146,12 @@ function adapt(original,plan){
           O(o.id,'40Gで複製鎧を用意する','replica_ready',[],{cost:o.cost,when:unpaid,visibleWhen:unpaid}),
           O('carry_replica','用意した複製鎧を倉へ運ぶ','replica_swarm',[],{...walk,when:paid,visibleWhen:paid})];
       });
+      if(id==='q199'&&n.id==='future'){
+        const canAsk=and(completed('future_plan_done_continue'),not(s.is('consent')));
+        options.push(O('offer','町の維持当番と40Gの条件を伝え、ミルの返事を聞く','future_agreed',[set('consent')],{when:canAsk,visibleWhen:canAsk}));
+        sceneAt('future_agreed','future','「町が塔の面倒を見てくれるなら、私はここで小時計を直せます。部品は40Gでお譲りします」とミルが答えた。',[
+          O('continue','部品の使い道を決める','future',[],walk)]);
+      }
       if(id==='q200'&&n.id==='reply'){
         for(const [key,place] of [['a','lighthouse'],['b','river']]){
           const condition=not(answeredProposal(place)),stop='reply_'+place;
