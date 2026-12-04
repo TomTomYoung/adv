@@ -5,6 +5,7 @@ import {equipGear} from '../src/core/equipment.js';
 import {battleModes} from '../src/core/battle-modes.js';
 import {battleSkillPlan,battleItemPlan} from '../src/core/battle.js';
 import {battleRuleEntries} from '../src/application/battle-rulesets.js';
+import {matrixKind,matrixSections,performanceMatrix} from '../src/application/battle-ruleset-matrix.js';
 import {createTesterEngine,testerPreset} from '../src/application/battle-tester-model.js';
 
 test('the adventure uses the saved player choice even for a scripted encounter with a different mode',()=>{
@@ -103,4 +104,29 @@ test('every configured effect at every learned level has a labeled pair of cells
    }
   }
  }
+});
+
+test('mode matrices align entities by performance, preserve repeated values and distinguish skill levels',()=>{
+ const entries=battleRuleEntries(data);
+ const weapons=entries.filter(entry=>matrixKind(entry)==='equipment');
+ const sword=weapons.find(entry=>entry.id==='iron_sword');
+ const potion=entries.find(entry=>matrixKind(entry)==='item'&&entry.id==='potion');
+ assert.ok(sword&&potion);assert.equal(weapons.includes(potion),false);
+ for(const [mode,range] of [['classic','距離制限なし'],['frontline','1〜2']]){
+  const {rows,columns}=performanceMatrix(weapons,'equipment',mode);
+  const row=rows.find(r=>r.entry===sword);
+  assert.ok(columns.includes('装備で変わる力'));assert.deepEqual(row.values.get('装備で変わる力'),['＋5']);
+  assert.deepEqual(row.values.get('通常攻撃の射程'),[range]);
+ }
+ const chain=entries.find(entry=>entry.id==='exp_chain_flame');
+ assert.ok(matrixSections([chain]).includes('技能Lv3　使用条件・消費'));
+ for(const [section,group] of [['','技能Lv1　使用条件・消費'],['技能Lv3　使用条件・消費','技能Lv3　使用条件・消費']]){
+  const expected=chain.groups.find(g=>g.title===group).rows.find(r=>r.label==='消費MP').frontline;
+  assert.deepEqual(performanceMatrix([chain],'magic','frontline',section).rows[0].values.get('消費MP'),[expected]);
+ }
+ const withNotes=entries.find(entry=>entry.groups.some(g=>g.title==='固有の効果・発動条件'&&g.rows.length>1));
+ const notes=withNotes.groups.find(g=>g.title==='固有の効果・発動条件');
+ assert.deepEqual(performanceMatrix([withNotes],matrixKind(withNotes),'classic',notes.title).rows[0].values.get('固有の処理'),notes.rows.map(r=>r.classic));
+ assert.ok(entries.find(entry=>entry.id==='move').frontlineOnly);
+ assert.ok(entries.some(entry=>entry.category==='encounter'&&entry.frontlineOnly));
 });
