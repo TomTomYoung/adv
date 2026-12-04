@@ -347,6 +347,12 @@
             "text": "今すぐ送り出す",
             "to": "ashore_send",
             "action": "role_send"
+          },
+          {
+            "id": "holiday",
+            "text": "再会の条件を決めた休暇を相談する",
+            "to": "ashore_holiday",
+            "action": "role_holiday"
           }
         ]
       },
@@ -860,6 +866,22 @@
                   "op": "story.journey",
                   "quest": "q170",
                   "action": "role_send"
+                }
+              ]
+            },
+            {
+              "id": "holiday",
+              "text": "再会の条件を決めた休暇を相談する",
+              "storyAction": {
+                "quest": "q170",
+                "action": "role_holiday"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q170",
+                  "action": "role_holiday"
                 }
               ]
             }
@@ -1814,6 +1836,36 @@
           "role"
         ],
         "to": "ashore_send",
+        "requires": true,
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party",
+              "sef"
+            ],
+            "path": [
+              "transit",
+              "shore"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "shore",
+          "companions": [
+            "sef"
+          ]
+        },
+        "depart": []
+      },
+      "role_holiday": {
+        "from": [
+          "role"
+        ],
+        "to": "ashore_holiday",
         "requires": true,
         "effects": [
           {

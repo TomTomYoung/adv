@@ -5560,7 +5560,7 @@ export const RELOCATED_CAST_REVIEW={
   "next": "港の人の呼称表示を接続済み。制御台・三つの弁・係留索・高台・遺物の局所差分は残る。次はq161の剣士と祈祷師イネの表示、q162の監査。"
 },
   q161:{
-  "sourceSha256": "c974846937d2c5e68ef485fd316a849350429ef40a92915efc99e6b21abffdef",
+  "sourceSha256": "d05540b9ef6da2b837a8e9476f4460058a40913aa4ade2f8fa93d42d6e6b8cd6",
   "identityNotes": [
     "剣士は既存person patient。証言室のentry・consentと施療所のtreat_sera・treat_clinic・treat_recordedの5場面に同席する。記録具の貸出中は証言室に留まり、施療所へは隊と実同行する。氏名・傷の位置は未指定。容貌と衣装は美術設定として区別する。",
     "依頼人は祈祷師イネ。本文が本人の治療を明記するtreat_clinicだけを表示する。相談室や記録室へ同席・同行させない。treat_recordedの治療者は名指しされていないため、イネを自動表示しない。",
@@ -5890,7 +5890,7 @@ export const RELOCATED_CAST_REVIEW={
   "next": "2役の専用画を接続した。金庫の修理箇所・所有品の照合・受取印は背景や道具の差分候補。次はq164の客とレンの表示。"
 },
   q164:{
-  "sourceSha256": "a3c424949e6e6729d153de0074fbe54613938f35bf1a7b707df2a2c0975dda4b",
+  "sourceSha256": "708b9132a7148f2cd7df0047c8c8c3393d4d73c1991d5b66d1629ee45dc3c932",
   "identityNotes": [
     "依頼人は帰り火亭の常連。本文の客は既存group guestsに対応し、人数や一人の代表は特定しない。",
     "楽師は現行本文・在隊条件の actor ren と同じレン。旧設計のペルを別の人物として追加しない。物語の所在はrenGuestAt、出撃隊にいるかはhas_memberで別々に判定する。",
@@ -6434,7 +6434,7 @@ export const RELOCATED_CAST_REVIEW={
   "next": "q169のmaoとrecipientPersonへ呼称表示を接続した。messengerは手紙運搬の保持者として分離し、次はq170のセフの同行を監査する。"
 },
   q170:{
-  "sourceSha256": "17f02fb6ed048e7e3405cd8fc3a438de1b75f7198737b684864c95ffec4b0803",
+  "sourceSha256": "c2bddd606eea76e03fbd3c86dcbf631451ca5b8257bb3b32ebf5a4c0f369a191",
   "identityNotes": [
     "依頼人は旅仲間セフで、既存person sef。港から湖岸、島の野営地、帰路、補給店、各別れの港まで全経路で本文またはjourneyのcompanionsにセフが明示される。",
     "campとroleは同じ島の野営地で、セフ本人が帰郷・休暇・一便だけの役割を話す。本人の決めた店継承を人物表示のために撤回させず、roleは無期限残留ではない。",
@@ -6497,7 +6497,7 @@ export const RELOCATED_CAST_REVIEW={
       "decision": "person-evidence",
       "people": ["q170_sef"],
       "evidence": "セフと渡し舟で湖岸へ戻った。",
-      "reason": "holiday経路でcampからsefと実帰着した湖岸。次の旅程もセフと港へ戻る。",
+      "reason": "holiday経路でcampまたはroleからセフと戻った湖岸。次の旅程もセフと港へ戻る。",
       "visual": "休暇と再会条件を選んだ後の湖岸。"
     },
     "farewell_holiday": {

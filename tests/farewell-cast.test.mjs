@@ -16,7 +16,7 @@ function projectedOptions(game) {
 }
 const rewardState = game => ({gold:game.state.gold,actors:structuredClone(game.state.actors),members:[...game.state.members]});
 
-test('q164 connects the existing guests and Ren without changing the released quest',()=>{
+test('q164 preserves the released routes and allows Ren to join rehearsal after the invitation',()=>{
   const quest = structuredClone(data.quests.q164);
   assert.deepEqual(quest.story.entities.guests,{holder:'guestsAt',kind:'group',character:'q164_guests'});
   assert.deepEqual(quest.story.entities.renGuest,{holder:'renGuestAt',kind:'person',character:'q164_ren'});
@@ -34,6 +34,9 @@ test('q164 connects the existing guests and Ren without changing the released qu
   }
   delete quest.story.entities.guests.character;
   delete quest.story.entities.renGuest.character;
+  assert.equal(quest.model.graph.find(n=>n.id==='invite').options.pop().id,'explain');
+  assert.equal(quest.scripts['q164.royal.invite'].commands.at(-1).options.pop().id,'explain');
+  delete quest.story.actions.invite_explain;
   assert.deepEqual(quest,beforeFarewell);
 });
 
@@ -45,7 +48,11 @@ test('q164 restores 27 current, pre-cast and accepted-legacy checkpoints byte-fo
     const game = restore(data,f.save), dialog = projectGame(game).dialog;
     assert.equal(game.save(),f.save);
     assert.equal(dialog.text,f.expectedText);
-    assert.deepEqual(projectedOptions(game),f.expectedOptions);
+    const expected=[...f.expectedOptions];
+    if(f.generation==='previous'&&f.scene==='invite'){
+      expected.push({id:'explain',text:'レンに事情を話し、一緒に送辞の準備をする',enabled:true});
+    }
+    assert.deepEqual(projectedOptions(game),expected);
     assert.deepEqual(game.state.members,f.members);
     assert.ok(dialog.options.find(o=>o.id===f.availableChoice).enabled);
     if(f.absentStoryScene) {
