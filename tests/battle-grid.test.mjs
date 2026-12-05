@@ -9,7 +9,7 @@ import {gridTargetPlan,areaCells,rayCells,targetingProfile} from '../src/core/ba
 import {distance,gridMovePlan,gridDefinitionErrors,revivePosition} from '../src/core/battle-grid.js';
 import {projectGame} from '../src/application/projection.js';
 import {applyStatus} from '../src/core/status-effects.js';
-function game(){const d=structuredClone(data),g=new GameEngine(d,78);drain(g);for(const id of d.encounters.wild_pair_1.enemies){d.enemies[id].stats.agi=0;d.enemies[id].stats.hp=2000;d.enemies[id].ai=[{skill:'guard',priority:1,target:'self'}];}return {g,d};}
+function game(){const d=structuredClone(data),g=new GameEngine(d,78);drain(g);for(const id of d.encounters.wild_pair_1.enemies){delete d.enemies[id].habits;d.enemies[id].stats.agi=0;d.enemies[id].stats.hp=2000;d.enemies[id].ai=[{skill:'guard',priority:1,target:'self'}];}return {g,d};}
 function start(g,options={}){g.startBattle('wild_pair_1',{win:[],lose:[],escape:[]},{battleMode:'grid',naturalPreemptive:false,...options});return g.state.battle;}
 const roundtrip=g=>{const saved=g.save();assert.deepEqual(validateSave(JSON.parse(saved),g.data),[]);g.load(saved);assert.equal(g.save(),saved);};
 const set=(g,id,x,y)=>{g.state.battle.grid.positions[id]={x,y};};

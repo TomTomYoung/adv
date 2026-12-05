@@ -1,3 +1,4 @@
+import {breakLogDam,counterplayHit,counterplayRoundEnd,eraseScent,imprintHit,printAction} from './monster-counterplay.js';
 import {monsterEquipmentHit,monsterEquipmentStats,monsterEquipmentTurn,monsterWeaponType,recoverMonsterLoot} from './monster-equipment.js';
 import {closedGate,fixedKnightTarget,followsAnchor,heavyKnightSkill,knightHit,prepareKnightAction} from './heavy-bee-knights.js';
 import {unitWeaponType} from './monster-loadouts.js';
@@ -283,6 +284,11 @@ function applySkillEffects(engine,source,target,skill,skillId,enemySource,itemId
     if (series) series.didHit=false;
     return 0;
   }
+  if(b?.bestiary&&offensive&&breakLogDam(engine,source,target,skillId)){
+    if(feedback)feedback.blocked=true;
+    if(series)series.didHit=false;
+    return 0;
+  }
   let brokeGuard=false;
   for(const effect of skill.effects){
     if(effect.type==='trigger_trap'){
@@ -292,7 +298,9 @@ function applySkillEffects(engine,source,target,skill,skillId,enemySource,itemId
     }
     if(effect.type==='disarm_trap'){disarmBattleTrap(engine,source);continue;}
     if(effect.type==='medicine'){
+      const hpBefore=target.hp;
       giveMedicine(engine,target,targetStats.hp,effect,skill,source);
+      if(b?.bestiary&&target.hp>hpBefore)eraseScent(engine,target);
       if(effect.healRate&&b?.bestiary)onPartyHealed(engine,target,(...args)=>instinctCast(engine,...args));continue;
     }
     if(effect.type==='frontline_remove'){removeFrontline(engine,target);break;}
@@ -388,6 +396,8 @@ function applySkillEffects(engine,source,target,skill,skillId,enemySource,itemId
       if(b?.bestiary&&(lost>0||guardRate===0))regionalGuardHit(engine,source,target,skillId);
       if(lost>0&&b?.bestiary){
         const impact={element,skillId,loss:lost,contact:slimeHit.contact,blunt:slimeHit.blunt,projectile};
+        counterplayHit(engine,source,target,impact);
+        imprintHit(engine,source,target,skillId);
         bestiaryHit(engine,source,target,impact);
         regionalHit(engine,source,target,impact,(...args)=>instinctCast(engine,...args),(u,id)=>regionalBurst(engine,u,id),
           (u,v,label)=>applySkill(engine,u,v,{...engine.data.skills.wax_flame,name:label},'wax_flame',true,null,false));
@@ -413,7 +423,9 @@ function applySkillEffects(engine,source,target,skill,skillId,enemySource,itemId
       const amount=Math.floor(raw*multiplier*(effect.scale??1)),restored=passHealing(engine,source,target,amount,targetStats.hp,['ally','self'].includes(skill.target));
       if(isFrontline(s)&&target.hp<=0&&restored>0){const next=frontlineRevivePosition(s,target);if(next===false)return 0;b.frontline.positions[unitKey(target)]={...next};}
       if(isGrid(s)&&target.hp<=0&&restored>0){const next=revivePosition(s,target);if(next===false)return 0;b.grid.positions[unitKey(target)]={...next};}
-      target.hp+=restored;(b?.log??s.log).push(`${targetName}のHPが${restored}回復。`);
+      target.hp+=restored;
+      if(b?.bestiary&&restored>0)eraseScent(engine,target);
+      (b?.log??s.log).push(`${targetName}のHPが${restored}回復。`);
       if(b?.bestiary)onPartyHealed(engine,target,(...args)=>instinctCast(engine,...args));
     }
     if(effect.type==='drain_mp'){const spent=Math.min(target.mp,Math.floor(raw));target.mp-=spent;(b?.log??s.log).push(`${targetName}のMPが${spent}減少。`);}
@@ -707,6 +719,7 @@ function performSkill(engine,source,selection){
     if(!selectedTrap||!inducibleTraps(s).includes(selectedTrap))return false;
   }
   const paid=itemId?skill:trapSpellCost(engine,source,skillId,skill,true);
+  if(!enemySource&&s.battle.bestiary)printAction(engine,source,itemId?null:skillId);
   if(itemId&&s.battle.bestiary&&breakWaxSeal(engine,source))return false;
   if(itemId)engine.give(itemId,-1);
   else if(enemySource)source.mp-=paid.mp;
@@ -854,11 +867,14 @@ function consumeEnemyActionBuffs(engine,enemy,act){
   try{return act();}finally{if(b.traps && !enemy.guard)forgetTrapGuard(b,enemy);b.buffs=b.buffs.filter(entry=>!consumed.includes(entry));}
 }
 // Triggered bestiary actions reuse the named skill's effects, hit reactions and presentation.
-export function instinctCast(engine,source,target,id,label,originalCaster,reaction=true){
+export function instinctCast(engine,source,target,action,label,originalCaster,reaction=true){
+  const id=typeof action==='string'?action:action.id;
   const skill=originalCaster?effectiveSkill(engine.data,engine.state,originalCaster,id):engine.data.skills[id];
-  if(!battleAlive(engine.state,source)||!battleAlive(engine.state,target)||!skill||
+  const group=Array.isArray(target),targets=(group?target:[target]).filter(u=>battleAlive(engine.state,u));
+  if(!battleAlive(engine.state,source)||!targets.length||!skill||
       statusAbilityReason(engine.data,engine.state,source,id)||dungeonAbilityReason(engine.data,engine.state,id,'battle.skill'))return;
-  return useSkill(engine,source,[target],{...skill,name:label},id,Boolean(source.instance),null,reaction);
+  return useSkill(engine,source,targets,{...skill,name:label,...(group?{target:'all_enemies'}:{}),
+    ...(action.effects?{effects:action.effects}:{})},id,Boolean(source.instance),null,reaction);
 }
 function familyCast(engine,source,targets,skillId,reaction=false) {
   if(source.drumStacks && !reaction) skillId='attack';
@@ -970,7 +986,7 @@ function resortRemainingQueue(engine){
 function finishRound(engine){
   const s=engine.state,b=s.battle;
   if(b.traps)trapRoundEnd(engine,(...args)=>trapStrike(engine,...args));
-  if(b.bestiary){regionalRoundEnd(engine,(u,id)=>regionalBurst(engine,u,id));recordDefeated(engine);}
+  if(b.bestiary){counterplayRoundEnd(engine);regionalRoundEnd(engine,(u,id)=>regionalBurst(engine,u,id));recordDefeated(engine);}
   dungeonBattleRound(engine);
   if(s.members.every(id=>!battleAlive(engine.state,s.actors[id]))){endBattle(engine,'lose');return;}
   for(const enemy of b.enemies)if(battleAlive(s,enemy))oilBurnout(engine,enemy);
@@ -1060,6 +1076,7 @@ export function battleAction(engine,intent){
   // Only a valid, committed action rolls. Previews, invalid commands and menu
   // cancellation never consume RNG, costs or a slot.
   if(actionOverridden(engine,actor)){if(s.battle===b)finishAction(engine,actorId,consumed);return true;}
+  if(b.bestiary&&['move','escape'].includes(intent.action))printAction(engine,actor,null);
   if(intent.action==='escape'){
     if(engine.random()<Math.min(1,engine.data.system.escapeRate+engine.partyEffect('escapeBonus',0,'max')))endBattle(engine,'escape');
     else{b.log.push('退路を塞がれました。');finishAction(engine,actorId,consumed);}return true;
