@@ -43864,6 +43864,18 @@ export const referenceData={
       "file": "jobs.json",
       "path": [
         "skills",
+        "class_skill_tactician_drill",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "march_song"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
         "class_skill_tactician_expose",
         "effects",
         0,
