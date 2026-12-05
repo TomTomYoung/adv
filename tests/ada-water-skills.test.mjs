@@ -34,7 +34,7 @@ test('アダ個人のLv3・4で習得通知が出て、転職・旧セーブの�
   assert.ok(!g.skills('ada').includes('water_wall'));
   assert.deepEqual(levelAda(g, 3)[0].skills, ['water_wall']);
   assert.ok(!g.skills('ada').includes('water_edge'));
-  assert.deepEqual(levelAda(g, 4)[0].skills, ['water_edge','water_bash']);
+  assert.deepEqual(levelAda(g, 4)[0].skills, ['water_edge','water_bash','class_skill_warrior_brace']);
   const saved = g.save();
   g.load(saved);
   assert.ok(g.dispatch({type:'job.change',actor:'ada',job:'mage'}));

@@ -68,6 +68,13 @@ export class Campaign {
     if(score>0)ranked.push({score:score-(p.skill.mp??0)*2,skill:skill.id,target:c.id,mp:p.skill.mp??0});
    }
    ranked.sort((a,b)=>b.score-a.score||a.mp-b.mp);let best=ranked[0];
+   // On the lesson route, try a purchased attack once when an attack is already the best action.
+   // Healing and the guardian's telegraphed attack still take precedence.
+   if(this.options.training&&best&&data.skills[best.skill].effects.some(e=>e.type==='damage')){
+    const lesson=ranked.find(candidate=>g.state.expedition.learned[id]?.[candidate.skill]&&
+      !this.report.skillUses[candidate.skill]&&data.skills[candidate.skill].effects.some(e=>e.type==='damage'));
+    if(lesson)best=lesson;
+   }
    // Respect the announced third-round attack instead of reading random rolls.
    if(b.encounter==='kagaribi_altar_guardian'&&b.round%3===0&&b.enemies[0].hp>100&&g.stats(id).agi>enemyStats(g,b.enemies[0]).agi)best={skill:battleSkillPlan(g,id,'exp_second_breath',id).ok?'exp_second_breath':'guard',mp:0};
    if(best){const before=a.mp;this.act({type:'battle',action:'skill',skill:best.skill,target:best.target});row.mp+=Math.max(0,before-a.mp);continue;}

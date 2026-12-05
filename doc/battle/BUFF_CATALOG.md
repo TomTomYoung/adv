@@ -1,6 +1,6 @@
 # バフ一覧
 
-更新日: 2026-12-04。作品版1.34.0。全21件。
+更新日: 2026-12-05。作品版1.34.0。全21件。
 
 正本は [data/buffs.json](../../data/buffs.json)。戦闘中だけ存在する一時補正で、状態異常とは別系統です。同じ能力について強化は最も強い倍率1つ、弱体は最も強い倍率1つを採用します。持続の1ターンは、敵味方の混合AGIキューが一巡する全体ターンです。使用者だけの手番ではなく、全体ターン終了時に残り回数を1減らします。移動阻止は次の巡の自動前進を判定した直後、行動キュー開始前に減らします。強制移動・戦闘不能者の退避は対象外です。先制の各行動では減らしません。next_action補正だけは全体ターンで減らさず、付与後の次の本人の行動機会に消費します。physical_hit補正は正の物理被害を受けた1回で消費し、被害0や魔法では消費しません。
 
@@ -51,7 +51,7 @@
 分類：バフ。
 効果：速さ×1.3。
 持続：3ターン。
-付与元：行進歌 (march_song) / 撤収路確保 (class_skill_scout_line) / 雷脈渡し (class_magic_stormcaller_relay) / 暁鐘 (class_magic_priest_bell) / 帰還の大合唱 (class_skill_bard_anthem) / 草鞋の結び直し (class_skill_pilgrim_sandals)。
+付与元：行進歌 (march_song) / 撤収路確保 (class_skill_scout_line) / 雷脈渡し (class_magic_stormcaller_relay) / 暁鐘 (class_magic_priest_bell) / 帰還の大合唱 (class_skill_bard_anthem) / 突撃点呼 (class_skill_tactician_drill) / 草鞋の結び直し (class_skill_pilgrim_sandals)。
 
 ## 奮起 (rally)
 

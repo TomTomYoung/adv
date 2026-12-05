@@ -1,6 +1,6 @@
 # 魔法一覧
 
-更新日: 2026-12-04。作品版1.34.0。戦闘魔法134件、探索魔法17件。
+更新日: 2026-12-05。作品版1.34.0。戦闘魔法134件、探索魔法17件。
 
 魔法は独立したデータベースではなく、[data/skills.json](../../data/skills.json) と [data/field-abilities.json](../../data/field-abilities.json) の一部を表示分類したものです。分類元は [character-profile.js](../../src/application/character-profile.js)。魔法以外は [SKILL_CATALOG.md](SKILL_CATALOG.md) に載せます。
 
@@ -596,8 +596,8 @@ MP7。敵1体に、雷属性ダメージ、50％で1回スタン。
 
 ### 雷脈渡し (class_magic_stormcaller_relay)
 
-区分：戦闘魔法。対象：味方全体。消費：MP7。
-MP7。残りHP割合が低い味方2人までに、MPを4回復、速さ＋30％（3巡）。
+区分：戦闘魔法。対象：味方全体。消費：MP8。
+MP8。残りHP割合が低い味方2人までに、MPを4回復、速さ＋30％（3巡）。
 計算式：MP回復量 = min(最大MP - 現在MP, floor(max(0, 4)))。
 計算式：速さ ×1.3 / 持続 3ターン。
 使用元：職業：雷術師 Lv22。
