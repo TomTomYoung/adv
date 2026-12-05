@@ -5560,7 +5560,7 @@ export const RELOCATED_CAST_REVIEW={
   "next": "港の人の呼称表示を接続済み。制御台・三つの弁・係留索・高台・遺物の局所差分は残る。次はq161の剣士と祈祷師イネの表示、q162の監査。"
 },
   q161:{
-  "sourceSha256": "c974846937d2c5e68ef485fd316a849350429ef40a92915efc99e6b21abffdef",
+  "sourceSha256": "d05540b9ef6da2b837a8e9476f4460058a40913aa4ade2f8fa93d42d6e6b8cd6",
   "identityNotes": [
     "剣士は既存person patient。証言室のentry・consentと施療所のtreat_sera・treat_clinic・treat_recordedの5場面に同席する。記録具の貸出中は証言室に留まり、施療所へは隊と実同行する。氏名・傷の位置は未指定。容貌と衣装は美術設定として区別する。",
     "依頼人は祈祷師イネ。本文が本人の治療を明記するtreat_clinicだけを表示する。相談室や記録室へ同席・同行させない。treat_recordedの治療者は名指しされていないため、イネを自動表示しない。",
@@ -5890,7 +5890,7 @@ export const RELOCATED_CAST_REVIEW={
   "next": "2役の専用画を接続した。金庫の修理箇所・所有品の照合・受取印は背景や道具の差分候補。次はq164の客とレンの表示。"
 },
   q164:{
-  "sourceSha256": "a3c424949e6e6729d153de0074fbe54613938f35bf1a7b707df2a2c0975dda4b",
+  "sourceSha256": "708b9132a7148f2cd7df0047c8c8c3393d4d73c1991d5b66d1629ee45dc3c932",
   "identityNotes": [
     "依頼人は帰り火亭の常連。本文の客は既存group guestsに対応し、人数や一人の代表は特定しない。",
     "楽師は現行本文・在隊条件の actor ren と同じレン。旧設計のペルを別の人物として追加しない。物語の所在はrenGuestAt、出撃隊にいるかはhas_memberで別々に判定する。",
@@ -6434,7 +6434,7 @@ export const RELOCATED_CAST_REVIEW={
   "next": "q169のmaoとrecipientPersonへ呼称表示を接続した。messengerは手紙運搬の保持者として分離し、次はq170のセフの同行を監査する。"
 },
   q170:{
-  "sourceSha256": "17f02fb6ed048e7e3405cd8fc3a438de1b75f7198737b684864c95ffec4b0803",
+  "sourceSha256": "c2bddd606eea76e03fbd3c86dcbf631451ca5b8257bb3b32ebf5a4c0f369a191",
   "identityNotes": [
     "依頼人は旅仲間セフで、既存person sef。港から湖岸、島の野営地、帰路、補給店、各別れの港まで全経路で本文またはjourneyのcompanionsにセフが明示される。",
     "campとroleは同じ島の野営地で、セフ本人が帰郷・休暇・一便だけの役割を話す。本人の決めた店継承を人物表示のために撤回させず、roleは無期限残留ではない。",
@@ -6497,7 +6497,7 @@ export const RELOCATED_CAST_REVIEW={
       "decision": "person-evidence",
       "people": ["q170_sef"],
       "evidence": "セフと渡し舟で湖岸へ戻った。",
-      "reason": "holiday経路でcampからsefと実帰着した湖岸。次の旅程もセフと港へ戻る。",
+      "reason": "holiday経路でcampまたはroleからセフと戻った湖岸。次の旅程もセフと港へ戻る。",
       "visual": "休暇と再会条件を選んだ後の湖岸。"
     },
     "farewell_holiday": {
@@ -6909,7 +6909,7 @@ export const RELOCATED_CAST_REVIEW={
   "next": "テラと墓守の精霊を実所在へ接続済み。3結末・双方の同意・旧保存を保持した。q174の娘と足を傷めた人たちの監査も完了し、次はその表示とq175の出演監査。"
 },
   q174:{
-  "sourceSha256": "c8960ef9bda164b98718e71776d93a26dcf52a3ed42d617e201f1f72377da8ed",
+  "sourceSha256": "0deb6387b2f37e6f76e3ac66c650e570284a9d97a2c19c7c6a260024709be14f",
   "identityNotes": [
     "原稿authoring/reference/volume-08.mdのGQ074、初版q174、現場接続後の全6場面と所在・受渡し・3結末を精読した。村長は依頼人名義で、受付や葬列への本人の同席は確定しない。",
     "娘は既存person daughterPersonでprocessionに残る。列に加わっていないことと、葬列の現場で話すことを区別し、負傷者集団に含めない。名前・年齢・容貌は補わない。",
@@ -8691,7 +8691,7 @@ export const RELOCATED_CAST_REVIEW={
   "next": "9場面の表示、全10旅程、敗北後の再戦と入口帰還、逃走後の契約相談、3結末と改訂2保存を検証する。次工程はq188の原稿・全場面の出演監査。"
 },
   q188:{
-  "sourceSha256": "b3650034aadd8a5ad9e40ca46db7768098395363a65e10ecde7c06b17cfa8c40",
+  "sourceSha256": "6c4c2174af7a98ac7c21e798049a64e0ce3aa9e4638581fb2aca3e790b56586d",
   "identityNotes": [
     "原稿authoring/reference/volume-09.mdのGQ088、初版q188、現行全10場面・9旅程・4結末を精読した。",
     "帰還兵ラフは既存soldierの全行程に同行する。妻wifeと弟brotherの個別聞き取り・合流・別居後の所在を保持する。弟は妻の恋人ではなく、妻自身の怪我が棚と席を変えた理由である。",

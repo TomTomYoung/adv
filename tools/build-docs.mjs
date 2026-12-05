@@ -1,3 +1,4 @@
+import {grantLevelText} from '../src/application/ruleset-values.js';
 import {docPath,relocateDoc,currentMarkdown} from './doc-layout.mjs';
 import {questEvents} from '../src/core/quest-events.js';
 import fs from 'node:fs/promises';
@@ -36,7 +37,7 @@ async function section(name,key,text){const file=path.join(folder,docPath(name))
 const names=ids=>ids.map(id=>data.skills[id]?.name??data.fieldAbilities[id]?.name??id).join('・');
 const stats=v=>Object.entries(v).map(([k,n])=>`${k.toUpperCase()} ${n}`).join(' / ');
 const jobs=[`## 現行${count(data.jobs)}職の定義`,'',`作品版${version}の data/jobs.json から生成。習得Lv・API・材料のある技能は使用時に個別検査します。`,''];
-for(const j of Object.values(data.jobs)){jobs.push(`### ${j.name} (${j.id})`,'',j.role,'',`人物Lvごとの成長：${stats(j.growth)}。現在職の加算：${Object.keys(j.stats).length?stats(j.stats):'なし'}。`,`装備：${Object.entries(j.equipment).map(([slot,types])=>`${slot}＝${types.join('・')}`).join(' / ')}。`,`習得：${j.grants.map(g=>`${g.classLevel?`クラスLv${g.classLevel}`:`人物Lv${g.level}`} ${names([g.skill])} (${g.api})`).join(' / ')}。`,`特性：${JSON.stringify(j.passives)}。${j.limitation}`,'');}
+for(const j of Object.values(data.jobs)){jobs.push(`### ${j.name} (${j.id})`,'',j.role,'',`人物Lvごとの成長：${stats(j.growth)}。現在職の加算：${Object.keys(j.stats).length?stats(j.stats):'なし'}。`,`装備：${Object.entries(j.equipment).map(([slot,types])=>`${slot}＝${types.join('・')}`).join(' / ')}。`,`習得：${j.grants.map(g=>`${grantLevelText(g)} ${names([g.skill])} (${g.api})`).join(' / ')}。`,`特性：${JSON.stringify(j.passives)}。${j.limitation}`,'');}
 jobs.push(`## 探索特技${count(data.fieldAbilities)}定義`,'');for(const [id,a] of Object.entries(data.fieldAbilities))jobs.push(`### ${a.name} (${id})`,'',`${a.description} API: ${a.api}。使用場所: ${(a.modes??[]).join(' / ')}。`,...skillLevelLines(a),'');await section('JOB_SYSTEM.md','jobs',jobs.join('\n'));
 const actors=['# 仲間一覧と酒場の編成','',`更新日: ${date}。作品版${version}。仲間${count(data.actors)}人から1〜${data.system.maxParty}人を編成します。初期隊は${data.game.initial.members.map(id=>data.actors[id].name).join('・')}です。`,'','## 編成と状態','','町の酒場で加入・待機・入れ替えを行います。生存者を最低1人残し、会話・戦闘中は編成しません。HP・MP・状態異常・装備・職業と成長履歴を保持し、編成変更だけでは回復しません。NPCの人物一覧は[CHARACTERS.md](scenarios/CHARACTERS.md)に分けます。','','技能は現在職とクラスLv、人物Lv、武器使用回数、装備、貸出、固有環境から判定します。下記は人物Lv1・クラスLv1・初期職・初期装備の状態です。人物定義に残る旧skills配列だけを現在の習得技能として表示しません。','','## 現行の仲間',''];
 for(const [id,a] of Object.entries(data.actors))actors.push(`### ${a.name} (${id})`,'',`![${a.name}](../${data.assets.images[a.portrait]})`,'',a.bio,`人物の役割：${a.class}／${a.role}。初期職：${data.jobs[a.initialJob].name}。`,`初期能力：${stats(engine.stats(id))}。`,`初期戦闘技能：${names(engine.skills(id))}。`,'');

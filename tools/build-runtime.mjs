@@ -2,6 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
+import {buildBattleGuide} from './build-battle-guide.mjs';
 
 const root=path.resolve(import.meta.dirname,'..');
 const digest=bytes=>'sha256-'+createHash('sha256').update(bytes).digest('base64');
@@ -24,6 +25,7 @@ export async function runtimeManifest(base=root){
   return {schemaVersion:1,revision,files};
 }
 export async function buildRuntime({check=false,base=root}={}){
+  await buildBattleGuide({check,base});
   const output=JSON.stringify(await runtimeManifest(base),null,2)+'\n',file=path.join(base,'runtime.json');
   if(check){
     if(await fs.readFile(file,'utf8').catch(()=>'')!==output)throw Error('配信情報が古くなっています。npm run build:runtime を実行してください。');

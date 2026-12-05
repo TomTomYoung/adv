@@ -18,7 +18,7 @@ function migrated(raw) {
 }
 const values = game => game.state.stories.q161.values;
 
-test('q161 limits its change to five patient portraits, one healer meeting and the interrupted escort fix', () => {
+test('q161 keeps the original treatment routes and adds a visit to the archive after consultation', () => {
   const quest=structuredClone(data.quests.q161);
   assert.deepEqual(quest.model.storyUpgrades[0].previous,beforeTreatment.story);
   for(const id of ['q161_patient','q161_ine'])assert.equal(data.characters[id].sprite,'npc_'+id);
@@ -32,6 +32,9 @@ test('q161 limits its change to five patient portraits, one healer meeting and t
   delete quest.story.entities.patient.character;
   delete quest.story.entities.ine;delete quest.story.registry.ineAt;delete quest.model.storyUpgrades;
   quest.story.revision=quest.model.edition.revision=1;
+  assert.equal(quest.model.graph.find(n=>n.id==='consent').options.pop().id,'borrow');
+  assert.equal(quest.scripts['q161.royal.consent'].commands.at(-1).options.pop().id,'borrow');
+  delete quest.story.actions.consent_borrow;
   assert.deepEqual(quest,beforeTreatment);
 });
 

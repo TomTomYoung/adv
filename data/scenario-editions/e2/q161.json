@@ -259,6 +259,12 @@
             "text": "本人と相談し、今日は保留する",
             "to": "@wait",
             "action": "consent_wait"
+          },
+          {
+            "id": "borrow",
+            "text": "記録具を借りに行く",
+            "to": "borrow",
+            "action": "consent_borrow"
           }
         ]
       },
@@ -1652,6 +1658,36 @@
                   "script": "q161.royal.end.wait"
                 }
               ]
+            },
+            {
+              "id": "borrow",
+              "text": "記録具を借りに行く",
+              "storyAction": {
+                "quest": "q161",
+                "action": "consent_borrow"
+              },
+              "condition": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q161.values.recorderAt"
+                },
+                "right": "archive"
+              },
+              "visibleWhen": {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q161.values.recorderAt"
+                },
+                "right": "archive"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.journey",
+                  "quest": "q161",
+                  "action": "consent_borrow"
+                }
+              ]
             }
           ]
         }
@@ -2532,6 +2568,39 @@
           }
         ],
         "once": false
+      },
+      "consent_borrow": {
+        "from": [
+          "consent"
+        ],
+        "to": "borrow",
+        "requires": {
+          "op": "eq",
+          "left": {
+            "ref": "stories.q161.values.recorderAt"
+          },
+          "right": "archive"
+        },
+        "effects": [
+          {
+            "op": "move",
+            "entities": [
+              "party"
+            ],
+            "path": [
+              "transit",
+              "archive"
+            ],
+            "assistant": "party",
+            "carrier": "party"
+          }
+        ],
+        "once": false,
+        "journey": {
+          "to": "archive",
+          "companions": []
+        },
+        "depart": []
       },
       "borrow_rent": {
         "from": [

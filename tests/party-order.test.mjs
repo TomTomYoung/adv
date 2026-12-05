@@ -24,12 +24,12 @@ test('tavern order skips active members, persists independently, and survives jo
   assert.ok(g.dispatch({type:'party',action:'leave',actor:waiting[1]}));assert.deepEqual(reserve(g),reordered);
 });
 
-test('boundaries, wrong groups, missing actors and busy or dungeon state cannot reorder lists',()=>{
+test('boundaries, wrong groups, missing actors and active battles cannot reorder lists',()=>{
   const g=newGame(),party=[...g.state.members],waiting=reserve(g),before=resources(g);
   for(const args of [['party',party[0],'up'],['party',party.at(-1),'down'],['tavern',waiting[0],'up'],['tavern',waiting.at(-1),'down'],['party',waiting[0],'up'],['tavern',party[0],'down'],['other',party[1],'up'],['party','unknown','up'],['party',party[1],'sideways']])assert.equal(move(g,...args),false);
   assert.deepEqual(g.state.members,party);assert.deepEqual(reserve(g),waiting);assert.equal(resources(g),before);
-  g.run('item.ration');assert.ok(g.state.waiting);assert.equal(move(g,'party',party[1],'up'),false);drain(g);
-  g.dispatch({type:'travel',dungeon:'kagaribi'});assert.equal(move(g,'party',party[1],'up'),false);
+  g.run('item.ration');assert.ok(g.state.waiting);assert.ok(move(g,'party',party[1],'up'));assert.equal(move(g,'tavern',waiting[1],'up'),false);drain(g);
+  g.dispatch({type:'travel',dungeon:'kagaribi'});assert.ok(move(g,'party',party[1],'down'));assert.equal(move(g,'tavern',waiting[1],'up'),false);
   g.startBattle('wild_pair_1',{win:[],lose:[],escape:[]});assert.equal(move(g,'party',party[1],'up'),false);assert.deepEqual(g.state.members,party);
 });
 

@@ -1,9 +1,11 @@
+import {loadoutHabits} from './monster-loadouts.js';
 import {bestiaryHabits} from './bestiary-habits.js';
 // Species definitions own the assignments, including the floor-scaled copies.
 // Consult them at hit time so battles restored from older saves use the same rules.
 const sootHitChance = 0.25;
 export const MONSTER_HABITS = {
   ...bestiaryHabits,
+  ...loadoutHabits,
   loose_tapioca: {
     name: 'こぼれる黒真珠',
     description: '直接物理攻撃でダメージを受けるたび、手元の粒を1個落とす。飛び道具や魔法では粒を落とさない。'

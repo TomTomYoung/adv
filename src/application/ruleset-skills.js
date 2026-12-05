@@ -1,9 +1,10 @@
+import {lessonPrice} from '../core/expedition.js';
 import {frontlineProfile} from '../core/frontline-targeting.js';
 import {commandGroupDefinition} from '../core/skill-commands.js';
 import {elementLabels} from './skill-effects.js';
 import {torchTargetLabels} from './monster-catalog.js';
 import {effectSection} from './ruleset-effects.js';
-import {amountList,rangeText,section,targets,times,weapons,yesNo,percent} from './ruleset-values.js';
+import {amountList,grantLevelText,percent,rangeText,section,targets,times,weapons,yesNo} from './ruleset-values.js';
 
 const shapes={single:'単体',row:'狙った敵と同じ前衛・中衛・後衛の一列',column:'狙った対象と横位置が同じ前後の全員',side_all:'対象側の全体',cross4:'中心と上下左右の隣',around8:'中心と周囲8か所'};
 const orders={front_to_back:'前衛から後衛。同じ列は左から',back_to_front:'後衛から前衛。同じ列は左から',left_to_right:'左から右。同じ横位置は前衛から',right_to_left:'右から左。同じ横位置は前衛から'};
@@ -17,7 +18,7 @@ const introductions={
  trap_gutter:'敵が受けた回復の一部を味方へ渡します。',trap_fork:'連撃の途中で攻撃を仕掛けた側に打撃を返します。',trap_return:'敵に先に狙われた味方が反撃します。',trap_cup:'余った回復を蓄え、後で瀕死の味方を救います。',
  trap_beacon:'巡の終わりに指定した敵を自動で撃ちます。',trap_chime:'味方のMPが尽きた時などに次の魔法の費用を肩代わりします。',trap_lifeline:'致命傷を受ける味方を繭で保護します。',trap_pendulum:'敵味方へ交互に振れ、直接攻撃を空振りさせます。',trap_dummy:'囮の罠をまとめて置いて、本物の罠の解除を遅らせます。'
 };
-const fieldApis={'map.reveal':'周囲の地形を地図に記録します。','inventory.convert':'材料を消費して道具を作ります。','fire.kindling':'探索中に火を使います。','wall.break':'壊せる壁に通路を開きます。','archive.unlock':'記録を読み解きます。','party.heal':'同行者のHPを回復します。','voxel.traverse':'段差を越えます。','water.traverse':'水中を進めるようにします。','party.dry':'仲間の濡れを取り除きます。','trap.disarm':'探索中に見つけた罠を解除します。','trap.detect':'周囲の隠された罠を探します。','party.ambush':'次の戦闘で味方が先手を取ります。','encounter.seek':'現在地の敵を探して戦闘に入ります。','party.patrol':'敵の先制を警戒します。','party.camouflage':'敵に遭遇しにくくします。','party.recon':'斥候を派遣して周囲を調べます。','party.oil_saving':'携行油を節約します。','camp.route':'給油設備までの道を調べます。','gear.wax':'装備を蝋で手入れします。'};
+export const fieldApis={'map.reveal':'周囲の地形を地図に記録します。','inventory.convert':'材料を消費して道具を作ります。','fire.kindling':'探索中に火を使います。','wall.break':'壊せる壁に通路を開きます。','archive.unlock':'記録を読み解きます。','party.heal':'同行者のHPを回復します。','voxel.traverse':'段差を越えます。','water.traverse':'水中を進めるようにします。','party.dry':'仲間の濡れを取り除きます。','trap.disarm':'探索中に見つけた罠を解除します。','trap.detect':'周囲の隠された罠を探します。','party.ambush':'次の戦闘で味方が先手を取ります。','encounter.seek':'現在地の敵を探して戦闘に入ります。','party.patrol':'敵の先制を警戒します。','party.camouflage':'敵に遭遇しにくくします。','party.recon':'斥候を派遣して周囲を調べます。','party.oil_saving':'携行油を節約します。','camp.route':'給油設備までの道を調べます。','gear.wax':'装備を蝋で手入れします。'};
 function brief(data,id,s){
   if(introductions[id])return introductions[id];
   if(s.api)return fieldApis[s.api];
@@ -54,10 +55,20 @@ function growth(c,data){
 }
 function access(data,id,s,field){
   const g=section('習得・使用者'),api=field?s.api:'battle.skill',caps=new Set();
-  const jobs=Object.values(data.jobs).flatMap(j=>j.grants.filter(a=>a.skill===id&&a.api===api).map(a=>{caps.add(a.maxTargets);const levels=[a.classLevel?'クラスLv'+a.classLevel:'',!a.classLevel||a.level>1?'人物Lv'+a.level:''].filter(Boolean).join('・');return j.name+' '+levels+'（対象上限'+a.maxTargets+'）';}));
+  const sources={},jobs=[];
+  for(const [jobId,job] of Object.entries(data.jobs)){
+    for(const grant of job.grants.filter(a=>a.skill===id&&a.api===api)){
+      (sources.class??={})[jobId]=job.name;
+      jobs.push(job.name+' '+grantLevelText(grant)+'（対象上限'+grant.maxTargets+'）');
+      caps.add(grant.maxTargets);
+    }
+  }
   if(jobs.length)g.add('職業での習得',jobs.join('、'));
-  if(data.jobProfile.commonSkills.includes(id)){g.add('共通習得','全職業・人物Lv1');caps.add(1);}
-  const people=Object.entries(data.jobProfile.personalSkills).filter(([,skills])=>id in skills).map(([k,skills])=>data.actors[k].name+' 人物Lv'+skills[id]);
+  if(!field&&data.jobProfile.commonSkills.includes(id)){sources.common={};g.add('共通習得','全職業・人物Lv1');caps.add(1);}
+  const people=Object.entries(data.jobProfile.personalSkills).filter(([,skills])=>Object.hasOwn(skills,id)).map(([k,skills])=>{
+    const name=data.actors[k].name;(sources.personal??={})[k]=name;
+    return name+' 人物Lv'+skills[id];
+  });
   if(people.length){g.add('人物固有の習得',people.join('、'));caps.add(s.maxTargets??1);}
   if(s.commandGroup)g.add('表示するコマンド',commandGroupDefinition(data,s.commandGroup).name);
   if(s.learn){
@@ -68,16 +79,20 @@ function access(data,id,s,field){
     caps.add(s.maxTargets??1);
   }
   const shop=data.expedition?.products[id];
+  if(shop)sources.training=Object.fromEntries(shop.jobs.map(k=>[k,data.jobs[k].name]));
+  const equipped=data.items[s.equippedItem];
+  if(equipped?.slot==='weapon')sources.weapon={[s.equippedItem]:equipped.name};
+  else if(s.weaponTypes?.length)sources.weapon=Object.fromEntries(s.weaponTypes.map(k=>[k,weapons[k]]));
   if(shop){g.add('教習所の対応職',shop.jobs.map(j=>data.jobs[j].name).join('、'));g.add('必要な設備',shop.tier===1?'給油設備を修理':'中継設備を起動');
     if(shop.unlockTier)g.add('篝火での解放条件',shop.unlockTier===1?'篝火4Fの給油設備を修理':'篝火7Fの給油設備を修理し中継を起動');
     if(shop.requiresCamp)g.add('指定キャンプ',data.expedition.camps.find(c=>c.id===shop.requiresCamp).name+(shop.requiresRelay?'の中継を起動':'の給油設備を修理'));
-    g.add('技能Lvごとの追加購入費',[1,2,4].flatMap((v,i)=>!i||s.levels?.[i+1]?['Lv'+(i+1)+' 宝石'+v*shop.price+'個']:[]).join('、'));caps.add(s.maxTargets??1);}
+    g.add('技能Lvごとの追加購入費',[1,2,3].filter(level=>level===1||s.levels?.[level]).map(level=>'Lv'+level+' 宝石'+lessonPrice(shop,level)+'個').join('、'));caps.add(s.maxTargets??1);}
   const enemies=Object.values(data.enemies).filter(e=>e.classSkill===id||e.ai?.some(a=>a.skill===id));
   if(enemies.length)g.add('使用する魔物（行動表）',enemies.map(e=>e.name).join('、'));
   if(id.startsWith('medicine_'))g.add('使用する魔物（習性）','ゴブリン薬草師。トーマと同じ習得Lvで候補に追加');
   if(id.startsWith('trap_')||id==='trigger_trap')g.add('使用する魔物（習性）','ゴブリン罠師。ニオの習得Lvに応じて解放');
   const items=Object.values(data.items).filter(i=>i.battleSkill===id);if(items.length)g.add('この効果を使う道具',items.map(i=>i.name).join('、'));
-  return {group:g,caps:[...caps].sort((a,b)=>a-b)};
+  return {group:g,caps:[...caps].sort((a,b)=>a-b),sources};
 }
 function targeting(data,id,s,p,caps){
   const g=section('対象・射程'),all=s.target.startsWith('all_'),ally=['ally','all_allies'].includes(s.target);
@@ -137,17 +152,31 @@ function fieldSection(data,s){
   if(s.cue)g.add('演出',({light:'光',heal:'回復',unlock:'解放',item:'アイテム',guard:'防御'})[s.cue]);
   return g;
 }
+function statusApplications(data, effects, recipient){
+  return (effects??[]).filter(effect=>effect.type==='status').map(effect=>{
+    const name=data.statuses[effect.status].name;
+    const level=(effect.level??1)>1?'Lv'+effect.level:'';
+    return recipient+'に'+percent(effect.chance??1)+'の確率で'+name+level+'を付与';
+  });
+}
+
 export function skillEntry(data,id,s,field=false){
-  const {group,caps}=access(data,id,s,field),groups=[];
+  const {group,caps,sources}=access(data,id,s,field),groups=[];
   const levels=s.maxSkillLevel??(s.levels||s.levelUp?3:1);
-  let current={...s};
+  let current={...s},baseApplications=[];
   for(let n=1;n<=levels;n++){
     current={...current,...s.levels?.[n]};
     const spec=current,parts=[coreRows(data,id,spec,field)];
     if(field)parts.push(fieldSection(data,spec));
     else{
       const p=frontlineProfile(data,{equipment:{}},spec,id);
-      parts.push(targeting(data,id,spec,p,caps));
+      const targetGroup=targeting(data,id,spec,p,caps);
+      const recipient=['enemy','all_enemies'].includes(spec.target)?'命中した対象':targets[spec.target];
+      const applications=[...statusApplications(data,spec.effects,recipient),...statusApplications(data,spec.selfEffects,'使用者自身')];
+      if(n===1)baseApplications=applications;
+      for(const rate of applications)targetGroup.add('状態付与率',rate);
+      if(applications.length)targetGroup.add('状態付与の条件','付与を判定する時点で対象が生存し、その状態が有効であること。');
+      parts.push(targetGroup);
       const hits=section('攻撃の設定');hits.add(id==='armadillo_rampage'?'1行動の打撃回数':'対象ごとの打撃回数',id==='armadillo_rampage'?'2回または3回（各50%）':spec.hitCount??1);
       hits.add('投射・投擲に該当',id==='attack'?'弓装備時。魔物は弩車の発射時':yesNo(spec.projectile));
       if(spec.effects.some(e=>e.type==='damage')){
@@ -182,5 +211,6 @@ export function skillEntry(data,id,s,field=false){
   if(levels>1)group.add('技能レベル上限',levels);
   if(s.growthDisplay)group.add('成長情報の表示',s.growthDisplay==='full'?'全段階を表示':s.growthDisplay);
   group.add('識別ID',id);groups.push(group);
-  return {id,name:s.name,detail,groups};
+  const summary=baseApplications.length?detail+baseApplications.join('。')+'。':detail;
+  return {id,name:s.name,detail:summary,groups,...(Object.keys(sources).length?{skillSources:sources}:{})};
 }

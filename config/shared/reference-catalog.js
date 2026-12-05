@@ -5874,6 +5874,76 @@ export const referenceData={
       "id": "guard"
     },
     {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_magic_priest_spring",
+        "cue"
+      ],
+      "kind": "eventCues",
+      "id": "heal"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_skill_apothecary_poultice",
+        "cue"
+      ],
+      "kind": "eventCues",
+      "id": "heal"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_skill_bard_rest",
+        "cue"
+      ],
+      "kind": "eventCues",
+      "id": "heal"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_skill_merchant_caravan",
+        "cue"
+      ],
+      "kind": "eventCues",
+      "id": "heal"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_magic_exorcist_vigil",
+        "cue"
+      ],
+      "kind": "eventCues",
+      "id": "heal"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_magic_druid_graft",
+        "cue"
+      ],
+      "kind": "eventCues",
+      "id": "heal"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_magic_pilgrim_rest",
+        "cue"
+      ],
+      "kind": "eventCues",
+      "id": "heal"
+    },
+    {
       "file": "kagaribi-content.json",
       "path": [
         "maps",
@@ -16161,6 +16231,826 @@ export const referenceData={
       ],
       "kind": "scripts",
       "id": "q210.v11.visit"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "trestle_pioneer_ant",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "horo_courier_ant",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "conch_captain_ant",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "shutter_lamp_ant",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "wire_signaller_ant",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "bayonet_rifle_ant",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "jitte_officer_ant",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "nagamaki_ant",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "satchel_medic_ant",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "rainmantle_archer_ant",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "bellows_knight_bee",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "windlass_bee",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "vesper_knight_bee",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "battering_ram_bee",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "gatewarden_bee",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "mourning_knight_bee",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "amber_grail_bee",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "needle_duelist_bee",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "flower_errant_bee",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "wax_knight_bee",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "ashigaru_ant",
+        "item"
+      ],
+      "kind": "items",
+      "id": "hard_thorn"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "bulwark_ant",
+        "item"
+      ],
+      "kind": "items",
+      "id": "hard_thorn"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "bowyer_ant",
+        "item"
+      ],
+      "kind": "items",
+      "id": "hard_thorn"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "banner_ant",
+        "item"
+      ],
+      "kind": "items",
+      "id": "hard_thorn"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "ration_ant",
+        "item"
+      ],
+      "kind": "items",
+      "id": "hard_thorn"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "sapper_ant",
+        "item"
+      ],
+      "kind": "items",
+      "id": "hard_thorn"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "iai_ant",
+        "item"
+      ],
+      "kind": "items",
+      "id": "hard_thorn"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "crimson_ant",
+        "item"
+      ],
+      "kind": "items",
+      "id": "hard_thorn"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "rearguard_ant",
+        "item"
+      ],
+      "kind": "items",
+      "id": "hard_thorn"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "shogun_ant",
+        "item"
+      ],
+      "kind": "items",
+      "id": "hard_thorn"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "squire_bee",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "pike_bee",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "aegis_bee",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "lancer_bee",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "pennon_bee",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "twinlance_bee",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "billhook_bee",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "blacklance_bee",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "paladin_bee",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "marshal_bee",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "porter_ant",
+        "item"
+      ],
+      "kind": "items",
+      "id": "hard_thorn"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "leaf_ant",
+        "item"
+      ],
+      "kind": "items",
+      "id": "hard_thorn"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "soldier_ant",
+        "item"
+      ],
+      "kind": "items",
+      "id": "hard_thorn"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "honeypot_ant",
+        "item"
+      ],
+      "kind": "items",
+      "id": "hard_thorn"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "herald_ant",
+        "item"
+      ],
+      "kind": "items",
+      "id": "hard_thorn"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "salvage_ant",
+        "item"
+      ],
+      "kind": "items",
+      "id": "hard_thorn"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "door_ant",
+        "item"
+      ],
+      "kind": "items",
+      "id": "hard_thorn"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "acid_ant",
+        "item"
+      ],
+      "kind": "items",
+      "id": "hard_thorn"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "undertaker_ant",
+        "item"
+      ],
+      "kind": "items",
+      "id": "hard_thorn"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "queen_ant",
+        "item"
+      ],
+      "kind": "items",
+      "id": "hard_thorn"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "nectar_bee",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "barb_bee",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "gale_bee",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "stitch_bee",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "spark_bee",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "frost_bee",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "drowsy_bee",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "plate_bee",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "thunder_bee",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "queen_bee",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "honey_bear",
+        "item"
+      ],
+      "kind": "items",
+      "id": "rope"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "armament_outlaw_blade",
+        "item"
+      ],
+      "kind": "items",
+      "id": "focus"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "armament_asura_cleaver",
+        "item"
+      ],
+      "kind": "items",
+      "id": "focus"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "armament_blood_bokken",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "armament_wrath_hammer",
+        "item"
+      ],
+      "kind": "items",
+      "id": "rope"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "armament_oni_bat",
+        "item"
+      ],
+      "kind": "items",
+      "id": "focus"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "armament_nether_bamboo",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "armament_hell_shears",
+        "item"
+      ],
+      "kind": "items",
+      "id": "rope"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "armament_convict_kanabo",
+        "item"
+      ],
+      "kind": "items",
+      "id": "focus"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "armament_despair_star",
+        "item"
+      ],
+      "kind": "items",
+      "id": "focus"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "armament_dragon_boomerang",
+        "item"
+      ],
+      "kind": "items",
+      "id": "soft_fiber"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "armed_iron_fan_bird",
+        "item"
+      ],
+      "kind": "items",
+      "id": "machine_part"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "armed_shield_turtle",
+        "item"
+      ],
+      "kind": "items",
+      "id": "hard_thorn"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "armed_telbuche",
+        "item"
+      ],
+      "kind": "items",
+      "id": "machine_part"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "armed_spiral_bee",
+        "item"
+      ],
+      "kind": "items",
+      "id": "hard_thorn"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "armed_axe_crayfish",
+        "item"
+      ],
+      "kind": "items",
+      "id": "machine_part"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "armed_sickle_hare",
+        "item"
+      ],
+      "kind": "items",
+      "id": "rope"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "armed_crossbow_bat",
+        "item"
+      ],
+      "kind": "items",
+      "id": "rope"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "armed_lance_woodpecker",
+        "item"
+      ],
+      "kind": "items",
+      "id": "rope"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "armed_maul_pangolin",
+        "item"
+      ],
+      "kind": "items",
+      "id": "rope"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "armed_ring_octopus",
+        "item"
+      ],
+      "kind": "items",
+      "id": "machine_part"
+    },
+    {
+      "file": "battle-rewards.json",
+      "path": [
+        "drops",
+        "scabbard_hermit",
+        "item"
+      ],
+      "kind": "items",
+      "id": "rope"
     },
     {
       "file": "battle-rewards.json",
@@ -30615,6 +31505,126 @@ export const referenceData={
         "skill"
       ],
       "kind": "skills",
+      "id": "class_skill_warrior_pommel"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "warrior",
+        "grants",
+        5,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_warrior_brace"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "warrior",
+        "grants",
+        6,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_warrior_armor"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "warrior",
+        "grants",
+        7,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_warrior_bellow"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "warrior",
+        "grants",
+        8,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_warrior_shoulder"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "warrior",
+        "grants",
+        9,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_warrior_wheel"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "warrior",
+        "grants",
+        10,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_warrior_notch"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "warrior",
+        "grants",
+        11,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_warrior_rally"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "warrior",
+        "grants",
+        12,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_warrior_break"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "warrior",
+        "grants",
+        13,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_warrior_banner"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "warrior",
+        "grants",
+        14,
+        "skill"
+      ],
+      "kind": "skills",
       "id": "class_rearguard"
     },
     {
@@ -30675,6 +31685,126 @@ export const referenceData={
         "skill"
       ],
       "kind": "skills",
+      "id": "class_skill_knight_brace"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "knight",
+        "grants",
+        5,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_knight_escort"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "knight",
+        "grants",
+        6,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_knight_haft"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "knight",
+        "grants",
+        7,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_knight_relief"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "knight",
+        "grants",
+        8,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_knight_rampart"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "knight",
+        "grants",
+        9,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_knight_rebuke"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "knight",
+        "grants",
+        10,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_knight_seal"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "knight",
+        "grants",
+        11,
+        "skill"
+      ],
+      "kind": "fieldAbilities",
+      "id": "class_skill_knight_lantern"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "knight",
+        "grants",
+        12,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_knight_vow"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "knight",
+        "grants",
+        13,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_knight_gate"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "knight",
+        "grants",
+        14,
+        "skill"
+      ],
+      "kind": "skills",
       "id": "class_rearguard"
     },
     {
@@ -30717,6 +31847,126 @@ export const referenceData={
       "file": "jobs.json",
       "path": [
         "jobs",
+        "berserker",
+        "grants",
+        3,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_berserker_rush"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "berserker",
+        "grants",
+        4,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_berserker_gnash"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "berserker",
+        "grants",
+        5,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_berserker_wound"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "berserker",
+        "grants",
+        6,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_berserker_howl"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "berserker",
+        "grants",
+        7,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_berserker_rage"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "berserker",
+        "grants",
+        8,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_berserker_smash"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "berserker",
+        "grants",
+        9,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_berserker_twin"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "berserker",
+        "grants",
+        10,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_berserker_scar"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "berserker",
+        "grants",
+        11,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_berserker_frenzy"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "berserker",
+        "grants",
+        12,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_berserker_avalanche"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
         "duelist",
         "grants",
         0,
@@ -30753,6 +32003,126 @@ export const referenceData={
       "file": "jobs.json",
       "path": [
         "jobs",
+        "duelist",
+        "grants",
+        3,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_duelist_lunge"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "duelist",
+        "grants",
+        4,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_duelist_feint"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "duelist",
+        "grants",
+        5,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_duelist_salute"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "duelist",
+        "grants",
+        6,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_duelist_nick"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "duelist",
+        "grants",
+        7,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_duelist_flick"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "duelist",
+        "grants",
+        8,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_duelist_cadence"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "duelist",
+        "grants",
+        9,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_duelist_second"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "duelist",
+        "grants",
+        10,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_duelist_needle"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "duelist",
+        "grants",
+        11,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_duelist_measure"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "duelist",
+        "grants",
+        12,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_duelist_finale"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
         "lancer",
         "grants",
         0,
@@ -30784,6 +32154,126 @@ export const referenceData={
       ],
       "kind": "skills",
       "id": "steadfast"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "lancer",
+        "grants",
+        3,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_lancer_butt"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "lancer",
+        "grants",
+        4,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_lancer_bar"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "lancer",
+        "grants",
+        5,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_lancer_set"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "lancer",
+        "grants",
+        6,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_lancer_skewer"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "lancer",
+        "grants",
+        7,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_lancer_hook"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "lancer",
+        "grants",
+        8,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_lancer_watch"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "lancer",
+        "grants",
+        9,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_lancer_pin"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "lancer",
+        "grants",
+        10,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_lancer_salvo"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "lancer",
+        "grants",
+        11,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_lancer_breach"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "lancer",
+        "grants",
+        12,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_lancer_harvest"
     },
     {
       "file": "jobs.json",
@@ -30837,6 +32327,126 @@ export const referenceData={
       "file": "jobs.json",
       "path": [
         "jobs",
+        "monk",
+        "grants",
+        4,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_monk_knuckle"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "monk",
+        "grants",
+        5,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_monk_stance"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "monk",
+        "grants",
+        6,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_monk_palm"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "monk",
+        "grants",
+        7,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_monk_breath"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "monk",
+        "grants",
+        8,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_monk_knit"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "monk",
+        "grants",
+        9,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_monk_elbow"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "monk",
+        "grants",
+        10,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_monk_rings"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "monk",
+        "grants",
+        11,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_monk_settle"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "monk",
+        "grants",
+        12,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_monk_wave"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "monk",
+        "grants",
+        13,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_monk_bell"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
         "ranger",
         "grants",
         0,
@@ -30880,6 +32490,126 @@ export const referenceData={
       ],
       "kind": "fieldAbilities",
       "id": "climb_route"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "ranger",
+        "grants",
+        4,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_ranger_fletch"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "ranger",
+        "grants",
+        5,
+        "skill"
+      ],
+      "kind": "fieldAbilities",
+      "id": "class_skill_ranger_trail"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "ranger",
+        "grants",
+        6,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_ranger_briar"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "ranger",
+        "grants",
+        7,
+        "skill"
+      ],
+      "kind": "fieldAbilities",
+      "id": "class_skill_ranger_hide"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "ranger",
+        "grants",
+        8,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_ranger_blunt"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "ranger",
+        "grants",
+        9,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_ranger_scatter"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "ranger",
+        "grants",
+        10,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_ranger_draw"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "ranger",
+        "grants",
+        11,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_ranger_hound"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "ranger",
+        "grants",
+        12,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_ranger_screen"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "ranger",
+        "grants",
+        13,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_ranger_hunt"
     },
     {
       "file": "jobs.json",
@@ -30945,6 +32675,126 @@ export const referenceData={
       "file": "jobs.json",
       "path": [
         "jobs",
+        "rogue",
+        "grants",
+        5,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_rogue_sand"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "rogue",
+        "grants",
+        6,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_rogue_nick"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "rogue",
+        "grants",
+        7,
+        "skill"
+      ],
+      "kind": "fieldAbilities",
+      "id": "class_skill_rogue_wire"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "rogue",
+        "grants",
+        8,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_rogue_pocket"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "rogue",
+        "grants",
+        9,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_rogue_tripwire"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "rogue",
+        "grants",
+        10,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_rogue_sting"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "rogue",
+        "grants",
+        11,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_rogue_silence"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "rogue",
+        "grants",
+        12,
+        "skill"
+      ],
+      "kind": "fieldAbilities",
+      "id": "class_skill_rogue_salvage"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "rogue",
+        "grants",
+        13,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_rogue_sidestep"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "rogue",
+        "grants",
+        14,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_rogue_heist"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
         "assassin",
         "grants",
         0,
@@ -30976,6 +32826,126 @@ export const referenceData={
       ],
       "kind": "skills",
       "id": "meteor"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "assassin",
+        "grants",
+        3,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_assassin_hook"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "assassin",
+        "grants",
+        4,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_assassin_shroud"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "assassin",
+        "grants",
+        5,
+        "skill"
+      ],
+      "kind": "fieldAbilities",
+      "id": "class_skill_assassin_hush"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "assassin",
+        "grants",
+        6,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_assassin_lull"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "assassin",
+        "grants",
+        7,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_assassin_sever"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "assassin",
+        "grants",
+        8,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_assassin_dusk"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "assassin",
+        "grants",
+        9,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_assassin_choke"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "assassin",
+        "grants",
+        10,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_assassin_twin"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "assassin",
+        "grants",
+        11,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_assassin_opening"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "assassin",
+        "grants",
+        12,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_assassin_finish"
     },
     {
       "file": "jobs.json",
@@ -31137,6 +33107,126 @@ export const referenceData={
       "file": "jobs.json",
       "path": [
         "jobs",
+        "scout",
+        "grants",
+        13,
+        "skill"
+      ],
+      "kind": "fieldAbilities",
+      "id": "class_skill_scout_signal"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "scout",
+        "grants",
+        14,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_scout_glint"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "scout",
+        "grants",
+        15,
+        "skill"
+      ],
+      "kind": "fieldAbilities",
+      "id": "class_skill_scout_flag"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "scout",
+        "grants",
+        16,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_scout_strap"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "scout",
+        "grants",
+        17,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_scout_ink"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "scout",
+        "grants",
+        18,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_scout_line"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "scout",
+        "grants",
+        19,
+        "skill"
+      ],
+      "kind": "fieldAbilities",
+      "id": "class_skill_scout_probe"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "scout",
+        "grants",
+        20,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_scout_blind"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "scout",
+        "grants",
+        21,
+        "skill"
+      ],
+      "kind": "fieldAbilities",
+      "id": "class_skill_scout_raid"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "scout",
+        "grants",
+        22,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_scout_flare"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
         "mage",
         "grants",
         0,
@@ -31197,6 +33287,126 @@ export const referenceData={
       "file": "jobs.json",
       "path": [
         "jobs",
+        "mage",
+        "grants",
+        5,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_mage_shard"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "mage",
+        "grants",
+        6,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_mage_veil"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "mage",
+        "grants",
+        7,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_mage_mist"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "mage",
+        "grants",
+        8,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_mage_pair"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "mage",
+        "grants",
+        9,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_mage_wind"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "mage",
+        "grants",
+        10,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_mage_focus"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "mage",
+        "grants",
+        11,
+        "skill"
+      ],
+      "kind": "fieldAbilities",
+      "id": "class_magic_mage_globe"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "mage",
+        "grants",
+        12,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_mage_siphon"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "mage",
+        "grants",
+        13,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_mage_prism"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "mage",
+        "grants",
+        14,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_mage_meteor"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
         "pyromancer",
         "grants",
         0,
@@ -31245,6 +33455,126 @@ export const referenceData={
       "file": "jobs.json",
       "path": [
         "jobs",
+        "pyromancer",
+        "grants",
+        4,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_pyromancer_spark"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "pyromancer",
+        "grants",
+        5,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_pyromancer_cinder"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "pyromancer",
+        "grants",
+        6,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_pyromancer_flash"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "pyromancer",
+        "grants",
+        7,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_pyromancer_trail"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "pyromancer",
+        "grants",
+        8,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_pyromancer_kiln"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "pyromancer",
+        "grants",
+        9,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_pyromancer_coal"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "pyromancer",
+        "grants",
+        10,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_pyromancer_ash"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "pyromancer",
+        "grants",
+        11,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_pyromancer_torch"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "pyromancer",
+        "grants",
+        12,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_pyromancer_brand"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "pyromancer",
+        "grants",
+        13,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_pyromancer_crown"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
         "cryomancer",
         "grants",
         0,
@@ -31281,6 +33611,126 @@ export const referenceData={
       "file": "jobs.json",
       "path": [
         "jobs",
+        "cryomancer",
+        "grants",
+        3,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_cryomancer_needle"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "cryomancer",
+        "grants",
+        4,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_cryomancer_mirror"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "cryomancer",
+        "grants",
+        5,
+        "skill"
+      ],
+      "kind": "fieldAbilities",
+      "id": "class_magic_cryomancer_drift"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "cryomancer",
+        "grants",
+        6,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_cryomancer_frost"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "cryomancer",
+        "grants",
+        7,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_cryomancer_sleet"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "cryomancer",
+        "grants",
+        8,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_cryomancer_still"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "cryomancer",
+        "grants",
+        9,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_cryomancer_cradle"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "cryomancer",
+        "grants",
+        10,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_cryomancer_pale"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "cryomancer",
+        "grants",
+        11,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_cryomancer_hail"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "cryomancer",
+        "grants",
+        12,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_cryomancer_winter"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
         "stormcaller",
         "grants",
         0,
@@ -31312,6 +33762,126 @@ export const referenceData={
       ],
       "kind": "skills",
       "id": "agility"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "stormcaller",
+        "grants",
+        3,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_stormcaller_arc"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "stormcaller",
+        "grants",
+        4,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_stormcaller_pulse"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "stormcaller",
+        "grants",
+        5,
+        "skill"
+      ],
+      "kind": "fieldAbilities",
+      "id": "class_magic_stormcaller_rumble"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "stormcaller",
+        "grants",
+        6,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_stormcaller_rod"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "stormcaller",
+        "grants",
+        7,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_stormcaller_fork"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "stormcaller",
+        "grants",
+        8,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_stormcaller_squall"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "stormcaller",
+        "grants",
+        9,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_stormcaller_drum"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "stormcaller",
+        "grants",
+        10,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_stormcaller_relay"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "stormcaller",
+        "grants",
+        11,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_stormcaller_flashstep"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "stormcaller",
+        "grants",
+        12,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_stormcaller_tempest"
     },
     {
       "file": "jobs.json",
@@ -31360,6 +33930,126 @@ export const referenceData={
       ],
       "kind": "skills",
       "id": "rune_armor"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "spellblade",
+        "grants",
+        4,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_spellblade_dew"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "spellblade",
+        "grants",
+        5,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_spellblade_rune"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "spellblade",
+        "grants",
+        6,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_spellblade_frost"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "spellblade",
+        "grants",
+        7,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_spellblade_spark"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "spellblade",
+        "grants",
+        8,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_spellblade_arc"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "spellblade",
+        "grants",
+        9,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_spellblade_shade"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "spellblade",
+        "grants",
+        10,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_spellblade_gale"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "spellblade",
+        "grants",
+        11,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_spellblade_light"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "spellblade",
+        "grants",
+        12,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_spellblade_twin"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "spellblade",
+        "grants",
+        13,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_spellblade_aurora"
     },
     {
       "file": "jobs.json",
@@ -31437,6 +34127,126 @@ export const referenceData={
       "file": "jobs.json",
       "path": [
         "jobs",
+        "priest",
+        "grants",
+        6,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_priest_balm"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "priest",
+        "grants",
+        7,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_priest_ward"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "priest",
+        "grants",
+        8,
+        "skill"
+      ],
+      "kind": "fieldAbilities",
+      "id": "class_magic_priest_spring"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "priest",
+        "grants",
+        9,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_priest_clear"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "priest",
+        "grants",
+        10,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_priest_beads"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "priest",
+        "grants",
+        11,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_priest_vigil"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "priest",
+        "grants",
+        12,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_priest_chorus"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "priest",
+        "grants",
+        13,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_priest_bell"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "priest",
+        "grants",
+        14,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_priest_lantern"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "priest",
+        "grants",
+        15,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_priest_shelter"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
         "paladin",
         "grants",
         0,
@@ -31488,6 +34298,126 @@ export const referenceData={
         "paladin",
         "grants",
         4,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_paladin_oath"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "paladin",
+        "grants",
+        5,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_paladin_glint"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "paladin",
+        "grants",
+        6,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_paladin_bandage"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "paladin",
+        "grants",
+        7,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_paladin_chalice"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "paladin",
+        "grants",
+        8,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_paladin_line"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "paladin",
+        "grants",
+        9,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_paladin_rite"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "paladin",
+        "grants",
+        10,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_paladin_bastion"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "paladin",
+        "grants",
+        11,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_paladin_wrath"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "paladin",
+        "grants",
+        12,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_paladin_escort"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "paladin",
+        "grants",
+        13,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_paladin_daybreak"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "paladin",
+        "grants",
+        14,
         "skill"
       ],
       "kind": "skills",
@@ -31552,6 +34482,126 @@ export const referenceData={
       ],
       "kind": "skills",
       "id": "greater_heal"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "apothecary",
+        "grants",
+        5,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_apothecary_salve"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "apothecary",
+        "grants",
+        6,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_apothecary_amulet"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "apothecary",
+        "grants",
+        7,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_apothecary_powder"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "apothecary",
+        "grants",
+        8,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_apothecary_hemostat"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "apothecary",
+        "grants",
+        9,
+        "skill"
+      ],
+      "kind": "fieldAbilities",
+      "id": "class_skill_apothecary_poultice"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "apothecary",
+        "grants",
+        10,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_apothecary_drops"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "apothecary",
+        "grants",
+        11,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_apothecary_smoke"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "apothecary",
+        "grants",
+        12,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_apothecary_elixir"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "apothecary",
+        "grants",
+        13,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_apothecary_vapour"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "apothecary",
+        "grants",
+        14,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_apothecary_triage"
     },
     {
       "file": "jobs.json",
@@ -31629,6 +34679,126 @@ export const referenceData={
       "file": "jobs.json",
       "path": [
         "jobs",
+        "alchemist",
+        "grants",
+        6,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_alchemist_etch"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "alchemist",
+        "grants",
+        7,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_alchemist_wick"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "alchemist",
+        "grants",
+        8,
+        "skill"
+      ],
+      "kind": "fieldAbilities",
+      "id": "class_skill_alchemist_still"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "alchemist",
+        "grants",
+        9,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_alchemist_spark"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "alchemist",
+        "grants",
+        10,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_alchemist_brine"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "alchemist",
+        "grants",
+        11,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_alchemist_filter"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "alchemist",
+        "grants",
+        12,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_alchemist_quench"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "alchemist",
+        "grants",
+        13,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_alchemist_glass"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "alchemist",
+        "grants",
+        14,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_alchemist_solvent"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "alchemist",
+        "grants",
+        15,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_alchemist_crucible"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
         "bard",
         "grants",
         0,
@@ -31677,6 +34847,126 @@ export const referenceData={
       "file": "jobs.json",
       "path": [
         "jobs",
+        "bard",
+        "grants",
+        4,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_bard_hum"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "bard",
+        "grants",
+        5,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_bard_pillow"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "bard",
+        "grants",
+        6,
+        "skill"
+      ],
+      "kind": "fieldAbilities",
+      "id": "class_skill_bard_rest"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "bard",
+        "grants",
+        7,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_bard_duet"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "bard",
+        "grants",
+        8,
+        "skill"
+      ],
+      "kind": "fieldAbilities",
+      "id": "class_skill_bard_march"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "bard",
+        "grants",
+        9,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_bard_dissonance"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "bard",
+        "grants",
+        10,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_bard_encore"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "bard",
+        "grants",
+        11,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_bard_nocturne"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "bard",
+        "grants",
+        12,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_bard_silence"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "bard",
+        "grants",
+        13,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_bard_anthem"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
         "tactician",
         "grants",
         0,
@@ -31713,6 +35003,126 @@ export const referenceData={
       "file": "jobs.json",
       "path": [
         "jobs",
+        "tactician",
+        "grants",
+        3,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_tactician_point"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "tactician",
+        "grants",
+        4,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_tactician_shuffle"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "tactician",
+        "grants",
+        5,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_tactician_feint"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "tactician",
+        "grants",
+        6,
+        "skill"
+      ],
+      "kind": "fieldAbilities",
+      "id": "class_skill_tactician_flank"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "tactician",
+        "grants",
+        7,
+        "skill"
+      ],
+      "kind": "fieldAbilities",
+      "id": "class_skill_tactician_timing"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "tactician",
+        "grants",
+        8,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_tactician_drill"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "tactician",
+        "grants",
+        9,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_tactician_expose"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "tactician",
+        "grants",
+        10,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_tactician_reserve"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "tactician",
+        "grants",
+        11,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_tactician_jamming"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "tactician",
+        "grants",
+        12,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_tactician_decision"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
         "surveyor",
         "grants",
         0,
@@ -31744,6 +35154,126 @@ export const referenceData={
       ],
       "kind": "skills",
       "id": "pierce"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "surveyor",
+        "grants",
+        3,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_surveyor_chalk"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "surveyor",
+        "grants",
+        4,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_surveyor_plumb"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "surveyor",
+        "grants",
+        5,
+        "skill"
+      ],
+      "kind": "fieldAbilities",
+      "id": "class_skill_surveyor_trace"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "surveyor",
+        "grants",
+        6,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_surveyor_rod"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "surveyor",
+        "grants",
+        7,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_surveyor_ground"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "surveyor",
+        "grants",
+        8,
+        "skill"
+      ],
+      "kind": "fieldAbilities",
+      "id": "class_skill_surveyor_scan"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "surveyor",
+        "grants",
+        9,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_surveyor_beacon"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "surveyor",
+        "grants",
+        10,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_surveyor_fault"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "surveyor",
+        "grants",
+        11,
+        "skill"
+      ],
+      "kind": "fieldAbilities",
+      "id": "class_skill_surveyor_chart"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "surveyor",
+        "grants",
+        12,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_surveyor_collapse"
     },
     {
       "file": "jobs.json",
@@ -31833,6 +35363,126 @@ export const referenceData={
       "file": "jobs.json",
       "path": [
         "jobs",
+        "lantern_keeper",
+        "grants",
+        7,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_lantern_keeper_wick"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "lantern_keeper",
+        "grants",
+        8,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_lantern_keeper_lantern"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "lantern_keeper",
+        "grants",
+        9,
+        "skill"
+      ],
+      "kind": "fieldAbilities",
+      "id": "class_skill_lantern_keeper_circle"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "lantern_keeper",
+        "grants",
+        10,
+        "skill"
+      ],
+      "kind": "fieldAbilities",
+      "id": "class_skill_lantern_keeper_hood"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "lantern_keeper",
+        "grants",
+        11,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_lantern_keeper_ember"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "lantern_keeper",
+        "grants",
+        12,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_lantern_keeper_screen"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "lantern_keeper",
+        "grants",
+        13,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_lantern_keeper_oil"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "lantern_keeper",
+        "grants",
+        14,
+        "skill"
+      ],
+      "kind": "fieldAbilities",
+      "id": "class_skill_lantern_keeper_light"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "lantern_keeper",
+        "grants",
+        15,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_lantern_keeper_beacon"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "lantern_keeper",
+        "grants",
+        16,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_lantern_keeper_dawn"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
         "merchant",
         "grants",
         0,
@@ -31864,6 +35514,126 @@ export const referenceData={
       ],
       "kind": "skills",
       "id": "cleanse"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "merchant",
+        "grants",
+        3,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_merchant_change"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "merchant",
+        "grants",
+        4,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_merchant_wrap"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "merchant",
+        "grants",
+        5,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_merchant_ledger"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "merchant",
+        "grants",
+        6,
+        "skill"
+      ],
+      "kind": "fieldAbilities",
+      "id": "class_skill_merchant_ration"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "merchant",
+        "grants",
+        7,
+        "skill"
+      ],
+      "kind": "fieldAbilities",
+      "id": "class_skill_merchant_watch"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "merchant",
+        "grants",
+        8,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_merchant_bag"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "merchant",
+        "grants",
+        9,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_merchant_deal"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "merchant",
+        "grants",
+        10,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_merchant_sample"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "merchant",
+        "grants",
+        11,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_merchant_credit"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "merchant",
+        "grants",
+        12,
+        "skill"
+      ],
+      "kind": "fieldAbilities",
+      "id": "class_skill_merchant_caravan"
     },
     {
       "file": "jobs.json",
@@ -31917,6 +35687,126 @@ export const referenceData={
       "file": "jobs.json",
       "path": [
         "jobs",
+        "scholar",
+        "grants",
+        4,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_scholar_sample"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "scholar",
+        "grants",
+        5,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_scholar_margin"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "scholar",
+        "grants",
+        6,
+        "skill"
+      ],
+      "kind": "fieldAbilities",
+      "id": "class_skill_scholar_survey"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "scholar",
+        "grants",
+        7,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_scholar_error"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "scholar",
+        "grants",
+        8,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_scholar_gloss"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "scholar",
+        "grants",
+        9,
+        "skill"
+      ],
+      "kind": "fieldAbilities",
+      "id": "class_skill_scholar_echo"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "scholar",
+        "grants",
+        10,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_scholar_lens"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "scholar",
+        "grants",
+        11,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_scholar_check"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "scholar",
+        "grants",
+        12,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_scholar_binding"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "scholar",
+        "grants",
+        13,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_scholar_thesis"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
         "exorcist",
         "grants",
         0,
@@ -31960,6 +35850,126 @@ export const referenceData={
       ],
       "kind": "skills",
       "id": "holy_guard"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "exorcist",
+        "grants",
+        4,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_exorcist_salt"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "exorcist",
+        "grants",
+        5,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_exorcist_rattle"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "exorcist",
+        "grants",
+        6,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_exorcist_ward"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "exorcist",
+        "grants",
+        7,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_exorcist_rosary"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "exorcist",
+        "grants",
+        8,
+        "skill"
+      ],
+      "kind": "fieldAbilities",
+      "id": "class_magic_exorcist_incense"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "exorcist",
+        "grants",
+        9,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_exorcist_stake"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "exorcist",
+        "grants",
+        10,
+        "skill"
+      ],
+      "kind": "fieldAbilities",
+      "id": "class_magic_exorcist_vigil"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "exorcist",
+        "grants",
+        11,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_exorcist_mirror"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "exorcist",
+        "grants",
+        12,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_exorcist_litany"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "exorcist",
+        "grants",
+        13,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_exorcist_sun"
     },
     {
       "file": "jobs.json",
@@ -32025,6 +36035,126 @@ export const referenceData={
       "file": "jobs.json",
       "path": [
         "jobs",
+        "druid",
+        "grants",
+        5,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_druid_sap"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "druid",
+        "grants",
+        6,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_druid_seed"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "druid",
+        "grants",
+        7,
+        "skill"
+      ],
+      "kind": "fieldAbilities",
+      "id": "class_skill_druid_fern"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "druid",
+        "grants",
+        8,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_druid_thorn"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "druid",
+        "grants",
+        9,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_druid_bark"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "druid",
+        "grants",
+        10,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_druid_rain"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "druid",
+        "grants",
+        11,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_druid_spore"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "druid",
+        "grants",
+        12,
+        "skill"
+      ],
+      "kind": "fieldAbilities",
+      "id": "class_magic_druid_graft"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "druid",
+        "grants",
+        13,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_druid_taproot"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "druid",
+        "grants",
+        14,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_druid_grove"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
         "runesmith",
         "grants",
         0,
@@ -32073,6 +36203,126 @@ export const referenceData={
       "file": "jobs.json",
       "path": [
         "jobs",
+        "runesmith",
+        "grants",
+        4,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_runesmith_chisel"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "runesmith",
+        "grants",
+        5,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_runesmith_slate"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "runesmith",
+        "grants",
+        6,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_runesmith_frost"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "runesmith",
+        "grants",
+        7,
+        "skill"
+      ],
+      "kind": "fieldAbilities",
+      "id": "class_skill_runesmith_hinge"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "runesmith",
+        "grants",
+        8,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_runesmith_brand"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "runesmith",
+        "grants",
+        9,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_runesmith_spark"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "runesmith",
+        "grants",
+        10,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_runesmith_seal"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "runesmith",
+        "grants",
+        11,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_runesmith_polish"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "runesmith",
+        "grants",
+        12,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_runesmith_barrier"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "runesmith",
+        "grants",
+        13,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_runesmith_keystone"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
         "bloodmage",
         "grants",
         0,
@@ -32104,6 +36354,126 @@ export const referenceData={
       ],
       "kind": "skills",
       "id": "holy_light"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "bloodmage",
+        "grants",
+        3,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_bloodmage_pulse"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "bloodmage",
+        "grants",
+        4,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_bloodmage_drop"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "bloodmage",
+        "grants",
+        5,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_bloodmage_bind"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "bloodmage",
+        "grants",
+        6,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_bloodmage_stitch"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "bloodmage",
+        "grants",
+        7,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_bloodmage_feast"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "bloodmage",
+        "grants",
+        8,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_bloodmage_veil"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "bloodmage",
+        "grants",
+        9,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_bloodmage_thorn"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "bloodmage",
+        "grants",
+        10,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_bloodmage_beat"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "bloodmage",
+        "grants",
+        11,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_bloodmage_moon"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "bloodmage",
+        "grants",
+        12,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_bloodmage_tide"
     },
     {
       "file": "jobs.json",
@@ -32152,6 +36522,126 @@ export const referenceData={
       ],
       "kind": "fieldAbilities",
       "id": "field_prayer"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "pilgrim",
+        "grants",
+        4,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_pilgrim_staff"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "pilgrim",
+        "grants",
+        5,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_pilgrim_flask"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "pilgrim",
+        "grants",
+        6,
+        "skill"
+      ],
+      "kind": "fieldAbilities",
+      "id": "class_skill_pilgrim_waymark"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "pilgrim",
+        "grants",
+        7,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_skill_pilgrim_sandals"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "pilgrim",
+        "grants",
+        8,
+        "skill"
+      ],
+      "kind": "fieldAbilities",
+      "id": "class_magic_pilgrim_bell"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "pilgrim",
+        "grants",
+        9,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_pilgrim_cloak"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "pilgrim",
+        "grants",
+        10,
+        "skill"
+      ],
+      "kind": "fieldAbilities",
+      "id": "class_magic_pilgrim_rest"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "pilgrim",
+        "grants",
+        11,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_pilgrim_dawn"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "pilgrim",
+        "grants",
+        12,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_pilgrim_road"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "pilgrim",
+        "grants",
+        13,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_magic_pilgrim_haven"
     },
     {
       "file": "jobs.json",
@@ -32370,6 +36860,451 @@ export const referenceData={
       ],
       "kind": "eventCues",
       "id": "light"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_skill_knight_lantern",
+        "cue"
+      ],
+      "kind": "eventCues",
+      "id": "light"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_skill_ranger_trail",
+        "cue"
+      ],
+      "kind": "eventCues",
+      "id": "light"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_skill_ranger_hide",
+        "cue"
+      ],
+      "kind": "eventCues",
+      "id": "light"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_skill_rogue_wire",
+        "cue"
+      ],
+      "kind": "eventCues",
+      "id": "light"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_skill_rogue_salvage",
+        "cue"
+      ],
+      "kind": "eventCues",
+      "id": "light"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_skill_assassin_hush",
+        "cue"
+      ],
+      "kind": "eventCues",
+      "id": "light"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_skill_scout_signal",
+        "cue"
+      ],
+      "kind": "eventCues",
+      "id": "light"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_skill_scout_flag",
+        "cue"
+      ],
+      "kind": "eventCues",
+      "id": "light"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_skill_scout_probe",
+        "cue"
+      ],
+      "kind": "eventCues",
+      "id": "light"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_skill_scout_raid",
+        "cue"
+      ],
+      "kind": "eventCues",
+      "id": "light"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_magic_mage_globe",
+        "cue"
+      ],
+      "kind": "eventCues",
+      "id": "light"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_magic_cryomancer_drift",
+        "cue"
+      ],
+      "kind": "eventCues",
+      "id": "light"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_magic_stormcaller_rumble",
+        "cue"
+      ],
+      "kind": "eventCues",
+      "id": "light"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_magic_priest_spring",
+        "cue"
+      ],
+      "kind": "eventCues",
+      "id": "heal"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_skill_apothecary_poultice",
+        "cue"
+      ],
+      "kind": "eventCues",
+      "id": "heal"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_skill_alchemist_still",
+        "cue"
+      ],
+      "kind": "eventCues",
+      "id": "item"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_skill_alchemist_still",
+        "materials",
+        "medicinal_leaf"
+      ],
+      "kind": "items",
+      "id": "medicinal_leaf"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_skill_alchemist_still",
+        "output",
+        "antidote"
+      ],
+      "kind": "items",
+      "id": "antidote"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_skill_bard_rest",
+        "cue"
+      ],
+      "kind": "eventCues",
+      "id": "heal"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_skill_bard_march",
+        "cue"
+      ],
+      "kind": "eventCues",
+      "id": "light"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_skill_tactician_flank",
+        "cue"
+      ],
+      "kind": "eventCues",
+      "id": "light"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_skill_tactician_timing",
+        "cue"
+      ],
+      "kind": "eventCues",
+      "id": "light"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_skill_surveyor_trace",
+        "cue"
+      ],
+      "kind": "eventCues",
+      "id": "light"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_skill_surveyor_scan",
+        "cue"
+      ],
+      "kind": "eventCues",
+      "id": "light"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_skill_surveyor_chart",
+        "cue"
+      ],
+      "kind": "eventCues",
+      "id": "light"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_skill_lantern_keeper_circle",
+        "cue"
+      ],
+      "kind": "eventCues",
+      "id": "light"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_skill_lantern_keeper_hood",
+        "cue"
+      ],
+      "kind": "eventCues",
+      "id": "light"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_skill_lantern_keeper_light",
+        "cue"
+      ],
+      "kind": "eventCues",
+      "id": "light"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_skill_merchant_ration",
+        "cue"
+      ],
+      "kind": "eventCues",
+      "id": "item"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_skill_merchant_ration",
+        "materials",
+        "ration"
+      ],
+      "kind": "items",
+      "id": "ration"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_skill_merchant_ration",
+        "output",
+        "potion"
+      ],
+      "kind": "items",
+      "id": "potion"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_skill_merchant_watch",
+        "cue"
+      ],
+      "kind": "eventCues",
+      "id": "light"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_skill_merchant_caravan",
+        "cue"
+      ],
+      "kind": "eventCues",
+      "id": "heal"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_skill_merchant_caravan",
+        "materials",
+        "ration"
+      ],
+      "kind": "items",
+      "id": "ration"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_skill_scholar_survey",
+        "cue"
+      ],
+      "kind": "eventCues",
+      "id": "light"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_skill_scholar_echo",
+        "cue"
+      ],
+      "kind": "eventCues",
+      "id": "light"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_magic_exorcist_incense",
+        "cue"
+      ],
+      "kind": "eventCues",
+      "id": "light"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_magic_exorcist_vigil",
+        "cue"
+      ],
+      "kind": "eventCues",
+      "id": "heal"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_skill_druid_fern",
+        "cue"
+      ],
+      "kind": "eventCues",
+      "id": "light"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_magic_druid_graft",
+        "cue"
+      ],
+      "kind": "eventCues",
+      "id": "heal"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_skill_runesmith_hinge",
+        "cue"
+      ],
+      "kind": "eventCues",
+      "id": "light"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_skill_pilgrim_waymark",
+        "cue"
+      ],
+      "kind": "eventCues",
+      "id": "light"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_magic_pilgrim_bell",
+        "cue"
+      ],
+      "kind": "eventCues",
+      "id": "light"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_magic_pilgrim_rest",
+        "cue"
+      ],
+      "kind": "eventCues",
+      "id": "heal"
     },
     {
       "file": "jobs.json",
@@ -33822,18 +38757,6 @@ export const referenceData={
       "file": "jobs.json",
       "path": [
         "skills",
-        "family_orc_5_drummer",
-        "effects",
-        0,
-        "buff"
-      ],
-      "kind": "buffs",
-      "id": "exp_breath30"
-    },
-    {
-      "file": "jobs.json",
-      "path": [
-        "skills",
         "family_orc_5_cook",
         "effects",
         0,
@@ -33913,18 +38836,6 @@ export const referenceData={
       ],
       "kind": "statuses",
       "id": "forge_burn"
-    },
-    {
-      "file": "jobs.json",
-      "path": [
-        "skills",
-        "family_orc_10_smith",
-        "effects",
-        0,
-        "buff"
-      ],
-      "kind": "buffs",
-      "id": "exp_breath30"
     },
     {
       "file": "jobs.json",
@@ -35662,6 +40573,4708 @@ export const referenceData={
       ],
       "kind": "statuses",
       "id": "oiled"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_warrior_pommel",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_jab"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_warrior_brace",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "steadfast"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_warrior_armor",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_cut"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_warrior_armor",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "exp_stance20"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_warrior_bellow",
+        "effects",
+        0,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "disarm"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_warrior_shoulder",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_crush"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_warrior_wheel",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_sweep"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_warrior_wheel",
+        "effects",
+        1,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "bleeding"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_warrior_notch",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_pierce"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_warrior_notch",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "disarm"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_warrior_rally",
+        "effects",
+        0,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "brave_song"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_warrior_break",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_siege"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_warrior_banner",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_smash"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_warrior_banner",
+        "selfEffects",
+        0,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "battle_cry"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_knight_brace",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "exp_parry80"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_knight_escort",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "terrain"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_knight_haft",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_jab"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_knight_haft",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "trip"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_knight_relief",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "heal"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_knight_rampart",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "steadfast"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_knight_rebuke",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_pierce"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_knight_rebuke",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "disarm"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_knight_seal",
+        "effects",
+        0,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "skill_seal"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_knight_vow",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "holy_guard"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_knight_vow",
+        "selfEffects",
+        0,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "exp_parry70"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_knight_gate",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "terrain"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_berserker_rush",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_crush"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_berserker_rush",
+        "selfEffects",
+        0,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "reckless"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_berserker_gnash",
+        "effects",
+        0,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "battle_cry"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_berserker_wound",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_cut"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_berserker_wound",
+        "effects",
+        1,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "bleeding"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_berserker_howl",
+        "effects",
+        0,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "trip"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_berserker_rage",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "heal"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_berserker_rage",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "reckless"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_berserker_smash",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_siege"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_berserker_twin",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_jab"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_berserker_twin",
+        "selfEffects",
+        0,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "reckless"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_berserker_scar",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_smash"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_berserker_frenzy",
+        "effects",
+        0,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "critical_up"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_berserker_frenzy",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "battle_cry"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_berserker_avalanche",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_smash"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_berserker_avalanche",
+        "selfEffects",
+        0,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "reckless"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_duelist_lunge",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_quick"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_duelist_lunge",
+        "selfEffects",
+        0,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "agility"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_duelist_feint",
+        "effects",
+        0,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "mark"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_duelist_salute",
+        "effects",
+        0,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "exp_parry70"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_duelist_nick",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_quick"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_duelist_nick",
+        "effects",
+        1,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "bleeding"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_duelist_flick",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_dart"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_duelist_flick",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "disarm"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_duelist_cadence",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_quick"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_duelist_cadence",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "trip"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_duelist_second",
+        "selfEffects",
+        0,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "agility"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_duelist_needle",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_dart"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_duelist_measure",
+        "effects",
+        0,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "sure_hit"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_duelist_measure",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "exp_breath20"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_duelist_finale",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_quick"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_lancer_butt",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_jab"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_lancer_bar",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_pierce"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_lancer_bar",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "trip"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_lancer_set",
+        "effects",
+        0,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "exp_breath20"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_lancer_skewer",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_pierce"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_lancer_hook",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_sweep"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_lancer_hook",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "exp_stance20"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_lancer_watch",
+        "selfEffects",
+        0,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "steadfast"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_lancer_pin",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_smash"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_lancer_pin",
+        "effects",
+        1,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "bleeding"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_lancer_salvo",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_shot"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_lancer_salvo",
+        "selfEffects",
+        0,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "command"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_lancer_breach",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_siege"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_lancer_harvest",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_smash"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_lancer_harvest",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "disarm"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_monk_knuckle",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_jab"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_monk_knuckle",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "exp_stance20"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_monk_stance",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "agility"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_monk_palm",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_quick"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_monk_breath",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "heal"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_monk_knit",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "heal"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_monk_knit",
+        "effects",
+        1,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "bleeding"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_monk_elbow",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_crush"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_monk_rings",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_jab"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_monk_settle",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "job_rescue"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_monk_settle",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "steadfast"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_monk_wave",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_brand"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_monk_wave",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "disarm"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_monk_bell",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_siege"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_ranger_fletch",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_shot"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_ranger_fletch",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "trip"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_ranger_briar",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_dart"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_ranger_briar",
+        "effects",
+        1,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "bleeding"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_ranger_blunt",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_jab"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_ranger_scatter",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_shot"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_ranger_scatter",
+        "effects",
+        1,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "blindness"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_ranger_draw",
+        "effects",
+        0,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "sure_hit"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_ranger_draw",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "exp_breath20"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_ranger_hound",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_shot"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_ranger_screen",
+        "effects",
+        0,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "smokescreen"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_ranger_hunt",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_siege"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_ranger_hunt",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "mark"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_rogue_sand",
+        "effects",
+        0,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "blindness"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_rogue_nick",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_quick"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_rogue_nick",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "mark"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_rogue_pocket",
+        "effects",
+        0,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "smokescreen"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_rogue_tripwire",
+        "effects",
+        0,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "trip"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_rogue_tripwire",
+        "effects",
+        1,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "sluggish"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_rogue_sting",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_dart"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_rogue_sting",
+        "effects",
+        1,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "poison"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_rogue_silence",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_jab"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_rogue_silence",
+        "effects",
+        1,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "spell_seal"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_rogue_sidestep",
+        "selfEffects",
+        0,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "smokescreen"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_rogue_heist",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_pierce"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_assassin_hook",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_quick"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_assassin_hook",
+        "effects",
+        1,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "bleeding"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_assassin_shroud",
+        "effects",
+        0,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "smokescreen"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_assassin_shroud",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "agility"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_assassin_lull",
+        "effects",
+        0,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "sleep"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_assassin_sever",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_cut"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_assassin_sever",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "trip"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_assassin_dusk",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_dart"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_assassin_dusk",
+        "effects",
+        1,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "blindness"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_assassin_choke",
+        "effects",
+        0,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "spell_seal"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_assassin_twin",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_jab"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_assassin_twin",
+        "effects",
+        1,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "poison"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_assassin_opening",
+        "effects",
+        0,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "sure_hit"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_assassin_opening",
+        "effects",
+        1,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "critical_up"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_assassin_finish",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_siege"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_assassin_finish",
+        "effects",
+        1,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "bleeding"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_scout_glint",
+        "effects",
+        0,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "agility"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_scout_glint",
+        "effects",
+        1,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "sure_hit"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_scout_strap",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_shot"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_scout_strap",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "trip"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_scout_ink",
+        "effects",
+        0,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "blindness"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_scout_line",
+        "effects",
+        0,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "march_song"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_scout_line",
+        "effects",
+        1,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "smokescreen"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_scout_blind",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_dart"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_scout_blind",
+        "effects",
+        1,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "skill_seal"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_scout_flare",
+        "effects",
+        0,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "mark"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_scout_flare",
+        "effects",
+        1,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "blindness"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_mage_shard",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_bolt"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_mage_veil",
+        "effects",
+        0,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "rune_armor"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_mage_mist",
+        "effects",
+        0,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "wet"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_mage_pair",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_spark"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_mage_pair",
+        "effects",
+        1,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_spark"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_mage_wind",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_wave"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_mage_focus",
+        "effects",
+        0,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "skill_seal"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_mage_focus",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "agility"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_mage_siphon",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_bolt"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_mage_prism",
+        "effects",
+        0,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "lamplight"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_mage_meteor",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_comet"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_pyromancer_spark",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_bolt"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_pyromancer_cinder",
+        "effects",
+        0,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "lamplight"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_pyromancer_flash",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_spark"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_pyromancer_flash",
+        "effects",
+        1,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "blindness"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_pyromancer_trail",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_wave"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_pyromancer_kiln",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "lamplight"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_pyromancer_coal",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "heal"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_pyromancer_coal",
+        "effects",
+        1,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "wet"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_pyromancer_ash",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_wave"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_pyromancer_ash",
+        "effects",
+        1,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "blindness"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_pyromancer_torch",
+        "effects",
+        0,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "agility"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_pyromancer_brand",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_crest"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_pyromancer_brand",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "mark"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_pyromancer_crown",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_crest"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_cryomancer_needle",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_bolt"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_cryomancer_needle",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "exp_ice"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_cryomancer_mirror",
+        "effects",
+        0,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "exp_parry80"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_cryomancer_frost",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_wave"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_cryomancer_sleet",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_wave"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_cryomancer_sleet",
+        "effects",
+        1,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "wet"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_cryomancer_still",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "ice_bind"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_cryomancer_cradle",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "heal"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_cryomancer_cradle",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "rune_armor"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_cryomancer_pale",
+        "effects",
+        0,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "steadfast"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_cryomancer_hail",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_spark"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_cryomancer_winter",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_crest"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_cryomancer_winter",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "ice_bind"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_stormcaller_arc",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_bolt"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_stormcaller_pulse",
+        "effects",
+        0,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "agility"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_stormcaller_rod",
+        "effects",
+        0,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "rune_armor"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_stormcaller_fork",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_wave"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_stormcaller_squall",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_wave"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_stormcaller_squall",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "trip"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_stormcaller_drum",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_bolt"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_stormcaller_relay",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "march_song"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_stormcaller_flashstep",
+        "effects",
+        0,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "sure_hit"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_stormcaller_flashstep",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "agility"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_stormcaller_tempest",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_wave"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_stormcaller_tempest",
+        "effects",
+        1,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "paralysis"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_spellblade_dew",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_brand"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_spellblade_rune",
+        "effects",
+        0,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "rune_armor"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_spellblade_frost",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_brand"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_spellblade_frost",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "exp_ice"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_spellblade_spark",
+        "selfEffects",
+        0,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "lamplight"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_spellblade_arc",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_brand"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_spellblade_shade",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_brand"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_spellblade_gale",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_brand"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_spellblade_light",
+        "effects",
+        0,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "blindness"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_spellblade_light",
+        "effects",
+        1,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "sure_hit"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_spellblade_twin",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_spark"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_spellblade_aurora",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_brand"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_spellblade_aurora",
+        "effects",
+        1,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_crest"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_priest_balm",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "heal"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_priest_balm",
+        "effects",
+        1,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "bleeding"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_priest_ward",
+        "effects",
+        0,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "holy_guard"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_priest_clear",
+        "effects",
+        0,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "spell_seal"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_priest_beads",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_bolt"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_priest_vigil",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "job_rescue"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_priest_chorus",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "heal"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_priest_chorus",
+        "effects",
+        1,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "poison"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_priest_bell",
+        "effects",
+        0,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "sleep"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_priest_bell",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "march_song"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_priest_lantern",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_crest"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_priest_lantern",
+        "effects",
+        1,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "spell_seal"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_priest_shelter",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "heal"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_priest_shelter",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "holy_guard"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_paladin_oath",
+        "selfEffects",
+        0,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "holy_guard"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_paladin_glint",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_brand"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_paladin_bandage",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "heal"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_paladin_bandage",
+        "effects",
+        1,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "bleeding"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_paladin_chalice",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "heal"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_paladin_chalice",
+        "effects",
+        1,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "poison"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_paladin_line",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_pierce"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_paladin_line",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "disarm"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_paladin_rite",
+        "effects",
+        0,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "blindness"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_paladin_rite",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "lamplight"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_paladin_bastion",
+        "effects",
+        0,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "rune_armor"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_paladin_wrath",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_wave"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_paladin_wrath",
+        "effects",
+        1,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "blindness"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_paladin_escort",
+        "effects",
+        1,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "heal"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_paladin_daybreak",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_crest"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_paladin_daybreak",
+        "selfEffects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "job_rescue"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_apothecary_salve",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "heal"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_apothecary_salve",
+        "effects",
+        1,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "forge_burn"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_apothecary_amulet",
+        "effects",
+        0,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "sleep"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_apothecary_powder",
+        "effects",
+        0,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "paralysis"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_apothecary_hemostat",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "heal"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_apothecary_hemostat",
+        "effects",
+        1,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "bleeding"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_apothecary_hemostat",
+        "effects",
+        2,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "weakened"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_apothecary_drops",
+        "effects",
+        0,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "blindness"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_apothecary_drops",
+        "effects",
+        1,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "heal"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_apothecary_smoke",
+        "effects",
+        0,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "sleep"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_apothecary_elixir",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "job_rescue"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_apothecary_elixir",
+        "effects",
+        1,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "virulent_poison"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_apothecary_vapour",
+        "effects",
+        0,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "brave_song"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_apothecary_vapour",
+        "effects",
+        1,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "drug_weakness"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_apothecary_triage",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "heal"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_apothecary_triage",
+        "effects",
+        1,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "bleeding"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_apothecary_triage",
+        "materials",
+        "potion"
+      ],
+      "kind": "items",
+      "id": "potion"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_alchemist_etch",
+        "effects",
+        0,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "mark"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_alchemist_wick",
+        "effects",
+        0,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "oiled"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_alchemist_spark",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_wave"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_alchemist_brine",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_bolt"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_alchemist_brine",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "ice_bind"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_alchemist_filter",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "heal"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_alchemist_filter",
+        "effects",
+        1,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "poison"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_alchemist_filter",
+        "effects",
+        2,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "drug_drowsiness"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_alchemist_quench",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_wave"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_alchemist_quench",
+        "effects",
+        1,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "wet"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_alchemist_glass",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_sweep"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_alchemist_glass",
+        "effects",
+        1,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "bleeding"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_alchemist_solvent",
+        "effects",
+        0,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "hollow_curse"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_alchemist_crucible",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_crest"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_alchemist_crucible",
+        "effects",
+        1,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_wave"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_alchemist_crucible",
+        "materials",
+        "torch"
+      ],
+      "kind": "items",
+      "id": "torch"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_bard_hum",
+        "effects",
+        0,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "agility"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_bard_pillow",
+        "effects",
+        0,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "sleep"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_bard_dissonance",
+        "effects",
+        0,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "disarm"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_bard_encore",
+        "effects",
+        0,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "rally"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_bard_nocturne",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "heal"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_bard_nocturne",
+        "effects",
+        1,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "sleep"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_bard_silence",
+        "effects",
+        0,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "spell_seal"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_bard_anthem",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "heal"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_bard_anthem",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "march_song"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_tactician_point",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "exp_stance20"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_tactician_shuffle",
+        "effects",
+        0,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "agility"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_tactician_feint",
+        "effects",
+        0,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "smokescreen"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_tactician_drill",
+        "effects",
+        0,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "command"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_tactician_drill",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "march_song"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_tactician_expose",
+        "effects",
+        0,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "mark"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_tactician_reserve",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "heal"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_tactician_reserve",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "terrain"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_tactician_jamming",
+        "effects",
+        0,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "confusion"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_tactician_decision",
+        "effects",
+        0,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "rally"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_tactician_decision",
+        "effects",
+        1,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "sure_hit"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_surveyor_chalk",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "mark"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_surveyor_plumb",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_shot"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_surveyor_plumb",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "exp_ice"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_surveyor_rod",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_pierce"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_surveyor_rod",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "trip"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_surveyor_ground",
+        "effects",
+        0,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "terrain"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_surveyor_beacon",
+        "effects",
+        0,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "sure_hit"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_surveyor_beacon",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "agility"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_surveyor_fault",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_pierce"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_surveyor_collapse",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_comet"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_surveyor_collapse",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "exp_stance20"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_lantern_keeper_wick",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_cut"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_lantern_keeper_wick",
+        "effects",
+        1,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "bleeding"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_lantern_keeper_lantern",
+        "effects",
+        0,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "blindness"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_lantern_keeper_ember",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "heal"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_lantern_keeper_ember",
+        "effects",
+        1,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "wet"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_lantern_keeper_ember",
+        "effects",
+        2,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "lamplight"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_lantern_keeper_screen",
+        "effects",
+        0,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "lamplight"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_lantern_keeper_oil",
+        "effects",
+        0,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "oiled"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_lantern_keeper_beacon",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_crest"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_lantern_keeper_dawn",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "heal"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_lantern_keeper_dawn",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "lamplight"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_merchant_change",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_shot"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_merchant_change",
+        "effects",
+        1,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "blindness"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_merchant_wrap",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "heal"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_merchant_wrap",
+        "effects",
+        1,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "bleeding"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_merchant_wrap",
+        "effects",
+        2,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "terrain"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_merchant_ledger",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "exp_stance20"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_merchant_bag",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "exp_parry80"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_merchant_deal",
+        "effects",
+        0,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "disarm"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_merchant_sample",
+        "effects",
+        1,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "sleep"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_merchant_credit",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "rally"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_scholar_margin",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_bolt"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_scholar_error",
+        "effects",
+        0,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "weak_notes"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_scholar_gloss",
+        "effects",
+        0,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "poison"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_scholar_gloss",
+        "effects",
+        1,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "virulent_poison"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_scholar_lens",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_crest"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_scholar_check",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "rune_armor"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_scholar_binding",
+        "effects",
+        0,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "spell_seal"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_scholar_thesis",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_comet"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_exorcist_salt",
+        "effects",
+        0,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "hollow_curse"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_exorcist_rattle",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_spark"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_exorcist_rattle",
+        "effects",
+        1,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "spell_seal"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_exorcist_ward",
+        "effects",
+        0,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "holy_guard"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_exorcist_rosary",
+        "effects",
+        0,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "poison"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_exorcist_stake",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_brand"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_exorcist_stake",
+        "effects",
+        1,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "bleeding"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_exorcist_mirror",
+        "effects",
+        0,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "confusion"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_exorcist_mirror",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "rune_armor"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_exorcist_litany",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_crest"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_exorcist_litany",
+        "effects",
+        1,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "spell_seal"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_exorcist_sun",
+        "effects",
+        0,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "hollow_curse"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_exorcist_sun",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "holy_guard"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_druid_sap",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "heal"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_druid_sap",
+        "effects",
+        1,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "bleeding"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_druid_sap",
+        "effects",
+        2,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "poison"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_druid_seed",
+        "effects",
+        0,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "sleep"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_druid_thorn",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_wave"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_druid_thorn",
+        "effects",
+        1,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "bleeding"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_druid_bark",
+        "effects",
+        0,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "steadfast"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_druid_bark",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "exp_parry80"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_druid_rain",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "heal"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_druid_rain",
+        "effects",
+        1,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "poison"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_druid_spore",
+        "effects",
+        0,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "blindness"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_druid_taproot",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_crest"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_druid_taproot",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "roots"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_druid_grove",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "heal"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_druid_grove",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "terrain"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_runesmith_chisel",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_pierce"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_runesmith_chisel",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "exp_stance20"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_runesmith_slate",
+        "effects",
+        0,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "rune_armor"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_runesmith_frost",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_wave"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_runesmith_brand",
+        "effects",
+        0,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "trip"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_runesmith_brand",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "mark"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_runesmith_spark",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_bolt"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_runesmith_spark",
+        "effects",
+        1,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "paralysis"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_runesmith_seal",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_brand"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_runesmith_seal",
+        "effects",
+        1,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "spell_seal"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_runesmith_polish",
+        "effects",
+        0,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "blindness"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_runesmith_polish",
+        "effects",
+        1,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "sure_hit"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_runesmith_barrier",
+        "effects",
+        0,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "holy_guard"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_runesmith_barrier",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "rune_armor"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_runesmith_keystone",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_comet"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_bloodmage_drop",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_bolt"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_bloodmage_bind",
+        "effects",
+        0,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "roots"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_bloodmage_bind",
+        "effects",
+        1,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "bleeding"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_bloodmage_stitch",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "job_rescue"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_bloodmage_veil",
+        "effects",
+        0,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "holy_guard"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_bloodmage_veil",
+        "effects",
+        1,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "smokescreen"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_bloodmage_thorn",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_crest"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_bloodmage_beat",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "heal"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_bloodmage_beat",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "rally"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_bloodmage_moon",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_comet"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_bloodmage_moon",
+        "selfEffects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "heal"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_bloodmage_tide",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_crest"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_bloodmage_tide",
+        "effects",
+        1,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "bleeding"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_pilgrim_staff",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_jab"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_pilgrim_staff",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "disarm"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_pilgrim_flask",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "heal"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_pilgrim_sandals",
+        "effects",
+        0,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "march_song"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_pilgrim_cloak",
+        "effects",
+        0,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "lamplight"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_pilgrim_cloak",
+        "effects",
+        1,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "wet"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_pilgrim_dawn",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "heal"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_pilgrim_dawn",
+        "effects",
+        1,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "spell_seal"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_pilgrim_road",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "class_crest"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_pilgrim_road",
+        "effects",
+        1,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "trip"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_pilgrim_haven",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "job_rescue"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_pilgrim_haven",
+        "effects",
+        1,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "poison"
     },
     {
       "file": "jobs.json",
@@ -52920,6 +62533,54 @@ export const referenceData={
       "stone_beetle_throw": {
         "name": "stone_beetle_throw"
       },
+      "class_jab": {
+        "name": "class_jab"
+      },
+      "class_cut": {
+        "name": "class_cut"
+      },
+      "class_crush": {
+        "name": "class_crush"
+      },
+      "class_pierce": {
+        "name": "class_pierce"
+      },
+      "class_smash": {
+        "name": "class_smash"
+      },
+      "class_siege": {
+        "name": "class_siege"
+      },
+      "class_sweep": {
+        "name": "class_sweep"
+      },
+      "class_quick": {
+        "name": "class_quick"
+      },
+      "class_dart": {
+        "name": "class_dart"
+      },
+      "class_shot": {
+        "name": "class_shot"
+      },
+      "class_spark": {
+        "name": "class_spark"
+      },
+      "class_bolt": {
+        "name": "class_bolt"
+      },
+      "class_wave": {
+        "name": "class_wave"
+      },
+      "class_crest": {
+        "name": "class_crest"
+      },
+      "class_comet": {
+        "name": "class_comet"
+      },
+      "class_brand": {
+        "name": "class_brand"
+      },
       "weapon_sword_cut": {
         "name": "weapon_sword_cut"
       },
@@ -53923,6 +63584,1044 @@ export const referenceData={
       },
       "family_slime_15_glacage": {
         "name": "艶がけ"
+      },
+      "armament_outlaw_blade_special": {
+        "name": "傷口狙い"
+      },
+      "armament_asura_cleaver_special": {
+        "name": "修羅の二枚おろし"
+      },
+      "armament_blood_bokken_special": {
+        "name": "血染め返し"
+      },
+      "armament_wrath_hammer_special": {
+        "name": "怒髪の一撃"
+      },
+      "armament_oni_bat_special": {
+        "name": "鬼の場外打"
+      },
+      "armament_nether_bamboo_special": {
+        "name": "鬼門の一突き"
+      },
+      "armament_hell_shears_special": {
+        "name": "地獄の裁ち落とし"
+      },
+      "armament_convict_kanabo_special": {
+        "name": "刑の執行"
+      },
+      "armament_despair_star_special": {
+        "name": "宵闇の流星"
+      },
+      "armament_dragon_boomerang_special": {
+        "name": "竜骨の往復"
+      },
+      "armed_iron_fan_bird_special": {
+        "name": "鉄扇の吹き下ろし"
+      },
+      "armed_shield_turtle_special": {
+        "name": "円盾押し"
+      },
+      "armed_telbuche_special": {
+        "name": "鮫肌の追い太刀"
+      },
+      "reef_bite": {
+        "name": "鮫の噛み傷"
+      },
+      "armed_spiral_bee_special": {
+        "name": "螺旋刺し"
+      },
+      "armed_axe_crayfish_special": {
+        "name": "片鋏の盾割り"
+      },
+      "armed_sickle_hare_special": {
+        "name": "月牙の跳ね刈り"
+      },
+      "armed_crossbow_bat_special": {
+        "name": "逆さ狙撃"
+      },
+      "armed_lance_woodpecker_special": {
+        "name": "三拍子突き"
+      },
+      "armed_maul_pangolin_special": {
+        "name": "鱗返しの大槌"
+      },
+      "armed_ring_octopus_special": {
+        "name": "双潮輪"
+      },
+      "forge_twin": {
+        "name": "鍛冶奥義・二枚おろし"
+      },
+      "forge_crush": {
+        "name": "鍛冶奥義・鐘割り"
+      },
+      "forge_pierce": {
+        "name": "鍛冶奥義・縫い通し"
+      },
+      "forge_volley": {
+        "name": "鍛冶奥義・破片雨"
+      },
+      "colony_call": {
+        "name": "巣仲間を呼ぶ"
+      },
+      "colony_acid": {
+        "name": "蟻酸飛ばし"
+      },
+      "colony_sleep": {
+        "name": "眠り花粉"
+      },
+      "colony_stitch": {
+        "name": "針縫い"
+      },
+      "colony_barb": {
+        "name": "置き針"
+      },
+      "colony_mandible": {
+        "name": "弔い挟み"
+      },
+      "colony_guard": {
+        "name": "巣門を閉じる"
+      },
+      "reg_pike_wall": {
+        "name": "槍衾"
+      },
+      "reg_guard_line": {
+        "name": "盾列"
+      },
+      "reg_bodkin": {
+        "name": "雁股矢"
+      },
+      "reg_standard": {
+        "name": "軍旗掲揚"
+      },
+      "reg_bivouac": {
+        "name": "塹壕固め"
+      },
+      "reg_sheathe": {
+        "name": "鯉口を切る"
+      },
+      "reg_iai": {
+        "name": "抜き打ち"
+      },
+      "reg_crimson": {
+        "name": "朱槍の追い突き"
+      },
+      "reg_last_stand": {
+        "name": "殿の足止め"
+      },
+      "reg_fan": {
+        "name": "軍配返し"
+      },
+      "reg_squire": {
+        "name": "従騎の手当て"
+      },
+      "reg_longpike": {
+        "name": "長柄突き"
+      },
+      "reg_charge": {
+        "name": "突撃準備"
+      },
+      "reg_lance": {
+        "name": "騎槍突撃"
+      },
+      "reg_pennon": {
+        "name": "進軍の槍旗"
+      },
+      "reg_twin": {
+        "name": "交差突き"
+      },
+      "reg_hook": {
+        "name": "鉤絡め"
+      },
+      "reg_black": {
+        "name": "黒槍の封印"
+      },
+      "reg_holy": {
+        "name": "聖槍の天蓋"
+      },
+      "reg_sun": {
+        "name": "陽光の穂先"
+      },
+      "reg_sortie": {
+        "name": "騎士団突撃"
+      },
+      "wax_shield_bash": {
+        "name": "蜜蝋盾の押し返し"
+      },
+      "flower_lance_dive": {
+        "name": "花槍の急降下"
+      },
+      "needle_first": {
+        "name": "決闘の初太刀"
+      },
+      "needle_reprise": {
+        "name": "返しの二突き"
+      },
+      "amber_communion": {
+        "name": "琥珀杯の聖蜜"
+      },
+      "mourning_vow": {
+        "name": "喪章の弔剣"
+      },
+      "gate_wall": {
+        "name": "四枚城門"
+      },
+      "ram_brace": {
+        "name": "破城の照準"
+      },
+      "ram_charge": {
+        "name": "破城突貫"
+      },
+      "ram_recover": {
+        "name": "破城槌の引き抜き"
+      },
+      "vesper_ring": {
+        "name": "晩鐘"
+      },
+      "anchor_cast": {
+        "name": "巻き錨"
+      },
+      "anchor_reel": {
+        "name": "巻き取り殴打"
+      },
+      "furnace_stoke": {
+        "name": "踏鞴踏み"
+      },
+      "furnace_fists": {
+        "name": "双炉拳"
+      },
+      "ant_blade_set": {
+        "name": "長巻の下段構え"
+      },
+      "ant_blade_sweep": {
+        "name": "大袖薙ぎ"
+      },
+      "ant_rain_arrow": {
+        "name": "雨呼び矢"
+      },
+      "ant_cold_fletch": {
+        "name": "霜羽の二矢"
+      },
+      "ant_conch_wake": {
+        "name": "山越えの起こし貝"
+      },
+      "ant_conch_march": {
+        "name": "進めの二吹き"
+      },
+      "ant_rifle_load": {
+        "name": "装填姿勢"
+      },
+      "ant_rifle_shot": {
+        "name": "狙撃"
+      },
+      "ant_field_signal": {
+        "name": "赤旗の集中指示"
+      },
+      "ant_jitte_bind": {
+        "name": "十手絡み"
+      },
+      "ant_rope_catch": {
+        "name": "早縄"
+      },
+      "ant_last_orders": {
+        "name": "遺令の早駆け"
+      },
+      "ant_medic_dress": {
+        "name": "白鞄の圧迫包帯"
+      },
+      "ant_lamp_clear": {
+        "name": "遮光灯の合図"
+      },
+      "ant_lamp_glare": {
+        "name": "正面照射"
+      },
+      "ant_bridge_clear": {
+        "name": "渡板で罠外し"
+      },
+      "ant_bridge_cross": {
+        "name": "渡板の一斉前進"
+      },
+      "class_skill_warrior_pommel": {
+        "name": "柄頭打ち"
+      },
+      "class_skill_warrior_brace": {
+        "name": "踏み留まり"
+      },
+      "class_skill_warrior_armor": {
+        "name": "裂甲斬り"
+      },
+      "class_skill_warrior_bellow": {
+        "name": "陣頭の大喝"
+      },
+      "class_skill_warrior_shoulder": {
+        "name": "肩当て返し"
+      },
+      "class_skill_warrior_wheel": {
+        "name": "車輪薙ぎ"
+      },
+      "class_skill_warrior_notch": {
+        "name": "刃こぼし"
+      },
+      "class_skill_warrior_rally": {
+        "name": "鬨の拍子"
+      },
+      "class_skill_warrior_break": {
+        "name": "兜割り"
+      },
+      "class_skill_warrior_banner": {
+        "name": "旗手の突貫"
+      },
+      "class_skill_knight_brace": {
+        "name": "盾受け"
+      },
+      "class_skill_knight_escort": {
+        "name": "隣盾"
+      },
+      "class_skill_knight_haft": {
+        "name": "石突止め"
+      },
+      "class_skill_knight_relief": {
+        "name": "救護交代"
+      },
+      "class_skill_knight_rampart": {
+        "name": "盾列前進"
+      },
+      "class_skill_knight_rebuke": {
+        "name": "懲戒突き"
+      },
+      "class_skill_knight_seal": {
+        "name": "門衛の一喝"
+      },
+      "class_skill_knight_vow": {
+        "name": "双盾の誓い"
+      },
+      "class_skill_knight_gate": {
+        "name": "城門の構え"
+      },
+      "class_skill_berserker_rush": {
+        "name": "荒駆け"
+      },
+      "class_skill_berserker_gnash": {
+        "name": "牙鳴らし"
+      },
+      "class_skill_berserker_wound": {
+        "name": "傷裂き"
+      },
+      "class_skill_berserker_howl": {
+        "name": "山崩しの咆哮"
+      },
+      "class_skill_berserker_rage": {
+        "name": "血気の呼吸"
+      },
+      "class_skill_berserker_smash": {
+        "name": "破城の振り下ろし"
+      },
+      "class_skill_berserker_twin": {
+        "name": "双牙落とし"
+      },
+      "class_skill_berserker_scar": {
+        "name": "血煙払い"
+      },
+      "class_skill_berserker_frenzy": {
+        "name": "赤眼の構え"
+      },
+      "class_skill_berserker_avalanche": {
+        "name": "雪崩大断"
+      },
+      "class_skill_duelist_lunge": {
+        "name": "踏込みの小突き"
+      },
+      "class_skill_duelist_feint": {
+        "name": "空の切先"
+      },
+      "class_skill_duelist_salute": {
+        "name": "礼式の受け"
+      },
+      "class_skill_duelist_nick": {
+        "name": "袖口裂き"
+      },
+      "class_skill_duelist_flick": {
+        "name": "返しの一刺し"
+      },
+      "class_skill_duelist_cadence": {
+        "name": "拍子外し"
+      },
+      "class_skill_duelist_second": {
+        "name": "介添えの剣"
+      },
+      "class_skill_duelist_needle": {
+        "name": "縫い止め突き"
+      },
+      "class_skill_duelist_measure": {
+        "name": "間合い見切り"
+      },
+      "class_skill_duelist_finale": {
+        "name": "三節の剣礼"
+      },
+      "class_skill_lancer_butt": {
+        "name": "返し石突"
+      },
+      "class_skill_lancer_bar": {
+        "name": "横槍止め"
+      },
+      "class_skill_lancer_set": {
+        "name": "穂先据え"
+      },
+      "class_skill_lancer_skewer": {
+        "name": "二枚抜き"
+      },
+      "class_skill_lancer_hook": {
+        "name": "鉤槍払い"
+      },
+      "class_skill_lancer_watch": {
+        "name": "槍衾の番"
+      },
+      "class_skill_lancer_pin": {
+        "name": "串留め"
+      },
+      "class_skill_lancer_salvo": {
+        "name": "投げ槍の合図"
+      },
+      "class_skill_lancer_breach": {
+        "name": "関抜き"
+      },
+      "class_skill_lancer_harvest": {
+        "name": "風車大回し"
+      },
+      "class_skill_monk_knuckle": {
+        "name": "指虎突き"
+      },
+      "class_skill_monk_stance": {
+        "name": "沈身"
+      },
+      "class_skill_monk_palm": {
+        "name": "拍子掌"
+      },
+      "class_skill_monk_breath": {
+        "name": "丹田息"
+      },
+      "class_skill_monk_knit": {
+        "name": "活法止血"
+      },
+      "class_skill_monk_elbow": {
+        "name": "踏割り肘"
+      },
+      "class_skill_monk_rings": {
+        "name": "双輪拳"
+      },
+      "class_skill_monk_settle": {
+        "name": "山座の呼吸"
+      },
+      "class_skill_monk_wave": {
+        "name": "遠当て"
+      },
+      "class_skill_monk_bell": {
+        "name": "鐘楼崩し"
+      },
+      "class_skill_ranger_fletch": {
+        "name": "羽根縫い"
+      },
+      "class_skill_ranger_briar": {
+        "name": "茨の鏃"
+      },
+      "class_skill_ranger_blunt": {
+        "name": "鳴鏑落とし"
+      },
+      "class_skill_ranger_scatter": {
+        "name": "扇矢"
+      },
+      "class_skill_ranger_draw": {
+        "name": "満月引き"
+      },
+      "class_skill_ranger_hound": {
+        "name": "追い矢"
+      },
+      "class_skill_ranger_screen": {
+        "name": "茂みの誘導"
+      },
+      "class_skill_ranger_hunt": {
+        "name": "白羽貫き"
+      },
+      "class_skill_rogue_sand": {
+        "name": "砂払い"
+      },
+      "class_skill_rogue_nick": {
+        "name": "袈裟抜き"
+      },
+      "class_skill_rogue_pocket": {
+        "name": "袖の仕込み"
+      },
+      "class_skill_rogue_tripwire": {
+        "name": "足絡め糸"
+      },
+      "class_skill_rogue_sting": {
+        "name": "蛇牙返し"
+      },
+      "class_skill_rogue_silence": {
+        "name": "喉元押さえ"
+      },
+      "class_skill_rogue_sidestep": {
+        "name": "路地裏の身代わり"
+      },
+      "class_skill_rogue_heist": {
+        "name": "鍵穴通し"
+      },
+      "class_skill_assassin_hook": {
+        "name": "逆手鉤"
+      },
+      "class_skill_assassin_shroud": {
+        "name": "袖煙"
+      },
+      "class_skill_assassin_lull": {
+        "name": "眠り針"
+      },
+      "class_skill_assassin_sever": {
+        "name": "腱切り"
+      },
+      "class_skill_assassin_dusk": {
+        "name": "宵闇の投刃"
+      },
+      "class_skill_assassin_choke": {
+        "name": "封声の針"
+      },
+      "class_skill_assassin_twin": {
+        "name": "二蛇の咬み"
+      },
+      "class_skill_assassin_opening": {
+        "name": "死角取り"
+      },
+      "class_skill_assassin_finish": {
+        "name": "月蝕刺し"
+      },
+      "class_skill_scout_glint": {
+        "name": "反射鏡の合図"
+      },
+      "class_skill_scout_strap": {
+        "name": "脚絆狙い"
+      },
+      "class_skill_scout_ink": {
+        "name": "墨玉散らし"
+      },
+      "class_skill_scout_line": {
+        "name": "撤収路確保"
+      },
+      "class_skill_scout_blind": {
+        "name": "草陰からの一矢"
+      },
+      "class_skill_scout_flare": {
+        "name": "夜光信号弾"
+      },
+      "class_magic_mage_shard": {
+        "name": "晶片弾"
+      },
+      "class_magic_mage_veil": {
+        "name": "薄明の結界"
+      },
+      "class_magic_mage_mist": {
+        "name": "水煙の輪"
+      },
+      "class_magic_mage_pair": {
+        "name": "火氷の連珠"
+      },
+      "class_magic_mage_wind": {
+        "name": "風切りの頁"
+      },
+      "class_magic_mage_focus": {
+        "name": "気息詠唱"
+      },
+      "class_magic_mage_siphon": {
+        "name": "虚空の漏斗"
+      },
+      "class_magic_mage_prism": {
+        "name": "分光障壁"
+      },
+      "class_magic_mage_meteor": {
+        "name": "天球落とし"
+      },
+      "class_magic_pyromancer_spark": {
+        "name": "火ばさみ"
+      },
+      "class_magic_pyromancer_cinder": {
+        "name": "燃えさしの帳"
+      },
+      "class_magic_pyromancer_flash": {
+        "name": "閃光芯"
+      },
+      "class_magic_pyromancer_trail": {
+        "name": "導火の列"
+      },
+      "class_magic_pyromancer_kiln": {
+        "name": "炉壁の護り"
+      },
+      "class_magic_pyromancer_coal": {
+        "name": "炭火の掌"
+      },
+      "class_magic_pyromancer_ash": {
+        "name": "灰吹雪"
+      },
+      "class_magic_pyromancer_torch": {
+        "name": "火勢借り"
+      },
+      "class_magic_pyromancer_brand": {
+        "name": "灼印弾"
+      },
+      "class_magic_pyromancer_crown": {
+        "name": "紅蓮冠"
+      },
+      "class_magic_cryomancer_needle": {
+        "name": "霜縫い"
+      },
+      "class_magic_cryomancer_mirror": {
+        "name": "氷鏡の衣"
+      },
+      "class_magic_cryomancer_frost": {
+        "name": "凍み渡り"
+      },
+      "class_magic_cryomancer_sleet": {
+        "name": "みぞれ打ち"
+      },
+      "class_magic_cryomancer_still": {
+        "name": "凍息"
+      },
+      "class_magic_cryomancer_cradle": {
+        "name": "雪室の休息"
+      },
+      "class_magic_cryomancer_pale": {
+        "name": "白霜の帷"
+      },
+      "class_magic_cryomancer_hail": {
+        "name": "雹の三連星"
+      },
+      "class_magic_cryomancer_winter": {
+        "name": "冬至の封輪"
+      },
+      "class_magic_stormcaller_arc": {
+        "name": "電弧の糸"
+      },
+      "class_magic_stormcaller_pulse": {
+        "name": "起動の脈"
+      },
+      "class_magic_stormcaller_rod": {
+        "name": "避雷の楔"
+      },
+      "class_magic_stormcaller_fork": {
+        "name": "分岐放電"
+      },
+      "class_magic_stormcaller_squall": {
+        "name": "突風返し"
+      },
+      "class_magic_stormcaller_drum": {
+        "name": "雷鼓一打"
+      },
+      "class_magic_stormcaller_relay": {
+        "name": "雷脈渡し"
+      },
+      "class_magic_stormcaller_flashstep": {
+        "name": "電光歩"
+      },
+      "class_magic_stormcaller_tempest": {
+        "name": "九天の雷網"
+      },
+      "class_magic_spellblade_dew": {
+        "name": "露払いの水剣"
+      },
+      "class_magic_spellblade_rune": {
+        "name": "鍔の守印"
+      },
+      "class_magic_spellblade_frost": {
+        "name": "霜牙斬り"
+      },
+      "class_skill_spellblade_spark": {
+        "name": "火花受け"
+      },
+      "class_magic_spellblade_arc": {
+        "name": "雷渡りの刃"
+      },
+      "class_magic_spellblade_shade": {
+        "name": "宵刃の吸気"
+      },
+      "class_magic_spellblade_gale": {
+        "name": "旋風の抜刀"
+      },
+      "class_magic_spellblade_light": {
+        "name": "暁の研ぎ"
+      },
+      "class_magic_spellblade_twin": {
+        "name": "陽炎二段"
+      },
+      "class_magic_spellblade_aurora": {
+        "name": "極光断ち"
+      },
+      "class_magic_priest_balm": {
+        "name": "指先の祝福"
+      },
+      "class_magic_priest_ward": {
+        "name": "旅人の守札"
+      },
+      "class_magic_priest_clear": {
+        "name": "澄声の祈り"
+      },
+      "class_magic_priest_beads": {
+        "name": "数珠の光弾"
+      },
+      "class_magic_priest_vigil": {
+        "name": "枕辺の徹夜"
+      },
+      "class_magic_priest_chorus": {
+        "name": "返唱の祈り"
+      },
+      "class_magic_priest_bell": {
+        "name": "暁鐘"
+      },
+      "class_magic_priest_lantern": {
+        "name": "魂送りの燈"
+      },
+      "class_magic_priest_shelter": {
+        "name": "大聖堂の庇護"
+      },
+      "class_skill_paladin_oath": {
+        "name": "誓盾"
+      },
+      "class_magic_paladin_glint": {
+        "name": "白光突き"
+      },
+      "class_skill_paladin_bandage": {
+        "name": "従騎士の手当"
+      },
+      "class_magic_paladin_chalice": {
+        "name": "清杯"
+      },
+      "class_skill_paladin_line": {
+        "name": "旗槍の一列"
+      },
+      "class_magic_paladin_rite": {
+        "name": "黒霧払い"
+      },
+      "class_magic_paladin_bastion": {
+        "name": "城壁の加護"
+      },
+      "class_magic_paladin_wrath": {
+        "name": "断罪の眩光"
+      },
+      "class_skill_paladin_escort": {
+        "name": "聖印の護送"
+      },
+      "class_magic_paladin_daybreak": {
+        "name": "白昼の聖剣"
+      },
+      "class_skill_apothecary_salve": {
+        "name": "冷布手当"
+      },
+      "class_skill_apothecary_amulet": {
+        "name": "苦味の気付け"
+      },
+      "class_skill_apothecary_powder": {
+        "name": "痺れ粉筒"
+      },
+      "class_skill_apothecary_hemostat": {
+        "name": "止血帯"
+      },
+      "class_skill_apothecary_drops": {
+        "name": "点眼水"
+      },
+      "class_skill_apothecary_smoke": {
+        "name": "麻酔の煙筒"
+      },
+      "class_skill_apothecary_elixir": {
+        "name": "清毒の煎薬"
+      },
+      "class_skill_apothecary_vapour": {
+        "name": "力湧きの薬香"
+      },
+      "class_skill_apothecary_triage": {
+        "name": "野戦救急箱"
+      },
+      "class_skill_alchemist_etch": {
+        "name": "腐刻の小瓶"
+      },
+      "class_skill_alchemist_wick": {
+        "name": "油引き刷毛"
+      },
+      "class_skill_alchemist_spark": {
+        "name": "着火フラスコ"
+      },
+      "class_skill_alchemist_brine": {
+        "name": "冷却塩溶液"
+      },
+      "class_skill_alchemist_filter": {
+        "name": "濾過の包帯"
+      },
+      "class_skill_alchemist_quench": {
+        "name": "急冷の雨"
+      },
+      "class_skill_alchemist_glass": {
+        "name": "硝子撒き"
+      },
+      "class_skill_alchemist_solvent": {
+        "name": "解呪の溶媒"
+      },
+      "class_skill_alchemist_crucible": {
+        "name": "坩堝の奔流"
+      },
+      "class_skill_bard_hum": {
+        "name": "鼻歌の拍子"
+      },
+      "class_skill_bard_pillow": {
+        "name": "子守の一節"
+      },
+      "class_skill_bard_duet": {
+        "name": "二重唱"
+      },
+      "class_skill_bard_dissonance": {
+        "name": "不協和の弦"
+      },
+      "class_skill_bard_encore": {
+        "name": "返しの囃子"
+      },
+      "class_skill_bard_nocturne": {
+        "name": "星待ちの夜想曲"
+      },
+      "class_skill_bard_silence": {
+        "name": "休符の檻"
+      },
+      "class_skill_bard_anthem": {
+        "name": "帰還の大合唱"
+      },
+      "class_skill_tactician_point": {
+        "name": "指示棒の先"
+      },
+      "class_skill_tactician_shuffle": {
+        "name": "隊列の号令"
+      },
+      "class_skill_tactician_feint": {
+        "name": "陽動の旗"
+      },
+      "class_skill_tactician_drill": {
+        "name": "突撃点呼"
+      },
+      "class_skill_tactician_expose": {
+        "name": "伏兵崩し"
+      },
+      "class_skill_tactician_reserve": {
+        "name": "予備隊投入"
+      },
+      "class_skill_tactician_jamming": {
+        "name": "指揮系統攪乱"
+      },
+      "class_skill_tactician_decision": {
+        "name": "決戦の軍配"
+      },
+      "class_skill_surveyor_chalk": {
+        "name": "白墨の目印"
+      },
+      "class_skill_surveyor_plumb": {
+        "name": "鉛錘打ち"
+      },
+      "class_skill_surveyor_rod": {
+        "name": "測竿捌き"
+      },
+      "class_skill_surveyor_ground": {
+        "name": "足場の選定"
+      },
+      "class_skill_surveyor_beacon": {
+        "name": "三角標の信号"
+      },
+      "class_skill_surveyor_fault": {
+        "name": "断層狙い"
+      },
+      "class_skill_surveyor_collapse": {
+        "name": "崩落点指示"
+      },
+      "class_skill_lantern_keeper_wick": {
+        "name": "芯切り鎌"
+      },
+      "class_skill_lantern_keeper_lantern": {
+        "name": "灯皿の反射"
+      },
+      "class_magic_lantern_keeper_ember": {
+        "name": "熾火寄せ"
+      },
+      "class_skill_lantern_keeper_screen": {
+        "name": "防火の外套"
+      },
+      "class_skill_lantern_keeper_oil": {
+        "name": "油壺返し"
+      },
+      "class_magic_lantern_keeper_beacon": {
+        "name": "灯台の射光"
+      },
+      "class_magic_lantern_keeper_dawn": {
+        "name": "常夜灯の陣"
+      },
+      "class_skill_merchant_change": {
+        "name": "釣銭弾き"
+      },
+      "class_skill_merchant_wrap": {
+        "name": "商隊の包帯"
+      },
+      "class_skill_merchant_ledger": {
+        "name": "品定め"
+      },
+      "class_skill_merchant_bag": {
+        "name": "荷袋受け"
+      },
+      "class_skill_merchant_deal": {
+        "name": "値切りの口上"
+      },
+      "class_skill_merchant_sample": {
+        "name": "気付けの試供品"
+      },
+      "class_skill_merchant_credit": {
+        "name": "信用の肩代わり"
+      },
+      "class_skill_scholar_sample": {
+        "name": "標本の照合"
+      },
+      "class_magic_scholar_margin": {
+        "name": "余白の術式"
+      },
+      "class_skill_scholar_error": {
+        "name": "誤差の指摘"
+      },
+      "class_magic_scholar_gloss": {
+        "name": "解毒の註解"
+      },
+      "class_magic_scholar_lens": {
+        "name": "集光レンズ"
+      },
+      "class_skill_scholar_check": {
+        "name": "相互検算"
+      },
+      "class_magic_scholar_binding": {
+        "name": "禁則の朱線"
+      },
+      "class_magic_scholar_thesis": {
+        "name": "星辰の証明"
+      },
+      "class_magic_exorcist_salt": {
+        "name": "清め塩"
+      },
+      "class_magic_exorcist_rattle": {
+        "name": "鈴振り"
+      },
+      "class_magic_exorcist_ward": {
+        "name": "祓串の護符"
+      },
+      "class_magic_exorcist_rosary": {
+        "name": "念珠の輪"
+      },
+      "class_skill_exorcist_stake": {
+        "name": "白木の杭"
+      },
+      "class_magic_exorcist_mirror": {
+        "name": "八咫の小鏡"
+      },
+      "class_magic_exorcist_litany": {
+        "name": "祓詞の連唱"
+      },
+      "class_magic_exorcist_sun": {
+        "name": "日輪結界"
+      },
+      "class_magic_druid_sap": {
+        "name": "樹液の膏薬"
+      },
+      "class_magic_druid_seed": {
+        "name": "眠り花の種"
+      },
+      "class_magic_druid_thorn": {
+        "name": "棘垣の芽吹き"
+      },
+      "class_magic_druid_bark": {
+        "name": "樹皮の鎧"
+      },
+      "class_magic_druid_rain": {
+        "name": "若葉の雨"
+      },
+      "class_magic_druid_spore": {
+        "name": "胞子の靄"
+      },
+      "class_magic_druid_taproot": {
+        "name": "深根の楔"
+      },
+      "class_magic_druid_grove": {
+        "name": "鎮守の森"
+      },
+      "class_skill_runesmith_chisel": {
+        "name": "鑿の一打"
+      },
+      "class_magic_runesmith_slate": {
+        "name": "石板の盾印"
+      },
+      "class_magic_runesmith_frost": {
+        "name": "霜刻線"
+      },
+      "class_magic_runesmith_brand": {
+        "name": "重心の刻印"
+      },
+      "class_magic_runesmith_spark": {
+        "name": "稲妻の鋲"
+      },
+      "class_skill_runesmith_seal": {
+        "name": "封字の槌"
+      },
+      "class_magic_runesmith_polish": {
+        "name": "磨紋"
+      },
+      "class_magic_runesmith_barrier": {
+        "name": "二重護符"
+      },
+      "class_magic_runesmith_keystone": {
+        "name": "要石の大印"
+      },
+      "class_magic_bloodmage_pulse": {
+        "name": "血脈探知"
+      },
+      "class_magic_bloodmage_drop": {
+        "name": "紅滴の矢"
+      },
+      "class_magic_bloodmage_bind": {
+        "name": "赤糸の縛り"
+      },
+      "class_magic_bloodmage_stitch": {
+        "name": "血糸の縫合"
+      },
+      "class_magic_bloodmage_feast": {
+        "name": "渇きの呼気"
+      },
+      "class_magic_bloodmage_veil": {
+        "name": "紅衣の幕"
+      },
+      "class_magic_bloodmage_thorn": {
+        "name": "血棘の列"
+      },
+      "class_magic_bloodmage_beat": {
+        "name": "紅の鼓動"
+      },
+      "class_magic_bloodmage_moon": {
+        "name": "欠け月の刃"
+      },
+      "class_magic_bloodmage_tide": {
+        "name": "緋潮の満ち"
+      },
+      "class_skill_pilgrim_staff": {
+        "name": "杖先のいなし"
+      },
+      "class_skill_pilgrim_flask": {
+        "name": "水筒の分け前"
+      },
+      "class_skill_pilgrim_sandals": {
+        "name": "草鞋の結び直し"
+      },
+      "class_magic_pilgrim_cloak": {
+        "name": "旅衣の庇護"
+      },
+      "class_magic_pilgrim_dawn": {
+        "name": "朝拝の息"
+      },
+      "class_magic_pilgrim_road": {
+        "name": "白道照らし"
+      },
+      "class_magic_pilgrim_haven": {
+        "name": "結願の宿り"
       },
       "weapon_sword_cut": {
         "name": "払い斬り"
@@ -55126,6 +65825,334 @@ export const referenceData={
       "slime_15_glacage": {
         "name": "グラサージュ",
         "sprite": "monster_slime_15_glacage"
+      },
+      "scabbard_hermit": {
+        "name": "鞘ヤドカリ",
+        "sprite": "monster_scabbard_hermit"
+      },
+      "armament_outlaw_blade": {
+        "name": "外道だんびら",
+        "sprite": "monster_armament_outlaw_blade"
+      },
+      "armament_asura_cleaver": {
+        "name": "修羅包丁",
+        "sprite": "monster_armament_asura_cleaver"
+      },
+      "armament_blood_bokken": {
+        "name": "血濡れ木刀",
+        "sprite": "monster_armament_blood_bokken"
+      },
+      "armament_wrath_hammer": {
+        "name": "怒りかなづち",
+        "sprite": "monster_armament_wrath_hammer"
+      },
+      "armament_oni_bat": {
+        "name": "鬼バット",
+        "sprite": "monster_armament_oni_bat"
+      },
+      "armament_nether_bamboo": {
+        "name": "魔界の竹槍",
+        "sprite": "monster_armament_nether_bamboo"
+      },
+      "armament_hell_shears": {
+        "name": "地獄バサミ",
+        "sprite": "monster_armament_hell_shears"
+      },
+      "armament_convict_kanabo": {
+        "name": "罪人金棒",
+        "sprite": "monster_armament_convict_kanabo"
+      },
+      "armament_despair_star": {
+        "name": "絶望手裏剣",
+        "sprite": "monster_armament_despair_star"
+      },
+      "armament_dragon_boomerang": {
+        "name": "竜骨ブーメラン",
+        "sprite": "monster_armament_dragon_boomerang"
+      },
+      "armed_iron_fan_bird": {
+        "name": "鉄扇鳥",
+        "sprite": "monster_armed_iron_fan_bird"
+      },
+      "armed_shield_turtle": {
+        "name": "盾亀",
+        "sprite": "monster_armed_shield_turtle"
+      },
+      "armed_telbuche": {
+        "name": "テルビューチェ",
+        "sprite": "monster_armed_telbuche"
+      },
+      "armed_spiral_bee": {
+        "name": "螺旋蜂",
+        "sprite": "monster_armed_spiral_bee"
+      },
+      "armed_axe_crayfish": {
+        "name": "斧ザリガニ",
+        "sprite": "monster_armed_axe_crayfish"
+      },
+      "armed_sickle_hare": {
+        "name": "月鎌ウサギ",
+        "sprite": "monster_armed_sickle_hare"
+      },
+      "armed_crossbow_bat": {
+        "name": "弩コウモリ",
+        "sprite": "monster_armed_crossbow_bat"
+      },
+      "armed_lance_woodpecker": {
+        "name": "骨槍キツツキ",
+        "sprite": "monster_armed_lance_woodpecker"
+      },
+      "armed_maul_pangolin": {
+        "name": "戦槌センザンコウ",
+        "sprite": "monster_armed_maul_pangolin"
+      },
+      "armed_ring_octopus": {
+        "name": "輪刃ダコ",
+        "sprite": "monster_armed_ring_octopus"
+      },
+      "porter_ant": {
+        "name": "荷運び蟻",
+        "sprite": "monster_porter_ant"
+      },
+      "leaf_ant": {
+        "name": "葉切り蟻",
+        "sprite": "monster_leaf_ant"
+      },
+      "soldier_ant": {
+        "name": "兵隊蟻",
+        "sprite": "monster_soldier_ant"
+      },
+      "honeypot_ant": {
+        "name": "蜜壺蟻",
+        "sprite": "monster_honeypot_ant"
+      },
+      "herald_ant": {
+        "name": "呼子蟻",
+        "sprite": "monster_herald_ant"
+      },
+      "salvage_ant": {
+        "name": "回収蟻",
+        "sprite": "monster_salvage_ant"
+      },
+      "door_ant": {
+        "name": "門番蟻",
+        "sprite": "monster_door_ant"
+      },
+      "acid_ant": {
+        "name": "酸吹き蟻",
+        "sprite": "monster_acid_ant"
+      },
+      "undertaker_ant": {
+        "name": "葬列蟻",
+        "sprite": "monster_undertaker_ant"
+      },
+      "queen_ant": {
+        "name": "女王蟻",
+        "sprite": "monster_queen_ant"
+      },
+      "nectar_bee": {
+        "name": "蜜運び蜂",
+        "sprite": "monster_nectar_bee"
+      },
+      "barb_bee": {
+        "name": "返し針蜂",
+        "sprite": "monster_barb_bee"
+      },
+      "gale_bee": {
+        "name": "風切り蜂",
+        "sprite": "monster_gale_bee"
+      },
+      "stitch_bee": {
+        "name": "縫い針蜂",
+        "sprite": "monster_stitch_bee"
+      },
+      "spark_bee": {
+        "name": "火花蜂",
+        "sprite": "monster_spark_bee"
+      },
+      "frost_bee": {
+        "name": "氷蜜蜂",
+        "sprite": "monster_frost_bee"
+      },
+      "drowsy_bee": {
+        "name": "眠粉蜂",
+        "sprite": "monster_drowsy_bee"
+      },
+      "plate_bee": {
+        "name": "鎧蜂",
+        "sprite": "monster_plate_bee"
+      },
+      "thunder_bee": {
+        "name": "雷鳴蜂",
+        "sprite": "monster_thunder_bee"
+      },
+      "queen_bee": {
+        "name": "女王蜂",
+        "sprite": "monster_queen_bee"
+      },
+      "honey_bear": {
+        "name": "蜜喰い熊",
+        "sprite": "monster_honey_bear"
+      },
+      "ashigaru_ant": {
+        "name": "足軽蟻",
+        "sprite": "monster_ashigaru_ant"
+      },
+      "bulwark_ant": {
+        "name": "陣笠蟻",
+        "sprite": "monster_bulwark_ant"
+      },
+      "bowyer_ant": {
+        "name": "弓取り蟻",
+        "sprite": "monster_bowyer_ant"
+      },
+      "banner_ant": {
+        "name": "軍旗蟻",
+        "sprite": "monster_banner_ant"
+      },
+      "ration_ant": {
+        "name": "糧秣蟻",
+        "sprite": "monster_ration_ant"
+      },
+      "sapper_ant": {
+        "name": "工兵蟻",
+        "sprite": "monster_sapper_ant"
+      },
+      "iai_ant": {
+        "name": "抜刀蟻",
+        "sprite": "monster_iai_ant"
+      },
+      "crimson_ant": {
+        "name": "赤備え蟻",
+        "sprite": "monster_crimson_ant"
+      },
+      "rearguard_ant": {
+        "name": "殿軍蟻",
+        "sprite": "monster_rearguard_ant"
+      },
+      "shogun_ant": {
+        "name": "蟻大将",
+        "sprite": "monster_shogun_ant"
+      },
+      "squire_bee": {
+        "name": "従騎蜂",
+        "sprite": "monster_squire_bee"
+      },
+      "pike_bee": {
+        "name": "長槍蜂",
+        "sprite": "monster_pike_bee"
+      },
+      "aegis_bee": {
+        "name": "盾騎蜂",
+        "sprite": "monster_aegis_bee"
+      },
+      "lancer_bee": {
+        "name": "馬上槍蜂",
+        "sprite": "monster_lancer_bee"
+      },
+      "pennon_bee": {
+        "name": "旗槍蜂",
+        "sprite": "monster_pennon_bee"
+      },
+      "twinlance_bee": {
+        "name": "双槍蜂",
+        "sprite": "monster_twinlance_bee"
+      },
+      "billhook_bee": {
+        "name": "鉤槍蜂",
+        "sprite": "monster_billhook_bee"
+      },
+      "blacklance_bee": {
+        "name": "黒槍蜂",
+        "sprite": "monster_blacklance_bee"
+      },
+      "paladin_bee": {
+        "name": "聖槍蜂",
+        "sprite": "monster_paladin_bee"
+      },
+      "marshal_bee": {
+        "name": "蜂騎士団長",
+        "sprite": "monster_marshal_bee"
+      },
+      "wax_knight_bee": {
+        "name": "蜜蝋の白騎士",
+        "sprite": "monster_wax_knight_bee"
+      },
+      "flower_errant_bee": {
+        "name": "花遍歴の槍騎士",
+        "sprite": "monster_flower_errant_bee"
+      },
+      "needle_duelist_bee": {
+        "name": "針折りの決闘卿",
+        "sprite": "monster_needle_duelist_bee"
+      },
+      "amber_grail_bee": {
+        "name": "琥珀杯の聖騎士",
+        "sprite": "monster_amber_grail_bee"
+      },
+      "mourning_knight_bee": {
+        "name": "蜂后の喪章騎士",
+        "sprite": "monster_mourning_knight_bee"
+      },
+      "gatewarden_bee": {
+        "name": "城門の大盾卿",
+        "sprite": "monster_gatewarden_bee"
+      },
+      "battering_ram_bee": {
+        "name": "破城槌の突貫騎士",
+        "sprite": "monster_battering_ram_bee"
+      },
+      "vesper_knight_bee": {
+        "name": "晩鐘の重騎士",
+        "sprite": "monster_vesper_knight_bee"
+      },
+      "windlass_bee": {
+        "name": "巻き錨の鎖騎士",
+        "sprite": "monster_windlass_bee"
+      },
+      "bellows_knight_bee": {
+        "name": "踏鞴の炉騎士",
+        "sprite": "monster_bellows_knight_bee"
+      },
+      "rainmantle_archer_ant": {
+        "name": "雨蓑の陣弓侍",
+        "sprite": "monster_rainmantle_archer_ant"
+      },
+      "satchel_medic_ant": {
+        "name": "白鞄の衛生兵",
+        "sprite": "monster_satchel_medic_ant"
+      },
+      "nagamaki_ant": {
+        "name": "赤備えの長巻武者",
+        "sprite": "monster_nagamaki_ant"
+      },
+      "jitte_officer_ant": {
+        "name": "鎖帷子の十手同心",
+        "sprite": "monster_jitte_officer_ant"
+      },
+      "bayonet_rifle_ant": {
+        "name": "灰青外套の銃剣歩兵",
+        "sprite": "monster_bayonet_rifle_ant"
+      },
+      "wire_signaller_ant": {
+        "name": "巻線の通信工兵",
+        "sprite": "monster_wire_signaller_ant"
+      },
+      "shutter_lamp_ant": {
+        "name": "遮光灯の照明兵",
+        "sprite": "monster_shutter_lamp_ant"
+      },
+      "conch_captain_ant": {
+        "name": "白陣羽織の法螺大将",
+        "sprite": "monster_conch_captain_ant"
+      },
+      "horo_courier_ant": {
+        "name": "黒母衣の早駆け武者",
+        "sprite": "monster_horo_courier_ant"
+      },
+      "trestle_pioneer_ant": {
+        "name": "折尺の架橋工兵",
+        "sprite": "monster_trestle_pioneer_ant"
       }
     },
     "encounters": {
@@ -56254,6 +67281,123 @@ export const referenceData={
       },
       "exp_wax_care": {
         "name": "封蝋手当"
+      },
+      "class_skill_knight_lantern": {
+        "name": "灯下の見張り"
+      },
+      "class_skill_ranger_trail": {
+        "name": "獣道読み"
+      },
+      "class_skill_ranger_hide": {
+        "name": "葉隠れの歩み"
+      },
+      "class_skill_rogue_wire": {
+        "name": "細糸探り"
+      },
+      "class_skill_rogue_salvage": {
+        "name": "罠金具外し"
+      },
+      "class_skill_assassin_hush": {
+        "name": "無音歩法"
+      },
+      "class_skill_scout_signal": {
+        "name": "鳥笛の警戒"
+      },
+      "class_skill_scout_flag": {
+        "name": "先遣の標旗"
+      },
+      "class_skill_scout_probe": {
+        "name": "長竿の検分"
+      },
+      "class_skill_scout_raid": {
+        "name": "挟撃の口笛"
+      },
+      "class_magic_mage_globe": {
+        "name": "星図の投影"
+      },
+      "class_magic_cryomancer_drift": {
+        "name": "雪道測り"
+      },
+      "class_magic_stormcaller_rumble": {
+        "name": "遠雷の耳"
+      },
+      "class_magic_priest_spring": {
+        "name": "癒泉の招き"
+      },
+      "class_skill_apothecary_poultice": {
+        "name": "行軍用の湿布"
+      },
+      "class_skill_alchemist_still": {
+        "name": "旅先の蒸留"
+      },
+      "class_skill_bard_rest": {
+        "name": "旅宿の小夜曲"
+      },
+      "class_skill_bard_march": {
+        "name": "靴音のカノン"
+      },
+      "class_skill_tactician_flank": {
+        "name": "包囲の下図"
+      },
+      "class_skill_tactician_timing": {
+        "name": "待ち伏せ令"
+      },
+      "class_skill_surveyor_trace": {
+        "name": "足跡図写"
+      },
+      "class_skill_surveyor_scan": {
+        "name": "地脈の罠見"
+      },
+      "class_skill_surveyor_chart": {
+        "name": "遠望測図"
+      },
+      "class_skill_lantern_keeper_circle": {
+        "name": "灯輪の見回り"
+      },
+      "class_skill_lantern_keeper_hood": {
+        "name": "覆い火の歩み"
+      },
+      "class_skill_lantern_keeper_light": {
+        "name": "夜道の照覧"
+      },
+      "class_skill_merchant_ration": {
+        "name": "乾物の小分け"
+      },
+      "class_skill_merchant_watch": {
+        "name": "夜警の交代札"
+      },
+      "class_skill_merchant_caravan": {
+        "name": "大商隊の炊き出し"
+      },
+      "class_skill_scholar_survey": {
+        "name": "遺構の拓本"
+      },
+      "class_skill_scholar_echo": {
+        "name": "反響測定"
+      },
+      "class_magic_exorcist_incense": {
+        "name": "送り香"
+      },
+      "class_magic_exorcist_vigil": {
+        "name": "夜明けの勤行"
+      },
+      "class_skill_druid_fern": {
+        "name": "羊歯の隠れ路"
+      },
+      "class_magic_druid_graft": {
+        "name": "接ぎ木の養生"
+      },
+      "class_skill_runesmith_hinge": {
+        "name": "継ぎ目探し"
+      },
+      "class_skill_pilgrim_waymark": {
+        "name": "路傍の道標"
+      },
+      "class_magic_pilgrim_bell": {
+        "name": "霧除けの巡礼鈴"
+      },
+      "class_magic_pilgrim_rest": {
+        "name": "石仏前の休息"
       }
     },
     "characters": {
@@ -85224,6 +96368,1833 @@ export const referenceData={
         "family_slime_15_glacage"
       ]
     },
+    "skills/class_skill_warrior_pommel": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_warrior_pommel"
+      ]
+    },
+    "skills/class_skill_warrior_brace": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_warrior_brace"
+      ]
+    },
+    "skills/class_skill_warrior_armor": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_warrior_armor"
+      ]
+    },
+    "skills/class_skill_warrior_bellow": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_warrior_bellow"
+      ]
+    },
+    "skills/class_skill_warrior_shoulder": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_warrior_shoulder"
+      ]
+    },
+    "skills/class_skill_warrior_wheel": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_warrior_wheel"
+      ]
+    },
+    "skills/class_skill_warrior_notch": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_warrior_notch"
+      ]
+    },
+    "skills/class_skill_warrior_rally": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_warrior_rally"
+      ]
+    },
+    "skills/class_skill_warrior_break": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_warrior_break"
+      ]
+    },
+    "skills/class_skill_warrior_banner": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_warrior_banner"
+      ]
+    },
+    "skills/class_skill_knight_brace": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_knight_brace"
+      ]
+    },
+    "skills/class_skill_knight_escort": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_knight_escort"
+      ]
+    },
+    "skills/class_skill_knight_haft": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_knight_haft"
+      ]
+    },
+    "skills/class_skill_knight_relief": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_knight_relief"
+      ]
+    },
+    "skills/class_skill_knight_rampart": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_knight_rampart"
+      ]
+    },
+    "skills/class_skill_knight_rebuke": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_knight_rebuke"
+      ]
+    },
+    "skills/class_skill_knight_seal": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_knight_seal"
+      ]
+    },
+    "skills/class_skill_knight_vow": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_knight_vow"
+      ]
+    },
+    "skills/class_skill_knight_gate": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_knight_gate"
+      ]
+    },
+    "skills/class_skill_berserker_rush": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_berserker_rush"
+      ]
+    },
+    "skills/class_skill_berserker_gnash": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_berserker_gnash"
+      ]
+    },
+    "skills/class_skill_berserker_wound": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_berserker_wound"
+      ]
+    },
+    "skills/class_skill_berserker_howl": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_berserker_howl"
+      ]
+    },
+    "skills/class_skill_berserker_rage": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_berserker_rage"
+      ]
+    },
+    "skills/class_skill_berserker_smash": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_berserker_smash"
+      ]
+    },
+    "skills/class_skill_berserker_twin": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_berserker_twin"
+      ]
+    },
+    "skills/class_skill_berserker_scar": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_berserker_scar"
+      ]
+    },
+    "skills/class_skill_berserker_frenzy": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_berserker_frenzy"
+      ]
+    },
+    "skills/class_skill_berserker_avalanche": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_berserker_avalanche"
+      ]
+    },
+    "skills/class_skill_duelist_lunge": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_duelist_lunge"
+      ]
+    },
+    "skills/class_skill_duelist_feint": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_duelist_feint"
+      ]
+    },
+    "skills/class_skill_duelist_salute": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_duelist_salute"
+      ]
+    },
+    "skills/class_skill_duelist_nick": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_duelist_nick"
+      ]
+    },
+    "skills/class_skill_duelist_flick": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_duelist_flick"
+      ]
+    },
+    "skills/class_skill_duelist_cadence": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_duelist_cadence"
+      ]
+    },
+    "skills/class_skill_duelist_second": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_duelist_second"
+      ]
+    },
+    "skills/class_skill_duelist_needle": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_duelist_needle"
+      ]
+    },
+    "skills/class_skill_duelist_measure": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_duelist_measure"
+      ]
+    },
+    "skills/class_skill_duelist_finale": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_duelist_finale"
+      ]
+    },
+    "skills/class_skill_lancer_butt": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_lancer_butt"
+      ]
+    },
+    "skills/class_skill_lancer_bar": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_lancer_bar"
+      ]
+    },
+    "skills/class_skill_lancer_set": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_lancer_set"
+      ]
+    },
+    "skills/class_skill_lancer_skewer": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_lancer_skewer"
+      ]
+    },
+    "skills/class_skill_lancer_hook": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_lancer_hook"
+      ]
+    },
+    "skills/class_skill_lancer_watch": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_lancer_watch"
+      ]
+    },
+    "skills/class_skill_lancer_pin": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_lancer_pin"
+      ]
+    },
+    "skills/class_skill_lancer_salvo": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_lancer_salvo"
+      ]
+    },
+    "skills/class_skill_lancer_breach": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_lancer_breach"
+      ]
+    },
+    "skills/class_skill_lancer_harvest": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_lancer_harvest"
+      ]
+    },
+    "skills/class_skill_monk_knuckle": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_monk_knuckle"
+      ]
+    },
+    "skills/class_skill_monk_stance": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_monk_stance"
+      ]
+    },
+    "skills/class_skill_monk_palm": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_monk_palm"
+      ]
+    },
+    "skills/class_skill_monk_breath": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_monk_breath"
+      ]
+    },
+    "skills/class_skill_monk_knit": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_monk_knit"
+      ]
+    },
+    "skills/class_skill_monk_elbow": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_monk_elbow"
+      ]
+    },
+    "skills/class_skill_monk_rings": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_monk_rings"
+      ]
+    },
+    "skills/class_skill_monk_settle": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_monk_settle"
+      ]
+    },
+    "skills/class_skill_monk_wave": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_monk_wave"
+      ]
+    },
+    "skills/class_skill_monk_bell": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_monk_bell"
+      ]
+    },
+    "skills/class_skill_ranger_fletch": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_ranger_fletch"
+      ]
+    },
+    "skills/class_skill_ranger_briar": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_ranger_briar"
+      ]
+    },
+    "skills/class_skill_ranger_blunt": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_ranger_blunt"
+      ]
+    },
+    "skills/class_skill_ranger_scatter": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_ranger_scatter"
+      ]
+    },
+    "skills/class_skill_ranger_draw": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_ranger_draw"
+      ]
+    },
+    "skills/class_skill_ranger_hound": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_ranger_hound"
+      ]
+    },
+    "skills/class_skill_ranger_screen": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_ranger_screen"
+      ]
+    },
+    "skills/class_skill_ranger_hunt": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_ranger_hunt"
+      ]
+    },
+    "skills/class_skill_rogue_sand": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_rogue_sand"
+      ]
+    },
+    "skills/class_skill_rogue_nick": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_rogue_nick"
+      ]
+    },
+    "skills/class_skill_rogue_pocket": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_rogue_pocket"
+      ]
+    },
+    "skills/class_skill_rogue_tripwire": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_rogue_tripwire"
+      ]
+    },
+    "skills/class_skill_rogue_sting": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_rogue_sting"
+      ]
+    },
+    "skills/class_skill_rogue_silence": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_rogue_silence"
+      ]
+    },
+    "skills/class_skill_rogue_sidestep": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_rogue_sidestep"
+      ]
+    },
+    "skills/class_skill_rogue_heist": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_rogue_heist"
+      ]
+    },
+    "skills/class_skill_assassin_hook": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_assassin_hook"
+      ]
+    },
+    "skills/class_skill_assassin_shroud": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_assassin_shroud"
+      ]
+    },
+    "skills/class_skill_assassin_lull": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_assassin_lull"
+      ]
+    },
+    "skills/class_skill_assassin_sever": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_assassin_sever"
+      ]
+    },
+    "skills/class_skill_assassin_dusk": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_assassin_dusk"
+      ]
+    },
+    "skills/class_skill_assassin_choke": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_assassin_choke"
+      ]
+    },
+    "skills/class_skill_assassin_twin": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_assassin_twin"
+      ]
+    },
+    "skills/class_skill_assassin_opening": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_assassin_opening"
+      ]
+    },
+    "skills/class_skill_assassin_finish": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_assassin_finish"
+      ]
+    },
+    "skills/class_skill_scout_glint": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_scout_glint"
+      ]
+    },
+    "skills/class_skill_scout_strap": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_scout_strap"
+      ]
+    },
+    "skills/class_skill_scout_ink": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_scout_ink"
+      ]
+    },
+    "skills/class_skill_scout_line": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_scout_line"
+      ]
+    },
+    "skills/class_skill_scout_blind": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_scout_blind"
+      ]
+    },
+    "skills/class_skill_scout_flare": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_scout_flare"
+      ]
+    },
+    "skills/class_magic_mage_shard": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_mage_shard"
+      ]
+    },
+    "skills/class_magic_mage_veil": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_mage_veil"
+      ]
+    },
+    "skills/class_magic_mage_mist": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_mage_mist"
+      ]
+    },
+    "skills/class_magic_mage_pair": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_mage_pair"
+      ]
+    },
+    "skills/class_magic_mage_wind": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_mage_wind"
+      ]
+    },
+    "skills/class_magic_mage_focus": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_mage_focus"
+      ]
+    },
+    "skills/class_magic_mage_siphon": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_mage_siphon"
+      ]
+    },
+    "skills/class_magic_mage_prism": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_mage_prism"
+      ]
+    },
+    "skills/class_magic_mage_meteor": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_mage_meteor"
+      ]
+    },
+    "skills/class_magic_pyromancer_spark": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_pyromancer_spark"
+      ]
+    },
+    "skills/class_magic_pyromancer_cinder": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_pyromancer_cinder"
+      ]
+    },
+    "skills/class_magic_pyromancer_flash": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_pyromancer_flash"
+      ]
+    },
+    "skills/class_magic_pyromancer_trail": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_pyromancer_trail"
+      ]
+    },
+    "skills/class_magic_pyromancer_kiln": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_pyromancer_kiln"
+      ]
+    },
+    "skills/class_magic_pyromancer_coal": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_pyromancer_coal"
+      ]
+    },
+    "skills/class_magic_pyromancer_ash": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_pyromancer_ash"
+      ]
+    },
+    "skills/class_magic_pyromancer_torch": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_pyromancer_torch"
+      ]
+    },
+    "skills/class_magic_pyromancer_brand": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_pyromancer_brand"
+      ]
+    },
+    "skills/class_magic_pyromancer_crown": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_pyromancer_crown"
+      ]
+    },
+    "skills/class_magic_cryomancer_needle": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_cryomancer_needle"
+      ]
+    },
+    "skills/class_magic_cryomancer_mirror": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_cryomancer_mirror"
+      ]
+    },
+    "skills/class_magic_cryomancer_frost": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_cryomancer_frost"
+      ]
+    },
+    "skills/class_magic_cryomancer_sleet": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_cryomancer_sleet"
+      ]
+    },
+    "skills/class_magic_cryomancer_still": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_cryomancer_still"
+      ]
+    },
+    "skills/class_magic_cryomancer_cradle": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_cryomancer_cradle"
+      ]
+    },
+    "skills/class_magic_cryomancer_pale": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_cryomancer_pale"
+      ]
+    },
+    "skills/class_magic_cryomancer_hail": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_cryomancer_hail"
+      ]
+    },
+    "skills/class_magic_cryomancer_winter": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_cryomancer_winter"
+      ]
+    },
+    "skills/class_magic_stormcaller_arc": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_stormcaller_arc"
+      ]
+    },
+    "skills/class_magic_stormcaller_pulse": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_stormcaller_pulse"
+      ]
+    },
+    "skills/class_magic_stormcaller_rod": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_stormcaller_rod"
+      ]
+    },
+    "skills/class_magic_stormcaller_fork": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_stormcaller_fork"
+      ]
+    },
+    "skills/class_magic_stormcaller_squall": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_stormcaller_squall"
+      ]
+    },
+    "skills/class_magic_stormcaller_drum": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_stormcaller_drum"
+      ]
+    },
+    "skills/class_magic_stormcaller_relay": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_stormcaller_relay"
+      ]
+    },
+    "skills/class_magic_stormcaller_flashstep": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_stormcaller_flashstep"
+      ]
+    },
+    "skills/class_magic_stormcaller_tempest": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_stormcaller_tempest"
+      ]
+    },
+    "skills/class_magic_spellblade_dew": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_spellblade_dew"
+      ]
+    },
+    "skills/class_magic_spellblade_rune": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_spellblade_rune"
+      ]
+    },
+    "skills/class_magic_spellblade_frost": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_spellblade_frost"
+      ]
+    },
+    "skills/class_skill_spellblade_spark": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_spellblade_spark"
+      ]
+    },
+    "skills/class_magic_spellblade_arc": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_spellblade_arc"
+      ]
+    },
+    "skills/class_magic_spellblade_shade": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_spellblade_shade"
+      ]
+    },
+    "skills/class_magic_spellblade_gale": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_spellblade_gale"
+      ]
+    },
+    "skills/class_magic_spellblade_light": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_spellblade_light"
+      ]
+    },
+    "skills/class_magic_spellblade_twin": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_spellblade_twin"
+      ]
+    },
+    "skills/class_magic_spellblade_aurora": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_spellblade_aurora"
+      ]
+    },
+    "skills/class_magic_priest_balm": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_priest_balm"
+      ]
+    },
+    "skills/class_magic_priest_ward": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_priest_ward"
+      ]
+    },
+    "skills/class_magic_priest_clear": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_priest_clear"
+      ]
+    },
+    "skills/class_magic_priest_beads": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_priest_beads"
+      ]
+    },
+    "skills/class_magic_priest_vigil": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_priest_vigil"
+      ]
+    },
+    "skills/class_magic_priest_chorus": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_priest_chorus"
+      ]
+    },
+    "skills/class_magic_priest_bell": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_priest_bell"
+      ]
+    },
+    "skills/class_magic_priest_lantern": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_priest_lantern"
+      ]
+    },
+    "skills/class_magic_priest_shelter": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_priest_shelter"
+      ]
+    },
+    "skills/class_skill_paladin_oath": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_paladin_oath"
+      ]
+    },
+    "skills/class_magic_paladin_glint": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_paladin_glint"
+      ]
+    },
+    "skills/class_skill_paladin_bandage": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_paladin_bandage"
+      ]
+    },
+    "skills/class_magic_paladin_chalice": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_paladin_chalice"
+      ]
+    },
+    "skills/class_skill_paladin_line": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_paladin_line"
+      ]
+    },
+    "skills/class_magic_paladin_rite": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_paladin_rite"
+      ]
+    },
+    "skills/class_magic_paladin_bastion": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_paladin_bastion"
+      ]
+    },
+    "skills/class_magic_paladin_wrath": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_paladin_wrath"
+      ]
+    },
+    "skills/class_skill_paladin_escort": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_paladin_escort"
+      ]
+    },
+    "skills/class_magic_paladin_daybreak": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_paladin_daybreak"
+      ]
+    },
+    "skills/class_skill_apothecary_salve": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_apothecary_salve"
+      ]
+    },
+    "skills/class_skill_apothecary_amulet": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_apothecary_amulet"
+      ]
+    },
+    "skills/class_skill_apothecary_powder": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_apothecary_powder"
+      ]
+    },
+    "skills/class_skill_apothecary_hemostat": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_apothecary_hemostat"
+      ]
+    },
+    "skills/class_skill_apothecary_drops": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_apothecary_drops"
+      ]
+    },
+    "skills/class_skill_apothecary_smoke": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_apothecary_smoke"
+      ]
+    },
+    "skills/class_skill_apothecary_elixir": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_apothecary_elixir"
+      ]
+    },
+    "skills/class_skill_apothecary_vapour": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_apothecary_vapour"
+      ]
+    },
+    "skills/class_skill_apothecary_triage": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_apothecary_triage"
+      ]
+    },
+    "skills/class_skill_alchemist_etch": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_alchemist_etch"
+      ]
+    },
+    "skills/class_skill_alchemist_wick": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_alchemist_wick"
+      ]
+    },
+    "skills/class_skill_alchemist_spark": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_alchemist_spark"
+      ]
+    },
+    "skills/class_skill_alchemist_brine": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_alchemist_brine"
+      ]
+    },
+    "skills/class_skill_alchemist_filter": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_alchemist_filter"
+      ]
+    },
+    "skills/class_skill_alchemist_quench": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_alchemist_quench"
+      ]
+    },
+    "skills/class_skill_alchemist_glass": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_alchemist_glass"
+      ]
+    },
+    "skills/class_skill_alchemist_solvent": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_alchemist_solvent"
+      ]
+    },
+    "skills/class_skill_alchemist_crucible": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_alchemist_crucible"
+      ]
+    },
+    "skills/class_skill_bard_hum": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_bard_hum"
+      ]
+    },
+    "skills/class_skill_bard_pillow": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_bard_pillow"
+      ]
+    },
+    "skills/class_skill_bard_duet": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_bard_duet"
+      ]
+    },
+    "skills/class_skill_bard_dissonance": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_bard_dissonance"
+      ]
+    },
+    "skills/class_skill_bard_encore": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_bard_encore"
+      ]
+    },
+    "skills/class_skill_bard_nocturne": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_bard_nocturne"
+      ]
+    },
+    "skills/class_skill_bard_silence": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_bard_silence"
+      ]
+    },
+    "skills/class_skill_bard_anthem": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_bard_anthem"
+      ]
+    },
+    "skills/class_skill_tactician_point": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_tactician_point"
+      ]
+    },
+    "skills/class_skill_tactician_shuffle": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_tactician_shuffle"
+      ]
+    },
+    "skills/class_skill_tactician_feint": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_tactician_feint"
+      ]
+    },
+    "skills/class_skill_tactician_drill": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_tactician_drill"
+      ]
+    },
+    "skills/class_skill_tactician_expose": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_tactician_expose"
+      ]
+    },
+    "skills/class_skill_tactician_reserve": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_tactician_reserve"
+      ]
+    },
+    "skills/class_skill_tactician_jamming": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_tactician_jamming"
+      ]
+    },
+    "skills/class_skill_tactician_decision": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_tactician_decision"
+      ]
+    },
+    "skills/class_skill_surveyor_chalk": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_surveyor_chalk"
+      ]
+    },
+    "skills/class_skill_surveyor_plumb": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_surveyor_plumb"
+      ]
+    },
+    "skills/class_skill_surveyor_rod": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_surveyor_rod"
+      ]
+    },
+    "skills/class_skill_surveyor_ground": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_surveyor_ground"
+      ]
+    },
+    "skills/class_skill_surveyor_beacon": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_surveyor_beacon"
+      ]
+    },
+    "skills/class_skill_surveyor_fault": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_surveyor_fault"
+      ]
+    },
+    "skills/class_skill_surveyor_collapse": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_surveyor_collapse"
+      ]
+    },
+    "skills/class_skill_lantern_keeper_wick": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_lantern_keeper_wick"
+      ]
+    },
+    "skills/class_skill_lantern_keeper_lantern": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_lantern_keeper_lantern"
+      ]
+    },
+    "skills/class_magic_lantern_keeper_ember": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_lantern_keeper_ember"
+      ]
+    },
+    "skills/class_skill_lantern_keeper_screen": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_lantern_keeper_screen"
+      ]
+    },
+    "skills/class_skill_lantern_keeper_oil": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_lantern_keeper_oil"
+      ]
+    },
+    "skills/class_magic_lantern_keeper_beacon": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_lantern_keeper_beacon"
+      ]
+    },
+    "skills/class_magic_lantern_keeper_dawn": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_lantern_keeper_dawn"
+      ]
+    },
+    "skills/class_skill_merchant_change": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_merchant_change"
+      ]
+    },
+    "skills/class_skill_merchant_wrap": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_merchant_wrap"
+      ]
+    },
+    "skills/class_skill_merchant_ledger": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_merchant_ledger"
+      ]
+    },
+    "skills/class_skill_merchant_bag": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_merchant_bag"
+      ]
+    },
+    "skills/class_skill_merchant_deal": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_merchant_deal"
+      ]
+    },
+    "skills/class_skill_merchant_sample": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_merchant_sample"
+      ]
+    },
+    "skills/class_skill_merchant_credit": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_merchant_credit"
+      ]
+    },
+    "skills/class_skill_scholar_sample": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_scholar_sample"
+      ]
+    },
+    "skills/class_magic_scholar_margin": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_scholar_margin"
+      ]
+    },
+    "skills/class_skill_scholar_error": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_scholar_error"
+      ]
+    },
+    "skills/class_magic_scholar_gloss": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_scholar_gloss"
+      ]
+    },
+    "skills/class_magic_scholar_lens": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_scholar_lens"
+      ]
+    },
+    "skills/class_skill_scholar_check": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_scholar_check"
+      ]
+    },
+    "skills/class_magic_scholar_binding": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_scholar_binding"
+      ]
+    },
+    "skills/class_magic_scholar_thesis": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_scholar_thesis"
+      ]
+    },
+    "skills/class_magic_exorcist_salt": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_exorcist_salt"
+      ]
+    },
+    "skills/class_magic_exorcist_rattle": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_exorcist_rattle"
+      ]
+    },
+    "skills/class_magic_exorcist_ward": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_exorcist_ward"
+      ]
+    },
+    "skills/class_magic_exorcist_rosary": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_exorcist_rosary"
+      ]
+    },
+    "skills/class_skill_exorcist_stake": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_exorcist_stake"
+      ]
+    },
+    "skills/class_magic_exorcist_mirror": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_exorcist_mirror"
+      ]
+    },
+    "skills/class_magic_exorcist_litany": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_exorcist_litany"
+      ]
+    },
+    "skills/class_magic_exorcist_sun": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_exorcist_sun"
+      ]
+    },
+    "skills/class_magic_druid_sap": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_druid_sap"
+      ]
+    },
+    "skills/class_magic_druid_seed": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_druid_seed"
+      ]
+    },
+    "skills/class_magic_druid_thorn": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_druid_thorn"
+      ]
+    },
+    "skills/class_magic_druid_bark": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_druid_bark"
+      ]
+    },
+    "skills/class_magic_druid_rain": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_druid_rain"
+      ]
+    },
+    "skills/class_magic_druid_spore": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_druid_spore"
+      ]
+    },
+    "skills/class_magic_druid_taproot": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_druid_taproot"
+      ]
+    },
+    "skills/class_magic_druid_grove": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_druid_grove"
+      ]
+    },
+    "skills/class_skill_runesmith_chisel": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_runesmith_chisel"
+      ]
+    },
+    "skills/class_magic_runesmith_slate": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_runesmith_slate"
+      ]
+    },
+    "skills/class_magic_runesmith_frost": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_runesmith_frost"
+      ]
+    },
+    "skills/class_magic_runesmith_brand": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_runesmith_brand"
+      ]
+    },
+    "skills/class_magic_runesmith_spark": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_runesmith_spark"
+      ]
+    },
+    "skills/class_skill_runesmith_seal": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_runesmith_seal"
+      ]
+    },
+    "skills/class_magic_runesmith_polish": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_runesmith_polish"
+      ]
+    },
+    "skills/class_magic_runesmith_barrier": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_runesmith_barrier"
+      ]
+    },
+    "skills/class_magic_runesmith_keystone": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_runesmith_keystone"
+      ]
+    },
+    "skills/class_magic_bloodmage_pulse": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_bloodmage_pulse"
+      ]
+    },
+    "skills/class_magic_bloodmage_drop": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_bloodmage_drop"
+      ]
+    },
+    "skills/class_magic_bloodmage_bind": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_bloodmage_bind"
+      ]
+    },
+    "skills/class_magic_bloodmage_stitch": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_bloodmage_stitch"
+      ]
+    },
+    "skills/class_magic_bloodmage_feast": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_bloodmage_feast"
+      ]
+    },
+    "skills/class_magic_bloodmage_veil": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_bloodmage_veil"
+      ]
+    },
+    "skills/class_magic_bloodmage_thorn": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_bloodmage_thorn"
+      ]
+    },
+    "skills/class_magic_bloodmage_beat": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_bloodmage_beat"
+      ]
+    },
+    "skills/class_magic_bloodmage_moon": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_bloodmage_moon"
+      ]
+    },
+    "skills/class_magic_bloodmage_tide": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_bloodmage_tide"
+      ]
+    },
+    "skills/class_skill_pilgrim_staff": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_pilgrim_staff"
+      ]
+    },
+    "skills/class_skill_pilgrim_flask": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_pilgrim_flask"
+      ]
+    },
+    "skills/class_skill_pilgrim_sandals": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_skill_pilgrim_sandals"
+      ]
+    },
+    "skills/class_magic_pilgrim_cloak": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_pilgrim_cloak"
+      ]
+    },
+    "skills/class_magic_pilgrim_dawn": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_pilgrim_dawn"
+      ]
+    },
+    "skills/class_magic_pilgrim_road": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_pilgrim_road"
+      ]
+    },
+    "skills/class_magic_pilgrim_haven": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_magic_pilgrim_haven"
+      ]
+    },
     "skills/weapon_sword_cut": {
       "file": "jobs.json",
       "path": [
@@ -85425,6 +98396,279 @@ export const referenceData={
       "path": [
         "fieldAbilities",
         "exp_wax_care"
+      ]
+    },
+    "fieldAbilities/class_skill_knight_lantern": {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_skill_knight_lantern"
+      ]
+    },
+    "fieldAbilities/class_skill_ranger_trail": {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_skill_ranger_trail"
+      ]
+    },
+    "fieldAbilities/class_skill_ranger_hide": {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_skill_ranger_hide"
+      ]
+    },
+    "fieldAbilities/class_skill_rogue_wire": {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_skill_rogue_wire"
+      ]
+    },
+    "fieldAbilities/class_skill_rogue_salvage": {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_skill_rogue_salvage"
+      ]
+    },
+    "fieldAbilities/class_skill_assassin_hush": {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_skill_assassin_hush"
+      ]
+    },
+    "fieldAbilities/class_skill_scout_signal": {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_skill_scout_signal"
+      ]
+    },
+    "fieldAbilities/class_skill_scout_flag": {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_skill_scout_flag"
+      ]
+    },
+    "fieldAbilities/class_skill_scout_probe": {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_skill_scout_probe"
+      ]
+    },
+    "fieldAbilities/class_skill_scout_raid": {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_skill_scout_raid"
+      ]
+    },
+    "fieldAbilities/class_magic_mage_globe": {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_magic_mage_globe"
+      ]
+    },
+    "fieldAbilities/class_magic_cryomancer_drift": {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_magic_cryomancer_drift"
+      ]
+    },
+    "fieldAbilities/class_magic_stormcaller_rumble": {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_magic_stormcaller_rumble"
+      ]
+    },
+    "fieldAbilities/class_magic_priest_spring": {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_magic_priest_spring"
+      ]
+    },
+    "fieldAbilities/class_skill_apothecary_poultice": {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_skill_apothecary_poultice"
+      ]
+    },
+    "fieldAbilities/class_skill_alchemist_still": {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_skill_alchemist_still"
+      ]
+    },
+    "fieldAbilities/class_skill_bard_rest": {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_skill_bard_rest"
+      ]
+    },
+    "fieldAbilities/class_skill_bard_march": {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_skill_bard_march"
+      ]
+    },
+    "fieldAbilities/class_skill_tactician_flank": {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_skill_tactician_flank"
+      ]
+    },
+    "fieldAbilities/class_skill_tactician_timing": {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_skill_tactician_timing"
+      ]
+    },
+    "fieldAbilities/class_skill_surveyor_trace": {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_skill_surveyor_trace"
+      ]
+    },
+    "fieldAbilities/class_skill_surveyor_scan": {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_skill_surveyor_scan"
+      ]
+    },
+    "fieldAbilities/class_skill_surveyor_chart": {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_skill_surveyor_chart"
+      ]
+    },
+    "fieldAbilities/class_skill_lantern_keeper_circle": {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_skill_lantern_keeper_circle"
+      ]
+    },
+    "fieldAbilities/class_skill_lantern_keeper_hood": {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_skill_lantern_keeper_hood"
+      ]
+    },
+    "fieldAbilities/class_skill_lantern_keeper_light": {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_skill_lantern_keeper_light"
+      ]
+    },
+    "fieldAbilities/class_skill_merchant_ration": {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_skill_merchant_ration"
+      ]
+    },
+    "fieldAbilities/class_skill_merchant_watch": {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_skill_merchant_watch"
+      ]
+    },
+    "fieldAbilities/class_skill_merchant_caravan": {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_skill_merchant_caravan"
+      ]
+    },
+    "fieldAbilities/class_skill_scholar_survey": {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_skill_scholar_survey"
+      ]
+    },
+    "fieldAbilities/class_skill_scholar_echo": {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_skill_scholar_echo"
+      ]
+    },
+    "fieldAbilities/class_magic_exorcist_incense": {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_magic_exorcist_incense"
+      ]
+    },
+    "fieldAbilities/class_magic_exorcist_vigil": {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_magic_exorcist_vigil"
+      ]
+    },
+    "fieldAbilities/class_skill_druid_fern": {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_skill_druid_fern"
+      ]
+    },
+    "fieldAbilities/class_magic_druid_graft": {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_magic_druid_graft"
+      ]
+    },
+    "fieldAbilities/class_skill_runesmith_hinge": {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_skill_runesmith_hinge"
+      ]
+    },
+    "fieldAbilities/class_skill_pilgrim_waymark": {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_skill_pilgrim_waymark"
+      ]
+    },
+    "fieldAbilities/class_magic_pilgrim_bell": {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_magic_pilgrim_bell"
+      ]
+    },
+    "fieldAbilities/class_magic_pilgrim_rest": {
+      "file": "jobs.json",
+      "path": [
+        "fieldAbilities",
+        "class_magic_pilgrim_rest"
       ]
     },
     "buffs/battle_cry": {
@@ -91854,6 +105098,87 @@ export const referenceData={
   },
   "assets": {
     "images": {
+      "monster_trestle_pioneer_ant": "assets/images/monsters/regiments/trestle_pioneer_ant.webp",
+      "monster_horo_courier_ant": "assets/images/monsters/regiments/horo_courier_ant.webp",
+      "monster_conch_captain_ant": "assets/images/monsters/regiments/conch_captain_ant.webp",
+      "monster_shutter_lamp_ant": "assets/images/monsters/regiments/shutter_lamp_ant.webp",
+      "monster_wire_signaller_ant": "assets/images/monsters/regiments/wire_signaller_ant.webp",
+      "monster_bayonet_rifle_ant": "assets/images/monsters/regiments/bayonet_rifle_ant.webp",
+      "monster_jitte_officer_ant": "assets/images/monsters/regiments/jitte_officer_ant.webp",
+      "monster_nagamaki_ant": "assets/images/monsters/regiments/nagamaki_ant.webp",
+      "monster_satchel_medic_ant": "assets/images/monsters/regiments/satchel_medic_ant.webp",
+      "monster_rainmantle_archer_ant": "assets/images/monsters/regiments/rainmantle_archer_ant.webp",
+      "monster_bellows_knight_bee": "assets/images/monsters/regiments/bellows_knight_bee.webp",
+      "monster_windlass_bee": "assets/images/monsters/regiments/windlass_bee.webp",
+      "monster_vesper_knight_bee": "assets/images/monsters/regiments/vesper_knight_bee.webp",
+      "monster_battering_ram_bee": "assets/images/monsters/regiments/battering_ram_bee.webp",
+      "monster_gatewarden_bee": "assets/images/monsters/regiments/gatewarden_bee.webp",
+      "monster_mourning_knight_bee": "assets/images/monsters/regiments/mourning_knight_bee.webp",
+      "monster_amber_grail_bee": "assets/images/monsters/regiments/amber_grail_bee.webp",
+      "monster_needle_duelist_bee": "assets/images/monsters/regiments/needle_duelist_bee.webp",
+      "monster_flower_errant_bee": "assets/images/monsters/regiments/flower_errant_bee.webp",
+      "monster_wax_knight_bee": "assets/images/monsters/regiments/wax_knight_bee.webp",
+      "monster_ashigaru_ant": "assets/images/monsters/regiments/ashigaru_ant.webp",
+      "monster_bulwark_ant": "assets/images/monsters/regiments/bulwark_ant.webp",
+      "monster_bowyer_ant": "assets/images/monsters/regiments/bowyer_ant.webp",
+      "monster_banner_ant": "assets/images/monsters/regiments/banner_ant.webp",
+      "monster_ration_ant": "assets/images/monsters/regiments/ration_ant.webp",
+      "monster_sapper_ant": "assets/images/monsters/regiments/sapper_ant.webp",
+      "monster_iai_ant": "assets/images/monsters/regiments/iai_ant.webp",
+      "monster_crimson_ant": "assets/images/monsters/regiments/crimson_ant.webp",
+      "monster_rearguard_ant": "assets/images/monsters/regiments/rearguard_ant.webp",
+      "monster_shogun_ant": "assets/images/monsters/regiments/shogun_ant.webp",
+      "monster_squire_bee": "assets/images/monsters/regiments/squire_bee.webp",
+      "monster_pike_bee": "assets/images/monsters/regiments/pike_bee.webp",
+      "monster_aegis_bee": "assets/images/monsters/regiments/aegis_bee.webp",
+      "monster_lancer_bee": "assets/images/monsters/regiments/lancer_bee.webp",
+      "monster_pennon_bee": "assets/images/monsters/regiments/pennon_bee.webp",
+      "monster_twinlance_bee": "assets/images/monsters/regiments/twinlance_bee.webp",
+      "monster_billhook_bee": "assets/images/monsters/regiments/billhook_bee.webp",
+      "monster_blacklance_bee": "assets/images/monsters/regiments/blacklance_bee.webp",
+      "monster_paladin_bee": "assets/images/monsters/regiments/paladin_bee.webp",
+      "monster_marshal_bee": "assets/images/monsters/regiments/marshal_bee.webp",
+      "monster_porter_ant": "assets/images/monsters/colony/porter_ant.webp",
+      "monster_leaf_ant": "assets/images/monsters/colony/leaf_ant.webp",
+      "monster_soldier_ant": "assets/images/monsters/colony/soldier_ant.webp",
+      "monster_honeypot_ant": "assets/images/monsters/colony/honeypot_ant.webp",
+      "monster_herald_ant": "assets/images/monsters/colony/herald_ant.webp",
+      "monster_salvage_ant": "assets/images/monsters/colony/salvage_ant.webp",
+      "monster_door_ant": "assets/images/monsters/colony/door_ant.webp",
+      "monster_acid_ant": "assets/images/monsters/colony/acid_ant.webp",
+      "monster_undertaker_ant": "assets/images/monsters/colony/undertaker_ant.webp",
+      "monster_queen_ant": "assets/images/monsters/colony/queen_ant.webp",
+      "monster_nectar_bee": "assets/images/monsters/colony/nectar_bee.webp",
+      "monster_barb_bee": "assets/images/monsters/colony/barb_bee.webp",
+      "monster_gale_bee": "assets/images/monsters/colony/gale_bee.webp",
+      "monster_stitch_bee": "assets/images/monsters/colony/stitch_bee.webp",
+      "monster_spark_bee": "assets/images/monsters/colony/spark_bee.webp",
+      "monster_frost_bee": "assets/images/monsters/colony/frost_bee.webp",
+      "monster_drowsy_bee": "assets/images/monsters/colony/drowsy_bee.webp",
+      "monster_plate_bee": "assets/images/monsters/colony/plate_bee.webp",
+      "monster_thunder_bee": "assets/images/monsters/colony/thunder_bee.webp",
+      "monster_queen_bee": "assets/images/monsters/colony/queen_bee.webp",
+      "monster_honey_bear": "assets/images/monsters/colony/honey_bear.webp",
+      "monster_armament_outlaw_blade": "assets/images/monsters/armory/armament_outlaw_blade.webp",
+      "monster_armament_asura_cleaver": "assets/images/monsters/armory/armament_asura_cleaver.webp",
+      "monster_armament_blood_bokken": "assets/images/monsters/armory/armament_blood_bokken.webp",
+      "monster_armament_wrath_hammer": "assets/images/monsters/armory/armament_wrath_hammer.webp",
+      "monster_armament_oni_bat": "assets/images/monsters/armory/armament_oni_bat.webp",
+      "monster_armament_nether_bamboo": "assets/images/monsters/armory/armament_nether_bamboo.webp",
+      "monster_armament_hell_shears": "assets/images/monsters/armory/armament_hell_shears.webp",
+      "monster_armament_convict_kanabo": "assets/images/monsters/armory/armament_convict_kanabo.webp",
+      "monster_armament_despair_star": "assets/images/monsters/armory/armament_despair_star.webp",
+      "monster_armament_dragon_boomerang": "assets/images/monsters/armory/armament_dragon_boomerang.webp",
+      "monster_armed_iron_fan_bird": "assets/images/monsters/armory/armed_iron_fan_bird.webp",
+      "monster_armed_shield_turtle": "assets/images/monsters/armory/armed_shield_turtle.webp",
+      "monster_armed_telbuche": "assets/images/monsters/armory/armed_telbuche.webp",
+      "monster_armed_spiral_bee": "assets/images/monsters/armory/armed_spiral_bee.webp",
+      "monster_armed_axe_crayfish": "assets/images/monsters/armory/armed_axe_crayfish.webp",
+      "monster_armed_sickle_hare": "assets/images/monsters/armory/armed_sickle_hare.webp",
+      "monster_armed_crossbow_bat": "assets/images/monsters/armory/armed_crossbow_bat.webp",
+      "monster_armed_lance_woodpecker": "assets/images/monsters/armory/armed_lance_woodpecker.webp",
+      "monster_armed_maul_pangolin": "assets/images/monsters/armory/armed_maul_pangolin.webp",
+      "monster_armed_ring_octopus": "assets/images/monsters/armory/armed_ring_octopus.webp",
       "corridor": "assets/images/dungeon-corridor.png",
       "slime": "assets/images/monsters/slime.webp",
       "skeleton": "assets/images/monsters/skeleton.webp",
@@ -92298,7 +105623,8 @@ export const referenceData={
       "monster_slime_20_azuki": "assets/images/monsters/families/slime_20_azuki.webp",
       "monster_slime_10_tapioca": "assets/images/monsters/families/slime_10_tapioca.webp",
       "monster_slime_25_oilking": "assets/images/monsters/families/slime_25_oilking.webp",
-      "monster_slime_15_glacage": "assets/images/monsters/families/slime_15_glacage.webp"
+      "monster_slime_15_glacage": "assets/images/monsters/families/slime_15_glacage.webp",
+      "monster_scabbard_hermit": "assets/images/monsters/scabbard_hermit.webp"
     },
     "audio": {
       "exploration": "assets/audio/exploration-v2.ogg",

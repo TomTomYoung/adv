@@ -35,6 +35,21 @@ export function renderFrontlineSprites(parent,enemies,positions,options={}){
  }).catch(error=>{stage.dataset.error=error.message;stage.append(make('p','',error.message));});
  stage.ready=ready;return stage;
 }
+function memberCard(view,actor,depth,status,focus,onClick){
+ const key='actor:'+actor.id;
+ const card=onClick?button('',focus,onClick):make('div');
+ card.className='frontline-member';
+ card.dataset.unit=key;
+ card.dataset.depth=depth;
+ const head=make('span','frontline-member-head');
+ head.append(view.portrait(actor,'frontline-member-portrait'),make('strong','',actor.name),make('small','',depth===0?'前衛':'後衛'));
+ const values=make('span','frontline-member-values');
+ values.append(battleVitals(make('span','',`HP ${actor.hp}/${actor.maxHp}`),key,actor),
+  battleVitals(make('span','',`MP ${actor.mp}/${actor.maxMp}`),key,actor,'mp'));
+ card.append(head,values);
+ if(status){card.append(make('span','frontline-member-status',status));card.title=status;}
+ return card;
+}
 export function frontlineScene(view,parent,m){
  const f=m.battle.frontline;
  parent.classList.add('frontline-field');
@@ -42,21 +57,13 @@ export function frontlineScene(view,parent,m){
  const party=make('div','frontline-party');
  party.setAttribute('aria-label','味方の隊列');party.dataset.fx='party';
  for(const a of m.party){
-  const key='actor:'+a.id,unit=f.units.find(u=>u.id===key),rank=unit.depth===0?'前衛':'後衛';
-  const card=view.openPanel?button('','character:'+a.id,()=>{
+  const key='actor:'+a.id,unit=f.units.find(u=>u.id===key);
+  const status=unit.state==='removed'?'戦闘離脱':unit.state==='down'?'戦闘不能':[...a.statuses,...buffLabels(a)].join('・');
+  const card=memberCard(view,a,unit.depth,status,'character:'+a.id,view.openPanel?()=>{
    view.partySelection={...view.partySelection,party:a.id};view.openPanel('party');
-  }):make('div');
-  card.className='frontline-member';card.dataset.unit=key;card.dataset.depth=unit.depth;
+  }:null);
   card.dataset.state=unit.state;card.dataset.fxFallback=key;
   if(m.battle.actorId===a.id)card.setAttribute('aria-current','true');
-  const state=unit.state==='removed'?'戦闘離脱':unit.state==='down'?'戦闘不能':[...a.statuses,...buffLabels(a)].join('・');
-  const head=make('span','frontline-member-head');
-  head.append(view.portrait(a,'frontline-member-portrait'),make('strong','',a.name),make('small','',rank));
-  const values=make('span','frontline-member-values');
-  values.append(battleVitals(make('span','',`HP ${a.hp}/${a.maxHp}`),key,a),
-   battleVitals(make('span','',`MP ${a.mp}/${a.maxMp}`),key,a,'mp'));
-  card.append(head,values);
-  if(state){card.append(make('span','frontline-member-status',state));card.title=state;}
   party.append(card);
  }
  parent.append(party);
@@ -104,9 +111,63 @@ export function renderFrontlineControls(view,parent,m){
  list.append(back);
 }
 export function renderFrontlineFormation(view,parent,m){
- const section=make('section','panel-content frontline-formation');section.append(make('h2','','味方の前衛・後衛'),make('p','','人物ごとに段を選びます。左右順は範囲攻撃の補助設定です。Gridの陣形は変更しません。'));
- for(const a of m.party){const p=m.frontlineFormation[a.id],row=make('div','frontline-formation-person');row.append(make('strong','',a.name));
-  for(const [depth,name] of ['前衛','後衛'].entries()){const b=button(name,`front-formation:${a.id}:${depth}`,()=>{view.act({type:'party.frontline.set',actor:a.id,depth,lane:p.lane});view.root.querySelector(`[data-focus="front-formation:${a.id}:${depth}"]`)?.focus();});b.disabled=!m.frontlineFormationEditable;b.setAttribute('aria-pressed',String(p.depth===depth));row.append(b);}
-  const label=make('label','','左右順 '),select=make('select');select.setAttribute('aria-label',`${a.name}の左右順`);for(let lane=0;lane<5;lane++){const o=make('option','',String(lane+1));o.value=String(lane);select.append(o);}select.value=p.lane;select.disabled=!m.frontlineFormationEditable;select.addEventListener('change',()=>view.act({type:'party.frontline.set',actor:a.id,depth:p.depth,lane:Number(select.value)}));label.append(select);row.append(label);section.append(row);
- }section.append(button('隊の状態へ戻る','front-formation:back',()=>{view.frontlineFormationOpen=false;view.render(m);}));parent.append(section);
+ const section=make('section','panel-content frontline-formation frontline-field');
+ const {frontlineFormation:positions,frontlineFormationEditable:editable}=m;
+ const actor=m.party.find(a=>a.id===view.frontlineFormationActor)??m.party[0];
+ section.append(make('h2','','味方の隊列'),make('p','',editable?'カードを選んで前衛・後衛を変更できます。':'戦闘中は開始隊列を変更できません。'));
+ const party=make('div','frontline-party formation-preview');
+ party.dataset.scroll='formation-preview';
+ party.setAttribute('aria-label','戦闘開始時の味方の隊列');
+ section.append(party);
+ for(const a of m.party){
+  const key='front-formation:actor:'+a.id;
+  const card=memberCard(view,a,positions[a.id].depth,a.hp<=0?'戦闘不能':'',key,()=>{
+   view.frontlineFormationActor=a.id;view.render(m);
+   view.root.querySelector(`[data-focus="${key}"]`)?.focus();
+  });
+  card.dataset.state=a.hp<=0?'down':'alive';
+  card.setAttribute('aria-pressed',String(a===actor));
+  party.append(card);
+ }
+ if(actor){
+  const pos=positions[actor.id];
+  const controls=make('div','formation-controls');
+  controls.append(make('h3','',actor.name));
+  const set=(depth,lane,key)=>{
+   view.act({type:'party.frontline.set',actor:actor.id,depth,lane});
+   view.root.querySelector(`[data-focus="${key}"]`)?.focus();
+  };
+  const ranks=make('div','formation-rank-options');
+  for(const [depth,name] of ['前衛','後衛'].entries()){
+   const key=`front-formation:${actor.id}:${depth}`;
+   const occupied=m.party.filter(a=>a!==actor&&positions[a.id].depth===depth).map(a=>positions[a.id].lane);
+   const lane=[0,1,2,3,4].filter(n=>!occupied.includes(n)).sort((a,b)=>Math.abs(a-pos.lane)-Math.abs(b-pos.lane)||a-b)[0]??pos.lane;
+   const other=m.party.find(a=>a!==actor&&positions[a.id].depth===depth&&positions[a.id].lane===lane);
+   const b=button(other?`${name}（${other.name}と交代）`:name,key,()=>set(depth,lane,key));
+   b.disabled=!editable;b.setAttribute('aria-pressed',String(pos.depth===depth));ranks.append(b);
+  }
+  const label=make('div','formation-lane');
+  const select=make('select'),key='select:範囲攻撃の左右位置';
+  select.setAttribute('aria-label','範囲攻撃の左右位置');
+  for(let lane=0;lane<5;lane++){
+   const other=m.party.find(a=>a!==actor&&positions[a.id].depth===pos.depth&&positions[a.id].lane===lane);
+   const option=make('option','',other?`${lane+1}（${other.name}と交換）`:String(lane+1));
+   option.value=String(lane);select.append(option);
+  }
+  select.value=String(pos.lane);select.disabled=!editable;
+  select.addEventListener('change',()=>set(pos.depth,Number(select.value),key));label.append(select);
+  const order=make('div','formation-rank-options');
+  const index=m.party.indexOf(actor);
+  for(const [direction,text,available] of [['up','左へ',index>0],['down','右へ',index<m.party.length-1]]){
+   const key=`front-formation:order:${direction}`;
+   const b=button(text,key,()=>{
+    view.act({type:'party.order',group:'party',actor:actor.id,direction});
+    view.root.querySelector(`[data-focus="front-formation:actor:${actor.id}"]`)?.focus();
+   });
+   b.disabled=!editable||!available;b.setAttribute('aria-label',actor.name+'のカードを'+text);order.append(b);
+  }
+  controls.append(ranks,order,label);section.append(controls);
+ }
+ section.append(button('隊の状態へ戻る','front-formation:back',()=>{view.frontlineFormationOpen=false;view.render(m);}));
+ parent.append(section);
 }

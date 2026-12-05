@@ -74,7 +74,7 @@ const decisions={
   196:{dual:'dual',add:'people add',common:'people fund common'},
   197:{other:'other',seal:'seal',forget:'verify agree'},
   198:{draft:'draft',many:'ridge water record many',safe:'well record safe',short:'ridge record short'},
-  199:{small:'handoff small',store:'handoff store',tower:'handoff plan tower'}
+  199:{small:'handoff small',store:'handoff store'}
 };
 // Expand the authored decision sequence into player inputs, including visits to
 // work sites and returning with the result. Expected decisions and endings are
@@ -112,6 +112,7 @@ add('q158','remain','handoff remain','handoff remain back remain perform');
 add('q158','now','now','remain back now perform');
 add('q195','aid','aid one one done','aid one perform continue rethink aid one perform continue done');
 add('q195','aid','aid one one done','aid one perform continue one perform continue rethink aid done');
+add('q199','tower','handoff plan tower','handoff plan perform continue offer continue tower perform');
 add('q200','pending','pending','pending');
 add('q200','home','lighthouse home accept','lighthouse home accept perform');
 for(const [first,other] of [['river','lighthouse'],['lighthouse','river']]){

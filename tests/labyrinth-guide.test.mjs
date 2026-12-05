@@ -4,6 +4,7 @@ import test from 'node:test';
 import {guideActor, guideBands, guideGear, loadGuide, monsterFloorText, monsterLevelRows} from '../src/application/labyrinth-guide.js';
 import {floorEncounterGroups} from '../src/core/encounter-groups.js';
 import {hasMonsterHabit} from '../src/core/monster-habits.js';
+import {classSkillPreview} from '../src/application/class-skill-preview.js';
 import {canEquip} from '../src/core/jobs.js';
 import {xpThreshold} from '../src/core/progression.js';
 import {classBattleThresholds} from '../src/core/skill-progression.js';
@@ -133,17 +134,17 @@ test('千変6〜9階は各階の専用編成を抽選し、共通候補と他の
   const common = guideBands(guide, true).find(s => s.first === 6);
   assert.equal(common.last, 9);
   const additions = [
-    ['stone_log_escort', 'shell_stone_guard', 'mochi_escort', 'stone_sling'],
-    ['sticky_escort', 'hunter_iron_moth', 'diviner_butterflies'],
-    ['bone_shield_archer', 'bomb_slinger_escort', 'drop_stone_escort', 'berry_escort', 'bubble_escort', 'bone_skull_drummer', 'bone_nest'],
-    ['torch_oil_moth_swarm', 'oil_globe_firebrand', 'drop_moth_escort']
+    ['cut_leaf', 'stone_log_escort', 'shell_stone_guard', 'mochi_escort', 'stone_sling'],
+    ['foraging_column', 'barb_flight', 'sticky_escort', 'hunter_iron_moth', 'diviner_butterflies'],
+    ['honey_den', 'amber_nest', 'bone_shield_archer', 'bomb_slinger_escort', 'drop_stone_escort', 'berry_escort', 'bubble_escort', 'bone_skull_drummer', 'scabbard_blade', 'bone_nest'],
+    ['wind_flight', 'torch_oil_moth_swarm', 'oil_globe_firebrand', 'drop_moth_escort', 'scabbard_guard', 'company_rainmantle_archer_ant']
   ];
   for (const [index, ids] of additions.entries()) {
     const floor = index + 6;
     const section = sections.find(s => s.first === floor);
     assert.equal(section.last, floor);
     const pantry = {6:['soup_pot'],7:['soup_pot','honey_guard'],8:['honey_guard'],9:['honey_guard']};
-    assert.deepEqual(section.groups.filter(g => !g.base && g.weight > 0).map(g => g.id), [...ids,...pantry[floor]]);
+    assert.deepEqual(section.groups.filter(g => !g.base && g.weight > 0).map(g => g.id).sort(), [...ids,...pantry[floor]].sort());
     for (const id of ids) {
       assert.ok(common.groups.some(g => g.id === id));
       assert.deepEqual(sections.filter(s => s.groups.some(g => g.id === id && g.weight > 0)).map(s => s.first), [floor]);
@@ -154,7 +155,7 @@ test('千変6〜9階は各階の専用編成を抽選し、共通候補と他の
 test('千変5〜10階の亜人は指定の系統だけが出現し、従来のスライム26種は混成で散らばり、新しい群れには13種が加わる', () => {
   const sections = guideBands(guide, false);
   const featured = ['goblin','goblin','orc','orc','ogre','ogre'];
-  const pantryGroups = new Set(['soup_pot','honey_guard','gel_peel','grease_fire','fat_mender','syrup_brood','sugar_beans','tar_candy','pearl_spring','glazed_guard','royal_oil']);
+  const pantryGroups = new Set(['honey_den','oil_apiary','soup_pot','honey_guard','gel_peel','grease_fire','fat_mender','syrup_brood','sugar_beans','tar_candy','pearl_spring','glazed_guard','royal_oil']);
   const slimes = new Set(), allSlimes = new Set();
   for (let floor = 5; floor <= 29; floor++) {
     const {groups} = sections.find(s => s.first <= floor && floor <= s.last);
@@ -214,4 +215,24 @@ test('新種13体が両戦闘方式の指定階に出現し、下層でも同じ
     const sections=guideBands(guide,false,mode);
     for(const [id,expected] of Object.entries(ranges))assert.equal(monsterFloorText(sections,id),expected);
   }
+});
+
+test('全クラスの習得表に技能Lv1の対象と性能を表示する', () => {
+  for (const job of Object.values(guide.jobs)) {
+    for (const grant of job.grants) {
+      const preview = classSkillPreview(guide, grant);
+      assert.ok(preview.length > 0, grant.skill);
+      assert.doesNotMatch(preview, /undefined|NaN|\[object Object\]/, grant.skill);
+    }
+  }
+  const preview = id => classSkillPreview(guide, Object.values(guide.jobs).flatMap(job => job.grants).find(g => g.skill === id));
+  assert.match(preview('venom'), /敵1体.*物理15ダメージ.*命中時80%で毒.*巡末HP−3/);
+  assert.match(preview('thundercloud'), /クラシックは敵最大8体.*縦一列の敵最大3体.*クラシック24／フロントライン30/);
+  assert.match(preview('class_skill_rogue_heist'), /物理25ダメージ × 2回/);
+  assert.match(preview('class_skill_bard_anthem'), /味方全体.*HP42回復.*速さ＋30%（3巡）/);
+  assert.match(preview('class_skill_rogue_sidestep'), /味方1人.*肩代わり.*自分に100%で煙幕.*2巡/);
+  assert.match(preview('class_skill_rogue_salvage'), /難度6以下.*Lv2から部品/);
+  assert.match(preview('class_skill_surveyor_chart'), /周囲8マス/);
+  assert.match(preview('ambush'), /40歩.*1回先制/);
+  assert.match(preview('blood_light'), /HP4回復.*HP12消費/);
 });

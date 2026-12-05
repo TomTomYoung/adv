@@ -1,3 +1,5 @@
+import {beatDrum,drumLimit,forgeTechnique,reforge} from './monster-workshop.js';
+import {callMonsterAlly} from './battle-reinforcements.js';
 import {passHealing,turnFork} from './battle-trap-effects.js';
 import {battleAlive} from './frontline-lifecycle.js';
 import {statusControl,rollActionStatus} from './status-effects.js';
@@ -111,7 +113,15 @@ export function familyTurn(engine,e,{cast,order},bonus=false) {
       return;
     case 'hunter': return use(target);
     case 'drummer':
-    case 'smith': return mates.length?use(mates.find(u=>u.stats.str===Math.max(...mates.map(v=>v.stats.str)))):attack();
+      if (mates.some(u => (u.drumStacks ?? 0) < drumLimit)) return beatDrum(engine,e,mates);
+      return attack();
+    case 'smith': {
+      const arms = mates.filter(u => forgeTechnique(engine,u));
+      const unit = arms.find(u => !u.forgedBy);
+      if (reforge(engine,e,unit)) return;
+      if (!arms.length && callMonsterAlly(engine,e)) return;
+      return attack();
+    }
     case 'diviner': f.omen=target.id;return signal();
     case 'club':
     case 'ram':

@@ -125,3 +125,7 @@ All five images were visually inspected and registered in `assets/manifest.json`
 43種の戦闘画像をImageGenで個別に生成し、透過WebP（448×448）にしました。[画像ごとの生成指定](source/monsters/bestiary-art.json)に対応する魔物とモチーフを収録しています。
 
 鉄虫・ガラス虫・地雷虫・雪虫・氷虫・骨虫の6種を個別に生成しました。[生成指定](source/monsters/dungeon-insects.json)と対応する透過WebP（448×448）を収録しています。
+
+鞘ヤドカリの戦闘画像は、空の藍塗りの鞘を背負った赤いヤドカリとして個別に生成し、透過WebP（512×512）にしました。
+
+武器そのものの魔物10種と武具を装備する生物10種の画像は、このゲーム用に生成した透過アトラスから各個体の輪郭を切り出したものです。`assets/images/monsters/armory/` に個別の透過WebP（512×512）を収録しています。

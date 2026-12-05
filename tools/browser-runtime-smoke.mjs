@@ -114,7 +114,35 @@ try{
   ]);
   guide.on('pageerror',error=>errors.push(error.message));
   await guide.locator('#allies').waitFor();
-  assert.deepEqual(await guide.getByRole('navigation',{name:'図鑑のページ'}).getByRole('link').allTextContents(), ['キャラ図鑑','魔物図鑑','魔物編成','罠表','薬表']);
+  const guideNav=guide.getByRole('navigation',{name:'図鑑のページ'});
+  assert.deepEqual(await guideNav.getByRole('link').allTextContents(), [
+    'キャラ図鑑','魔物図鑑','魔物編成','クラス図鑑','罠表','薬表','戦闘方式別の一覧','クラシック専用表','フロントライン専用表'
+  ]);
+  for(const [name,mode] of [['クラシック専用表','classic'],['フロントライン専用表','frontline']]){
+    const link=guideNav.getByRole('link',{name,exact:true});
+    assert.equal(await link.getAttribute('href'),'doc/battle/BATTLE_RULESETS.html?mode='+mode);
+  }
+  await guideNav.getByRole('link',{name:'クラス図鑑'}).click();
+  await guide.locator('#class-grid').getByRole('link',{name:'盗賊',exact:true}).click();
+  const gearTable=guide.getByRole('table',{name:'装備品の性能表'});
+  const sword=gearTable.getByRole('row',{name:/鉄の剣/});
+  assert.equal(await sword.getByRole('rowheader').innerText(),'鉄の剣');
+  const gearColumns=await gearTable.getByRole('columnheader').allTextContents();
+  assert.equal(await sword.locator('td').nth(gearColumns.indexOf('力')-1).innerText(),'+5');
+  const lessons=guide.getByRole('table',{name:'技能店で習得できるスキル'});
+  const lessonLink=lessons.getByRole('rowheader').first().getByRole('link');
+  assert.match(await lessonLink.getAttribute('href'),/source=training&owner=rogue/);
+  await lessonLink.click();
+  await guide.locator('#results summary strong').waitFor();
+  await guide.locator('#owner-guide a').click();
+  await guide.locator('#class-sheet').getByRole('link',{name:'毒の刃',exact:true}).click();
+  await guide.locator('#results summary strong').waitFor();
+  assert.equal(await guide.locator('#results summary strong').textContent(),'毒の刃');
+  await guide.locator('[data-mode="frontline"]').click();
+  await guide.getByRole('rowheader',{name:'毒の刃',exact:true}).waitFor();
+  await guide.locator('#owner-guide').getByRole('link',{name:'盗賊のクラス図鑑'}).click();
+  await guide.locator('#class-sheet h3').waitFor();
+  assert.equal(await guide.locator('#class-sheet h3').textContent(),'盗賊');
   await guide.locator('#nav-traps').click();
   await guide.locator('#traps').waitFor();
   assert.equal(await guide.locator('#trap-table tbody tr').count(),25);

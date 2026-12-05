@@ -50,7 +50,12 @@ test('checkpoint requires its exact cell and an explicit entry choice, then retu
   assert.ok(h.dispatch({type:'interact'}));assert.equal(h.state.mode,'dungeon');
   const option=projectGame(h).dialog.options.find(o=>o.text==='詰所に入る');assert.ok(option);choose(h,option.id);
   const m=projectGame(h);assert.equal(m.town.id,'waterway_checkpoint');assert.match(m.town.background,/checkpoint.webp$/);assert.equal(m.dungeon,null);assert.equal(m.town.interior,true);
-  assert.equal(m.tavern.editable,false);assert.ok(m.roster.every(c=>!c.canJoin&&!c.canLeave&&!c.canMoveUp&&!c.canMoveDown));
+  assert.equal(m.tavern.editable,false);assert.ok(m.roster.every(c=>!c.canJoin&&!c.canLeave));
+  assert.ok(m.roster.filter(c=>!c.active).every(c=>!c.canMoveUp&&!c.canMoveDown));
+  const [first,second]=h.state.members;
+  assert.ok(m.roster.find(c=>c.id===second).canMoveUp);
+  assert.ok(h.dispatch({type:'party.order',group:'party',actor:second,direction:'up'}));
+  assert.deepEqual(h.state.members.slice(0,2),[second,first]);
   for(const intent of [{type:'travel',dungeon:'region_1'},{type:'location.move',id:'hikarigaeri_square'},{type:'service',id:'inn'},{type:'job.change',actor:'ada',job:'merchant'}])assert.equal(h.dispatch(intent),false);
   saved(h);assert.ok(h.dispatch({type:'location.move',id:'waterway_checkpoint_holding'}));saved(h);
   assert.equal(h.dispatch({type:'location.exit'}),false);assert.ok(h.dispatch({type:'location.move',id:'waterway_checkpoint'}));

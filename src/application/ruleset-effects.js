@@ -5,7 +5,7 @@ import {trapParameters,induction} from './ruleset-traps.js';
 import {TRAP_DURATION} from '../core/trap-skills.js';
 import {expression,formulaParameters,percent,section,times,yesNo} from './ruleset-values.js';
 
-export const effects={damage:'ダメージ',heal:'HP回復',restore_mp:'MP回復',drain_mp:'MP減少',status:'状態付与',cleanse:'状態解除',buff:'戦闘中の能力変化',guard:'防御',cover:'かばう',analyze:'魔物解析',repel:'くらがりを撃退',purge_undead:'不死者を祓う',lay_to_rest:'仮死からの復活を阻止',stun:'スタン',set_trap:'罠を設置',disarm_trap:'罠を解除',trigger_trap:'罠を誘発',medicine:'薬の作用'};
+export const effects={damage:'ダメージ',heal:'HP回復',restore_mp:'MP回復',drain_mp:'MP減少',status:'状態付与',cleanse:'状態解除',buff:'戦闘中の能力変化',guard:'防御',cover:'かばう',analyze:'魔物解析',repel:'くらがりを撃退',purge_undead:'不死者を祓う',lay_to_rest:'仮死からの復活を阻止',stun:'スタン',set_trap:'罠を設置',disarm_trap:'罠を解除',trigger_trap:'罠を誘発',medicine:'薬の作用',frontline_knockback:'後方へ押し戻す'};
 const statusValues={
   evadesAttacks:['使用者が攻撃を回避',yesNo],dispelMagicElement:['命中判定前に解除する魔法の属性',k=>elementLabels[k]],refreshOnReapply:['再付与で残り巡数を初期値に戻す',yesNo],
   stepDamage:['1歩ごとのHP減少'],turnDamage:['1巡ごとのHP減少'],stepMpDamage:['1歩ごとのMP減少'],turnMpDamage:['1巡ごとのMP減少'],
@@ -16,7 +16,7 @@ const statusValues={
   fireDamageTaken:['炎ダメージに掛ける係数',times],wetDamageScale:['濡れによる雷・氷の被ダメージ係数',times],wetBacklashRate:['雷・氷の術の反動（最大HP比）',percent],
   stackOnReapply:['再付与で段階上昇',yesNo],actionDisabled:['行動不能',yesNo],battleOnly:['戦闘終了時に解除',yesNo],beneficial:['有利な状態',yesNo],sureHit:['必中',yesNo],forcedAttack:['通常攻撃を強制',yesNo],guaranteedCritical:['会心が必ず発生',yesNo],guaranteedCriticalTaken:['必ず会心を受ける',yesNo],
 };
-function statusRows(g,status,prefix=''){
+export function statusRows(g,status,prefix=''){
   for(const [key,[name,format=String]] of Object.entries(statusValues))if(status[key]!==undefined)g.add(prefix+name,format(status[key]));
   for(const [stat,value] of Object.entries(status.stats??{}))g.add(prefix+statLabels[stat]+'に掛ける係数',times(value));
   for(const [unit,value] of Object.entries(status.duration??{}))g.add(prefix+({steps:'歩数での持続',turns:'戦闘での持続'}[unit]),value+(unit==='steps'?'歩':'巡'));
@@ -31,7 +31,7 @@ function statusDetail(g,data,id){
   statusRows(g,s);
   for(const [lv,delta] of Object.entries(s.levels??{}))statusRows(g,{...s,...delta},'状態Lv'+lv+'・');
 }
-function buffDetail(g,data,id){
+export function buffDetail(g,data,id){
   const b=data.buffs[id];g.add('付与する効果',b.name);
   for(const [k,v] of Object.entries(b.stats??{}))g.add(statLabels[k]+'に掛ける係数',times(v));
   for(const [k,v] of Object.entries(b.resist??{}))g.add(elementLabels[k]+'属性の被ダメージ係数',times(v));
@@ -99,6 +99,10 @@ export function effectSection(data,skill,e,title,profile,id){
   if(e.type==='stun'){if(e.breakGuard)g.add('スタンが成立する条件','対象が防御中');g.add('失う行動回数',(e.count??1)+'回');g.add('防御を解除',yesNo(e.breakGuard));}
   if(e.type==='guard'){g.add('防御段階',e.level??1);g.add('防御中に受けるダメージの係数',times(guardDamageRate(data,e.level??1)));}
   if(e.type==='cover')g.add('肩代わりする攻撃','指定した味方への単体攻撃1回');
+  if(e.type==='frontline_knockback'){
+    g.add('押し戻す距離','なし',e.distance+'列');
+    g.add('衝突時の追加ダメージ',0,e.collisionDamage);
+  }
   if(e.type==='purge_undead')g.add('除去できる敵','仮死の敵','仮死の敵と戦場に残った戦闘不能の不死者');
   if(e.type==='set_trap')trapRows(g,skill,e);
   if(['analyze','repel','disarm_trap','trigger_trap','lay_to_rest'].includes(e.type))g.add('発動時の処理',skill.description);

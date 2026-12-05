@@ -5,7 +5,7 @@ import {GameEngine} from '../src/core/engine.js';
 import {testerPreset,createTesterEngine,testerProfile,testerCurrentUnit,testerPlan,validateTesterCase} from '../src/application/battle-tester-model.js';
 import {frontlineTargetPlan,frontlineTargetingErrors,frontlineAreaCells} from '../src/core/frontline-targeting.js';
 import {frontPosition,prepareFrontlineRound,frontlineMovePlan,frontlineDefinitionErrors} from '../src/core/battle-frontline.js';
-import {battleSkillPlan,activeActor} from '../src/core/battle.js';
+import {battleSkillPlan,activeActor,applySkill} from '../src/core/battle.js';
 import {validateSave} from '../src/core/save.js';
 import {projectGame} from '../src/application/projection.js';
 import {applyStatus} from '../src/core/status-effects.js';
@@ -20,6 +20,40 @@ test('Frontline range ignores horizontal slots and preserves the configured defa
  assert.equal(plan(g,'enemy:enemy_2').ok,false);assert.equal(plan(g,'enemy:enemy_2').requiredRange,2);
  b.frontline.positions['actor:ada'].depth=1;assert.equal(plan(g).ok,false);g.data.skills.lab_strike.frontlineTargeting.range.max=2;assert.ok(plan(g).ok);
  b.frontline.positions['actor:ada'].depth=0;assert.ok(plan(g,'enemy:enemy_2').ok);assert.equal(g.data.game.battle.defaultMode,data.game.battle.defaultMode);assert.deepEqual(g.data.game.battle.weaponRanges,data.game.battle.weaponRanges);
+});
+test('basic weapons use the same range in both directions, with exactly one distance modifier',()=>{
+ const {g,b}=setup(),actor=g.state.actors.ada,enemy=b.enemies[0];
+ const attack={...g.data.skills.attack,effects:[{type:'damage',amount:40,element:'physical'}]};
+ const from=frontPosition(g.state,actor),to=frontPosition(g.state,enemy);
+ const aimed=(source,target)=>frontlineTargetPlan(g,source,attack,'attack',target.instance??target.id);
+ const damage=(source,target,id='attack')=>{
+  target.hp=500;
+  return applySkill(g,source,target,attack,id,Boolean(source.instance),null,false);
+ };
+ for(const [weapon,max,rate] of [
+  ['iron_sword',2,.75],['staff',2,.75],['spear',2,1],['medicine_kit',2,.75],['lute',2,.75],
+  ['dagger',1,1],['hand_axe',1,1],['gauntlets',1,1]
+ ]){
+  actor.equipment.weapon=weapon;from.depth=0;to.depth=0;
+  assert.equal(aimed(actor,enemy).range.max,max,weapon);
+  const base=damage(actor,enemy);
+  for(const [a,e] of [[1,0],[0,1]]){
+   from.depth=a;to.depth=e;
+   assert.equal(aimed(actor,enemy).ok,max===2,weapon);
+   if(max===2)assert.equal(damage(actor,enemy),Math.floor(base*rate),weapon);
+  }
+  from.depth=1;to.depth=1;assert.equal(aimed(actor,enemy).ok,false,weapon);
+ }
+ from.depth=0;to.depth=0;
+ for(const [type,rate] of [['sword',.75],['spear',1],[undefined,.75]]){
+  enemy.bodyWeaponType=type;from.depth=0;const base=damage(enemy,actor);
+  from.depth=1;assert.ok(aimed(enemy,actor).ok);assert.equal(damage(enemy,actor),Math.floor(base*rate));
+ }
+ enemy.bodyWeaponType='hammer';assert.equal(aimed(enemy,actor).ok,false);
+ actor.equipment.weapon='bow';assert.deepEqual(aimed(actor,enemy).range,{min:2,max:5});
+ const ranged=damage(actor,enemy);to.depth=1;assert.equal(damage(actor,enemy),ranged);
+ from.depth=0;to.depth=0;const special=damage(actor,enemy,'lab_strike');
+ from.depth=1;assert.equal(damage(actor,enemy,'lab_strike'),special);
 });
 test('opposing range is symmetric; same-side support uses separate depth difference',()=>{
  const {g,b}=setup();const e=b.enemies[0],s=g.data.skills.lab_strike;assert.equal(frontlineTargetPlan(g,e,s,'lab_strike','actor:ada').requiredRange,1);
@@ -81,7 +115,35 @@ test('old same-version save remains loadable; malformed Frontline positions/even
  const normal=new GameEngine(structuredClone(data));drain(normal);const saved=normal.save();normal.load(saved);assert.equal(normal.save(),saved);
 });
 test('Frontline formation forks Grid on first edit and follows membership replacement without changing Grid',()=>{
- const g=new GameEngine(structuredClone(data));drain(g);const grid=structuredClone(g.state.partyFormation);assert.ok(g.dispatch({type:'party.frontline.set',actor:'ada',depth:1,lane:0}));assert.deepEqual(g.state.partyFormation,grid);assert.deepEqual(g.state.partyFrontlineFormation.ada,{depth:1,lane:0});const reserve=g.data.game.tavern.candidates.find(id=>!g.state.members.includes(id));assert.ok(g.changeParty('swap',reserve,'ada'));assert.deepEqual(g.state.partyFrontlineFormation[reserve],{depth:1,lane:0});assert.equal(g.state.partyFrontlineFormation.ada,undefined);roundtrip(g);
+ const g=new GameEngine(structuredClone(data));drain(g);const grid=structuredClone(g.state.partyFormation);assert.ok(g.dispatch({type:'party.frontline.set',actor:'ada',depth:1,lane:0}));assert.deepEqual(g.state.partyFormation,grid);assert.deepEqual(g.state.partyFrontlineFormation.ada,{depth:1,lane:0});const reserve='luka';assert.ok(g.changeParty('swap',reserve,'ada'));assert.deepEqual(g.state.partyFrontlineFormation[reserve],{depth:1,lane:0});assert.equal(g.state.partyFrontlineFormation.ada,undefined);roundtrip(g);
+});
+test('Berg joins in front and a deliberate back rank survives saving and recruitment',()=>{
+ for(const edited of [false,true]){
+  const g=new GameEngine(structuredClone(data));drain(g);
+  if(edited)assert.ok(g.dispatch({type:'party.frontline.set',actor:'ada',depth:1,lane:0}));
+  const before=projectGame(g).frontlineFormation;
+  assert.ok(g.changeParty('join','berg'));
+  const positions=projectGame(g).frontlineFormation;
+  assert.equal(positions.berg.depth,0);
+  for(const id of Object.keys(before))assert.deepEqual(positions[id],before[id]);
+  assert.ok(g.dispatch({type:'party.frontline.set',actor:'berg',depth:1,lane:4}));
+  assert.ok(g.changeParty('swap','luka','ada'));roundtrip(g);
+  assert.deepEqual(projectGame(g).frontlineFormation.berg,{depth:1,lane:4});
+ }
+});
+test('dungeon and dialog formation edits preserve the field state and battle locks the starting ranks',()=>{
+ const g=new GameEngine(structuredClone(data));drain(g);g.teleport('region_2_f1',1,1);
+ g.data.scripts.formation_pause={commands:[{op:'narrate',text:'隊列確認'}]};
+ g.run('formation_pause');
+ const {state:s}=g,before=structuredClone(s);
+ assert.equal(s.waiting.type,'text');assert.equal(projectGame(g).frontlineFormationEditable,true);
+ assert.ok(g.dispatch({type:'party.frontline.set',actor:'ada',depth:1,lane:0}));
+ assert.deepEqual({...s,partyFrontlineFormation:undefined,notice:before.notice},{...before,partyFrontlineFormation:undefined});
+ drain(g);g.startBattle('wild_pair_1',{win:[],lose:[],escape:[]},{battleMode:'frontline'});
+ assert.equal(frontPosition(s,s.actors.ada).depth,1);
+ assert.equal(projectGame(g).frontlineFormationEditable,false);
+ assert.equal(g.dispatch({type:'party.frontline.set',actor:'ada',depth:0,lane:0}),false);
+ assert.equal(s.partyFrontlineFormation.ada.depth,1);
 });
 test('projection exposes depth and legal target preview without state or RNG mutations',()=>{
  const {g}=setup();const before=g.save();for(let i=0;i<3;i++){const m=projectGame(g);assert.equal(m.battle.grid,null);assert.ok(m.battle.frontline);assert.ok(m.battle.skills.find(s=>s.id==='lab_strike').choices.length);}assert.equal(g.save(),before);

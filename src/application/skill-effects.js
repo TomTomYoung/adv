@@ -54,6 +54,7 @@ function effectText(data, enemy, effect, skill) {
     case 'guard': return '次の自分の手番まで防御し、受けるダメージを' + guardDamageRate(data, effect.level) * 100 + '%にする';
     case 'buff': return data.buffs[effect.buff].name + 'を付与（' + buffEffectText(data, effect.buff) + '）';
     case 'stun': return '命中時' + (effect.chance ?? 1) * 100 + '%でスタンさせ、行動機会を' + (effect.count ?? 1) + '回失わせる';
+    case 'frontline_knockback': return 'フロントラインで後方へ' + effect.distance + '列押す' + (effect.collisionDamage ? '。衝突時は追加' + effect.collisionDamage + 'ダメージ' : '');
     case 'cleanse': return '次の順に、かかっている状態を1つ解除（' + effect.statuses.map(id => data.statuses[id].name).join('・') + '）';
     default: throw Error('魔物図鑑で未対応の行動効果 ' + effect.type);
   }
@@ -79,6 +80,10 @@ export function monsterActionEffects(data, enemy, skillId) {
     const effects = variant.effects.map(effect => effectText(data, enemy, effect, variant));
     if (effects.length) lines.push((when ? when + '：' : '') + (variant.projectile ? '投射攻撃。' : '') + effects.join('。続いて') + '。');
     for (const effect of variant.selfEffects ?? []) lines.push('行動後、自身に' + effectText(data, enemy, effect, variant) + '。');
+  }
+  if(skillId==='family_orc_10_smith'){
+    for(const [kind,id] of [['剣','forge_twin'],['盾・槌・棍杖','forge_crush'],['槍・短剣','forge_pierce'],['弓・投擲武器・扇','forge_volley']])
+      lines.push(kind+'：'+data.skills[id].name+'。'+data.skills[id].description);
   }
   if(skillId==='family_goblin_5_piper')lines.push('Lv12 ハーメルン：'+data.skills.hamelin.description);
   if(skillId==='family_goblin_5_herbalist'){

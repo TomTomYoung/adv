@@ -22,9 +22,9 @@ test('formation swap, free move, order, leave/join/swap preserve independent pos
  const reserve=g.data.game.tavern.candidates.find(id=>!s.members.includes(id));assert.ok(g.changeParty('swap',reserve,a));assert.deepEqual(s.partyFormation[reserve],f[a]);assert.equal(s.partyFormation[a],undefined);assert.deepEqual(s.partyFormation[b],f[b]);
  assert.ok(g.changeParty('leave',reserve));assert.equal(s.partyFormation[reserve],undefined);assert.ok(g.changeParty('join',reserve));roundtrip(g);
 });
-test('formation rejects out of range, unknown, dungeon and battle changes atomically',()=>{
+test('formation permits dungeon edits and rejects invalid actors, cells and battle edits',()=>{
  const {g}=game();for(const cmd of [{actor:'missing',x:0,y:0},{actor:'ada',x:5,y:0},{actor:'ada',x:1.5,y:0}]){const f=structuredClone(g.state.partyFormation);assert.equal(g.dispatch({type:'party.formation.set',...cmd}),false);assert.deepEqual(g.state.partyFormation,f);}
- g.teleport('region_2_f1',1,1);assert.equal(g.dispatch({type:'party.formation.set',actor:'ada',x:0,y:0}),false);start(g);assert.equal(g.dispatch({type:'party.formation.set',actor:'ada',x:0,y:0}),false);
+ g.teleport('region_2_f1',1,1);assert.ok(g.dispatch({type:'party.formation.set',actor:'ada',x:0,y:0}));start(g);assert.equal(g.dispatch({type:'party.formation.set',actor:'ada',x:0,y:0}),false);
 });
 test('same-version old saves fill missing formation, but present corruption and modes reject before loading',()=>{
  const {g}=game(),old=JSON.parse(g.save());delete old.state.partyFormation;delete old.state.battleModePreference;g.load(JSON.stringify(old));assert.deepEqual(g.state.partyFormation,nextFormation(g.state.members));

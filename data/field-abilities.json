@@ -647,5 +647,596 @@
     ],
     "description": "選んだ装備1個体を封蝋し、次の塩蓄積を1回だけ防ぐ。袋の装備も選べる。同名の別個体には広がらず、既に蓄積した塩は洗浄が必要。封蝋済みの個体への重ね掛けはできない。",
     "maxSkillLevel": 1
+  },
+  "class_skill_knight_lantern": {
+    "name": "灯下の見張り",
+    "mp": 5,
+    "maxSkillLevel": 1,
+    "id": "class_skill_knight_lantern",
+    "modes": [
+      "dungeon"
+    ],
+    "target": "location",
+    "cue": "light",
+    "api": "party.patrol",
+    "duration": 65,
+    "description": "MP5。65歩の間、敵側の先制を防ぐ。"
+  },
+  "class_skill_ranger_trail": {
+    "name": "獣道読み",
+    "mp": 3,
+    "maxSkillLevel": 1,
+    "id": "class_skill_ranger_trail",
+    "modes": [
+      "dungeon"
+    ],
+    "target": "location",
+    "cue": "light",
+    "api": "map.reveal",
+    "radius": 4,
+    "description": "MP3。現在地の周囲4マスを地図に記録。"
+  },
+  "class_skill_ranger_hide": {
+    "name": "葉隠れの歩み",
+    "mp": 4,
+    "maxSkillLevel": 1,
+    "id": "class_skill_ranger_hide",
+    "modes": [
+      "dungeon"
+    ],
+    "target": "location",
+    "cue": "light",
+    "api": "party.camouflage",
+    "duration": 36,
+    "rate": 0.65,
+    "description": "MP4。36歩の間、通常遭遇率を0.65倍にする。"
+  },
+  "class_skill_rogue_wire": {
+    "name": "細糸探り",
+    "mp": 3,
+    "maxSkillLevel": 1,
+    "id": "class_skill_rogue_wire",
+    "modes": [
+      "dungeon"
+    ],
+    "target": "location",
+    "cue": "light",
+    "api": "trap.detect",
+    "radius": 2,
+    "hidden": 3,
+    "description": "MP3。半径2マスの隠蔽度3以下の罠を記録。"
+  },
+  "class_skill_rogue_salvage": {
+    "name": "罠金具外し",
+    "mp": 5,
+    "maxSkillLevel": 2,
+    "id": "class_skill_rogue_salvage",
+    "modes": [
+      "dungeon"
+    ],
+    "target": "location",
+    "cue": "light",
+    "api": "trap.disarm",
+    "difficulty": 6,
+    "recover": false,
+    "description": "MP5。発見済みの難度6以下の罠を解除する。2回の解除で技能Lv2になり、以後は回収可能な罠から部品を拾える。",
+    "growthDisplay": "full",
+    "levels": {
+      "2": {
+        "recover": true
+      }
+    },
+    "levelUp": {
+      "2": {
+        "kind": "uses",
+        "count": 2
+      }
+    }
+  },
+  "class_skill_assassin_hush": {
+    "name": "無音歩法",
+    "mp": 3,
+    "maxSkillLevel": 1,
+    "id": "class_skill_assassin_hush",
+    "modes": [
+      "dungeon"
+    ],
+    "target": "location",
+    "cue": "light",
+    "api": "party.camouflage",
+    "duration": 30,
+    "rate": 0.5,
+    "description": "MP3。30歩の間、通常遭遇率を0.5倍にする。"
+  },
+  "class_skill_scout_signal": {
+    "name": "鳥笛の警戒",
+    "mp": 2,
+    "maxSkillLevel": 1,
+    "id": "class_skill_scout_signal",
+    "modes": [
+      "dungeon"
+    ],
+    "target": "location",
+    "cue": "light",
+    "api": "party.patrol",
+    "duration": 45,
+    "description": "MP2。45歩の間、敵側の先制を防ぐ。"
+  },
+  "class_skill_scout_flag": {
+    "name": "先遣の標旗",
+    "mp": 3,
+    "maxSkillLevel": 1,
+    "id": "class_skill_scout_flag",
+    "modes": [
+      "dungeon"
+    ],
+    "target": "location",
+    "cue": "light",
+    "api": "party.ambush",
+    "duration": 24,
+    "actions": 1,
+    "description": "MP3。24歩以内に始まる先制可能な戦闘で味方が1回先制行動。"
+  },
+  "class_skill_scout_probe": {
+    "name": "長竿の検分",
+    "mp": 5,
+    "maxSkillLevel": 1,
+    "id": "class_skill_scout_probe",
+    "modes": [
+      "dungeon"
+    ],
+    "target": "location",
+    "cue": "light",
+    "api": "trap.detect",
+    "radius": 4,
+    "hidden": 5,
+    "description": "MP5。半径4マスの隠蔽度5以下の罠を記録。"
+  },
+  "class_skill_scout_raid": {
+    "name": "挟撃の口笛",
+    "mp": 7,
+    "maxSkillLevel": 1,
+    "id": "class_skill_scout_raid",
+    "modes": [
+      "dungeon"
+    ],
+    "target": "location",
+    "cue": "light",
+    "api": "party.ambush",
+    "duration": 30,
+    "actions": 2,
+    "description": "MP7。30歩以内に始まる先制可能な戦闘で味方が2回先制行動。"
+  },
+  "class_magic_mage_globe": {
+    "name": "星図の投影",
+    "mp": 5,
+    "maxSkillLevel": 1,
+    "id": "class_magic_mage_globe",
+    "modes": [
+      "dungeon"
+    ],
+    "target": "location",
+    "cue": "light",
+    "api": "map.reveal",
+    "radius": 6,
+    "description": "MP5。現在地の周囲6マスを地図に記録。"
+  },
+  "class_magic_cryomancer_drift": {
+    "name": "雪道測り",
+    "mp": 3,
+    "maxSkillLevel": 1,
+    "id": "class_magic_cryomancer_drift",
+    "modes": [
+      "dungeon"
+    ],
+    "target": "location",
+    "cue": "light",
+    "api": "trap.detect",
+    "radius": 2,
+    "hidden": 4,
+    "description": "MP3。半径2マスの隠蔽度4以下の罠を記録。"
+  },
+  "class_magic_stormcaller_rumble": {
+    "name": "遠雷の耳",
+    "mp": 3,
+    "maxSkillLevel": 1,
+    "id": "class_magic_stormcaller_rumble",
+    "modes": [
+      "dungeon"
+    ],
+    "target": "location",
+    "cue": "light",
+    "api": "trap.detect",
+    "radius": 4,
+    "hidden": 2,
+    "description": "MP3。半径4マスの隠蔽度2以下の罠を記録。"
+  },
+  "class_magic_priest_spring": {
+    "name": "癒泉の招き",
+    "mp": 5,
+    "maxSkillLevel": 1,
+    "id": "class_magic_priest_spring",
+    "modes": [
+      "dungeon"
+    ],
+    "target": "self",
+    "cue": "heal",
+    "api": "party.heal",
+    "amount": 25,
+    "description": "MP5。生存している隊員全員のHPを25回復。"
+  },
+  "class_skill_apothecary_poultice": {
+    "name": "行軍用の湿布",
+    "mp": 4,
+    "maxSkillLevel": 1,
+    "id": "class_skill_apothecary_poultice",
+    "modes": [
+      "dungeon"
+    ],
+    "target": "self",
+    "cue": "heal",
+    "api": "party.heal",
+    "amount": 22,
+    "description": "MP4。生存している隊員全員のHPを22回復。"
+  },
+  "class_skill_alchemist_still": {
+    "name": "旅先の蒸留",
+    "mp": 3,
+    "maxSkillLevel": 1,
+    "id": "class_skill_alchemist_still",
+    "modes": [
+      "town",
+      "dungeon"
+    ],
+    "target": "self",
+    "cue": "item",
+    "api": "inventory.convert",
+    "materials": {
+      "medicinal_leaf": 2
+    },
+    "output": {
+      "antidote": 1
+    },
+    "description": "MP3。薬効葉2個から解毒薬1個を作る。"
+  },
+  "class_skill_bard_rest": {
+    "name": "旅宿の小夜曲",
+    "mp": 4,
+    "maxSkillLevel": 1,
+    "id": "class_skill_bard_rest",
+    "modes": [
+      "dungeon"
+    ],
+    "target": "self",
+    "cue": "heal",
+    "api": "party.heal",
+    "amount": 20,
+    "description": "MP4。生存している隊員全員のHPを20回復。"
+  },
+  "class_skill_bard_march": {
+    "name": "靴音のカノン",
+    "mp": 4,
+    "maxSkillLevel": 1,
+    "id": "class_skill_bard_march",
+    "modes": [
+      "dungeon"
+    ],
+    "target": "location",
+    "cue": "light",
+    "api": "party.patrol",
+    "duration": 65,
+    "description": "MP4。65歩の間、敵側の先制を防ぐ。"
+  },
+  "class_skill_tactician_flank": {
+    "name": "包囲の下図",
+    "mp": 4,
+    "maxSkillLevel": 1,
+    "id": "class_skill_tactician_flank",
+    "modes": [
+      "dungeon"
+    ],
+    "target": "location",
+    "cue": "light",
+    "api": "map.reveal",
+    "radius": 5,
+    "description": "MP4。現在地の周囲5マスを地図に記録。"
+  },
+  "class_skill_tactician_timing": {
+    "name": "待ち伏せ令",
+    "mp": 5,
+    "maxSkillLevel": 1,
+    "id": "class_skill_tactician_timing",
+    "modes": [
+      "dungeon"
+    ],
+    "target": "location",
+    "cue": "light",
+    "api": "party.ambush",
+    "duration": 32,
+    "actions": 1,
+    "description": "MP5。32歩以内に始まる先制可能な戦闘で味方が1回先制行動。"
+  },
+  "class_skill_surveyor_trace": {
+    "name": "足跡図写",
+    "mp": 3,
+    "maxSkillLevel": 1,
+    "id": "class_skill_surveyor_trace",
+    "modes": [
+      "dungeon"
+    ],
+    "target": "location",
+    "cue": "light",
+    "api": "map.reveal",
+    "radius": 5,
+    "description": "MP3。現在地の周囲5マスを地図に記録。"
+  },
+  "class_skill_surveyor_scan": {
+    "name": "地脈の罠見",
+    "mp": 4,
+    "maxSkillLevel": 1,
+    "id": "class_skill_surveyor_scan",
+    "modes": [
+      "dungeon"
+    ],
+    "target": "location",
+    "cue": "light",
+    "api": "trap.detect",
+    "radius": 3,
+    "hidden": 4,
+    "description": "MP4。半径3マスの隠蔽度4以下の罠を記録。"
+  },
+  "class_skill_surveyor_chart": {
+    "name": "遠望測図",
+    "mp": 7,
+    "maxSkillLevel": 1,
+    "id": "class_skill_surveyor_chart",
+    "modes": [
+      "dungeon"
+    ],
+    "target": "location",
+    "cue": "light",
+    "api": "map.reveal",
+    "radius": 8,
+    "description": "MP7。現在地の周囲8マスを地図に記録。"
+  },
+  "class_skill_lantern_keeper_circle": {
+    "name": "灯輪の見回り",
+    "mp": 3,
+    "maxSkillLevel": 1,
+    "id": "class_skill_lantern_keeper_circle",
+    "modes": [
+      "dungeon"
+    ],
+    "target": "location",
+    "cue": "light",
+    "api": "party.patrol",
+    "duration": 60,
+    "description": "MP3。60歩の間、敵側の先制を防ぐ。"
+  },
+  "class_skill_lantern_keeper_hood": {
+    "name": "覆い火の歩み",
+    "mp": 4,
+    "maxSkillLevel": 1,
+    "id": "class_skill_lantern_keeper_hood",
+    "modes": [
+      "dungeon"
+    ],
+    "target": "location",
+    "cue": "light",
+    "api": "party.camouflage",
+    "duration": 50,
+    "rate": 0.7,
+    "description": "MP4。50歩の間、通常遭遇率を0.7倍にする。"
+  },
+  "class_skill_lantern_keeper_light": {
+    "name": "夜道の照覧",
+    "mp": 5,
+    "maxSkillLevel": 1,
+    "id": "class_skill_lantern_keeper_light",
+    "modes": [
+      "dungeon"
+    ],
+    "target": "location",
+    "cue": "light",
+    "api": "trap.detect",
+    "radius": 5,
+    "hidden": 3,
+    "description": "MP5。半径5マスの隠蔽度3以下の罠を記録。"
+  },
+  "class_skill_merchant_ration": {
+    "name": "乾物の小分け",
+    "mp": 4,
+    "maxSkillLevel": 1,
+    "id": "class_skill_merchant_ration",
+    "modes": [
+      "town",
+      "dungeon"
+    ],
+    "target": "self",
+    "cue": "item",
+    "api": "inventory.convert",
+    "materials": {
+      "ration": 1
+    },
+    "output": {
+      "potion": 1
+    },
+    "description": "MP4。野営糧食1個から傷薬1個を作る。"
+  },
+  "class_skill_merchant_watch": {
+    "name": "夜警の交代札",
+    "mp": 4,
+    "maxSkillLevel": 1,
+    "id": "class_skill_merchant_watch",
+    "modes": [
+      "dungeon"
+    ],
+    "target": "location",
+    "cue": "light",
+    "api": "party.patrol",
+    "duration": 70,
+    "description": "MP4。70歩の間、敵側の先制を防ぐ。"
+  },
+  "class_skill_merchant_caravan": {
+    "name": "大商隊の炊き出し",
+    "mp": 11,
+    "maxSkillLevel": 1,
+    "id": "class_skill_merchant_caravan",
+    "modes": [
+      "dungeon"
+    ],
+    "target": "self",
+    "cue": "heal",
+    "api": "party.heal",
+    "amount": 75,
+    "materials": {
+      "ration": 1
+    },
+    "description": "MP11・野営糧食1個。生存している隊員全員のHPを75回復。"
+  },
+  "class_skill_scholar_survey": {
+    "name": "遺構の拓本",
+    "mp": 4,
+    "maxSkillLevel": 1,
+    "id": "class_skill_scholar_survey",
+    "modes": [
+      "dungeon"
+    ],
+    "target": "location",
+    "cue": "light",
+    "api": "trap.detect",
+    "radius": 2,
+    "hidden": 7,
+    "description": "MP4。半径2マスの隠蔽度7以下の罠を記録。"
+  },
+  "class_skill_scholar_echo": {
+    "name": "反響測定",
+    "mp": 5,
+    "maxSkillLevel": 1,
+    "id": "class_skill_scholar_echo",
+    "modes": [
+      "dungeon"
+    ],
+    "target": "location",
+    "cue": "light",
+    "api": "trap.detect",
+    "radius": 3,
+    "hidden": 3,
+    "description": "MP5。半径3マスの隠蔽度3以下の罠を記録。"
+  },
+  "class_magic_exorcist_incense": {
+    "name": "送り香",
+    "mp": 5,
+    "maxSkillLevel": 1,
+    "id": "class_magic_exorcist_incense",
+    "modes": [
+      "dungeon"
+    ],
+    "target": "location",
+    "cue": "light",
+    "api": "party.camouflage",
+    "duration": 40,
+    "rate": 0.55,
+    "description": "MP5。40歩の間、通常遭遇率を0.55倍にする。"
+  },
+  "class_magic_exorcist_vigil": {
+    "name": "夜明けの勤行",
+    "mp": 6,
+    "maxSkillLevel": 1,
+    "id": "class_magic_exorcist_vigil",
+    "modes": [
+      "dungeon"
+    ],
+    "target": "self",
+    "cue": "heal",
+    "api": "party.heal",
+    "amount": 42,
+    "description": "MP6。生存している隊員全員のHPを42回復。"
+  },
+  "class_skill_druid_fern": {
+    "name": "羊歯の隠れ路",
+    "mp": 4,
+    "maxSkillLevel": 1,
+    "id": "class_skill_druid_fern",
+    "modes": [
+      "dungeon"
+    ],
+    "target": "location",
+    "cue": "light",
+    "api": "party.camouflage",
+    "duration": 45,
+    "rate": 0.6,
+    "description": "MP4。45歩の間、通常遭遇率を0.6倍にする。"
+  },
+  "class_magic_druid_graft": {
+    "name": "接ぎ木の養生",
+    "mp": 6,
+    "maxSkillLevel": 1,
+    "id": "class_magic_druid_graft",
+    "modes": [
+      "dungeon"
+    ],
+    "target": "self",
+    "cue": "heal",
+    "api": "party.heal",
+    "amount": 46,
+    "description": "MP6。生存している隊員全員のHPを46回復。"
+  },
+  "class_skill_runesmith_hinge": {
+    "name": "継ぎ目探し",
+    "mp": 4,
+    "maxSkillLevel": 1,
+    "id": "class_skill_runesmith_hinge",
+    "modes": [
+      "dungeon"
+    ],
+    "target": "location",
+    "cue": "light",
+    "api": "trap.disarm",
+    "difficulty": 4,
+    "recover": false,
+    "description": "MP4。難度4以下の発見済みの罠を解除。"
+  },
+  "class_skill_pilgrim_waymark": {
+    "name": "路傍の道標",
+    "mp": 3,
+    "maxSkillLevel": 1,
+    "id": "class_skill_pilgrim_waymark",
+    "modes": [
+      "dungeon"
+    ],
+    "target": "location",
+    "cue": "light",
+    "api": "party.patrol",
+    "duration": 38,
+    "description": "MP3。38歩の間、敵側の先制を防ぐ。"
+  },
+  "class_magic_pilgrim_bell": {
+    "name": "霧除けの巡礼鈴",
+    "mp": 4,
+    "maxSkillLevel": 1,
+    "id": "class_magic_pilgrim_bell",
+    "modes": [
+      "dungeon"
+    ],
+    "target": "location",
+    "cue": "light",
+    "api": "party.patrol",
+    "duration": 75,
+    "description": "MP4。75歩の間、敵側の先制を防ぐ。"
+  },
+  "class_magic_pilgrim_rest": {
+    "name": "石仏前の休息",
+    "mp": 6,
+    "maxSkillLevel": 1,
+    "id": "class_magic_pilgrim_rest",
+    "modes": [
+      "dungeon"
+    ],
+    "target": "self",
+    "cue": "heal",
+    "api": "party.heal",
+    "amount": 44,
+    "description": "MP6。生存している隊員全員のHPを44回復。"
   }
 }

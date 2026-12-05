@@ -124,14 +124,14 @@ export class GameView {
     if(this.inventoryAction&&(this.inventoryAction.kind==='buy'?this.tab!=='shop':this.tab!=='bag'))this.inventoryAction=null;
     for(const [id,label] of allTabs){const b=button(label,()=>{this.tab=id;this.render(model);},id===this.tab?'active':'');b.setAttribute('aria-current',id===this.tab?'page':'false');tabs.append(b);}main.append(tabs);
     if(model.town)this.townScene(main,model);
-    // Narrative and battles stay visible even if the player opens a utility tab.
+    // Party management can be opened without dismissing a pending field dialog.
     if(model.battle)this.battle(main,model);
+    else if(this.tab==='party')this.party(main,model);
     else if(model.dialog){if(model.dungeon)this.scene(main,model);this.dialog(main,model.dialog);if(model.commands)this.commandWindow(main,model.commands);}
     else if(this.tab==='location')this.location(main,model);
     else if(this.tab==='explore')this.explore(main,model);
     else if(this.tab==='quests')this.quests(main,model);
     else if(this.tab==='regions')this.regions(main,model);
-    else if(this.tab==='party')this.party(main,model);
     else if(this.tab==='profile')this.profile(main,model);
     else if(this.tab==='bag')this.bag(main,model);
     else if(this.tab==='shop')this.shop(main,model);
@@ -378,6 +378,10 @@ export class GameView {
     const log=node('section','battle-log');log.setAttribute('aria-label','戦闘メッセージ');log.setAttribute('role','log');log.setAttribute('aria-live','polite');
     if(m.battle.traps?.length)log.append(node('p','', '設置中の罠　'+m.battle.traps.join(' ／ ')));
     for(const line of m.battle.log.slice(-6))log.append(node('p','',line));
+    for(const enemy of m.battle.enemies) {
+      if(enemy.hp>0&&enemy.state!=='removed'&&enemy.equipment?.length)log.append(node('p','',enemy.name+'　'+enemy.equipment.join('・')));
+    }
+    if(m.battle.groundPieces?.length)log.append(node('p','','地面の装備　'+m.battle.groundPieces.join(' ／ ')));
     const selected=m.battle.enemies.find(e=>e.id===this.selectedTarget);
     if(selected?.analysis){const a=selected.analysis;log.append(node('p','analysis-result',`${selected.name} 解析：攻${a.stats.str} 防${a.stats.vit} 速${a.stats.agi} 知${a.stats.int} MP${a.mp}/${a.stats.mp} ／ 耐性倍率 ${Object.entries(a.resist).map(([key,n])=>key+' ×'+n).join(' / ')||'すべて ×1'}`));}
     section.append(log);parent.append(section);

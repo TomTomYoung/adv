@@ -30,9 +30,12 @@ import {validateInspections} from './inspection.js';
 import {cellEntryId} from './cell-layers.js';
 import {validateFieldReactions} from './field-signals.js';
 import {castValid,castCueValid,transitionDuration} from './cast.js';
+import {validKnightState} from './heavy-bee-knights.js';
+import {validMonsterEquipment} from './monster-equipment.js';
 import {gearErrors} from './equipment.js';
 import {carriedErrors} from './inventory.js';
 import {voxelMapState,voxelOccupancyReason,voxelAt,voxelPoint} from './voxels.js';
+import {drumStats,drumLimit} from './monster-workshop.js';
 import {scaledEnemy,guardCycleLimit} from './enemy.js';
 import {freshDungeons,enterDungeon,validateDungeonState,DUNGEON_SYSTEMS,dungeonTile,dungeonBlock,dungeonWaterAccess} from './dungeons.js';
 import {storyStateErrors,storyEnding,journeyErrors} from './story.js';
@@ -521,6 +524,8 @@ export function validateSave(save,data){
         }))fail('戦闘離脱の記録不正');
       }
       if(!familySaveValid(data,s))fail('魔物職種の戦闘状態不正');
+      if(b.enemies.some(unit=>!validKnightState(s,unit)))fail('重装蜂騎士の戦闘状態不正');
+      if(!validMonsterEquipment(data,s))fail('魔物の戦闘装備・所持品の所在不正');
       if(!validBestiaryState(data,s))fail('魔物の習性状態不正');
       if(b.reinforcements&&b.enemies.filter(u=>u?.hp>0&&!u.mirrorOf&&!battleDeparture(b,`enemy:${u.instance}`)).length>Math.max(5,e.enemies.length))fail('増援戦の生存数超過');
       if(b.pacedExperience!==undefined&&(b.pacedExperience!==true||!data.encounters[b.encounter]?.progression))fail('経験値設定不正');
@@ -537,7 +542,15 @@ export function validateSave(save,data){
         if(enemy?.guardTurns!==undefined && !integer(enemy.guardTurns,1,guardCycleLimit(data.enemies[enemy.id]?.ai)??2))fail('連続防御の手番数不正');
         if(enemy?.rollingShellRound!==undefined && !integer(enemy.rollingShellRound,1,b.round))fail('転がり甲羅の割り込み巡不正');
       }
-      b.enemies.forEach((enemy,i)=>{if(Array.isArray(enemy?.statuses))errors.push(...statusStateErrors(data,enemy));const def=scaledEnemy(data.enemies[roster[i]],i,b.enemyScale??1);if(!isRecord(enemy)||enemy.id!==def.id||enemy.frontlineDefeat!==def.frontlineDefeat||enemy.instance!==`enemy_${i}`||JSON.stringify(enemy.stats)!==JSON.stringify(def.stats)||JSON.stringify(enemy.resist)!==JSON.stringify(def.resist)||JSON.stringify(enemy.ai)!==JSON.stringify(def.ai)||JSON.stringify(enemy.rewards)!==JSON.stringify(def.rewards)||!integer(enemy.hp,0,def.stats.hp)||!integer(enemy.mp,0,def.stats.mp)||!Array.isArray(enemy.statuses)||enemy.statuses.some(x=>!data.statuses[x]))fail('敵状態不正');});
+      b.enemies.forEach((enemy,i)=>{if(Array.isArray(enemy?.statuses))errors.push(...statusStateErrors(data,enemy));const def=scaledEnemy(data.enemies[roster[i]],i,b.enemyScale??1);
+        if(enemy?.barbSpent!==undefined && (enemy.barbSpent!==true || !def.ai.some(r=>r.skill==='colony_barb')))fail('返し針の使用状態不正');
+        if (enemy?.drumStacks !== undefined) {
+          if (!integer(enemy.drumStacks,1,drumLimit) || !b.enemies.some(u=>u!==enemy && data.enemies[u?.id]?.classSkill==='family_orc_5_drummer')) fail('骨太鼓の段階不正');
+          else def.stats=drumStats(def.stats,enemy.drumStacks);
+        }
+        if (enemy?.forgedBy !== undefined && !b.enemies.some(u=>u!==enemy && u?.instance===enemy.forgedBy && data.enemies[u?.id]?.classSkill==='family_orc_10_smith') ||
+            enemy?.forgeRound !== undefined && (!enemy.forgedBy || !integer(enemy.forgeRound,1,b.round))) fail('鍛冶強化の状態不正');
+        if(!isRecord(enemy)||enemy.id!==def.id||enemy.frontlineDefeat!==def.frontlineDefeat||enemy.instance!==`enemy_${i}`||JSON.stringify(enemy.stats)!==JSON.stringify(def.stats)||JSON.stringify(enemy.resist)!==JSON.stringify(def.resist)||JSON.stringify(enemy.ai)!==JSON.stringify(def.ai)||JSON.stringify(enemy.rewards)!==JSON.stringify(def.rewards)||!integer(enemy.hp,0,def.stats.hp)||!integer(enemy.mp,0,def.stats.mp)||!Array.isArray(enemy.statuses)||enemy.statuses.some(x=>!data.statuses[x]))fail('敵状態不正');});
       const c=b.continuations;
       if(!isRecord(c))fail('戦闘継続不正');
       else if(c.frame){try{const cmd=commandsAt(data,c.frame)[c.index];if(cmd?.op!=='battle.start'||cmd.encounter!==b.encounter||c.win!=='on_win'||c.lose!=='on_lose'||c.escape!=='on_escape')throw Error();}catch{fail('戦闘継続不正');}}

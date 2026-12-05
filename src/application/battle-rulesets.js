@@ -1,4 +1,6 @@
-import {abilityCategory} from '../core/ability-category.js';
+import {mechanicEntries} from './mechanic-tables.js';
+import {frontlineWeaponRange,rangeDamageFactor} from '../core/frontline-targeting.js';
+import {abilityKind} from '../core/ability-category.js';
 import {enemyFormation} from '../core/battle-frontline.js';
 import {encounterPortraits} from './encounter-portraits.js';
 import {bandEncounters,roleFormation,rosterMinimumLevel} from '../core/encounter-groups.js';
@@ -19,11 +21,15 @@ function itemEntry(data,id,item){
   }else if(item.slot){
     info.add('装備箇所',({weapon:'武器',armor:'防具',charm:'護符'})[item.slot]);info.add('装備種別',weapons[item.equipmentType]);
     for(const [k,n] of Object.entries(item.stats??{}))info.add('装備で変わる'+statLabels[k],(n>0?'＋':'')+n);
-    if(item.slot==='weapon'){const [low,high]=data.game.battle.frontlineWeaponRanges[item.equipmentType]??[1,1];info.add('通常攻撃の対象','敵1体');info.add('通常攻撃の射程','距離制限なし',low+'〜'+high);}
+    if(item.slot==='weapon'){
+      const [low,high]=frontlineWeaponRange(data,item.equipmentType);
+      info.add('通常攻撃の対象','敵1体');info.add('通常攻撃の射程','距離制限なし',low+'〜'+high);
+      if(low<=2&&high>=2)info.add('距離2の通常攻撃ダメージ','100%',percent(rangeDamageFactor(item.equipmentType,2)));
+    }
     detail=weapons[item.equipmentType]+'として装備します。';
   }else detail=item.description?.split('。')[0]+'。';
   if(item.description&&item.description!==detail)info.add('道具の用途',item.description);
-  info.add('識別ID',id);return {id,name:item.name,detail,groups};
+  info.add('識別ID',id);return {id,name:item.name,detail,groups,equipment:item.type==='equipment'};
 }
 function enemyEntry(data,id,e){
   const base=section('能力・報酬'),actions=section('行動・習性');
@@ -70,14 +76,14 @@ function encounterEntry(data,id,name,enc,positions,band,exclusive=false){
     group.add('対応する戦闘方式','出現しない','フロントライン専用');
   }
   group.add('識別ID',id);
-  return {id,name,portraits:encounterPortraits(data,enc.enemies,positions),detail:[...order.keys()].length===1?data.enemies[enc.enemies[0]].name+'の編成。':[...order.keys()].map(k=>data.enemies[k].name).join('・')+'の混成。',groups:[group]};
+  return {id,name,frontlineOnly:exclusive,portraits:encounterPortraits(data,enc.enemies,positions),detail:[...order.keys()].length===1?data.enemies[enc.enemies[0]].name+'の編成。':[...order.keys()].map(k=>data.enemies[k].name).join('・')+'の混成。',groups:[group]};
 }
 export function battleRuleEntries(data){
   const entries=[],add=(category,entry)=>entries.push({category,...entry});
   const move=section('使用条件・効果');move.add('使用可否','使用不可','フロントライン専用');move.add('消費する手番','該当なし','1手番');move.add('行き先','該当なし','味方の前衛または後衛');move.add('横位置','該当なし','原則維持。塞がっていれば一番近い空き位置（同距離は左）');
-  add('command',{id:'move',name:'移動（フロントライン専用）',detail:'自分が立つ隊列を変えます。',groups:[move]});
-  for(const [id,s] of Object.entries(data.skills))add(abilityCategory(id)==='magic'?'magic':'skill',skillEntry(data,id,s));
-  for(const [id,s] of Object.entries(data.fieldAbilities))add(abilityCategory(id,true)==='magic'?'field-magic':'field-skill',skillEntry(data,id,s,true));
+  add('command',{id:'move',name:'移動（フロントライン専用）',frontlineOnly:true,detail:'自分が立つ隊列を変えます。',groups:[move]});
+  for(const [id,s] of Object.entries(data.skills))add(abilityKind(id),skillEntry(data,id,s));
+  for(const [id,s] of Object.entries(data.fieldAbilities))add(abilityKind(id,true),skillEntry(data,id,s,true));
   for(const [id,item] of Object.entries(data.items))add('item',itemEntry(data,id,item));
   for(const [id,e] of Object.entries(data.enemies))if(!e.species||e.species===id||!data.enemies[e.species])add('enemy',enemyEntry(data,id,e));
   for(const [id,enc] of Object.entries(data.encounters))add('encounter',encounterEntry(data,id,enc.text||id,enc,enemyFormation(enc,data.enemies)));
@@ -88,5 +94,5 @@ export function battleRuleEntries(data){
     const name=group.name?group.name+'（フロントライン専用）':data.enemies[ids[0]].name+'の編成';
     add('encounter',encounterEntry(data,'band'+band.minLevel+'/'+id,'Lv'+minLevel+'　'+name,enc,positions,{...band,minLevel},Boolean(from)));
   }
-  return entries;
+  return entries.concat(mechanicEntries(data));
 }

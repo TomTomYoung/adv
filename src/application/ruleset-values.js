@@ -5,15 +5,20 @@ export function section(title){
     rows.push({label,classic:String(classic),frontline:String(frontline)});
   }};
 }
+export function grantLevelText(grant) {
+  if (!grant.classLevel) return '人物Lv' + grant.level;
+  const classText = 'クラスLv' + grant.classLevel;
+  return grant.level > 1 ? classText + '・人物Lv' + grant.level : classText;
+}
 export const percent=n=>Number((n*100).toFixed(4))+'%';
 export const times=n=>n+'倍';
 export const yesNo=b=>b?'あり':'なし';
 export const rangeText=({min,max})=>min===max?String(min):min+'〜'+max;
-export const weapons={sword:'剣',axe:'斧',spear:'槍',dagger:'短剣',fist:'拳',bow:'弓',staff:'杖',tool:'道具',instrument:'楽器',heavy:'重装',light:'軽装',robe:'ローブ',charm:'護符'};
+export const weapons={sword:'剣',axe:'斧',spear:'槍',dagger:'短剣',hammer:'ハンマー',fist:'拳',bow:'弓',staff:'杖',tool:'道具',instrument:'楽器',heavy:'重装',light:'軽装',robe:'ローブ',charm:'護符'};
 export const targets={self:'自分',ally:'味方1人',all_allies:'味方全体',enemy:'敵1体',all_enemies:'敵全体',location:'現在地'};
 export const ranks=['前衛','中衛','後衛'];
 export const amountList=(defs,items)=>Object.entries(items??{}).map(([k,n])=>defs[k].name+' × '+n+'個').join('、')||'なし';
-const names={'source.stats.str':'使用者の力','source.stats.int':'使用者の知力','source.stats.vit':'使用者の防御','source.stats.agi':'使用者の速さ','target.stats.vit':'対象の防御','target.stats.str':'対象の力','target.stats.int':'対象の知力','target.stats.agi':'対象の速さ','self.hp_ratio':'自分の残りHP割合','self.hp':'自分の残りHP','self.mp':'自分の残りMP','any_ally.hp_ratio':'味方の残りHP割合','ally_min.hp_ratio':'味方の最低残りHP割合'};
+const names={'source.stats.str':'使用者の力','source.stats.int':'使用者の知力','source.stats.agi':'使用者の速さ','source.stats.vit':'使用者の防御','source.stats.agi':'使用者の速さ','target.stats.vit':'対象の防御','target.stats.str':'対象の力','target.stats.int':'対象の知力','target.stats.agi':'対象の速さ','self.hp_ratio':'自分の残りHP割合','self.hp':'自分の残りHP','self.mp':'自分の残りMP','any_ally.hp_ratio':'味方の残りHP割合','ally_min.hp_ratio':'味方の最低残りHP割合'};
 const operators={add:'＋',sub:'−',mul:'×',div:'÷',eq:'＝',lt:'＜',le:'≦',lte:'≦',gt:'＞',ge:'≧',gte:'≧',and:'かつ',or:'または'};
 const priority={add:1,sub:1,mul:2,div:2};
 export function expression(node,factor=1,parent=0){

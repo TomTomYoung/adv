@@ -77,3 +77,36 @@ test('q169 never gives the refused ring to the recipient; later mail travels bac
 test('q170 crosses the lake both ways and delivers the promised freight before the farewell',()=>{
  const g=ready(),id='q170';start(g,id);choose(g,id,'lake');assert.equal(g.state.location.map,'e2_royal_lakeshore');choose(g,id,'island');assert.equal(g.state.location.map,'e2_royal_island');choose(g,id,'role');choose(g,id,'agree');assert.equal(g.state.location.map,'e2_royal_lakeshore');assert.equal(values(g,id).sefAt,'shore');choose(g,id,'continue');depart(g,id,'carry');assert.equal(values(g,id).cargoAt,'party');assert.equal(values(g,id).finished,false);arrive(g,id,'entry');choose(g,id,'finish');assert.equal(values(g,id).cargoAt,'entry');assert.equal(values(g,id).sefAt,'entry');assert.equal(g.state.quests[id].outcome,'role');
 });
+
+test('q161 can fetch the recorder after hearing the patient and pays once at the archive',()=>{
+ const id='q161',g=ready();start(g,id);const gold=g.state.gold;
+ choose(g,id,'wish');choose(g,id,'borrow');assert.equal(values(g,id).patientAt,'entry');
+ assert.equal(values(g,id).recorded,false);assert.equal(g.state.gold,gold);
+ choose(g,id,'back');choose(g,id,'wish');choose(g,id,'borrow');choose(g,id,'rent');
+ checkpoint(g);assert.equal(g.state.gold,gold-20);assert.equal(values(g,id).recorderAt,'party');
+ choose(g,id,'record');assert.equal(values(g,id).recorded,true);
+ assert.equal(g.dispatch({type:'choose',id:'borrow'}),false);
+ choose(g,id,'recorded');assert.equal(values(g,id).patientAt,'clinic');choose(g,id,'finish');
+ assert.equal(values(g,id).recorderAt,'patient');assert.equal(g.state.quests[id].outcome,'recorded');
+});
+test('q164 guests can tell Ren at the inn and rehearse together without recruiting him',()=>{
+ const id='q164',g=ready();go(g,{kind:'town',location:'oddland_village_inn'});
+ if(g.state.members.includes('ren'))assert.ok(g.dispatch({type:'party',action:'leave',actor:'ren'}));
+ const members=[...g.state.members];start(g,id);choose(g,id,'secret');
+ assert.equal(values(g,id).renGuestAt,'entry');choose(g,id,'party');
+ assert.ok(g.dispatch({type:'choose',id:'explain'}));drain(g);checkpoint(g);
+ for(const key of ['renGuestAt','guestsAt'])assert.equal(values(g,id)[key],'transit');
+ g.defeat();drain(g);checkpoint(g);go(g,data.quests[id].story.worldPlaces.prepare);
+ if(g.state.journey)assert.ok(g.dispatch({type:'story.resume',quest:id}));drain(g);
+ for(const key of ['renGuestAt','guestsAt'])assert.equal(values(g,id)[key],'prepare');
+ choose(g,id,'party');choose(g,id,'finish');
+ assert.equal(g.state.quests[id].outcome,'explain');assert.deepEqual(g.state.members,members);
+});
+test('q170 Sef can take a holiday after the one-delivery offer, leaving the cargo at the shop',()=>{
+ const id='q170',g=ready();start(g,id);
+ for(const c of ['lake','island','role','holiday'])choose(g,id,c);
+ checkpoint(g);assert.equal(values(g,id).sefAt,'shore');assert.equal(values(g,id).potAt,'camp');
+ assert.equal(values(g,id).cargoAt,'supply');assert.equal(g.state.quests[id].stage,'active');
+ choose(g,id,'continue');assert.equal(values(g,id).sefAt,'entry');choose(g,id,'finish');
+ assert.equal(values(g,id).cargoAt,'supply');assert.equal(g.state.quests[id].outcome,'holiday');
+});

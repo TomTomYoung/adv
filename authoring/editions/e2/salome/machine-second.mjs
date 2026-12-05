@@ -49,6 +49,7 @@ export function machineSecondSource(q,{cast=true}={}){
  }
  if(q.number===174){
   field('procession','止まらない葬列と棺','cemetery',9,3);town('hut','道化師の遺書のある小屋','machine_hut');town('rescue','歩けない人の救護先','salome_clinic');entity('letterSheet','hut');entity('injured','procession','group');entity('daughterPerson','procession','person');const from=intake('procession','道化師の葬列が止まらないという知らせを受け、墓地道へ向かう。');node('letter').place='hut';
+  node('letter').options.push(opt('back','遺書を小屋に置き、葬列へ戻る',from));
   for(const [src,key] of [[from,'seal'],['letter','seal']])route(src,key,'sealed');end('sealed','procession','棺を封じて列の動きを止めた。弔いは未完で、土地に怪異が残る。','seal',[set('coffinSealed')]);
   route('letter','name','named',{depart:[give('letterSheet','hut','party')]});end('named','procession','本人の名を遺書で確かめて送り、葬列を終えた。娘に涙や赦しを要求しない。','name',[give('letterSheet','party','procession'),set('mourned')]);route(from,'people','rescued',{companions:['injured']});end('rescued','rescue','歩けない人を救護先へ引き継いだ。葬列そのものは終わっていない。','rescue',[set('rescued')]);
   x.entities.daughterPerson.character='q174_daughter';x.entities.injured.character='q174_injured';

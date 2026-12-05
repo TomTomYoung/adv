@@ -11,7 +11,12 @@ for(const View of [GameView,SceneView])test(`${View.name}: depth-first formation
  const dom=installDOM();try{
  const g=new GameEngine(structuredClone(data));drain(g);const root=document.createElement('div');document.body.append(root);const v=new View(root,intent=>{const ok=g.dispatch(intent);v.render(projectGame(g));return ok;},{status(){},soundEnabled:()=>false,effectsMode:()=> 'off',menu(){},help(){}});
  const click=key=>{const el=[...root.querySelectorAll('[data-focus]')].find(e=>e.dataset.focus===key);assert.ok(el,key);assert.ok(!el.disabled,key);el.click();};
- v.tab='party';v.render(projectGame(g));const grid=structuredClone(g.state.partyFormation);click('front-formation:open');click('front-formation:ada:1');assert.equal(g.state.partyFrontlineFormation.ada.depth,1);assert.deepEqual(g.state.partyFormation,grid);v.cancel();assert.equal(v.frontlineFormationOpen,false);
+ v.tab='party';v.render(projectGame(g));const grid=structuredClone(g.state.partyFormation);click('front-formation:open');
+ const names=()=>[...root.querySelectorAll('.formation-preview .frontline-member')].map(card=>card.dataset.unit);
+ assert.deepEqual(names(),g.state.members.map(id=>'actor:'+id));
+ click('front-formation:actor:nio');click('front-formation:order:up');assert.equal(names()[0],'actor:nio');
+ click('front-formation:order:down');click('front-formation:actor:ada');click('front-formation:ada:1');
+ assert.equal(root.querySelector('.formation-preview [data-unit="actor:ada"]').dataset.depth,1);assert.equal(g.state.partyFrontlineFormation.ada.depth,1);assert.deepEqual(g.state.partyFormation,grid);v.cancel();assert.equal(v.frontlineFormationOpen,false);
  g.startBattle('wild_pair_1',{win:[],lose:[],escape:[]},{battleMode:'frontline'});v.tab='location';v.render(projectGame(g));assert.equal(root.querySelectorAll('.battle-grid-cell').length,0);assert.equal(root.querySelectorAll('.frontline-stage').length,1);const before=g.save();
  click('skill:guard');
  const key='front:choice:actor:'+projectGame(g).battle.actorId;

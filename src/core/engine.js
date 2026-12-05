@@ -1,3 +1,4 @@
+import {recoverMonsterLoot} from './monster-equipment.js';
 import {SHIFTING_DUNGEON,shiftingDungeonData,savedShiftingSeed} from './shifting-dungeon.js';
 import {freshWorldTravel,rememberDeparture,returnLocation,crossWorldRoute,publicSupply,rideShuttle,questReceptionReason,departureSettlementReason} from './world-travel.js';
 import {craftWeapon} from './expedition-workshop.js';
@@ -194,6 +195,7 @@ export class GameEngine {
   }
   arriveSettlement(location){this.#arriveTown(false,false,location);}
   #arriveTown(emergency=false,quiet=false,location=returnLocation(this.data,this.state)){
+    recoverMonsterLoot(this);
     clearScoutingTrip(this);clearExpeditionTrip(this.state);
     collapseAfterLeaving(this,this.state.location,null);
     rememberOil(this.data,this.state);leaveDungeon(this);
@@ -300,14 +302,15 @@ export class GameEngine {
   finishBattle(result,skipEvents=false){endBattle(this,result,skipEvents);}
   startBattle(id,continuations,options){startBattle(this,id,continuations,options);}
   dispatch(intent){
+    if(intent?.type==='party.frontline.set'||intent?.type==='party.formation.set'||(intent?.type==='party.order'&&intent.group==='party'))return this.perform(intent);
     beginFeedback(this);const commandPrompt=this.state.waiting?.type==='command',before=this.state.inventory[intent?.item]??0;this.dispatching=true;
     try{
       const changed=this.perform(intent);
       // Attribute direct item consumption before follow-up scripts can award more.
       settleHoldings(this.data,this.state,intent?.type==='item'&&changed?{item:intent.item,source:intent.source,spent:Math.max(0,before-(this.state.inventory[intent.item]??0))}:{});
       finishInspection(this);
-      if(changed&&!['party.formation.set','battle.mode.set'].includes(intent.type))syncSkillGrowth(this);
-      if(changed&&!['party.formation.set','battle.mode.set'].includes(intent.type)&&!commandPrompt&&this.state.waiting?.type!=='command'){processFieldEvents(this);if(intent.type!=='battle')dungeonDanger(this);this.cue(this.data.presentation?.bindings.actions[intent.type]);}
+      if(changed&&intent.type!=='battle.mode.set')syncSkillGrowth(this);
+      if(changed&&intent.type!=='battle.mode.set'&&!commandPrompt&&this.state.waiting?.type!=='command'){processFieldEvents(this);if(intent.type!=='battle')dungeonDanger(this);this.cue(this.data.presentation?.bindings.actions[intent.type]);}
       if(changed)balanceOil(this.data,this.state);
       return changed;
     }finally{this.dispatching=false;settleHoldings(this.data,this.state);}
@@ -319,6 +322,8 @@ export class GameEngine {
     if(type==='advance')return this.state.waiting?.type==='battle_result'?advanceBattleResult(this):this.state.waiting?.type==='command'?advanceCommand(this):advanceScript(this);
     if(type==='choose')return this.state.waiting?.type==='command'?chooseCommand(this,intent.id):chooseOption(this,intent.id);
     if(type==='battle.step')return stepBattle(this,intent);
+    if(type==='party.order')return reorderParty(this,intent.group,intent.actor,intent.direction);
+    if(type==='party.formation.set')return gridBattleEnabled(this.data)&&setFormation(this,intent.actor,intent.x,intent.y);
     if(type==='party.frontline.set')return frontlineBattleEnabled(this.data)&&setFrontFormation(this,intent.actor,intent.depth,intent.lane);
     if(type==='battle')return battleAction(this,intent);
     if(type==='battle.mode.set'){if(!battleModes(this.data).includes(intent.mode))return false;this.state.battleModePreference=intent.mode;return true;}
@@ -330,11 +335,10 @@ export class GameEngine {
     if(type==='weapon.craft')return craftWeapon(this,intent.item);
     if(type==='skill.buy')return buySkill(this,intent);
     if(type==='checkpoint.travel')return travelCheckpoint(this,intent.camp);
-    if(type==='party.formation.set')return gridBattleEnabled(this.data)&&setFormation(this,intent.actor,intent.x,intent.y);
     if(type==='location.move')return this.moveLocation(intent.id);
     if(type==='location.enter')return this.enterLocation(intent.id);
     if(type==='location.exit')return this.exitLocation();
-    if(dungeonInterior(this.data,this.state)&&['accept','travel','quest.travel','party','party.order','job.change'].includes(type))return false;
+    if(dungeonInterior(this.data,this.state)&&['accept','travel','quest.travel','party','job.change'].includes(type))return false;
     if(type==='story.resume')return resumeWorldStory(this,intent.quest);
     if(type==='quest.event')return openQuestEvent(this,intent.quest,intent.id);
     if(type==='dungeon.action')return dungeonAction(this,intent);
@@ -379,7 +383,6 @@ export class GameEngine {
     if(type==='job.action')return this.jobAction(intent.actor,intent.ability,intent.target);
     if(type==='field.skill')return useFieldSkill(this,intent.actor,intent.skill,intent.target);
     if(type==='party')return this.changeParty(intent.action,intent.actor,intent.replace);
-    if(type==='party.order')return reorderParty(this,intent.group,intent.actor,intent.direction);
     if(type==='unequip')return this.unequip(intent.actor,intent.slot);
     if(type==='buy'){
       const actor=intent.actor??SHARED_BAG,plan=purchasePlan(this,intent.item,actor);if(!plan.ok){this.state.notice=plan.reason;return false;}

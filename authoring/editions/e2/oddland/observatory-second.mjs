@@ -57,6 +57,7 @@ export function observatorySecondSource(q,{cast=true}={}){
  if(q.number===188){
   node('entry').id='family';node('family').place='home';town('entry','帰郷の護衛を始める受付','observatory_muster');town('home','帰還兵と妻と弟の家','observatory_home');town('room','妻に個別に理由を聞く部屋','observatory_room');town('backroom','弟に個別に理由を聞く部屋','observatory_backroom');town('lodging','別居を選んだ住まい','observatory_lodging');entity('soldier','entry','person');entity('wife','home','person');entity('brother','home','person');node('work').place='backroom';
   add('entry','entry','帰還兵を故郷の家まで護衛する。家庭の判断とは別に、安全な到着を確認する。',[opt('escort','帰還兵と家へ向かう','family',{companions:['soldier'],effects:[set('arrived')]})]);route('family','talk','wife',{companions:['soldier','wife']});add('wife','room','妻と別室へ来た。怪我をしても届くよう、棚と席を変えた理由を聞く。',[opt('next','帰還兵と弟のいる家へ戻る','brother',{companions:['soldier']})]);add('brother','home','家に残っていた弟にも、個別に店を支えた事情を聞く。',[opt('talk','弟と帰還兵で奥の部屋へ移る','work',{companions:['brother','soldier']})]);
+  for(const scene of ['wife','brother','work'])node(scene).options.push(opt('arrived','護衛の完了を報告し、家の仕事は家族に任せる','@arrived'));
   for(const key of ['old','share']){route('work',key,'invite_'+key,{companions:['soldier','brother']});add('invite_'+key,'room','妻にも相談を伝え、三人で家の仕事を決め直す。',[opt('gather','三人と家へ戻って取り決めを確認する','agreed_'+key,{companions:['soldier','brother','wife']})]);end('agreed_'+key,'home',key==='old'?'弟の次の仕事を探す負担も含め、昔の役割へ戻す合意を確認する。':'三人で仕事を分け直し、机を一緒に新しい位置へ動かす。',key);}
   route('work','apart','apart',{companions:['soldier']});end('apart','lodging','本人と別の住まいへ来た。家族との交流を続ける意思を確認する。','apart');
  }

@@ -39,6 +39,14 @@ export function reinforcementRoster(encounter, records, round = 1e6, enemies = {
       const caller = roster[Number(row.caller.slice(6))];
       const definition = enemies[caller];
       const callerSkill = definition?.classSkill;
+      if (row.kind === 'ally_call') {
+        if (!definition?.allyCall || !enemies[definition.allyCall] || callers.has(row.caller) ||
+            Object.keys(row).some(k => !['kind','caller','round','eventId'].includes(k)) ||
+            (row.eventId !== undefined && !integer(row.eventId,1,1e9))) return null;
+        callers.add(row.caller);
+        roster.push(definition.allyCall);
+        continue;
+      }
       if (row.kind === 'image') {
         const newIndex='enemy_'+roster.length;
         if (!definition?.habits?.includes('mirror_double') || callers.has(row.caller) || splitChildren.has(row.caller) ||
@@ -99,6 +107,7 @@ function freePositions(s, preferred) {
 function appendReinforcement(engine, species, position, record) {
   const b = engine.state.battle;
   const unit = scaledEnemy(engine.data.enemies[species], b.enemies.length, b.enemyScale ?? 1);
+  if (record.kind==='image') delete unit.monsterKit;
   b.enemies.push(unit);
   if(record.kind!=='image'&&unit.habits?.some(id=>Object.hasOwn(bestiaryHabits,id))){b.bestiary=true;beginRegionalMonster(engine,unit);}
   if (b.mode === 'grid') b.grid.positions[unitKey(unit)] = {...position};
@@ -120,6 +129,22 @@ function slimeJoinCell(engine, preferred) {
   const reserved = (engine.data.encounters[b.encounter].reinforcements?.length ?? 0) - (b.reinforcements?.filter(r => r.id).length ?? 0);
   if (b.enemies.length + reserved >= 15 || b.enemies.filter(e => battleAlive(s,e) || e.reviveRound).length >= 5) return;
   return freePositions(s, preferred)[0];
+}
+
+export function callMonsterAlly(engine, caller) {
+  const b = engine.state.battle, definition=engine.data.enemies[caller.id], species=definition?.allyCall;
+  if (definition?.allyCallWhen==='equipped_wounded_ally' &&
+      (caller.monsterKit?.piece?.at!==caller.instance || !b.enemies.some(unit=>battleAlive(engine.state,unit) && unit.hp*2<=unit.stats.hp))) return false;
+  if (!species || b.reinforcements?.some(r => r.kind === 'ally_call' && r.caller === caller.instance)) return false;
+  const cell = slimeJoinCell(engine);
+  if (!cell) return false;
+  const record = {kind:'ally_call',caller:caller.instance};
+  if (b.frontline) record.eventId = b.frontline.eventSerial + 1;
+  const unit = appendReinforcement(engine,species,cell,record);
+  syncFamilyBattle(engine);
+  traceFrontline(engine,'reinforcements',{units:[unitKey(unit)]});
+  b.log.push(caller.name + 'が' + unit.name + 'を呼んだ。');
+  return true;
 }
 
 export function spawnMirrorImage(engine,parent){

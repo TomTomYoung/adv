@@ -243,6 +243,12 @@
             "text": "別の住まいから交流を続ける意思を尊重する",
             "to": "apart",
             "action": "work_apart"
+          },
+          {
+            "id": "arrived",
+            "text": "護衛の完了を報告し、家の仕事は家族に任せる",
+            "to": "@arrived",
+            "action": "work_arrived"
           }
         ]
       },
@@ -269,6 +275,12 @@
             "text": "帰還兵と弟のいる家へ戻る",
             "to": "brother",
             "action": "wife_next"
+          },
+          {
+            "id": "arrived",
+            "text": "護衛の完了を報告し、家の仕事は家族に任せる",
+            "to": "@arrived",
+            "action": "wife_arrived"
           }
         ]
       },
@@ -282,6 +294,12 @@
             "text": "弟と帰還兵で奥の部屋へ移る",
             "to": "work",
             "action": "brother_talk"
+          },
+          {
+            "id": "arrived",
+            "text": "護衛の完了を報告し、家の仕事は家族に任せる",
+            "to": "@arrived",
+            "action": "brother_arrived"
           }
         ]
       },
@@ -780,6 +798,26 @@
                   "action": "work_apart"
                 }
               ]
+            },
+            {
+              "id": "arrived",
+              "text": "護衛の完了を報告し、家の仕事は家族に任せる",
+              "storyAction": {
+                "quest": "q188",
+                "action": "work_arrived"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q188",
+                  "action": "work_arrived"
+                },
+                {
+                  "op": "jump",
+                  "script": "q188.observatory.end.arrived"
+                }
+              ]
             }
           ]
         }
@@ -850,6 +888,26 @@
                   "action": "wife_next"
                 }
               ]
+            },
+            {
+              "id": "arrived",
+              "text": "護衛の完了を報告し、家の仕事は家族に任せる",
+              "storyAction": {
+                "quest": "q188",
+                "action": "wife_arrived"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q188",
+                  "action": "wife_arrived"
+                },
+                {
+                  "op": "jump",
+                  "script": "q188.observatory.end.arrived"
+                }
+              ]
             }
           ]
         }
@@ -883,6 +941,26 @@
                   "op": "story.journey",
                   "quest": "q188",
                   "action": "brother_talk"
+                }
+              ]
+            },
+            {
+              "id": "arrived",
+              "text": "護衛の完了を報告し、家の仕事は家族に任せる",
+              "storyAction": {
+                "quest": "q188",
+                "action": "brother_arrived"
+              },
+              "requirement": "",
+              "commands": [
+                {
+                  "op": "story.action",
+                  "quest": "q188",
+                  "action": "brother_arrived"
+                },
+                {
+                  "op": "jump",
+                  "script": "q188.observatory.end.arrived"
                 }
               ]
             }
@@ -1833,6 +1911,26 @@
         },
         "depart": []
       },
+      "work_arrived": {
+        "from": [
+          "work"
+        ],
+        "ending": "arrived",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "arrived"
+          },
+          {
+            "op": "set",
+            "key": "finished",
+            "value": true
+          }
+        ],
+        "once": false
+      },
       "entry_escort": {
         "from": [
           "entry"
@@ -1898,6 +1996,26 @@
         },
         "depart": []
       },
+      "wife_arrived": {
+        "from": [
+          "wife"
+        ],
+        "ending": "arrived",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "arrived"
+          },
+          {
+            "op": "set",
+            "key": "finished",
+            "value": true
+          }
+        ],
+        "once": false
+      },
       "brother_talk": {
         "from": [
           "brother"
@@ -1929,6 +2047,26 @@
           ]
         },
         "depart": []
+      },
+      "brother_arrived": {
+        "from": [
+          "brother"
+        ],
+        "ending": "arrived",
+        "requires": true,
+        "effects": [
+          {
+            "op": "set",
+            "key": "resolution",
+            "value": "arrived"
+          },
+          {
+            "op": "set",
+            "key": "finished",
+            "value": true
+          }
+        ],
+        "once": false
       },
       "invite_old_gather": {
         "from": [
@@ -2086,6 +2224,20 @@
                   "ref": "stories.q188.values.partyAt"
                 },
                 "right": "home"
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q188.values.partyAt"
+                },
+                "right": "backroom"
+              },
+              {
+                "op": "eq",
+                "left": {
+                  "ref": "stories.q188.values.partyAt"
+                },
+                "right": "room"
               }
             ]
           }

@@ -74,7 +74,7 @@ JobSpecとactor.job / actor.growthHistoryを分離します。職業変更はjob
 
 人物Lvごとの成長：HP 8 / MP 1.5 / STR 2.4 / VIT 1.2 / AGI 0.2 / INT 1。現在職の加算：なし。
 装備：weapon＝sword・axe / armor＝heavy・light / charm＝charm。
-習得：クラスLv1 強打 (battle.skill) / クラスLv5 戦意高揚 (battle.skill) / クラスLv10 大薙ぎ (battle.skill) / クラスLv1 岩砕き (wall.break) / クラスLv2 後詰め (battle.skill)。
+習得：クラスLv1 強打 (battle.skill) / クラスLv5 戦意高揚 (battle.skill) / クラスLv10 大薙ぎ (battle.skill) / クラスLv1 岩砕き (wall.break) / クラスLv1 柄頭打ち (battle.skill) / クラスLv2 踏み留まり (battle.skill) / クラスLv3 裂甲斬り (battle.skill) / クラスLv4 陣頭の大喝 (battle.skill) / クラスLv5 肩当て返し (battle.skill) / クラスLv6 車輪薙ぎ (battle.skill) / クラスLv7 刃こぼし (battle.skill) / クラスLv8 鬨の拍子 (battle.skill) / クラスLv9 兜割り (battle.skill) / クラスLv10 旗手の突貫 (battle.skill) / クラスLv2 後詰め (battle.skill)。
 特性：{"physicalPower":1.05}。術と回復は仲間に頼ります。
 
 ### 騎士 (knight)
@@ -83,7 +83,7 @@ JobSpecとactor.job / actor.growthHistoryを分離します。職業変更はjob
 
 人物Lvごとの成長：HP 9 / MP 1.5 / STR 1.8 / VIT 1.5 / AGI 0.1 / INT 1。現在職の加算：なし。
 装備：weapon＝sword・spear / armor＝heavy / charm＝charm。
-習得：クラスLv1 強打 (battle.skill) / クラスLv1 かばう (battle.skill) / クラスLv1 盾の壁 (battle.skill) / クラスLv5 不動の構え (battle.skill) / クラスLv2 後詰め (battle.skill)。
+習得：クラスLv1 強打 (battle.skill) / クラスLv1 かばう (battle.skill) / クラスLv1 盾の壁 (battle.skill) / クラスLv5 不動の構え (battle.skill) / クラスLv1 盾受け (battle.skill) / クラスLv2 隣盾 (battle.skill) / クラスLv3 石突止め (battle.skill) / クラスLv4 救護交代 (battle.skill) / クラスLv5 盾列前進 (battle.skill) / クラスLv6 懲戒突き (battle.skill) / クラスLv7 門衛の一喝 (battle.skill) / クラスLv8 灯下の見張り (party.patrol) / クラスLv9 双盾の誓い (battle.skill) / クラスLv10 城門の構え (battle.skill) / クラスLv2 後詰め (battle.skill)。
 特性：{"damageTaken":0.95}。全体攻撃はかばえません。
 
 ### 狂戦士 (berserker)
@@ -92,7 +92,7 @@ JobSpecとactor.job / actor.growthHistoryを分離します。職業変更はjob
 
 人物Lvごとの成長：HP 9 / MP 1 / STR 2.8 / VIT 0.8 / AGI 0.3 / INT 0.8。現在職の加算：なし。
 装備：weapon＝axe・sword / armor＝light / charm＝charm。
-習得：クラスLv1 強打 (battle.skill) / クラスLv5 捨て身の一撃 (battle.skill) / クラスLv10 戦意高揚 (battle.skill)。
+習得：クラスLv1 強打 (battle.skill) / クラスLv5 捨て身の一撃 (battle.skill) / クラスLv10 戦意高揚 (battle.skill) / クラスLv1 荒駆け (battle.skill) / クラスLv2 牙鳴らし (battle.skill) / クラスLv3 傷裂き (battle.skill) / クラスLv4 山崩しの咆哮 (battle.skill) / クラスLv5 血気の呼吸 (battle.skill) / クラスLv6 破城の振り下ろし (battle.skill) / クラスLv7 双牙落とし (battle.skill) / クラスLv8 血煙払い (battle.skill) / クラスLv9 赤眼の構え (battle.skill) / クラスLv10 雪崩大断 (battle.skill)。
 特性：{"physicalPower":1.12,"damageTaken":1.1}。被害が増し、長期戦では消耗します。
 
 ### 決闘士 (duelist)
@@ -101,7 +101,7 @@ JobSpecとactor.job / actor.growthHistoryを分離します。職業変更はjob
 
 人物Lvごとの成長：HP 6.5 / MP 2 / STR 1.9 / VIT 0.9 / AGI 0.8 / INT 1.2。現在職の加算：なし。
 装備：weapon＝sword・dagger / armor＝light / charm＝charm。
-習得：クラスLv1 流星突き (battle.skill) / クラスLv5 軽身の構え (battle.skill) / クラスLv10 貫通突き (battle.skill)。
+習得：クラスLv1 流星突き (battle.skill) / クラスLv5 軽身の構え (battle.skill) / クラスLv10 貫通突き (battle.skill) / クラスLv1 踏込みの小突き (battle.skill) / クラスLv2 空の切先 (battle.skill) / クラスLv3 礼式の受け (battle.skill) / クラスLv4 袖口裂き (battle.skill) / クラスLv5 返しの一刺し (battle.skill) / クラスLv6 拍子外し (battle.skill) / クラスLv7 介添えの剣 (battle.skill) / クラスLv8 縫い止め突き (battle.skill) / クラスLv9 間合い見切り (battle.skill) / クラスLv10 三節の剣礼 (battle.skill)。
 特性：{"physicalPower":1.04}。重装が使えず、集団戦は不得意です。
 
 ### 槍使い (lancer)
@@ -110,7 +110,7 @@ JobSpecとactor.job / actor.growthHistoryを分離します。職業変更はjob
 
 人物Lvごとの成長：HP 7.5 / MP 1.8 / STR 2.3 / VIT 1 / AGI 0.5 / INT 1。現在職の加算：なし。
 装備：weapon＝spear / armor＝light・heavy / charm＝charm。
-習得：クラスLv1 貫通突き (battle.skill) / クラスLv5 槍の横薙ぎ (battle.skill) / クラスLv10 不動の構え (battle.skill)。
+習得：クラスLv1 貫通突き (battle.skill) / クラスLv5 槍の横薙ぎ (battle.skill) / クラスLv10 不動の構え (battle.skill) / クラスLv1 返し石突 (battle.skill) / クラスLv2 横槍止め (battle.skill) / クラスLv3 穂先据え (battle.skill) / クラスLv4 二枚抜き (battle.skill) / クラスLv5 鉤槍払い (battle.skill) / クラスLv6 槍衾の番 (battle.skill) / クラスLv7 串留め (battle.skill) / クラスLv8 投げ槍の合図 (battle.skill) / クラスLv9 関抜き (battle.skill) / クラスLv10 風車大回し (battle.skill)。
 特性：{"physicalPower":1.04}。横薙ぎは槍が必要です。
 
 ### 拳闘士 (monk)
@@ -119,7 +119,7 @@ JobSpecとactor.job / actor.growthHistoryを分離します。職業変更はjob
 
 人物Lvごとの成長：HP 8 / MP 1.5 / STR 2.2 / VIT 1.1 / AGI 0.6 / INT 1。現在職の加算：なし。
 装備：weapon＝fist / armor＝light / charm＝charm。
-習得：クラスLv1 崩し掌 (battle.skill) / クラスLv5 調息 (battle.skill) / クラスLv10 軽身の構え (battle.skill) / クラスLv1 岩砕き (wall.break)。
+習得：クラスLv1 崩し掌 (battle.skill) / クラスLv5 調息 (battle.skill) / クラスLv10 軽身の構え (battle.skill) / クラスLv1 岩砕き (wall.break) / クラスLv1 指虎突き (battle.skill) / クラスLv2 沈身 (battle.skill) / クラスLv3 拍子掌 (battle.skill) / クラスLv4 丹田息 (battle.skill) / クラスLv5 活法止血 (battle.skill) / クラスLv6 踏割り肘 (battle.skill) / クラスLv7 双輪拳 (battle.skill) / クラスLv8 山座の呼吸 (battle.skill) / クラスLv9 遠当て (battle.skill) / クラスLv10 鐘楼崩し (battle.skill)。
 特性：{"healingPower":1.08}。味方全体の救命はできません。
 
 ### 狩人 (ranger)
@@ -128,7 +128,7 @@ JobSpecとactor.job / actor.growthHistoryを分離します。職業変更はjob
 
 人物Lvごとの成長：HP 7 / MP 1.8 / STR 2.1 / VIT 0.9 / AGI 0.7 / INT 1.2。現在職の加算：なし。
 装備：weapon＝bow・dagger / armor＝light / charm＝charm。
-習得：クラスLv1 貫通突き (battle.skill) / クラスLv5 狙いの矢 (battle.skill) / クラスLv10 一斉射撃 (battle.skill) / クラスLv1 登攀誘導 (voxel.traverse)。
+習得：クラスLv1 貫通突き (battle.skill) / クラスLv5 狙いの矢 (battle.skill) / クラスLv10 一斉射撃 (battle.skill) / クラスLv1 登攀誘導 (voxel.traverse) / クラスLv1 羽根縫い (battle.skill) / クラスLv2 獣道読み (map.reveal) / クラスLv3 茨の鏃 (battle.skill) / クラスLv4 葉隠れの歩み (party.camouflage) / クラスLv5 鳴鏑落とし (battle.skill) / クラスLv6 扇矢 (battle.skill) / クラスLv7 満月引き (battle.skill) / クラスLv8 追い矢 (battle.skill) / クラスLv9 茂みの誘導 (battle.skill) / クラスLv10 白羽貫き (battle.skill)。
 特性：{"revealRadius":2}。印と一斉射撃には弓が必要です。
 
 ### 盗賊 (rogue)
@@ -137,7 +137,7 @@ JobSpecとactor.job / actor.growthHistoryを分離します。職業変更はjob
 
 人物Lvごとの成長：HP 6.5 / MP 2 / STR 1.9 / VIT 0.8 / AGI 0.8 / INT 1.3。現在職の加算：なし。
 装備：weapon＝dagger・sword / armor＝light / charm＝charm。
-習得：クラスLv1 毒の刃 (battle.skill) / クラスLv5 武器落とし (battle.skill) / クラスLv10 軽身の構え (battle.skill) / クラスLv1 罠解除 (trap.disarm) / クラスLv1 罠解除 (battle.skill)。
+習得：クラスLv1 毒の刃 (battle.skill) / クラスLv5 武器落とし (battle.skill) / クラスLv10 軽身の構え (battle.skill) / クラスLv1 罠解除 (trap.disarm) / クラスLv1 罠解除 (battle.skill) / クラスLv1 砂払い (battle.skill) / クラスLv2 袈裟抜き (battle.skill) / クラスLv3 細糸探り (trap.detect) / クラスLv4 袖の仕込み (battle.skill) / クラスLv5 足絡め糸 (battle.skill) / クラスLv6 蛇牙返し (battle.skill) / クラスLv7 喉元押さえ (battle.skill) / クラスLv8 罠金具外し (trap.disarm) / クラスLv9 路地裏の身代わり (battle.skill) / クラスLv10 鍵穴通し (battle.skill)。
 特性：{"trapDamage":0.7}。鍵や物語条件を無視する解錠・盗品複製は行いません。
 
 ### 暗殺者 (assassin)
@@ -146,7 +146,7 @@ JobSpecとactor.job / actor.growthHistoryを分離します。職業変更はjob
 
 人物Lvごとの成長：HP 6 / MP 2 / STR 2.3 / VIT 0.7 / AGI 0.8 / INT 1.3。現在職の加算：なし。
 装備：weapon＝dagger / armor＝light / charm＝charm。
-習得：クラスLv1 毒の刃 (battle.skill) / クラスLv5 毒針の急所 (battle.skill) / クラスLv10 流星突き (battle.skill)。
+習得：クラスLv1 毒の刃 (battle.skill) / クラスLv5 毒針の急所 (battle.skill) / クラスLv10 流星突き (battle.skill) / クラスLv1 逆手鉤 (battle.skill) / クラスLv2 袖煙 (battle.skill) / クラスLv3 無音歩法 (party.camouflage) / クラスLv4 眠り針 (battle.skill) / クラスLv5 腱切り (battle.skill) / クラスLv6 宵闇の投刃 (battle.skill) / クラスLv7 封声の針 (battle.skill) / クラスLv8 二蛇の咬み (battle.skill) / クラスLv9 死角取り (battle.skill) / クラスLv10 月蝕刺し (battle.skill)。
 特性：{"physicalPower":1.06}。防御成長が低く、毒が効かない敵に弱いです。
 
 ### 斥候 (scout)
@@ -155,7 +155,7 @@ JobSpecとactor.job / actor.growthHistoryを分離します。職業変更はjob
 
 人物Lvごとの成長：HP 6.5 / MP 2 / STR 1.8 / VIT 0.9 / AGI 0.8 / INT 1.3。現在職の加算：なし。
 装備：weapon＝dagger・bow / armor＝light / charm＝charm。
-習得：クラスLv3 煙幕 (battle.skill) / クラスLv1 毒の刃 (battle.skill) / クラスLv5 足払い (battle.skill) / クラスLv10 周辺測量 (map.reveal) / クラスLv1 登攀誘導 (voxel.traverse) / クラスLv1 罠解除 (trap.disarm) / クラスLv1 罠発見 (trap.detect) / クラスLv5 奇襲 (party.ambush) / クラスLv1 索敵 (encounter.seek) / クラスLv1 哨戒 (party.patrol) / クラスLv5 迷彩 (party.camouflage) / クラスLv10 偵察 (party.recon) / クラスLv1 罠解除 (battle.skill)。
+習得：クラスLv3 煙幕 (battle.skill) / クラスLv1 毒の刃 (battle.skill) / クラスLv5 足払い (battle.skill) / クラスLv10 周辺測量 (map.reveal) / クラスLv1 登攀誘導 (voxel.traverse) / クラスLv1 罠解除 (trap.disarm) / クラスLv1 罠発見 (trap.detect) / クラスLv5 奇襲 (party.ambush) / クラスLv1 索敵 (encounter.seek) / クラスLv1 哨戒 (party.patrol) / クラスLv5 迷彩 (party.camouflage) / クラスLv10 偵察 (party.recon) / クラスLv1 罠解除 (battle.skill) / クラスLv1 鳥笛の警戒 (party.patrol) / クラスLv2 反射鏡の合図 (battle.skill) / クラスLv3 先遣の標旗 (party.ambush) / クラスLv4 脚絆狙い (battle.skill) / クラスLv5 墨玉散らし (battle.skill) / クラスLv6 撤収路確保 (battle.skill) / クラスLv7 長竿の検分 (trap.detect) / クラスLv8 草陰からの一矢 (battle.skill) / クラスLv9 挟撃の口笛 (party.ambush) / クラスLv10 夜光信号弾 (battle.skill)。
 特性：{"encounterRate":0.9,"escapeBonus":0.08}。直接火力より行軍の安全を重視します。
 
 ### 魔術師 (mage)
@@ -164,7 +164,7 @@ JobSpecとactor.job / actor.growthHistoryを分離します。職業変更はjob
 
 人物Lvごとの成長：HP 5.5 / MP 3 / STR 1 / VIT 0.7 / AGI 0.3 / INT 2.8。現在職の加算：なし。
 装備：weapon＝staff / armor＝robe / charm＝charm。
-習得：クラスLv1 風払い (battle.skill) / クラスLv1 灯火の術 (battle.skill) / クラスLv5 氷の符 (battle.skill) / クラスLv10 雷の符 (battle.skill) / クラスLv1 乾かしの火 (party.dry)。
+習得：クラスLv1 風払い (battle.skill) / クラスLv1 灯火の術 (battle.skill) / クラスLv5 氷の符 (battle.skill) / クラスLv10 雷の符 (battle.skill) / クラスLv1 乾かしの火 (party.dry) / クラスLv1 晶片弾 (battle.skill) / クラスLv2 薄明の結界 (battle.skill) / クラスLv3 水煙の輪 (battle.skill) / クラスLv4 火氷の連珠 (battle.skill) / クラスLv5 風切りの頁 (battle.skill) / クラスLv6 気息詠唱 (battle.skill) / クラスLv7 星図の投影 (map.reveal) / クラスLv8 虚空の漏斗 (battle.skill) / クラスLv9 分光障壁 (battle.skill) / クラスLv10 天球落とし (battle.skill)。
 特性：{"magicPower":1.04}。物理防御とHPの成長が低めです。
 
 ### 火術師 (pyromancer)
@@ -173,7 +173,7 @@ JobSpecとactor.job / actor.growthHistoryを分離します。職業変更はjob
 
 人物Lvごとの成長：HP 5.5 / MP 3 / STR 1 / VIT 0.7 / AGI 0.3 / INT 2.8。現在職の加算：なし。
 装備：weapon＝staff / armor＝robe / charm＝charm。
-習得：クラスLv1 灯火の術 (battle.skill) / クラスLv5 炎嵐 (battle.skill) / クラスLv10 戦意高揚 (battle.skill) / クラスLv1 乾かしの火 (party.dry)。
+習得：クラスLv1 灯火の術 (battle.skill) / クラスLv5 炎嵐 (battle.skill) / クラスLv10 戦意高揚 (battle.skill) / クラスLv1 乾かしの火 (party.dry) / クラスLv1 火ばさみ (battle.skill) / クラスLv2 燃えさしの帳 (battle.skill) / クラスLv3 閃光芯 (battle.skill) / クラスLv4 導火の列 (battle.skill) / クラスLv5 炉壁の護り (battle.skill) / クラスLv6 炭火の掌 (battle.skill) / クラスLv7 灰吹雪 (battle.skill) / クラスLv8 火勢借り (battle.skill) / クラスLv9 灼印弾 (battle.skill) / クラスLv10 紅蓮冠 (battle.skill)。
 特性：{"elementPower":{"fire":1.15}}。炎耐性の相手には効率が落ちます。
 
 ### 氷術師 (cryomancer)
@@ -182,7 +182,7 @@ JobSpecとactor.job / actor.growthHistoryを分離します。職業変更はjob
 
 人物Lvごとの成長：HP 6 / MP 2.8 / STR 1 / VIT 0.9 / AGI 0.3 / INT 2.5。現在職の加算：なし。
 装備：weapon＝staff / armor＝robe / charm＝charm。
-習得：クラスLv1 氷の符 (battle.skill) / クラスLv5 氷縛 (battle.skill) / クラスLv10 護甲刻印 (battle.skill)。
+習得：クラスLv1 氷の符 (battle.skill) / クラスLv5 氷縛 (battle.skill) / クラスLv10 護甲刻印 (battle.skill) / クラスLv1 霜縫い (battle.skill) / クラスLv2 氷鏡の衣 (battle.skill) / クラスLv3 雪道測り (trap.detect) / クラスLv4 凍み渡り (battle.skill) / クラスLv5 みぞれ打ち (battle.skill) / クラスLv6 凍息 (battle.skill) / クラスLv7 雪室の休息 (battle.skill) / クラスLv8 白霜の帷 (battle.skill) / クラスLv9 雹の三連星 (battle.skill) / クラスLv10 冬至の封輪 (battle.skill)。
 特性：{"elementPower":{"ice":1.12}}。拘束は行動停止ではなく能力低下です。
 
 ### 雷術師 (stormcaller)
@@ -191,7 +191,7 @@ JobSpecとactor.job / actor.growthHistoryを分離します。職業変更はjob
 
 人物Lvごとの成長：HP 5.5 / MP 3 / STR 1 / VIT 0.7 / AGI 0.5 / INT 2.6。現在職の加算：なし。
 装備：weapon＝staff / armor＝robe / charm＝charm。
-習得：クラスLv1 雷の符 (battle.skill) / クラスLv5 雷雲 (battle.skill) / クラスLv10 軽身の構え (battle.skill)。
+習得：クラスLv1 雷の符 (battle.skill) / クラスLv5 雷雲 (battle.skill) / クラスLv10 軽身の構え (battle.skill) / クラスLv1 電弧の糸 (battle.skill) / クラスLv2 起動の脈 (battle.skill) / クラスLv3 遠雷の耳 (trap.detect) / クラスLv4 避雷の楔 (battle.skill) / クラスLv5 分岐放電 (battle.skill) / クラスLv6 突風返し (battle.skill) / クラスLv7 雷鼓一打 (battle.skill) / クラスLv8 雷脈渡し (battle.skill) / クラスLv9 電光歩 (battle.skill) / クラスLv10 九天の雷網 (battle.skill)。
 特性：{"elementPower":{"lightning":1.12}}。範囲術はMP消費が大きくなります。
 
 ### 魔法剣士 (spellblade)
@@ -200,7 +200,7 @@ JobSpecとactor.job / actor.growthHistoryを分離します。職業変更はjob
 
 人物Lvごとの成長：HP 7 / MP 2.3 / STR 1.9 / VIT 1 / AGI 0.3 / INT 1.9。現在職の加算：なし。
 装備：weapon＝sword / armor＝light・heavy / charm＝charm。
-習得：クラスLv1 灯火の術 (battle.skill) / クラスLv1 強打 (battle.skill) / クラスLv5 灯火の魔法剣 (battle.skill) / クラスLv10 護甲刻印 (battle.skill)。
+習得：クラスLv1 灯火の術 (battle.skill) / クラスLv1 強打 (battle.skill) / クラスLv5 灯火の魔法剣 (battle.skill) / クラスLv10 護甲刻印 (battle.skill) / クラスLv1 露払いの水剣 (battle.skill) / クラスLv2 鍔の守印 (battle.skill) / クラスLv3 霜牙斬り (battle.skill) / クラスLv4 火花受け (battle.skill) / クラスLv5 雷渡りの刃 (battle.skill) / クラスLv6 宵刃の吸気 (battle.skill) / クラスLv7 旋風の抜刀 (battle.skill) / クラスLv8 暁の研ぎ (battle.skill) / クラスLv9 陽炎二段 (battle.skill) / クラスLv10 極光断ち (battle.skill)。
 特性：{"magicPower":1.04}。魔法剣には剣が必要で、特化職ほど一軸は伸びません。
 
 ### 祈祷師 (priest)
@@ -209,7 +209,7 @@ JobSpecとactor.job / actor.growthHistoryを分離します。職業変更はjob
 
 人物Lvごとの成長：HP 6.5 / MP 2.8 / STR 1 / VIT 1 / AGI 0.2 / INT 2.5。現在職の加算：なし。
 装備：weapon＝staff・tool / armor＝robe・light / charm＝charm。
-習得：クラスLv1 手当の祈り (battle.skill) / クラスLv1 解毒 (battle.skill) / クラスLv5 救護の祈り (battle.skill) / クラスLv10 清浄の祈り (battle.skill) / クラスLv1 旅の回復祈祷 (party.heal) / クラスLv8 鎮魂 (battle.skill)。
+習得：クラスLv1 手当の祈り (battle.skill) / クラスLv1 解毒 (battle.skill) / クラスLv5 救護の祈り (battle.skill) / クラスLv10 清浄の祈り (battle.skill) / クラスLv1 旅の回復祈祷 (party.heal) / クラスLv8 鎮魂 (battle.skill) / クラスLv1 指先の祝福 (battle.skill) / クラスLv2 旅人の守札 (battle.skill) / クラスLv3 癒泉の招き (party.heal) / クラスLv4 澄声の祈り (battle.skill) / クラスLv5 数珠の光弾 (battle.skill) / クラスLv6 枕辺の徹夜 (battle.skill) / クラスLv7 返唱の祈り (battle.skill) / クラスLv8 暁鐘 (battle.skill) / クラスLv9 魂送りの燈 (battle.skill) / クラスLv10 大聖堂の庇護 (battle.skill)。
 特性：{"healingPower":1.08}。戦闘中の蘇生には対応しません。
 
 ### 聖騎士 (paladin)
@@ -218,7 +218,7 @@ JobSpecとactor.job / actor.growthHistoryを分離します。職業変更はjob
 
 人物Lvごとの成長：HP 8 / MP 2 / STR 1.7 / VIT 1.3 / AGI 0.1 / INT 1.6。現在職の加算：なし。
 装備：weapon＝sword・spear / armor＝heavy / charm＝charm。
-習得：クラスLv1 手当の祈り (battle.skill) / クラスLv1 かばう (battle.skill) / クラスLv5 聖護の祈り (battle.skill) / クラスLv10 祓いの光 (battle.skill) / クラスLv2 後詰め (battle.skill)。
+習得：クラスLv1 手当の祈り (battle.skill) / クラスLv1 かばう (battle.skill) / クラスLv5 聖護の祈り (battle.skill) / クラスLv10 祓いの光 (battle.skill) / クラスLv1 誓盾 (battle.skill) / クラスLv2 白光突き (battle.skill) / クラスLv3 従騎士の手当 (battle.skill) / クラスLv4 清杯 (battle.skill) / クラスLv5 旗槍の一列 (battle.skill) / クラスLv6 黒霧払い (battle.skill) / クラスLv7 城壁の加護 (battle.skill) / クラスLv8 断罪の眩光 (battle.skill) / クラスLv9 聖印の護送 (battle.skill) / クラスLv10 白昼の聖剣 (battle.skill) / クラスLv2 後詰め (battle.skill)。
 特性：{"damageTaken":0.97,"healingPower":1.04}。攻撃・回復の専業よりMP効率を抑えています。
 
 ### 薬師 (apothecary)
@@ -227,7 +227,7 @@ JobSpecとactor.job / actor.growthHistoryを分離します。職業変更はjob
 
 人物Lvごとの成長：HP 6.5 / MP 2.6 / STR 1 / VIT 1 / AGI 0.5 / INT 2.2。現在職の加算：なし。
 装備：weapon＝tool・dagger / armor＝robe・light / charm＝charm。
-習得：クラスLv1 手当の祈り (battle.skill) / クラスLv1 薬草の霧 (battle.skill) / クラスLv1 解毒 (battle.skill) / クラスLv5 傷薬散布 (battle.skill) / クラスLv10 救護の祈り (battle.skill)。
+習得：クラスLv1 手当の祈り (battle.skill) / クラスLv1 薬草の霧 (battle.skill) / クラスLv1 解毒 (battle.skill) / クラスLv5 傷薬散布 (battle.skill) / クラスLv10 救護の祈り (battle.skill) / クラスLv1 冷布手当 (battle.skill) / クラスLv2 苦味の気付け (battle.skill) / クラスLv3 痺れ粉筒 (battle.skill) / クラスLv4 止血帯 (battle.skill) / クラスLv5 行軍用の湿布 (party.heal) / クラスLv6 点眼水 (battle.skill) / クラスLv7 麻酔の煙筒 (battle.skill) / クラスLv8 清毒の煎薬 (battle.skill) / クラスLv9 力湧きの薬香 (battle.skill) / クラスLv10 野戦救急箱 (battle.skill)。
 特性：{"itemHealing":1.25}。増幅は本人の戦闘中の傷薬使用だけです。散布は薬箱と傷薬が必要です。
 
 ### 錬金術師 (alchemist)
@@ -236,7 +236,7 @@ JobSpecとactor.job / actor.growthHistoryを分離します。職業変更はjob
 
 人物Lvごとの成長：HP 6 / MP 2.7 / STR 1.2 / VIT 0.9 / AGI 0.4 / INT 2.4。現在職の加算：なし。
 装備：weapon＝tool・staff / armor＝robe / charm＝charm。
-習得：クラスLv1 灯火の術 (battle.skill) / クラスLv1 携行食の調合 (inventory.convert) / クラスLv5 爆炎調合 (battle.skill) / クラスLv10 解毒 (battle.skill) / クラスLv1 庭園薬の調合 (inventory.convert) / クラスLv1 植物繊維の縄編み (inventory.convert)。
+習得：クラスLv1 灯火の術 (battle.skill) / クラスLv1 携行食の調合 (inventory.convert) / クラスLv5 爆炎調合 (battle.skill) / クラスLv10 解毒 (battle.skill) / クラスLv1 庭園薬の調合 (inventory.convert) / クラスLv1 植物繊維の縄編み (inventory.convert) / クラスLv1 腐刻の小瓶 (battle.skill) / クラスLv2 油引き刷毛 (battle.skill) / クラスLv3 旅先の蒸留 (inventory.convert) / クラスLv4 着火フラスコ (battle.skill) / クラスLv5 冷却塩溶液 (battle.skill) / クラスLv6 濾過の包帯 (battle.skill) / クラスLv7 急冷の雨 (battle.skill) / クラスLv8 硝子撒き (battle.skill) / クラスLv9 解呪の溶媒 (battle.skill) / クラスLv10 坩堝の奔流 (battle.skill)。
 特性：{"itemHealing":1.1}。材料・MPを消費します。売却や無料生成はありません。
 
 ### 吟遊詩人 (bard)
@@ -245,7 +245,7 @@ JobSpecとactor.job / actor.growthHistoryを分離します。職業変更はjob
 
 人物Lvごとの成長：HP 6.5 / MP 2.6 / STR 1.3 / VIT 0.9 / AGI 0.6 / INT 1.9。現在職の加算：なし。
 装備：weapon＝instrument・dagger / armor＝light・robe / charm＝charm。
-習得：クラスLv1 気付けの節 (battle.skill) / クラスLv1 手当の祈り (battle.skill) / クラスLv5 勇戦歌 (battle.skill) / クラスLv10 行進歌 (battle.skill)。
+習得：クラスLv1 気付けの節 (battle.skill) / クラスLv1 手当の祈り (battle.skill) / クラスLv5 勇戦歌 (battle.skill) / クラスLv10 行進歌 (battle.skill) / クラスLv1 鼻歌の拍子 (battle.skill) / クラスLv2 子守の一節 (battle.skill) / クラスLv3 旅宿の小夜曲 (party.heal) / クラスLv4 二重唱 (battle.skill) / クラスLv5 靴音のカノン (party.patrol) / クラスLv6 不協和の弦 (battle.skill) / クラスLv7 返しの囃子 (battle.skill) / クラスLv8 星待ちの夜想曲 (battle.skill) / クラスLv9 休符の檻 (battle.skill) / クラスLv10 帰還の大合唱 (battle.skill)。
 特性：{"healingPower":1.04}。MP補給は消費より少なく、魔力を増殖できません。
 
 ### 軍師 (tactician)
@@ -254,7 +254,7 @@ JobSpecとactor.job / actor.growthHistoryを分離します。職業変更はjob
 
 人物Lvごとの成長：HP 6.5 / MP 2.5 / STR 1.4 / VIT 1 / AGI 0.5 / INT 2。現在職の加算：なし。
 装備：weapon＝sword・tool / armor＝light / charm＝charm。
-習得：クラスLv1 奮起の指示 (battle.skill) / クラスLv5 攻勢指揮 (battle.skill) / クラスLv10 魔物解析 (battle.skill)。
+習得：クラスLv1 奮起の指示 (battle.skill) / クラスLv5 攻勢指揮 (battle.skill) / クラスLv10 魔物解析 (battle.skill) / クラスLv1 指示棒の先 (battle.skill) / クラスLv2 隊列の号令 (battle.skill) / クラスLv3 陽動の旗 (battle.skill) / クラスLv4 包囲の下図 (map.reveal) / クラスLv5 待ち伏せ令 (party.ambush) / クラスLv6 突撃点呼 (battle.skill) / クラスLv7 伏兵崩し (battle.skill) / クラスLv8 予備隊投入 (battle.skill) / クラスLv9 指揮系統攪乱 (battle.skill) / クラスLv10 決戦の軍配 (battle.skill)。
 特性：{"revealRadius":2}。行動回数は増えず、仲間に未習得の術を命じられません。
 
 ### 測量士 (surveyor)
@@ -263,7 +263,7 @@ JobSpecとactor.job / actor.growthHistoryを分離します。職業変更はjob
 
 人物Lvごとの成長：HP 6.5 / MP 2 / STR 1.5 / VIT 1 / AGI 0.6 / INT 1.8。現在職の加算：なし。
 装備：weapon＝tool・bow / armor＝light / charm＝charm。
-習得：クラスLv1 周辺測量 (map.reveal) / クラスLv5 地形を読む (battle.skill) / クラスLv10 貫通突き (battle.skill)。
+習得：クラスLv1 周辺測量 (map.reveal) / クラスLv5 地形を読む (battle.skill) / クラスLv10 貫通突き (battle.skill) / クラスLv1 白墨の目印 (battle.skill) / クラスLv2 鉛錘打ち (battle.skill) / クラスLv3 足跡図写 (map.reveal) / クラスLv4 測竿捌き (battle.skill) / クラスLv5 足場の選定 (battle.skill) / クラスLv6 地脈の罠見 (trap.detect) / クラスLv7 三角標の信号 (battle.skill) / クラスLv8 断層狙い (battle.skill) / クラスLv9 遠望測図 (map.reveal) / クラスLv10 崩落点指示 (battle.skill)。
 特性：{"revealRadius":2}。遠隔移動や依頼の真相・鍵の取得はできません。
 
 ### 灯番 (lantern_keeper)
@@ -272,7 +272,7 @@ JobSpecとactor.job / actor.growthHistoryを分離します。職業変更はjob
 
 人物Lvごとの成長：HP 7 / MP 2.4 / STR 1.4 / VIT 1.1 / AGI 0.2 / INT 2。現在職の加算：なし。
 装備：weapon＝tool・staff / armor＝light・robe / charm＝charm。
-習得：クラスLv1 手当の祈り (battle.skill) / クラスLv5 灯下の庇護 (battle.skill) / クラスLv10 祓いの光 (battle.skill) / クラスLv1 くらがり除けの火 (fire.kindling) / クラスLv5 鎮めの火 (fire.kindling) / クラスLv10 呼び寄せの火 (fire.kindling) / クラスLv1 くらがり除けの火 (battle.skill)。
+習得：クラスLv1 手当の祈り (battle.skill) / クラスLv5 灯下の庇護 (battle.skill) / クラスLv10 祓いの光 (battle.skill) / クラスLv1 くらがり除けの火 (fire.kindling) / クラスLv5 鎮めの火 (fire.kindling) / クラスLv10 呼び寄せの火 (fire.kindling) / クラスLv1 くらがり除けの火 (battle.skill) / クラスLv1 芯切り鎌 (battle.skill) / クラスLv2 灯皿の反射 (battle.skill) / クラスLv3 灯輪の見回り (party.patrol) / クラスLv4 覆い火の歩み (party.camouflage) / クラスLv5 熾火寄せ (battle.skill) / クラスLv6 防火の外套 (battle.skill) / クラスLv7 油壺返し (battle.skill) / クラスLv8 夜道の照覧 (trap.detect) / クラスLv9 灯台の射光 (battle.skill) / クラスLv10 常夜灯の陣 (battle.skill)。
 特性：{"lightSaveEvery":3}。節約は成功した移動だけに適用され、灯油は増えません。
 
 ### 商人 (merchant)
@@ -281,7 +281,7 @@ JobSpecとactor.job / actor.growthHistoryを分離します。職業変更はjob
 
 人物Lvごとの成長：HP 7 / MP 2 / STR 1.5 / VIT 1 / AGI 0.4 / INT 1.8。現在職の加算：なし。
 装備：weapon＝tool・dagger / armor＝light / charm＝charm。
-習得：クラスLv1 応急配給 (battle.skill) / クラスLv5 奮起の指示 (battle.skill) / クラスLv10 解毒 (battle.skill)。
+習得：クラスLv1 応急配給 (battle.skill) / クラスLv5 奮起の指示 (battle.skill) / クラスLv10 解毒 (battle.skill) / クラスLv1 釣銭弾き (battle.skill) / クラスLv2 商隊の包帯 (battle.skill) / クラスLv3 品定め (battle.skill) / クラスLv4 乾物の小分け (inventory.convert) / クラスLv5 夜警の交代札 (party.patrol) / クラスLv6 荷袋受け (battle.skill) / クラスLv7 値切りの口上 (battle.skill) / クラスLv8 気付けの試供品 (battle.skill) / クラスLv9 信用の肩代わり (battle.skill) / クラスLv10 大商隊の炊き出し (party.heal)。
 特性：{"shopDiscount":0.1}。割引は店の購入だけで、重複せず、換金手段もありません。
 
 ### 学者 (scholar)
@@ -290,7 +290,7 @@ JobSpecとactor.job / actor.growthHistoryを分離します。職業変更はjob
 
 人物Lvごとの成長：HP 5.5 / MP 3 / STR 1 / VIT 0.8 / AGI 0.4 / INT 2.6。現在職の加算：なし。
 装備：weapon＝staff・tool / armor＝robe / charm＝charm。
-習得：クラスLv1 魔物解析 (battle.skill) / クラスLv1 灯火の術 (battle.skill) / クラスLv5 弱点注記 (battle.skill) / クラスLv10 周辺測量 (map.reveal)。
+習得：クラスLv1 魔物解析 (battle.skill) / クラスLv1 灯火の術 (battle.skill) / クラスLv5 弱点注記 (battle.skill) / クラスLv10 周辺測量 (map.reveal) / クラスLv1 標本の照合 (battle.skill) / クラスLv2 余白の術式 (battle.skill) / クラスLv3 遺構の拓本 (trap.detect) / クラスLv4 誤差の指摘 (battle.skill) / クラスLv5 解毒の註解 (battle.skill) / クラスLv6 反響測定 (trap.detect) / クラスLv7 集光レンズ (battle.skill) / クラスLv8 相互検算 (battle.skill) / クラスLv9 禁則の朱線 (battle.skill) / クラスLv10 星辰の証明 (battle.skill)。
 特性：{"magicPower":1.03}。弱点注記には先行する解析が必要です。
 
 ### 祓魔師 (exorcist)
@@ -299,7 +299,7 @@ JobSpecとactor.job / actor.growthHistoryを分離します。職業変更はjob
 
 人物Lvごとの成長：HP 6 / MP 2.8 / STR 1.1 / VIT 0.9 / AGI 0.3 / INT 2.4。現在職の加算：なし。
 装備：weapon＝staff・sword / armor＝robe・light / charm＝charm。
-習得：クラスLv1 祓いの光 (battle.skill) / クラスLv1 解毒 (battle.skill) / クラスLv5 清浄の祈り (battle.skill) / クラスLv10 聖護の祈り (battle.skill)。
+習得：クラスLv1 祓いの光 (battle.skill) / クラスLv1 解毒 (battle.skill) / クラスLv5 清浄の祈り (battle.skill) / クラスLv10 聖護の祈り (battle.skill) / クラスLv1 清め塩 (battle.skill) / クラスLv2 鈴振り (battle.skill) / クラスLv3 祓串の護符 (battle.skill) / クラスLv4 念珠の輪 (battle.skill) / クラスLv5 送り香 (party.camouflage) / クラスLv6 白木の杭 (battle.skill) / クラスLv7 夜明けの勤行 (party.heal) / クラスLv8 八咫の小鏡 (battle.skill) / クラスLv9 祓詞の連唱 (battle.skill) / クラスLv10 日輪結界 (battle.skill)。
 特性：{"elementPower":{"light":1.12}}。光耐性の相手には通常攻撃などへ切り替えます。
 
 ### 樹術師 (druid)
@@ -308,7 +308,7 @@ JobSpecとactor.job / actor.growthHistoryを分離します。職業変更はjob
 
 人物Lvごとの成長：HP 6.5 / MP 2.6 / STR 1.2 / VIT 1 / AGI 0.3 / INT 2.2。現在職の加算：なし。
 装備：weapon＝staff・tool / armor＝robe・light / charm＝charm。
-習得：クラスLv1 毒の刃 (battle.skill) / クラスLv1 手当の祈り (battle.skill) / クラスLv5 根の拘束 (battle.skill) / クラスLv10 救護の祈り (battle.skill) / クラスLv1 水中行軍 (water.traverse)。
+習得：クラスLv1 毒の刃 (battle.skill) / クラスLv1 手当の祈り (battle.skill) / クラスLv5 根の拘束 (battle.skill) / クラスLv10 救護の祈り (battle.skill) / クラスLv1 水中行軍 (water.traverse) / クラスLv1 樹液の膏薬 (battle.skill) / クラスLv2 眠り花の種 (battle.skill) / クラスLv3 羊歯の隠れ路 (party.camouflage) / クラスLv4 棘垣の芽吹き (battle.skill) / クラスLv5 樹皮の鎧 (battle.skill) / クラスLv6 若葉の雨 (battle.skill) / クラスLv7 胞子の靄 (battle.skill) / クラスLv8 接ぎ木の養生 (party.heal) / クラスLv9 深根の楔 (battle.skill) / クラスLv10 鎮守の森 (battle.skill)。
 特性：{"healingPower":1.06}。即時火力や重装には向きません。
 
 ### 刻印師 (runesmith)
@@ -317,7 +317,7 @@ JobSpecとactor.job / actor.growthHistoryを分離します。職業変更はjob
 
 人物Lvごとの成長：HP 7 / MP 2.4 / STR 1.5 / VIT 1.2 / AGI 0.1 / INT 1.8。現在職の加算：なし。
 装備：weapon＝tool・staff / armor＝heavy・robe / charm＝charm。
-習得：クラスLv1 氷の符 (battle.skill) / クラスLv1 雷の符 (battle.skill) / クラスLv5 護甲刻印 (battle.skill) / クラスLv10 不動の構え (battle.skill)。
+習得：クラスLv1 氷の符 (battle.skill) / クラスLv1 雷の符 (battle.skill) / クラスLv5 護甲刻印 (battle.skill) / クラスLv10 不動の構え (battle.skill) / クラスLv1 鑿の一打 (battle.skill) / クラスLv2 石板の盾印 (battle.skill) / クラスLv3 霜刻線 (battle.skill) / クラスLv4 継ぎ目探し (trap.disarm) / クラスLv5 重心の刻印 (battle.skill) / クラスLv6 稲妻の鋲 (battle.skill) / クラスLv7 封字の槌 (battle.skill) / クラスLv8 磨紋 (battle.skill) / クラスLv9 二重護符 (battle.skill) / クラスLv10 要石の大印 (battle.skill)。
 特性：{"damageTaken":0.97}。刻印の重ね掛けで倍率は増殖しません。
 
 ### 血術師 (bloodmage)
@@ -326,7 +326,7 @@ JobSpecとactor.job / actor.growthHistoryを分離します。職業変更はjob
 
 人物Lvごとの成長：HP 7 / MP 2.8 / STR 1 / VIT 0.8 / AGI 0.2 / INT 2.5。現在職の加算：なし。
 装備：weapon＝staff・dagger / armor＝robe / charm＝charm。
-習得：クラスLv1 灯火の術 (battle.skill) / クラスLv5 血の灯 (battle.skill) / クラスLv10 祓いの光 (battle.skill)。
+習得：クラスLv1 灯火の術 (battle.skill) / クラスLv5 血の灯 (battle.skill) / クラスLv10 祓いの光 (battle.skill) / クラスLv1 血脈探知 (battle.skill) / クラスLv2 紅滴の矢 (battle.skill) / クラスLv3 赤糸の縛り (battle.skill) / クラスLv4 血糸の縫合 (battle.skill) / クラスLv5 渇きの呼気 (battle.skill) / クラスLv6 紅衣の幕 (battle.skill) / クラスLv7 血棘の列 (battle.skill) / クラスLv8 紅の鼓動 (battle.skill) / クラスLv9 欠け月の刃 (battle.skill) / クラスLv10 緋潮の満ち (battle.skill)。
 特性：{"magicPower":1.07}。HPが代償以下なら発動できず、MPも必要です。
 
 ### 巡礼者 (pilgrim)
@@ -335,10 +335,10 @@ JobSpecとactor.job / actor.growthHistoryを分離します。職業変更はjob
 
 人物Lvごとの成長：HP 7 / MP 2.3 / STR 1.4 / VIT 1.1 / AGI 0.4 / INT 1.7。現在職の加算：なし。
 装備：weapon＝staff・tool / armor＝light・robe / charm＝charm。
-習得：クラスLv1 手当の祈り (battle.skill) / クラスLv5 帰路の祈り (battle.skill) / クラスLv10 解毒 (battle.skill) / クラスLv1 旅の回復祈祷 (party.heal)。
+習得：クラスLv1 手当の祈り (battle.skill) / クラスLv5 帰路の祈り (battle.skill) / クラスLv10 解毒 (battle.skill) / クラスLv1 旅の回復祈祷 (party.heal) / クラスLv1 杖先のいなし (battle.skill) / クラスLv2 水筒の分け前 (battle.skill) / クラスLv3 路傍の道標 (party.patrol) / クラスLv4 草鞋の結び直し (battle.skill) / クラスLv5 霧除けの巡礼鈴 (party.patrol) / クラスLv6 旅衣の庇護 (battle.skill) / クラスLv7 石仏前の休息 (party.heal) / クラスLv8 朝拝の息 (battle.skill) / クラスLv9 白道照らし (battle.skill) / クラスLv10 結願の宿り (battle.skill)。
 特性：{"retreatCost":0.5}。割引は帰還印のみで、敗北時の救援費は変わりません。
 
-## 探索特技23定義
+## 探索特技62定義
 
 ### 周辺測量 (survey)
 
@@ -466,6 +466,165 @@ MP2。水没していない場所で炎を使い、隊全員の濡れを解除�
 ### 封蝋手当 (exp_wax_care)
 
 選んだ装備1個体を封蝋し、次の塩蓄積を1回だけ防ぐ。袋の装備も選べる。同名の別個体には広がらず、既に蓄積した塩は洗浄が必要。封蝋済みの個体への重ね掛けはできない。 API: gear.wax。使用場所: dungeon。
+
+### 灯下の見張り (class_skill_knight_lantern)
+
+MP5。65歩の間、敵側の先制を防ぐ。 API: party.patrol。使用場所: dungeon。
+
+### 獣道読み (class_skill_ranger_trail)
+
+MP3。現在地の周囲4マスを地図に記録。 API: map.reveal。使用場所: dungeon。
+
+### 葉隠れの歩み (class_skill_ranger_hide)
+
+MP4。36歩の間、通常遭遇率を0.65倍にする。 API: party.camouflage。使用場所: dungeon。
+
+### 細糸探り (class_skill_rogue_wire)
+
+MP3。半径2マスの隠蔽度3以下の罠を記録。 API: trap.detect。使用場所: dungeon。
+
+### 罠金具外し (class_skill_rogue_salvage)
+
+MP5。発見済みの難度6以下の罠を解除する。2回の解除で技能Lv2になり、以後は回収可能な罠から部品を拾える。 API: trap.disarm。使用場所: dungeon。
+技能Lv：1〜2。人物Lvによる習得条件とは独立。
+技能Lv2の変更：{"recover":true}。
+技能Lv2の成長条件：{"kind":"uses","count":2}。
+
+### 無音歩法 (class_skill_assassin_hush)
+
+MP3。30歩の間、通常遭遇率を0.5倍にする。 API: party.camouflage。使用場所: dungeon。
+
+### 鳥笛の警戒 (class_skill_scout_signal)
+
+MP2。45歩の間、敵側の先制を防ぐ。 API: party.patrol。使用場所: dungeon。
+
+### 先遣の標旗 (class_skill_scout_flag)
+
+MP3。24歩以内に始まる先制可能な戦闘で味方が1回先制行動。 API: party.ambush。使用場所: dungeon。
+
+### 長竿の検分 (class_skill_scout_probe)
+
+MP5。半径4マスの隠蔽度5以下の罠を記録。 API: trap.detect。使用場所: dungeon。
+
+### 挟撃の口笛 (class_skill_scout_raid)
+
+MP7。30歩以内に始まる先制可能な戦闘で味方が2回先制行動。 API: party.ambush。使用場所: dungeon。
+
+### 星図の投影 (class_magic_mage_globe)
+
+MP5。現在地の周囲6マスを地図に記録。 API: map.reveal。使用場所: dungeon。
+
+### 雪道測り (class_magic_cryomancer_drift)
+
+MP3。半径2マスの隠蔽度4以下の罠を記録。 API: trap.detect。使用場所: dungeon。
+
+### 遠雷の耳 (class_magic_stormcaller_rumble)
+
+MP3。半径4マスの隠蔽度2以下の罠を記録。 API: trap.detect。使用場所: dungeon。
+
+### 癒泉の招き (class_magic_priest_spring)
+
+MP5。生存している隊員全員のHPを25回復。 API: party.heal。使用場所: dungeon。
+
+### 行軍用の湿布 (class_skill_apothecary_poultice)
+
+MP4。生存している隊員全員のHPを22回復。 API: party.heal。使用場所: dungeon。
+
+### 旅先の蒸留 (class_skill_alchemist_still)
+
+MP3。薬効葉2個から解毒薬1個を作る。 API: inventory.convert。使用場所: town / dungeon。
+
+### 旅宿の小夜曲 (class_skill_bard_rest)
+
+MP4。生存している隊員全員のHPを20回復。 API: party.heal。使用場所: dungeon。
+
+### 靴音のカノン (class_skill_bard_march)
+
+MP4。65歩の間、敵側の先制を防ぐ。 API: party.patrol。使用場所: dungeon。
+
+### 包囲の下図 (class_skill_tactician_flank)
+
+MP4。現在地の周囲5マスを地図に記録。 API: map.reveal。使用場所: dungeon。
+
+### 待ち伏せ令 (class_skill_tactician_timing)
+
+MP5。32歩以内に始まる先制可能な戦闘で味方が1回先制行動。 API: party.ambush。使用場所: dungeon。
+
+### 足跡図写 (class_skill_surveyor_trace)
+
+MP3。現在地の周囲5マスを地図に記録。 API: map.reveal。使用場所: dungeon。
+
+### 地脈の罠見 (class_skill_surveyor_scan)
+
+MP4。半径3マスの隠蔽度4以下の罠を記録。 API: trap.detect。使用場所: dungeon。
+
+### 遠望測図 (class_skill_surveyor_chart)
+
+MP7。現在地の周囲8マスを地図に記録。 API: map.reveal。使用場所: dungeon。
+
+### 灯輪の見回り (class_skill_lantern_keeper_circle)
+
+MP3。60歩の間、敵側の先制を防ぐ。 API: party.patrol。使用場所: dungeon。
+
+### 覆い火の歩み (class_skill_lantern_keeper_hood)
+
+MP4。50歩の間、通常遭遇率を0.7倍にする。 API: party.camouflage。使用場所: dungeon。
+
+### 夜道の照覧 (class_skill_lantern_keeper_light)
+
+MP5。半径5マスの隠蔽度3以下の罠を記録。 API: trap.detect。使用場所: dungeon。
+
+### 乾物の小分け (class_skill_merchant_ration)
+
+MP4。野営糧食1個から傷薬1個を作る。 API: inventory.convert。使用場所: town / dungeon。
+
+### 夜警の交代札 (class_skill_merchant_watch)
+
+MP4。70歩の間、敵側の先制を防ぐ。 API: party.patrol。使用場所: dungeon。
+
+### 大商隊の炊き出し (class_skill_merchant_caravan)
+
+MP11・野営糧食1個。生存している隊員全員のHPを75回復。 API: party.heal。使用場所: dungeon。
+
+### 遺構の拓本 (class_skill_scholar_survey)
+
+MP4。半径2マスの隠蔽度7以下の罠を記録。 API: trap.detect。使用場所: dungeon。
+
+### 反響測定 (class_skill_scholar_echo)
+
+MP5。半径3マスの隠蔽度3以下の罠を記録。 API: trap.detect。使用場所: dungeon。
+
+### 送り香 (class_magic_exorcist_incense)
+
+MP5。40歩の間、通常遭遇率を0.55倍にする。 API: party.camouflage。使用場所: dungeon。
+
+### 夜明けの勤行 (class_magic_exorcist_vigil)
+
+MP6。生存している隊員全員のHPを42回復。 API: party.heal。使用場所: dungeon。
+
+### 羊歯の隠れ路 (class_skill_druid_fern)
+
+MP4。45歩の間、通常遭遇率を0.6倍にする。 API: party.camouflage。使用場所: dungeon。
+
+### 接ぎ木の養生 (class_magic_druid_graft)
+
+MP6。生存している隊員全員のHPを46回復。 API: party.heal。使用場所: dungeon。
+
+### 継ぎ目探し (class_skill_runesmith_hinge)
+
+MP4。難度4以下の発見済みの罠を解除。 API: trap.disarm。使用場所: dungeon。
+
+### 路傍の道標 (class_skill_pilgrim_waymark)
+
+MP3。38歩の間、敵側の先制を防ぐ。 API: party.patrol。使用場所: dungeon。
+
+### 霧除けの巡礼鈴 (class_magic_pilgrim_bell)
+
+MP4。75歩の間、敵側の先制を防ぐ。 API: party.patrol。使用場所: dungeon。
+
+### 石仏前の休息 (class_magic_pilgrim_rest)
+
+MP6。生存している隊員全員のHPを44回復。 API: party.heal。使用場所: dungeon。
 
 <!-- /generated:jobs -->
 
