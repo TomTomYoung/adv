@@ -31619,6 +31619,18 @@ export const referenceData={
       "file": "jobs.json",
       "path": [
         "jobs",
+        "warrior",
+        "grants",
+        14,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_rearguard"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
         "knight",
         "grants",
         0,
@@ -31782,6 +31794,18 @@ export const referenceData={
       ],
       "kind": "skills",
       "id": "class_skill_knight_gate"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "knight",
+        "grants",
+        14,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_rearguard"
     },
     {
       "file": "jobs.json",
@@ -34386,6 +34410,18 @@ export const referenceData={
       ],
       "kind": "skills",
       "id": "class_magic_paladin_daybreak"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "jobs",
+        "paladin",
+        "grants",
+        14,
+        "skill"
+      ],
+      "kind": "skills",
+      "id": "class_rearguard"
     },
     {
       "file": "jobs.json",
@@ -45239,6 +45275,151 @@ export const referenceData={
       ],
       "kind": "statuses",
       "id": "poison"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "weapon_sword_cut",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "weapon_sword_cut"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "weapon_sword_cut",
+        "selfEffects",
+        0,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "weapon_cut_guard"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "weapon_sword_cut",
+        "levels",
+        "3",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "physical"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "weapon_tool_split",
+        "materials",
+        "potion"
+      ],
+      "kind": "items",
+      "id": "potion"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "weapon_instrument_beat",
+        "effects",
+        0,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "weapon_beat"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "spark_sword_flash",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "spark_sword_flash"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "spark_sword_flash",
+        "learn",
+        "skills",
+        0
+      ],
+      "kind": "skills",
+      "id": "attack"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "spark_sword_flash",
+        "learn",
+        "skills",
+        1
+      ],
+      "kind": "skills",
+      "id": "power"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "spark_sword_flash",
+        "learn",
+        "skills",
+        2
+      ],
+      "kind": "skills",
+      "id": "weapon_sword_cut"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "watergate_spellblade",
+        "effects",
+        0,
+        "formula"
+      ],
+      "kind": "formulas",
+      "id": "job_flameblade"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "watergate_spellblade",
+        "selfEffects",
+        0,
+        "status"
+      ],
+      "kind": "statuses",
+      "id": "water_infusion"
+    },
+    {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_rearguard",
+        "effects",
+        0,
+        "buff"
+      ],
+      "kind": "buffs",
+      "id": "class_rearguard"
     },
     {
       "file": "jobs.json",
@@ -62399,6 +62580,12 @@ export const referenceData={
       },
       "class_brand": {
         "name": "class_brand"
+      },
+      "weapon_sword_cut": {
+        "name": "weapon_sword_cut"
+      },
+      "spark_sword_flash": {
+        "name": "spark_sword_flash"
       }
     },
     "skills": {
@@ -64435,6 +64622,24 @@ export const referenceData={
       },
       "class_magic_pilgrim_haven": {
         "name": "結願の宿り"
+      },
+      "weapon_sword_cut": {
+        "name": "払い斬り"
+      },
+      "weapon_tool_split": {
+        "name": "分包"
+      },
+      "weapon_instrument_beat": {
+        "name": "拍合わせ"
+      },
+      "spark_sword_flash": {
+        "name": "閃光斬り"
+      },
+      "watergate_spellblade": {
+        "name": "水門の魔法剣"
+      },
+      "class_rearguard": {
+        "name": "後詰め"
       }
     },
     "items": {
@@ -66877,6 +67082,15 @@ export const referenceData={
       },
       "personalSkills": {
         "name": "personalSkills"
+      },
+      "classProgression": {
+        "name": "classProgression"
+      },
+      "commandGroups": {
+        "name": "commandGroups"
+      },
+      "personalCommands": {
+        "name": "personalCommands"
       }
     },
     "buffs": {
@@ -66987,6 +67201,15 @@ export const referenceData={
       },
       "mine_vein_ward": {
         "name": "鉱脈の補強"
+      },
+      "weapon_cut_guard": {
+        "name": "払いの構え"
+      },
+      "weapon_beat": {
+        "name": "拍合わせ"
+      },
+      "class_rearguard": {
+        "name": "後詰め"
       }
     },
     "fieldAbilities": {
@@ -97972,6 +98195,48 @@ export const referenceData={
         "class_magic_pilgrim_haven"
       ]
     },
+    "skills/weapon_sword_cut": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "weapon_sword_cut"
+      ]
+    },
+    "skills/weapon_tool_split": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "weapon_tool_split"
+      ]
+    },
+    "skills/weapon_instrument_beat": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "weapon_instrument_beat"
+      ]
+    },
+    "skills/spark_sword_flash": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "spark_sword_flash"
+      ]
+    },
+    "skills/watergate_spellblade": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "watergate_spellblade"
+      ]
+    },
+    "skills/class_rearguard": {
+      "file": "jobs.json",
+      "path": [
+        "skills",
+        "class_rearguard"
+      ]
+    },
     "fieldAbilities/survey": {
       "file": "jobs.json",
       "path": [
@@ -98656,6 +98921,27 @@ export const referenceData={
       "path": [
         "buffs",
         "mine_vein_ward"
+      ]
+    },
+    "buffs/weapon_cut_guard": {
+      "file": "jobs.json",
+      "path": [
+        "buffs",
+        "weapon_cut_guard"
+      ]
+    },
+    "buffs/weapon_beat": {
+      "file": "jobs.json",
+      "path": [
+        "buffs",
+        "weapon_beat"
+      ]
+    },
+    "buffs/class_rearguard": {
+      "file": "jobs.json",
+      "path": [
+        "buffs",
+        "class_rearguard"
       ]
     },
     "items/doused_torch_stub": {

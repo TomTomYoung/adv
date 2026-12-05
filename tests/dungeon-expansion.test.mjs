@@ -1,7 +1,7 @@
 import {nextFormation} from '../src/core/battle-formation.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {data,newGame,drain,walk,pathTo,fight} from './helpers.mjs';
+import {data,newGame,drain,walk,pathTo,fight,setClassLevelForTest} from './helpers.mjs';
 import {GameEngine} from '../src/core/engine.js';
 import {dungeonActionPlan,dungeonEncounter,dungeonAbilityReason,dungeonEffectActive} from '../src/core/dungeons.js';
 import {battleSkillPlan,activeActor} from '../src/core/battle.js';
@@ -136,10 +136,12 @@ test('market toll and barter open routes persistently, merchant purchases and es
   assert.equal(run(g,'market').escort,30);assert.deepEqual(dungeonEncounter(data,g.state),{rate:.35,enemyScale:.75});g.returnTown();g.dispatch({type:'travel',region:6});assert.equal(run(g,'market').escort,0);assert.equal(saved(g,'market').paid.length,2);roundtrip(g);
 });
 
-test('a future native skill can be borrowed and level-up while borrowing neither duplicates it nor corrupts saves',()=>{
+test('a future native skill can be borrowed and class-level-up while borrowing neither duplicates it nor corrupts saves',()=>{
   const g=newGame();g.dispatch({type:'job.change',actor:'ada',job:'monk'});g.dispatch({type:'travel',region:5});const book=spec(g,'library').books.find(b=>b.skill==='breathe');at(g,book);
   assert.ok(act(g,'library','borrow',book.id,{actor:'ada',sealed:'guard'}));roundtrip(g);assert.equal(g.skills('ada').filter(id=>id==='breathe').length,1);
   g.award(0,data.system.xpBase*5*6);assert.ok(g.state.actors.ada.level>=5);roundtrip(g);assert.equal(g.skills('ada').filter(id=>id==='breathe').length,1);
+  assert.equal(g.state.actors.ada.classBattles.monk??0,0);
+  setClassLevelForTest(g,'ada',5);roundtrip(g);assert.equal(g.skills('ada').filter(id=>id==='breathe').length,1);
   assert.ok(act(g,'library','return',book.id,{actor:'ada'}));assert.ok(g.skills('ada').includes('guard'));assert.ok(g.skills('ada').includes('breathe'));roundtrip(g);
 });
 

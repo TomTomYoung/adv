@@ -14,6 +14,13 @@ export const frontlineTestData={...data,game:{...data.game,battle:{...data.game.
 export const gridTestData={...frontlineTestData,game:{...data.game,battle:{...frontlineTestData.game.battle,gridEnabled:true}}};
 export const newGridTestGame=(seed=42)=>newGame(seed,gridTestData);
 export function newGame(seed=42,content=classicTestData){const engine=new GameEngine(content,seed);drain(engine);return engine;}
+// Fixtures declare class training separately from character XP. Never infer
+// these counts inside the engine or in the shared new-game setup.
+export function setClassLevelForTest(engine,actor,level,job=engine.state.actors[actor].job){
+  const thresholds=engine.data.jobProfile.classProgression.battleThresholds;
+  assert.ok(Number.isInteger(level)&&level>=1&&level<=thresholds.length);
+  (engine.state.actors[actor].classBattles??={})[job]=thresholds[level-1];
+}
 export function drain(engine){let fuel=1000;while(['text','battle_result'].includes(engine.state.waiting?.type)||engine.state.waiting?.type==='command'&&engine.state.waiting.command==='result'){assert.ok(--fuel);engine.dispatch({type:'advance'});}}
 // Select the same physical object a test intends to inspect when several
 // nearby objects now share the message window. Never choose story decisions.

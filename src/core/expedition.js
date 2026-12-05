@@ -2,6 +2,7 @@ import {expeditionFacility} from './world-travel.js';
 import {workshopCapacity,capacityRecipePlan,claimCapacityRecipe,capacityUpgradePlan,upgradeCapacity,workshopSaveValid,workshopDefinitionErrors} from './expedition-workshop.js';
 import {expeditionFieldCards,expeditionFieldSaveValid} from './expedition-field.js';
 import {skillDefinition} from './skill-levels.js';
+import {grantAvailable} from './jobs.js';
 import {clone,isRecord,evaluate} from './expression.js';
 import {dungeonInterior} from './world.js';
 import {dungeonEntryReason} from './quest-navigation.js';
@@ -18,7 +19,7 @@ export const campTier=state=>Math.max(0,...Object.values(state.expedition?.camps
 export const expeditionShopTier=(data,state)=>Math.max(state.flags.kagaribi?.legacyShopTier??0,...data.expedition.camps.filter(c=>state.expedition?.camps[c.id]?.supply).map(c=>c.shopTier===2&&!state.expedition.camps[c.id].relay?1:c.shopTier??(c.dungeon==='kagaribi'?0:state.expedition.camps[c.id].relay?2:1)));
 export function purchasedGrants(data,state,actor){
   const a=state.actors[actor];if(!data.expedition||!a)return [];
-  return Object.keys(state.expedition?.learned[actor]??{}).filter(id=>data.expedition.products[id]?.jobs.includes(a.job)).map(skill=>({skill,level:1,api:skillDefinition(data,skill).api??'battle.skill',target:skillDefinition(data,skill).target,maxTargets:taughtTargets(data,state,actor,skill),lifetime:'equipped'}));
+  return Object.keys(state.expedition?.learned[actor]??{}).filter(id=>data.expedition.products[id]?.jobs.includes(a.job)&&skillDefinition(data,id)?.learn?.mode!=='spark').map(skill=>({skill,level:1,api:skillDefinition(data,skill).api??'battle.skill',target:skillDefinition(data,skill).target,maxTargets:taughtTargets(data,state,actor,skill),lifetime:'equipped'}));
 }
 export function addGems(state,amount){if(state.expedition)state.expedition.gems=Math.min(1e9,state.expedition.gems+amount);}
 export function battleGems(data,battle){return data.expedition?battle.enemies.reduce((sum,e)=>sum+(data.expedition.enemyGems[e.id]??0),0):0;}
@@ -28,6 +29,7 @@ export function lessonPrice(product,level){
 export function skillPurchasePlan(data,state,actor,id,level){
   const e=state.expedition,p=data.expedition?.products[id],a=state.actors[actor],skill=skillDefinition(data,id);
   if(!e||!own(data.expedition.products,id)||!own(state.actors,actor)||!p||!a||!int(level,1,3))return {ok:false,reason:'技能・人物・段階を選び直してください。'};
+  if(skill.learn?.mode==='spark')return {ok:false,reason:'閃き専用の技能は購入できません。'};
   if(state.mode!=='town'||dungeonInterior(data,state)||state.waiting||state.battle||!expeditionFacility(data,state,'skillShopLocation'))return {ok:false,reason:'町のスキル屋で習得できます。'};
   if(campTier(state)<p.tier)return {ok:false,reason:p.tier===1?'給油設備を修理すると販売が始まります。':'中継設備を起動すると販売が始まります。'};
   if(p.unlockTier&&expeditionShopTier(data,state)<p.unlockTier)return {ok:false,reason:p.unlockTier===1?'篝火4Fの給油設備を修理すると販売が始まります。':'篝火7Fの給油設備を修理し、中継を起動すると販売が始まります。'};
@@ -36,7 +38,7 @@ export function skillPurchasePlan(data,state,actor,id,level){
   if(!p.jobs.includes(a.job))return {ok:false,reason:'現在の職業ではこの技能を使えません。'};
   if(skill.weaponTypes&&!skill.weaponTypes.includes(data.items[a.equipment.weapon]?.equipmentType))return {ok:false,reason:'対応する武器を装備してから選んでください。'};
   const bought=e.learned[actor]?.[id]??0,current=bought?Math.max(bought,a.skillProgress?.[id]?.level??1):0;
-  if(!bought&&(data.jobs[a.job]?.grants??[]).some(g=>g.skill===id&&g.level<=a.level))return {ok:false,reason:'この技能は職業で習得済みです。'};
+  if(!bought&&(data.jobs[a.job]?.grants??[]).some(g=>g.skill===id&&grantAvailable(data,state,actor,g)))return {ok:false,reason:'この技能は職業で習得済みです。'};
   if(level!==current+1)return {ok:false,reason:level<=current?'この段階は習得済みです。':'一つ前の段階を習得してください。'};
   if(level>1&&!skill.levels?.[level])return {ok:false,reason:'この技能の上位教習はまだありません。'};
   const price=lessonPrice(p,level);

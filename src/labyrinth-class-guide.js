@@ -2,7 +2,7 @@ import {classSkillExampleNote, classSkillPreview} from './application/class-skil
 import {passiveText} from './application/job-passives.js';
 import {frontlineWeaponRange} from './core/frontline-targeting.js';
 import {lessonPrice} from './core/expedition.js';
-import {rangeText, weapons} from './application/ruleset-values.js';
+import {grantLevelText, rangeText, weapons} from './application/ruleset-values.js';
 import {abilityKind} from './core/ability-category.js';
 import {guideLink, tableLink} from './view/guide-links.js';
 
@@ -47,12 +47,12 @@ function comparisonTable(id, label, columns, rows) {
 }
 
 function skillTable(data, job) {
-  const rows = [...job.grants].sort((a, b) => a.level - b.level).map(grant => {
+  const rows = [...job.grants].sort((a, b) => (a.classLevel ?? a.level) - (b.classLevel ?? b.level)).map(grant => {
     const id = grant.skill, field = grant.api !== 'battle.skill', kind = abilityKind(id, field);
     const spec = (field ? data.fieldAbilities : data.skills)[id];
-    return [tableLink(spec.name, {kind, id, source:'class', owner:job.id}), classSkillPreview(data, grant), grant.level, kindNames[kind], spec.mp];
+    return [tableLink(spec.name, {kind, id, source:'class', owner:job.id}), classSkillPreview(data, grant), grantLevelText(grant), kindNames[kind], spec.mp];
   });
-  return comparisonTable('class-skills', 'クラススキル', ['技能名', '対象・効果の目安', '習得Lv', '種別', '消費MP'], rows);
+  return comparisonTable('class-skills', 'クラススキル', ['技能名', '対象・効果の目安', '習得条件', '種別', '消費MP'], rows);
 }
 
 function equipmentTable(data, job) {

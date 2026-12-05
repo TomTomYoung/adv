@@ -7,6 +7,7 @@ import {hasMonsterHabit} from '../src/core/monster-habits.js';
 import {classSkillPreview} from '../src/application/class-skill-preview.js';
 import {canEquip} from '../src/core/jobs.js';
 import {xpThreshold} from '../src/core/progression.js';
+import {classBattleThresholds} from '../src/core/skill-progression.js';
 import {newGame} from './helpers.mjs';
 
 const guide = await loadGuide(file => readFile(new URL('../' + file, import.meta.url), 'utf8').then(JSON.parse));
@@ -82,7 +83,7 @@ test('一つの帯の途中にある優先設定と、重みゼロの候補を�
   assert.ok(guideBands(data, true).find(s => s.band === band).groups.some(g => g.id === id));
 });
 
-test('実際に育成・装備したアダと図鑑の素の能力値・装備込み能力値・戦闘技能が一致する', () => {
+test('人物Lvを上げたクラスLv1のアダと図鑑の素の能力値・装備込み能力値・戦闘技能が一致する', () => {
   const engine = newGame();
   for (const level of [1, 2, 3, 5, 6, 10, 11, 100]) {
     engine.award(0, xpThreshold(guide, level - 1) - engine.state.actors.ada.xp, ['ada']);
@@ -96,6 +97,19 @@ test('実際に育成・装備したアダと図鑑の素の能力値・装備�
     assert.deepEqual(row.stats, engine.stats('ada'));
     assert.deepEqual(row.grants.filter(g => g.api === 'battle.skill').map(g => g.skill), engine.skills('ada'));
   }
+});
+
+test('図鑑は人物LvとクラスLvを独立に指定し実際のクラス習得条件で技能を絞る',()=>{
+  const engine=newGame(),job=guide.actors.ada.initialJob;
+  engine.award(0,xpThreshold(guide,9),['ada']);
+  const novice=guideActor(guide,'ada',job,10,'none',1),trained=guideActor(guide,'ada',job,10,'none',2);
+  assert.equal(novice.classLevel,1);assert.equal(novice.classBattles,0);
+  assert.equal(trained.classLevel,2);assert.equal(trained.classBattles,classBattleThresholds(guide)[1]);
+  assert.deepEqual(novice.stats,trained.stats);
+  const gated=guide.jobs[job].grants.find(grant=>grant.classLevel===2);assert.ok(gated);
+  assert.ok(!novice.grants.some(grant=>grant.skill===gated.skill));assert.ok(trained.grants.some(grant=>grant.skill===gated.skill));
+  engine.state.actors.ada.classBattles={[job]:trained.classBattles};
+  assert.deepEqual(trained.grants.filter(grant=>grant.api==='battle.skill').map(grant=>grant.skill),engine.skills('ada'));
 });
 
 test('仲間と全職の想定装備が職業条件を満たし、技能と上位武器の解放条件を参照できる', () => {

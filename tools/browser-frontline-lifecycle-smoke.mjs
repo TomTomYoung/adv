@@ -19,13 +19,14 @@ try{
   // directly; this suite checks layout/state, while browser-effects-smoke checks timing.
   await frame.evaluate(()=>{const select=document.querySelector('#effects');select.value='off';select.dispatchEvent(new Event('change',{bubbles:true}));});
   const preset=async name=>{await page.selectOption('#preset',name);await page.click('#apply-preset');await page.click('#start');await synced();};
-  const skill=async(id,target)=>{if(!await frame.locator(`[data-focus="skill:${id}"]`).count())await frame.locator('[data-focus="battle-menu:skills"]').click();await frame.locator(`[data-focus="skill:${id}"]`).click();await frame.locator(`[data-focus="front:choice:${target}"]`).click();};
+  const skill=async(id,target)=>{if(!await frame.locator(`[data-focus="skill:${id}"]`).count()){const group=await frame.evaluate(id=>battlePlaytest.model.battle.commandGroups.find(group=>group.skills.includes(id)).id,id);await frame.locator(`[data-focus="battle-menu:${group}"]`).click();}await frame.locator(`[data-focus="skill:${id}"]`).click();await frame.locator(`[data-focus="front:choice:${target}"]`).click();};
   await preset('body_retreat');assert.equal(await page.evaluate(()=>battleTester.engine.state.battle.frontline.rows),2);assert.equal(await frame.evaluate(()=>battlePlaytest.model.battle.frontline.units.filter(u=>u.state==='down').length),5);assert.doesNotMatch(await page.locator('#event-log').innerText(),/隊列交代/);
   await page.check('#diagnostics');assert.equal(await page.locator('.lab-diagnostics span').count(),25);await page.uncheck('#diagnostics');
   for(const layout of ['normal','scene']){
    await page.selectOption('#engine-layout',layout);await preset('revive_expand');await frame.waitForFunction(l=>battlePlaytest.layout===l,layout);
    const ids=await frame.evaluate(()=>battlePlaytest.engine.state.members),down='actor:'+ids[1],rear='actor:'+ids[5];
-   await frame.locator('[data-focus="battle-menu:skills"]').click();await frame.locator('[data-focus="skill:lab_revive"]').click();
+   const group=await frame.evaluate(()=>battlePlaytest.model.battle.commandGroups.find(group=>group.skills.includes('lab_revive')).id);
+   await frame.locator(`[data-focus="battle-menu:${group}"]`).click();await frame.locator('[data-focus="skill:lab_revive"]').click();
    assert.equal(await frame.locator(`[data-focus="front:choice:${rear}"]`).isEnabled(),true);assert.equal(await frame.locator(`[data-focus="front:choice:${down}"]`).count(),1);
    const before=await frame.evaluate(()=>battlePlaytest.engine.save());await frame.locator(`[data-focus="front:choice:${down}"]`).click();assert.notEqual(await frame.evaluate(()=>battlePlaytest.engine.save()),before);
    assert.equal(await frame.evaluate(()=>battlePlaytest.model.battle.frontline.rows),2);

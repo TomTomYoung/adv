@@ -1,7 +1,7 @@
 import {nextFormation} from '../src/core/battle-formation.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {data,drain} from './helpers.mjs';
+import {data,drain,setClassLevelForTest} from './helpers.mjs';
 import {GameEngine} from '../src/core/engine.js';
 import {fieldActionPlan} from '../src/core/jobs.js';
 import {cellEventKey} from '../src/core/cell-layers.js';
@@ -11,6 +11,7 @@ import {projectGame} from '../src/application/projection.js';
 import {validateSave} from '../src/core/save.js';
 function game(){
   const d=structuredClone(data),g=new GameEngine(d);drain(g);g.award(0,d.system.xpBase*9*10);
+  setClassLevelForTest(g,'nio',10);
   const m=d.maps.region_2_f1;m.objects=[];m.encounterRate=0;g.teleport(m.id,1,1,'east');g.state.discovered[m.id]=['1,1'];return {g,d,m};
 }
 function trap({d,m},id='needle',x=2,edge,reset='never'){

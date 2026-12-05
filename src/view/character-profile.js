@@ -1,6 +1,6 @@
 import {renderFrontlineFormation} from './battle-frontline.js';
 import {renderFormation} from './battle-grid.js';
-import {jobPanel,buffLabels} from './jobs.js';
+import {jobPanel,buffLabels,equipmentName} from './jobs.js';
 import {focusButton} from './focus.js';
 const make=(tag,className,text)=>{const e=document.createElement(tag);e.className=className??'';if(text!==undefined)e.textContent=text;return e;};
 const button=(label,key,fn,disabled=false)=>{const b=make('button','',label);b.type='button';b.dataset.focus=key;b.disabled=disabled;b.addEventListener('click',fn);return b;};
@@ -46,12 +46,16 @@ function profile(view,actor,m,{context,page='overview',jobs=false,onPage}){
   if(page==='overview'){
     const head=make('div','profile-heading'),text=make('div');text.append(make('h3','',`${actor.name}　Lv.${actor.level}`),make('p','profile-job',actor.class),make('p','',actor.role));head.append(view.portrait(actor,'profile-portrait'),text);content.append(head);
     if(actor.bio)content.append(make('p','profile-bio',actor.bio));
+    if(actor.classLevel!==undefined)content.append(make('p','profile-class-progress',`${actor.class} クラスLv${actor.classLevel}　実戦 ${actor.classBattles??0}回`));
+    const proficiencies=(actor.weaponProficiencies??[]).filter(entry=>entry.uses>0);if(proficiencies.length)content.append(make('p','profile-weapon-proficiency',`武器熟練：${proficiencies.map(entry=>`${equipmentName[entry.type]??entry.type} ${entry.uses}回`).join(' / ')}`));
     content.append(make('p','profile-vitals',`HP ${actor.hp}/${actor.maxHp}　MP ${actor.mp}/${actor.maxMp}`));
     content.append(make('p','profile-experience',`累積経験値 ${actor.xp}　${actor.nextXp===null?'最高レベル':`次のレベルまで ${actor.nextXp-actor.xp}`}`));
     const parameters=make('dl','profile-parameters');for(const [key,value] of Object.entries(actor.stats??{}))parameters.append(make('dt','',m.statNames?.[key]??stats[key]??key),make('dd','',String(value)));content.append(parameters);
     if(actor.statuses?.length)content.append(make('p','requirement',actor.statuses.join('・')));
     if(buffLabels(actor).length)content.append(make('p','',buffLabels(actor).join(' / ')));
-    content.append(make('h4','','戦闘時アクション'));const actions=make('div','profile-action-list');for(const skill of actor.skills??[])actions.append(make('span','badge',`${skill.name} Lv${skill.skillLevel??1}${skill.mp?` MP${skill.mp}`:''}`));content.append(actions);
+    content.append(make('h4','','戦闘時アクション'));const actions=make('div','profile-action-list'),skills=actor.skills??[];
+    const groups=actor.commandGroups?[{id:'basic',name:'基本行動',skills:skills.filter(skill=>!skill.commandGroup).map(skill=>skill.id)},...actor.commandGroups]:[{id:'skills',name:'',skills:skills.map(skill=>skill.id)}];
+    for(const group of groups){const entries=group.skills.map(id=>skills.find(skill=>skill.id===id)).filter(Boolean);if(!entries.length&&!group.declared)continue;const row=make('div','profile-command-group');row.dataset.commandGroup=group.id;if(group.name)row.append(make('span','profile-command-name',group.name));if(!entries.length)row.append(make('span','muted','戦闘技能未習得'));for(const skill of entries)row.append(make('span','badge',`${skill.name} Lv${skill.skillLevel??1}${skill.mp?` MP${skill.mp}`:''}`));actions.append(row);}content.append(actions);
     content.append(make('h4','','装備'));for(const [slot,label] of Object.entries(slots))content.append(make('p','profile-equipment',`${label}：${actor.equipment?.[slot]??'なし'}`));
   }else if(page==='jobs'){
     content.append(make('h3','',`${actor.name}の転職`));const jobsPanel=jobPanel(actor,m,intent=>view.act(intent));if(jobsPanel){jobsPanel.open=true;content.append(jobsPanel);}
@@ -64,6 +68,8 @@ function profile(view,actor,m,{context,page='overview',jobs=false,onPage}){
     const entries=[...(actor.skills??[]).filter(s=>(s.category??'skills')===page).map(s=>({...s,battle:true})),...(actor.fieldAbilities??[]).filter(s=>(s.category??'skills')===page)];
     if(!entries.length)content.append(make('p','empty',`習得している${page==='magic'?'魔法':'スキル'}はありません。`));
     for(const ability of entries){const row=make('article','profile-entry');row.append(make('h4','',`${ability.name}　技能Lv${ability.skillLevel??1}　MP${ability.mp??0}`),make('p','',ability.description));
+      if(ability.commandName)row.append(make('small','profile-skill-command muted',`${ability.battle?'戦闘コマンド':'技能項目'}：${ability.commandName}`));
+      if(ability.weaponTypes?.length)row.append(make('small','profile-skill-requirement muted',`必要な武器：${ability.weaponTypes.map(type=>equipmentName[type]??type).join(' / ')}`));
       if(ability.growth)row.append(make('small','profile-skill-growth',`次の技能Lv：${ability.growth}`));
       if(ability.battle){
         if(ability.fieldUse){

@@ -1,5 +1,6 @@
 import {statusAbilityReason} from './status-effects.js';
 import {effectiveSkill,recordSkillUse} from './skill-levels.js';
+import {learnAfterAction} from './skill-learning.js';
 import {permission,costProblem,payCost} from './jobs.js';
 import {applySkill} from './battle.js';
 import {cleanseCandidates} from './status-effects.js';
@@ -37,7 +38,8 @@ export function useFieldSkill(engine,actorId,skillId,targetId){
   const plan=fieldSkillPlan(engine,actorId,skillId,targetId);if(!plan.ok){engine.notify(plan.reason);return false;}
   payCost(engine,actorId,plan.skill);
   for(const target of plan.targets)applySkill(engine,engine.state.actors[actorId],target,plan.skill,skillId);
-  recordSkillUse(engine,actorId,skillId);
+  recordSkillUse(engine,actorId,skillId,{skill:plan.skill});
+  learnAfterAction(engine,actorId,skillId);
   engine.cue(engine.data.presentation?.bindings.skills[skillId],plan.targets.map(a=>`actor:${a.id}`));
   engine.notify(`${engine.data.actors[actorId].name}は${plan.skill.name}を使った。`);return true;
 }

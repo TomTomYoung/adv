@@ -498,7 +498,7 @@
 
 分類：身体異常・有利な状態・戦闘限定。
 持続：各Lvの持続、または戦闘終了まで。
-付与元：ウォーターエッジ (water_edge) / 水刃の滴 (medicine_water_edge)。
+付与元：ウォーターエッジ (water_edge) / 水刃の滴 (medicine_water_edge) / 水門の魔法剣 (watergate_spellblade)。
 
 #### Lv1
 

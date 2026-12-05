@@ -15354,6 +15354,9 @@
         "trap": "beacon"
       }
     ],
+    "materials": {
+      "torch": 1
+    },
     "frontlineTargeting": {
       "aim": "unit",
       "range": {
@@ -15389,9 +15392,6 @@
       },
       "trajectory": "piercing",
       "friendlyFire": false
-    },
-    "materials": {
-      "torch": 1
     }
   },
   "trap_chime": {
@@ -15453,6 +15453,10 @@
         "trap": "lifeline"
       }
     ],
+    "materials": {
+      "rope": 1,
+      "potion": 1
+    },
     "frontlineTargeting": {
       "aim": "unit",
       "range": {
@@ -15488,10 +15492,6 @@
       },
       "trajectory": "indirect",
       "friendlyFire": false
-    },
-    "materials": {
-      "rope": 1,
-      "potion": 1
     }
   },
   "trap_pendulum": {
@@ -15807,6 +15807,12 @@
         "status": "blindness"
       }
     ],
+    "selfEffects": [
+      {
+        "type": "status",
+        "status": "smokescreen"
+      }
+    ],
     "frontlineTargeting": {
       "aim": "unit",
       "range": {
@@ -15842,13 +15848,7 @@
       },
       "trajectory": "indirect",
       "friendlyFire": false
-    },
-    "selfEffects": [
-      {
-        "type": "status",
-        "status": "smokescreen"
-      }
-    ]
+    }
   },
   "saw_catch": {
     "name": "掛け刃",
@@ -35061,6 +35061,405 @@
       },
       "area": {
         "shape": "side_all"
+      },
+      "trajectory": "indirect",
+      "friendlyFire": false
+    }
+  },
+  "weapon_sword_cut": {
+    "name": "払い斬り",
+    "description": "MP3。剣で通常攻撃の基礎威力85%の攻撃。3巡以内に自分が受ける物理攻撃1回を20%軽減。剣の関係行動10回で習得。",
+    "mp": 3,
+    "target": "enemy",
+    "effects": [
+      {
+        "type": "damage",
+        "formula": "weapon_sword_cut",
+        "element": "physical"
+      }
+    ],
+    "selfEffects": [
+      {
+        "type": "buff",
+        "buff": "weapon_cut_guard"
+      }
+    ],
+    "weaponTypes": [
+      "sword"
+    ],
+    "learn": {
+      "mode": "practice",
+      "weaponType": "sword",
+      "uses": 10
+    },
+    "maxSkillLevel": 3,
+    "levels": {
+      "2": {
+        "mp": 2
+      },
+      "3": {
+        "effects": [
+          {
+            "type": "damage",
+            "formula": "physical",
+            "element": "physical"
+          }
+        ]
+      }
+    },
+    "levelUp": {
+      "2": {
+        "kind": "uses",
+        "count": 20
+      },
+      "3": {
+        "kind": "uses",
+        "count": 80
+      }
+    },
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 5
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 2
+      },
+      "area": {
+        "shape": "single"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    },
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 1
+      },
+      "area": {
+        "shape": "single"
+      },
+      "trajectory": "direct",
+      "friendlyFire": false
+    }
+  },
+  "weapon_tool_split": {
+    "name": "分包",
+    "description": "MP2と傷薬1個。薬箱を使い、HP割合の低い生存者2人へ傷薬の半量を配る。道具の関係行動10回で習得。",
+    "mp": 2,
+    "target": "all_allies",
+    "effects": [
+      {
+        "type": "heal",
+        "amount": 45,
+        "scale": 0.5,
+        "itemHealing": true
+      }
+    ],
+    "materials": {
+      "potion": 1
+    },
+    "maxTargets": 2,
+    "selection": "lowest_hp_ratio",
+    "weaponTypes": [
+      "tool"
+    ],
+    "fieldUse": true,
+    "learn": {
+      "mode": "practice",
+      "weaponType": "tool",
+      "uses": 10
+    },
+    "maxSkillLevel": 1,
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 2
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 2
+      },
+      "area": {
+        "shape": "side_all"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    },
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 5
+      },
+      "area": {
+        "shape": "side_all"
+      },
+      "trajectory": "indirect",
+      "friendlyFire": false
+    }
+  },
+  "weapon_instrument_beat": {
+    "name": "拍合わせ",
+    "description": "MP2。楽器で味方1人を支援し、次の行動機会まで物理威力15%上昇。楽器の関係行動10回で習得。",
+    "mp": 2,
+    "target": "ally",
+    "effects": [
+      {
+        "type": "buff",
+        "buff": "weapon_beat"
+      }
+    ],
+    "weaponTypes": [
+      "instrument"
+    ],
+    "commandGroup": "songs",
+    "learn": {
+      "mode": "practice",
+      "weaponType": "instrument",
+      "uses": 10
+    },
+    "maxSkillLevel": 1,
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 2
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 2
+      },
+      "area": {
+        "shape": "single"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    },
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 4
+      },
+      "area": {
+        "shape": "single"
+      },
+      "trajectory": "indirect",
+      "friendlyFire": false
+    }
+  },
+  "spark_sword_flash": {
+    "name": "閃光斬り",
+    "description": "MP5。剣で異なる敵2体までを通常攻撃の基礎威力125%で攻撃。剣15回以後、攻撃・強打・払い斬り実行時に4%で閃く。確定習得なし。",
+    "mp": 5,
+    "target": "all_enemies",
+    "maxTargets": 2,
+    "effects": [
+      {
+        "type": "damage",
+        "formula": "spark_sword_flash",
+        "element": "physical"
+      }
+    ],
+    "weaponTypes": [
+      "sword"
+    ],
+    "learn": {
+      "mode": "spark",
+      "weaponType": "sword",
+      "uses": 15,
+      "skills": [
+        "attack",
+        "power",
+        "weapon_sword_cut"
+      ],
+      "chance": 0.04
+    },
+    "maxSkillLevel": 1,
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 5
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 2
+      },
+      "area": {
+        "shape": "side_all"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    },
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 1
+      },
+      "area": {
+        "shape": "row"
+      },
+      "trajectory": "piercing",
+      "friendlyFire": false
+    }
+  },
+  "watergate_spellblade": {
+    "name": "水門の魔法剣",
+    "description": "MP4。魔法剣士が水切り剣で水属性の斬撃を行い、自分に3巡の水属性付与。水切り剣の関係行動20回で習得。",
+    "mp": 4,
+    "target": "enemy",
+    "effects": [
+      {
+        "type": "damage",
+        "formula": "job_flameblade",
+        "element": "water"
+      }
+    ],
+    "selfEffects": [
+      {
+        "type": "status",
+        "status": "water_infusion"
+      }
+    ],
+    "weaponTypes": [
+      "sword"
+    ],
+    "equippedItem": "exp_t2_sword",
+    "allowedJobs": [
+      "spellblade"
+    ],
+    "commandGroup": "sword_arts",
+    "learn": {
+      "mode": "practice",
+      "weapon": "exp_t2_sword",
+      "uses": 20
+    },
+    "maxSkillLevel": 1,
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 5
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 2
+      },
+      "area": {
+        "shape": "single"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    },
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 1,
+        "max": 1
+      },
+      "area": {
+        "shape": "single"
+      },
+      "trajectory": "direct",
+      "friendlyFire": false
+    }
+  },
+  "class_rearguard": {
+    "name": "後詰め",
+    "description": "MP3。味方1人が3巡以内に受ける物理攻撃1回を30%軽減。戦士・騎士・聖騎士のクラスLv2で習得。",
+    "mp": 3,
+    "target": "ally",
+    "effects": [
+      {
+        "type": "buff",
+        "buff": "class_rearguard"
+      }
+    ],
+    "allowedJobs": [
+      "warrior",
+      "knight",
+      "paladin"
+    ],
+    "maxSkillLevel": 1,
+    "frontlineTargeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 2
+      },
+      "allyRange": {
+        "min": 0,
+        "max": 2
+      },
+      "area": {
+        "shape": "single"
+      },
+      "friendlyFire": false,
+      "resolution": "simultaneous",
+      "order": "front_to_back",
+      "reevaluate": "alive",
+      "damageSeries": {
+        "mode": "constant",
+        "basis": "power",
+        "start": 1,
+        "step": 0
+      }
+    },
+    "targeting": {
+      "aim": "unit",
+      "range": {
+        "min": 0,
+        "max": 4
+      },
+      "area": {
+        "shape": "single"
       },
       "trajectory": "indirect",
       "friendlyFire": false

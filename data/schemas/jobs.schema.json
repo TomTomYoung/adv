@@ -157,6 +157,29 @@
           ]
         }
       },
+      "commandGroups": {
+        "type": "array",
+        "minItems": 1,
+        "uniqueItems": true,
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "not": {
+            "enum": [
+              "__proto__",
+              "prototype",
+              "constructor",
+              "items",
+              "attack",
+              "guard",
+              "escape",
+              "move",
+              "basic"
+            ]
+          }
+        }
+      },
       "grants": {
         "type": "array",
         "minItems": 1,
@@ -171,6 +194,34 @@
               "type": "integer",
               "minimum": 1,
               "maximum": 30
+            },
+            "classLevel": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "legacyActorLevel": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000000000
+            },
+            "commandGroup": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[a-z][a-z0-9_]{0,63}$",
+              "not": {
+                "enum": [
+                  "__proto__",
+                  "prototype",
+                  "constructor",
+                  "items",
+                  "attack",
+                  "guard",
+                  "escape",
+                  "move",
+                  "basic"
+                ]
+              }
             },
             "api": {
               "enum": [
@@ -223,7 +274,17 @@
             "maxTargets",
             "lifetime"
           ],
-          "additionalProperties": false
+          "additionalProperties": false,
+          "if": {
+            "required": [
+              "legacyActorLevel"
+            ]
+          },
+          "then": {
+            "required": [
+              "classLevel"
+            ]
+          }
         }
       }
     },

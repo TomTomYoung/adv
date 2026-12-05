@@ -13,6 +13,8 @@ import {trapsValid} from './battle-traps.js';
 import {battleTurnSaveErrors} from './battle-turns.js';
 import {scoutingSaveErrors} from './scouting.js';
 import {skillProgressErrors} from './skill-levels.js';
+import {skillProgressionSaveErrors} from './skill-progression.js';
+import {migrateLegacyClassSkills,skillLearningStateErrors} from './skill-learning.js';
 import {occurrenceSaveErrors} from './event-occurrence.js';
 import {mapChangesErrors} from './map-mutations.js';
 import {statusStateErrors} from './status-effects.js';
@@ -309,6 +311,11 @@ function migrateMonsterActions(save,data){
   return updated??save;
 }
 
+function migrateSkillProgression(save,data){
+  if(!data.jobProfile?.classProgression||!isRecord(save?.state?.actors)||!Object.values(save.state.actors).some(a=>isRecord(a)&&a.classBattles===undefined))return save;
+  const upgraded=clone(save);
+  return migrateLegacyClassSkills(data,upgraded.state)?upgraded:save;
+}
 export function migrateSave(original,data){
   original = migrateMonsterActions(migrateTwoHeadedOgres(original,data),data);
   // The old cap allowed excess XP. Validate the previous state before applying
@@ -326,9 +333,9 @@ export function migrateSave(original,data){
       }
     }
     upgraded.levelCap=data.system.maxLevel;
-    return upgraded;
+    return migrateSkillProgression(upgraded,data);
   }
-  return migrateScenarioSave(original,data);
+  return migrateSkillProgression(migrateScenarioSave(original,data),data);
 }
 function migrateScenarioSave(original,data){
   let edition;
@@ -398,7 +405,7 @@ export function validateSave(save,data){
     if(typeof v==='number'&&!Number.isFinite(v))fail('数値不正');
     if(v&&typeof v==='object')for(const [key,value] of Object.entries(v)){if(['__proto__','constructor','prototype'].includes(key))fail('予約キー不正');checkPlain(value,depth+1);}
   };checkPlain(s);
-  errors.push(...worldTravelSaveErrors(data,s),...scoutingSaveErrors(data,s),...skillProgressErrors(data,s),...occurrenceSaveErrors(data,s),...mapChangesErrors(data,s),...treasureSaveErrors(data,s));
+  errors.push(...worldTravelSaveErrors(data,s),...scoutingSaveErrors(data,s),...skillProgressErrors(data,s),...skillProgressionSaveErrors(data,s),...skillLearningStateErrors(data,s),...occurrenceSaveErrors(data,s),...mapChangesErrors(data,s),...treasureSaveErrors(data,s));
   if(data.game.recordVersion===1&&!recordsValid(s.records,data))fail('戦績状態不正');
   if(data.game.inspectionVersion===1)errors.push(...validateInspections(s,data));
   if(data.game.fieldEventVersion===1)errors.push(...validateFieldReactions(data,s));
