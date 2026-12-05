@@ -11,7 +11,7 @@ import {decorateFeedback} from '../src/presentation-design.js';
 import {defaultPresentation} from '../src/presentation-presets.js';
 import {feedbackDelay} from '../src/feedback-timing.js';
 
-function battle(){const g=newGame(311);g.state.members=['ada'];g.state.partyFormation=nextFormation(g.state.members,g.state.partyFormation);g.startBattle('wild_pair_1',{win:[],lose:[],escape:[]},{naturalPreemptive:false});for(const e of g.state.battle.enemies){e.hp=1000;e.ai=[{priority:1,skill:'attack',target:'weakest'}];}return g;}
+function battle(){const g=newGame(311);g.state.members=['ada'];g.state.partyFormation=nextFormation(g.state.members,g.state.partyFormation);g.startBattle('wild_pair_1',{win:[],lose:[],escape:[]},{naturalPreemptive:false});for(const e of g.state.battle.enemies){e.hp=1000;delete e.habits;e.ai=[{priority:1,skill:'attack',target:'weakest'}];}return g;}
 
 test('view and audio delays share the render origin and never schedule in the past',()=>{
   assert.equal(100+feedbackDelay({startedAt:80},130,100),160+feedbackDelay({startedAt:80},130,160));

@@ -2,7 +2,7 @@
 
 全 210 本・659 結末。作品版 1.34.0。更新日: 2026-12-03。
 
-<!-- quest-catalog-source:325e82a2705b78c36a7bda6b592925dc673823b97ef97c2af9088464f8e7c7a1 -->
+<!-- quest-catalog-source:55932e8d081905eadff5fe58d7ce05543a88c7e5a4ce26887f3eda6975a6d0b6 -->
 
 表示順の正本は [quest-order.json](../../authoring/quest-order.json) です。掲載順と表示番号はこの一覧から決まり、見出し・リンク・進行状態の内部IDは固定です。
 
