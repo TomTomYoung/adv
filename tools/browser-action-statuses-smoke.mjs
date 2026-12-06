@@ -36,7 +36,8 @@ try{
     },{mode,battleMode});
     assert.equal(await page.locator('[data-focus="skill:attack"]').isDisabled(),false);
     assert.equal(await page.locator('[data-focus="skill:guard"]').isDisabled(),false);
-    await page.locator('[data-focus="battle-menu:skills"]').click();
+    const magicCommand=await page.evaluate(()=>view.model.battle.commandGroups.find(group=>group.skills.includes('fire')).id);
+    await page.locator(`[data-focus="battle-menu:${magicCommand}"]`).click();
     assert.equal(await page.locator('[data-focus="skill:fire"]').isDisabled(),true);
     assert.match(await page.locator('[data-focus="skill:fire"]').getAttribute('title'),/呪文封印/);
     await page.locator('[data-focus="battle:back"]').click();

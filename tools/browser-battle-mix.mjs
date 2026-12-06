@@ -5,6 +5,7 @@ import path from 'node:path';
 import {newGame} from '../tests/helpers.mjs';
 import {abilityCategory} from '../src/core/ability-category.js';
 import {nextFormation} from '../src/core/battle-formation.js';
+import {projectGame} from '../src/application/projection.js';
 
 function installRecorder(save){
   localStorage.setItem('lantern-archive:v1:scenario:saves',JSON.stringify({schemaVersion:1,preference:'e1',active:'e1',editions:{e1:{auto:save}}}));
@@ -93,7 +94,11 @@ export async function captureBattleMix(browser,base,output,name,{checkSelection=
         return sounded;
       };
     });
-    if(skill!=='attack')await page.locator('[data-focus="battle-menu:skills"]').click();
+    if(skill!=='attack'){
+      const group=projectGame(engine).battle.commandGroups.find(group=>group.skills.includes(skill));
+      assert.ok(group,skill);
+      await page.locator(`[data-focus="battle-menu:${group.id}"]`).click();
+    }
     await page.locator(`[data-focus="skill:${skill}"]`).click();
     await page.evaluate(()=>battleCapture.begin());
     await page.waitForTimeout(350);

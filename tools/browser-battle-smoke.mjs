@@ -25,7 +25,7 @@ try{
     applyTheme(THEME_DEFAULT);const data=await loadContent(),g=new GameEngine(data,29);while(g.state.waiting?.type==='text')g.dispatch({type:'advance'});
     // This suite exercises the Classic command and target menus in both renderers.
     g.dispatch({type:'battle.mode.set',mode:'classic'});
-    g.dispatch({type:'travel',dungeon:'kagaribi'});g.startBattle('wild_pair_1',{win:[],lose:[],escape:[]});g.state.actors.sera.hp=10;
+    g.dispatch({type:'travel',dungeon:'kagaribi'});g.startBattle('wild_pair_1',{win:[],lose:[],escape:[]},{battleMode:'classic',naturalPreemptive:false});g.state.actors.sera.hp=10;
     const intents=[],dispatch=intent=>{intents.push(intent);const changed=g.dispatch(intent);view.render(projectGame(g));return changed;};
     const ui={status(){},soundEnabled:()=>false,effectsMode:()=> 'off',menu(){},help(){}};
     const view=new SceneView(document.querySelector('#app'),dispatch,ui);
@@ -38,10 +38,11 @@ try{
   const reach=async key=>{for(let n=0;n<50;n++){if(await focus()===key)return;await page.keyboard.press('ArrowDown');}assert.fail(`unreachable: ${key}`);};
   const height=()=>page.locator('.scene-dock').evaluate(e=>e.getBoundingClientRect().height);
   const fixed=await height(),saved=await page.evaluate(()=>g.save());await shot('01-actions');
-  assert.deepEqual(await page.locator('.battle-actions button').allTextContents(),['攻撃','防御','スキル','アイテム','逃走']);
-  await reach('battle-menu:skills');await page.keyboard.press('Enter');const skillFocus=await focus();await shot('02-skills');
+  const menu=await page.evaluate(()=>{const skills=view.model.battle.skills,groups=view.model.battle.commandGroups,skill=skills.find(skill=>!['attack','guard'].includes(skill.id)&&skill.enabled&&['enemy','ally'].includes(skill.target));return {names:groups.map(group=>group.name),id:groups.find(group=>group.skills.includes(skill.id)).id,skill:skill.id};});
+  assert.deepEqual(await page.locator('.battle-actions button').allTextContents(),['攻撃','防御',...menu.names,'アイテム','逃走']);
+  await reach('battle-menu:'+menu.id);await page.keyboard.press('Enter');await reach('skill:'+menu.skill);const skillFocus=await focus();await shot('02-skills');
   await page.keyboard.press('Enter');await shot('03-targets');assert.equal(await page.locator('.battle-targets').count(),1);
-  await page.keyboard.press('Escape');assert.equal(await focus(),skillFocus);await page.keyboard.press('Escape');assert.equal(await focus(),'battle-menu:skills');
+  await page.keyboard.press('Escape');assert.equal(await focus(),skillFocus);await page.keyboard.press('Escape');assert.equal(await focus(),'battle-menu:'+menu.id);
   assert.equal(await page.evaluate(()=>g.save()),saved);
   await reach('battle-menu:items');await page.keyboard.press('Enter');await reach('battle-item:potion');await page.keyboard.press('Enter');
   await reach('target:sera');const count=await page.evaluate(()=>g.state.inventory.potion);assert.equal(await page.evaluate(()=>intents.length),0);
@@ -51,13 +52,14 @@ try{
   // Synthetic projected menu only: exercise overflow without changing game content or learning skills.
   await page.evaluate(()=>{
     const m=projectGame(g),sample=m.battle.skills.find(s=>s.id==='attack');
-    m.battle.skills.push(...Array.from({length:24},(_,i)=>({...sample,id:`stress_${i}`,name:`確認用スキル ${i+1}`,cost:'MP4'})));
+    const entries=Array.from({length:24},(_,i)=>({...sample,id:`stress_${i}`,name:`確認用スキル ${i+1}`,cost:'MP4',commandGroup:'stress',commandName:'確認用の技'}));
+    m.battle.skills.push(...entries);m.battle.commandGroups.push({id:'stress',name:'確認用の技',order:90,skills:entries.map(skill=>skill.id),available:true,declared:true});
     m.battle.log=Array.from({length:6},(_,i)=>`戦闘メッセージ ${i+1}。行動の結果を確認する。`);
     window.stress=m;view.battleMenu=null;view.render(m);
   });
   for(const [width,h] of [[1280,856],[900,700],[390,844],[320,568],[844,390]]){
     await page.setViewportSize({width,height:h});await page.evaluate(()=>{view.battleMenu=null;view.pendingBattleAction=null;view.render(stress);});await settle();
-    const before=await height();await reach('battle-menu:skills');await page.keyboard.press('Enter');await reach('skill:stress_23');await settle();
+    const before=await height();await reach('battle-menu:stress');await page.keyboard.press('Enter');await reach('skill:stress_23');await settle();
     assert.equal(await height(),before);assert.ok(await page.locator('.battle-actions').evaluate(e=>e.scrollTop>0&&e.scrollHeight>e.clientHeight));
     const bounds=await page.evaluate(()=>{
       const rect=s=>{const r=document.querySelector(s).getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,height:r.height};};

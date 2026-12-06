@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {installDOM} from './view-dom.mjs';
-import {newGame,goTownLocation} from './helpers.mjs';
+import {newGame,goTownLocation,setClassLevelForTest} from './helpers.mjs';
 import {projectGame} from '../src/application/projection.js';
 import {replaceView} from '../src/view/view-layout.js';
 import {handleGameKey} from '../src/view/keyboard.js';
@@ -119,6 +119,7 @@ for(const layout of ['scene','classic']){
   });
   test(`${layout}: group recovery uses one party label and applies to all members`,()=>{
     const c=screen(layout);try{
+      setClassLevelForTest(c.g,'sera',10);
       c.g.award(0,3600);c.g.state.actors.ada.statuses=['poison','wet'];c.g.state.actors.nio.statuses=['poison'];
       c.view.profileActor='sera';c.view.profilePage='magic';c.panel('profile');
       const entry=c.root.querySelector('[data-field-skill="purify"]'),rows=entry.querySelectorAll('.profile-field-target');
@@ -131,6 +132,7 @@ for(const layout of ['scene','classic']){
   });
   test(`${layout}: self healing on the skills page keeps focus when the same action remains usable`,()=>{
     const c=screen(layout);try{
+      setClassLevelForTest(c.g,'ada',10,'monk');
       c.g.award(0,3600);assert.ok(c.g.dispatch({type:'job.change',actor:'ada',job:'monk'}));c.g.state.actors.ada.hp=1;
       c.view.profileActor='ada';c.view.profilePage='skills';c.panel('profile');
       const entry=c.root.querySelector('[data-field-skill="breathe"]');assert.equal(entry.querySelectorAll('.profile-field-target').length,1);

@@ -2,7 +2,9 @@ import {MONSTER_HABITS} from '../../src/core/monster-habits.js';
 import {validatePresentationDesign} from '../../src/presentation-design.js';
 import {encounterGridProperties,targetingSchema,frontlineTargetingSchema,battleRulesSchema,battleGridPresentationSchema} from './battle-grid-schemas.js';
 import {actionStatusProperties} from './status-schemas.js';
-import {skillLevelProperties,scoutingProperties,preemptiveSchema} from './skill-schemas.js';
+import {skillLevelProperties,scoutingProperties,preemptiveSchema,skillPermissionProperties,skillAcquisitionProperties,skillProfileProperties} from './skill-schemas.js';
+import {skillAcquisitionDefinitionErrors} from '../../src/core/job-validation.js';
+import {skillLevelDefinitionErrors} from '../../src/core/skill-levels.js';
 import {effectSchema} from './studio/supplemental.js';
 import {statusDefinitionsErrors} from '../../src/core/status-effects.js';
 import {reliefParametersValid} from '../../src/core/cell-behaviors.js';
@@ -21,8 +23,8 @@ const actor=obj({id:str,name:str,stats,skills:array(str),initialEquipment:{...ar
 const enemy=obj({undead:bool,frontlineDefeat:{enum:['remove','remain']},preemptive:preemptiveSchema,id:str,name:str,sprite:str,stats},['id','name','sprite','stats']);
 const encounter=obj({...encounterGridProperties,preemptive:preemptiveSchema,id:str,text:str,escape:bool,enemies:{...array(str),minItems:1}},['text','escape','enemies']);
 const status=obj({...actionStatusProperties,name:str,stepDamage:uint,turnDamage:uint},['name']);
-const ability=obj({...skillLevelProperties(effectSchema),...scoutingProperties,id:str,name:str,api:str,target:str,mp:uint,hp:uint,materials:dict(uint)},['id','name','api','target','mp']);
-const skill=obj({selection:{enum:['lowest_hp_ratio','random_distinct']},projectile:bool,hitCount:{type:'integer',minimum:1,maximum:8},targeting:targetingSchema,frontlineTargeting:frontlineTargetingSchema,...skillLevelProperties(effectSchema),name:str,mp:uint,target:str,effects:array(effectSchema),selfEffects:array(effectSchema)},['name','mp','target','effects']);
+const ability=obj({...skillLevelProperties(effectSchema),...scoutingProperties,...skillPermissionProperties,id:str,name:str,api:str,target:str,mp:uint,hp:uint,materials:dict(uint)},['id','name','api','target','mp']);
+const skill=obj({selection:{enum:['lowest_hp_ratio','random_distinct']},projectile:bool,hitCount:{type:'integer',minimum:1,maximum:8},targeting:targetingSchema,frontlineTargeting:frontlineTargetingSchema,...skillLevelProperties(effectSchema),...skillAcquisitionProperties,name:str,mp:uint,target:str,effects:array(effectSchema),selfEffects:array(effectSchema)},['name','mp','target','effects']);
 const outcome=obj({label:str,text:str,gold:uint,xp:uint,gems:{...uint,maximum:1e9}},['label','text','gold','xp']);
 export const browserRead=async path=>{const r=await fetch(new URL(`../../${path}`,import.meta.url),{cache:'no-cache'});if(!r.ok)throw Error(`読込失敗: ${path} (${r.status})`);return path.startsWith('config/')?r.text():r.json();};
 export function createDefinitions(read=browserRead){
@@ -42,7 +44,7 @@ export function createDefinitions(read=browserRead){
     if(family==='bundle')shape=obj({images:dict(str),services:array(obj({id:str,label:str,detail:str,script:str,interior:bool},['id','label','detail','script'])),maps:mapValues,scripts,items:dict(item),enemies:dict(enemy),encounters:dict(encounter),statuses:dict(status),shopGoods:goods,mapOpenings:array(point),mapKnown:dict(array(str))},entry.file==='dungeon-content.json'?['maps','scripts','items','enemies','encounters','statuses','shopGoods','mapOpenings','mapKnown']:['maps','scripts','items','enemies','encounters']);
     if(family==='voxel')shape=obj({maps:mapValues,scripts});
     if(family==='terrain')shape=obj({mapOpenings:array(point),items:dict(item),shopGoods:goods});
-    if(family==='jobs')shape=obj({gridProfiles:dict(targetingSchema),frontlineProfiles:dict(frontlineTargetingSchema),battle:battleRulesSchema,version:str,profile:obj({skillActions:array(str),personalSkills:dict(dict({type:'integer',minimum:1})),commonSkills:array(str),legacyGrowth:stats,equipmentTypes:dict(array(str)),statNames:dict(str)},['commonSkills','legacyGrowth','equipmentTypes','statNames']),initialJobs:dict(str),jobs:await schema('jobs'),buffs:await schema('buffs'),fieldAbilities:dict(ability),skills:dict(skill),formulas:dict({$ref:'#/$defs/value'}),items:dict(item),equipmentPatches:dict({type:'object'}),shopGoods:goods,skillCues:dict(str)});
+    if(family==='jobs')shape=obj({gridProfiles:dict(targetingSchema),frontlineProfiles:dict(frontlineTargetingSchema),battle:battleRulesSchema,version:str,profile:obj({...skillProfileProperties,skillActions:array(str),personalSkills:dict(dict({type:'integer',minimum:1})),commonSkills:array(str),legacyGrowth:stats,equipmentTypes:dict(array(str)),statNames:dict(str)},['commonSkills','legacyGrowth','equipmentTypes','statNames']),initialJobs:dict(str),jobs:await schema('jobs'),buffs:await schema('buffs'),fieldAbilities:dict(ability),skills:dict(skill),formulas:dict({$ref:'#/$defs/value'}),items:dict(item),equipmentPatches:dict({type:'object'}),shopGoods:goods,skillCues:dict(str)});
     if(family==='entities')shape=obj({version:str,source:str,examples:str,monsters:array({...enemy,properties:{...enemy.properties,region:{type:'integer',minimum:1,maximum:10},skill:str},required:[...enemy.required,'region','skill']}),actors:dict(actor)});
     if(family==='presentation'){
       const score=obj({name:str,use:str,instrument:str,gain:{type:'number',minimum:0,maximum:1},notes:array(obj({pitch:{type:'integer',minimum:0,maximum:127},start:{type:'number',minimum:0},seconds:{type:'number',exclusiveMinimum:0},velocity:{type:'integer',minimum:0,maximum:127}}))});
@@ -104,7 +106,18 @@ export function createValidator(read=browserRead){
         let p=id;const seen=new Set();while(value[p]){if(seen.has(p)){fail([id,'parent'],'親子関係が循環しています。');break;}seen.add(p);p=value[p].parent;}
       }
     }
-    if(entry.family==='jobs')for(const [actor,job] of Object.entries(value.initialJobs))if(!Object.hasOwn(value.jobs,job))fail(['initialJobs',actor],'職業IDがjobsにありません。');
+    if(entry.family==='jobs'){
+      for(const [actor,job] of Object.entries(value.initialJobs))if(!Object.hasOwn(value.jobs,job))fail(['initialJobs',actor],'職業IDがjobsにありません。');
+      const [actors,items,skills,system,expedition]=await Promise.all(['actors','items','skills','system','expedition'].map(id=>read(`data/${id}.json`)));
+      const mergedItems={...items};
+      for(const [id,patch] of Object.entries(value.equipmentPatches??{}))if(Object.hasOwn(mergedItems,id))mergedItems[id]={...mergedItems[id],...patch};
+      Object.assign(mergedItems,value.items);
+      const data={actors,items:mergedItems,skills:{...skills,...value.skills},fieldAbilities:value.fieldAbilities,jobs:value.jobs,jobProfile:value.profile,system,expedition};
+      errors.push(...skillAcquisitionDefinitionErrors(data));
+      // The JSON schema checks shape; runtime rules check referenced IDs and
+      // class levels against the author's current threshold array.
+      if(!errors.length)for(const [id,spec] of Object.entries({...data.skills,...data.fieldAbilities}))errors.push(...skillLevelDefinitionErrors(data,id,spec));
+    }
     if(entry.family==='presentation')for(const [id,c] of Object.entries(value.cues)){for(const effect of [...c.effects,...[c.battle?.anticipation,c.battle?.actorAnticipation,c.battle?.projectile].filter(Boolean)])if(!Object.hasOwn(value.effects,effect))fail(['cues',id,'effects'],'効果がありません: '+effect);if(c.sound&&!Object.hasOwn(value.sounds,c.sound))fail(['cues',id,'sound'],'SEがありません: '+c.sound);}
     if(entry.family==='cells')for(const [id,preset] of Object.entries(value.presets))if(!reliefParametersValid(preset.parameters))fail(['presets',id,'parameters'],'くぼみの深さ・水面高さを確認してください。水面は底より上に設定します。');
     if(entry.family==='cells')for(const [id,map] of Object.entries(value.maps)){

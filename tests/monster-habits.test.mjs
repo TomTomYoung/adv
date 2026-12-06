@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {gridTestData as data,drain} from './helpers.mjs';
+import {gridTestData as data,drain,setClassLevelForTest} from './helpers.mjs';
 import {GameEngine} from '../src/core/engine.js';
 import {activeActor,applySkill} from '../src/core/battle.js';
 import {applyStatus,applyStatusClock,removeStatus,statusAccuracy,statusLevel} from '../src/core/status-effects.js';
@@ -147,6 +147,7 @@ test('範囲魔法1回で灯蛾3匹が引火し、攻撃者自身も生きてい
   const g=game([moth,moth,moth],'classic',g=>{
     g.state.actors.il.job='pyromancer';
     g.award(0,xpThreshold(g.data,4),['il']);
+    setClassLevelForTest(g,'il',5);
     g.state.actors.il.hp=g.stats('il').hp;
   });
   const b=g.state.battle;

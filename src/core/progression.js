@@ -1,6 +1,6 @@
 import {syncSkillGrowth} from './skill-levels.js';
 import {removeStatus} from './status-effects.js';
-import {actorStats,knownSkills,grantsFor} from './jobs.js';
+import {actorStats,knownSkills,grantsFor,grantAvailable} from './jobs.js';
 export const xpThreshold=(data,level)=>data.system.xpBase*level*(level+1);
 export const experienceRecipients=state=>state.members.filter(id=>state.actors[id].hp>0);
 // The last entry repeats through the level cap. A stronger party earns less from shallow floors.
@@ -22,13 +22,13 @@ export function awardExperience(engine,xp,recipients=experienceRecipients(engine
     actor.xp=Math.min(1e9,actor.xp+(typeof xp==='number'?xp:xp[id]));
     while(actor.level<data.system.maxLevel&&actor.xp>=xpThreshold(data,actor.level)){
       const before=actorStats(data,state,id,false);
-      const learned=new Set([...knownSkills(data,state,id),...grantsFor(data,state,id).filter(g=>g.level<=actor.level).map(g=>g.skill)]);
+      const learned=new Set([...knownSkills(data,state,id),...grantsFor(data,state,id).filter(g=>grantAvailable(data,state,id,g)).map(g=>g.skill)]);
       actor.level++;
       if(data.jobs)actor.growthHistory[actor.job]=(actor.growthHistory[actor.job]??0)+1;
       const after=actorStats(data,state,id,false);
       // Preserve the existing level-up recovery, only for this character.
       actor.hp=after.hp;actor.mp=after.mp;removeStatus(actor);
-      const skills=[...new Set([...knownSkills(data,state,id),...grantsFor(data,state,id).filter(g=>g.level<=actor.level).map(g=>g.skill)])].filter(skill=>!learned.has(skill));
+      const skills=[...new Set([...knownSkills(data,state,id),...grantsFor(data,state,id).filter(g=>grantAvailable(data,state,id,g)).map(g=>g.skill)])].filter(skill=>!learned.has(skill));
       levels.push({actor:id,level:actor.level,growth:Object.fromEntries(Object.keys(before).map(key=>[key,after[key]-before[key]])),skills});
     }
   }

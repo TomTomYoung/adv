@@ -9,7 +9,10 @@ import {DAMAGE_ELEMENTS} from './damage-components.js';
 import {damageDefinitionErrors,resistanceDefinitionErrors} from './damage-validation.js';
 function* levelVariants(spec){yield spec;if(!isRecord(spec))return;let current={...spec};for(let n=2;n<=Math.min(20,maxSkillLevel(spec));n++){current={...current,...spec.levels?.[n]};yield current;}}
 import {isRecord} from './expression.js';
-import {STAT_KEYS,FIELD_APIS,SKILL_EFFECTS,grantsFor,canEquip} from './jobs.js';
+import {STAT_KEYS,FIELD_APIS,SKILL_EFFECTS,grantsFor,canEquip,grantAvailable} from './jobs.js';
+import {skillLearningDefinitionErrors} from './skill-learning.js';
+import {skillCommandErrors} from './skill-commands.js';
+import {classBattleThresholds} from './skill-progression.js';
 export const ELEMENTS=DAMAGE_ELEMENTS;
 const integer=(n,min,max)=>Number.isInteger(n)&&n>=min&&n<=max;
 const own=(object,key)=>typeof key==='string'&&Object.hasOwn(object??{},key);
@@ -17,6 +20,35 @@ const list=(value)=>Array.isArray(value)&&new Set(value).size===value.length;
 const finite=(n,min,max)=>Number.isFinite(n)&&n>=min&&n<=max;
 const forbidden=new Set(['__proto__','prototype','constructor']);
 const passiveRules={physicalPower:[.1,3],magicPower:[.1,3],damageTaken:[.1,3],healingPower:[.1,3],itemHealing:[.1,3],revealRadius:[1,8],trapDamage:[0,1],encounterRate:[.1,1],escapeBonus:[0,.5],lightSaveEvery:[2,100],shopDiscount:[0,.5],retreatCost:[0,1]};
+export function classProgressionDefinitionErrors(data){
+  const progression=data.jobProfile?.classProgression;if(progression===undefined)return [];
+  if(!isRecord(progression)||Object.keys(progression).some(k=>k!=='battleThresholds'))return ['classProgression: クラス成長の定義不正'];
+  const thresholds=progression.battleThresholds;
+  if(!Array.isArray(thresholds)||!thresholds.length||thresholds[0]!==0||thresholds.some((n,i)=>!integer(n,0,1e9)||i>0&&n<=thresholds[i-1]))return ['classProgression.battleThresholds: 先頭0の厳密昇順の戦闘回数が必要です'];
+  return [];
+}
+// Shared by runtime content validation and the authoring editor. New metadata
+// must be validated against the same references and fixed spark-only rules.
+export function skillAcquisitionDefinitionErrors(data){
+  const errors=classProgressionDefinitionErrors(data);if(errors.length)return errors;
+  errors.push(...skillCommandErrors(data));
+  const jobs=Object.values(data.jobs??{}),validJobs=jobs.every(j=>isRecord(j)&&Array.isArray(j.grants)&&j.grants.every(isRecord));
+  if(validJobs&&isRecord(data.skills)&&Object.values(data.skills).every(isRecord)){
+    if(!Array.isArray(data.jobProfile?.equipmentTypes?.weapon))errors.push('equipmentTypes.weapon: 武器種一覧が必要です');
+    else errors.push(...skillLearningDefinitionErrors(data));
+  }
+  for(const [id,skill] of Object.entries(data.fieldAbilities??{}))for(const [field,definitions] of [['allowedJobs',data.jobs],['allowedActors',data.actors]]){
+    const values=skill?.[field];if(values!==undefined&&(!list(values)||!values.length||values.some(key=>!own(definitions,key))))errors.push(`${id}: 使用資格の参照不正`);
+  }
+  const maximum=classBattleThresholds(data).length;
+  for(const [id,job] of Object.entries(data.jobs??{}))for(const grant of Array.isArray(job?.grants)?job.grants:[]){
+    if(!isRecord(grant))continue;
+    if(grant.classLevel!==undefined&&!integer(grant.classLevel,1,maximum))errors.push(`jobs.${id}: 必要クラスLvが戦闘閾値の範囲外です`);
+    if(grant.legacyActorLevel!==undefined&&(grant.classLevel===undefined||!integer(grant.legacyActorLevel,1,data.system?.maxLevel??100)))errors.push(`jobs.${id}: 旧人物Lvの記録には有効なクラスLvと人物Lvが必要です`);
+    if(Object.keys(grant).some(k=>!['skill','level','classLevel','legacyActorLevel','commandGroup','api','target','maxTargets','lifetime'].includes(k)))errors.push(`jobs.${id}: 未知の技能許可項目`);
+  }
+  return errors;
+}
 export function skillDefinitionErrors(data,skill){
   const errors=[],fail=m=>errors.push(m);
   if(!isRecord(skill))return ['技能定義がありません'];
@@ -63,7 +95,7 @@ export function skillDefinitionErrors(data,skill){
   if(skill.hitCount!==undefined && !(integer(skill.hitCount,1,8) && skill.target==='enemy'))fail('攻撃回数不正');
   if(skill.projectile!==undefined && typeof skill.projectile!=='boolean')fail('投射指定不正');
   if(skill.requiresAnalyzed!==undefined&&typeof skill.requiresAnalyzed!=='boolean')fail('解析条件不正');
-  if(skill.weaponTypes!==undefined&&(!list(skill.weaponTypes)||!skill.weaponTypes.length||skill.weaponTypes.some(t=>!data.jobProfile?.equipmentTypes.weapon.includes(t))))fail('必要武器不正');
+  if(skill.weaponTypes!==undefined&&(!list(skill.weaponTypes)||!skill.weaponTypes.length||skill.weaponTypes.some(t=>!data.jobProfile?.equipmentTypes?.weapon?.includes(t))))fail('必要武器不正');
   if(skill.equippedItem!==undefined&&!data.items[skill.equippedItem]?.slot)fail('必要媒体不正');
   if(skill.materials!==undefined&&(!isRecord(skill.materials)||Object.entries(skill.materials).some(([id,n])=>!own(data.items,id)||!integer(n,1,data.system.maxStack))))fail('材料不正');
   if(skill.effects?.some(e=>e.type==='cover')&&skill.target!=='ally')fail('かばう対象不正');
@@ -83,6 +115,8 @@ export function validateJobs(data){
   for(const id of Object.keys(data.skills))if(own(data.fieldAbilities,id))fail(id,'戦闘・探索技能のID重複');
   for(const spec of [...Object.values(data.enemies),...Object.values(data.encounters)])if(spec.preemptive!==undefined&&!preemptiveValid(spec.preemptive))fail(spec.id??'encounter','先制定義不正');
   if(!isRecord(profile)||!isRecord(profile.equipmentTypes)||!list(profile.commonSkills))return ['職業プロファイル不正'];
+  const classErrors=classProgressionDefinitionErrors(data);if(classErrors.length)return [...errors,...classErrors];
+  errors.push(...skillAcquisitionDefinitionErrors(data));
   if (profile.personalSkills !== undefined) {
     if (!isRecord(profile.personalSkills)) fail('personalSkills','隊員別技能の定義が不正です');
     else for (const [actor, skills] of Object.entries(profile.personalSkills)) {
@@ -174,7 +208,7 @@ export function validateJobState(data,state){
   const source=(record)=>{
     const actor=state.actors[record.sourceActor],job=data.jobs[record.sourceJob],skill=effectiveSkill(data,state,record.sourceActor,record.sourceSkill);
     if(skill){const base=data.skills[record.sourceSkill],stages=[base,...Object.entries(base.levels??{}).filter(([n])=>Number(n)<=skillLevel(state,record.sourceActor,record.sourceSkill)).map(([,v])=>v)];skill.effects=stages.flatMap(v=>v.effects??[]);skill.selfEffects=stages.flatMap(v=>v.selfEffects??[]);}
-    return actor&&state.members.includes(record.sourceActor)&&actor.job===record.sourceJob&&job&&grantsFor(data,state,record.sourceActor).some(g=>g.skill===record.sourceSkill&&g.api==='battle.skill'&&g.level<=actor.level)&&skill;
+    return actor&&state.members.includes(record.sourceActor)&&actor.job===record.sourceJob&&job&&grantsFor(data,state,record.sourceActor).some(g=>g.skill===record.sourceSkill&&g.api==='battle.skill'&&grantAvailable(data,state,record.sourceActor,g))&&skill;
   };
   const seen=new Set();
   for(const record of b.buffs){

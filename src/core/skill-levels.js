@@ -1,5 +1,6 @@
 import {isRecord} from './expression.js';
-import {grantsFor} from './jobs.js';
+import {grantsFor,grantAvailable} from './jobs.js';
+import {weaponProficiency,classBattleCount,classLevel,classBattleThresholds,recordWeaponUse,WEAPON_TYPE_NAMES} from './skill-progression.js';
 
 const owns=(o,k)=>typeof k==='string'&&Object.hasOwn(o??{},k);
 const int=(n,min=0,max=1e9)=>Number.isInteger(n)&&n>=min&&n<=max;
@@ -7,7 +8,7 @@ const safe=k=>typeof k==='string'&&/^[\w./:-]{1,160}$/.test(k)&&!['__proto__','c
 export const skillDefinition=(data,id)=>owns(data.skills,id)?data.skills[id]:owns(data.fieldAbilities,id)?data.fieldAbilities[id]:null;
 export const skillLevel=(state,actor,id)=>state.actors[actor]?.skillProgress?.[id]?.level??1;
 export const maxSkillLevel=spec=>spec?.maxSkillLevel??3;
-export const skillLearned=(data,state,actor,id)=>Boolean(state.actors[actor]&&grantsFor(data,state,actor).some(g=>g.skill===id&&g.level<=state.actors[actor].level));
+export const skillLearned=(data,state,actor,id)=>Boolean(state.actors[actor]&&grantsFor(data,state,actor).some(g=>g.skill===id&&grantAvailable(data,state,actor,g)));
 export function effectiveSkill(data,state,actor,id){
   const spec=skillDefinition(data,id);if(!spec)return null;
   // Each level is a delta from the previous level; identity and permission never change.
@@ -22,6 +23,9 @@ function conditionMet(engine,actor,id,c,event,rolls){
     case 'actor_level':return a.level>=c.level;
     case 'uses':return (a.skillProgress?.[c.skill??id]?.uses??0)>=c.count;
     case 'weapon_uses':return count('weapons',c.weapon)>=c.count;
+    case 'weapon_proficiency':return weaponProficiency(state,actor,c.weaponType)>=c.count;
+    case 'class_level':return classLevel(data,state,actor,c.job)>=c.level;
+    case 'class_battles':return classBattleCount(state,actor,c.job)>=c.count;
     case 'action_uses':return count('actions',c.action)>=c.count;
     case 'event':return Boolean(state.events[c.event]);
     case 'flag':return state.flags[c.flag]===(c.value??true);
@@ -41,7 +45,7 @@ function increment(actor,group,key,count=1){const counters=(actor.skillCounters?
 export function advanceSkills(engine,actor,event=null){
   const {data,state}=engine,a=state.actors[actor];if(!a)return [];
   const grown=[];
-  for(const id of new Set(grantsFor(data,state,actor).filter(g=>g.level<=a.level).map(g=>g.skill))){
+  for(const id of new Set(grantsFor(data,state,actor).filter(g=>grantAvailable(data,state,actor,g)).map(g=>g.skill))){
     const spec=skillDefinition(data,id),level=skillLevel(state,actor,id),condition=spec?.levelUp?.[level+1];
     // At most one stage per evaluation and one random trial per real action.
     if(level<maxSkillLevel(spec)&&condition&&conditionMet(engine,actor,id,condition,event,new Map())){
@@ -51,9 +55,10 @@ export function advanceSkills(engine,actor,event=null){
   return grown;
 }
 export function syncSkillGrowth(engine){for(const id of Object.keys(engine.state.actors))advanceSkills(engine,id);}
-export function recordSkillUse(engine,actor,id,{weapon=false,action}={}){
-  const a=engine.state.actors[actor],p=progress(a,id);p.uses=Math.min(1e9,p.uses+1);
-  const weaponId=weapon?a.equipment.weapon:null;if(weaponId)increment(a,'weapons',weaponId);
+export function recordSkillUse(engine,actor,id,options={}){
+  if(options.secondary)return;
+  const {weapon=false,action}=options,a=engine.state.actors[actor],p=progress(a,id);p.uses=Math.min(1e9,p.uses+1);
+  const type=recordWeaponUse(engine,actor,id,options),weaponId=weapon||type?a.equipment.weapon:null;
   if(action)increment(a,'actions',action);
   advanceSkills(engine,actor,{skill:id,...(weaponId?{weapon:weaponId}:{}),...(action?{action}:{})});
 }
@@ -72,6 +77,9 @@ function conditionText(data,state,actor,id,c,progressOnly=false){
     case 'actor_level':return `人物Lv ${a.level}/${c.level}`;
     case 'uses':return `${name(c.skill??id)}の使用 ${(a.skillProgress?.[c.skill??id]?.uses??0)}/${c.count}回`;
     case 'weapon_uses':return `${data.items[c.weapon].name}の使用 ${counter('weapons',c.weapon)}/${c.count}回`;
+    case 'weapon_proficiency':return `${WEAPON_TYPE_NAMES[c.weaponType]??c.weaponType}熟練 ${weaponProficiency(state,actor,c.weaponType)}/${c.count}回`;
+    case 'class_level':return `${data.jobs[c.job].name} クラスLv ${classLevel(data,state,actor,c.job)}/${c.level}`;
+    case 'class_battles':return `${data.jobs[c.job].name}での戦闘 ${classBattleCount(state,actor,c.job)}/${c.count}回`;
     case 'action_uses':return `${c.action} ${counter('actions',c.action)}/${c.count}回`;
     case 'training':return `訓練 ${counter('training',c.skill??id)}/${c.count}回`;
     case 'skill':return progressOnly?'':`${name(c.skill)} 技能Lv${c.level??1}`;
@@ -95,9 +103,12 @@ export function skillLevelDefinitionErrors(data,id,spec){
   const visit=(c,depth=0)=>{
     if(!isRecord(c)||depth>12){fail('技能成長条件不正');return;}
     if(c.all||c.any){const key=c.all?'all':'any',list=c[key];if(Object.keys(c).length!==1||!Array.isArray(list)||!list.length||list.length>16)fail('技能成長条件の結合不正');else list.forEach(v=>visit(v,depth+1));return;}
-    const keys={actor_level:['level'],uses:['skill','count'],weapon_uses:['weapon','count'],action_uses:['action','count'],event:['event'],flag:['flag','value'],training:['skill','count'],skill:['skill','level'],companion:['actor'],random:['on','id','chance']}[c.kind];
+    const keys={actor_level:['level'],uses:['skill','count'],weapon_uses:['weapon','count'],weapon_proficiency:['weaponType','count'],class_level:['job','level'],class_battles:['job','count'],action_uses:['action','count'],event:['event'],flag:['flag','value'],training:['skill','count'],skill:['skill','level'],companion:['actor'],random:['on','id','chance']}[c.kind];
     if(!keys||Object.keys(c).some(k=>k!=='kind'&&!keys.includes(k))){fail('未知の技能成長条件');return;}
-    if(['uses','weapon_uses','action_uses','training'].includes(c.kind)&&!int(c.count,1))fail('成長回数不正');
+    if(['uses','weapon_uses','weapon_proficiency','class_battles','action_uses','training'].includes(c.kind)&&!int(c.count,1))fail('成長回数不正');
+    if(c.kind==='weapon_proficiency'&&!data.jobProfile?.equipmentTypes?.weapon?.includes(c.weaponType))fail('成長武器種参照不正');
+    if(['class_level','class_battles'].includes(c.kind)&&!owns(data.jobs,c.job))fail('成長職業参照不正');
+    if(c.kind==='class_level'&&!int(c.level,1,classBattleThresholds(data).length))fail('成長クラスLv不正');
     if(c.kind==='actor_level'&&!int(c.level,1,data.system.maxLevel))fail('成長人物Lv不正');
     if((c.kind==='skill'||c.skill!==undefined)&&!skillDefinition(data,c.skill))fail('成長技能参照不正');
     if(c.kind==='skill'&&(!int(c.level??1,1,maxSkillLevel(skillDefinition(data,c.skill)??{}))))fail('前提技能Lv不正');

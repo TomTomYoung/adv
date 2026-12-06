@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {data,drain} from './helpers.mjs';
+import {data,drain,setClassLevelForTest} from './helpers.mjs';
 import {GameEngine} from '../src/core/engine.js';
 import {activeActor,applySkill,battleAction,battleSkillPlan,endBattle,instinctCast} from '../src/core/battle.js';
 import {bestiaryTurn} from '../src/core/bestiary-combat.js';
@@ -29,6 +29,7 @@ for(const mode of ['classic','frontline']){
   test(mode+' 斥候が煙幕を張り、魔術師が風払いを通常の行動欄から使える',()=>{
     const g=game(mode,'saw_mantis','stone_beetle'),b=g.state.battle,[e]=b.enemies;
     const scout=g.state.actors.nio,mage=g.state.actors.il;
+    setClassLevelForTest(g,'nio',3);
     const key=u=>mode==='frontline'?unitKey(u):u.instance??u.id;
     b.turnQueue=[unitKey(scout),unitKey(mage),unitKey(e)];b.turnIndex=0;
     const mp=scout.mp;assert.ok(battleAction(g,{action:'skill',skill:'throw_smoke',target:key(scout)}));

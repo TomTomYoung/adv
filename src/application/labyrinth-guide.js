@@ -2,7 +2,8 @@ import {habitActiveAtLevel} from '../core/monster-habits.js';
 import {enemyFormation} from '../core/battle-frontline.js';
 import {encounterPortraits} from './encounter-portraits.js';
 import {bandEncounters, bandWeights, encounterEnemyStats, encounterWeightsForFloor, rosterMinimumLevel} from '../core/encounter-groups.js';
-import {actorStats, canEquip, grantsFor} from '../core/jobs.js';
+import {actorStats, canEquip, grantsFor, grantAvailable} from '../core/jobs.js';
+import {classBattleThresholds} from '../core/skill-progression.js';
 import {readContentJson} from '../core/read-content-json.js';
 
 export async function loadGuide(read = readContentJson) {
@@ -121,13 +122,17 @@ export function guideGear(data, actor, job, level, mode) {
   return {stage, equipment, requirement};
 }
 
-export function guideActor(data, id, job, level, mode) {
+export function guideActor(data, id, job, level, mode, trainingLevel = 1) {
   const gear = guideGear(data, id, job, level, mode);
-  const actor = {id, level, job, growthHistory: {[job]: level - 1}, equipment: {}, statuses: []};
+  const thresholds=classBattleThresholds(data);
+  const index=Math.max(0,Math.min(thresholds.length-1,Number.isFinite(trainingLevel)?Math.trunc(trainingLevel)-1:0));
+  const battles=thresholds[index];
+  // Character growth and class training are independent simulation inputs.
+  const actor = {id, level, job, growthHistory: {[job]: level - 1}, classBattles:{[job]:battles}, equipment: {}, statuses: []};
   const state = {actors: {[id]: actor}};
   const base = actorStats(data, state, id, false);
   actor.equipment = gear.equipment;
   const stats = actorStats(data, state, id, false);
-  const grants = grantsFor(data, state, id).filter(g => g.level <= level);
-  return {base, stats, gear, grants};
+  const grants = grantsFor(data, state, id).filter(g => grantAvailable(data,state,id,g));
+  return {base, stats, gear, grants, classLevel:index+1, classBattles:battles};
 }
