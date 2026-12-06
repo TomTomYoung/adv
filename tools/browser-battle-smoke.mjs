@@ -23,6 +23,8 @@ try{
   await page.evaluate(async()=>{
     const {loadContent}=await import('./src/core/loader.js'),{GameEngine}=await import('./src/core/engine.js'),{projectGame}=await import('./src/application/projection.js'),{SceneView}=await import('./src/view/scene-view.js'),{handleGameKey}=await import('./src/view/keyboard.js'),{applyTheme,THEME_DEFAULT}=await import('./src/view/theme.js');
     applyTheme(THEME_DEFAULT);const data=await loadContent(),g=new GameEngine(data,29);while(g.state.waiting?.type==='text')g.dispatch({type:'advance'});
+    // This suite exercises the Classic command and target menus in both renderers.
+    g.dispatch({type:'battle.mode.set',mode:'classic'});
     g.dispatch({type:'travel',dungeon:'kagaribi'});g.startBattle('wild_pair_1',{win:[],lose:[],escape:[]});g.state.actors.sera.hp=10;
     const intents=[],dispatch=intent=>{intents.push(intent);const changed=g.dispatch(intent);view.render(projectGame(g));return changed;};
     const ui={status(){},soundEnabled:()=>false,effectsMode:()=> 'off',menu(){},help(){}};
@@ -36,7 +38,7 @@ try{
   const reach=async key=>{for(let n=0;n<50;n++){if(await focus()===key)return;await page.keyboard.press('ArrowDown');}assert.fail(`unreachable: ${key}`);};
   const height=()=>page.locator('.scene-dock').evaluate(e=>e.getBoundingClientRect().height);
   const fixed=await height(),saved=await page.evaluate(()=>g.save());await shot('01-actions');
-  assert.deepEqual(await page.locator('.battle-actions button').allTextContents(),['攻撃','防御','スキル','アイテム','移動（専用）','逃走']);
+  assert.deepEqual(await page.locator('.battle-actions button').allTextContents(),['攻撃','防御','スキル','アイテム','逃走']);
   await reach('battle-menu:skills');await page.keyboard.press('Enter');const skillFocus=await focus();await shot('02-skills');
   await page.keyboard.press('Enter');await shot('03-targets');assert.equal(await page.locator('.battle-targets').count(),1);
   await page.keyboard.press('Escape');assert.equal(await focus(),skillFocus);await page.keyboard.press('Escape');assert.equal(await focus(),'battle-menu:skills');
@@ -90,6 +92,7 @@ try{
       const ui={status(){},soundEnabled:()=>false,effectsMode:()=> 'off',menu(){},help(){}};
       window.reset=()=>{
         window.view?.destroy();window.g=new GameEngine(data,29);while(g.state.waiting?.type==='text')g.dispatch({type:'advance'});
+        g.dispatch({type:'battle.mode.set',mode:'classic'});
         g.dispatch({type:'travel',dungeon:'kagaribi'});g.teleport('kagaribi_f1',3,1,'west');
         window.intents=[];window.dispatch=intent=>{intents.push(intent);const changed=g.dispatch(intent);if(changed)view.render(projectGame(g));return changed;};
         window.view=new SceneView(document.querySelector('#app'),dispatch,ui);view.render(projectGame(g));

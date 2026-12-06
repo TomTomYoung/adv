@@ -77,7 +77,7 @@ try{
     await page.evaluate(()=>h.walk(13,5));await cross('salome_road_gate');assert.equal(await page.evaluate(()=>h.g.state.townLocation),'e2_academy');
     await settlementCheckpoint(page,{location:'e2_academy',asset:'salome_gate',layout,width,output});
     assert.equal(await page.evaluate(()=>h.g.state.worldTravel.visited.salome),true);assert.deepEqual(await page.evaluate(()=>h.g.state.worldTravel.registrations),{});
-    await click('サロメの補給店');await click('携行油を補充する（無料）');assert.equal(await page.evaluate(()=>h.g.state.light),90);
+    await click('サロメの道具屋');await click('携行油を補充する（無料）');assert.equal(await page.evaluate(()=>h.g.state.light),90);
     await click('サロメ・学門前へ戻る');await click('サロメの共同依頼所');await click('依頼掲示板を見る');
     assert.equal(await page.locator('.quest-card').count(),60);
     await page.locator('.quest-card').filter({has:page.getByRole('heading',{name:'借りたままの一冊',exact:true})}).getByRole('button',{name:'依頼を受ける',exact:true}).click();

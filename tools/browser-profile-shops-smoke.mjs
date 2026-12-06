@@ -110,7 +110,7 @@ try{
       await noOverflow('.shop-panel',`${name}/${label}`);await settle();
       await page.screenshot({path:path.join(output,`${name}-${equipment?'equipment':'goods'}.png`)});
       await page.keyboard.press('Escape');assert.equal(await page.evaluate(()=>h.view.tab),'location');
-      await clickLocation('篝火広場へ戻る');assert.equal(await page.evaluate(()=>h.g.state.townLocation),home);
+      await clickLocation('灯帰り・篝火広場へ戻る');assert.equal(await page.evaluate(()=>h.g.state.townLocation),home);
       checks.push({name,kind:equipment?'equipment':'goods',stock:stock.length,purchase:true,crossStoreRejected:true,returnedHome:true});
     }
   }

@@ -373,7 +373,10 @@ function drawGrowth(id, job, selected, mode) {
     if (level === selected) tr.classList.add('picked');
     for (const k of STAT_KEYS) tr.insertCell().textContent = row.stats[k];
     tr.insertCell().textContent = equipmentText(row.gear);
-    tr.insertCell().textContent = row.grants.filter(g => g.level === level).map(skillName).join('、') || '―';
+    const learned = row.grants.filter(grant => grant.level === level);
+    tr.insertCell().textContent = learned.map(grant =>
+      (grant.api === 'battle.skill' ? data.skills : data.fieldAbilities)[grant.skill].name
+    ).join('、') || '―';
   }
   scroll.append(table);
   container.replaceChildren(scroll);

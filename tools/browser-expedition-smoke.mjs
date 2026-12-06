@@ -117,7 +117,7 @@ try{
   assert.equal(await page.evaluate(()=>g.state.gold),workshopBefore.gold-170);assert.equal(await page.evaluate(()=>g.state.inventory.exp_t2_sword),workshopBefore.count+1);
   await page.screenshot({path:path.join(output,`workshop-${layout}-${width}.png`)});
   await page.getByRole('button',{name:layout==='scene'?'閉じる':'町・施設',exact:true}).click();
-  await page.getByRole('button',{name:'篝火広場へ戻る',exact:true}).click();
+  await page.getByRole('button',{name:'灯帰り・篝火広場へ戻る',exact:true}).click();
   await page.getByRole('button',{name:'道具屋',exact:true}).click();
   await page.getByRole('button',{name:'補給・容器改修を見る',exact:true}).click();
   await page.getByRole('button',{name:'携行容量330へ改修 — 120G',exact:true}).click();assert.equal(await page.evaluate(()=>g.state.expedition.capacity),330);assert.equal(await page.evaluate(()=>g.state.gold),workshopBefore.gold-290);
