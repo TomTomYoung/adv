@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {newGame} from '../tests/helpers.mjs';
+import {abilityCategory} from '../src/core/ability-category.js';
 import {nextFormation} from '../src/core/battle-formation.js';
 import {projectGame} from '../src/application/projection.js';
 
@@ -69,6 +70,7 @@ function waveFile(samples,rate){
 }
 
 export async function captureBattleMix(browser,base,output,name,{checkSelection=true,actor='ada',skill='attack',impactFile='se_chip_contact.wav'}={}){
+  const spell=abilityCategory(skill)==='magic';
   const engine=newGame(7311);
   engine.state.members=[actor];
   engine.state.partyFormation=nextFormation(engine.state.members,engine.state.partyFormation);
@@ -83,17 +85,30 @@ export async function captureBattleMix(browser,base,output,name,{checkSelection=
     await page.locator('[data-focus="skill:attack"]').waitFor();
     await page.locator('[data-audio-toggle]').click();
     await page.waitForFunction(()=>battleCapture.played.some(e=>e.file==='battle-v2.ogg'));
-    if(skill!=='attack'){const group=projectGame(engine).battle.commandGroups.find(group=>group.skills.includes(skill));assert.ok(group,skill);await page.locator(`[data-focus="battle-menu:${group.id}"]`).click();}
+    if(checkSelection&&spell)await page.evaluate(async()=>{
+      const {BattleSound}=await import('./src/application/battle-sound.js');
+      const play=BattleSound.prototype.play;
+      BattleSound.prototype.play=function(event){
+        const sounded=play.call(this,event);
+        if(sounded&&event.synth==='ally_cast_start')battleCapture.played.push({file:event.synth,time:this.context.currentTime});
+        return sounded;
+      };
+    });
+    if(skill!=='attack'){
+      const group=projectGame(engine).battle.commandGroups.find(group=>group.skills.includes(skill));
+      assert.ok(group,skill);
+      await page.locator(`[data-focus="battle-menu:${group.id}"]`).click();
+    }
     await page.locator(`[data-focus="skill:${skill}"]`).click();
     await page.evaluate(()=>battleCapture.begin());
     await page.waitForTimeout(350);
     await page.locator('[data-focus="target:enemy_0"]').click();
-    await page.waitForFunction(()=>battleCapture.played.filter(e=>e.file.endsWith('.wav')).length>=4);
+    await page.waitForFunction(()=>battleCapture.played.some(e=>e.file==='se_chip_enemy.wav')&&battleCapture.played.at(-1)?.file==='se_chip_contact.wav');
     await page.waitForTimeout(550);
     const {pcm,rate,played}=await page.evaluate(()=>battleCapture.end());
-    const events=played.filter(e=>e.file.endsWith('.wav'));
+    const events=played.filter(e=>e.file.endsWith('.wav')||e.file==='ally_cast_start');
     if(checkSelection){
-      assert.deepEqual(events.map(e=>e.file),['se_chip_ally.wav',impactFile,'se_chip_enemy.wav','se_chip_contact.wav']);
+      assert.deepEqual(events.map(e=>e.file),[spell?'ally_cast_start':'se_chip_ally.wav',impactFile,'se_chip_enemy.wav','se_chip_contact.wav']);
       for(const [start,hit] of [[0,1],[2,3]])assert.ok(events[hit].time-events[start].time>.12 && events[hit].time-events[start].time<.4,JSON.stringify(events));
     }
     assert.ok(pcm.length>rate*2 && pcm.some(v=>Math.abs(v)>600),'recorded mix is empty or silent');

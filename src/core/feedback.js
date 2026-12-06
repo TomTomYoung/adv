@@ -16,7 +16,7 @@ export function describeTarget(engine,key='scene'){
   }
   return {key};
 }
-export function emitFeedback(engine,{effects=[],sound=null,targets=['scene'],source,at=engine.feedback.clock,gain=1,phase,action,attackStart,timeline}){
+export function emitFeedback(engine,{effects=[],sound=null,targets=['scene'],source,at=engine.feedback.clock,gain=1,phase,action,attackStart,castStart,timeline}){
   const f=engine.feedback;
   if(f.events.length>=64){
     // Optional monster tells must never displace a resolved strike.
@@ -24,10 +24,10 @@ export function emitFeedback(engine,{effects=[],sound=null,targets=['scene'],sou
     if(optional<0)throw Error('一度の演出数が多すぎます');
     f.events.splice(optional,1);
   }
-  f.events.push({effects:[...effects],sound,targets:targets.map(t=>describeTarget(engine,t)),...(source?{source:describeTarget(engine,source)}:{}),...(phase?{phase}:{}),...(timeline?{timeline}:{}),...(attackStart?{attackStart:true}:{}),...(action?{action}:{}),at:Math.min(5000,Math.max(0,at)),gain});
+  f.events.push({effects:[...effects],sound,targets:targets.map(t=>describeTarget(engine,t)),...(source?{source:describeTarget(engine,source)}:{}),...(phase?{phase}:{}),...(timeline?{timeline}:{}),...(attackStart?{attackStart:true}:{}),...(castStart?{castStart:true}:{}),...(action?{action}:{}),at:Math.min(5000,Math.max(0,at)),gain});
 }
 // Battle results are already resolved. This schedules presentation only; no waits or RNG.
-export function playBattleCue(engine,id,source,targets,attacking=false,action,hitIndex=0){
+export function playBattleCue(engine,id,source,targets,attacking=false,action,hitIndex=0,casting=false){
   const cue=engine.data.presentation?.cues[id];if(!cue)return;
   const start=engine.feedback.clock,travel=cue.battle?.impact??0;
   const ally=source.key.startsWith('actor:');
@@ -35,8 +35,9 @@ export function playBattleCue(engine,id,source,targets,attacking=false,action,hi
   const impact=start+Math.max(travel,lead),motion=impact-travel;
   if(cue.battle?.anticipation){
     const effects=[ally?(cue.battle.actorAnticipation??'actor_strike'):cue.battle.anticipation];
-    emitFeedback(engine,{effects:motion>start?[]:effects,targets:[source],source:targets[0],at:start,phase:'windup',action,attackStart:attacking});
-    if(motion>start)emitFeedback(engine,{effects,targets:[source],source:targets[0],at:motion,phase:'anticipation'});
+    const repeatCast=casting&&hitIndex>0;
+    if(!repeatCast)emitFeedback(engine,{effects:motion>start?[]:effects,targets:[source],source:targets[0],at:start,phase:'windup',action,attackStart:attacking,castStart:casting});
+    if(motion>start||repeatCast)emitFeedback(engine,{effects,targets:[source],source:targets[0],at:motion,phase:'anticipation'});
   }
   if(cue.battle?.projectile)emitFeedback(engine,{effects:[cue.battle.projectile],source,targets,at:motion,phase:'flight'});
   const missed=targets.length>0&&targets.every(t=>t.missed),guarded=targets.length>0&&targets.every(t=>t.guarded&&!t.partialBlock&&!(t.healing>0));
