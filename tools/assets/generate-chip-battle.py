@@ -31,17 +31,17 @@ def pulse_cue(notes, duty, body):
             phase += 2 * pi * pitch / RATE
             edge = min(1, (i + 1) / 22, (frames - i) / 24)
             pulse = sum(g * sin(n * phase) for n, g in harmonics)
-            tone = pulse + body * sin(phase / 2)
+            tone = .62 * pulse + body * (sin(phase / 2) + .52 * sin(phase / 4))
             result.append(tanh(1.15 * tone) * edge * (.84 + .16 * exp(-t / .009)) * (1 if step < 3 else .93))
     return result
 
 
 def contact():
-    # Clock a 15-bit noise register at stepped rates. The short pitched knock gives the hit weight.
+    # Clock a 15-bit noise register at stepped rates. The midrange rasp and low resonances continue after the blade catches.
     result = []
-    reg, frac, prev, hp, angle = 0x4e35, 0.0, 0.0, 0.0, 0.0
+    reg, frac, prev, hp, angle, rasp = 0x4e35, 0.0, 0.0, 0.0, 0.0, 0.0
     for hz, ms, level in [(8300, 12, 1), (4400, 25, .98), (2600, 31, .93), (3550, 25, .88),
-                          (1700, 36, .77), (940, 28, .60), (510, 31, .36)]:
+                          (1700, 36, .77), (940, 28, .60), (510, 31, .36), (460, 45, .24)]:
         for _ in range(round(ms * RATE / 1000)):
             t = len(result) / RATE
             frac += hz / RATE
@@ -51,12 +51,15 @@ def contact():
             raw = (reg & 1) * 2 - 1
             hp = .982 * (hp + raw - prev)
             prev = raw
-            angle += 2 * pi * (90 + 166 * exp(-t / .022)) / RATE
-            edge = min(1, t / .001, max(0, (.188 - t) / .016))
-            result.append(edge * tanh(level * (.8 * hp + .72 * exp(-t / .065) * sin(angle))))
+            angle += 2 * pi * (82 + 151 * exp(-t / .035)) / RATE
+            rasp += 2 * pi * (260 + 205 * exp(-t / .043)) / RATE
+            edge = min(1, t / .001, max(0, (.233 - t) / .025))
+            blade = exp(-t / .100) * (.63 * sin(rasp) + .24 * sin(2 * rasp))
+            knock = 1.24 * exp(-t / .132) * sin(angle)
+            result.append(edge * tanh(.66 * level * hp + blade + knock))
     return result
 
 
-write('se_chip_ally', pulse_cue([(1460, 29), (1620, 33), (1340, 34), (1475, 30), (1650, 33), (1310, 39)], .27, .22), .84)
-write('se_chip_enemy', pulse_cue([(548, 34), (438, 30), (622, 35), (541, 34), (458, 30), (590, 39)], .43, .30), .87)
+write('se_chip_ally', pulse_cue([(740, 29), (815, 33), (655, 34), (724, 30), (828, 33), (622, 39)], .31, .83), .84)
+write('se_chip_enemy', pulse_cue([(446, 34), (328, 30), (502, 35), (422, 34), (355, 30), (476, 39)], .43, .91), .87)
 write('se_chip_contact', contact(), .91)

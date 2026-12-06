@@ -2854,6 +2854,160 @@ export const defaultPresentation = {
           ]
         }
       ]
+    },
+    "attack_spell_charge": {
+      "name": "攻撃魔法の溜め",
+      "priority": 48,
+      "cooldownMs": 0,
+      "voices": [
+        {
+          "wave": "triangle",
+          "atMs": 0,
+          "durationMs": 110,
+          "gain": 0.26,
+          "pitch": [
+            {
+              "at": 0,
+              "value": 100
+            },
+            {
+              "at": 1,
+              "value": 231,
+              "curve": "exponential"
+            }
+          ],
+          "envelope": [
+            {
+              "at": 0,
+              "value": 0
+            },
+            {
+              "at": 0.27,
+              "value": 1
+            },
+            {
+              "at": 0.64,
+              "value": 0.78
+            },
+            {
+              "at": 1,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "wave": "sawtooth",
+          "atMs": 0,
+          "durationMs": 88,
+          "gain": 0.08,
+          "pitch": [
+            {
+              "at": 0,
+              "value": 208
+            },
+            {
+              "at": 1,
+              "value": 367,
+              "curve": "exponential"
+            }
+          ],
+          "envelope": [
+            {
+              "at": 0,
+              "value": 0
+            },
+            {
+              "at": 0.24,
+              "value": 1
+            },
+            {
+              "at": 0.64,
+              "value": 0.62
+            },
+            {
+              "at": 1,
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    "arrow_impact": {
+      "name": "矢が食い込む衝撃",
+      "priority": 52,
+      "cooldownMs": 0,
+      "voices": [
+        {
+          "wave": "triangle",
+          "atMs": 0,
+          "durationMs": 165,
+          "gain": 0.32,
+          "pitch": [
+            {
+              "at": 0,
+              "value": 220
+            },
+            {
+              "at": 1,
+              "value": 90,
+              "curve": "exponential"
+            }
+          ],
+          "envelope": [
+            {
+              "at": 0,
+              "value": 0
+            },
+            {
+              "at": 0.028,
+              "value": 1
+            },
+            {
+              "at": 0.64,
+              "value": 0.38
+            },
+            {
+              "at": 1,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "wave": "square",
+          "atMs": 0,
+          "durationMs": 85,
+          "gain": 0.096,
+          "pitch": [
+            {
+              "at": 0,
+              "value": 425
+            },
+            {
+              "at": 1,
+              "value": 230,
+              "curve": "exponential"
+            }
+          ],
+          "envelope": [
+            {
+              "at": 0,
+              "value": 0
+            },
+            {
+              "at": 0.04,
+              "value": 1
+            },
+            {
+              "at": 0.64,
+              "value": 0.33
+            },
+            {
+              "at": 1,
+              "value": 0
+            }
+          ]
+        }
+      ]
     }
   },
   "particles": {
@@ -3939,6 +4093,12 @@ export const defaultPresentation = {
           "profile": "raindrops",
           "atMs": 0,
           "target": "target"
+        },
+        {
+          "kind": "synth",
+          "atMs": 0,
+          "profile": "arrow_impact",
+          "target": "target"
         }
       ]
     },
@@ -3956,6 +4116,12 @@ export const defaultPresentation = {
           "profile": "ice",
           "atMs": 0,
           "target": "target"
+        },
+        {
+          "kind": "synth",
+          "atMs": 0,
+          "profile": "arrow_impact",
+          "target": "target"
         }
       ]
     },
@@ -3972,6 +4138,12 @@ export const defaultPresentation = {
           "kind": "particles",
           "profile": "ice",
           "atMs": 0,
+          "target": "target"
+        },
+        {
+          "kind": "synth",
+          "atMs": 0,
+          "profile": "arrow_impact",
           "target": "target"
         }
       ]
@@ -4207,6 +4379,52 @@ export const defaultPresentation = {
           "target": "target"
         }
       ]
+    },
+    "ally_attack_cast_start": {
+      "name": "味方の攻撃詠唱",
+      "tracks": [
+        {
+          "kind": "synth",
+          "profile": "ally_cast_start",
+          "atMs": 0,
+          "target": "target"
+        },
+        {
+          "kind": "particles",
+          "profile": "ally_cast_start",
+          "atMs": 0,
+          "target": "target"
+        },
+        {
+          "kind": "synth",
+          "profile": "attack_spell_charge",
+          "atMs": 0,
+          "target": "target"
+        }
+      ]
+    },
+    "enemy_attack_cast_start": {
+      "name": "敵の攻撃詠唱",
+      "tracks": [
+        {
+          "kind": "synth",
+          "profile": "enemy_cast_start",
+          "atMs": 0,
+          "target": "target"
+        },
+        {
+          "kind": "particles",
+          "profile": "enemy_cast_start",
+          "atMs": 0,
+          "target": "target"
+        },
+        {
+          "kind": "synth",
+          "profile": "attack_spell_charge",
+          "atMs": 0,
+          "target": "target"
+        }
+      ]
     }
   },
   "bindings": {
@@ -4225,7 +4443,9 @@ export const defaultPresentation = {
     "ally_attack_start": "ally_attack_start",
     "enemy_attack_start": "enemy_attack_start",
     "ally_cast_start": "ally_cast_start",
-    "enemy_cast_start": "enemy_cast_start"
+    "enemy_cast_start": "enemy_cast_start",
+    "ally_attack_cast_start": "ally_attack_cast_start",
+    "enemy_attack_cast_start": "enemy_attack_cast_start"
   },
   "materials": {
     "flesh": "material_flesh",

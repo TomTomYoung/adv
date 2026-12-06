@@ -28,6 +28,7 @@ for(const mode of ['classic','frontline']){
       if(fragile)victim.hp=1;
       instinctCast(g,archer,victim,'ant_cold_fletch','霜羽の二矢');
       const result=events(g),count=fragile?1:2;
+      assert.equal(result.filter(e=>e.synth==='arrow_impact').length,count);
       assert.equal(result.filter(e=>e.phase==='flight').length,count);
       assert.deepEqual(result.filter(e=>e.synth?.startsWith('frost_')).map(e=>e.synth),fragile?['frost_snap']:['frost_snap','frost_crack']);
       assert.ok(result.every(e=>!e.sound?.url?.includes('skill_smash')));

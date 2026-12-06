@@ -186,20 +186,34 @@ try{
   checks.push('critical sparks and shock ring, healing motes, defeat debris; skip cleans every overlay; reduced/off suppress moving accents');
   const sounds=await page.evaluate(async()=>{
     const {BattleSound}=await import('./src/application/battle-sound.js'),{loadContent}=await import('./src/core/loader.js'),data=await loadContent(),results=[];
+    const cues=data.presentation.cues;
     for(const [kind,effects,extra,se] of [
-      ['slash',['strike_slash'],{},'se_slash'],['pierce',['strike_pierce'],{},'se_pierce'],['heavy',['strike_blunt'],{},'se_heavy'],['critical',['strike_slash'],{critical:true},'se_slash'],
-      ['guard',[],{guarded:true},'se_guard'],['heal',[],{damage:0,healing:8},'se_heal'],['fire',['fire_burst'],{},'se_fire'],['ice',['ice_shards'],{},'se_ice'],['lightning',['lightning_arc'],{},'se_lightning'],['defeat',[],{},'se_bump']
+      ['slash',['strike_slash'],{},cues.attack.sound],['pierce',['strike_pierce'],{},cues.pierce.sound],['heavy',['strike_blunt'],{},cues.power.sound],['critical',['strike_slash'],{critical:true},cues.attack.sound],
+      ['guard',[],{guarded:true},cues.guard.sound],['heal',[],{damage:0,healing:8},cues.skill_heal.sound],['fire',['fire_burst'],{},cues.skill_fire.sound],['ice',['ice_shards'],{},cues.skill_ice.sound],['lightning',['lightning_arc'],{},cues.skill_bolt.sound],['defeat',[],{},'se_bump']
     ]){
       const c=new OfflineAudioContext(1,44100*2,44100),synth=new BattleSound({createContext:()=>c});synth.configure(true,1);
-      const buffer=await c.decodeAudioData(await (await fetch(data.assets.audio[se])).arrayBuffer()),sample=c.createBufferSource(),gain=c.createGain();sample.buffer=buffer;gain.gain.value=data.sounds[se].gain*(kind==='defeat'?.55:1);sample.connect(gain);gain.connect(c.destination);sample.start();
+      const buffer=await c.decodeAudioData(await (await fetch(data.assets.audio[se])).arrayBuffer()),sample=c.createBufferSource(),gain=c.createGain();sample.buffer=buffer;gain.gain.value=data.sounds[se].gain*(kind==='defeat'?.55:1);sample.connect(gain);gain.connect(synth.limiter);sample.start();
+      // Check the recording before another layer can mask a thin hit.
+      let lowMidShare=null;
+      if(!['guard','heal','defeat'].includes(kind)){
+        const audio=buffer.getChannelData(0),pole=hz=>1-Math.exp(-2*Math.PI*hz/buffer.sampleRate);
+        const lo=pole(80),hi=pole(550);
+        let slow=0,fast=0,body=0,total=0;
+        for(const x of audio.subarray(0,Math.round(.18*buffer.sampleRate))){
+          slow+=lo*(x-slow);fast+=hi*(x-fast);
+          body+=(fast-slow)**2;total+=x*x;
+        }
+        lowMidShare=body/total;
+      }
       synth.play({phase:kind==='defeat'?'defeat':'impact',effects,targets:[{key:'enemy:enemy_0',damage:12,...extra}]});
       const rendered=await c.startRendering(),a=rendered.getChannelData(0);let sum=0,peak=0,signature=0;
       for(let i=0;i<a.length;i++){sum+=a[i]*a[i];peak=Math.max(peak,Math.abs(a[i]));signature+=a[i]*((i%97)-48);}
-      results.push({kind,rms:Math.sqrt(sum/a.length),peak,signature});synth.stop();
+      results.push({kind,rms:Math.sqrt(sum/a.length),peak,signature,lowMidShare});synth.stop();
     }
     return results;
   });
   for(const result of sounds){assert.ok(result.rms>.0001,result.kind+' is silent');assert.ok(result.peak<.98,result.kind+' clips: '+result.peak);}
+  for(const mix of sounds.filter(s=>s.lowMidShare!==null))assert.ok(mix.lowMidShare>.18,mix.kind+' lost its low-mid impact: '+mix.lowMidShare);
   assert.equal(new Set(sounds.map(s=>s.signature.toFixed(5))).size,sounds.length);
   checks.push('real OfflineAudioContext mixes 10 recorded+synthesized SE variants: all non-silent, distinct and below clipping; speaker listening is not claimed');
   await page.goto(`http://127.0.0.1:${server.address().port}/battle-presentation-editor.html`);

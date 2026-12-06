@@ -6,7 +6,10 @@ export function impactEffectApplies(effectId,target){
 export function battleAccent(event,target){
   if(event.phase==='windup'){
     const performer=event.targets?.[0]?.key;
-    if(event.castStart)return performer?.startsWith('enemy:')?'enemy_cast_start':'ally_cast_start';
+    if(event.castStart){
+      const side=performer?.startsWith('enemy:')?'enemy':'ally';
+      return side+(event.attackStart?'_attack_cast_start':'_cast_start');
+    }
     if(event.attackStart&&performer?.startsWith('actor:'))return 'ally_attack_start';
     if(event.attackStart&&performer?.startsWith('enemy:'))return 'enemy_attack_start';
     return 'swing';
