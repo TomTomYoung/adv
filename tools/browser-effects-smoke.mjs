@@ -107,9 +107,11 @@ try{
       assert.ok(await page.evaluate(()=>!view.playback.active&&view.model===last),'next input immediately settles playback');
       assert.equal(await page.evaluate(()=>g.save()),saved);
       assert.equal(await page.locator(':focus').getAttribute('data-focus'),'skill:attack');
+      const nextTarget=await page.evaluate(()=>g.state.battle.enemies.find(enemy=>enemy.hp>0)?.instance);
+      assert.ok(nextTarget,'the next attack must have a living enemy to select');
       if(input==='mouse')await page.mouse.click(x,y);
       else await page.keyboard.press('Enter');
-      assert.equal(await page.locator(':focus').getAttribute('data-focus'),'target:enemy_0');
+      assert.equal(await page.locator(':focus').getAttribute('data-focus'),`target:${nextTarget}`);
       assert.equal(await page.evaluate(()=>g.save()),saved);
       assert.equal(await page.evaluate(()=>voices.filter(v=>v.url.endsWith('/se_chip_contact.wav')).length),1);
     }

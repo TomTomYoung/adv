@@ -38,14 +38,14 @@ for(const kind of ['actor_level','uses','weapon_uses','action_uses','event','fla
   advanceSkills(g,'nio');assert.equal(skillLevel(g.state,'nio','trap_detect'),2);advanceSkills(g,'nio');assert.equal(skillLevel(g.state,'nio','trap_detect'),2);roundtrip(g);
 });
 for(const on of ['skill','weapon','action'])test(`random growth only rolls on its ${on} event, never projection/save/load/walking`,()=>{
-  const {g}=game(),id={skill:'trap_detect',weapon:'iron_sword',action:'training_drill'}[on];
+  const {g}=game(),id={skill:'trap_detect',weapon:'dagger',action:'training_drill'}[on];
   condition(g,{kind:'random',on,id,chance:.5});let rolls=0;g.random=()=>{rolls++;return .1;};
   for(let i=0;i<3;i++){projectGame(g);advanceSkills(g,'nio');roundtrip(g);}assert.equal(rolls,0);
   g.teleport('region_2_f1',1,1,'east');g.data.maps.region_2_f1.encounterRate=0;
   g.dispatch({type:'move',direction:'right'});assert.equal(rolls,0);
   recordSkillUse(g,'nio','guard');assert.equal(rolls,0);
   if(on==='skill')recordSkillUse(g,'nio',id);
-  if(on==='weapon'){g.state.actors.nio.equipment.weapon=id;recordSkillUse(g,'nio','attack',{weapon:true});delete g.state.actors.nio.equipment.weapon;}
+  if(on==='weapon'){assert.equal(g.state.actors.nio.equipment.weapon,id);recordSkillUse(g,'nio','attack',{weapon:true});}
   if(on==='action')recordSkillAction(g,'nio',id);
   assert.equal(rolls,1);assert.equal(skillLevel(g.state,'nio','trap_detect'),2);roundtrip(g);assert.equal(rolls,1);
 });

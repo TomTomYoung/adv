@@ -12,9 +12,10 @@ export async function extendPilgrimageGeography(bundle,read){
   add(id,name,null,description,`location_${id}`,id==='oddland_plateau'?{dungeons:['region_4']}:{});
   add(id+'_inn',name+'の宿',id,'旅の支度を整え、休息と隊の編成ができる。','location_tavern',{services:['inn'],party:true});
   add(id+'_clinic',name+'の施療所',id,'所持金がなくても応急手当を受けられる。','location_medical',{services:['clinic']});
-  add(id+'_supply',name+'の補給店',id,'道具の購入と携行油の補充ができる。預けた油はこの拠点で保管する。','location_shop',{shop:true});
+  add(id+'_supply',name+'の道具屋',id,'道具の購入と携行油の補充ができる。預けた油はこの拠点で保管する。','location_shop',{shop:true,shopKind:'goods'});
+  add(id+'_equipment_shop',name+'の武器・防具屋',id,'武器、防具、装飾品を扱う店。記録した武器の製法から再製作もできる。','location_shop',{shop:true,shopKind:'equipment'});
   add(id+'_skills',name+'の教習所',id,'技能宝石を使って隊員ごとの技能を習う。','location_guild');
-  t.settlements[id]={name,root:id,country:'oddland',registration:'oddland_entry',shopLocation:id+'_supply',skillShopLocation:id+'_skills',publicSupply:id+'_supply'};
+  t.settlements[id]={name,root:id,country:'oddland',registration:'oddland_entry',shopLocation:id+'_supply',equipmentShopLocation:id+'_equipment_shop',skillShopLocation:id+'_skills',publicSupply:id+'_supply'};
  }
  add('pilgrim_board','巡礼台地の依頼所','oddland_plateau','鏡沈みの礼拝堂に関わる20件の依頼を受け付ける。受注した記録は手帳へ残る。','location_guild',{quests:true});
  add('pilgrim_guesthouse','巡礼者の客室','oddland_plateau','鏡を置かない客室。戸口で声を掛けてから入る。','location_tavern');

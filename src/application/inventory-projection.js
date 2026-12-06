@@ -4,6 +4,8 @@ import {canEquip} from '../core/jobs.js';
 import {dungeonAbilityReason,dungeonEffectActive} from '../core/dungeons.js';
 import {SHARED_BAG,heldCount,purchasePlan,equipmentPlan} from '../core/inventory.js';
 import {clone} from '../core/expression.js';
+import {townLocation} from '../core/world.js';
+import {shopGoods} from '../core/shops.js';
 
 export function projectInventory(engine){
   const d=engine.data,s=engine.state,busy=Boolean(s.waiting||s.battle);
@@ -20,7 +22,7 @@ export function projectInventory(engine){
       return {actor,allowed:canEquip(d,s,actor,item.id),enabled:plan.ok,reason:plan.reason??'',current:previous?d.items[previous].name:'なし'};
     }):[]};
   }).filter(Boolean)}));
-  const shop=d.shops.goods.map(g=>{
+  const shop=shopGoods(d,townLocation(d,s)).map(g=>{
     const item=details(g.item,s.inventory[g.item]??0),plan=purchasePlan(engine,g.item);
     const recipe=d.expedition?.workshop?.recipes[g.item],craft=recipe?{price:recipe.price,materials:Object.entries(recipe.materials).map(([id,count])=>({name:d.items[id].name,count,held:s.inventory[id]??0})),...weaponCraftPlan(d,s,g.item)}:null;
     return {...item,craft,price:engine.price(g.price),basePrice:g.price,canBuy:plan.ok,reason:plan.reason??'',sharedCount:heldCount(d,s,g.item),recipients:s.members.map(actor=>({actor,equipAllowed:item.slot?canEquip(d,s,actor,g.item):null,count:heldCount(d,s,g.item,actor),equippedCount:Object.values(s.actors[actor].equipment).filter(id=>id===g.item).length}))};

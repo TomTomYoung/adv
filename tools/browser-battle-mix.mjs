@@ -68,11 +68,12 @@ function waveFile(samples,rate){
 }
 
 export async function captureBattleMix(browser,base,output,name,{checkSelection=true,actor='ada',skill='attack',impactFile='se_chip_contact.wav'}={}){
-  const engine=newGame(7311); // Ordinary hits leave both combatants alive for the response sound.
+  const engine=newGame(7311);
   engine.state.members=[actor];
   engine.state.partyFormation=nextFormation(engine.state.members,engine.state.partyFormation);
   engine.dispatch({type:'travel',dungeon:'kagaribi'});
-  engine.startBattle('roaming_1',{win:[],lose:[],escape:[]},{battleMode:'classic',naturalPreemptive:false});
+  // This opponent survives each recorded skill and answers with a normal attack.
+  engine.startBattle('roaming_3',{win:[],lose:[],escape:[]},{battleMode:'classic',naturalPreemptive:false});
   const page=await browser.newPage({viewport:{width:1100,height:850}});
   page.setDefaultTimeout(150000);
   try{

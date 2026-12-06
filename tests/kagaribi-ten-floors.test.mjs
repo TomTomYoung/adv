@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
-import {gridTestData as data,newGridTestGame as newGame,drain,walk,navigateMaps,inspect,goTownLocation,fight} from './helpers.mjs';
+import {withStartingEquipment,gridTestData as data,newGridTestGame as newGame,drain,walk,navigateMaps,inspect,goTownLocation,fight} from './helpers.mjs';
 import {campPlan,skillPurchasePlan,expeditionShopTier} from '../src/core/expedition.js';
 import {connectionBlocked,connectionSide} from '../src/core/systems/map-connections.js';
 import {validateSave} from '../src/core/save.js';
@@ -29,11 +29,11 @@ test('fresh routes require 3F, 6F and 9F; local latches make actual return short
 test('3F to 4F supply dependency, first-only experience and 4F/7F skill shelves are authoritative',()=>{
  const g=ready();at(g,'kagaribi_crossroads');const before=g.save();assert.equal(act(g,'kagaribi_crossroads','repair'),false);assert.equal(g.state.expedition.gems,0);
  at(g,'kagaribi_gate');assert.ok(act(g,'kagaribi_gate','repair'));assert.equal(act(g,'kagaribi_gate','relay'),false);
- assert.ok(g.returnTown());goTownLocation(g,'hikarigaeri_shop');g.give('iron_sword',1);g.dispatch({type:'equip',actor:'ada',item:'iron_sword'});
+ assert.ok(g.returnTown());goTownLocation(g,'hikarigaeri_equipment_shop');g.give('iron_sword',1);g.dispatch({type:'equip',actor:'ada',item:'iron_sword'});
  assert.equal(purchasePlan(g,'exp_t1_sword').ok,false);goTownLocation(g,data.expedition.skillShopLocation);assert.equal(skillPurchasePlan(data,g.state,'ada','exp_row_sweep',1).ok,false);
  g.give('rope',5);const xp=g.state.actors.ada.xp;at(g,'kagaribi_manifold');assert.ok(act(g,'kagaribi_manifold','repair'));assert.equal(g.state.actors.ada.xp,xp+600);assert.equal(act(g,'kagaribi_manifold','repair'),false);assert.equal(g.state.actors.ada.xp,xp+600);
  at(g,'kagaribi_crossroads');assert.ok(act(g,'kagaribi_crossroads','repair'));assert.ok(act(g,'kagaribi_crossroads','relay'));assert.equal(g.state.actors.ada.xp,xp+1400);checkpoint(g);
- assert.ok(g.returnTown());goTownLocation(g,'hikarigaeri_shop');g.state.gold=500;assert.ok(purchasePlan(g,'exp_t1_sword').ok);assert.ok(g.dispatch({type:'buy',item:'exp_t1_sword'}));assert.equal(g.state.inventory.exp_t1_sword,1);
+ assert.ok(g.returnTown());goTownLocation(g,'hikarigaeri_equipment_shop');g.state.gold=500;assert.ok(purchasePlan(g,'exp_t1_sword').ok);assert.ok(g.dispatch({type:'buy',item:'exp_t1_sword'}));assert.equal(g.state.inventory.exp_t1_sword,1);
  goTownLocation(g,data.expedition.skillShopLocation);g.state.expedition.gems=500;assert.ok(skillPurchasePlan(data,g.state,'ada','exp_row_sweep',1).ok);
  at(g,'kagaribi_relay');assert.equal(act(g,'kagaribi_relay','repair'),false);
  g.state.flags.kagaribi={kilnGate:true};assert.ok(act(g,'kagaribi_relay','repair'));assert.equal(expeditionShopTier(data,g.state),1);assert.ok(act(g,'kagaribi_relay','relay'));assert.equal(expeditionShopTier(data,g.state),2);assert.equal(g.state.expedition.capacity,270);checkpoint(g);
@@ -43,7 +43,7 @@ for(const [scene,old] of Object.entries(fixtures))test(`actual 1.26 fixture: ${s
  const g=newGame();g.load(JSON.stringify(old));const s=structuredClone(g.state);s.contentVersion=old.state.contentVersion;
  for(const k of ['legacyOilRoute','legacySootRoute','legacyAltarRoute','legacyShopTier'])delete s.flags.kagaribi?.[k];
  if(!old.state.flags.kagaribi&&s.flags.kagaribi&&!Object.keys(s.flags.kagaribi).length)delete s.flags.kagaribi;
- assert.deepEqual(s,{...old.state,scenarioEdition:'e1'});checkpoint(g);
+ assert.deepEqual(s,withStartingEquipment({...old.state,scenarioEdition:'e1'}));checkpoint(g);
  if(scene==='choice'){assert.equal(g.state.waiting.type,'choice');assert.ok(g.dispatch({type:'choose',id:'open'}));drain(g);assert.ok(g.state.flags.kagaribi.kilnGate);}
  if(scene==='town'){assert.equal(g.state.expedition.learned.ada.exp_row_sweep,1);goTownLocation(g,data.expedition.skillShopLocation);assert.ok(skillPurchasePlan(data,g.state,'ada','exp_stance_break',1).reason.includes('足りません'));}
  if(scene==='field'){assert.equal(g.state.flags.kagaribi.legacyOilRoute,true);assert.equal(g.state.flags.kagaribi.legacySootRoute,true);assert.equal(g.state.flags.kagaribi.legacyAltarRoute,true);assert.equal(g.state.expedition.camps.kagaribi_gate.relay,true);}
@@ -53,7 +53,7 @@ test('damaged 1.26 camp state cannot acquire migration exemptions',()=>{
 });
 
 test('T2 weapon exchange consumes one earned ticket, preserves cancellation, and rejects full inventory',()=>{
- const g=ready();goTownLocation(g,'hikarigaeri_shop');assert.ok(g.dispatch({type:'service',id:'kagaribi_weapon_exchange'}));drain(g);assert.equal(g.dispatch({type:'choose',id:'axe'}),false);g.dispatch({type:'choose',id:'leave'});drain(g);
+ const g=ready();goTownLocation(g,'hikarigaeri_equipment_shop');assert.ok(g.dispatch({type:'service',id:'kagaribi_weapon_exchange'}));drain(g);assert.equal(g.dispatch({type:'choose',id:'axe'}),false);g.dispatch({type:'choose',id:'leave'});drain(g);
  g.give('exp_t2_ticket',1);g.dispatch({type:'service',id:'kagaribi_weapon_exchange'});drain(g);checkpoint(g);g.dispatch({type:'choose',id:'leave'});drain(g);assert.equal(g.state.inventory.exp_t2_ticket,1);
  g.give('exp_t2_sword',99);g.dispatch({type:'service',id:'kagaribi_weapon_exchange'});drain(g);assert.equal(g.dispatch({type:'choose',id:'sword'}),false);assert.ok(g.dispatch({type:'choose',id:'staff'}));drain(g);assert.equal(g.state.inventory.exp_t2_ticket,0);assert.equal(g.state.inventory.exp_t2_staff,1);checkpoint(g);
  assert.deepEqual(validateSchema(data.items.exp_t1_axe,recordSchemas.item),[]);assert.ok(validateSchema({...data.enemies.kagaribi_altar_keeper,stats:{...data.enemies.kagaribi_altar_keeper.stats,agi:-1}},recordSchemas.monster).length);

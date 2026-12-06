@@ -192,7 +192,7 @@ export function bellBlocksDamage(engine,source,target,element,action) {
   return true;
 }
 export function trapDamageRate(engine,source,target,element,projectile,action) {
-  if(bellBlocksDamage(engine,source,target,element,action))return 0;
+  if(element && bellBlocksDamage(engine,source,target,element,action))return 0;
   if(!projectile || !action || action.netUsed || Boolean(source.instance)===Boolean(target.instance))return 1;
   const net=traps(engine.state).find(t=>hostile(t,source) && spec(engine,t).trap==='net');
   if(!net)return 1;

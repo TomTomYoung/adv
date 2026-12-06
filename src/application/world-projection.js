@@ -1,6 +1,7 @@
 import {clone} from '../core/expression.js';
 import {atWorldPlace,worldPlaceName,localPlaceName,townLocation,dungeonInterior,resolveStoryWorldPlace,storyJourneyPlaces} from '../core/world.js';
 import {storyPlace} from '../core/story.js';
+import {shopLabel} from '../core/shops.js';
 export function projectWorld(engine,dialog){
   const {data:d,state:s}=engine,location=townLocation(d,s),busy=Boolean(s.waiting||s.battle),j=s.journey;
   let journey=null;
@@ -38,5 +39,5 @@ export function projectWorld(engine,dialog){
       const first=d.scripts[service.script]?.commands[0];
       return first?.op==='rest'&&first.cost>0?{...service,label:`${service.label}（${first.cost}G）`}:service;
     });
-  return {journey,town:{id:location.id,name:name(location),headingPath,homeDistricts:local,prioritizeDestinations:Boolean(location.choiceOrder),description:location.description,background:d.assets.images[location.background],parent:location.parent?{id:location.parent,name:name(d.locations[location.parent])}:null,interior:Boolean(interior),exit:interior&&!location.parent?{label:location.exitLabel??`${location.name}を出る`,intent:{type:'location.exit'}}:null,breadcrumbs,links,cast,stories,shop:Boolean(location.shop),party:Boolean(location.party),quests:Boolean(location.quests),dungeons:(location.dungeons??[]).map(id=>({id,name:d.dungeons[id].name})),services,busy}};
+  return {journey,town:{id:location.id,name:name(location),headingPath,homeDistricts:local,prioritizeDestinations:Boolean(location.choiceOrder),description:location.description,background:d.assets.images[location.background],parent:location.parent?{id:location.parent,name:name(d.locations[location.parent])}:null,interior:Boolean(interior),exit:interior&&!location.parent?{label:location.exitLabel??`${location.name}を出る`,intent:{type:'location.exit'}}:null,breadcrumbs,links,cast,stories,shop:Boolean(location.shop),shopKind:location.shopKind??null,shopLabel:shopLabel(location),party:Boolean(location.party),quests:Boolean(location.quests),dungeons:(location.dungeons??[]).map(id=>({id,name:d.dungeons[id].name})),services,busy}};
 }

@@ -1,4 +1,5 @@
-import {elementLabels,statLabels} from './skill-effects.js';
+import {damageElementText,damageFormulaForElement,elementLabels,statLabels} from './skill-effects.js';
+import {damageComponents,damagePowerType,effectHasElement} from '../core/damage-components.js';
 import {guardDamageRate} from '../core/battle-turns.js';
 import {CRITICAL_DAMAGE_MULTIPLIER} from '../core/status-effects.js';
 import {trapParameters,induction} from './ruleset-traps.js';
@@ -61,28 +62,36 @@ function trapRows(g,skill,e){
 export function effectSection(data,skill,e,title,profile,id){
   const g=section(title+'　'+effects[e.type]),series=profile.damageSeries;
   const factor=series.basis==='power'?series.start:1;
-  if(e.element)g.add('属性',elementLabels[e.element]);
+  const components=e.type==='damage'?damageComponents(e):[];
+  if(e.type==='damage')g.add('属性配合',damageElementText(e,true));
+  else if(e.element)g.add('属性',elementLabels[e.element]);
   if(e.formula||e.amount!==undefined){
     const formula=e.formula?data.formulas[e.formula]:null;
-    const base=formula?expression(formula):String(e.amount);
-    const front=formula?expression(formula,factor):factor===1?base:base+' × '+factor;
+    const damageFormula=power=>components.map(({element,weight})=>{
+      const base=formula?expression(damageFormulaForElement(formula,element),power):String(e.amount)+(power===1?'':' × '+power);
+      return components.length>1?elementLabels[element]+' '+percent(weight)+' × （'+base+'）':base;
+    }).join(' ＋ ');
+    const base=e.type==='damage'?damageFormula(1):formula?expression(formula):String(e.amount);
+    const front=e.type==='damage'?damageFormula(factor):formula?expression(formula,factor):factor===1?base:base+' × '+factor;
     g.add(({damage:'基礎ダメージ式',heal:'基礎HP回復量',restore_mp:'基礎MP回復量',drain_mp:'基礎MP減少量'})[e.type]??'基礎値',base,front);
-    if(formula)formulaParameters(g,formula);
+    if(formula)formulaParameters(g,e.type==='damage'&&!effectHasElement(e,'physical')?damageFormulaForElement(formula,'magic'):formula);
     if(e.type==='damage'){
       const refs=JSON.stringify(formula??{}),stats=['str','int'].filter(k=>refs.includes('source.stats.'+k)).map(k=>'使用者の'+statLabels[k]);
+      g.add('基礎式に入れる対象の防御','物理成分には実際の防御。魔力・炎などの成分には0');
+      g.add('威力補正の区分',damagePowerType(e)==='physical'?'物理威力':'魔法威力');
       if(series.basis==='final')g.add('初撃の防御・耐性適用後ダメージに掛ける係数','各対象のダメージを個別に計算',times(series.start));
       else for(const stat of formula?stats:['固定ダメージ量'])g.add('基礎式に入れる'+stat+'の係数',times(1),times(factor));
       g.add('通常時の会心・痛恨率',id==='soot_beetle_dust'?'判定なし':percent(data.system.criticalRate)+'（状態により変動）');g.add('会心・痛恨時のダメージ係数',times(CRITICAL_DAMAGE_MULTIPLIER));
-      g.add('ダメージの端数処理','基礎式を0以上にして切り捨てる。以下の補正を掛けた後でもう一度切り捨てる');
-      g.add('使用者の職業によるダメージ補正',e.element==='physical'?'物理威力の職業特性 × 使用属性の威力特性（未補正は各1倍）':'魔法威力の職業特性 × 使用属性の威力特性（未補正は各1倍）');
-      g.add('迷宮の属性ダメージ係数','現在の迷宮の使用属性への補正。未補正は1倍');
+      g.add('ダメージの端数処理','基礎式を成分ごとに0以上にする。配合率・各補正を掛けて合算し、最後に1回切り捨てる。基礎式内の切り捨てはそのまま適用');
+      g.add('使用者の職業によるダメージ補正',(damagePowerType(e)==='physical'?'物理威力':'魔法威力')+'の職業特性 × 成分ごとの属性威力特性（未補正は各1倍）');
+      g.add('迷宮の属性ダメージ係数','成分ごとに現在の迷宮の対応属性への補正。未補正は1倍');
       g.add('対象の防御姿勢によるダメージ係数',[0,1,2,3].map(l=>(l?'防御Lv'+l:'通常')+' '+times(guardDamageRate(data,l))).join('、'));
-      g.add('対象の属性耐性によるダメージ係数','対象固有の耐性 × 戦闘中の耐性補正 × 濡れによる耐性補正（未補正は各1倍）');
+      g.add('対象の属性耐性によるダメージ係数','成分ごとに対象固有の耐性 × 戦闘中の耐性補正 × 濡れによる耐性補正（未設定は各1倍）。魔力耐性は魔力成分だけに適用');
       g.add('対象の職業による被ダメージ係数','対象の被ダメージ特性。魔物と特性のない味方は1倍');
       g.add('種族・形態によるダメージ係数','種族の戦場効果 × スライムの形態・攻撃相性。未補正は各1倍');
-      g.add('通常命中時の最低ダメージ','1 HP。防御Lv3は0 HP');
-      if(e.element==='fire')g.add('炎ダメージの追加判定','水の加護で無効。対象の油などによる炎の被ダメージ係数を掛けて切り捨てる');
-      if(e.element==='physical')g.add('物理ダメージの追加判定','水属性付与中は水耐性を参照。物理被害を軽減する効果があれば適用');
+      g.add('通常命中時の最低ダメージ','合計が正なら1 HP。全成分無効または防御Lv3は0 HP');
+      if(effectHasElement(e,'fire'))g.add('炎ダメージの追加判定','炎成分だけに水の加護や油などの被ダメージ係数を適用し、ほかの成分は残す');
+      if(effectHasElement(e,'physical'))g.add('物理ダメージの追加判定','物理成分にだけ物理被害の軽減を適用。属性付与では物理成分の指定割合を付与属性へ変える');
       g.add('HPを減らす直前の処理','罠の軽減・致命傷保護を適用。実際に失うHPは対象の残りHPまで');
     }
     if(e.type==='heal'){g.add('回復に使う補正',e.itemHealing||id==='potion'?'使用者のアイテム回復補正':'使用者の回復技能補正');g.add('基礎回復量と回復補正の積に掛ける係数',times(e.scale??1));g.add('回復量の上限','端数を切り捨て、対象の最大HPまで');}

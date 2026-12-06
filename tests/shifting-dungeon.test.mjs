@@ -201,7 +201,7 @@ test('Ada meets early-floor normal attack breakpoints with opening-shop weapons'
     if (weapon) {
       g.give(weapon, 1);
       assert.ok(g.equip('ada', weapon));
-    }
+    } else assert.ok(g.unequip('ada','weapon'));
     enter(g);
     const map = g.data.maps[g.data.dungeons[id].maps[floor - 1]];
     const encounters = map.encounterPool.map(entry => entry.encounter);

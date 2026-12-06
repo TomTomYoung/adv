@@ -1,0 +1,62 @@
+name: Profile resistances and separate shops
+on:
+  pull_request:
+    paths:
+      - 'src/application/character-*.js'
+      - 'src/application/projection.js'
+      - 'src/application/inventory-projection.js'
+      - 'src/application/world-projection.js'
+      - 'src/core/shops.js'
+      - 'src/core/inventory.js'
+      - 'src/core/expedition*.js'
+      - 'src/core/buffs.js'
+      - 'src/core/wet.js'
+      - 'src/core/status-effects.js'
+      - 'src/view/character-profile.js'
+      - 'src/view/inventory-view.js'
+      - 'src/view/view.js'
+      - 'src/view/scene-view.js'
+      - 'src/view/*style.css'
+      - 'data/actors.json'
+      - 'data/items.json'
+      - 'data/shops.json'
+      - 'data/locations.json'
+      - 'data/expedition.json'
+      - 'data/buffs.json'
+      - 'data/statuses.json'
+      - 'data/scenario-editions.json'
+      - 'data/scenario-editions/e2/*geography.json'
+      - 'tools/browser-profile-shops-smoke.mjs'
+      - '.github/workflows/profile-shops.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: profile-shops-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    container:
+      image: mcr.microsoft.com/playwright:v1.58.2-noble
+      options: --ipc=host
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          filter: blob:none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false playwright@1.58.2
+      - name: Check resistances, store entrances and purchases on desktop and mobile
+        run: node tools/browser-profile-shops-smoke.mjs
+        env:
+          ADV_BROWSER_OUTPUT: /tmp/adv-profile-shops-browser
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: profile-shops-browser
+          path: /tmp/adv-profile-shops-browser
+          retention-days: 7

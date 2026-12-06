@@ -25,7 +25,7 @@ export const groups={
  cellEvent:[['基本',['trigger','once','occurrence']],['発見・解除・回収',['trap']],['標準パッケージ',['package']],['条件・処理',['condition','script']]],
  dungeon:[['基本',['name','description','region','recommendedLevel']],['所属マップ・入口',['maps','entries']],['環境危険',['hazards']]],
  monster:[['基本',['name','description','region','sprite']],['能力値',['stats','resist','rewards']],['戦闘',['skill','skills','ai','statusImmune','preemptive']],['設定メモ',['ideas','source','description']]],
- actor:[['基本',['name','description','portrait']],['能力値',['stats','growth']],['技能・装備',['skills','equipment','statusImmune']]],
+ actor:[['基本',['name','description','portrait']],['能力値',['stats','growth']],['技能・装備',['skills','initialEquipment','equipment','statusImmune']]],
  job:[['基本',['name','role','limitation']],['成長・能力',['growth','stats']],['習得・装備',['grants','equipment']],['常時効果',['passives']]],
  item:[['基本',['name','description','type']],['使用',['field','battleSkill','script','consumed']],['装備',['slot','equipmentType','stats','resist']]],
  drop:[['宝箱',['item','chance']]],

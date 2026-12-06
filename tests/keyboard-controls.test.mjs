@@ -159,7 +159,7 @@ for(const layout of ['scene','classic']){
       assert.equal(c.intents.length,1);assert.equal(c.intents[0].source,'shared');
       c.selectButton(b=>b.dataset.focus==='inventory:holder:ada');c.key('Enter');
       assert.equal(c.view.bagActor,'ada');assert.equal(c.document.activeElement.dataset.focus,'inventory:holder:ada');
-      c.selectButton(b=>b.dataset.focus==='inventory:unequip:weapon');c.key('Enter');assert.deepEqual(g.state.actors.ada.equipment,{});
+      c.selectButton(b=>b.dataset.focus==='inventory:unequip:weapon');c.key('Enter');assert.deepEqual(g.state.actors.ada.equipment,{armor:'mail'});
       assert.equal(c.document.activeElement.tagName,'BUTTON');assert.ok(c.document.activeElement.isConnected);
     }finally{c.cleanup();}
   });

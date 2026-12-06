@@ -3,7 +3,7 @@ import {expeditionFacility} from './world-travel.js';
 import {townLocation,dungeonInterior} from './world.js';
 
 const own=(o,k)=>typeof k==='string'&&Object.hasOwn(o??{},k);
-const atShop=(data,state)=>state.mode==='town'&&!state.waiting&&!state.battle&&!state.battleResult&&!dungeonInterior(data,state)&&expeditionFacility(data,state,'shopLocation');
+const atShop=(data,state,kind='shopLocation')=>state.mode==='town'&&!state.waiting&&!state.battle&&!state.battleResult&&!dungeonInterior(data,state)&&expeditionFacility(data,state,kind);
 export const workshopCapacity=(data,state)=>state.expedition?.workshop?.upgraded?data.expedition.workshop.capacity.value:180;
 export function capacityRecipePlan(data,state,camp){
  const spec=data.expedition.workshop?.capacity,w=state.expedition.workshop;
@@ -17,12 +17,12 @@ export function claimCapacityRecipe(engine,camp){
  const p=capacityRecipePlan(engine.data,engine.state,camp);if(!p.ok){engine.notify(p.reason);return false;}
  const w=engine.state.expedition.workshop??={claims:[],upgraded:false};w.claims.push(camp);
  if(p.duplicate){engine.give(p.spec.duplicate.item,p.spec.duplicate.count);engine.notify(`同じ容量の製法を予備部材（${engine.data.items[p.spec.duplicate.item].name}${p.spec.duplicate.count}個）として受け取りました。`);}
- else engine.notify(`携行容量${p.spec.value}の製法を記録しました。町の旅道具店で${p.spec.price}Gを払い、改修できます。製法は失われません。`);
+ else engine.notify(`携行容量${p.spec.value}の製法を記録しました。町の道具屋で${p.spec.price}Gを払い、改修できます。製法は失われません。`);
  return true;
 }
 export function capacityUpgradePlan(data,state){
  const spec=data.expedition?.workshop?.capacity,w=state.expedition?.workshop;
- if(!spec||!atShop(data,state))return {ok:false,reason:'町の旅道具店で改修できます。'};
+ if(!spec||!atShop(data,state))return {ok:false,reason:'町の道具屋で改修できます。'};
  if(!w?.claims.length)return {ok:false,reason:'地下水道・廃坑・庭園いずれかの7F給油設備で、製法を受け取ってください。'};
  if(w.upgraded)return {ok:false,reason:'携行容器は改修済みです。'};
  if(state.gold<spec.price)return {ok:false,reason:`${spec.price-state.gold}G足りません。`};
@@ -36,7 +36,7 @@ export function upgradeCapacity(engine){
 export function weaponCraftPlan(data,state,item){
  const recipes=data.expedition?.workshop?.recipes;if(!own(recipes,item))return {ok:false,reason:'製作する武器を選んでください。'};
  const recipe=recipes[item];
- if(!atShop(data,state))return {ok:false,reason:'町の旅道具店で製作できます。'};
+ if(!atShop(data,state,data.expedition.equipmentShopLocation?'equipmentShopLocation':'shopLocation'))return {ok:false,reason:'町の武器・防具屋で製作できます。'};
  if(!evaluate(recipe.condition,state))return {ok:false,reason:recipe.requirement};
  if((state.inventory[item]??0)>=data.system.maxStack)return {ok:false,reason:'この武器は所持数の上限です。'};
  if(state.gold<recipe.price)return {ok:false,reason:`${recipe.price-state.gold}G足りません。`};

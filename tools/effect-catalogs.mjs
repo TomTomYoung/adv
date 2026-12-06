@@ -2,7 +2,7 @@ import {durationText,modifierKind,statusLevelText} from '../src/application/stat
 import {BATTLE_STATUS_DEFINITIONS,guardDamageRate} from '../src/core/battle-turns.js';
 
 const statLabels={str:'力',vit:'防御',agi:'速さ',int:'知力'};
-const elementLabels={physical:'物理',fire:'炎',ice:'氷',lightning:'雷',water:'水',light:'光',earth:'地',wind:'風',dark:'闇'};
+const elementLabels={physical:'物理',magic:'魔力',fire:'炎',ice:'氷',lightning:'雷',water:'水',light:'光',earth:'地',wind:'風',dark:'闇'};
 const categoryLabels={parameter:'パラメータ異常',magic:'魔術系',physical:'身体異常'};
 const trapSources={weakened:['針','矢'],enfeebled:['ガス'],arcane_malaise:['魔法陣']};
 

@@ -6,6 +6,7 @@ import {skillLevelProperties,scoutingProperties,preemptiveSchema} from './skill-
 import {effectSchema} from './studio/supplemental.js';
 import {statusDefinitionsErrors} from '../../src/core/status-effects.js';
 import {reliefParametersValid} from '../../src/core/cell-behaviors.js';
+import {damageDefinitionErrors,resistanceDefinitionErrors} from '../../src/core/damage-validation.js';
 import {validateSchema} from './schema.js';
 import {kind,pathLabel} from './model.js';
 const str={type:'string',minLength:1},bool={type:'boolean'},num={type:'number'},uint={type:'integer',minimum:0};
@@ -16,12 +17,12 @@ const stats=obj(Object.fromEntries(['hp','mp','str','vit','agi','int'].map(k=>[k
 const goods=array(obj({item:str,price:uint}));
 const point=obj({map:str,x:uint,y:uint});
 const item=obj({id:str,name:str,description:str},['name']);
-const actor=obj({id:str,name:str,stats,skills:array(str)},['id','name','stats']);
+const actor=obj({id:str,name:str,stats,skills:array(str),initialEquipment:{...array(str),uniqueItems:true}},['id','name','stats']);
 const enemy=obj({undead:bool,frontlineDefeat:{enum:['remove','remain']},preemptive:preemptiveSchema,id:str,name:str,sprite:str,stats},['id','name','sprite','stats']);
 const encounter=obj({...encounterGridProperties,preemptive:preemptiveSchema,id:str,text:str,escape:bool,enemies:{...array(str),minItems:1}},['text','escape','enemies']);
 const status=obj({...actionStatusProperties,name:str,stepDamage:uint,turnDamage:uint},['name']);
 const ability=obj({...skillLevelProperties(effectSchema),...scoutingProperties,id:str,name:str,api:str,target:str,mp:uint,hp:uint,materials:dict(uint)},['id','name','api','target','mp']);
-const skill=obj({selection:{enum:['lowest_hp_ratio','random_distinct']},projectile:bool,hitCount:{type:'integer',minimum:1,maximum:8},targeting:targetingSchema,frontlineTargeting:frontlineTargetingSchema,...skillLevelProperties(effectSchema),name:str,mp:uint,target:str,effects:array(effectSchema)},['name','mp','target','effects']);
+const skill=obj({selection:{enum:['lowest_hp_ratio','random_distinct']},projectile:bool,hitCount:{type:'integer',minimum:1,maximum:8},targeting:targetingSchema,frontlineTargeting:frontlineTargetingSchema,...skillLevelProperties(effectSchema),name:str,mp:uint,target:str,effects:array(effectSchema),selfEffects:array(effectSchema)},['name','mp','target','effects']);
 const outcome=obj({label:str,text:str,gold:uint,xp:uint,gems:{...uint,maximum:1e9}},['label','text','gold','xp']);
 export const browserRead=async path=>{const r=await fetch(new URL(`../../${path}`,import.meta.url),{cache:'no-cache'});if(!r.ok)throw Error(`読込失敗: ${path} (${r.status})`);return path.startsWith('config/')?r.text():r.json();};
 export function createDefinitions(read=browserRead){
@@ -34,7 +35,7 @@ export function createDefinitions(read=browserRead){
     const script=await schema('script'),scripts=script.properties.scripts,defs=script.$defs;
     const map=await schema('map'),mapValues=dict(map);
     let shape;
-    if(family==='expedition')shape=obj({version:{const:1},oil:obj({item:{const:'torch'},units:{const:90}}),shopLocation:str,skillShopLocation:str,camps:array(obj({id:str,name:str,dungeon:str,map:str,x:uint,y:uint,facing:str,radius:uint,gems:uint,capacity:{enum:[180,270,330,390,450]},requiresQuest:str})),products:dict(obj({price:{type:'integer',minimum:1},tier:{enum:[1,2]},jobs:array(str),requiresCamp:str,requiresRelay:{type:'boolean'},upgrades:dict(str)},['price','tier','jobs'])),enemyGems:dict(uint)});
+    if(family==='expedition')shape=obj({version:{const:1},oil:obj({item:{const:'torch'},units:{const:90}}),shopLocation:str,equipmentShopLocation:str,skillShopLocation:str,camps:array(obj({id:str,name:str,dungeon:str,map:str,x:uint,y:uint,facing:str,radius:uint,gems:uint,capacity:{enum:[180,270,330,390,450]},requiresQuest:str})),products:dict(obj({price:{type:'integer',minimum:1},tier:{enum:[1,2]},jobs:array(str),requiresCamp:str,requiresRelay:{type:'boolean'},upgrades:dict(str)},['price','tier','jobs'])),enemyGems:dict(uint)});
     if(family==='habits')shape=obj({assignments:dict({...array({enum:Object.keys(MONSTER_HABITS)}),uniqueItems:true})});
     if(family==='rewards')shape=obj({drops:dict(obj({item:str,chance:{type:'number',minimum:0,maximum:1}}))});
     if(family==='maps')shape=obj({schemaVersion:{const:1},maps:mapValues,retiredMaps:array(str),retiredScriptFiles:array(str)});
@@ -70,6 +71,8 @@ export function createValidator(read=browserRead){
         if(new Set(ids).size!==ids.length)fail(path,'同じ一覧に重複するIDがあります。');
         v.forEach((x,i)=>walk(x,[...path,i]));
       }else if(kind(v)==='object'){
+        if(v.type==='damage'||['effects','selfEffects'].includes(path.at(-2)))for(const message of damageDefinitionErrors(v))fail(path,message);
+        if(v.resist!==undefined)for(const message of resistanceDefinitionErrors(v.resist))fail([...path,'resist'],message);
         if(v.edge!==undefined&&v.trigger&&(!['interact','action'].includes(v.trigger)||v.blocking))fail(path,'エッジ配置はinteract/action・非blockingが必要です。');
         if(v.points?.some(p=>p.edge!==undefined)&&(!['interact','action'].includes(v.trigger)||v.blocking))fail(path,'エッジ配置の起動方法が不正です。');
         for(const [k,x] of Object.entries(v))walk(x,[...path,k]);

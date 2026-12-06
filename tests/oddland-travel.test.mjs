@@ -152,7 +152,7 @@ for(const layout of ['scene','classic'])test(`${layout}: real view controls cros
     route('oddland_checkpoint');save(g);
     for(const id of ['trade_refuge','border_customs','oddland_surface']){walk(g,9,3);render();route(id);}
     assert.equal(g.state.townLocation,'oddland_border');assert.match(dom.root.querySelector('.world-travel-status').textContent,/オッドランド/);
-    click('国境宿場の補給店');click('携行油を補充する（無料）');assert.equal(g.state.light,90);
+    click('国境宿場の道具屋');click('携行油を補充する（無料）');assert.equal(g.state.light,90);
     click('オッドランド・国境宿場へ戻る');click('国境宿場の共同依頼所');click('依頼掲示板を見る');
     assert.equal(dom.root.querySelectorAll('.quest-card').length,10);assert.ok(!dom.root.querySelector('.quest-list').textContent.includes('帰らない灯番'));
     if(layout==='scene')key('Escape');else click('オッドランド・国境宿場へ戻る');

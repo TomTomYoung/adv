@@ -5,6 +5,7 @@ import {GameEngine} from '../src/core/engine.js';
 import {applySkill,battleAction,instinctCast} from '../src/core/battle.js';
 import {bestiaryTurn,bestiaryLabels} from '../src/core/bestiary-combat.js';
 import {applyGuard,applyStun} from '../src/core/battle-turns.js';
+import {applyStatus} from '../src/core/status-effects.js';
 import {unitKey} from '../src/core/buffs.js';
 
 function game(mode,...ids){
@@ -47,6 +48,20 @@ for(const mode of ['classic','frontline']){
     assert.equal(turn(g,wax),true);finishRound(g);assert.equal(wax.instinct.burnTurns,1);saved(g);
     const restored=g.state.battle.enemies[0];finishRound(g);assert.ok(!restored.instinct.burnTurns);
     assert.ok(restored.instinct.wickSpent);
+  });
+  test(mode+' 混合属性は通った成分に応じて灯芯と煤玉に作用する',()=>{
+    const g=game(mode,'kagaribi_chimney_rat','kagaribi_wax_slime'),[rat,wax]=g.state.battle.enemies,[actor]=actors(g);
+    const cast=(target,element)=>{
+      const parts=[{element:'magic',weight:.4},{element,weight:.6}];
+      const skill={...g.data.skills.fire,effects:[{type:'damage',amount:4,powerType:'magic',components:parts}]};
+      applySkill(g,actor,target,skill,'fire',false,null,false);
+    };
+    applyStatus(g.data,g.state,wax,'water_ward');
+    const hp=wax.hp;cast(wax,'fire');
+    assert.ok(wax.hp<hp);assert.ok(!wax.instinct?.wickSpent);
+    cast(wax,'fire');assert.equal(wax.instinct.burnTurns,2);
+    turn(g,rat);cast(rat,'ice');assert.ok(rat.instinct.sootBall);
+    cast(rat,'water');assert.ok(!rat.instinct.sootBall);
   });
   test(mode+' 書庫の栞はスタンで落ち、予告された返し頁は防御で軽減できる',()=>{
     const g=game(mode,'guard_5','guard_5_elite'),[beast,boss]=g.state.battle.enemies,[a]=actors(g);

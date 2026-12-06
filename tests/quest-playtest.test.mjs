@@ -9,6 +9,15 @@ import {finishJourney} from './structure-routes.mjs';
 const root=new URL('../',import.meta.url),catalog=JSON.parse(await fs.readFile(new URL('playtests/quest-parties.json',root),'utf8'));
 const editions=Object.fromEntries(await Promise.all(['e1','e2'].map(async edition=>[edition,await loadContent(f=>fs.readFile(new URL(f,root),'utf8').then(JSON.parse),{edition})])));
 const options={quest:'q001',party:'balanced',level:1,seed:1907};
+test('試遊用の装備指定で本編の初期装備が袋に増えない',()=>{
+ const custom={...catalog,loadouts:{...catalog.loadouts,ada:{job:'warrior',equipment:['hand_axe']}}};
+ const {engine}=createQuestTrial(editions.e2,custom,options),s=engine.state;
+ assert.deepEqual(s.actors.ada.equipment,{weapon:'hand_axe'});
+ assert.deepEqual(s.actors.nio.equipment,{weapon:'dagger',armor:'leather'});
+ assert.equal(Object.keys(s.gear.items).length,19);
+ for(const item of ['iron_sword','mail','dagger','leather','hand_axe'])assert.equal(s.inventory[item]??0,0);
+ assert.deepEqual(validateSave(JSON.parse(engine.save()),engine.data),[]);
+});
 test('trial prerequisite q005 uses the preserved historical route while q005 itself starts the current story',()=>{
  const data=editions.e2,trial=id=>createQuestTrial(data,catalog,{quest:id,party:'balanced',level:catalog.quests.e2[id].level.standard,start:'site'});
  const prerequisite=trial('q100');assert.ok(prerequisite.prerequisites.includes('q005'));

@@ -18,10 +18,11 @@ export async function buildSalomeGeography(previous,{check=false}={}){
  const add=(id,name,description,background,extra={})=>locations[id]={id,name,parent:'e2_academy',description,background,links:[],...extra};
  add('salome_inn','サロメの下宿屋','空いた寝床で休息し、同行する仲間を相談できる。','location_tavern',{party:true,services:['inn']});
  add('salome_clinic','サロメの施療所','旅人と住民のための施療所。所持金がなくても応急手当を受けられる。','location_medical',{services:['clinic']});
- add('salome_supply','サロメの補給店','縄や薬を買い、公開給油所で携行油を補充できる。預けた油はこの町で保管される。','location_shop',{shop:true});
+ add('salome_supply','サロメの道具屋','縄や薬を買い、公開給油所で携行油を補充できる。預けた油はこの町で保管される。','location_shop',{shop:true,shopKind:'goods'});
+ add('salome_equipment_shop','サロメの武器・防具屋','武器、防具、装飾品を扱う店。記録した武器の製法から再製作もできる。','location_shop',{shop:true,shopKind:'equipment'});
  add('salome_skills','サロメの教習所','技能宝石を使って仲間ごとに技能を習う。','location_guild');
  add('salome_board','サロメの共同依頼所','書庫と遺物管理室から届く仲間との相談が掲示されている。本人と相談してから、それぞれの受付へ向かう。','location_guild',{quests:true});
- travel.settlements.salome={name:'学術都市サロメ',root:'e2_academy',country:'tornea',shopLocation:'salome_supply',skillShopLocation:'salome_skills',publicSupply:'salome_supply'};
+ travel.settlements.salome={name:'学術都市サロメ',root:'e2_academy',country:'tornea',shopLocation:'salome_supply',equipmentShopLocation:'salome_equipment_shop',skillShopLocation:'salome_skills',publicSupply:'salome_supply'};
  for(const n of [...Array.from({length:10},(_,i)=>241+i),...Array.from({length:10},(_,i)=>281+i)])travel.questSettlements['q'+n]='salome';
  const specs=[
   ['e2_highland_lower','高台街道・坂下',['###############','#.............#','#######.#####.#','#.............#','#.#####.#######','#.............#','###############']],

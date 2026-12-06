@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
-import {gridTestData as data,newGridTestGame as newGame,drain,walk,navigateMaps,inspect,goTownLocation} from './helpers.mjs';
+import {withStartingEquipment,gridTestData as data,newGridTestGame as newGame,drain,walk,navigateMaps,inspect,goTownLocation} from './helpers.mjs';
 import {campPlan} from '../src/core/expedition.js';
 import {validateSave} from '../src/core/save.js';
 import {enemyStats} from '../src/core/battle.js';
@@ -46,14 +46,14 @@ test('five mine supplies grant fixed ropes and one-time rewards; oil and washing
 });
 
 test('actual 1.28 mine save retains individual salt, inventory, progress and old relay without rewards or route flags',()=>{
- const g=newGame();g.load(JSON.stringify(fixture));const s=structuredClone(g.state);s.contentVersion=fixture.state.contentVersion;assert.deepEqual(s,{...fixture.state,scenarioEdition:'e1'});saved(g);
+ const g=newGame();g.load(JSON.stringify(fixture));const s=structuredClone(g.state);s.contentVersion=fixture.state.contentVersion;assert.deepEqual(s,withStartingEquipment({...fixture.state,scenarioEdition:'e1'}));saved(g);
  for(const mutate of [s=>s.gear.items[s.gear.equipped.ada.weapon].salt=-1,s=>s.expedition.camps.mine_lower={supply:false,relay:true},s=>s.dungeons.persistent.region_2.systems.walls.opened=['missing']]){
   const bad=structuredClone(fixture);mutate(bad.state);const before=g.save();assert.throws(()=>g.load(JSON.stringify(bad)));assert.equal(g.save(),before);
  }
 });
 
 test('new mine floors retain equipment loss; the final wash-to-boss corridor cannot roll encounters',()=>{
- const g=ready();g.give('iron_sword',2);g.equip('ada','iron_sword');g.teleport('region_2_f9',1,1);const gear=g.state.gear.equipped.ada.weapon;
+ const g=ready();g.give('iron_sword',1);g.teleport('region_2_f9',1,1);const gear=g.state.gear.equipped.ada.weapon;
  g.state.gear.items[gear].salt=4;g.startBattle('salt_eater_feeding',{win:[],lose:[],escape:[]});drain(g);
  for(let n=0;g.state.gear.items[gear]&&n<20;n++){assert.ok(g.dispatch({type:'battle',action:'skill',skill:'guard'}));drain(g);}
  assert.equal(g.state.gear.items[gear],undefined);assert.equal(g.state.inventory.iron_sword,1);saved(g);g.finishBattle('escape');drain(g);

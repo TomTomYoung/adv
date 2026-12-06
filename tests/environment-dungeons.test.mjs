@@ -36,7 +36,7 @@ test('both waterway floors remain traversable through real movement, gate operat
 
 
 test('corrosion clamps HP/MP maxima, survives battle save replay, and clears on defeat or crossing the dungeon boundary',()=>{
-  const g=newGame();g.give('robe',1);assert.ok(g.dispatch({type:'equip',actor:'sera',item:'robe'}));g.healAll();g.dispatch({type:'travel',region:2});
+  const g=newGame();assert.ok(g.unequip('sera','weapon'));assert.equal(g.state.actors.sera.equipment.armor,'robe');g.healAll();g.dispatch({type:'travel',region:2});
   const before=g.stats('sera').mp;g.startBattle('roaming_2',{win:[],escape:[],lose:[]});assert.equal(g.stats('sera').mp,before-1);assert.equal(g.state.actors.sera.mp,before-1);roundtrip(g);
   const h=newGame();h.load(g.save());for(const engine of [g,h])engine.dispatch({type:'battle',action:'skill',skill:'guard'});assert.equal(g.save(),h.save());
   g.defeat();assert.equal(g.state.dungeons.active,null);assert.equal(g.stats('sera').mp,before);roundtrip(g);

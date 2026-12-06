@@ -1,3 +1,4 @@
+import {effectHasElement} from '../damage-components.js';
 import {battleAlive} from '../frontline-lifecycle.js';
 import {applyStatus} from '../status-effects.js';
 import {permission,costProblem,payCost} from '../jobs.js';
@@ -77,7 +78,7 @@ export const waterworks={
  fieldIntent:(ctx,actor,ability)=>ctx.data.fieldAbilities[ability]?.api==='water.traverse'?{action:'protect',actor,ability}:null,
  actorStats:(ctx,_id,stats)=>{const n=waterLevel(ctx);return {...stats,agi:Math.max(0,Math.floor(stats.agi*(1-.06*n))),str:Math.max(0,Math.floor(stats.str*(1-.04*n)))};},
  damageScale:(ctx,element)=>element==='fire'?Math.max(0,1-waterLevel(ctx)*.12):element==='water'?1+waterLevel(ctx)*.1:1,
- abilityReason:(ctx,id,api)=>api==='battle.skill'&&waterLevel(ctx)>=7&&ctx.data.skills[id]?.effects.some(e=>e.type==='damage'&&e.element==='fire')?'完全水没では炎魔法を使用できません。':null,
+ abilityReason:(ctx,id,api)=>api==='battle.skill'&&waterLevel(ctx)>=7&&ctx.data.skills[id]?.effects.some(e=>effectHasElement(e,'fire'))?'完全水没では炎魔法を使用できません。':null,
  encounter:ctx=>{const encounter=[...ctx.spec.encounters].sort((a,b)=>b.min-a.min).find(e=>waterLevel(ctx)>=e.min)?.encounter;return {rate:1,enemyScale:1,...(encounter?{encounter}:{})};},
  waterDepth:(ctx,map,x,y)=>floodDepth(waterAt(ctx,map.id,x,y)),
  block:(ctx,map,x,y)=>waterAt(ctx,map.id,x,y)>=6&&!ctx.run.protected?'水没度6以上は潜水具か潜水技能が必要です。水位が下がるまで待つこともできます。':null,

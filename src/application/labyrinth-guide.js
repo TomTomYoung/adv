@@ -8,11 +8,8 @@ import {readContentJson} from '../core/read-content-json.js';
 export async function loadGuide(read = readContentJson) {
   const game = await read('data/game.json');
   const types = ['actors', 'system', 'formulas', 'statuses', 'buffs', 'skills', 'items', 'enemies', 'encounterGroups', 'shops', 'assets', 'jobs', 'jobProfile', 'fieldAbilities', 'expedition'];
-  const [entries, parties] = await Promise.all([
-    Promise.all(types.map(async key => [key, await read(game.files.databases[key])])),
-    read('playtests/quest-parties.json')
-  ]);
-  return {game, ...Object.fromEntries(entries), loadouts: parties.loadouts};
+  const entries = await Promise.all(types.map(async key => [key, await read(game.files.databases[key])]));
+  return {game, ...Object.fromEntries(entries)};
 }
 
 // The labyrinth's recommended level is its floor. Keep ranges compact, but split at every floor override.
@@ -92,15 +89,19 @@ export function monsterFloorText(sections, species) {
 }
 
 export const gearStages = {
-  auto: 'レベル帯の想定', none: '装備なし', town: '町の店売り', tier1: '第1段階の武器', tier2: '第2段階の武器'
+  auto: 'レベル帯の想定', none: '装備なし', initial: '初期装備', town: '町の店売り', tier1: '第1段階の武器', tier2: '第2段階の武器'
 };
 export function guideGear(data, actor, job, level, mode) {
-  const stage = mode === 'auto' ? (level <= 2 ? 'none' : level <= 5 ? 'town' : level <= 10 ? 'tier1' : 'tier2') : mode;
+  const stage = mode === 'auto' ? (level <= 2 ? 'initial' : level <= 5 ? 'town' : level <= 10 ? 'tier1' : 'tier2') : mode;
   if (stage === 'none') return {stage, equipment: {}, requirement: ''};
   const state = {actors: {[actor]: {job}}};
   const permitted = id => canEquip(data, state, actor, id);
   const equipment = {};
-  const preset = data.loadouts[actor]?.equipment ?? [];
+  const preset = data.actors[actor].initialEquipment ?? [];
+  if (stage === 'initial') {
+    for (const id of preset.filter(permitted)) equipment[data.items[id].slot] = id;
+    return {stage, equipment, requirement: ''};
+  }
   const stock = data.shops.goods.filter(g => !g.condition).map(g => g.item);
   for (const slot of ['weapon','armor','charm']) {
     const preferred = preset.find(id => data.items[id].slot === slot && permitted(id));

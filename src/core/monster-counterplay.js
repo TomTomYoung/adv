@@ -1,3 +1,4 @@
+import {hitHasElement} from './damage-components.js';
 import {unitKey} from './buffs.js';
 import {battleAlive} from './frontline-lifecycle.js';
 import {guardDamageRate,guardLevel} from './battle-turns.js';
@@ -146,7 +147,7 @@ export function counterplayTurn(g,e,cast){
       const target=g.state.actors[st.beamAim];delete st.beamAim;
       if(alive(g,target))cast(e,target,'iris_ray','絞り光線');
     }else{
-      cast(e,foes(g),{id:'iris_ray',effects:[{type:'damage',formula:'spread',element:'light'}]},'開翅の散光');
+      cast(e,foes(g),{id:'iris_ray',effects:[{type:'damage',formula:'spread',powerType:'magic',components:[{element:'light',weight:1}]}]},'開翅の散光');
       const targets=foes(g);
       if(alive(g,e)&&targets.length){
         const target=choose(g,targets);memory(e).beamAim=target.id;
@@ -185,13 +186,13 @@ export function breakLogDam(g,source,target,skillId){
 
 export function counterplayHit(g,source,target,hit){
   const st=target.instinct;
-  if(has(g,target,'candle_wick')&&hit.element==='fire'&&alive(g,target)&&!st?.wickSpent){
+  if(has(g,target,'candle_wick')&&hitHasElement(hit,'fire')&&alive(g,target)&&!st?.wickSpent){
     Object.assign(memory(target),{burnTurns:2,wickSpent:true});
     log(g,target.name+'の芯に火がついた。灯蛾が寄ってくる。');
   }
-  if(st?.sootBall&&(hit.element==='water'||hit.blunt)){
+  if(st?.sootBall&&(hitHasElement(hit,'water')||hit.blunt)){
     delete st.sootBall;
-    if(hit.element==='water')log(g,'尾先の煤が水で流れた。');
+    if(hitHasElement(hit,'water'))log(g,'尾先の煤が水で流れた。');
     else{applyStatus(g.data,g.state,target,'blindness');log(g,'煤玉が跳ね返り、煙突掃除屋は自分の顔に煤をかぶった。');}
   }
   if(source.instance||!target.instance)return;

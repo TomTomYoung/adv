@@ -1,3 +1,4 @@
+import {effectHasElement} from './damage-components.js';
 import {viseStopsCover} from './battle-traps.js';
 import {hasMonsterHabit,usesMonsterFormation} from './monster-habits.js';
 import {slimeLabels,slimeMoved,slimeSaveValid} from './slime-actions.js';
@@ -157,7 +158,9 @@ export function familyAfterHit(engine,source,targets,skillId,skill,results,react
   for (const target of targets) {
     if (!target.instance||!results.some(r=>r.key===unitKey(target)&&r.damage>0)) continue;
     const t=tactics(target);
-    const fireRage=hasMonsterHabit(engine.data,target,'fire_rage') && skill.effects.some(e=>e.element==='fire');
+    const targetResults=results.filter(r=>r.key===unitKey(target)&&r.damage>0);
+    const landedFire=targetResults.some(r=>r.components?r.components.some(part=>part.element==='fire'&&part.damage>0):skill.effects.some(e=>effectHasElement(e,'fire')));
+    const fireRage=hasMonsterHabit(engine.data,target,'fire_rage')&&landedFire;
     if (fireRage || hasMonsterHabit(engine.data,target,'red_horn')) {
       t.rage=fireRage?3:Math.min(3,(t.rage??0)+1);
       b.log.push(target.name+'の角が'+['','赤みを帯びた','赤く染まった','真紅に染まった'][t.rage]+'。');

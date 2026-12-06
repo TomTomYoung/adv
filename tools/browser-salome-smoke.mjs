@@ -52,7 +52,7 @@ try{
   for(const layout of ['scene','classic'])for(const width of [1440,390]){
     await page.setViewportSize({width,height:width===390?844:1000});await page.evaluate(layout=>h.start(layout),layout);
     const menu=page.locator('.location-choices');
-    assert.deepEqual(await menu.getByRole('button').allTextContents(),['迷宮へ','帰り火亭','旅道具店','灯番組合','坂下町','荷揚げ河岸']);
+    assert.deepEqual(await menu.getByRole('button').allTextContents(),['迷宮へ','帰り火亭','道具屋','武器・防具屋','灯番組合','坂下町','荷揚げ河岸']);
     await click('灯番組合');
     assert.deepEqual(await menu.getByRole('button').allTextContents(),['依頼掲示板を見る','灯番詰所','救助隊詰所','篝火広場へ戻る']);
     await revealChoices();assert.equal(await page.evaluate(()=>document.activeElement.textContent),'依頼掲示板を見る');
@@ -77,7 +77,7 @@ try{
     await page.evaluate(()=>h.walk(13,5));await cross('salome_road_gate');assert.equal(await page.evaluate(()=>h.g.state.townLocation),'e2_academy');
     await settlementCheckpoint(page,{location:'e2_academy',asset:'salome_gate',layout,width,output});
     assert.equal(await page.evaluate(()=>h.g.state.worldTravel.visited.salome),true);assert.deepEqual(await page.evaluate(()=>h.g.state.worldTravel.registrations),{});
-    await click('サロメの補給店');await click('携行油を補充する（無料）');assert.equal(await page.evaluate(()=>h.g.state.light),90);
+    await click('サロメの道具屋');await click('携行油を補充する（無料）');assert.equal(await page.evaluate(()=>h.g.state.light),90);
     await click('サロメ・学門前へ戻る');await click('サロメの共同依頼所');await click('依頼掲示板を見る');
     assert.equal(await page.locator('.quest-card').count(),60);
     await page.locator('.quest-card').filter({has:page.getByRole('heading',{name:'借りたままの一冊',exact:true})}).getByRole('button',{name:'依頼を受ける',exact:true}).click();

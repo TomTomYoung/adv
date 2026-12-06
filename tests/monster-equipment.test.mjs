@@ -172,6 +172,9 @@ for (const mode of ['classic','frontline']) {
     enemyTurn(g,0);
     assert.equal(s.actors.ada.equipment.weapon,undefined);
     assert.ok(g.stats('ada').str<before);assert.equal(s.inventory.iron_sword,stock);
+    const legacy=JSON.parse(g.save());delete legacy.state.gear.startingEquipmentApplied;
+    g.load(JSON.stringify(legacy));
+    assert.equal(g.state.actors.ada.equipment.weapon,undefined);
     const [thief]=reload(g);
     assert.equal(thief.monsterKit.piece.copy,copy);
     hit(g,thief,'physical','stun_break');

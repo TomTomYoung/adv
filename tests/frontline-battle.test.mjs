@@ -98,7 +98,19 @@ test('simultaneous attack resolves everyone before reactions; sequential stops a
  for(const resolution of ['simultaneous','sequential']){const {g,b}=setup('interrupt',c=>{c.profile.resolution=resolution;});const hp=b.enemies.map(e=>e.hp),mp=g.state.actors.ada.mp;assert.ok(attack(g));const hits=b.frontline.events.filter(e=>e.type==='hit');assert.equal(hits.length,resolution==='simultaneous'?3:1);assert.ok(b.enemies[0].hp<hp[0]);assert.equal(b.enemies[1].hp<hp[1],resolution==='simultaneous');assert.equal(g.state.actors.ada.mp,mp-2);const firstReaction=b.frontline.events.findIndex(e=>e.type==='reaction'),lastHit=b.frontline.events.findLastIndex(e=>e.type==='hit');assert.ok(firstReaction>lastHit);assert.equal(b.frontline.events.some(e=>e.type==='attack_stopped'),resolution==='sequential');roundtrip(g);}
 });
 test('stable reverse order and constant/decreasing/increasing final damage use hit index',()=>{
- for(const mode of ['constant','decrease','increase']){const {g,b}=setup('crowd',c=>{c.profile=testerProfile({area:{shape:'row'},resolution:'sequential',order:'right_to_left',damageSeries:{mode,basis:'final',start:1,step:.25}});c.enemies.forEach((e,i)=>e.vit=i*8);});assert.ok(attack(g));const hits=b.frontline.events.filter(e=>e.type==='hit');assert.deepEqual(hits.map(h=>h.target),['enemy:enemy_4','enemy:enemy_3','enemy:enemy_2','enemy:enemy_1','enemy:enemy_0']);const first=hits[0].damage;assert.deepEqual(hits.map(h=>h.damage),hits.map((_,i)=>Math.floor(first*(mode==='constant'?1:mode==='increase'?1+i*.25:1-i*.25))));}
+ for(const mode of ['constant','decrease','increase']){
+  const {g,b}=setup('crowd',c=>{c.profile=testerProfile({area:{shape:'row'},resolution:'sequential',order:'right_to_left',damageSeries:{mode,basis:'final',start:1,step:.25}});c.enemies.forEach((e,i)=>e.vit=i*8);});
+  const actor=g.state.actors.ada;
+  const physicalBase=Math.max(1,g.stats('ada').str-Math.floor(b.enemies[4].stats.vit/2));
+  const unroundedBase=physicalBase*(g.data.jobs[actor.job].passives.physicalPower??1);
+  // The first target fixes 14 * 1.05 = 14.7, not its displayed integer 14.
+  // Each later hit scales this shared value and performs its own final floor.
+  assert.equal(unroundedBase,14*1.05);
+  assert.ok(attack(g));
+  const hits=b.frontline.events.filter(e=>e.type==='hit');
+  assert.deepEqual(hits.map(h=>h.target),['enemy:enemy_4','enemy:enemy_3','enemy:enemy_2','enemy:enemy_1','enemy:enemy_0']);
+  assert.deepEqual(hits.map(h=>h.damage),hits.map((_,i)=>Math.floor(unroundedBase*(mode==='constant'?1:mode==='increase'?1+i*.25:1-i*.25))));
+ }
 });
 test('power series scales attacker power before target defense, without enforcing equal final damage',()=>{
  const {g,b}=setup('crowd',c=>{c.profile=testerProfile({area:{shape:'row'}});c.enemies.forEach((e,i)=>e.vit=i*6);});assert.ok(attack(g));const hits=b.frontline.events.filter(e=>e.type==='hit');assert.ok(hits[0].damage>hits[4].damage);
