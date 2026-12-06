@@ -213,7 +213,7 @@ test('全クラスの習得表に技能Lv1の対象と性能を表示する', ()
   }
   const preview = id => classSkillPreview(guide, Object.values(guide.jobs).flatMap(job => job.grants).find(g => g.skill === id));
   assert.match(preview('venom'), /敵1体.*物理15ダメージ.*命中時80%で毒.*巡末HP−3/);
-  assert.match(preview('thundercloud'), /クラシックは敵最大8体.*縦一列の敵最大3体.*クラシック24／フロントライン30/);
+  assert.match(preview('thundercloud'), /クラシックは敵最大8体.*縦一列の敵最大3体.*魔力40%＋雷60%.*クラシック27／フロントライン32/);
   assert.match(preview('class_skill_rogue_heist'), /物理25ダメージ × 2回/);
   assert.match(preview('class_skill_bard_anthem'), /味方全体.*HP42回復.*速さ＋30%（3巡）/);
   assert.match(preview('class_skill_rogue_sidestep'), /味方1人.*肩代わり.*自分に100%で煙幕.*2巡/);

@@ -1,3 +1,4 @@
+import {hitHasElement} from './damage-components.js';
 import {beginRegionalMonster,settleRegionalMonster,regionalStunned,regionalTurn,regionalLabels,regionalFields} from './regional-monsters.js';
 import {hasMonsterHabit} from './monster-habits.js';
 import {battleAlive,battleDeparture} from './frontline-lifecycle.js';
@@ -230,9 +231,10 @@ export function bestiaryTurn(g,e,cast){
   }
   return false;
 }
-export function bestiaryHit(g,source,target,{element,contact,blunt,loss,skillId}){
+export function bestiaryHit(g,source,target,hit){
+  const {contact,blunt,loss,skillId}=hit,element=hit;
   if(!loss)return;
-  if(has(g,target,'iron_screen')&&target.guard&&element==='lightning'){
+  if(has(g,target,'iron_screen')&&target.guard&&hitHasElement(element,'lightning')){
     clearGuard(g.state.battle,target);log(g,target.name+'の鉄甲が雷で開き、防御が解けた。');
   }
   if(has(g,target,'glass_carapace')&&contact&&!target.instinct?.cracked){
@@ -241,18 +243,18 @@ export function bestiaryHit(g,source,target,{element,contact,blunt,loss,skillId}
       for(const other of others(g,target))harm(g,other,target.stats.str,'ガラスの破片',source);
     }else harm(g,source,Math.ceil(target.stats.str/2),'ガラスの縁',target);
   }
-  if(has(g,target,'snow_dust')&&element==='fire'&&!target.instinct?.melted){
+  if(has(g,target,'snow_dust')&&hitHasElement(element,'fire')&&!target.instinct?.melted){
     memory(target).melted=true;log(g,target.name+'の綿毛が溶けて魔物側に降り注いだ。');
     for(const u of g.state.battle.enemies)wetUnit(g,u);
   }
-  if(has(g,source,'freeze_wet')&&skillId==='skeleton_frost'&&element==='ice'&&alive(g,target)&&hasActiveStatus(g.data,g.state,target,'wet')){
+  if(has(g,source,'freeze_wet')&&skillId==='skeleton_frost'&&hitHasElement(element,'ice')&&alive(g,target)&&hasActiveStatus(g.data,g.state,target,'wet')){
     removeStatus(target,'wet');applyStun(g,target,{});log(g,name(g,target)+'の水滴が凍り、次の1手がスタンした。');
   }
   if(blunt&&target.instinct?.carriedBone){
     delete target.instinct.carriedBone;log(g,target.name+'は運んでいた骨を落とした。');
   }
-  if(element==='lightning'){
-    conduct(g,target,loss);
+  if(hitHasElement(element,'lightning')){
+    conduct(g,target,hit.lossByElement?.lightning??loss);
     if(has(g,target,'compass_pin')&&target.instinct?.aim){target.instinct.reverse=true;log(g,target.name+'の尾針が魔物側へ反転した。');}
   }
   if(contact){
@@ -274,7 +276,7 @@ export function bestiaryHit(g,source,target,{element,contact,blunt,loss,skillId}
       log(g,name(g,source)+'に荊が絡んだ。');
     }
   }
-  if(element==='fire' && target.instinct?.thorns?.length){delete target.instinct.thorns;log(g,target.name+'の荊が焼け落ちた。');}
+  if(hitHasElement(element,'fire') && target.instinct?.thorns?.length){delete target.instinct.thorns;log(g,target.name+'の荊が焼け落ちた。');}
   if(blunt && has(g,target,'stone_belly')){
     const st=memory(target);st.stones??=2;
     if(st.stones>0){st.stones--;const other=pick(g,others(g,target));log(g,target.name+'の頬から石が1個飛び出した。');if(other)harm(g,other,target.stats.str,'飛び石',source);}

@@ -1,3 +1,4 @@
+import {hitHasElement} from './damage-components.js';
 import {battleAlive} from './frontline-lifecycle.js';
 import {applyStun,stunned} from './battle-turns.js';
 import {statusControl} from './status-effects.js';
@@ -73,8 +74,8 @@ export function knightHit(engine,target,element,contact) {
   if (!holdsArms(target) || target.hp<=0) return;
   if (target.monsterKit.role==='vesper_bracers' && contact) ring(engine,target);
   if (target.monsterKit.role!=='furnace_gauntlets') return;
-  if (element==='fire') stoke(engine,target);
-  if (element==='water' && target.furnaceHeat) {
+  if (hitHasElement(element,'fire')) stoke(engine,target);
+  if (hitHasElement(element,'water') && target.furnaceHeat) {
     target.furnaceHeat=0;engine.state.battle.log.push(target.name+'の炉が冷え、炉熱がすべて消えた。');
   }
 }

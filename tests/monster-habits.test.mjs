@@ -39,7 +39,9 @@ for(const mode of ['classic','grid','frontline'])test(mode+' 火の魔法が灯�
   assert.equal(insect.hp,0);
   assert.equal(insect.mp,0);
   assert.equal(g.state.actors.il.mp,mp-data.skills.fire.mp);
-  assert.equal(before-ada.hp,Math.floor(g.value(data.formulas.fire,{source:{stats:insect.stats},target:{stats:g.stats('ada')}})));
+  // The inherited fire spell has magic and fire shares. Neither is physical,
+  // so both use INT * 1.6 + 4 without subtracting Ada's VIT.
+  assert.equal(before-ada.hp,Math.floor(Math.max(3,insect.stats.int*1.6+4)));
   assert.equal(g.state.records.kills[moth],1);
   assert.equal(g.state.records.wins,1);
   assert.equal(g.feedback.events.filter(e=>e.action==='引火爆弾'&&e.targets[0]?.key==='actor:ada').length,1);

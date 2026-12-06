@@ -89,7 +89,11 @@ for(const interruption of ['escape','defeat'])test('q092 stops the guard only on
 });
 test('q092 a real defeat on the exit road preserves the occupied shelter and completes after rescue',()=>{
   const trial=createQuestTrial(data,catalog,{quest:q,start:'site',party:'balanced',level:10,seed:1920,battleMode:'classic'}),g=trial.engine;
-  drain(g);choose(g,q,'lead');depart(g,'walk');
+  drain(g);choose(g,q,'lead');
+  // Exercise combat defeat with an exhausted party rather than depending on
+  // a particular damage balance to make this seeded journey unwinnable.
+  for(const id of g.state.members){g.state.actors[id].hp=1;g.state.actors[id].mp=0;}
+  depart(g,'walk');
   assert.equal(v(g).aboard,true);arrive(g,q,{recover:true});checkpoint(g);
   assert.equal(trial.rescues,1);assert.equal(g.state.records.losses,1);
   assert.equal(v(g).shellState,'docked');assert.equal(v(g).aboard,true);

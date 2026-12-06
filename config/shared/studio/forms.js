@@ -67,7 +67,7 @@ export function renderRecord(app,location,schema,{keys,title,description,omit=[]
 export function renderValue(app,location,definition={},key='value',{parent={},required=false,expression=false,hideLabel=false}={}){
  const {file,path}=location,source=app.workspace.value(file),value=get(source,path),rootSchema=app.schemas.get(file),schema=resolveSchema(definition,rootSchema,value);
  const root=el('div','','edit-field');root.dataset.file=file;root.dataset.path=JSON.stringify(path);
- const caption=key==='use'&&file==='presentation.json'?'用途':key==='at'&&path.includes('frames')?'経過割合':key==='floor'&&path.includes('visual')?'床を描く':key==='level'&&path.includes('phases')?'水位':label(key),heading=el('label',caption+(required?' *':''),'field-caption');if(!hideLabel)root.append(heading);
+ const caption=key==='weight'&&path.includes('components')?'配合比率（0〜1）':key==='use'&&file==='presentation.json'?'用途':key==='at'&&path.includes('frames')?'経過割合':key==='floor'&&path.includes('visual')?'床を描く':key==='level'&&path.includes('phases')?'水位':label(key),heading=el('label',caption+(required?' *':''),'field-caption');if(!hideLabel)root.append(heading);
  const error=el('p','','field-error');error.setAttribute('role','status');const errorKey=file+pathLabel(path);
  const write=(next,structural=false)=>{app.errors.delete(errorKey);app.workspace.set(file,path,next,`${app.recordName()}：${caption}を変更`);if(structural)app.refresh();else app.refreshPreview();};
  const inputError=message=>{error.textContent=message;if(message)app.errors.set(errorKey,{file,path,message});else app.errors.delete(errorKey);app.invalidate();};
@@ -112,7 +112,7 @@ export function renderValue(app,location,definition={},key='value',{parent={},re
   if(schema.additionalProperties&&typeof schema.additionalProperties==='object')details.append(button('項目を追加',()=>app.addDictionary(location,schema.additionalProperties,key)));
   root.append(details);return root;
  }
- let choices=schema.enum?.map(v=>[JSON.stringify(v),enumLabel(v)]),reference=referenceOptions(app,key,location,parent),control;
+ let choices=schema.enum?.map(v=>[JSON.stringify(v),key==='powerType'?({physical:'物理威力',magic:'魔法威力'}[v]??enumLabel(v)):enumLabel(v)]),reference=referenceOptions(app,key,location,parent),control;
  if(choices){control=select(choices,JSON.stringify(value),s=>write(JSON.parse(s),['api','type','kind'].includes(key)),caption);}
  else if(reference?.length){const options=[...reference];if(value===null||!required)options.unshift(['','なし']);const search=el('input');search.type='search';search.placeholder='名前で候補を絞る';search.setAttribute('aria-label',caption+'の候補検索');
   control=select(options,value??'',v=>{if(key==='instrument'&&['kick','snare','hat'].includes(v)){if(!app.guard())return;app.workspace.transaction('音色と打楽器の音高を変更',[file],docs=>{const sound=get(docs[file],path.slice(0,-1));sound.instrument=v;for(const note of sound.notes)note.pitch=({kick:36,snare:38,hat:42})[v];});app.refresh();return;}write(v===''&&value===null?null:v);if(['map','parent','skill','item','sprite','image','background'].includes(key))app.refreshPreview();},caption);

@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import {pathTo,drain,inspect,goTownLocation,data,gridTestData,frontlineTestData} from '../tests/helpers.mjs';
 import {GameEngine} from '../src/core/engine.js';
 import {activeActor,battleSkillPlan,enemyStats} from '../src/core/battle.js';
+import {damageRawComponents} from '../src/core/damage-components.js';
 import {projectBattleSkills} from '../src/application/job-projection.js';
 import {gridMovePlan,position,gridCells} from '../src/core/battle-grid.js';
 import {frontPosition,frontlineMovePlan} from '../src/core/battle-frontline.js';
@@ -62,7 +63,11 @@ export class Campaign {
     for(const t of p.targets)for(const e of p.skill.effects){
      const stats=t.instance?enemyStats(g,t):g.stats(t.id),context={source:{...a,stats:g.stats(id)},target:{...t,stats}};
      const raw=e.formula?g.value(data.formulas[e.formula],context):e.amount??0;
-     if(e.type==='damage'&&t.instance)score+=Math.min(t.hp,raw*(t.resist?.[e.element]??1));
+     if(e.type==='damage'&&t.instance){
+      const amount=damageRawComponents(e,context,(formula,ctx)=>g.value(data.formulas[formula],ctx))
+       .reduce((sum,part)=>sum+part.raw*(t.resist?.[part.element]??1),0);
+      score+=Math.min(t.hp,amount);
+     }
      if(e.type==='heal'&&!t.instance&&t.hp<stats.hp*.65)score+=Math.min(stats.hp-t.hp,raw)*1.5;
     }
     if(score>0)ranked.push({score:score-(p.skill.mp??0)*2,skill:skill.id,target:c.id,mp:p.skill.mp??0});

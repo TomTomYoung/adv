@@ -6,6 +6,7 @@ import {skillLevelProperties,scoutingProperties,preemptiveSchema} from './skill-
 import {effectSchema} from './studio/supplemental.js';
 import {statusDefinitionsErrors} from '../../src/core/status-effects.js';
 import {reliefParametersValid} from '../../src/core/cell-behaviors.js';
+import {damageDefinitionErrors,resistanceDefinitionErrors} from '../../src/core/damage-validation.js';
 import {validateSchema} from './schema.js';
 import {kind,pathLabel} from './model.js';
 const str={type:'string',minLength:1},bool={type:'boolean'},num={type:'number'},uint={type:'integer',minimum:0};
@@ -21,7 +22,7 @@ const enemy=obj({undead:bool,frontlineDefeat:{enum:['remove','remain']},preempti
 const encounter=obj({...encounterGridProperties,preemptive:preemptiveSchema,id:str,text:str,escape:bool,enemies:{...array(str),minItems:1}},['text','escape','enemies']);
 const status=obj({...actionStatusProperties,name:str,stepDamage:uint,turnDamage:uint},['name']);
 const ability=obj({...skillLevelProperties(effectSchema),...scoutingProperties,id:str,name:str,api:str,target:str,mp:uint,hp:uint,materials:dict(uint)},['id','name','api','target','mp']);
-const skill=obj({selection:{enum:['lowest_hp_ratio','random_distinct']},projectile:bool,hitCount:{type:'integer',minimum:1,maximum:8},targeting:targetingSchema,frontlineTargeting:frontlineTargetingSchema,...skillLevelProperties(effectSchema),name:str,mp:uint,target:str,effects:array(effectSchema)},['name','mp','target','effects']);
+const skill=obj({selection:{enum:['lowest_hp_ratio','random_distinct']},projectile:bool,hitCount:{type:'integer',minimum:1,maximum:8},targeting:targetingSchema,frontlineTargeting:frontlineTargetingSchema,...skillLevelProperties(effectSchema),name:str,mp:uint,target:str,effects:array(effectSchema),selfEffects:array(effectSchema)},['name','mp','target','effects']);
 const outcome=obj({label:str,text:str,gold:uint,xp:uint,gems:{...uint,maximum:1e9}},['label','text','gold','xp']);
 export const browserRead=async path=>{const r=await fetch(new URL(`../../${path}`,import.meta.url),{cache:'no-cache'});if(!r.ok)throw Error(`読込失敗: ${path} (${r.status})`);return path.startsWith('config/')?r.text():r.json();};
 export function createDefinitions(read=browserRead){
@@ -70,6 +71,8 @@ export function createValidator(read=browserRead){
         if(new Set(ids).size!==ids.length)fail(path,'同じ一覧に重複するIDがあります。');
         v.forEach((x,i)=>walk(x,[...path,i]));
       }else if(kind(v)==='object'){
+        if(v.type==='damage'||['effects','selfEffects'].includes(path.at(-2)))for(const message of damageDefinitionErrors(v))fail(path,message);
+        if(v.resist!==undefined)for(const message of resistanceDefinitionErrors(v.resist))fail([...path,'resist'],message);
         if(v.edge!==undefined&&v.trigger&&(!['interact','action'].includes(v.trigger)||v.blocking))fail(path,'エッジ配置はinteract/action・非blockingが必要です。');
         if(v.points?.some(p=>p.edge!==undefined)&&(!['interact','action'].includes(v.trigger)||v.blocking))fail(path,'エッジ配置の起動方法が不正です。');
         for(const [k,x] of Object.entries(v))walk(x,[...path,k]);

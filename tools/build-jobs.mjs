@@ -1,4 +1,5 @@
 import {buildBattleGrid} from './build-battle-grid.mjs';
+import {migrateDamageComponents} from './damage-component-migration.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
@@ -18,10 +19,12 @@ export async function applyJobs(){
   const presentation=await read('data/presentation.json');
   Object.assign(presentation.bindings.skills,p.skillCues);
   presentation.bindings.actions['job.change']=presentation.bindings.actions.equip;
+  const formulas={...await read('data/formulas.json'),...p.formulas};
+  const skills=migrateDamageComponents({...await read('data/skills.json'),...p.skills},formulas);
   await Promise.all([
     write('data/game.json',game),write('data/actors.json',actors),write('data/items.json',items),write('data/shops.json',shop),
     write('data/jobs.json',p.jobs),write('data/job-profile.json',p.profile),write('data/buffs.json',p.buffs),write('data/field-abilities.json',p.fieldAbilities),
-    write('data/skills.json',{...await read('data/skills.json'),...p.skills}),write('data/formulas.json',{...await read('data/formulas.json'),...p.formulas}),
+    write('data/skills.json',skills),write('data/formulas.json',formulas),
     write('data/presentation.json',presentation)
   ]);
   await buildBattleGrid(root);

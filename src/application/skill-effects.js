@@ -2,9 +2,26 @@ import {medicineChoices} from '../core/medicines.js';
 import {evaluate} from '../core/expression.js';
 import {guardDamageRate} from '../core/battle-turns.js';
 import {statusEffectAtLevel} from '../core/status-effects.js';
+import {damageComponents,damageRawComponents,roundDamage} from '../core/damage-components.js';
 
 export const statLabels={hp:'HP',mp:'MP',str:'力',vit:'防御',agi:'速さ',int:'知力'};
-export const elementLabels={physical:'物理',fire:'炎',ice:'氷',lightning:'雷',water:'水',light:'光',earth:'地',wind:'風',dark:'闇'};
+export const elementLabels={physical:'物理',magic:'魔力',fire:'炎',ice:'氷',lightning:'雷',water:'水',light:'光',earth:'地',wind:'風',dark:'闇'};
+export function damageElementText(effect,showWeights=false){
+  const components=damageComponents(effect);
+  return components.map(({element,weight})=>(elementLabels[element]??element)+
+    (showWeights||components.length>1?Number((weight*100).toFixed(4))+'%':'')).join('＋');
+}
+export function damageExampleAmount(data,effect,context,{amountFactor=1,finalFactor=1}={}){
+  const parts=damageRawComponents(effect,context,(id,value)=>evaluate(data.formulas[id],value),amountFactor);
+  const total=parts.reduce((sum,part)=>sum+part.raw,0)*finalFactor;
+  return roundDamage(total);
+}
+export function damageFormulaForElement(formula,element){
+  if(element==='physical'||formula===null||typeof formula!=='object')return formula;
+  if(formula.ref==='target.stats.vit')return 0;
+  if(Array.isArray(formula))return formula.map(node=>damageFormulaForElement(node,element));
+  return Object.fromEntries(Object.entries(formula).map(([key,node])=>[key,damageFormulaForElement(node,element)]));
+}
 export const buffEffectText=(data,id)=>{
   const b=data.buffs?.[id];if(!b)return `補正 ${id}`;
   const values=[];
@@ -18,7 +35,7 @@ export const buffEffectText=(data,id)=>{
   return values.join(' / ');
 };
 
-export const damageExampleNote = 'ダメージは図鑑の基礎能力で防御10の相手に命中したときの目安です。耐性・防御姿勢・クリティカルなどで変わります。';
+export const damageExampleNote = 'ダメージは図鑑の基礎能力で防御10の相手に命中したときの目安です。防御は物理成分だけに適用します。耐性・防御姿勢・クリティカルなどで変わります。';
 
 function statusText(data, effect) {
   const level = effect.level ?? 1;
@@ -47,7 +64,8 @@ function effectText(data, enemy, effect, skill) {
     case 'disarm_trap':
     case 'trigger_trap':
     case 'set_trap': return skill.description;
-    case 'damage': return elementLabels[effect.element] + 'ダメージ（目安' + amount() + '）';
+    case 'damage': return damageElementText(effect) + 'ダメージ（目安' +
+      damageExampleAmount(data,effect,{source:enemy,target:{stats:{vit:10}}}) + '）';
     case 'heal': return 'HPを回復（基礎回復量' + amount() + '、最大HPまで）';
     case 'drain_mp': return '残りMPを最大' + amount() + '減らす';
     case 'status': return statusText(data, effect);

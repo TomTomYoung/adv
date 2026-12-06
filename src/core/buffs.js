@@ -28,10 +28,14 @@ export function addBuff(engine,id,target,source,skill){
 }
 export const actionBuffs=(data,battle,target)=>(battle?.buffs??[]).filter(b=>b.target===target&&data.buffs[b.id].consume==='next_action');
 export const actionPower=(data,battle,target)=>Math.max(1,...actionBuffs(data,battle,target).map(b=>data.buffs[b.id].physicalPower??1));
-export function takePhysicalHit(data,battle,target,damage,active=battle){
-  if(damage<=0)return damage;
+export function consumePhysicalHitRate(data,battle,target,active=battle){
   const buffs=(active?.buffs??[]).filter(b=>b.target===target&&data.buffs[b.id].consume==='physical_hit'),rate=Math.min(1,...buffs.map(b=>data.buffs[b.id].physicalTaken??1));
   if(battle)battle.buffs=battle.buffs.filter(b=>!buffs.includes(b));
+  return rate;
+}
+export function takePhysicalHit(data,battle,target,damage,active=battle){
+  if(damage<=0)return damage;
+  const rate=consumePhysicalHitRate(data,battle,target,active);
   return Math.max(1,Math.floor(damage*rate));
 }
 export function tickBuffs(battle,data,phase='round_end'){

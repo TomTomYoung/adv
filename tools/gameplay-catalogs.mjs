@@ -1,4 +1,5 @@
-import {statLabels, elementLabels, buffEffectText} from '../src/application/skill-effects.js';
+import {statLabels, elementLabels, buffEffectText, damageElementText, damageFormulaForElement} from '../src/application/skill-effects.js';
+import {damageComponents,damagePowerType} from '../src/core/damage-components.js';
 import {torchTargetLabels} from '../src/application/monster-catalog.js';
 import {abilityCategory} from '../src/application/character-profile.js';
 import {guardDamageRate} from '../src/core/battle-turns.js';
@@ -62,8 +63,9 @@ function effectCalculation(data,skillId,effect,prefix='計算式',priorEffects=[
   const base=`max(0, ${rawText(data,effect)})`;
   if(effect.type==='damage'){
     const guardNote=priorEffects.some(e=>e.type==='stun'&&e.breakGuard)?'防御解除時のガード補正は1。':'防御Lv3では0。';
-    const element=elementLabels[effect.element]??effect.element??'未指定';
-    return `${prefix}：基礎値 = ${base}。最終ダメージ = max(1, floor(floor(基礎値) × 威力補正 × ガード補正 × 属性補正 × 被ダメージ補正 × クリティカル補正))。${guardNote}属性：${element}。`;
+    const bases=damageComponents(effect).map(({element})=>`${elementLabels[element]}成分の基礎値 = max(0, ${effect.formula?expressionText(damageFormulaForElement(data.formulas?.[effect.formula],element)):String(effect.amount??0)})`).join('。');
+    const power=damagePowerType(effect)==='physical'?'物理威力':'魔法威力';
+    return `${prefix}：${bases}。成分ごとの基礎値に配合率・対応属性の耐性・威力補正・共通補正を掛けて合計し、最後に1回切り捨てる。合計が正なら最小1、全成分無効なら0。${guardNote}属性配合：${damageElementText(effect,true)}。職業特性：${power}。`;
   }
   if(effect.type==='lay_to_rest')return `${prefix}：仮死の敵1体を完全に倒し、復活を封じる。`;
   if(effect.type==='purge_undead')return `${prefix}：仮死の敵の復活を封じる。Frontlineでは戦闘不能のまま残る不死者も除去。生存者には後続の光攻撃を適用し、味方は除去しません。`;
@@ -95,7 +97,8 @@ const calculationLines=(data,id,spec)=>{
 const commonRules=data=>[
   '## 共通の計算規則','',
   '戦闘の基礎式は [data/formulas.json](../data/formulas.json)、戦闘補正は [data/buffs.json](../data/buffs.json)、ガード率などは [data/system.json](../data/system.json) が正本です。各能力の「計算式」には基礎値を展開して記載します。','',
-  'ダメージは、まず各技の基礎式を評価し、0未満を0へ丸めます。その後、最終ダメージ = max(1, floor(floor(基礎値) × 威力補正 × ガード補正 × 属性補正 × 被ダメージ補正 × クリティカル補正)) です。威力補正にはダンジョン属性補正、物理／魔法威力の職業特性、属性威力特性を含みます。ガード補正は通常1、防御Lv1は system.guardRate（現行0.5）、Lv2は0.25、Lv3は0。防御Lv3の最終ダメージは最小1を適用せず0とします。属性補正には対象の属性耐性、戦闘バフの耐性、濡れによる耐性変化を含みます。被ダメージ補正は対象側の職業特性です。油状態の対象は、上記の補正と端数処理を適用した火属性ダメージを2倍受けます。クリティカル補正は通常1、発生時2。通常確率'+chanceText(data.system.criticalRate)+'に攻撃側・被攻撃側の状態による上昇分を加算し、どちらかの確定効果で100%。命中後に対象ごとに1回判定します。','',
+  'ダメージの属性は物理・魔力・炎・氷・雷・水・光・地・風・闇の独立した10種類です。技能は成分ごとの配合率を持ち、合計を1にします。力・知力の参照は基礎式、物理／魔法威力の職業特性はpowerTypeで決まり、属性配合とは独立です。防御は物理成分にだけ適用し、ほかの成分では基礎式の対象防御を0にします。各成分の基礎値を0以上にして配合率と補正を掛け、成分を合算した後に1回だけ切り捨てます。基礎式自体に書かれた切り捨てはそのまま適用します。合計が正なら最小1、全成分無効または防御Lv3なら0です。','',
+  '威力補正にはダンジョンの属性補正、物理／魔法威力の職業特性、属性威力特性を含みます。耐性は対応する成分だけに働き、未設定は1倍です。魔力耐性は炎などの成分や回復量には作用しません。戦闘バフと濡れの補正も成分ごとに適用します。油の被ダメージ補正は炎成分だけに掛かり、水の加護が炎成分を無効にしてもほかの成分は残ります。ガード補正は通常1、防御Lv1は system.guardRate（現行0.5）、Lv2は0.25、Lv3は0。被ダメージ補正は対象側の職業特性です。クリティカル補正は通常1、発生時2。通常確率'+chanceText(data.system.criticalRate)+'に攻撃側・被攻撃側の状態による上昇分を加算し、どちらかの確定効果で100%。命中・クリティカルは属性成分ごとに増やさず、1回の命中を共有します。','',
   'HP回復は 回復量 = floor(基礎値 × 回復補正 × 個別scale) です。通常の回復技能は回復威力補正、傷薬系はアイテム回復補正を使い、最大HPを超えた分は切り捨てます。','',
   '戦闘バフ／デバフの能力値は、能力ごとに 最終値 = max(0, floor(基礎値 × 最大の強化倍率 × 最大の弱体倍率)) です。同じ能力の強化を無制限に乗算せず、最も強い強化1つと最も強い弱体1つを使います。属性耐性補正も有効なもののうち最も強い軽減を使います。',''
 ];

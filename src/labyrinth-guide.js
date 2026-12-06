@@ -257,7 +257,7 @@ function drawMonster(id) {
   else loot.append('なし');
   rewards.append(loot);
   const affinity = block('属性倍率');
-  const elements = {physical:'物理', fire:'炎', ice:'氷', lightning:'雷', water:'水', light:'光', earth:'地',wind:'風', dark:'闇'};
+  const elements = {physical:'物理', magic:'魔力', fire:'炎', ice:'氷', lightning:'雷', water:'水', light:'光', earth:'地',wind:'風', dark:'闇'};
   const modified = Object.entries(enemy.resist ?? {}).filter(([,rate]) => rate !== 1);
   affinity.append(el('p', modified.length
     ? modified.map(([key, rate]) => (elements[key] ?? key) + ' ×' + rate).join(' ／ ') + '　その他 ×1'
