@@ -123,13 +123,15 @@ for(const layout of ['scene','classic']){
   });
   test(`${layout}: battle categories and target cancellation return one level without spending a turn or resources`,()=>{
     const c=setup(layout,battle());try{
-      const saved=c.g.save();
-      assert.deepEqual([...c.root.querySelector('.battle-actions').querySelectorAll('button')].map(b=>b.textContent),['攻撃','防御','スキル','アイテム','逃走']);
+      const saved=c.g.save(),skills=c.view.model.battle.skills,groups=c.view.model.battle.commandGroups;
+      const skill=skills.find(skill=>!['attack','guard'].includes(skill.id)&&skill.enabled&&['enemy','ally'].includes(skill.target)),skillGroup=groups.find(group=>group.skills.includes(skill.id));
+      assert.deepEqual([...c.root.querySelector('.battle-actions').querySelectorAll('button')].map(b=>b.textContent),['攻撃','防御',...groups.map(group=>group.name),'アイテム','逃走']);
       const panel=c.root.querySelector('.battle-panel');assert.equal(panel.children[0].className,'battle-commands');assert.equal(panel.children[1].className,'battle-log');
       assert.doesNotMatch(c.root.querySelector('.battle-commands').textContent,/BATTLE|Enter|出入口|隣の区画/);
-      for(const category of ['skills','items']){
+      for(const category of [skillGroup.id,'items']){
         c.selectButton(b=>b.dataset.focus===`battle-menu:${category}`);c.key('Enter');
         assert.ok(!c.root.querySelector('[data-focus="skill:attack"]'));assert.ok(!c.root.querySelector('[data-focus="battle:escape"]'));
+        if(category!=='items')c.selectButton(b=>b.dataset.focus==='skill:'+skill.id);
         const first=c.document.activeElement.dataset.focus;c.key('Enter');assert.ok(c.root.querySelector('.battle-targets'));
         c.key('Escape');assert.equal(c.document.activeElement.dataset.focus,first);assert.equal(c.view.battleMenu,category);
         c.key('Escape');assert.equal(c.document.activeElement.dataset.focus,`battle-menu:${category}`);assert.equal(c.view.battleMenu,null);
@@ -140,8 +142,9 @@ for(const layout of ['scene','classic']){
   });
   test(`${layout}: a skill is dispatched once after its target, while defense needs no target menu`,()=>{
     const c=setup(layout,battle());try{
-      c.selectButton(b=>b.dataset.focus==='battle-menu:skills');c.key('Enter');
-      const skill=c.document.activeElement.dataset.focus.slice('skill:'.length);
+      const skill=c.view.model.battle.skills.find(skill=>!['attack','guard'].includes(skill.id)&&skill.enabled&&['enemy','ally'].includes(skill.target)).id;
+      const group=c.view.model.battle.commandGroups.find(group=>group.skills.includes(skill));
+      c.selectButton(b=>b.dataset.focus==='battle-menu:'+group.id);c.key('Enter');c.selectButton(b=>b.dataset.focus==='skill:'+skill);
       c.key('Enter');assert.equal(c.intents.length,0);c.key('Enter');
       assert.equal(c.intents.length,1);assert.equal(c.intents[0].skill,skill);assert.equal(c.intents[0].type,'battle');
       assert.equal(c.view.battleMenu,null);assert.equal(c.document.activeElement.dataset.focus,'skill:attack');

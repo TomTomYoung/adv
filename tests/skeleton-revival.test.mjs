@@ -44,13 +44,14 @@ function restore(g){
   const saved=g.save();g.load(saved);
   assert.equal(g.save(),saved);
 }
-test('セラはLv8で習得し、転職後も使え、ほかの祈祷師にもLv8で解禁',()=>{
+test('セラは人物Lv8で習得して転職後も使え、ほかの祈祷師はクラスLv8で解禁',()=>{
   const g=newGame();
   g.award(0,xpThreshold(data,6),['sera']);assert.ok(!g.skills('sera').includes('lay_to_rest'));
   assert.ok(g.award(0,xpThreshold(data,7)-g.state.actors.sera.xp,['sera']).at(-1).skills.includes('lay_to_rest'));
   assert.ok(g.dispatch({type:'job.change',actor:'sera',job:'mage'}));assert.ok(g.skills('sera').includes('lay_to_rest'));
   g.award(0,xpThreshold(data,7),['ada']);assert.ok(!g.skills('ada').includes('lay_to_rest'));
-  assert.ok(g.dispatch({type:'job.change',actor:'ada',job:'priest'}));assert.ok(g.skills('ada').includes('lay_to_rest'));
+  assert.ok(g.dispatch({type:'job.change',actor:'ada',job:'priest'}));assert.ok(!g.skills('ada').includes('lay_to_rest'));
+  g.state.actors.ada.classBattles.priest=data.jobProfile.classProgression.battleThresholds[7];assert.ok(g.skills('ada').includes('lay_to_rest'));
 });
 for(const mode of ['classic','grid','frontline']){
   test(mode+' 仮死を選択でき、保存再開後も第3巡の境で半分のHPで復活する',()=>{

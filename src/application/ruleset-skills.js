@@ -1,9 +1,10 @@
 import {lessonPrice} from '../core/expedition.js';
 import {frontlineProfile} from '../core/frontline-targeting.js';
+import {commandGroupDefinition} from '../core/skill-commands.js';
 import {damageElementText,elementLabels} from './skill-effects.js';
 import {torchTargetLabels} from './monster-catalog.js';
 import {effectSection} from './ruleset-effects.js';
-import {amountList,percent,rangeText,section,targets,times,weapons,yesNo} from './ruleset-values.js';
+import {amountList,grantLevelText,percent,rangeText,section,targets,times,weapons,yesNo} from './ruleset-values.js';
 
 const shapes={single:'単体',row:'狙った敵と同じ前衛・中衛・後衛の一列',column:'狙った対象と横位置が同じ前後の全員',side_all:'対象側の全体',cross4:'中心と上下左右の隣',around8:'中心と周囲8か所'};
 const orders={front_to_back:'前衛から後衛。同じ列は左から',back_to_front:'後衛から前衛。同じ列は左から',left_to_right:'左から右。同じ横位置は前衛から',right_to_left:'右から左。同じ横位置は前衛から'};
@@ -32,9 +33,25 @@ function brief(data,id,s){
   const verbs={damage:damageElementText(e)+'属性で攻撃します。',heal:'味方のHPを回復します。',status:(data.statuses[e.status]?.name??'状態変化')+'を付与します。',medicine:e.healRate?'副作用を伴う薬でHPを回復します。':'薬で対象の状態を変えます。',cleanse:'対象の状態異常を取り除きます。',buff:(data.buffs[e.buff]?.name??'強化')+'を付与します。',restore_mp:'味方のMPを回復します。',drain_mp:'相手のMPを減らします。',cover:'味方をかばって攻撃を引き受けます。',analyze:'魔物の能力と耐性を調べます。',stun:'相手の行動を止めます。',purge_undead:'光で攻撃し、不死者を祓います。',lay_to_rest:'仮死の敵にとどめを刺します。',repel:'火でくらがりを追い払います。'};
   return verbs[e.type]??s.description.split('。')[0]+'。';
 }
-function growth(c){
-  if(c.all||c.any)return '（'+(c.all??c.any).map(growth).join(c.all?' かつ ':' または ')+'）';
-  switch(c.kind){case 'actor_level':return '人物Lv'+c.level+'以上';case 'uses':return 'この技能を'+c.count+'回使用';case 'training':return 'この技能を'+c.count+'回訓練';default:throw Error('未対応の成長条件 '+c.kind);}
+function growth(c,data){
+  if(c.all||c.any)return '（'+(c.all??c.any).map(condition=>growth(condition,data)).join(c.all?' かつ ':' または ')+'）';
+  const skill=id=>(data.skills[id]??data.fieldAbilities[id])?.name??id;
+  switch(c.kind){
+    case 'actor_level':return '人物Lv'+c.level+'以上';
+    case 'uses':return (c.skill?skill(c.skill):'この技能')+'を'+c.count+'回使用';
+    case 'training':return (c.skill?skill(c.skill):'この技能')+'を'+c.count+'回訓練';
+    case 'weapon_uses':return data.items[c.weapon].name+'を'+c.count+'回使用';
+    case 'weapon_proficiency':return weapons[c.weaponType]+'の関係行動'+c.count+'回';
+    case 'class_level':return data.jobs[c.job].name+' クラスLv'+c.level+'以上';
+    case 'class_battles':return data.jobs[c.job].name+'で'+c.count+'回戦闘';
+    case 'skill':return skill(c.skill)+' 技能Lv'+(c.level??1)+'以上';
+    case 'companion':return data.actors[c.actor].name+'が同行';
+    case 'action_uses':return c.action+'を'+c.count+'回';
+    case 'event':return 'イベント '+c.event+'を完了';
+    case 'flag':return '条件 '+c.flag+'を満たす';
+    case 'random':return (c.on==='skill'?skill(c.id):c.on==='weapon'?data.items[c.id].name:c.id)+'使用時に'+percent(c.chance);
+    default:throw Error('未対応の成長条件 '+c.kind);
+  }
 }
 function access(data,id,s,field){
   const g=section('習得・使用者'),api=field?s.api:'battle.skill',caps=new Set();
@@ -42,17 +59,25 @@ function access(data,id,s,field){
   for(const [jobId,job] of Object.entries(data.jobs)){
     for(const grant of job.grants.filter(a=>a.skill===id&&a.api===api)){
       (sources.class??={})[jobId]=job.name;
-      jobs.push(job.name+' Lv'+grant.level+'（対象上限'+grant.maxTargets+'）');
+      jobs.push(job.name+' '+grantLevelText(grant)+'（対象上限'+grant.maxTargets+'）');
       caps.add(grant.maxTargets);
     }
   }
   if(jobs.length)g.add('職業での習得',jobs.join('、'));
-  if(!field&&data.jobProfile.commonSkills.includes(id)){sources.common={};g.add('共通習得','全職業・Lv1');caps.add(1);}
+  if(!field&&data.jobProfile.commonSkills.includes(id)){sources.common={};g.add('共通習得','全職業・人物Lv1');caps.add(1);}
   const people=Object.entries(data.jobProfile.personalSkills).filter(([,skills])=>Object.hasOwn(skills,id)).map(([k,skills])=>{
     const name=data.actors[k].name;(sources.personal??={})[k]=name;
-    return name+' Lv'+skills[id];
+    return name+' 人物Lv'+skills[id];
   });
   if(people.length){g.add('人物固有の習得',people.join('、'));caps.add(s.maxTargets??1);}
+  if(s.commandGroup)g.add('表示するコマンド',commandGroupDefinition(data,s.commandGroup).name);
+  if(s.learn){
+    const rule=s.learn,source=rule.weapon?data.items[rule.weapon].name:weapons[rule.weaponType];
+    g.add('習得元',source);g.add('必要な使用経験',source+'の関係行動'+rule.uses+'回');
+    if(rule.mode==='spark'){g.add('閃きの契機',rule.skills.map(skill=>data.skills[skill].name).join('・'));g.add('実行時の閃き確率',percent(rule.chance));g.add('確定習得','なし');}
+    else g.add('習得方法','使用経験の条件を満たすと習得');
+    caps.add(s.maxTargets??1);
+  }
   const shop=data.expedition?.products[id];
   if(shop)sources.training=Object.fromEntries(shop.jobs.map(k=>[k,data.jobs[k].name]));
   const equipped=data.items[s.equippedItem];
@@ -108,6 +133,8 @@ function coreRows(data,id,s,field){
   g.add('消費MP',s.mp);g.add('消費HP',s.hp??0);g.add('消費素材',amountList(data.items,s.materials));
   g.add('必要な武器',s.weaponTypes?s.weaponTypes.map(k=>weapons[k]).join('・'):'指定なし');
   if(s.equippedItem)g.add('必要な装備品',data.items[s.equippedItem].name);
+  if(s.allowedJobs)g.add('使用できるクラス',s.allowedJobs.map(job=>data.jobs[job].name).join('・'));
+  if(s.allowedActors)g.add('使用できる人物',s.allowedActors.map(actor=>data.actors[actor].name).join('・'));
   if(field){g.add('使用場所',s.modes.map(k=>k==='town'?'町':'迷宮').join('・'));g.add('戦闘中の使用','不可');}
   else{g.add('使用する手番','1手番');g.add('戦闘外での技能使用',s.fieldUse?'可':'不可');}
   if(s.requiresAnalyzed)g.add('事前条件','対象の魔物を解析済み');
@@ -165,7 +192,7 @@ export function skillEntry(data,id,s,field=false){
       for(const [i,e] of spec.effects.entries())parts.push(effectSection(data,spec,e,'効果'+(i+1),p,id));
       for(const [i,e] of (spec.selfEffects??[]).entries())parts.push(effectSection(data,spec,e,'使用者への追加効果'+(i+1),p,id));
     }
-    if(levels>1){for(const part of parts)part.title='技能Lv'+n+'　'+part.title;if(n>1&&s.levelUp?.[n])parts[0].add('この段階への成長条件',growth(s.levelUp[n]));}
+    if(levels>1){for(const part of parts)part.title='技能Lv'+n+'　'+part.title;if(n>1&&s.levelUp?.[n])parts[0].add('この段階への成長条件',growth(s.levelUp[n],data));}
     groups.push(...parts);
   }
   const detail=brief(data,id,s);

@@ -5,6 +5,11 @@ export function section(title){
     rows.push({label,classic:String(classic),frontline:String(frontline)});
   }};
 }
+export function grantLevelText(grant) {
+  if (!grant.classLevel) return '人物Lv' + grant.level;
+  const classText = 'クラスLv' + grant.classLevel;
+  return grant.level > 1 ? classText + '・人物Lv' + grant.level : classText;
+}
 export const percent=n=>Number((n*100).toFixed(4))+'%';
 export const times=n=>n+'倍';
 export const yesNo=b=>b?'あり':'なし';

@@ -1,7 +1,7 @@
 import {execFileSync} from 'node:child_process';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {data,newGame,drain} from './helpers.mjs';
+import {data,newGame,drain,setClassLevelForTest} from './helpers.mjs';
 import {GameEngine} from '../src/core/engine.js';
 import {validateContent} from '../src/core/validation.js';
 import {projectGame} from '../src/application/projection.js';
@@ -26,7 +26,8 @@ test('experience and job growth belong to living active characters; reserves sta
   g.healAll();assert.ok(g.dispatch({type:'party',action:'leave',actor:'ada'}));assert.ok(g.dispatch({type:'party',action:'join',actor:'berg'}));g.award(0,80);
   assert.equal(g.state.actors.ada.xp,80);assert.equal(g.state.actors.berg.level,2);assert.equal(g.state.actors.sera.xp,160);
   assert.ok(g.dispatch({type:'job.change',actor:'berg',job:'priest'}));assert.equal(g.state.actors.berg.level,2);assert.deepEqual(g.state.actors.berg.growthHistory,{knight:1});
-  assert.ok(!g.skills('berg').includes('greater_heal'));g.award(0,720);assert.ok(g.skills('berg').includes('greater_heal'));assert.deepEqual(g.state.actors.berg.growthHistory,{knight:1,priest:3});copy(g);
+  assert.ok(!g.skills('berg').includes('greater_heal'));g.award(0,720);assert.ok(!g.skills('berg').includes('greater_heal'));assert.deepEqual(g.state.actors.berg.growthHistory,{knight:1,priest:3});
+  setClassLevelForTest(g,'berg',5);assert.ok(g.skills('berg').includes('greater_heal'));copy(g);
 });
 test('quest completion awards only current living party members',()=>{
   const g=newGame();g.data=structuredClone(data);const q=g.data.quests.q001;delete q.story;
@@ -85,6 +86,7 @@ test('field recovery shares MP, permission, effects and target rules; cleanse re
 });
 test('field group purification, caster death, full healing and pause reject without partial costs',()=>{
   const g=newGame();g.award(0,3600);g.state.actors.ada.statuses=['poison','wet'];g.state.actors.nio.statuses=['poison'];const mp=g.state.actors.sera.mp;
+  setClassLevelForTest(g,'sera',10);
   assert.ok(g.dispatch({type:'field.skill',actor:'sera',skill:'purify'}));assert.deepEqual(g.state.actors.ada.statuses,[]);assert.deepEqual(g.state.actors.nio.statuses,[]);assert.equal(g.state.actors.sera.mp,mp-data.skills.purify.mp);
   const unchanged=g.state.actors.sera.mp;assert.equal(g.dispatch({type:'field.skill',actor:'sera',skill:'greater_heal'}),false);assert.equal(g.state.actors.sera.mp,unchanged);
   g.state.actors.ada.hp=1;g.state.actors.sera.hp=0;assert.equal(fieldSkillPlan(g,'sera','heal','ada').ok,false);g.healAll();g.state.actors.ada.hp=1;g.run('prologue');assert.equal(fieldSkillPlan(g,'sera','heal','ada').ok,false);
@@ -121,6 +123,7 @@ test('field skill failure scopes distinguish target conditions from shared caste
 });
 test('field no-op reasons distinguish single, group, MP and combined recovery while purification still clears all statuses',()=>{
   const g=newGame();g.award(0,3600);g.healAll();
+  setClassLevelForTest(g,'sera',10);
   const unavailable=(skill,target,reason)=>assert.deepEqual(fieldSkillPlan(g,'sera',skill,target),{ok:false,reason,reasonScope:'target'});
   unavailable('heal','ada','HPは満タンです。');
   unavailable('greater_heal',undefined,'対象の仲間全員のHPは満タンです。');
@@ -132,9 +135,11 @@ test('field no-op reasons distinguish single, group, MP and combined recovery wh
   unavailable('inspire','ada','MPは満タンです。');g.state.actors.ada.mp--;
   assert.equal(fieldSkillPlan(g,'sera','inspire','ada').ok,true);
   assert.equal(g.dispatch({type:'job.change',actor:'sera',job:'merchant'}),true);g.healAll();
+  setClassLevelForTest(g,'sera',10);
   unavailable('emergency_ration',undefined,'対象の仲間全員のHP・MPは満タンです。');g.state.actors.ada.mp--;
   assert.equal(fieldSkillPlan(g,'sera','emergency_ration').ok,true);
   assert.equal(g.dispatch({type:'job.change',actor:'sera',job:'monk'}),true);g.healAll();
+  setClassLevelForTest(g,'sera',5);
   unavailable('breathe',undefined,'HPは満タンです。');
 });
 for(const layout of ['scene','classic'])test(`${layout}: result messages advance with Enter; profile exposes personal XP and usable detox targets`,()=>{

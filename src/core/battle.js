@@ -31,6 +31,8 @@ const targetSelections=(...args)=>(isFrontline(args[0].state)?frontlineSelection
 import {isGrid,gridStart,gridMovePlan,gridCells,position,distance,revivePosition} from './battle-grid.js';
 import {gridTargetPlan,gridSelections,targetingProfile} from './battle-targeting.js';
 import {effectiveSkill,recordSkillUse} from './skill-levels.js';
+import {captureClassParticipants,recordClassBattle,recordWeaponUse} from './skill-progression.js';
+import {learnAfterAction} from './skill-learning.js';
 import {resolvePreemptive,applyStun,consumeStun,applyGuard,clearGuard,forgetTrapGuard,stunned,guardLevel,guardDamageRate} from './battle-turns.js';
 import {medicineOnMagic,applyStatus,removeStatus,statusStats,tickStatuses,applyStatusClock,recoverStatuses,statusAbilityReason,statusActionReason,rollActionStatus,statusAccuracy,statusEffectAtLevel,activeStatuses,statusControl,clearBattleStatuses,wakeOnDamage,criticalChance,CRITICAL_DAMAGE_MULTIPLIER} from './status-effects.js';
 import {ignitionReason} from './fire-hazards.js';
@@ -69,6 +71,7 @@ export function startBattle(engine,id,continuations,options={}){
   engine.state.records.battles++;
   engine.state.battle={...layout,recordedKills:[],encounter:id,round:1,enemies:encounter.enemies.map((id,i)=>scaledEnemy(engine.data.enemies[id],i,enemyScale)),acted:[],turnQueue:null,turnIndex:0,guards:[],buffs:[],covers:[],analyzed:[],continuations:clone(continuations),log:[encounter.text],musicBefore:engine.state.presentation.music};
   if(isFrontline(engine.state))for(const key of encounter.frontlineDown??[]){const u=frontlineUnits(engine.state).find(u=>unitKey(u)===key);u.hp=0;}
+  engine.state.battle.classParticipants=captureClassParticipants(engine.data,engine.state);
   if(enemyScale!==1)engine.state.battle.enemyScale=enemyScale;
   // Battles saved before the pace change finish with their original reward.
   if(encounter.progression)engine.state.battle.pacedExperience=true;
@@ -103,6 +106,7 @@ export function enemyStats(engine,enemy) {
 export function endBattle(engine,result,skipEvents=false){
   const s=engine.state,b=s.battle,continuation=b.continuations;
   if(!skipEvents){b.pendingResult=result;if(triggerBattleEvent(engine,'before_end'))return;}
+  recordClassBattle(engine,b,result);
   recordResult(engine,result);
   recoverMonsterLoot(engine);
   dungeonBattleEnd(engine,b,result);
@@ -756,10 +760,13 @@ function performSkill(engine,source,selection){
   if(itemId&&s.battle.bestiary&&breakWaxSeal(engine,source))return false;
   if(itemId)engine.give(itemId,-1);
   else if(enemySource)source.mp-=paid.mp;
-  else{
-    payCost(engine,source.id,paid);
-    recordSkillUse(engine,source.id,skillId==='battle_disarm'?'trap_disarm':skillId,{weapon:skill.effects.some(e=>effectHasElement(e,'physical'))});
-  }
+  else payCost(engine,source.id,paid);
+  const recordAction=()=>{
+    if(enemySource||selection.reaction)return;
+    if(itemId)recordWeaponUse(engine,source.id,skillId,{itemId,skill});
+    else recordSkillUse(engine,source.id,skillId==='battle_disarm'?'trap_disarm':skillId,{skill,weapon:skill.effects.some(e=>effectHasElement(e,'physical'))});
+    learnAfterAction(engine,source.id,skillId,{itemId});
+  };
   if(!itemId)magicPaid(engine,source,skillId,paid.mp);
   medicineOnMagic(engine.data,s,source,skillId,itemId);
   if(enemySource && heavyKnightSkill(source)===skillId){
@@ -771,6 +778,7 @@ function performSkill(engine,source,selection){
     if(s.battle&&lit){
       const bindings=engine.data.presentation?.bindings;
       engine.cue(bindings?.skills?.[skillId]??bindings?.events?.light);
+      recordAction();
       endBattle(engine,'repel');
     }
     return;
@@ -790,6 +798,7 @@ function performSkill(engine,source,selection){
   if(results && enemySource && skillId==='colony_barb')source.barbSpent=true;
   if(results && enemySource && skillId.startsWith('forge_') && skillId===readyForgeSkill(engine,source)) source.forgeRound=s.battle.round;
   if(results&&skill.selfEffects?.length)applySkill(engine,source,source,{...skill,effects:skill.selfEffects},skillId,enemySource,null,false);
+  if(results)recordAction();
   return results;
 }
 function confusedAction(engine,source){
@@ -1197,7 +1206,7 @@ function frontlineReact(engine,reactor,on,attacker){
   const plan=reactor.instance?frontlineTargetPlan(engine,reactor,skill,rule.skill,unitKey(target)):battleSkillPlan(engine,reactor.id,rule.skill,unitKey(target));
   if(!plan.ok||reactor.instance&&reactor.mp<trapSpellCost(engine,reactor,rule.skill,skill).mp)continue;
   const paid=trapSpellCost(engine,reactor,rule.skill,skill,true);
-  if(reactor.instance)reactor.mp-=paid.mp;else{payCost(engine,reactor.id,paid);recordSkillUse(engine,reactor.id,rule.skill);}
+  if(reactor.instance)reactor.mp-=paid.mp;else payCost(engine,reactor.id,paid);
   magicPaid(engine,reactor,rule.skill,paid.mp);
   medicineOnMagic(d,s,reactor,rule.skill);
   // Reactions use shared effects but do not recursively trigger onHit reactions.

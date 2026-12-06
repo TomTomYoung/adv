@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {assertClassMigrationOnly} from './skill-migration-assertions.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import {withStartingEquipment,gridTestData as data,newGridTestGame as newGame,drain,walk,navigateMaps,inspect,goTownLocation} from './helpers.mjs';
@@ -46,7 +47,7 @@ test('five mine supplies grant fixed ropes and one-time rewards; oil and washing
 });
 
 test('actual 1.28 mine save retains individual salt, inventory, progress and old relay without rewards or route flags',()=>{
- const g=newGame();g.load(JSON.stringify(fixture));const s=structuredClone(g.state);s.contentVersion=fixture.state.contentVersion;assert.deepEqual(s,withStartingEquipment({...fixture.state,scenarioEdition:'e1'}));saved(g);
+ const g=newGame();g.load(JSON.stringify(fixture));const s=structuredClone(g.state);s.contentVersion=fixture.state.contentVersion;assertClassMigrationOnly(s,withStartingEquipment({...fixture.state,scenarioEdition:'e1'}),g.data);saved(g);
  for(const mutate of [s=>s.gear.items[s.gear.equipped.ada.weapon].salt=-1,s=>s.expedition.camps.mine_lower={supply:false,relay:true},s=>s.dungeons.persistent.region_2.systems.walls.opened=['missing']]){
   const bad=structuredClone(fixture);mutate(bad.state);const before=g.save();assert.throws(()=>g.load(JSON.stringify(bad)));assert.equal(g.save(),before);
  }
@@ -61,8 +62,12 @@ test('new mine floors retain equipment loss; the final wash-to-boss corridor can
 });
 
 const {measureMine}=await import('../tools/measure-mine-campaign.mjs');
-for(const options of [{size:4,mode:'grid'},{size:5,mode:'frontline',loadout:'bow'}])test(`earned mine campaign ${options.size}/${options.mode}/${options.loadout??'standard'}`,()=>{
- const r=measureMine(options);assert.equal(r.losses,0);assert.equal(r.lostGear,0);assert.equal(r.returnSteps,88);assert.equal(r.stepsReturned,286);
+// On seed 1907 the frontline bow party detours to wash its equipment on 2F.
+for(const [options,expectedSteps] of [
+ [{size:4,mode:'grid'},286],
+ [{size:5,mode:'frontline',loadout:'bow'},288]
+])test(`earned mine campaign ${options.size}/${options.mode}/${options.loadout??'standard'}`,()=>{
+ const r=measureMine(options);assert.equal(r.losses,0);assert.equal(r.lostGear,0);assert.equal(r.returnSteps,88);assert.equal(r.stepsReturned,expectedSteps);
  // The 1.29 single-seed <=9 baseline predates the 1.34 mixed encounters.
  // Keep the measured upper bound explicit; the 6-9 round design target remains open.
  assert.ok(r.bossRounds<=13);assert.ok(r.battleDetails.filter(b=>b.encounter.startsWith('mine_shallow_')).every(b=>b.rounds<=4));assert.ok(r.maxSalt<=2);assert.ok(r.minOil>=27);assert.equal(r.checkpoints.length,5);

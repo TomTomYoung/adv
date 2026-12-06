@@ -33,7 +33,10 @@ try{
     window.h={get g(){return g;},get view(){return view;},render,
       start(layout){
         view?.destroy();g=new GameEngine(structuredClone(data),83);while(g.state.waiting?.type==='text')g.dispatch({type:'advance'});
-        g.award(0,data.system.xpBase*9*10);g.data.maps.region_2_f1.objects=[];g.data.maps.region_2_f1.encounterRate=0;g.teleport('region_2_f1',1,1,'east');g.state.discovered.region_2_f1=['1,1'];
+        g.award(0,data.system.xpBase*9*10);
+        const reconLevel=data.jobs.scout.grants.find(grant=>grant.skill==='recon').classLevel;
+        g.state.actors.nio.classBattles.scout=data.jobProfile.classProgression.battleThresholds[reconLevel-1];
+        g.data.maps.region_2_f1.objects=[];g.data.maps.region_2_f1.encounterRate=0;g.teleport('region_2_f1',1,1,'east');g.state.discovered.region_2_f1=['1,1'];
         g.data.cellEvents.browser_trap={trigger:'enter',script:'cell.poison_step',occurrence:{chance:1,maxCount:null,reset:'never'},trap:{kind:'needle',hidden:1,difficulty:1}};
         g.data.maps.region_2_f1.cells.overrides['2,1']={events:['browser_trap']};
         view=replaceView(null,layout,root,dispatch,ui);view.tab='party';view.partySelection={party:'nio'};view.partyPages={party:'skills'};render();

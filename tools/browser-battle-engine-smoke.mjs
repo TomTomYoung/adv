@@ -110,12 +110,15 @@ try{
    }
    const box=await shipped.locator('.battle-actions').evaluate(list=>{
     const area=list.getBoundingClientRect(),panel=list.closest('.battle-panel').getBoundingClientRect();
-    const buttons=[...list.querySelectorAll('button')].map(b=>b.getBoundingClientRect());
-    return {width:area.width,panelWidth:panel.width,count:buttons.length,
+    const actions=[...list.querySelectorAll('button')];
+    const buttons=actions.map(b=>b.getBoundingClientRect());
+    return {width:area.width,panelWidth:panel.width,commands:actions.map(b=>b.dataset.focus),
      fit:buttons.every(b=>b.top>=area.top-1&&b.bottom<=area.bottom+1&&b.left>=area.left&&b.right<=area.right&&b.height>=44),
      onScreen:buttons.every(b=>b.top>=0&&b.bottom<=innerHeight+1),field:document.querySelector('.frontline-stage').clientHeight};
    });
-   assert.equal(box.count,6,`${layout} ${width}: six opening actions`);
+   const groups=await shipped.evaluate(()=>battlePlaytest.model.battle.commandGroups.map(group=>'battle-menu:'+group.id));
+   assert.deepEqual(box.commands,['skill:attack','skill:guard',...groups,'battle-menu:items','battle:move','battle:escape'],
+    `${layout} ${width}: opening actions include the current actor's command groups`);
    assert.ok(box.fit,`${layout} ${width}: every opening action fits in the command list`);
    const minimumWidthRatio = width < 500 ? 0.85 : 0.5;
    assert.ok(box.width>=box.panelWidth*minimumWidthRatio,`${layout} ${width}: command list width`);
@@ -187,7 +190,8 @@ try{
   for(const layout of ['normal','scene']){
    await page.selectOption('#engine-layout',layout);await frame.waitForFunction(l=>battlePlaytest.layout===l,layout);
    assert.equal(await frame.evaluate(()=>battlePlaytest.engine.save()),initial);
-   await frame.locator('[data-focus="battle-menu:skills"]').click();await frame.locator('[data-focus="skill:lab_strike"]').click();
+   const group=await frame.evaluate(()=>battlePlaytest.model.battle.commandGroups.find(group=>group.skills.includes('lab_strike')).id);
+   await frame.locator(`[data-focus="battle-menu:${group}"]`).click();await frame.locator('[data-focus="skill:lab_strike"]').click();
    const target=frame.locator('[data-focus="front:choice:enemy:enemy_0"]');
    await frame.locator('[data-focus="battle:back"]').focus();
    await target.focus();
@@ -207,7 +211,7 @@ try{
   }
   // Two player commands then the production queue automatically executes enemies.
   for(let i=0;i<2;i++){
-   if(!await frame.locator('[data-focus="skill:lab_strike"]').count())await frame.locator('[data-focus="battle-menu:skills"]').click();
+   if(!await frame.locator('[data-focus="skill:lab_strike"]').count()){const group=await frame.evaluate(()=>battlePlaytest.model.battle.commandGroups.find(group=>group.skills.includes('lab_strike')).id);await frame.locator(`[data-focus="battle-menu:${group}"]`).click();}
    await frame.locator('[data-focus="skill:lab_strike"]').click();await frame.locator('[data-focus="front:choice:enemy:enemy_0"]').press('Enter');
   }
   assert.equal(await frame.evaluate(()=>battlePlaytest.engine.state.battle.round),2);

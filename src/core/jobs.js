@@ -10,6 +10,8 @@ import {dungeonInterior} from './world.js';
 import {unequipGear} from './equipment.js';
 import {fireSkillPlan,kindlePortable} from './systems/fire-network.js';
 import {buffStats} from './buffs.js';
+import {classLevel} from './skill-progression.js';
+import {learnedSkillGrants,skillUseRestriction,learnAfterAction} from './skill-learning.js';
 export const STAT_KEYS=['hp','mp','str','vit','agi','int'];
 export const FIELD_APIS=new Set(['map.reveal','inventory.convert','fire.kindling','wall.break','archive.unlock','party.heal','voxel.traverse','water.traverse','party.dry',...SCOUT_APIS,...EXPEDITION_FIELD_APIS]);
 export const SKILL_EFFECTS=new Set(['damage','heal','guard','status','cleanse','drain_mp','restore_mp','buff','cover','analyze','repel','stun','lay_to_rest','set_trap','disarm_trap','trigger_trap','medicine','purge_undead','frontline_remove','frontline_knockback']);
@@ -40,6 +42,7 @@ export function actorStats(data,state,id,battle=true){
 }
 export function initializeJob(data,actor){
   actor.job=data.actors[actor.id].initialJob;actor.growthHistory={};
+  if(data.jobProfile?.classProgression)actor.classBattles={};
 }
 export function canEquip(data,state,id,itemId,jobId=state.actors[id]?.job){
   const item=data.items[itemId];if(!item?.slot)return false;
@@ -71,24 +74,37 @@ export function baseGrantsFor(data,state,id){
   const personal = data.jobProfile.personalSkills?.[id] ?? {};
   const grants = Object.entries(personal).map(([skill,level]) => {
     const jobGrant = job.grants.find(grant => grant.skill === skill);
-    if (jobGrant) return {...jobGrant,level:Math.min(level,jobGrant.level)};
+    // Personal powers retain their own person-level acquisition. A matching
+    // job grant must not silently add the class's separate training gate.
+    if (jobGrant) {const {classLevel:unused,legacyActorLevel:old,commandGroup:group,...rest}=jobGrant;return {...rest,level};}
     const spec = data.skills[skill] ?? data.fieldAbilities[skill];
     return {skill,level,api:spec.api ?? 'battle.skill',target:spec.target,maxTargets:spec.maxTargets ?? 1,lifetime:'equipped'};
   });
-  return [...common,...grants,...job.grants.filter(grant => !Object.hasOwn(personal,grant.skill)),...purchasedGrants(data,state,id)];
+  // A class may unlock a shared art before its personal acquisition level.
+  // Once the personal route is available it owns the single displayed entry.
+  const classGrants=job.grants.filter(grant=>!Object.hasOwn(personal,grant.skill)||state.actors[id].level<personal[grant.skill]);
+  return [...common,...grants,...classGrants,...purchasedGrants(data,state,id),...learnedSkillGrants(data,state,id)];
 }
 export const grantsFor=(data,state,id)=>dungeonGrants(data,state,id,baseGrantsFor(data,state,id));
+export function grantAvailable(data,state,id,grant){
+  const actor=state.actors[id];
+  if(!actor||actor.level<grant.level)return false;
+  if(grant.classLevel!==undefined&&classLevel(data,state,id)<grant.classLevel&&!actor.legacyJobSkills?.[actor.job]?.includes(grant.skill))return false;
+  const skill=data.skills[grant.skill]??data.fieldAbilities[grant.skill];
+  return Boolean(skill)&&!skillUseRestriction(data,state,id,skill);
+}
 export function knownSkills(data,state,id){
   if(!data.jobs)return [...data.actors[id].skills];
-  return grantsFor(data,state,id).filter(g=>g.api==='battle.skill'&&state.actors[id].level>=g.level).map(g=>g.skill);
+  return [...new Set(grantsFor(data,state,id).filter(g=>g.api==='battle.skill'&&grantAvailable(data,state,id,g)).map(g=>g.skill))];
 }
 export function permission(data,state,id,skill,api){
   if(dungeonAbilityReason(data,state,skill,api))return null;
   const spec=api==='battle.skill'?data.skills[skill]:data.fieldAbilities[skill];
-  return grantsFor(data,state,id).find(g=>g.skill===skill&&g.api===api&&g.target===spec?.target&&g.lifetime==='equipped'&&state.actors[id].level>=g.level)??null;
+  return grantsFor(data,state,id).find(g=>g.skill===skill&&g.api===api&&g.target===spec?.target&&g.lifetime==='equipped'&&grantAvailable(data,state,id,g))??null;
 }
 export function costProblem(data,state,id,spec){
   const a=state.actors[id];if(!a||a.hp<=0)return '倒れている仲間は使用できません。';
+  const restriction=skillUseRestriction(data,state,id,spec);if(restriction)return restriction;
   if(!Number.isInteger(spec.mp)||spec.mp<0||!Number.isInteger(spec.hp??0)||(spec.hp??0)<0)return '消費定義が不正です。';
   if(a.mp<spec.mp)return `MPが${spec.mp}必要です。`;
   if(a.hp<=(spec.hp??0))return `HPが${spec.hp}より多く必要です。`;
@@ -133,14 +149,15 @@ export function fieldActionPlan(data,state,id,abilityId,target){
 }
 export function fieldAction(engine,id,abilityId,target){
   const plan=fieldActionPlan(engine.data,engine.state,id,abilityId,target);if(!plan.ok){engine.notify(plan.reason);return false;}
-  if(plan.dungeonIntent){const changed=dungeonAction(engine,plan.dungeonIntent);if(changed)recordSkillUse(engine,id,abilityId);return changed;}
+  const recordAction=()=>{recordSkillUse(engine,id,abilityId,{skill:plan.ability});learnAfterAction(engine,id,abilityId);};
+  if(plan.dungeonIntent){const changed=dungeonAction(engine,plan.dungeonIntent);if(changed)recordAction();return changed;}
   payCost(engine,id,plan.ability);engine.state.inventory=plan.inventory;
   if(plan.ability.api==='map.reveal')engine.reveal(plan.ability.radius);
-  if(plan.ability.api==='fire.kindling'&&!kindlePortable(engine.data,engine.state,plan.ability.effect,engine)){recordSkillUse(engine,id,abilityId);return true;}
+  if(plan.ability.api==='fire.kindling'&&!kindlePortable(engine.data,engine.state,plan.ability.effect,engine)){recordAction();return true;}
   if(plan.ability.api==='party.dry')for(const member of engine.state.members)removeStatus(engine.state.actors[member],'wet');
   if(plan.ability.api==='party.heal')for(const member of engine.state.members){const a=engine.state.actors[member];if(a.hp>0)a.hp=Math.min(engine.stats(member).hp,a.hp+plan.ability.amount);}
   if(EXPEDITION_FIELD_APIS.includes(plan.ability.api))applyExpeditionField(engine,plan.ability,plan);
-  recordSkillUse(engine,id,abilityId);
+  recordAction();
   if(SCOUT_APIS.includes(plan.ability.api))applyScouting(engine,id,plan.ability,plan);
   engine.eventCue(plan.ability.cue);engine.notify(`${engine.data.actors[id].name}は${plan.ability.name}を使いました。`);return true;
 }

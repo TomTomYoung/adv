@@ -48,7 +48,8 @@ test('ニオ・イルの習得通知、探索の奇襲、転職後と別隊員�
   assert.ok(grantsFor(data,g.state,'nio').some(r=>r.skill==='ambush'&&r.api==='party.ambush'));
   assert.ok(!g.skills('nio').includes('twin_thunder'));
   assert.ok(g.dispatch({type:'job.change',actor:'ada',job:'scout'}));
-  assert.equal(grantsFor(data,g.state,'ada').find(r=>r.skill==='trip').level,5);
+  assert.equal(grantsFor(data,g.state,'ada').find(r=>r.skill==='trip').classLevel,5);
+  assert.ok(!g.skills('ada').includes('trip'));
 });
 for (const mode of ['classic','grid','frontline']) {
   test(mode+' イージスは対象ごとに命中した飛び道具だけを追加効果ごと一度防ぐ',()=>{
