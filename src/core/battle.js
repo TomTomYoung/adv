@@ -285,7 +285,7 @@ function applySkillEffects(engine,source,target,skill,skillId,enemySource,itemId
     if (series) series.didHit=false;
     return 0;
   }
-  if(b?.bestiary&&offensive&&breakLogDam(engine,source,target,skillId)){
+  if(b?.bestiary&&offensive&&breakLogDam(engine,source,target,skillId,feedback)){
     if(feedback)feedback.blocked=true;
     if(series)series.didHit=false;
     return 0;
@@ -381,14 +381,14 @@ function applySkillEffects(engine,source,target,skill,skillId,enemySource,itemId
       // One water ward absorbs the fire share; the other shares continue.
       const fire=parts.find(part=>part.element==='fire'&&part.damage>0);
       if(fire&&consumeWaterWard(engine.data,s,target,'炎')){
-        fire.damage=0;
+        fire.damage=0;fire.absorbed=true;
         if(feedback){feedback.guarded=true;feedback.weak=parts.some(part=>part.damage>0&&part.resistance>1);}
       }
       // Bells are elemental. The projectile net applies once to the surviving
       // packet, so adding a component never consumes another net or hit buff.
       if(b?.traps || trapAction?.bells){
         for(const part of parts)if(part.damage>0&&bellBlocksDamage(engine,source,target,part.element,trapAction)){
-          part.damage=0;if(feedback)feedback.guarded=true;
+          part.damage=0;part.absorbed=true;if(feedback)feedback.guarded=true;
         }
       }
       const physicalPart=parts.find(part=>part.element==='physical'&&part.damage>0);
@@ -413,6 +413,9 @@ function applySkillEffects(engine,source,target,skill,skillId,enemySource,itemId
       const lost=Math.min(target.hp,damage);
       const impact=damageHitPacket(parts,lost,{skillId,contact:slimeHit.contact,blunt:slimeHit.blunt,projectile});
       if(feedback){
+        const blocked=parts.filter(part=>part.raw>0 && (part.resistance===0||part.absorbed)).map(part=>part.element);
+        if(blocked.length)feedback.blockedElements=[...new Set([...(feedback.blockedElements??[]),...blocked])];
+        if(blocked.length && impact.elements.length)feedback.partialBlock=true;
         feedback.components=(feedback.components??[]).concat(impact.elements.map(element=>({element,damage:impact.lossByElement[element]})));
         if(b?.traps?.some(t=>t.skill==='trap_ring' && t.partner && [t.target,t.partner].includes(unitKey(target))))feedback.linkedLoss=(feedback.linkedLoss??0)+lost;
       }
@@ -426,7 +429,7 @@ function applySkillEffects(engine,source,target,skill,skillId,enemySource,itemId
       recordDefeated(engine,false,source,Boolean(feedback?.linkedLoss));
       if(b?.bestiary&&(lost>0||guardRate===0))regionalGuardHit(engine,source,target,skillId);
       if(lost>0&&b?.bestiary){
-        counterplayHit(engine,source,target,impact);
+        counterplayHit(engine,source,target,impact,feedback);
         imprintHit(engine,source,target,skillId);
         bestiaryHit(engine,source,target,impact);
         regionalHit(engine,source,target,impact,(...args)=>instinctCast(engine,...args),(u,id)=>regionalBurst(engine,u,id),
@@ -670,7 +673,7 @@ function useSkill(engine,source,targets,skill,skillId,enemySource=false,itemId=n
   const weapon=!enemySource&&skillId==='attack'?engine.data.items[source.equipment?.weapon]?.equipmentType:null;
   const cue=bindings?.weapons?.[weapon]??bindings?.skills[skillId];
   if (skill.hitCount) {
-    for (const result of results) playBattleCue(engine,cue,origin,[result],attacking,`${sourceName}・${skill.name}`);
+    for (const [index,result] of results.entries()) playBattleCue(engine,cue,origin,[result],attacking,`${sourceName}・${skill.name}`,index);
   } else playBattleCue(engine,cue,origin,results,attacking,`${sourceName}・${skill.name}`);
   if (skillId === 'moth_whistle' && torchPool && dungeonEffectActive(engine.data, engine.state, 'skill', skillId)) summonMoths(engine, source);
   for(const impact of habitImpacts)emitFeedback(engine,impact);

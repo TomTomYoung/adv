@@ -66,6 +66,8 @@ for(const mode of ['classic','grid','frontline']){
     const hp=s.members.map(id=>s.actors[id].hp);
     turn(g,piper);assert.ok(g.dispatch({type:'battle.step'}));
     const lines=s.battle.log;
+    assert.equal(g.feedback.events.filter(e=>e.timeline==='piper_call').length,1);
+    assert.deepEqual(g.feedback.events.filter(e=>e.timeline==='rat_run').map(e=>e.targets[0].key),rats.slice(1,5).map(unitKey));
     assert.ok(lines.some(x=>x.includes('ハーメルン！')));
     assert.equal(lines.filter(x=>x.includes('の攻撃。')).length,2);
     assert.equal(lines.filter(x=>x.includes('の病牙。')).length,2);

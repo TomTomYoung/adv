@@ -1,3 +1,4 @@
+import {battleMarker} from './battle-marker.js';
 import {buffLabels} from './jobs.js';
 import {battleVitals} from './battle-playback.js';
 const make=(tag,cls,text)=>{const e=document.createElement(tag);e.className=cls??'';if(text!==undefined)e.textContent=text;return e;};
@@ -24,12 +25,15 @@ export function renderFrontlineSprites(parent,enemies,positions,options={}){
  const entries=enemies.filter(e=>e.state?e.state!=='removed':e.hp>0||e.feign).map(e=>({
   ...e,...positions[`enemy:${e.id}`],scale:(e.scale??1)*(e.feign ? 0.38 : 1)
  }));
- const canvases=new Map();
- for(const e of entries){const c=make('canvas','frontline-sprite');c.dataset.fx=`enemy:${e.id}`;c.dataset.unit=`enemy:${e.id}`;if(e.pose)c.dataset.slimePose=e.pose;if(e.state==='down'&&!e.feign)c.classList.add('frontline-down');c.setAttribute('role','img');c.setAttribute('aria-label',`${e.name}・${depths[e.depth]}${e.feign?'・'+e.feign:e.state==='down'?'・戦闘不能':''}`);if(options.targets?.includes(`enemy:${e.id}`))c.classList.add('affected');stage.append(c);canvases.set(e.id,c);}
+ const canvases=new Map(),markers=new Map();
+ for(const e of entries){const c=make('canvas','frontline-sprite');c.dataset.fx=`enemy:${e.id}`;c.dataset.unit=`enemy:${e.id}`;if(e.pose)c.dataset.slimePose=e.pose;if(e.marker?.kind==='smoke')c.dataset.smoke='true';if(e.state==='down'&&!e.feign)c.classList.add('frontline-down');c.setAttribute('role','img');c.setAttribute('aria-label',`${e.name}・${depths[e.depth]}${e.feign?'・'+e.feign:e.state==='down'?'・戦闘不能':''}`);if(options.targets?.includes(`enemy:${e.id}`))c.classList.add('affected');stage.append(c);canvases.set(e.id,c);
+  const marker=battleMarker(e);if(marker){stage.append(marker);markers.set(e.id,marker);}}
  if(typeof Image==='undefined'){stage.ready=Promise.resolve(stage);return stage;}
  const ready=Promise.all(entries.map(async e=>({...e,bounds:await spritePixels(e.sprite)}))).then(loaded=>{
   const draw=()=>{if(!stage.isConnected)return;const r=stage.getBoundingClientRect(),layout=layoutFrontlineSprites(loaded,r.width,r.height,options);
-   for(const e of layout){const c=canvases.get(e.id),b=e.bounds;c.width=b.width;c.height=b.height;c.getContext('2d').drawImage(b.img,b.x,b.y,b.width,b.height,0,0,b.width,b.height);Object.assign(c.style,{left:e.left+'px',top:e.top+'px',width:e.width+'px',height:e.height+'px',zIndex:String(e.z)});c.dataset.depth=e.depth;c.dataset.lane=e.lane;c.dataset.sourceRatio=String(b.width/b.height);}
+   for(const e of layout){const c=canvases.get(e.id),b=e.bounds;c.width=b.width;c.height=b.height;c.getContext('2d').drawImage(b.img,b.x,b.y,b.width,b.height,0,0,b.width,b.height);Object.assign(c.style,{left:e.left+'px',top:e.top+'px',width:e.width+'px',height:e.height+'px',zIndex:String(e.z)});const marker=markers.get(e.id);
+    if(marker)Object.assign(marker.style,{left:(e.left+e.width/2)+'px',top:Math.max(0,e.top)+'px',zIndex:String(310+e.z)});
+    c.dataset.depth=e.depth;c.dataset.lane=e.lane;c.dataset.sourceRatio=String(b.width/b.height);}
    stage.dataset.ready='true';
   };draw();if(typeof ResizeObserver!=='undefined'){const observer=new ResizeObserver(()=>{if(!stage.isConnected)observer.disconnect();else draw();});observer.observe(stage);}return stage;
  }).catch(error=>{stage.dataset.error=error.message;stage.append(make('p','',error.message));});

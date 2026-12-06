@@ -1952,6 +1952,690 @@ export const defaultPresentation = {
           ]
         }
       ]
+    },
+    "water_drop": {
+      "name": "雨粒の打点",
+      "priority": 52,
+      "cooldownMs": 0,
+      "voices": [
+        {
+          "wave": "sine",
+          "atMs": 0,
+          "durationMs": 85,
+          "gain": 0.16,
+          "pitch": [
+            {
+              "at": 0,
+              "value": 980
+            },
+            {
+              "at": 1,
+              "value": 350
+            }
+          ],
+          "envelope": [
+            {
+              "at": 0,
+              "value": 0
+            },
+            {
+              "at": 0.09,
+              "value": 1
+            },
+            {
+              "at": 1,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "wave": "sine",
+          "atMs": 44,
+          "durationMs": 85,
+          "gain": 0.09,
+          "pitch": [
+            {
+              "at": 0,
+              "value": 690
+            },
+            {
+              "at": 1,
+              "value": 260
+            }
+          ],
+          "envelope": [
+            {
+              "at": 0,
+              "value": 0
+            },
+            {
+              "at": 0.09,
+              "value": 1
+            },
+            {
+              "at": 1,
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    "frost_snap": {
+      "name": "氷片の一射目",
+      "priority": 52,
+      "cooldownMs": 0,
+      "voices": [
+        {
+          "wave": "triangle",
+          "atMs": 0,
+          "durationMs": 95,
+          "gain": 0.12,
+          "pitch": [
+            {
+              "at": 0,
+              "value": 2280
+            },
+            {
+              "at": 1,
+              "value": 1290
+            }
+          ],
+          "envelope": [
+            {
+              "at": 0,
+              "value": 0
+            },
+            {
+              "at": 0.09,
+              "value": 1
+            },
+            {
+              "at": 1,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "wave": "sine",
+          "atMs": 16,
+          "durationMs": 90,
+          "gain": 0.05,
+          "pitch": [
+            {
+              "at": 0,
+              "value": 3420
+            },
+            {
+              "at": 1,
+              "value": 2080
+            }
+          ],
+          "envelope": [
+            {
+              "at": 0,
+              "value": 0
+            },
+            {
+              "at": 0.09,
+              "value": 1
+            },
+            {
+              "at": 1,
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    "frost_crack": {
+      "name": "氷の二射目",
+      "priority": 52,
+      "cooldownMs": 0,
+      "voices": [
+        {
+          "wave": "triangle",
+          "atMs": 0,
+          "durationMs": 125,
+          "gain": 0.14,
+          "pitch": [
+            {
+              "at": 0,
+              "value": 1360
+            },
+            {
+              "at": 1,
+              "value": 540
+            }
+          ],
+          "envelope": [
+            {
+              "at": 0,
+              "value": 0
+            },
+            {
+              "at": 0.09,
+              "value": 1
+            },
+            {
+              "at": 1,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "wave": "square",
+          "atMs": 17,
+          "durationMs": 63,
+          "gain": 0.04,
+          "pitch": [
+            {
+              "at": 0,
+              "value": 510
+            },
+            {
+              "at": 1,
+              "value": 160
+            }
+          ],
+          "envelope": [
+            {
+              "at": 0,
+              "value": 0
+            },
+            {
+              "at": 0.09,
+              "value": 1
+            },
+            {
+              "at": 1,
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    "piper_call": {
+      "name": "ハーメルンの二音笛",
+      "priority": 52,
+      "cooldownMs": 0,
+      "voices": [
+        {
+          "wave": "sine",
+          "atMs": 0,
+          "durationMs": 100,
+          "gain": 0.16,
+          "pitch": [
+            {
+              "at": 0,
+              "value": 920
+            },
+            {
+              "at": 1,
+              "value": 1040
+            }
+          ],
+          "envelope": [
+            {
+              "at": 0,
+              "value": 0
+            },
+            {
+              "at": 0.09,
+              "value": 1
+            },
+            {
+              "at": 1,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "wave": "sine",
+          "atMs": 121,
+          "durationMs": 135,
+          "gain": 0.16,
+          "pitch": [
+            {
+              "at": 0,
+              "value": 1240
+            },
+            {
+              "at": 1,
+              "value": 1340
+            }
+          ],
+          "envelope": [
+            {
+              "at": 0,
+              "value": 0
+            },
+            {
+              "at": 0.09,
+              "value": 1
+            },
+            {
+              "at": 1,
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    "piper_signal": {
+      "name": "標的を指す合図笛",
+      "priority": 52,
+      "cooldownMs": 0,
+      "voices": [
+        {
+          "wave": "sine",
+          "atMs": 0,
+          "durationMs": 162,
+          "gain": 0.15,
+          "pitch": [
+            {
+              "at": 0,
+              "value": 1180
+            },
+            {
+              "at": 1,
+              "value": 820
+            }
+          ],
+          "envelope": [
+            {
+              "at": 0,
+              "value": 0
+            },
+            {
+              "at": 0.09,
+              "value": 1
+            },
+            {
+              "at": 1,
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    "rat_feet": {
+      "name": "駆け寄る足音",
+      "priority": 52,
+      "cooldownMs": 0,
+      "voices": [
+        {
+          "wave": "triangle",
+          "atMs": 0,
+          "durationMs": 32,
+          "gain": 0.11,
+          "pitch": [
+            {
+              "at": 0,
+              "value": 155
+            },
+            {
+              "at": 1,
+              "value": 75
+            }
+          ],
+          "envelope": [
+            {
+              "at": 0,
+              "value": 0
+            },
+            {
+              "at": 0.09,
+              "value": 1
+            },
+            {
+              "at": 1,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "wave": "triangle",
+          "atMs": 44,
+          "durationMs": 35,
+          "gain": 0.1,
+          "pitch": [
+            {
+              "at": 0,
+              "value": 205
+            },
+            {
+              "at": 1,
+              "value": 105
+            }
+          ],
+          "envelope": [
+            {
+              "at": 0,
+              "value": 0
+            },
+            {
+              "at": 0.09,
+              "value": 1
+            },
+            {
+              "at": 1,
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    "smoke_hiss": {
+      "name": "煙幕の噴出",
+      "priority": 52,
+      "cooldownMs": 0,
+      "voices": [
+        {
+          "wave": "noise",
+          "atMs": 0,
+          "durationMs": 260,
+          "gain": 0.16,
+          "pitch": [
+            {
+              "at": 0,
+              "value": 2900
+            },
+            {
+              "at": 1,
+              "value": 470
+            }
+          ],
+          "envelope": [
+            {
+              "at": 0,
+              "value": 0
+            },
+            {
+              "at": 0.09,
+              "value": 1
+            },
+            {
+              "at": 1,
+              "value": 0
+            }
+          ],
+          "filter": {
+            "type": "bandpass",
+            "frequency": 2900,
+            "q": 0.9,
+            "cutoff": [
+              {
+                "at": 0,
+                "value": 2900
+              },
+              {
+                "at": 1,
+                "value": 470
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "soot_scrape": {
+      "name": "尾で煤を集める音",
+      "priority": 52,
+      "cooldownMs": 0,
+      "voices": [
+        {
+          "wave": "noise",
+          "atMs": 0,
+          "durationMs": 190,
+          "gain": 0.14,
+          "pitch": [
+            {
+              "at": 0,
+              "value": 1100
+            },
+            {
+              "at": 1,
+              "value": 420
+            }
+          ],
+          "envelope": [
+            {
+              "at": 0,
+              "value": 0
+            },
+            {
+              "at": 0.09,
+              "value": 1
+            },
+            {
+              "at": 1,
+              "value": 0
+            }
+          ],
+          "filter": {
+            "type": "bandpass",
+            "frequency": 1100,
+            "q": 0.9,
+            "cutoff": [
+              {
+                "at": 0,
+                "value": 1100
+              },
+              {
+                "at": 1,
+                "value": 420
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "log_light": {
+      "name": "流木一本目",
+      "priority": 52,
+      "cooldownMs": 0,
+      "voices": [
+        {
+          "wave": "triangle",
+          "atMs": 0,
+          "durationMs": 83,
+          "gain": 0.18,
+          "pitch": [
+            {
+              "at": 0,
+              "value": 410
+            },
+            {
+              "at": 1,
+              "value": 145
+            }
+          ],
+          "envelope": [
+            {
+              "at": 0,
+              "value": 0
+            },
+            {
+              "at": 0.09,
+              "value": 1
+            },
+            {
+              "at": 1,
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    "log_heavy": {
+      "name": "流木二本目",
+      "priority": 52,
+      "cooldownMs": 0,
+      "voices": [
+        {
+          "wave": "triangle",
+          "atMs": 0,
+          "durationMs": 147,
+          "gain": 0.19,
+          "pitch": [
+            {
+              "at": 0,
+              "value": 233
+            },
+            {
+              "at": 1,
+              "value": 70
+            }
+          ],
+          "envelope": [
+            {
+              "at": 0,
+              "value": 0
+            },
+            {
+              "at": 0.09,
+              "value": 1
+            },
+            {
+              "at": 1,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "wave": "triangle",
+          "atMs": 7,
+          "durationMs": 55,
+          "gain": 0.06,
+          "pitch": [
+            {
+              "at": 0,
+              "value": 490
+            },
+            {
+              "at": 1,
+              "value": 135
+            }
+          ],
+          "envelope": [
+            {
+              "at": 0,
+              "value": 0
+            },
+            {
+              "at": 0.09,
+              "value": 1
+            },
+            {
+              "at": 1,
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    "dam_surge": {
+      "name": "堰から走る水",
+      "priority": 52,
+      "cooldownMs": 0,
+      "voices": [
+        {
+          "wave": "noise",
+          "atMs": 0,
+          "durationMs": 300,
+          "gain": 0.17,
+          "pitch": [
+            {
+              "at": 0,
+              "value": 430
+            },
+            {
+              "at": 1,
+              "value": 1600
+            }
+          ],
+          "envelope": [
+            {
+              "at": 0,
+              "value": 0
+            },
+            {
+              "at": 0.09,
+              "value": 1
+            },
+            {
+              "at": 1,
+              "value": 0
+            }
+          ],
+          "filter": {
+            "type": "bandpass",
+            "frequency": 430,
+            "q": 0.9,
+            "cutoff": [
+              {
+                "at": 0,
+                "value": 430
+              },
+              {
+                "at": 1,
+                "value": 1600
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "wick_spark": {
+      "name": "灯芯の点火",
+      "priority": 52,
+      "cooldownMs": 0,
+      "voices": [
+        {
+          "wave": "noise",
+          "atMs": 0,
+          "durationMs": 90,
+          "gain": 0.13,
+          "pitch": [
+            {
+              "at": 0,
+              "value": 2150
+            },
+            {
+              "at": 1,
+              "value": 760
+            }
+          ],
+          "envelope": [
+            {
+              "at": 0,
+              "value": 0
+            },
+            {
+              "at": 0.09,
+              "value": 1
+            },
+            {
+              "at": 1,
+              "value": 0
+            }
+          ],
+          "filter": {
+            "type": "bandpass",
+            "frequency": 2150,
+            "q": 0.9,
+            "cutoff": [
+              {
+                "at": 0,
+                "value": 2150
+              },
+              {
+                "at": 1,
+                "value": 760
+              }
+            ]
+          }
+        }
+      ]
     }
   },
   "particles": {
@@ -2378,6 +3062,246 @@ export const defaultPresentation = {
           "value": 0
         }
       ]
+    },
+    "raindrops": {
+      "name": "水しぶき",
+      "color": "#65d1ff",
+      "count": 9,
+      "durationMs": 340,
+      "size": 5,
+      "speed": 139,
+      "directionDeg": -90,
+      "spreadDeg": 100,
+      "gravity": 610,
+      "shape": "circle",
+      "scale": [
+        {
+          "at": 0,
+          "value": 0.5
+        },
+        {
+          "at": 0.35,
+          "value": 1
+        },
+        {
+          "at": 1,
+          "value": 0.65
+        }
+      ],
+      "alpha": [
+        {
+          "at": 0,
+          "value": 0
+        },
+        {
+          "at": 0.12,
+          "value": 1
+        },
+        {
+          "at": 1,
+          "value": 0
+        }
+      ]
+    },
+    "smoke_puffs": {
+      "name": "煙幕の煙",
+      "color": "#99939f",
+      "count": 11,
+      "durationMs": 340,
+      "size": 17,
+      "speed": 100,
+      "directionDeg": -88,
+      "spreadDeg": 138,
+      "gravity": -140,
+      "shape": "circle",
+      "scale": [
+        {
+          "at": 0,
+          "value": 0.5
+        },
+        {
+          "at": 0.35,
+          "value": 1
+        },
+        {
+          "at": 1,
+          "value": 0.65
+        }
+      ],
+      "alpha": [
+        {
+          "at": 0,
+          "value": 0
+        },
+        {
+          "at": 0.12,
+          "value": 1
+        },
+        {
+          "at": 1,
+          "value": 0
+        }
+      ]
+    },
+    "soot_grains": {
+      "name": "尾の煤",
+      "color": "#6e657a",
+      "count": 9,
+      "durationMs": 340,
+      "size": 7,
+      "speed": 75,
+      "directionDeg": -90,
+      "spreadDeg": 100,
+      "gravity": 105,
+      "shape": "circle",
+      "scale": [
+        {
+          "at": 0,
+          "value": 0.5
+        },
+        {
+          "at": 0.35,
+          "value": 1
+        },
+        {
+          "at": 1,
+          "value": 0.65
+        }
+      ],
+      "alpha": [
+        {
+          "at": 0,
+          "value": 0
+        },
+        {
+          "at": 0.12,
+          "value": 1
+        },
+        {
+          "at": 1,
+          "value": 0
+        }
+      ]
+    },
+    "wood_chips": {
+      "name": "流木の木端",
+      "color": "#c39659",
+      "count": 5,
+      "durationMs": 340,
+      "size": 6,
+      "speed": 88,
+      "directionDeg": -90,
+      "spreadDeg": 100,
+      "gravity": 300,
+      "shape": "square",
+      "scale": [
+        {
+          "at": 0,
+          "value": 0.5
+        },
+        {
+          "at": 0.35,
+          "value": 1
+        },
+        {
+          "at": 1,
+          "value": 0.65
+        }
+      ],
+      "alpha": [
+        {
+          "at": 0,
+          "value": 0
+        },
+        {
+          "at": 0.12,
+          "value": 1
+        },
+        {
+          "at": 1,
+          "value": 0
+        }
+      ]
+    },
+    "wick_embers": {
+      "name": "灯芯の火粉",
+      "color": "#ff983e",
+      "count": 5,
+      "durationMs": 340,
+      "size": 6,
+      "speed": 85,
+      "directionDeg": -90,
+      "spreadDeg": 100,
+      "gravity": -70,
+      "shape": "spark",
+      "scale": [
+        {
+          "at": 0,
+          "value": 0.5
+        },
+        {
+          "at": 0.35,
+          "value": 1
+        },
+        {
+          "at": 1,
+          "value": 0.65
+        }
+      ],
+      "alpha": [
+        {
+          "at": 0,
+          "value": 0
+        },
+        {
+          "at": 0.12,
+          "value": 1
+        },
+        {
+          "at": 1,
+          "value": 0
+        }
+      ]
+    },
+    "cleanse_release": {
+      "name": "解けて落ちる状態の印",
+      "color": "#b7f4e0",
+      "count": 5,
+      "durationMs": 340,
+      "size": 5,
+      "speed": 65,
+      "directionDeg": 90,
+      "spreadDeg": 90,
+      "gravity": 480,
+      "shape": "square",
+      "scale": [
+        {
+          "at": 0,
+          "value": 0.5
+        },
+        {
+          "at": 0.35,
+          "value": 1
+        },
+        {
+          "at": 1,
+          "value": 0.65
+        }
+      ],
+      "alpha": [
+        {
+          "at": 0,
+          "value": 0
+        },
+        {
+          "at": 0.12,
+          "value": 1
+        },
+        {
+          "at": 1,
+          "value": 0
+        }
+      ]
     }
   },
   "paths": {
@@ -2408,6 +3332,24 @@ export const defaultPresentation = {
       "durationMs": 130,
       "arc": -18,
       "trail": 3
+    },
+    "water_rush": {
+      "name": "堰からの水流",
+      "color": "#64c9ed",
+      "width": 48,
+      "height": 10,
+      "durationMs": 225,
+      "arc": -12,
+      "trail": 4
+    },
+    "soot_return": {
+      "name": "跳ね返った煤玉",
+      "color": "#625569",
+      "width": 13,
+      "height": 13,
+      "durationMs": 145,
+      "arc": -26,
+      "trail": 2
     }
   },
   "timelines": {
@@ -2686,6 +3628,255 @@ export const defaultPresentation = {
             "pan": 0,
             "distance": 0
           }
+        }
+      ]
+    },
+    "rain_hit": {
+      "name": "雨呼び矢の着水",
+      "tracks": [
+        {
+          "kind": "synth",
+          "profile": "water_drop",
+          "atMs": 0,
+          "target": "target"
+        },
+        {
+          "kind": "particles",
+          "profile": "raindrops",
+          "atMs": 0,
+          "target": "target"
+        }
+      ]
+    },
+    "frost_hit": {
+      "name": "霜羽の一射目",
+      "tracks": [
+        {
+          "kind": "synth",
+          "profile": "frost_snap",
+          "atMs": 0,
+          "target": "target"
+        },
+        {
+          "kind": "particles",
+          "profile": "ice",
+          "atMs": 0,
+          "target": "target"
+        }
+      ]
+    },
+    "frost_finish": {
+      "name": "霜羽の二射目",
+      "tracks": [
+        {
+          "kind": "synth",
+          "profile": "frost_crack",
+          "atMs": 0,
+          "target": "target"
+        },
+        {
+          "kind": "particles",
+          "profile": "ice",
+          "atMs": 0,
+          "target": "target"
+        }
+      ]
+    },
+    "piper_call": {
+      "name": "ネズミへの号令",
+      "tracks": [
+        {
+          "kind": "synth",
+          "profile": "piper_call",
+          "atMs": 0,
+          "target": "target"
+        }
+      ]
+    },
+    "piper_signal": {
+      "name": "合図笛",
+      "tracks": [
+        {
+          "kind": "synth",
+          "profile": "piper_signal",
+          "atMs": 0,
+          "target": "target"
+        }
+      ]
+    },
+    "rat_run": {
+      "name": "号令に応じる足音",
+      "tracks": [
+        {
+          "kind": "synth",
+          "profile": "rat_feet",
+          "atMs": 0,
+          "target": "target"
+        }
+      ]
+    },
+    "smoke_screen": {
+      "name": "煙幕の噴出",
+      "tracks": [
+        {
+          "kind": "synth",
+          "profile": "smoke_hiss",
+          "atMs": 0,
+          "target": "target"
+        },
+        {
+          "kind": "particles",
+          "profile": "smoke_puffs",
+          "atMs": 0,
+          "target": "target"
+        }
+      ]
+    },
+    "soot_gather": {
+      "name": "煤玉の予告",
+      "tracks": [
+        {
+          "kind": "synth",
+          "profile": "soot_scrape",
+          "atMs": 0,
+          "target": "target"
+        },
+        {
+          "kind": "particles",
+          "profile": "soot_grains",
+          "atMs": 0,
+          "target": "target"
+        }
+      ]
+    },
+    "soot_return": {
+      "name": "煤玉返し",
+      "tracks": [
+        {
+          "kind": "synth",
+          "profile": "log_light",
+          "atMs": 0,
+          "target": "target"
+        },
+        {
+          "kind": "particles",
+          "profile": "soot_grains",
+          "atMs": 0,
+          "target": "target"
+        },
+        {
+          "kind": "path",
+          "profile": "soot_return",
+          "atMs": 0,
+          "target": "target"
+        }
+      ]
+    },
+    "soot_wash": {
+      "name": "煤を洗い落とす",
+      "tracks": [
+        {
+          "kind": "synth",
+          "profile": "water_drop",
+          "atMs": 0,
+          "target": "target"
+        },
+        {
+          "kind": "particles",
+          "profile": "raindrops",
+          "atMs": 0,
+          "target": "target"
+        }
+      ]
+    },
+    "dam_first": {
+      "name": "流木一本",
+      "tracks": [
+        {
+          "kind": "synth",
+          "profile": "log_light",
+          "atMs": 0,
+          "target": "target"
+        },
+        {
+          "kind": "particles",
+          "profile": "wood_chips",
+          "atMs": 0,
+          "target": "target"
+        }
+      ]
+    },
+    "dam_second": {
+      "name": "流木二本",
+      "tracks": [
+        {
+          "kind": "synth",
+          "profile": "log_heavy",
+          "atMs": 0,
+          "target": "target"
+        },
+        {
+          "kind": "particles",
+          "profile": "wood_chips",
+          "atMs": 0,
+          "target": "target"
+        }
+      ]
+    },
+    "dam_break": {
+      "name": "流木が崩れる",
+      "tracks": [
+        {
+          "kind": "synth",
+          "profile": "log_light",
+          "atMs": 0,
+          "target": "target"
+        },
+        {
+          "kind": "particles",
+          "profile": "wood_chips",
+          "atMs": 0,
+          "target": "target"
+        }
+      ]
+    },
+    "dam_rush": {
+      "name": "濁流",
+      "tracks": [
+        {
+          "kind": "synth",
+          "profile": "dam_surge",
+          "atMs": 0,
+          "target": "target"
+        },
+        {
+          "kind": "particles",
+          "profile": "raindrops",
+          "atMs": 0,
+          "target": "target"
+        },
+        {
+          "kind": "path",
+          "profile": "water_rush",
+          "atMs": 0,
+          "target": "target"
+        }
+      ]
+    },
+    "wick_ignite": {
+      "name": "灯芯に着火",
+      "tracks": [
+        {
+          "kind": "synth",
+          "profile": "wick_spark",
+          "atMs": 0,
+          "target": "target"
+        },
+        {
+          "kind": "particles",
+          "profile": "wick_embers",
+          "atMs": 0,
+          "target": "target"
         }
       ]
     }

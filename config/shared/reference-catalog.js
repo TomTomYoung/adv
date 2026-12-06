@@ -51622,6 +51622,72 @@ export const referenceData={
     {
       "file": "presentation.json",
       "path": [
+        "cues",
+        "rain_arrow",
+        "battle",
+        "anticipation"
+      ],
+      "kind": "effects",
+      "id": "enemy_advance"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "rain_arrow",
+        "battle",
+        "actorAnticipation"
+      ],
+      "kind": "effects",
+      "id": "actor_cast"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "rain_arrow",
+        "battle",
+        "projectile"
+      ],
+      "kind": "effects",
+      "id": "arrow_flight"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "frost_arrows",
+        "battle",
+        "anticipation"
+      ],
+      "kind": "effects",
+      "id": "enemy_advance"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "frost_arrows",
+        "battle",
+        "actorAnticipation"
+      ],
+      "kind": "effects",
+      "id": "actor_cast"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "frost_arrows",
+        "battle",
+        "projectile"
+      ],
+      "kind": "effects",
+      "id": "arrow_flight"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
         "bindings",
         "skills",
         "attack"
@@ -69896,6 +69962,21 @@ export const referenceData={
       },
       "skill_repel": {
         "name": "skill_repel"
+      },
+      "rain_arrow": {
+        "name": "rain_arrow"
+      },
+      "frost_arrows": {
+        "name": "frost_arrows"
+      },
+      "piper_call": {
+        "name": "piper_call"
+      },
+      "piper_signal": {
+        "name": "piper_signal"
+      },
+      "smoke_screen": {
+        "name": "smoke_screen"
       }
     },
     "eventCues": {
@@ -100222,6 +100303,41 @@ export const referenceData={
       "path": [
         "cues",
         "skill_repel"
+      ]
+    },
+    "cues/rain_arrow": {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "rain_arrow"
+      ]
+    },
+    "cues/frost_arrows": {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "frost_arrows"
+      ]
+    },
+    "cues/piper_call": {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "piper_call"
+      ]
+    },
+    "cues/piper_signal": {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "piper_signal"
+      ]
+    },
+    "cues/smoke_screen": {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "smoke_screen"
       ]
     },
     "items/blasting_charge": {
