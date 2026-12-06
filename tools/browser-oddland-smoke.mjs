@@ -53,7 +53,7 @@ try{
     for(const route of ['trade_refuge','border_customs','oddland_surface']){await page.evaluate(()=>h.walk(9,3));await cross(route);}
     assert.equal(await page.evaluate(()=>h.g.state.townLocation),'oddland_border');
     await settlementCheckpoint(page,{location:'oddland_border',asset:'oddland_border',layout,width,output});
-    await click('国境宿場の補給店');await click('携行油を補充する（無料）');
+    await click('国境宿場の道具屋');await click('携行油を補充する（無料）');
     assert.equal(await page.evaluate(()=>h.g.state.light),90);
     await click('オッドランド・国境宿場へ戻る');await click('国境宿場の共同依頼所');await click('依頼掲示板を見る');
     assert.equal(await page.locator('.quest-card').count(),10);assert.ok(!(await page.locator('.quest-list').innerText()).includes('帰らない灯番'));
@@ -160,7 +160,7 @@ try{
     await click('セフと島の野営地へ向かう');await cross('royal_lake_boat');await page.evaluate(()=>{h.walk(9,5);h.settle();h.resume();});assert.equal(await page.evaluate(()=>h.g.state.location.map),'e2_royal_island');
     await click('戦う以外の役割で残りたいか、本人へ聞く');await page.evaluate(()=>h.settle());await click('一便だけの役割と出発日を合意する');
     await page.evaluate(()=>h.walk(1,1));await cross('royal_lake_boat');await page.evaluate(()=>h.settle());assert.equal(await page.evaluate(()=>h.g.state.stories.q170.values.sefAt),'shore');
-    await click('セフと補給店へ行く');await page.evaluate(()=>h.walk(1,1));await cross('e2_royal_lakeshore_surface');await click('旧王領の村の補給店');await page.evaluate(()=>h.settle());
+    await click('セフと補給店へ行く');await page.evaluate(()=>h.walk(1,1));await cross('e2_royal_lakeshore_surface');await click('旧王領の村の道具屋');await page.evaluate(()=>h.settle());
     await click('一便の荷をセフと港へ運ぶ');await page.evaluate(()=>h.resume());assert.equal(await page.evaluate(()=>h.g.state.stories.q170.values.cargoAt),'party');
     await click('旧王領の村へ戻る');await click('旧王領の村の港');await page.evaluate(()=>h.settle());await revealChoices();
     await page.screenshot({path:path.join(output,`${layout}-${width}-last-freight.png`),fullPage:true});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));

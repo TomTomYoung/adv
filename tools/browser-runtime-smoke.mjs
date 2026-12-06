@@ -7,6 +7,7 @@ import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
 import {prepareQuest,finishJourney} from '../tests/structure-routes.mjs';
 import {drain} from '../tests/helpers.mjs';
+import {monsterInCategory} from '../src/application/monster-catalog.js';
 const require=createRequire(import.meta.url);
 const {chromium}=require(process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES?process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES+'/playwright':'playwright');
 const root=path.resolve(import.meta.dirname,'..'),output=process.env.ADV_BROWSER_OUTPUT??'/tmp/adv-runtime-browser';
@@ -116,7 +117,7 @@ try{
   await guide.locator('#allies').waitFor();
   const guideNav=guide.getByRole('navigation',{name:'図鑑のページ'});
   assert.deepEqual(await guideNav.getByRole('link').allTextContents(), [
-    'キャラ図鑑','魔物図鑑','魔物編成','クラス図鑑','罠表','薬表','戦闘方式別の一覧','クラシック専用表','フロントライン専用表'
+    'キャラ図鑑','魔物図鑑','魔物編成','クラス図鑑','罠表','薬表','効果表','状態異常表','魔物の習性表','戦闘方式別の一覧','クラシック専用表','フロントライン専用表'
   ]);
   for(const [name,mode] of [['クラシック専用表','classic'],['フロントライン専用表','frontline']]){
     const link=guideNav.getByRole('link',{name,exact:true});
@@ -201,14 +202,20 @@ try{
   assert.equal(await columns('#monster-index .guide-grid'),2);
   assert.equal(await guide.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
   const families = guide.getByRole('navigation',{name:'魔物の種別'});
-  assert.deepEqual(await families.getByRole('link').allTextContents(),['すべて','ゴブリン','オーク','オーガ','スケルトン','スライム']);
-  for (const [family,name] of Object.entries({goblin:'ゴブリン',orc:'オーク',ogre:'オーガ',skeleton:'スケルトン',slime:'スライム'})) {
+  const familyTabs = {goblin:'ゴブリン',orc:'オーク',ogre:'オーガ',skeleton:'スケルトン',slime:'スライム',ant:'蟻',bee:'蜂',weapon:'武器','weapon-creature':'武器＋生き物'};
+  assert.deepEqual(await families.getByRole('link').allTextContents(),['すべて',...Object.values(familyTabs)]);
+  for (const [family,name] of Object.entries(familyTabs)) {
     await families.getByRole('link',{name,exact:true}).click();
     await guide.waitForFunction(id => document.querySelector('.monster-families [aria-current=page]')?.dataset.family===id,family);
-    assert.equal(await monsterCards.count(),family==='slime'?26:25);
+    const members = Object.values(enemies).filter(enemy=>monsterInCategory(enemy,family));
+    assert.ok(members.length>0);
     const ids = await monsterCards.locator('a').evaluateAll(nodes=>nodes.map(a=>a.hash.split('/').at(-1)));
-    assert.deepEqual(ids.sort(),Object.keys(enemies).filter(id=>enemies[id].family===family).sort());
-    assert.deepEqual(await guide.locator('#monster-index h3 small').allTextContents(),family==='goblin'?['4件','5件','1件','5件','5件','5件']:[family==='slime'?'6件':'5件',...Array(4).fill('5件')]);
+    assert.deepEqual(ids.sort(),members.map(enemy=>enemy.id).sort());
+    const bandCounts = new Map();
+    for (const enemy of members) bandCounts.set(enemy.levelBand,(bandCounts.get(enemy.levelBand)??0)+1);
+    const counts = ['ant','bee','weapon','weapon-creature'].includes(family) ? [members.length] :
+      [...bandCounts.keys()].sort((a,b)=>a-b).map(level=>bandCounts.get(level));
+    assert.deepEqual(await guide.locator('#monster-index h3 small').allTextContents(),counts.map(n=>n+'件'));
     await monsterCards.first().getByRole('link').click();
     await guide.locator('#monster-sheet').waitFor();
     await guide.locator('#monsters-back').click();
@@ -280,6 +287,7 @@ try{
   assert.equal(await guide.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
   await guide.getByRole('link',{name:'魔物編成',exact:true}).click();
   await guide.locator('#enemies').waitFor();
+  await guide.locator('#group-mode').selectOption('classic');
   const catalog = JSON.parse(await fs.readFile(path.join(root,'data/encounter-groups.json'),'utf8'));
   assert.equal(await guide.locator('.band').count(),await guide.locator('#band option').count()-1);
   for(const floor of [5,6,7,8,9,10]){

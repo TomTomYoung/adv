@@ -71,11 +71,11 @@ test('purchase assigns exactly one new item after validating recipient, price, l
   const before=resources(g),price=projectGame(g).shop.find(i=>i.id==='potion').price;
   assert.ok(g.dispatch({type:'buy',item:'potion',actor:'nio'}));
   assert.equal(g.state.gold,before.gold-price);assert.equal(count(g,'potion','nio'),1);assert.equal(count(g,'potion','shared'),before.inventory.potion);
-  g.give('iron_sword',1);const old=g.state.gear.bag.iron_sword.at(-1);g.state.gear.items[old].salt=7;
+  goTownLocation(g,'hikarigaeri_equipment_shop');g.give('iron_sword',1);const old=g.state.gear.bag.iron_sword.at(-1);g.state.gear.items[old].salt=7;
   assert.ok(g.dispatch({type:'buy',item:'iron_sword',actor:'sera'}));
   const copy=heldGear(g.state,'iron_sword','sera')[0];assert.notEqual(copy,old);assert.equal(g.state.gear.items[copy].salt,0);assert.equal(g.state.gear.items[old].holder,undefined);
   assert.equal(projectGame(g).shop.find(i=>i.id==='iron_sword').recipients.find(a=>a.actor==='sera').equipAllowed,false);
-  for(const intent of [{type:'buy',item:'potion',actor:'missing'},{type:'buy',item:'missing',actor:'ada'}]){const before=resources(g);assert.equal(g.dispatch(intent),false);assert.deepEqual(resources(g),before);}
+  goTownLocation(g,'hikarigaeri_shop');for(const intent of [{type:'buy',item:'potion',actor:'missing'},{type:'buy',item:'missing',actor:'ada'}]){const before=resources(g);assert.equal(g.dispatch(intent),false);assert.deepEqual(resources(g),before);}
   g.state.gold=0;let snapshot=resources(g);assert.equal(g.dispatch({type:'buy',item:'potion',actor:'ada'}),false);assert.deepEqual(resources(g),snapshot);
   g.state.gold=1000;stock(g,'potion',data.system.maxStack);snapshot=resources(g);assert.equal(g.dispatch({type:'buy',item:'potion',actor:'ada'}),false);assert.deepEqual(resources(g),snapshot);
   goTownLocation(g,'hikarigaeri_square');snapshot=resources(g);assert.equal(g.dispatch({type:'buy',item:'torch',actor:'ada'}),false);assert.deepEqual(resources(g),snapshot);
@@ -135,7 +135,7 @@ test('preparations allow equipment changes in an idle dungeon and block changes 
 });
 
 function screen(layout){
-  const dom=installDOM(),g=newGame(),intents=[];goTownLocation(g,'hikarigaeri_shop');let view;
+  const dom=installDOM(),g=newGame(),intents=[];goTownLocation(g,'hikarigaeri_equipment_shop');let view;
   const dispatch=intent=>{intents.push(intent);const changed=g.dispatch(intent);view.render(projectGame(g));return changed;};
   view=replaceView(null,layout,dom.root,dispatch,{status(){},soundEnabled:()=>false,effectsMode:()=> 'off'});view.render(projectGame(g));
   const panel=tab=>{view.tab=tab;view.render(projectGame(g));};

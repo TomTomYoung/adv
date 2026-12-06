@@ -143,13 +143,13 @@ for(const layout of ['scene','classic']){
   });
   test(`${layout}: shop keeps all products and recipient counts visible through selection and purchase`,()=>{
     const c=screen(layout);try{
-      goTownLocation(c.g,'hikarigaeri_shop');c.g.state.gold=1000;c.panel('shop');
+      goTownLocation(c.g,'hikarigaeri_equipment_shop');c.g.state.gold=1000;c.panel('shop');
       assert.equal(c.root.querySelectorAll('.shop-product').length,c.view.model.shop.length);assert.equal(c.root.querySelectorAll('.shop-character-cards button').length,c.view.model.party.length);
       c.click('shop:item:hand_axe');assert.match(c.root.querySelector('.shop-details').textContent,/力 \+5/);assert.equal(c.root.querySelectorAll('.shop-product').length,c.view.model.shop.length);
       c.click('inventory:target:ada');assert.match(c.root.querySelector('[data-focus="inventory:target:ada"]').textContent,/所持 1個 \/ 装備中 0個/);
       assert.ok(c.g.dispatch({type:'equip',actor:'ada',item:'hand_axe',source:'ada'}));c.panel('shop');
       assert.match(c.root.querySelector('[data-focus="inventory:target:ada"]').textContent,/所持 0個 \/ 装備中 1個/);
-      c.g.state.gold=0;c.panel('shop');c.click('shop:item:potion');assert.match(c.root.querySelector('.shop-details').textContent,/HPを45回復/);assert.ok(c.root.querySelector('[data-focus="inventory:target:ada"]').disabled);
+      goTownLocation(c.g,'hikarigaeri_shop');c.g.state.gold=0;c.panel('shop');c.click('shop:item:potion');assert.match(c.root.querySelector('.shop-details').textContent,/HPを45回復/);assert.ok(c.root.querySelector('[data-focus="inventory:target:ada"]').disabled);
       assert.equal(c.root.querySelectorAll('.shop-character-cards button').length,4);
     }finally{c.close();}
   });

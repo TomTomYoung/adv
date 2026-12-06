@@ -54,7 +54,7 @@ export async function finishHomeDistricts(bundle,base){
     const original=base[id];
     bundle.patches.push({group:'locations',id,sha256:await geographyFingerprint(original),value:{...original,...changes}});
   };
-  await patch(square,{localName:'篝火広場',choiceOrder:['hikarigaeri_tavern','hikarigaeri_shop','hikarigaeri_guild',hill,wharf],description:'灯を囲む広場に、帰り火亭と旅道具店、灯番組合の戸口が並ぶ。坂下町や荷揚げ河岸への道が分かれ、迷宮へ下りる階段もここにある。'});
+  await patch(square,{localName:'篝火広場',choiceOrder:['hikarigaeri_tavern','hikarigaeri_shop','hikarigaeri_equipment_shop','hikarigaeri_guild',hill,wharf],description:'灯を囲む広場に、帰り火亭と道具屋、武器・防具屋、灯番組合の戸口が並ぶ。坂下町や荷揚げ河岸への道が分かれ、迷宮へ下りる階段もここにある。'});
   for(const id of ['hikarigaeri_medical','hikarigaeri_skill_shop','hikarigaeri_insurance','hikarigaeri_pass_registry'])await patch(id,{parent:hill});
   await patch('hikarigaeri_waterwatch',{parent:wharf,localName:'水道待避場'});
   await patch('hikarigaeri_medical_specimens',{localName:'標本室'});

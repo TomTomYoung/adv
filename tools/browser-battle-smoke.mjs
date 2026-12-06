@@ -23,6 +23,8 @@ try{
   await page.evaluate(async()=>{
     const {loadContent}=await import('./src/core/loader.js'),{GameEngine}=await import('./src/core/engine.js'),{projectGame}=await import('./src/application/projection.js'),{SceneView}=await import('./src/view/scene-view.js'),{handleGameKey}=await import('./src/view/keyboard.js'),{applyTheme,THEME_DEFAULT}=await import('./src/view/theme.js');
     applyTheme(THEME_DEFAULT);const data=await loadContent(),g=new GameEngine(data,29);while(g.state.waiting?.type==='text')g.dispatch({type:'advance'});
+    // This suite exercises the Classic command and target menus in both renderers.
+    g.dispatch({type:'battle.mode.set',mode:'classic'});
     g.dispatch({type:'travel',dungeon:'kagaribi'});g.startBattle('wild_pair_1',{win:[],lose:[],escape:[]});g.state.actors.sera.hp=10;
     const intents=[],dispatch=intent=>{intents.push(intent);const changed=g.dispatch(intent);view.render(projectGame(g));return changed;};
     const ui={status(){},soundEnabled:()=>false,effectsMode:()=> 'off',menu(){},help(){}};
@@ -90,6 +92,7 @@ try{
       const ui={status(){},soundEnabled:()=>false,effectsMode:()=> 'off',menu(){},help(){}};
       window.reset=()=>{
         window.view?.destroy();window.g=new GameEngine(data,29);while(g.state.waiting?.type==='text')g.dispatch({type:'advance'});
+        g.dispatch({type:'battle.mode.set',mode:'classic'});
         g.dispatch({type:'travel',dungeon:'kagaribi'});g.teleport('kagaribi_f1',3,1,'west');
         window.intents=[];window.dispatch=intent=>{intents.push(intent);const changed=g.dispatch(intent);if(changed)view.render(projectGame(g));return changed;};
         window.view=new SceneView(document.querySelector('#app'),dispatch,ui);view.render(projectGame(g));

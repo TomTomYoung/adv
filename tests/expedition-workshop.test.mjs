@@ -21,7 +21,7 @@ function camp(g,id){
  if(zone){const handle=water.controls.find(p=>p.id===zone.control);g.teleport(handle.map,handle.x,handle.y);if(g.state.dungeons.persistent[c.dungeon].systems.water.controls[zone.control])assert.ok(g.dispatch({type:'dungeon.action',system:'water',action:'close',target:zone.control}));}
  g.teleport(c.map,c.x,c.y,c.facing);if(!g.state.expedition.camps[id]?.supply){g.give('rope',1);assert.ok(act(g,'repair',id));}return c;
 }
-const town=g=>{assert.ok(g.returnTown());goTownLocation(g,data.expedition.shopLocation);};
+const town=(g,kind='shopLocation')=>{assert.ok(g.returnTown());goTownLocation(g,data.expedition[kind]);};
 const save=g=>{const saved=g.save();assert.deepEqual(validateSave(JSON.parse(saved),g.data),[]);g.load(saved);assert.equal(g.save(),saved);};
 const reject=(g,fn)=>{const before=g.save(),bad=JSON.parse(before);fn(bad.state);assert.throws(()=>g.load(JSON.stringify(bad)));assert.equal(g.save(),before);};
 const materials=(g,tier=2)=>{for(const [id,n] of Object.entries(data.expedition.workshop.recipes[`exp_t${tier}_sword`].materials))g.give(id,n);};
@@ -37,7 +37,7 @@ for(const id of ['water_bridge','mine_hoist','garden_rest'])test(`${id}: local r
  g.teleport(c.map,c.x,c.y,c.facing);assert.ok(act(g,'draw',id));assert.equal(oilTotal(g.data,g.state),330);save(g);
  assert.ok(act(g,'relay',id));assert.equal(g.state.expedition.capacity,330);save(g);
 });
-function townFromStart(g){if(g.state.mode==='dungeon')assert.ok(g.returnTown());goTownLocation(g,data.expedition.shopLocation);}
+function townFromStart(g,kind='shopLocation'){if(g.state.mode==='dungeon')assert.ok(g.returnTown());goTownLocation(g,data.expedition[kind]);}
 test('duplicate7F recipes become two spare machine parts once; a full bag keeps claim available',()=>{
  const g=setup();camp(g,'mine_hoist');assert.ok(act(g,'recipe','mine_hoist'));camp(g,'garden_rest');g.give('machine_part',99);const gold=g.state.gold;
  assert.equal(act(g,'recipe','garden_rest'),false);assert.deepEqual(g.state.expedition.workshop.claims,['mine_hoist']);g.give('machine_part',-2);
@@ -49,7 +49,7 @@ test('capacity save rejects missing provenance, duplicate/foreign claims, unsupp
  for(const change of [s=>delete s.expedition.workshop,s=>s.expedition.workshop.claims=[],s=>s.expedition.workshop.claims.push('mine_hoist'),s=>s.expedition.workshop.claims=['kagaribi_gate'],s=>s.expedition.workshop.upgraded=1,s=>s.expedition.workshop.unrecognized=true,s=>s.expedition.capacity=390,s=>s.expedition.workshop.upgraded=false,s=>s.expedition.camps.mine_hoist.supply=false])reject(g,change);
 });
 for(const [key,flag] of [['kagaribi','altarGuardianWon'],['waterway','sluiceBeastWon'],['mine','shellbreakerWon'],['garden','prunerWon']])test(`${key}: permanent10F record unlocks all nine260G T2 purchases and cheaper material reconstruction`,()=>{
- const g=setup();townFromStart(g);assert.equal(g.dispatch({type:'buy',item:'exp_t2_sword'}),false);assert.equal(g.dispatch({type:'weapon.craft',item:'exp_t2_sword'}),false);
+ const g=setup();townFromStart(g,'equipmentShopLocation');assert.equal(g.dispatch({type:'buy',item:'exp_t2_sword'}),false);assert.equal(g.dispatch({type:'weapon.craft',item:'exp_t2_sword'}),false);
  (g.state.flags[key]??={})[flag]=true;
  for(const id of Object.keys(data.expedition.workshop.recipes).filter(id=>id.startsWith('exp_t2_'))){
   g.state.gold=260;assert.ok(g.dispatch({type:'buy',item:id}));assert.equal(g.state.gold,0);
@@ -58,14 +58,14 @@ for(const [key,flag] of [['kagaribi','altarGuardianWon'],['waterway','sluiceBeas
  }save(g);
 });
 test('crafting checks current town, conversation, funds, materials and output capacity before any payment',()=>{
- const g=setup();camp(g,'mine_central');materials(g);assert.equal(g.dispatch({type:'weapon.craft',item:'exp_t2_sword'}),false);town(g);
+ const g=setup();camp(g,'mine_central');materials(g);assert.equal(g.dispatch({type:'weapon.craft',item:'exp_t2_sword'}),false);town(g,'equipmentShopLocation');
  const unchanged=()=>({gold:g.state.gold,items:structuredClone(g.state.inventory),gear:structuredClone(g.state.gear)});
  for(const prepare of [()=>{g.state.gold=169;},()=>{g.state.gold=170;g.give('machine_part',-1);},()=>{g.give('machine_part',1);g.give('exp_t2_sword',99);}]){prepare();const before=unchanged();assert.equal(g.dispatch({type:'weapon.craft',item:'exp_t2_sword'}),false);assert.deepEqual(unchanged(),before);}
  g.give('exp_t2_sword',-1);g.run('mine.salt_warning.5');const before=unchanged();assert.equal(g.dispatch({type:'weapon.craft',item:'exp_t2_sword'}),false);assert.deepEqual(unchanged(),before);drain(g);
  assert.equal(g.dispatch({type:'weapon.craft',item:'constructor'}),false);assert.ok(g.dispatch({type:'weapon.craft',item:'exp_t2_sword'}));save(g);
 });
 test('T1 reconstruction uses its permanent4F record and replenishable shop materials; no recipe consumes oil',()=>{
- const g=setup();camp(g,'kagaribi_crossroads');town(g);materials(g,1);g.state.gold=70;assert.ok(g.dispatch({type:'weapon.craft',item:'exp_t1_sword'}));assert.equal(g.state.gold,0);save(g);
+ const g=setup();camp(g,'kagaribi_crossroads');town(g,'equipmentShopLocation');materials(g,1);g.state.gold=70;assert.ok(g.dispatch({type:'weapon.craft',item:'exp_t1_sword'}));assert.equal(g.state.gold,0);save(g);
  for(const recipe of Object.values(data.expedition.workshop.recipes))for(const [id,n] of Object.entries(recipe.materials)){assert.notEqual(id,'torch');assert.ok(data.shops.goods.some(g=>g.item===id));assert.ok(n>0);}
  const invalid=structuredClone(data);invalid.expedition.workshop.recipes.exp_t2_sword.materials={torch:1};assert.ok(workshopDefinitionErrors(invalid).length);
 });
@@ -93,7 +93,7 @@ for(const mode of ['classic','grid','frontline'])test(`${mode}: wax protects onl
  const g=waxUser();g.give('exp_t2_sword',2);assert.ok(g.dispatch({type:'equip',actor:'ada',item:'exp_t2_sword'}));const one=g.state.gear.equipped.ada.weapon,two=g.state.gear.bag.exp_t2_sword[0];g.teleport('region_2_f9',1,1);
  assert.ok(wax(g,one));g.state.gear.items[one].salt=3;g.startBattle('salt_eater_feeding',{}, {battleMode:mode,manualTurns:true});assert.equal(g.state.gear.items[one].salt,3);assert.equal(g.state.gear.items[one].wax,undefined);assert.equal(g.state.gear.items[two].salt,0);save(g);g.finishBattle('escape');drain(g);
  g.startBattle('salt_eater_feeding',{}, {battleMode:mode,manualTurns:true});assert.equal(g.state.gear.items[one].salt,4);const spec=g.data.dungeons.region_2.systems.salt;
- corrosion.battleRound({data:g.data,state:g.state,engine:g,spec});assert.equal(g.state.gear.items[one],undefined);assert.equal(g.state.actors.ada.equipment.weapon,undefined);assert.ok(g.state.gear.items[two]);g.finishBattle('escape');drain(g);town(g);
+ corrosion.battleRound({data:g.data,state:g.state,engine:g,spec});assert.equal(g.state.gear.items[one],undefined);assert.equal(g.state.actors.ada.equipment.weapon,undefined);assert.ok(g.state.gear.items[two]);g.finishBattle('escape');drain(g);town(g,'equipmentShopLocation');
  materials(g);g.state.gold=170;assert.ok(g.dispatch({type:'weapon.craft',item:'exp_t2_sword'}));const rebuilt=g.state.gear.bag.exp_t2_sword.at(-1);assert.notEqual(rebuilt,one);assert.equal(g.state.gear.items[rebuilt].salt,0);save(g);
 });
 test('washing and returning preserve unused wax, and corrosion floors consume it only once',()=>{
@@ -106,13 +106,13 @@ test('washing and returning preserve unused wax, and corrosion floors consume it
 test('real1.31 campaign migrates without auto-awarding recipes, capacity, gold, tickets or protection',async()=>{
  const original=JSON.parse(await fs.readFile(new URL('./fixtures/workshop-save-1.31.0.json',import.meta.url),'utf8')),g=newGame();g.load(JSON.stringify(original));
  const expected=structuredClone(original.state);expected.contentVersion=data.game.version;expected.scenarioEdition='e1';assert.deepEqual(g.state,withStartingEquipment(expected));assert.equal(g.state.expedition.workshop,undefined);save(g);
- townFromStart(g);assert.equal(capacityUpgradePlan(g.data,g.state).ok,false);materials(g);assert.equal(weaponCraftPlan(g.data,g.state,'exp_t2_sword').ok,true);
+ townFromStart(g);assert.equal(capacityUpgradePlan(g.data,g.state).ok,false);goTownLocation(g,data.expedition.equipmentShopLocation);materials(g);assert.equal(weaponCraftPlan(g.data,g.state,'exp_t2_sword').ok,true);
 });
 test('shop detail follows selected weapon, browsing consumes nothing, craft button and capacity action use the displayed cost',()=>{
  const dom=installDOM();try{
-  const g=setup();camp(g,'mine_hoist');assert.ok(act(g,'recipe','mine_hoist'));(g.state.flags.mine??={}).shellbreakerWon=true;town(g);materials(g);
+  const g=setup();camp(g,'mine_hoist');assert.ok(act(g,'recipe','mine_hoist'));(g.state.flags.mine??={}).shellbreakerWon=true;town(g,'equipmentShopLocation');materials(g);
   const view={shopItem:'exp_t2_sword',inventoryAction:null,root:document.createElement('main'),act:i=>g.dispatch(i),portrait:()=>document.createElement('img')};let model=projectGame(g);view.model=model;
   const before=g.save();renderShop(view,view.root,model);assert.equal(g.save(),before);const craft=view.root.querySelector('[data-focus="shop:craft:exp_t2_sword"]');assert.ok(craft);assert.equal(craft.disabled,false);craft.click();assert.equal(g.state.inventory.exp_t2_sword,1);
-  model=projectGame(g);const parent=document.createElement('div');renderSupplyShop(view,parent,model);const upgrade=[...parent.querySelectorAll('button')].find(b=>b.textContent.includes('330へ改修'));assert.ok(upgrade);upgrade.click();assert.equal(g.state.expedition.capacity,330);save(g);
+  goTownLocation(g,data.expedition.shopLocation);model=projectGame(g);const parent=document.createElement('div');renderSupplyShop(view,parent,model);const upgrade=[...parent.querySelectorAll('button')].find(b=>b.textContent.includes('330へ改修'));assert.ok(upgrade);upgrade.click();assert.equal(g.state.expedition.capacity,330);save(g);
  }finally{dom.restore();}
 });

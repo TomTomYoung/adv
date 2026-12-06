@@ -57,11 +57,12 @@ function choice(view,section,m,item,action){
 }
 export function renderShop(view,parent,m){
   const section=make('section','panel-content shop-panel'),head=make('div','shop-heading');
-  head.append(make('h2','','ショップ'),make('p','shop-gold',`所持金 ${m.gold.toLocaleString('ja-JP')} G`));head.querySelector('.shop-gold').setAttribute('aria-live','polite');section.append(head);parent.append(section);
-  if(!m.town?.shop){section.append(make('p','','ショップへ移動すると購入できます。'));return;}
+  section.dataset.shopKind=m.town?.shopKind??'general';
+  head.append(make('h2','',m.town?.shopLabel??'ショップ'),make('p','shop-gold',`所持金 ${m.gold.toLocaleString('ja-JP')} G`));head.querySelector('.shop-gold').setAttribute('aria-live','polite');section.append(head);parent.append(section);
+  if(!m.town?.shop){section.append(make('p','','お店へ移動すると購入できます。'));return;}
   const item=m.shop.find(i=>i.id===(view.inventoryAction?.item??view.shopItem))??m.shop[0];
   if(!item){section.append(make('p','empty','品物はありません。'));return;}view.shopItem=item.id;
-  const contents=make('div','shop-contents'),list=make('nav','shop-products');list.dataset.scroll='shop:products';list.setAttribute('aria-label','商品一覧');
+  const contents=make('div','shop-contents'),list=make('nav','shop-products');list.dataset.scroll=`shop:products:${m.town?.id??'legacy'}`;list.setAttribute('aria-label','商品一覧');
   for(const item of m.shop){
     const key=`shop:item:${item.id}`;
     const row=button('',()=>{view.shopItem=item.id;selectAction(view,{kind:'buy',item:item.id,focus:key});},key);row.className='shop-product';row.dataset.controlGroup=`shop:${item.id}`;row.setAttribute('aria-pressed',String(item.id===view.shopItem));

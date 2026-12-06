@@ -66,7 +66,7 @@ try{
   await hideShared.check();
   await guide.selectOption('#kind','field-skill');await guide.fill('#query','survey');
   const survey=guide.locator('.entry').filter({has:guide.locator('summary strong',{hasText:'周辺測量'})});
-  assert.equal(await survey.getByText('すべてのパラメータが両方式で共通です。').isVisible(),true);
+  await survey.getByText('すべてのパラメータが両方式で共通です。',{exact:true}).waitFor();
   assert.equal(await survey.getByRole('table').isVisible(),false);
   await hideShared.uncheck();assert.equal(await survey.getByRole('table').isVisible(),true);
   await guide.goto(base+'/doc/battle/BATTLE_RULESETS.html?id=trap_barb');
