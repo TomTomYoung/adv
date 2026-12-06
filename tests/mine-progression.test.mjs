@@ -53,7 +53,7 @@ test('actual 1.28 mine save retains individual salt, inventory, progress and old
 });
 
 test('new mine floors retain equipment loss; the final wash-to-boss corridor cannot roll encounters',()=>{
- const g=ready();g.give('iron_sword',2);g.equip('ada','iron_sword');g.teleport('region_2_f9',1,1);const gear=g.state.gear.equipped.ada.weapon;
+ const g=ready();g.give('iron_sword',1);g.teleport('region_2_f9',1,1);const gear=g.state.gear.equipped.ada.weapon;
  g.state.gear.items[gear].salt=4;g.startBattle('salt_eater_feeding',{win:[],lose:[],escape:[]});drain(g);
  for(let n=0;g.state.gear.items[gear]&&n<20;n++){assert.ok(g.dispatch({type:'battle',action:'skill',skill:'guard'}));drain(g);}
  assert.equal(g.state.gear.items[gear],undefined);assert.equal(g.state.inventory.iron_sword,1);saved(g);g.finishBattle('escape');drain(g);

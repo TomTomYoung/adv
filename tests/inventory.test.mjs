@@ -13,6 +13,47 @@ const stock=(g,item,n)=>g.give(item,n-(g.state.inventory[item]??0));
 const transfer=(g,item,from,to,n=1)=>g.dispatch({type:'inventory.transfer',item,from,to,count:n});
 const resources=g=>structuredClone({gold:g.state.gold,inventory:g.state.inventory,carried:g.state.carried,gear:g.state.gear,actors:g.state.actors,steps:g.state.steps});
 
+test('全員が初期職の武器と防具を装備し、控えの加入・再加入・読込で複製しない',()=>{
+  const g=newGame(), {actors,gear}=g.state;
+  const copies=[];
+  for(const [id,def] of Object.entries(data.actors)){
+    const equipped=actors[id].equipment;
+    assert.deepEqual(Object.keys(equipped).sort(),['armor','weapon'],id);
+    assert.deepEqual(Object.values(equipped),def.initialEquipment,id);
+    assert.equal(actors[id].hp,g.stats(id).hp);
+    assert.equal(actors[id].mp,g.stats(id).mp);
+    for(const [slot,item] of Object.entries(equipped)){
+      const copy=gear.equipped[id][slot];
+      assert.deepEqual(gear.items[copy],{item,salt:0});
+      assert.equal(g.state.inventory[item]??0,0);
+      copies.push(copy);
+    }
+  }
+  assert.equal(new Set(copies).size,copies.length);
+  assert.ok(g.dispatch({type:'party',action:'join',actor:'berg'}));
+  assert.equal(actors.berg.equipment.weapon,'iron_sword');
+  const copy=gear.equipped.berg.weapon;
+  assert.ok(g.dispatch({type:'unequip',actor:'berg',slot:'weapon'}));
+  assert.ok(g.dispatch({type:'party',action:'leave',actor:'berg'}));
+  assert.ok(g.dispatch({type:'party',action:'join',actor:'berg'}));
+  assert.equal(actors.berg.equipment.weapon,undefined);
+  assert.deepEqual(gear.bag.iron_sword,[copy]);
+  const saved=g.save();assert.deepEqual(validateSave(JSON.parse(saved),data),[]);
+  g.load(saved);assert.equal(g.save(),saved);
+});
+
+test('初期装備追加前の記録を読むと、購入品と空き装備枠をそのまま復元する',()=>{
+  const actors=Object.fromEntries(Object.entries(data.actors).map(([id,a])=>[id,{...a,initialEquipment:[]}]));
+  const old=newGame(42,{...data,actors});
+  old.give('hand_axe',1);
+  assert.ok(old.equip('ada','hand_axe'));
+  const saved=old.save(),g=newGame();
+  g.load(saved);
+  assert.equal(g.save(),saved);
+  assert.deepEqual(g.state.actors.ada.equipment,{weapon:'hand_axe'});
+  assert.deepEqual(g.state.actors.berg.equipment,{});
+});
+
 test('purchase assigns exactly one new item after validating recipient, price, location and capacity',()=>{
   const g=newGame();goTownLocation(g,'hikarigaeri_shop');g.state.gold=1000;
   const before=resources(g),price=projectGame(g).shop.find(i=>i.id==='potion').price;
@@ -51,7 +92,7 @@ test('using a personal item consumes that holder even when shared supplies exist
 });
 
 test('equipment transfer, swap, unequip and job change preserve each physical copy and its corrosion',()=>{
-  const g=newGame();stock(g,'iron_sword',2);stock(g,'hand_axe',1);
+  const g=newGame();assert.ok(g.unequip('ada','weapon'));assert.ok(transfer(g,'iron_sword','ada','shared'));stock(g,'iron_sword',2);stock(g,'hand_axe',1);
   const [first,second]=g.state.gear.bag.iron_sword;g.state.gear.items[first].salt=9;g.state.gear.items[second].salt=2;
   assert.ok(transfer(g,'iron_sword','shared','ada'));assert.deepEqual(heldGear(g.state,'iron_sword','ada'),[second]);
   assert.ok(transfer(g,'iron_sword','ada','nio'));assert.ok(g.dispatch({type:'equip',item:'iron_sword',actor:'ada',source:'nio'}));
@@ -75,7 +116,7 @@ test('departure returns carried supplies to the shared bag and current saves val
 
 test('preparations allow equipment changes in an idle dungeon and block changes during conversations or battle',()=>{
   const g=newGame();stock(g,'iron_sword',1);g.dispatch({type:'travel',dungeon:'kagaribi'});
-  assert.ok(g.dispatch({type:'equip',item:'iron_sword',actor:'ada',source:'shared'}));assert.ok(g.dispatch({type:'unequip',actor:'ada',slot:'weapon'}));assert.equal(count(g,'iron_sword','ada'),1);
+  assert.ok(g.dispatch({type:'equip',item:'iron_sword',actor:'ada',source:'shared'}));assert.ok(g.dispatch({type:'unequip',actor:'ada',slot:'weapon'}));assert.equal(count(g,'iron_sword','ada'),2);
   g.run('item.ration');assert.ok(g.state.waiting);
   let before=resources(g);assert.equal(transfer(g,'iron_sword','ada','nio'),false);assert.equal(g.dispatch({type:'equip',actor:'ada',item:'iron_sword',source:'ada'}),false);assert.deepEqual(resources(g),before);drain(g);
   g.startBattle('wild_pair_1',{win:[],lose:[],escape:[]});before=resources(g);assert.equal(transfer(g,'iron_sword','ada','nio'),false);assert.equal(g.dispatch({type:'unequip',actor:'ada',slot:'weapon'}),false);assert.deepEqual(resources(g),before);
@@ -100,7 +141,7 @@ for(const layout of ['scene','classic']){
       assert.equal(c.document.activeElement.dataset.focus,'inventory:target:ada');assert.ok(c.button('inventory:target:ada').querySelector('img'));
       assert.match(c.button('inventory:target:ada').textContent,/装備可/);assert.match(c.button('inventory:target:sera').textContent,/装備不可/);assert.ok(!c.button('inventory:target:sera').disabled);
       c.key('Escape');assert.equal(c.document.activeElement.dataset.focus,'shop:item:iron_sword');assert.equal(c.g.save(),saved);
-      c.click('shop:item:iron_sword');c.click('inventory:target:sera');assert.equal(c.intents.length,1);assert.equal(count(c.g,'iron_sword','sera'),1);assert.equal(c.g.state.actors.sera.equipment.weapon,undefined);
+      c.click('shop:item:iron_sword');c.click('inventory:target:sera');assert.equal(c.intents.length,1);assert.equal(count(c.g,'iron_sword','sera'),1);assert.equal(c.g.state.actors.sera.equipment.weapon,'staff');
       assert.match(c.root.querySelector('.shop-gold').textContent,/25 G/);c.click('shop:item:iron_sword');assert.match(c.root.querySelector('.shop-details').textContent,/足りません/);assert.ok(c.button('inventory:target:ada').disabled);
     }finally{c.close();}
   });
@@ -110,7 +151,7 @@ for(const layout of ['scene','classic']){
       c.click('inventory:transfer:potion');c.click('inventory:target:nio');c.click('inventory:holder:nio');assert.equal(c.view.bagActor,'nio');assert.match(c.root.querySelector('.inventory-panel').textContent,/味方1人のHPを45回復/);
       c.g.state.actors.ada.hp=1;c.panel('bag');c.click('inventory:use:potion');c.click('inventory:target:ada');assert.equal(count(c.g,'potion','nio'),0);assert.equal(c.g.state.actors.ada.hp,46);
       c.click('inventory:holder:shared');c.click('inventory:equip:iron_sword');assert.ok(c.button('inventory:target:sera').disabled);c.click('inventory:target:ada');assert.equal(c.g.state.actors.ada.equipment.weapon,'iron_sword');
-      c.click('inventory:holder:ada');c.click('inventory:unequip:weapon');assert.equal(count(c.g,'iron_sword','ada'),1);assert.equal(c.g.state.actors.ada.equipment.weapon,undefined);
+      c.click('inventory:holder:ada');c.click('inventory:unequip:weapon');assert.equal(count(c.g,'iron_sword','ada'),2);assert.equal(c.g.state.actors.ada.equipment.weapon,undefined);
     }finally{c.close();}
   });
 }

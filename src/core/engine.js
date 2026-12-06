@@ -27,7 +27,7 @@ import {collapseAfterLeaving} from './cell-behaviors.js';
 import {canInteractAt} from './event-interaction.js';
 import {finishInspection} from './inspection.js';
 import {openPlayerCommand,advanceCommand,chooseCommand} from './player-commands.js';
-import {freshGear,addGear,equipGear,unequipGear} from './equipment.js';
+import {freshGear,initialActorEquipment,addGear,equipGear,unequipGear} from './equipment.js';
 import {SHARED_BAG,validHolder,holderName,heldCount,moveHolding,settleHoldings,purchasePlan,transferPlan,equipmentPlan} from './inventory.js';
 import {connectionMove} from './systems/map-connections.js';
 import {compartmentBlocked} from './systems/compartment-water.js';
@@ -60,7 +60,7 @@ export class GameEngine {
     this.state={version:1,gameId:data.game.id,contentVersion:data.game.version,scenarioEdition:resolveScenarioEdition(data.scenarioEditions,data.scenarioEdition??'e1'),gear:freshGear(),rng:(seed>>>0)||1,mode:'town',location:null,townLocation:townRoot(data)??null,journey:null,flags:{},vars:{},stories:{},records:freshRecords(),gold:data.game.initial.gold,battleResult:null,steps:0,light:data.system.lightCapacity,members:clone(data.game.initial.members),actors:{},inventory:clone(data.game.initial.inventory),quests:{},objects:{},events:{},discovered:{},journal:[],log:[],vm:[],waiting:null,battle:null,trackedQuest:null,ending:null,presentation:{background:'corridor',music:'exploration'},notice:''};
     if(scenarioSaveRevision(data)>1)this.state.scenarioRevision=scenarioSaveRevision(data);
     for(const [item,count] of Object.entries(this.state.inventory))if(data.items[item]?.slot)addGear(this.state,item,count);
-    for(const actor of Object.values(data.actors)) this.state.actors[actor.id]={id:actor.id,level:1,xp:0,hp:actor.stats.hp,mp:actor.stats.mp,statuses:[],equipment:{}};
+    for(const actor of Object.values(data.actors)) this.state.actors[actor.id]={id:actor.id,level:1,xp:0,hp:actor.stats.hp,mp:actor.stats.mp,statuses:[],equipment:initialActorEquipment(data,this.state,actor)};
     this.state.partyFormation=nextFormation(this.state.members);this.state.battleModePreference=playerBattleMode(data);
     this.state.carried={};
     if(data.expedition)this.state.expedition=freshExpedition();

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {measureCampaign} from '../tools/measure-kagaribi-campaign.mjs';
+import {Campaign,measureCampaign} from '../tools/measure-kagaribi-campaign.mjs';
 
 for(const size of [4,5])for(const mode of ['classic','grid','frontline'])test(`${size} members / ${mode}: earned progression, real guardian victory, purchases and return`,()=>{
   const r=measureCampaign({seed:1907,size,mode}),end=r.checkpoints.find(c=>c.label==='10F');
@@ -13,7 +13,15 @@ for(const size of [4,5])for(const mode of ['classic','grid','frontline'])test(`$
   assert.ok(r.rests>0&&r.spentGold>size*100&&r.spentGems>0&&r.mpSpent>0);
   assert.ok(r.minOil>0);
   assert.equal(r.checkpoints.at(-1).label,'returned');
-  if(mode!=='classic')assert.ok(r.battles.some(b=>b.moves>0));
+  if(mode==='grid')assert.ok(r.battles.some(b=>b.moves>0));
+});
+
+test('frontline campaign moves a back-row caster into reach when her starting staff is removed',()=>{
+ const c=new Campaign({seed:1907,mode:'frontline'});
+ c.act({type:'unequip',actor:'sera',slot:'weapon'});
+ const r=c.run();
+ assert.ok(r.battles.some(b=>b.moves>0));
+ assert.equal(r.losses,0);
 });
 
 test('earned training route buys 4F/9F/10F skills after a real 9F town return and guardian victory',()=>{

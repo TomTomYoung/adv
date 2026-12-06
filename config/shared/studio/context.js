@@ -2,7 +2,7 @@ import {referenceData} from '../reference-catalog.js';
 import {get} from './workspace.js';
 import {label,enumLabel} from './labels.js';
 export const referenceKinds={map:'maps',dungeon:'dungeons',quest:'quests',actor:'actors',character:'characters',item:'items',fuelItem:'items',emberItem:'items',protectionItem:'items',skill:'skills',battleSkill:'skills',ability:'fieldAbilities',job:'jobs',enemy:'enemies',encounter:'encounters',guardEncounter:'encounters',status:'statuses',buff:'buffs',sprite:'images',portrait:'images',image:'images',background:'images',music:'audio',sound:'sounds',cue:'cues',script:'scripts',event:'events'};
-export const listKinds={maps:'maps',dungeons:'dungeons',skills:'skills',blockedSkills:'skills',suppressedSkills:'skills',abilities:'fieldAbilities',blockedAbilities:'fieldAbilities',items:'items',enemies:'enemies',statuses:'statuses',buffs:'buffs',commonSkills:'skills'};
+export const listKinds={maps:'maps',dungeons:'dungeons',skills:'skills',blockedSkills:'skills',suppressedSkills:'skills',abilities:'fieldAbilities',blockedAbilities:'fieldAbilities',items:'items',initialEquipment:'items',enemies:'enemies',statuses:'statuses',buffs:'buffs',commonSkills:'skills'};
 export const quantityKinds={materials:'items',output:'items',harvest:'items',immatureHarvest:'items',supplies:'items'};
 export const statNames={hp:'HP',mp:'MP',str:'力',vit:'防御',agi:'速さ',int:'知力'};
 export class EditorContext{

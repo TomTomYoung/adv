@@ -1,8 +1,23 @@
 // Equipment definitions stay item IDs; physical copies have stable identities and statuses.
 export const freshGear=()=>({next:1,items:{},bag:{},equipped:{}});
+function createGearCopy(gear,item){
+ const id=`gear_${gear.next++}`;
+ gear.items[id]={item,salt:0};
+ return id;
+}
+export function initialActorEquipment(data,state,actor){
+ const equipment={},slots={};
+ for(const item of actor.initialEquipment??[]){
+   const slot=data.items[item].slot;
+   slots[slot]=createGearCopy(state.gear,item);
+   equipment[slot]=item;
+ }
+ if(Object.keys(slots).length)state.gear.equipped[actor.id]=slots;
+ return equipment;
+}
 export function addGear(state,item,count){
  const g=state.gear,bag=g.bag[item]??=[];
- if(count>0)for(let i=0;i<count;i++){const id=`gear_${g.next++}`;g.items[id]={item,salt:0};bag.push(id);}
+ if(count>0)for(let i=0;i<count;i++)bag.push(createGearCopy(g,item));
  else for(let i=0;i<-count;i++){const shared=bag.findIndex(id=>!g.items[id].holder),personal=state.members.map(actor=>bag.findIndex(id=>g.items[id].holder===actor)).find(at=>at>=0);const [id]=bag.splice(shared<0?(personal??bag.length-1):shared,1);if(!id)throw Error('装備個体の所持数が一致しません');delete g.items[id];}
 }
 export function equipGear(state,actor,slot,item,holder){
