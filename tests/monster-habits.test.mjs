@@ -174,7 +174,8 @@ for (const mode of ['classic','grid','frontline']) {
   test(mode+' 系列を持たない魔物に二核分裂を付けても元の行動で戦え、分裂後に保存できる',()=>{
     const g=game([soot],mode,g=>applyMonsterHabits(g.data.enemies,{[soot]:['split_core']}));
     const b=g.state.battle,[unit]=b.enemies;
-    damage(g,unit,{name:'光',effects:[{type:'damage',element:'light',amount:Math.ceil(unit.hp/2)}]});
+    // Set the split threshold with a standalone light hit.
+    applySkill(g,g.state.actors.il,unit,{name:'光',effects:[{type:'damage',element:'light',amount:Math.ceil(unit.hp/2)}]},null);
     assert.equal(b.enemies.length,2);
     assert.ok(b.enemies.every(u=>u.id===soot));
     assert.deepEqual(b.enemies[1].ai,data.enemies[soot].ai);
