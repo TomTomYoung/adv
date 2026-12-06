@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import {applyPresentation} from './build-presentation.mjs';
+import {migrateDamageComponents} from './damage-component-migration.mjs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 const root=path.resolve(import.meta.dirname,'..');
@@ -50,7 +51,7 @@ export async function applyEntityExpansion(){
   game.version=plan.version;game.tavern={name:'帰り火亭',description:'出発する仲間を選びます。待機中も傷・魔力・装備は残ります。',candidates:Object.keys(plan.actors)};
   game.migrations={'1.0.0':{actors:['ada','nio','sera','il','berg']}};
   game.services.find(s=>s.id==='recruit').detail='ベルグの話を聞いて加入を頼みます。ほかの仲間は酒場で選べます。';
-  await write('data/actors.json',plan.actors);await write('data/game.json',game);await write('data/enemies.json',enemies);await write('data/encounters.json',encounters);await write('data/skills.json',skills);await write('data/formulas.json',formulas);await write('data/assets.json',assets);
+  await write('data/actors.json',plan.actors);await write('data/game.json',game);await write('data/enemies.json',enemies);await write('data/encounters.json',encounters);await write('data/skills.json',migrateDamageComponents(skills,formulas));await write('data/formulas.json',formulas);await write('data/assets.json',assets);
   await applyPresentation();
   console.log(`Entity expansion: ${plan.monsters.length} new species, ${Object.keys(plan.actors).length} companions`);
 }

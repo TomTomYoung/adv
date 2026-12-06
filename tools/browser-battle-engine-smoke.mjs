@@ -66,7 +66,7 @@ try{
   await hideShared.check();
   await guide.selectOption('#kind','field-skill');await guide.fill('#query','survey');
   const survey=guide.locator('.entry').filter({has:guide.locator('summary strong',{hasText:'周辺測量'})});
-  assert.equal(await survey.getByText('すべてのパラメータが両方式で共通です。').isVisible(),true);
+  await survey.getByText('すべてのパラメータが両方式で共通です。',{exact:true}).waitFor();
   assert.equal(await survey.getByRole('table').isVisible(),false);
   await hideShared.uncheck();assert.equal(await survey.getByRole('table').isVisible(),true);
   await guide.goto(base+'/doc/battle/BATTLE_RULESETS.html?id=trap_barb');
@@ -110,12 +110,15 @@ try{
    }
    const box=await shipped.locator('.battle-actions').evaluate(list=>{
     const area=list.getBoundingClientRect(),panel=list.closest('.battle-panel').getBoundingClientRect();
-    const buttons=[...list.querySelectorAll('button')].map(b=>b.getBoundingClientRect());
-    return {width:area.width,panelWidth:panel.width,count:buttons.length,
+    const actions=[...list.querySelectorAll('button')];
+    const buttons=actions.map(b=>b.getBoundingClientRect());
+    return {width:area.width,panelWidth:panel.width,commands:actions.map(b=>b.dataset.focus),
      fit:buttons.every(b=>b.top>=area.top-1&&b.bottom<=area.bottom+1&&b.left>=area.left&&b.right<=area.right&&b.height>=44),
      onScreen:buttons.every(b=>b.top>=0&&b.bottom<=innerHeight+1),field:document.querySelector('.frontline-stage').clientHeight};
    });
-   assert.equal(box.count,6,`${layout} ${width}: six opening actions`);
+   const groups=await shipped.evaluate(()=>battlePlaytest.model.battle.commandGroups.map(group=>'battle-menu:'+group.id));
+   assert.deepEqual(box.commands,['skill:attack','skill:guard',...groups,'battle-menu:items','battle:move','battle:escape'],
+    `${layout} ${width}: opening actions include the current actor's command groups`);
    assert.ok(box.fit,`${layout} ${width}: every opening action fits in the command list`);
    const minimumWidthRatio = width < 500 ? 0.85 : 0.5;
    assert.ok(box.width>=box.panelWidth*minimumWidthRatio,`${layout} ${width}: command list width`);

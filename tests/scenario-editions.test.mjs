@@ -2,7 +2,7 @@ import test from 'node:test';
 import {assertClassMigrationOnly} from './skill-migration-assertions.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
-import {data} from './helpers.mjs';
+import {withStartingEquipment,data} from './helpers.mjs';
 import {loadContent} from '../src/core/loader.js';
 import {GameEngine} from '../src/core/engine.js';
 import {migrateSave,validateSave} from '../src/core/save.js';
@@ -84,7 +84,7 @@ test('edition pinning composes with a supported older content-version migration'
   const legacy=await read('tests/fixtures/mine-encounters-save-1.33.0.json'),untouched=structuredClone(legacy),g=new GameEngine(data);
   g.load(JSON.stringify(legacy));
   const expected=structuredClone(legacy.state);expected.contentVersion=data.game.version;expected.scenarioEdition='e1';
-  assertClassMigrationOnly(g.state,expected,g.data);assert.deepEqual(legacy,untouched);assert.equal(savedScenarioEdition(g.save()),'e1');
+  assertClassMigrationOnly(g.state,withStartingEquipment(expected),g.data);assert.deepEqual(legacy,untouched);assert.equal(savedScenarioEdition(g.save()),'e1');
 });
 
 test('a mismatched edition cannot mutate the active engine or silently reuse quest rewards',async()=>{

@@ -1,6 +1,6 @@
 # 町・ダンジョン室内ロケーション一覧
 
-配布JSONの場所・親子関係・施設機能から生成します。正本は config/locations.json、生成先は [data/locations.json](../../data/locations.json) です。町と室内は選択肢で移動します。ダンジョン室内は定義されたセルで入室を選び、退出すると同じセルへ戻ります。
+配布JSONの場所・親子関係・施設機能から生成します。基礎定義の正本は config/locations.json、生成先は [data/locations.json](../../data/locations.json) です。版別の追加施設は各シナリオ版の地理定義から反映します。町と室内は選択肢で移動します。ダンジョン室内は定義されたセルで入室を選び、退出すると同じセルへ戻ります。
 
 [シナリオ一覧](../scenarios/QUEST_CATALOG.md) ／ [ダンジョン一覧](../dungeons/DUNGEON_CATALOG.md) ／ [ワールド接続仕様](WORLD_LOCATIONS.md)
 
@@ -8,7 +8,7 @@
 
 迷宮から帰った人々が灯を囲む広場。施設の戸口と、迷宮へ下りる道が見える。
 
-親: 町の起点。子: 旅道具店 (hikarigaeri_shop) / スキル屋 (hikarigaeri_skill_shop) / 帰り火亭 (hikarigaeri_tavern) / 灯番組合 (hikarigaeri_guild) / 医学校 (hikarigaeri_medical) / 保険審査所 (hikarigaeri_insurance) / 地下水道上層・待避場 (hikarigaeri_waterwatch) / 通行資格審査所 (hikarigaeri_pass_registry)。追加の移動先: なし。
+親: 町の起点。子: 道具屋 (hikarigaeri_shop) / 武器・防具屋 (hikarigaeri_equipment_shop) / スキル屋 (hikarigaeri_skill_shop) / 帰り火亭 (hikarigaeri_tavern) / 灯番組合 (hikarigaeri_guild) / 医学校 (hikarigaeri_medical) / 保険審査所 (hikarigaeri_insurance) / 地下水道上層・待避場 (hikarigaeri_waterwatch) / 通行資格審査所 (hikarigaeri_pass_registry)。追加の移動先: なし。
 
 機能: 会話・調査。
 
@@ -16,13 +16,23 @@
 
 接続ダンジョン: 篝火の迷宮 (kagaribi) / 巨獣上の移動集落 (moving_village) / 祈りの届かない谷 (prayerless_valley) / 灯守の地下水道 (region_1) / 帰還者の深淵 (region_10) / 塩哭きの廃坑 (region_2) / 根喰みの地下庭園 (region_3) / 鏡沈みの礼拝堂 (region_4) / 灰時計の書庫 (region_5) / 眠れる地下市場 (region_6) / 黒潮の沈没城 (region_7) / 鉄胎の機関廟 (region_8) / 星欠けの地下観測所 (region_9)。
 
-## 旅道具店 (hikarigaeri_shop)
+## 道具屋 (hikarigaeri_shop)
 
-縄、松明、薬。店先で装備を確かめ、次の探索に備える。
+薬、縄、灯油などの旅道具を扱う店。保管油の受け取りと携行容器の改修もできる。
 
 親: 灯帰り・篝火広場 (hikarigaeri_square)。子: なし。追加の移動先: なし。
 
-機能: 取引 / 補給・工房 / 第2段階の武器を引き換える。
+機能: 道具販売 / 補給・容器改修。
+
+背景: [location_shop](../../assets/images/locations/shop.webp)。
+
+## 武器・防具屋 (hikarigaeri_equipment_shop)
+
+武器、防具、装飾品を扱う店。武器引換券を使い、記録した製法から武器を再製作できる。
+
+親: 灯帰り・篝火広場 (hikarigaeri_square)。子: なし。追加の移動先: なし。
+
+機能: 装備販売 / 武器再製作 / 第2段階の武器を引き換える。
 
 背景: [location_shop](../../assets/images/locations/shop.webp)。
 

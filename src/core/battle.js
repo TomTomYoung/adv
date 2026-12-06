@@ -1,3 +1,5 @@
+import {breakLogDam,counterplayHit,counterplayRoundEnd,eraseScent,imprintHit,printAction} from './monster-counterplay.js';
+import {DAMAGE_ELEMENTS,damagePowerType,damageRawComponents,effectHasElement,infuseDamageEffect,roundDamage,damageHitPacket,hitHasElement} from './damage-components.js';
 import {monsterEquipmentHit,monsterEquipmentStats,monsterEquipmentTurn,monsterWeaponType,recoverMonsterLoot} from './monster-equipment.js';
 import {closedGate,fixedKnightTarget,followsAnchor,heavyKnightSkill,knightHit,prepareKnightAction} from './heavy-bee-knights.js';
 import {unitWeaponType} from './monster-loadouts.js';
@@ -44,7 +46,7 @@ import {skillDefinitionErrors} from './job-validation.js';
 import {clone} from './expression.js';
 import {pushBranch,pump} from './script.js';
 import {passives,permission,costProblem,payCost} from './jobs.js';
-import {buffAccuracy,unitKey,buffStats,buffResistance,addBuff,tickBuffs,actionBuffs,actionPower,takePhysicalHit} from './buffs.js';
+import {buffAccuracy,unitKey,buffStats,buffResistance,addBuff,tickBuffs,actionBuffs,actionPower,consumePhysicalHitRate} from './buffs.js';
 import {triggerBattleEvent} from './battle-events.js';
 import {consumeFieldBattleSignals} from './field-signals.js';
 import {describeTarget,emitFeedback,playBattleCue} from './feedback.js';
@@ -131,7 +133,7 @@ export function battleSkillPlan(engine,actorId,skillId,targetId,options={}){
   const fail=reason=>({ok:false,reason});
   if(!b||b.event||!s.members.includes(actorId)||!s.actors[actorId])return fail('戦闘の行動待ちではありません。');
   if(!skill)return fail('技能がありません。');
-  if(b.bestiary&&skillId!=='guard'){const blocked=regionalRestriction(engine,s.actors[actorId],skill.effects.some(e=>e.type==='damage'&&e.element==='physical'));if(blocked)return fail(blocked);}
+  if(b.bestiary&&skillId!=='guard'){const blocked=regionalRestriction(engine,s.actors[actorId],skill.effects.some(e=>effectHasElement(e,'physical')));if(blocked)return fail(blocked);}
   const restriction=dungeonAbilityReason(engine.data,s,skillId,'battle.skill');if(restriction)return fail(restriction);
   const grant=permission(engine.data,s,actorId,skillId,'battle.skill');
   if(!grant)return fail('この職業・レベルでは習得していません。');
@@ -242,8 +244,8 @@ function applySkillEffects(engine,source,target,skill,skillId,enemySource,itemId
   let damageTotal=0,critical=null,wakeChecked=false;
   const b=engine.state.battle,s=engine.state;
   if(target.swallowedBy || isFrontline(s)&&!frontlinePresent(s,target))return 0;
-  const sourceStats=series?.snapshot.sourceStats??(enemySource?enemyStats(engine,source):engine.stats(source.id));
-  const targetStats=series?.snapshot.targetStats??(target.instance?enemyStats(engine,target):engine.stats(target.id));
+  const sourceStats=series?.snapshot?.sourceStats??(enemySource?enemyStats(engine,source):engine.stats(source.id));
+  const targetStats=series?.snapshot?.targetStats??(target.instance?enemyStats(engine,target):engine.stats(target.id));
   const powers=enemySource?{}:passives(engine.data,s,source.id),targetName=target.name??engine.data.actors[target.id]?.name;
   if(skillId!==null&&!dungeonEffectActive(engine.data,s,'skill',skillId)){(b?.log??s.log).push(`${skill.name}の効果は境界に遮られました。`);return;}
   const placement=skill.effects.find(e=>e.type==='set_trap');
@@ -263,14 +265,14 @@ function applySkillEffects(engine,source,target,skill,skillId,enemySource,itemId
   const offensive=skill.effects.some(e=>['damage','drain_mp','stun','frontline_remove','frontline_knockback'].includes(e.type)||e.type==='status'&&!statusEffectAtLevel(engine.data,e.status,e.level??1)?.beneficial||e.type==='buff'&&(engine.data.buffs[e.buff]?.blocksMovement||engine.data.buffs[e.buff]?.classicAccuracyPenalty>0||Object.values(engine.data.buffs[e.buff]?.stats??{}).some(n=>n<1)||Object.values(engine.data.buffs[e.buff]?.resist??{}).some(n=>n>1)));
   const concealment=offensive&&source!==target&&activeStatuses(engine.data,s,target).find(status=>status.evadesAttacks);
   if(concealment){
-    if(abilityCategory(skillId)==='magic'&&skill.effects.some(e=>e.element===concealment.dispelMagicElement)){
+    if(abilityCategory(skillId)==='magic'&&skill.effects.some(e=>effectHasElement(e,concealment.dispelMagicElement))){
       removeStatus(target,concealment.id);b.log.push(targetName+'の煙幕が風で吹き払われた。');
     }else{
       if(feedback)feedback.missed=true;if(series)series.didHit=false;
       b.log.push(targetName+'は煙幕に隠れ、'+skill.name+'をかわした。');return 0;
     }
   }
-  const accuracy=offensive&&checkAccuracy?(series?.snapshot.accuracy??buffAccuracy(engine.data,s.battle,source,statusAccuracy(engine.data,s,source))):1;
+  const accuracy=offensive&&checkAccuracy?(series?.snapshot?.accuracy??buffAccuracy(engine.data,s.battle,source,statusAccuracy(engine.data,s,source))):1;
   const chanceToHit=offensive&&checkAccuracy?familyAccuracy(engine,source,target,accuracy):accuracy;
   if(chanceToHit<1&&engine.random()>=chanceToHit){if(series)series.didHit=false;if(feedback)feedback.missed=true;(b?.log??s.log).push(`${source.name??engine.data.actors[source.id]?.name}の${skill.name}は${targetName}に当たらなかった。`);return 0;}
   if (offensive && hasActiveStatus(engine.data,s,target,'aegis_ward') && isProjectile(engine.data,source,skill,skillId)) {
@@ -287,6 +289,11 @@ function applySkillEffects(engine,source,target,skill,skillId,enemySource,itemId
     if (series) series.didHit=false;
     return 0;
   }
+  if(b?.bestiary&&offensive&&breakLogDam(engine,source,target,skillId)){
+    if(feedback)feedback.blocked=true;
+    if(series)series.didHit=false;
+    return 0;
+  }
   let brokeGuard=false;
   for(const effect of skill.effects){
     if(effect.type==='trigger_trap'){
@@ -296,7 +303,9 @@ function applySkillEffects(engine,source,target,skill,skillId,enemySource,itemId
     }
     if(effect.type==='disarm_trap'){disarmBattleTrap(engine,source);continue;}
     if(effect.type==='medicine'){
+      const hpBefore=target.hp;
       giveMedicine(engine,target,targetStats.hp,effect,skill,source);
+      if(b?.bestiary&&target.hp>hpBefore)eraseScent(engine,target);
       if(effect.healRate&&b?.bestiary)onPartyHealed(engine,target,(...args)=>instinctCast(engine,...args));continue;
     }
     if(effect.type==='frontline_remove'){removeFrontline(engine,target);break;}
@@ -333,15 +342,67 @@ function applySkillEffects(engine,source,target,skill,skillId,enemySource,itemId
     if(effect.type==='analyze'){aimBeacon(engine,source,target);if(!b.analyzed.includes(target.instance))b.analyzed.push(target.instance);(b?.log??s.log).push(`${targetName}の能力と耐性を記録した。`);continue;}
     const factor=series?.basis==='power'?series.factor:1;
     const context={source:{...source,stats:{...sourceStats,str:sourceStats.str*factor,int:sourceStats.int*factor}},target:{...target,stats:targetStats}};
-    const raw=Math.max(0,effect.formula?engine.value(engine.data.formulas[effect.formula],context):(effect.amount??0)*factor);
+    const raw=effect.type==='damage'?0:Math.max(0,effect.formula?engine.value(engine.data.formulas[effect.formula],context):(effect.amount??0)*factor);
     if(effect.type==='damage'){
-      const physical = effect.element === 'physical';
-      const infused=b?.bestiary && physical && slimeHitType(engine.data,source,skill,skillId,physical,projectile).contact && (trapAction?.regionalFlame ?? takeEmber(engine,source));
+      const physical=effectHasElement(effect,'physical'),powerType=damagePowerType(effect);
+      const oilCoat=hasMonsterHabit(engine.data,target,'oil_coat');
+      const slimeHit=slimeHitType(engine.data,source,skill,skillId,physical,projectile,monsterWeaponType(engine,source));
+      const infused=b?.bestiary && effectHasElement(effect,'physical') && slimeHit.contact && (trapAction?.regionalFlame ?? takeEmber(engine,source));
       if(infused&&trapAction)trapAction.regionalFlame=true;
-      const element = infused?'fire':physical && hasActiveStatus(engine.data,s,source,'water_infusion') ? 'water' : effect.element;
-      const habit=b && fatalHitHabit(engine.data,target,element);
+      const infusedEffect=infused?infuseDamageEffect(effect,'fire'):
+        hasActiveStatus(engine.data,s,source,'water_infusion')?infuseDamageEffect(effect,'water'):effect;
+      if(critical===null){const chance=checkAccuracy?(series?.snapshot?.criticalChance??criticalChance(engine.data,s,source,target)):0;critical=chance>0&&(chance>=1||engine.random()<chance);}
+      const guardRate=brokeGuard?1:(series?.snapshot?.guardRate??guardDamageRate(engine.data,guardLevel(b,target)));
+      const taken=series?.snapshot?.taken??(target.instance?1:(passives(engine.data,s,target.id).damageTaken??1));
+      const familyScale=familyPower(engine,source,target)*slimePower(engine.data,target,slimeHit);
+      const attackPower=(powerType==='physical'?physicalPower:1)*(powers[powerType==='physical'?'physicalPower':'magicPower']??1);
+      const fireRate=fireDamageTaken(engine.data,s,target);
+      let parts=damageRawComponents(infusedEffect,context,(id,ctx)=>engine.value(engine.data.formulas[id],ctx),factor).map(part=>{
+        const elementScale=series?.snapshot?.resist?.[part.element]??regionalResistance(engine.data,target,part.element)*buffResistance(engine.data,dungeonBuffs(engine.data,s),unitKey(target),part.element)*(dungeonEffectActive(engine.data,s,'status','wet')?wetResistance(engine.data,target,part.element):1);
+        const power=attackPower*dungeonDamageScale(engine.data,s,part.element)*(powers.elementPower?.[part.element]??1);
+        return {...part,resistance:elementScale,damage:part.raw*power*guardRate*elementScale*taken*familyScale};
+      });
+      // A final-based series reuses a whole damage packet, not one hit per
+      // component. Keep fractions until this hit's one final rounding step.
+      if(series?.basis==='final'){
+        const index=skill.effects.indexOf(effect);
+        series.finalBase[index]??=parts.map(part=>({...part}));
+        const immune=new Set(parts.filter(part=>part.resistance===0).map(part=>part.element));
+        parts=series.finalBase[index].map(part=>({...part,damage:immune.has(part.element)?0:part.damage*series.factor}));
+      }
+      const attackRange=skillId==='attack'&&isFrontline(s)?frontlineAttackFactor(engine.data,s,source,target):1;
+      for(const part of parts){
+        const fire=part.element==='fire'?fireRate:1;
+        part.damage*=attackRange*(critical?CRITICAL_DAMAGE_MULTIPLIER:1)*fire;
+        part.resistance*=fire;
+      }
+      if(guardRate===0 || series?.basis==='power'&&series.factor===0)for(const part of parts)part.damage=0;
+      if(feedback){
+        feedback.critical=Boolean(critical);feedback.guarded=guardRate<1;
+        feedback.weak=parts.some(part=>part.damage>0&&part.resistance>1);
+        feedback.resisted=parts.some(part=>part.raw>0&&part.resistance<1);
+      }
+      // One water ward absorbs the fire share; the other shares continue.
+      const fire=parts.find(part=>part.element==='fire'&&part.damage>0);
+      if(fire&&consumeWaterWard(engine.data,s,target,'炎')){
+        fire.damage=0;
+        if(feedback){feedback.guarded=true;feedback.weak=parts.some(part=>part.damage>0&&part.resistance>1);}
+      }
+      // Bells are elemental. The projectile net applies once to the surviving
+      // packet, so adding a component never consumes another net or hit buff.
+      if(b?.traps || trapAction?.bells){
+        for(const part of parts)if(part.damage>0&&bellBlocksDamage(engine,source,target,part.element,trapAction)){
+          part.damage=0;if(feedback)feedback.guarded=true;
+        }
+      }
+      const physicalPart=parts.find(part=>part.element==='physical'&&part.damage>0);
+      if(physicalPart)physicalPart.damage*=consumePhysicalHitRate(engine.data,b,unitKey(target),dungeonBuffs(engine.data,s));
+      if(parts.some(part=>part.damage>0)&&(b?.traps || trapAction?.bells)){
+        const rate=trapDamageRate(engine,source,target,null,projectile,trapAction??{});
+        for(const part of parts)part.damage*=rate;
+      }
+      const habit=b&&parts.filter(part=>part.damage>0).map(part=>fatalHitHabit(engine.data,target,part.element)).find(Boolean);
       if(habit){
-        if (consumeWaterWard(engine.data,s,target,'炎') || bellBlocksDamage(engine,source,target,element,trapAction)) continue;
         const fatalDamage=protectedDamage(engine,source,target,target.hp,trapAction);
         if(fatalDamage<target.hp){
           target.hp-=fatalDamage;damageTotal+=fatalDamage;
@@ -351,65 +412,44 @@ function applySkillEffects(engine,source,target,skill,skillId,enemySource,itemId
         damageTotal+=resolveFatalHit(engine,source,target,habit,habitImpacts);
         break;
       }
-      if(critical===null){const chance=checkAccuracy?(series?.snapshot.criticalChance??criticalChance(engine.data,s,source,target)):0;critical=chance>0&&(chance>=1||engine.random()<chance);}
-      const guardRate=brokeGuard?1:(series?.snapshot.guardRate??guardDamageRate(engine.data,guardLevel(b,target)));
-      const elementScale=series?.snapshot.resist[element]??regionalResistance(engine.data,target,element)*buffResistance(engine.data,dungeonBuffs(engine.data,s),unitKey(target),element)*(dungeonEffectActive(engine.data,s,'status','wet')?wetResistance(engine.data,target,element):1);
-      const power=(physical?physicalPower:1)*dungeonDamageScale(engine.data,s,element)*(powers[physical?'physicalPower':'magicPower']??1)*(powers.elementPower?.[element]??1);
-      const fireRate = element === 'fire' ? fireDamageTaken(engine.data, s, target) : 1;
-      if(feedback){feedback.critical=Boolean(critical);feedback.guarded=guardRate<1;feedback.weak=elementScale*fireRate>1;feedback.resisted=elementScale*fireRate<1;}
-      const taken=series?.snapshot.taken??(target.instance?1:(passives(engine.data,s,target.id).damageTaken??1));
-      const oilCoat = hasMonsterHabit(engine.data,target,'oil_coat');
-      const slimeHit=b?.familyField || b?.bestiary || target.monsterKit || oilCoat ? slimeHitType(engine.data,source,skill,skillId,physical,projectile,monsterWeaponType(engine,source)) : null;
-      const familyScale=familyPower(engine,source,target)*(slimeHit?slimePower(engine.data,target,slimeHit):1);
-      let damage=guardRate===0?0:Math.max(1,Math.floor(Math.floor(raw)*power*guardRate*elementScale*taken*familyScale));
-      if(series?.basis==='final'){const index=skill.effects.indexOf(effect);series.finalBase[index]??=damage;damage=Math.max(0,Math.floor(series.finalBase[index]*series.factor));}
-      if(guardRate===0)damage=0;
-      if(critical)damage*=CRITICAL_DAMAGE_MULTIPLIER;
-      if(series?.basis==='power'&&series.factor===0)damage=0;
-      if (element === 'fire' && damage > 0 && consumeWaterWard(engine.data,s,target,'炎')) {
-        if (feedback) { feedback.guarded = true; feedback.weak = false; }
-        continue;
-      }
-      if (fireRate !== 1) damage = Math.floor(damage * fireRate);
-      if(damage>0&&physical&&skillId==='attack'&&isFrontline(s))damage=Math.max(1,Math.floor(damage*frontlineAttackFactor(engine.data,s,source,target)));
-      if(physical)damage=takePhysicalHit(engine.data,b,unitKey(target),damage,dungeonBuffs(engine.data,s));
-      if(damage>0 && (b?.traps || trapAction?.bells)){
-        const rate=trapDamageRate(engine,source,target,element,projectile,trapAction??{});
-        if(rate<1)damage=Math.floor(damage*rate);
-      }
+      let damage=roundDamage(parts.reduce((sum,part)=>sum+part.damage,0));
       damage=protectedDamage(engine,source,target,damage,trapAction);
       const lost=Math.min(target.hp,damage);
-      if(feedback && b?.traps?.some(t=>t.skill==='trap_ring' && t.partner && [t.target,t.partner].includes(unitKey(target))))feedback.linkedLoss=(feedback.linkedLoss??0)+lost;
+      const impact=damageHitPacket(parts,lost,{skillId,contact:slimeHit.contact,blunt:slimeHit.blunt,projectile});
+      if(feedback){
+        feedback.components=(feedback.components??[]).concat(impact.elements.map(element=>({element,damage:impact.lossByElement[element]})));
+        if(b?.traps?.some(t=>t.skill==='trap_ring' && t.partner && [t.target,t.partner].includes(unitKey(target))))feedback.linkedLoss=(feedback.linkedLoss??0)+lost;
+      }
       target.hp-=lost;damageTotal+=damage;
       if(b?.traps)afterIncomingHit(engine,source,target,lost);
       (b?.log??s.log).push(`${enemySource?source.name:engine.data.actors[source.id].name}の${skill.name}。${critical?(enemySource?'痛恨の一撃！':'会心の一撃！'):''}${targetName}に${damage}。`);
       if (skillId==='ram_charge' && guardLevel(b,target)>0 && !target.instance) {
         source.ramRecovery=true;b.log.push(targetName+'が破城槌を受け止めた。騎士は次の手番に槌を引き抜く。');
       }
-      if (lost>0 && target.monsterKit) knightHit(engine,target,element,slimeHit.contact);
-      if (lost>0 && target.monsterKit) monsterEquipmentHit(engine,target,element,slimeHit,skillId);
+      if(lost>0&&target.monsterKit){knightHit(engine,target,impact,slimeHit.contact);monsterEquipmentHit(engine,target,impact,slimeHit,skillId);}
       recordDefeated(engine,false,source,Boolean(feedback?.linkedLoss));
       if(b?.bestiary&&(lost>0||guardRate===0))regionalGuardHit(engine,source,target,skillId);
       if(lost>0&&b?.bestiary){
-        const impact={element,skillId,loss:lost,contact:slimeHit.contact,blunt:slimeHit.blunt,projectile};
+        counterplayHit(engine,source,target,impact);
+        imprintHit(engine,source,target,skillId);
         bestiaryHit(engine,source,target,impact);
         regionalHit(engine,source,target,impact,(...args)=>instinctCast(engine,...args),(u,id)=>regionalBurst(engine,u,id),
           (u,v,label)=>applySkill(engine,u,v,{...engine.data.skills.wax_flame,name:label},'wax_flame',true,null,false));
       }
       if(damage>0)skeletonAfterDamage(engine,target);
-      if (damage > 0 && element === 'fire') igniteOil(engine,target);
-      if(oilCoat && slimeHit.contact && !source.instance && applyStatus(engine.data,s,source,'oiled')){
+      if(damage>0&&hitHasElement(impact,'fire'))igniteOil(engine,target);
+      if(lost>0&&oilCoat&&slimeHit.contact&&!source.instance&&applyStatus(engine.data,s,source,'oiled')){
         b.log.push(target.name+'に触れた'+engine.data.actors[source.id].name+'に油が付いた。');
       }
-      if(damage>0 && target.hp>0){
+      if(damage>0&&target.hp>0){
         if(b)sootOnHit(engine,source,target);
-        if(element==='fire' && hasMonsterHabit(engine.data,target,'flammable_body') &&
-           !hasActiveStatus(engine.data,s,target,'ablaze') && applyStatus(engine.data,s,target,'ablaze')) {
+        if(hitHasElement(impact,'fire')&&hasMonsterHabit(engine.data,target,'flammable_body')&&
+           !hasActiveStatus(engine.data,s,target,'ablaze')&&applyStatus(engine.data,s,target,'ablaze')){
           b.log.push(target.name+'は火だるまになった！');
         }
-        if(skillId==='attack' && hasMonsterHabit(engine.data,source,'oil_coat'))applyStatus(engine.data,s,target,'oiled');
+        if(skillId==='attack'&&hasMonsterHabit(engine.data,source,'oil_coat'))applyStatus(engine.data,s,target,'oiled');
       }
-      if(damage>0 && b?.familyField)slimeAfterDamage(engine,source,target,skillId,element,slimeHit,damage,(actor,units,id)=>familyCast(engine,actor,units,id,true));
+      if(damage>0&&b?.familyField)slimeAfterDamage(engine,source,target,skillId,impact,slimeHit,damage,(actor,units,id)=>familyCast(engine,actor,units,id,true));
       if(damage>0&&!wakeChecked){wakeOnDamage(engine,target);wakeChecked=true;}
     }
     if(effect.type==='heal'){
@@ -417,7 +457,9 @@ function applySkillEffects(engine,source,target,skill,skillId,enemySource,itemId
       const amount=Math.floor(raw*multiplier*(effect.scale??1)),restored=passHealing(engine,source,target,amount,targetStats.hp,['ally','self'].includes(skill.target));
       if(isFrontline(s)&&target.hp<=0&&restored>0){const next=frontlineRevivePosition(s,target);if(next===false)return 0;b.frontline.positions[unitKey(target)]={...next};}
       if(isGrid(s)&&target.hp<=0&&restored>0){const next=revivePosition(s,target);if(next===false)return 0;b.grid.positions[unitKey(target)]={...next};}
-      target.hp+=restored;(b?.log??s.log).push(`${targetName}のHPが${restored}回復。`);
+      target.hp+=restored;
+      if(b?.bestiary&&restored>0)eraseScent(engine,target);
+      (b?.log??s.log).push(`${targetName}のHPが${restored}回復。`);
       if(b?.bestiary)onPartyHealed(engine,target,(...args)=>instinctCast(engine,...args));
     }
     if(effect.type==='drain_mp'){const spent=Math.min(target.mp,Math.floor(raw));target.mp-=spent;(b?.log??s.log).push(`${targetName}のMPが${spent}減少。`);}
@@ -489,7 +531,7 @@ function physicalGuardIntercept(engine,source,targets,skill,id){
   const {state:s,data}=engine,b=s.battle,target=targets[0];
   if(source.instance || targets.length!==1 || !target.instance || !battleAlive(s,target) ||
      skill.target!=='enemy' || abilityCategory(id)==='magic' ||
-     !skill.effects.some(e=>e.type==='damage' && (e.element==='physical' || e.formula==='physical')))return targets;
+     !skill.effects.some(e=>effectHasElement(e,'physical')))return targets;
   const profile=isFrontline(s)?frontlineProfile(data,source,skill,id,s.battle):targetingProfile(data,source,skill,id);
   if(profile.area.shape!=='single')return targets;
   const shell=b.enemies.find(unit=>unit!==target && unit.guard && hasMonsterHabit(data,unit,'rolling_shell') &&
@@ -508,7 +550,7 @@ function physicalGuardIntercept(engine,source,targets,skill,id){
 }
 
 function trapContact(engine,source,skill,id) {
-  const physical=skill.effects.some(e=>e.type==='damage' && e.element==='physical');
+  const physical=skill.effects.some(e=>effectHasElement(e,'physical'));
   return slimeHitType(engine.data,source,skill,id,physical,isProjectile(engine.data,source,skill,id)).contact;
 }
 function finishTrapAction(engine,source,targets,results,skill,skillId,itemId) {
@@ -516,7 +558,7 @@ function finishTrapAction(engine,source,targets,results,skill,skillId,itemId) {
   recordDefeated(engine,false,source);
 }
 function trapStrike(engine,owner,victim,id,power,element='physical') {
-  const base=engine.data.skills[id],counter={name:base.name,target:'enemy',targeting:{trajectory:'indirect'},effects:[{type:'damage',element,formula:'physical'}]};
+  const base=engine.data.skills[id],counter={name:base.name,target:'enemy',targeting:{trajectory:'indirect'},effects:[{type:'damage',components:[{element,weight:1}],powerType:element==='physical'?'physical':'magic',formula:'physical'}]};
   const action={};
   applySkill(engine,owner,victim,id==='attack'?base:counter,id,Boolean(owner.instance),null,id==='attack',element==='physical'?null:{snapshot:damageSnapshot(engine,owner,victim,Boolean(owner.instance)),factor:power,basis:'final',finalBase:{}},power,null,null,action);
   finishHitEffects(engine,action);
@@ -582,7 +624,7 @@ function useSkill(engine,source,targets,skill,skillId,enemySource=false,itemId=n
     return fork && count<=3 ? source : target;
   };
   const gateAttack=singleOpponent && !source.instance && abilityCategory(skillId)!=='magic' &&
-    skill.effects.some(e=>e.type==='damage' && e.element==='physical') &&
+    skill.effects.some(e=>effectHasElement(e,'physical')) &&
     engine.state.battle.enemies.some(u=>u.gatePlates>0) &&
     (!isFrontline(engine.state) || frontlineProfile(engine.data,source,skill,skillId,engine.state.battle).area.shape==='single');
   const selectHitTarget=target=>{
@@ -593,7 +635,7 @@ function useSkill(engine,source,targets,skill,skillId,enemySource=false,itemId=n
     return gate??victim;
   };
   const strikes = skill.hitCount ? targets.flatMap(target => Array(skill.hitCount).fill(target)) : targets;
-  const ignitesSource = hasActiveStatus(engine.data,engine.state,source,'oiled') && (trapAction.regionalFlame || skill.effects.some(e=>e.type==='damage' && e.element==='fire'));
+  const ignitesSource = hasActiveStatus(engine.data,engine.state,source,'oiled') && (trapAction.regionalFlame || skill.effects.some(e=>effectHasElement(e,'fire')));
   const habitImpacts=[];
   const hit=(target,context)=>{
     const result={...describeTarget(engine,unitKey(target)),hpBefore:target.hp,mpBefore:target.mp};
@@ -711,6 +753,7 @@ function performSkill(engine,source,selection){
     if(!selectedTrap||!inducibleTraps(s).includes(selectedTrap))return false;
   }
   const paid=itemId?skill:trapSpellCost(engine,source,skillId,skill,true);
+  if(!enemySource&&s.battle.bestiary)printAction(engine,source,itemId?null:skillId);
   if(itemId&&s.battle.bestiary&&breakWaxSeal(engine,source))return false;
   if(itemId)engine.give(itemId,-1);
   else if(enemySource)source.mp-=paid.mp;
@@ -718,7 +761,7 @@ function performSkill(engine,source,selection){
   const recordAction=()=>{
     if(enemySource||selection.reaction)return;
     if(itemId)recordWeaponUse(engine,source.id,skillId,{itemId,skill});
-    else recordSkillUse(engine,source.id,skillId==='battle_disarm'?'trap_disarm':skillId,{skill,weapon:skill.effects.some(e=>e.type==='damage'&&e.element==='physical')});
+    else recordSkillUse(engine,source.id,skillId==='battle_disarm'?'trap_disarm':skillId,{skill,weapon:skill.effects.some(e=>effectHasElement(e,'physical'))});
     learnAfterAction(engine,source.id,skillId,{itemId});
   };
   if(!itemId)magicPaid(engine,source,skillId,paid.mp);
@@ -863,11 +906,14 @@ function consumeEnemyActionBuffs(engine,enemy,act){
   try{return act();}finally{if(b.traps && !enemy.guard)forgetTrapGuard(b,enemy);b.buffs=b.buffs.filter(entry=>!consumed.includes(entry));}
 }
 // Triggered bestiary actions reuse the named skill's effects, hit reactions and presentation.
-export function instinctCast(engine,source,target,id,label,originalCaster,reaction=true){
+export function instinctCast(engine,source,target,action,label,originalCaster,reaction=true){
+  const id=typeof action==='string'?action:action.id;
   const skill=originalCaster?effectiveSkill(engine.data,engine.state,originalCaster,id):engine.data.skills[id];
-  if(!battleAlive(engine.state,source)||!battleAlive(engine.state,target)||!skill||
+  const group=Array.isArray(target),targets=(group?target:[target]).filter(u=>battleAlive(engine.state,u));
+  if(!battleAlive(engine.state,source)||!targets.length||!skill||
       statusAbilityReason(engine.data,engine.state,source,id)||dungeonAbilityReason(engine.data,engine.state,id,'battle.skill'))return;
-  return useSkill(engine,source,[target],{...skill,name:label},id,Boolean(source.instance),null,reaction);
+  return useSkill(engine,source,targets,{...skill,name:label,...(group?{target:'all_enemies'}:{}),
+    ...(action.effects?{effects:action.effects}:{})},id,Boolean(source.instance),null,reaction);
 }
 function familyCast(engine,source,targets,skillId,reaction=false) {
   if(source.drumStacks && !reaction) skillId='attack';
@@ -979,7 +1025,7 @@ function resortRemainingQueue(engine){
 function finishRound(engine){
   const s=engine.state,b=s.battle;
   if(b.traps)trapRoundEnd(engine,(...args)=>trapStrike(engine,...args));
-  if(b.bestiary){regionalRoundEnd(engine,(u,id)=>regionalBurst(engine,u,id));recordDefeated(engine);}
+  if(b.bestiary){counterplayRoundEnd(engine);regionalRoundEnd(engine,(u,id)=>regionalBurst(engine,u,id));recordDefeated(engine);}
   dungeonBattleRound(engine);
   if(s.members.every(id=>!battleAlive(engine.state,s.actors[id]))){endBattle(engine,'lose');return;}
   for(const enemy of b.enemies)if(battleAlive(s,enemy))oilBurnout(engine,enemy);
@@ -1069,6 +1115,7 @@ export function battleAction(engine,intent){
   // Only a valid, committed action rolls. Previews, invalid commands and menu
   // cancellation never consume RNG, costs or a slot.
   if(actionOverridden(engine,actor)){if(s.battle===b)finishAction(engine,actorId,consumed);return true;}
+  if(b.bestiary&&['move','escape'].includes(intent.action))printAction(engine,actor,null);
   if(intent.action==='escape'){
     if(engine.random()<Math.min(1,engine.data.system.escapeRate+engine.partyEffect('escapeBonus',0,'max')))endBattle(engine,'escape');
     else{b.log.push('退路を塞がれました。');finishAction(engine,actorId,consumed);}return true;
@@ -1144,7 +1191,7 @@ function fireDamageTaken(data, state, target) {
 
 function damageSnapshot(engine,source,target,enemySource){
  const {data:d,state:s}=engine;
- return {accuracy:buffAccuracy(d,s.battle,source,statusAccuracy(d,s,source)),sourceStats:clone(enemySource?enemyStats(engine,source):engine.stats(source.id)),targetStats:clone(target.instance?enemyStats(engine,target):engine.stats(target.id)),guardRate:guardDamageRate(d,guardLevel(s.battle,target)),taken:target.instance?1:passives(d,s,target.id).damageTaken??1,criticalChance:criticalChance(d,s,source,target),resist:Object.fromEntries(['physical','fire','ice','lightning','water','light','earth','wind','dark'].map(e=>[e,regionalResistance(d,target,e)*buffResistance(d,dungeonBuffs(d,s),unitKey(target),e)*(dungeonEffectActive(d,s,'status','wet')?wetResistance(d,target,e):1)]))};
+ return {accuracy:buffAccuracy(d,s.battle,source,statusAccuracy(d,s,source)),sourceStats:clone(enemySource?enemyStats(engine,source):engine.stats(source.id)),targetStats:clone(target.instance?enemyStats(engine,target):engine.stats(target.id)),guardRate:guardDamageRate(d,guardLevel(s.battle,target)),taken:target.instance?1:passives(d,s,target.id).damageTaken??1,criticalChance:criticalChance(d,s,source,target),resist:Object.fromEntries(DAMAGE_ELEMENTS.map(e=>[e,regionalResistance(d,target,e)*buffResistance(d,dungeonBuffs(d,s),unitKey(target),e)*(dungeonEffectActive(d,s,'status','wet')?wetResistance(d,target,e):1)]))};
 }
 function frontlineReact(engine,reactor,on,attacker){
  const {data:d,state:s}=engine,b=s.battle;if(!isFrontline(s)||!battleAlive(s,reactor))return false;
@@ -1174,7 +1221,7 @@ function frontlineReact(engine,reactor,on,attacker){
   }
   finishHitEffects(engine,trapAction);
   if(b.traps)finishTrapAction(engine,reactor,actual,results,skill,rule.skill,null);
-  if(wasOiled && skill.effects.some(e=>e.type==='damage' && e.element==='fire'))igniteOil(engine,reactor);
+  if(wasOiled && skill.effects.some(e=>effectHasElement(e,'fire')))igniteOil(engine,reactor);
   if(skill.selfEffects?.length)applySkill(engine,reactor,reactor,{...skill,effects:skill.selfEffects},rule.skill,Boolean(reactor.instance),null,false);
   cancel||=rule.cancelRemaining;traceFrontline(engine,'reaction',{unit:unitKey(reactor),on,skill:rule.skill,cancelRemaining:rule.cancelRemaining});
   b.log.push(`${reactor.name??d.actors[reactor.id].name}の被反応：${skill.name}${rule.cancelRemaining?'（後続命中中止）':''}。`);

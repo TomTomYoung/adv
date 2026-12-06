@@ -3,7 +3,7 @@ import test from 'node:test';
 import {assertClassMigrationOnly} from './skill-migration-assertions.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
-import {gridTestData as data,newGridTestGame as newGame,drain,inspect,walk,goTownLocation} from './helpers.mjs';
+import {withStartingEquipment,gridTestData as data,newGridTestGame as newGame,drain,inspect,walk,goTownLocation} from './helpers.mjs';
 import {validateSave} from '../src/core/save.js';
 import {reinforcementDefinitionErrors,joinReinforcements} from '../src/core/battle-reinforcements.js';
 import {activeActor,battleSkillPlan,applySkill} from '../src/core/battle.js';
@@ -67,7 +67,7 @@ test('invalid schedules reject unbounded, duplicate, unknown, noninitial depende
 });
 
 test('actual 1.30 save migrates without changing plants, progress, purchases or granting central supply',async()=>{
- const fixture=JSON.parse(await fs.readFile(new URL('./fixtures/garden-boss-save-1.30.0.json',import.meta.url))),g=newGame();g.load(JSON.stringify(fixture));const state=structuredClone(g.state);state.contentVersion=fixture.state.contentVersion;assertClassMigrationOnly(state,{...fixture.state,scenarioEdition:'e1'},g.data);assert.equal(g.state.expedition.camps.garden_central,undefined);saved(g);
+ const fixture=JSON.parse(await fs.readFile(new URL('./fixtures/garden-boss-save-1.30.0.json',import.meta.url))),g=newGame();g.load(JSON.stringify(fixture));const state=structuredClone(g.state);state.contentVersion=fixture.state.contentVersion;assertClassMigrationOnly(state,withStartingEquipment({...fixture.state,scenarioEdition:'e1'}),g.data);assert.equal(g.state.expedition.camps.garden_central,undefined);saved(g);
  const bad=structuredClone(fixture);bad.state.dungeons.persistent.region_3.systems.garden.plants.nursery_bed.age=-1;const before=g.save();assert.throws(()=>g.load(JSON.stringify(bad)));assert.equal(g.save(),before);
 });
 

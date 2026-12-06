@@ -1,3 +1,5 @@
+import {counterplayTurn,counterplayAfterAttack,counterplayLabels,counterplayFields} from './monster-counterplay.js';
+import {hitHasElement} from './damage-components.js';
 import {beginRegionalMonster,settleRegionalMonster,regionalStunned,regionalTurn,regionalLabels,regionalFields} from './regional-monsters.js';
 import {hasMonsterHabit} from './monster-habits.js';
 import {battleAlive,battleDeparture} from './frontline-lifecycle.js';
@@ -71,6 +73,7 @@ function releaseBeetle(g,e){
 export function bestiaryStunned(g,e,cast){
   if(!e.instance)return;
   regionalStunned(g,e);
+  if(e.instinct?.bookmark){delete e.instinct.bookmark;log(g,e.name+'の栞が落ちた。');}
   const bug=releaseBeetle(g,e);
   if(!bug)return;
   log(g,e.name+'は石虫を魔物側に吐き落とした。');
@@ -177,7 +180,7 @@ export function ironIntercept(g,source,targets,skill,id,projectile){
   return [shield];
 }
 export function bestiaryTurn(g,e,cast){
-  if(regionalTurn(g,e,cast))return true;
+  if(counterplayTurn(g,e,cast)||regionalTurn(g,e,cast))return true;
   const odd=g.state.battle.round%2===1;
   if(has(g,e,'stitch_bones'))return carryBones(g,e);
   if(has(g,e,'mine_molt')&&odd&&!traps(g.state).some(t=>t.owner===unitKey(e))){
@@ -230,9 +233,10 @@ export function bestiaryTurn(g,e,cast){
   }
   return false;
 }
-export function bestiaryHit(g,source,target,{element,contact,blunt,loss,skillId}){
+export function bestiaryHit(g,source,target,hit){
+  const {contact,blunt,loss,skillId}=hit,element=hit;
   if(!loss)return;
-  if(has(g,target,'iron_screen')&&target.guard&&element==='lightning'){
+  if(has(g,target,'iron_screen')&&target.guard&&hitHasElement(element,'lightning')){
     clearGuard(g.state.battle,target);log(g,target.name+'の鉄甲が雷で開き、防御が解けた。');
   }
   if(has(g,target,'glass_carapace')&&contact&&!target.instinct?.cracked){
@@ -241,18 +245,18 @@ export function bestiaryHit(g,source,target,{element,contact,blunt,loss,skillId}
       for(const other of others(g,target))harm(g,other,target.stats.str,'ガラスの破片',source);
     }else harm(g,source,Math.ceil(target.stats.str/2),'ガラスの縁',target);
   }
-  if(has(g,target,'snow_dust')&&element==='fire'&&!target.instinct?.melted){
+  if(has(g,target,'snow_dust')&&hitHasElement(element,'fire')&&!target.instinct?.melted){
     memory(target).melted=true;log(g,target.name+'の綿毛が溶けて魔物側に降り注いだ。');
     for(const u of g.state.battle.enemies)wetUnit(g,u);
   }
-  if(has(g,source,'freeze_wet')&&skillId==='skeleton_frost'&&element==='ice'&&alive(g,target)&&hasActiveStatus(g.data,g.state,target,'wet')){
+  if(has(g,source,'freeze_wet')&&skillId==='skeleton_frost'&&hitHasElement(element,'ice')&&alive(g,target)&&hasActiveStatus(g.data,g.state,target,'wet')){
     removeStatus(target,'wet');applyStun(g,target,{});log(g,name(g,target)+'の水滴が凍り、次の1手がスタンした。');
   }
   if(blunt&&target.instinct?.carriedBone){
     delete target.instinct.carriedBone;log(g,target.name+'は運んでいた骨を落とした。');
   }
-  if(element==='lightning'){
-    conduct(g,target,loss);
+  if(hitHasElement(element,'lightning')){
+    conduct(g,target,hit.lossByElement?.lightning??loss);
     if(has(g,target,'compass_pin')&&target.instinct?.aim){target.instinct.reverse=true;log(g,target.name+'の尾針が魔物側へ反転した。');}
   }
   if(contact){
@@ -274,7 +278,7 @@ export function bestiaryHit(g,source,target,{element,contact,blunt,loss,skillId}
       log(g,name(g,source)+'に荊が絡んだ。');
     }
   }
-  if(element==='fire' && target.instinct?.thorns?.length){delete target.instinct.thorns;log(g,target.name+'の荊が焼け落ちた。');}
+  if(hitHasElement(element,'fire') && target.instinct?.thorns?.length){delete target.instinct.thorns;log(g,target.name+'の荊が焼け落ちた。');}
   if(blunt && has(g,target,'stone_belly')){
     const st=memory(target);st.stones??=2;
     if(st.stones>0){st.stones--;const other=pick(g,others(g,target));log(g,target.name+'の頬から石が1個飛び出した。');if(other)harm(g,other,target.stats.str,'飛び石',source);}
@@ -295,6 +299,7 @@ export function onPartyHealed(g,target,cast){
   }
 }
 export function afterBestiaryAttack(g,source,results,id,reaction,cast){
+  counterplayAfterAttack(g,source,results,id);
   const b=g.state.battle;
   const hit=results.filter(r=>r.hit).map(r=>find(g,r.key));
   for(const image of b.enemies.filter(u=>u.mirrorOf)){
@@ -309,7 +314,7 @@ export function afterBestiaryAttack(g,source,results,id,reaction,cast){
   }
 }
 export function bestiaryLabels(g,u){
-  const st=u.instinct??{},labels=regionalLabels(g,u);
+  const st=u.instinct??{},labels=[...regionalLabels(g,u),...counterplayLabels(g,u)];
   if(st.cracked)labels.push('ガラス殻が破損');
   if(st.melted)labels.push('綿毛が溶けた');
   if(st.carriedBone)labels.push('骨を組み直す・'+name(g,find(g,st.carriedBone)));
@@ -341,6 +346,7 @@ export function validBestiaryState(data,state) {
   const count=(v,max)=>Number.isInteger(v)&&v>=0&&v<=max;
   const fields={
     ...regionalFields(data,state,liveKey),
+    ...counterplayFields(data,state),
     cracked:['glass_carapace',flag],melted:['snow_dust',flag],
     carriedBone:['stitch_bones',k=>b.enemies.some(u=>u&&unitKey(u)===k&&hasMonsterHabit(data,u,'bone_revival'))],
     stones:['stone_belly',v=>count(v,2)],knowsDummy:['eat_needles',flag],

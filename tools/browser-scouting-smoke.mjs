@@ -38,7 +38,7 @@ try{
         g.data.maps.region_2_f1.cells.overrides['2,1']={events:['browser_trap']};
         view=replaceView(null,layout,root,dispatch,ui);view.tab='party';view.partySelection={party:'nio'};view.partyPages={party:'skills'};render();
       },
-      battle(){g.state.scouting??={traps:{},effects:{}};g.state.scouting.effects.ambush={remaining:30,actions:3};g.startBattle('wild_pair_10',{win:[],lose:[],escape:[]});g.random=()=>0;applyStun(g,g.state.actors[activeActor(g)],{});view.tab='location';render();},
+      battle(battleMode){g.state.scouting??={traps:{},effects:{}};g.state.scouting.effects.ambush={remaining:30,actions:3};g.startBattle('wild_pair_10',{win:[],lose:[],escape:[]},{battleMode});g.random=()=>0;applyStun(g,g.state.actors[activeActor(g)],{});view.tab='location';render();},
       roundtrip(){const s=g.save();g.load(s);if(g.save()!==s)throw Error('Save changed on load');render();}
     };
   });
@@ -53,12 +53,24 @@ try{
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
     await page.screenshot({path:path.join(output,`${layout}-${width}-skills.png`)});
     await page.locator('[data-focus="profile:party:use:recon"]').click();assert.match(await page.locator('.party-board').textContent(),/ニオは偵察中/);assert.equal(await page.evaluate(()=>h.g.state.members.includes('nio')),false);await page.evaluate(()=>h.roundtrip());
-    await page.evaluate(layout=>h.start(layout),layout);await page.evaluate(()=>h.battle());
-    assert.match(await page.locator('.battle-preemptive').textContent(),/残り3回/);await page.getByRole('button',{name:'行動を進める',exact:true}).click();assert.match(await page.locator('.battle-preemptive').textContent(),/残り2回/);
-    await page.locator('[data-focus="skill:guard"]').click();assert.match(await page.locator('.battle-preemptive').textContent(),/残り1回/);await page.evaluate(()=>h.roundtrip());
-    await page.screenshot({path:path.join(output,`${layout}-${width}-preemptive.png`)});
-    await page.locator('[data-focus="skill:guard"]').click();assert.equal(await page.locator('.battle-preemptive').textContent(),'味方が先制しました。');
-    checks.push({layout,width,skills:true,recon:true,stun:true,preemptive:true,save:true});
+    for(const battleMode of ['classic','frontline']){
+      await page.evaluate(layout=>h.start(layout),layout);
+      await page.evaluate(mode=>h.battle(mode),battleMode);
+      const preemptive=page.locator('.battle-preemptive');
+      const guard=async()=>{
+        const actor=await page.evaluate(()=>h.view.model.battle.actorId);
+        await page.locator('[data-focus="skill:guard"]').click();
+        if(battleMode==='frontline')await page.locator(`[data-focus="front:choice:actor:${actor}"]`).click();
+      };
+      assert.match(await preemptive.textContent(),/残り3回/);
+      await page.getByRole('button',{name:'行動を進める',exact:true}).click();
+      assert.match(await preemptive.textContent(),/残り2回/);
+      await guard();assert.match(await preemptive.textContent(),/残り1回/);
+      await page.evaluate(()=>h.roundtrip());
+      await page.screenshot({path:path.join(output,`${layout}-${width}-${battleMode}-preemptive.png`)});
+      await guard();assert.equal(await preemptive.textContent(),'味方が先制しました。');
+    }
+    checks.push({layout,width,skills:true,recon:true,stun:true,preemptive:true,battleModes:['classic','frontline'],save:true});
   }
-  assert.deepEqual(errors,[]);await fs.writeFile(path.join(output,'checks.json'),JSON.stringify(checks,null,2));console.log(`SCOUT BROWSER: ${checks.length} layout/width combinations passed`);
+  assert.deepEqual(errors,[]);await fs.writeFile(path.join(output,'checks.json'),JSON.stringify(checks,null,2));console.log(`SCOUT BROWSER: ${checks.length} layout/width combinations passed in classic and frontline battles`);
 }finally{await browser?.close();await new Promise(resolve=>server.close(resolve));}

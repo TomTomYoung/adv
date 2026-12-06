@@ -47,7 +47,7 @@ try{
         view=replaceView(null,layout,root,dispatch,ui);render();intents.length=0;
       },
       open(tab){
-        const id=tab==='skills'?data.expedition.skillShopLocation:data.expedition.shopLocation;
+        const id=tab==='skills'?data.expedition.skillShopLocation:data.expedition.equipmentShopLocation;
         if(g.state.townLocation!==id){g.dispatch({type:'location.move',id:data.game.world.townRoot});g.dispatch({type:'location.move',id});}
         render();view.tab=tab;render();
         if(view.tab!==tab)throw new Error(`Cannot open ${tab} at ${id}`);

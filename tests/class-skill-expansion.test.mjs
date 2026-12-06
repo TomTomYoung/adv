@@ -52,7 +52,7 @@ test('old saves retain exactly the new class abilities available at their former
   const actor = g.state.actors.ada;
   assert.ok(actor.level >= 8 && actor.level < 30);
   for (const job of Object.values(data.jobs)) {
-    actor.job = job.id;
+    if (actor.job !== job.id) assert.ok(g.dispatch({type:'job.change',actor:'ada',job:job.id}),g.state.notice);
     assert.equal(actor.classBattles[job.id] ?? 0, 0);
     for (const grant of job.grants.filter(g => /^class_(skill|magic)_/.test(g.skill))) {
       const permitted = Boolean(permission(data, g.state, 'ada', grant.skill, grant.api));

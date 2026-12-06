@@ -1,3 +1,4 @@
+import {eraseScent} from './monster-counterplay.js';
 import {unitKey} from './buffs.js';
 import {battleAlive} from './frontline-lifecycle.js';
 import {feigning} from './feigned-death.js';
@@ -60,7 +61,7 @@ export function passHealing(engine,source,target,amount,max,single=true) {
     stolen=Math.floor(actual*.75);
     const ally=living(engine,gutter,false).sort((a,b)=>a.hp/maxHp(engine,a)-b.hp/maxHp(engine,b))[0];
     trigger(engine,gutter);
-    if(ally){const gain=Math.min(stolen,maxHp(engine,ally)-ally.hp);ally.hp+=gain;s.battle.log.push(name(engine,ally)+'に横樋から'+gain+'HP。');}
+    if(ally){const gain=Math.min(stolen,maxHp(engine,ally)-ally.hp);ally.hp+=gain;if(gain>0)eraseScent(engine,ally);s.battle.log.push(name(engine,ally)+'に横樋から'+gain+'HP。');}
   }
   if(single && amount>actual){
     for(const t of traps(s))if(t.skill==='trap_cup'&&!t.reserve&&!hostile(t,target)){
@@ -84,12 +85,12 @@ export function protectedDamage(engine,source,target,damage,action){
 export function afterIncomingHit(engine,source,target,loss){
   if(!loss||target.hp<=0||Boolean(source.instance)===Boolean(target.instance)||target.hp>maxHp(engine,target)*.35)return;
   const t=find(engine,'cup',t=>t.reserve&&!hostile(t,target));
-  if(t){const gain=Math.min(t.reserve,maxHp(engine,target)-target.hp);trigger(engine,t);target.hp+=gain;engine.state.battle.log.push(name(engine,target)+'は受け皿で'+gain+'HP回復した。');}
+  if(t){const gain=Math.min(t.reserve,maxHp(engine,target)-target.hp);trigger(engine,t);target.hp+=gain;if(gain>0)eraseScent(engine,target);engine.state.battle.log.push(name(engine,target)+'は受け皿で'+gain+'HP回復した。');}
 }
 export function finishHitEffects(engine,action) {
   for(const u of action.saved??[]){
     if(!battleAlive(engine.state,u))continue;
-    const gain=Math.min(45,maxHp(engine,u)-u.hp);u.hp+=gain;
+    const gain=Math.min(45,maxHp(engine,u)-u.hp);u.hp+=gain;if(gain>0)eraseScent(engine,u);
     engine.state.battle.log.push(name(engine,u)+'は繭で'+gain+'HP回復した。');
   }
   if(action.wash){

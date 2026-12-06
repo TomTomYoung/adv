@@ -51,6 +51,17 @@ test('each weapon family advances only for related actions, including magic, med
   assert.equal(a.weaponTypeUses,undefined);
 });
 
+test('sword practice follows damage components even when the old element or formula disagrees',()=>{
+  const g=game(),actor=g.state.actors.ada;
+  actor.equipment.weapon='iron_sword';
+  assert.equal(recordWeaponUse(g,'ada','class_skill_exorcist_stake'),'sword');
+  const pureWater={effects:[{type:'damage',formula:'physical',element:'physical',powerType:'physical',
+    components:[{element:'water',weight:1}]}]};
+  assert.equal(recordWeaponUse(g,'ada','water_trial',{skill:pureWater}),null);
+  assert.equal(weaponProficiency(g.state,'ada','sword'),1);
+  assert.equal(actor.skillCounters.weapons.iron_sword,1);
+});
+
 test('item treatment uses a medicine kit once and never trains an unrelated equipped weapon',()=>{
   const g=game(),a=g.state.actors.ada;
   a.equipment.weapon='medicine_kit';
@@ -78,7 +89,7 @@ for(const mode of ['classic','frontline'])for(const multi of ['targets','hits'])
   d.encounters.progression_trial={id:'progression_trial',text:'熟練試験',enemies:['kagaribi_oil_beetle','kagaribi_oil_beetle'],escape:true};
   const target=multi==='targets'?'all_enemies':'enemy',maxTargets=multi==='targets'?2:1;
   d.skills.progression_hits={...structuredClone(d.skills.attack),name:'連撃試験',mp:0,target,maxTargets,...(multi==='hits'?{hitCount:3}:{}),
-    effects:[{type:'damage',element:'physical',amount:1}],
+    effects:[{type:'damage',element:'light',powerType:'magic',amount:2,components:[{element:'physical',weight:.6},{element:'light',weight:.4}]}],
     frontlineTargeting:{...structuredClone(d.skills.white_fang.frontlineTargeting),range:{min:0,max:5},area:{shape:multi==='targets'?'side_all':'single'}}};
   d.jobs.warrior.grants.push({skill:'progression_hits',level:1,api:'battle.skill',target,maxTargets,lifetime:'equipped'});
   a.equipment.weapon='iron_sword';

@@ -1,7 +1,7 @@
 import {lessonPrice} from '../core/expedition.js';
 import {frontlineProfile} from '../core/frontline-targeting.js';
 import {commandGroupDefinition} from '../core/skill-commands.js';
-import {elementLabels} from './skill-effects.js';
+import {damageElementText,elementLabels} from './skill-effects.js';
 import {torchTargetLabels} from './monster-catalog.js';
 import {effectSection} from './ruleset-effects.js';
 import {amountList,grantLevelText,percent,rangeText,section,targets,times,weapons,yesNo} from './ruleset-values.js';
@@ -30,7 +30,7 @@ function brief(data,id,s){
     if(!e)return first+'。';
   }
   if(!e)return s.description;
-  const verbs={damage:elementLabels[e.element]+'属性で攻撃します。',heal:'味方のHPを回復します。',status:(data.statuses[e.status]?.name??'状態変化')+'を付与します。',medicine:e.healRate?'副作用を伴う薬でHPを回復します。':'薬で対象の状態を変えます。',cleanse:'対象の状態異常を取り除きます。',buff:(data.buffs[e.buff]?.name??'強化')+'を付与します。',restore_mp:'味方のMPを回復します。',drain_mp:'相手のMPを減らします。',cover:'味方をかばって攻撃を引き受けます。',analyze:'魔物の能力と耐性を調べます。',stun:'相手の行動を止めます。',purge_undead:'光で攻撃し、不死者を祓います。',lay_to_rest:'仮死の敵にとどめを刺します。',repel:'火でくらがりを追い払います。'};
+  const verbs={damage:damageElementText(e)+'属性で攻撃します。',heal:'味方のHPを回復します。',status:(data.statuses[e.status]?.name??'状態変化')+'を付与します。',medicine:e.healRate?'副作用を伴う薬でHPを回復します。':'薬で対象の状態を変えます。',cleanse:'対象の状態異常を取り除きます。',buff:(data.buffs[e.buff]?.name??'強化')+'を付与します。',restore_mp:'味方のMPを回復します。',drain_mp:'相手のMPを減らします。',cover:'味方をかばって攻撃を引き受けます。',analyze:'魔物の能力と耐性を調べます。',stun:'相手の行動を止めます。',purge_undead:'光で攻撃し、不死者を祓います。',lay_to_rest:'仮死の敵にとどめを刺します。',repel:'火でくらがりを追い払います。'};
   return verbs[e.type]??s.description.split('。')[0]+'。';
 }
 function growth(c,data){

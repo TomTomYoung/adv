@@ -6,6 +6,44 @@ const make=(tag,className,text)=>{const e=document.createElement(tag);e.classNam
 const button=(label,key,fn,disabled=false)=>{const b=make('button','',label);b.type='button';b.dataset.focus=key;b.disabled=disabled;b.addEventListener('click',fn);return b;};
 const slots={weapon:'武器',armor:'防具',charm:'装飾品'};
 const stats={hp:'最大HP',mp:'最大MP',str:'力',vit:'防御',agi:'素早さ',int:'知力'};
+function number(value,boundaries=[0,1]){
+  // Keep the usual precision unless rounding would imply immunity or neutrality.
+  for(let digits=4;digits<=16;digits++){
+    const rounded=Number(value.toFixed(digits));
+    if(rounded===value||!boundaries.includes(rounded))return rounded.toLocaleString('ja-JP',{maximumFractionDigits:digits});
+  }
+  return String(value);
+}
+function resistanceKind(rate){return rate===0?'immune':rate===1?'normal':rate<1?'resistant':'weak';}
+function resistanceValue(rate){
+  const kind=resistanceKind(rate),reduction=(1-rate)*100;
+  const meaning=kind==='immune'?'無効':kind==='normal'?'等倍':rate===.5?'半減':kind==='weak'?'弱点':reduction===100?'100%未満の軽減':`${number(reduction,[0,100])}%軽減`;
+  return `${number(rate)}倍（${meaning}）`;
+}
+function resistancePanel(actor){
+  const values=actor.resistances;if(!values)return null;
+  const section=make('section','profile-resistances');section.setAttribute('aria-label',`${actor.name}の耐性`);
+  section.append(make('h4','','属性耐性（被ダメージ倍率）'),make('p','profile-resistance-help','小さいほど受けるダメージが減ります。0倍は無効、1倍は等倍、1倍より大きい値は弱点です。'));
+  const list=make('dl','profile-resistance-values');
+  for(const element of values.elements){
+    const row=make('div',`profile-resistance-row ${resistanceKind(element.rate)}`);row.dataset.element=element.id;
+    row.append(make('dt','',element.name),make('dd','profile-resistance-value',resistanceValue(element.rate)));
+    if(element.sources.length){
+      const sources=make('dd','profile-resistance-sources',element.sources.map(source=>`${source.name} ${number(source.rate)}倍`).join(' × '));row.append(sources);
+    }
+    list.append(row);
+  }
+  section.append(list,make('p','profile-resistance-general',`職業の被ダメージ補正：${resistanceValue(values.damageTaken)}`),make('p','profile-resistance-help','属性倍率は固有耐性と現在有効な補助効果・状態異常を反映します。物理への防御（VIT）、職業補正、防御行動、距離や罠などの条件は別に計算します。'));
+  section.append(make('h4','','状態異常の無効'),make('p','profile-status-immunities',values.statusImmunities.length?values.statusImmunities.map(status=>status.name).join('・'):'なし'));
+  if(values.conditional.length){
+    section.append(make('h4','','現在の条件付き防御'));
+    for(const defense of values.conditional){
+      const row=make('p','profile-conditional-defense');row.dataset.defense=defense.id;
+      row.append(make('strong','',defense.name+(defense.rate===undefined?'':`：被ダメージ ${number(defense.rate)}倍`)),make('span','',defense.description));section.append(row);
+    }
+  }
+  return section;
+}
 function refocus(view,key){focusButton([...view.root.querySelectorAll('[data-focus]')].find(e=>e.dataset.focus===key&&!e.disabled));}
 function fieldTargets(view,row,actor,ability,context,page){
   const targets=ability.fieldTargets??[],prefix=`profile-${context}-${actor.id}-${ability.id}`;
@@ -51,6 +89,7 @@ function profile(view,actor,m,{context,page='overview',jobs=false,onPage}){
     content.append(make('p','profile-vitals',`HP ${actor.hp}/${actor.maxHp}　MP ${actor.mp}/${actor.maxMp}`));
     content.append(make('p','profile-experience',`累積経験値 ${actor.xp}　${actor.nextXp===null?'最高レベル':`次のレベルまで ${actor.nextXp-actor.xp}`}`));
     const parameters=make('dl','profile-parameters');for(const [key,value] of Object.entries(actor.stats??{}))parameters.append(make('dt','',m.statNames?.[key]??stats[key]??key),make('dd','',String(value)));content.append(parameters);
+    const resistances=resistancePanel(actor);if(resistances)content.append(resistances);
     if(actor.statuses?.length)content.append(make('p','requirement',actor.statuses.join('・')));
     if(buffLabels(actor).length)content.append(make('p','',buffLabels(actor).join(' / ')));
     content.append(make('h4','','戦闘時アクション'));const actions=make('div','profile-action-list'),skills=actor.skills??[];

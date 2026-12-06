@@ -18,7 +18,7 @@ test('tavern swaps are atomic and preserve wounds, poison, MP and equipment acro
 });
 test('reserve equipment never disappears when inventory is full and view data cannot change the roster',()=>{
   const g=newGame();g.give('mail',1-(g.state.inventory.mail??0));g.dispatch({type:'equip',actor:'ada',item:'mail'});g.dispatch({type:'party',action:'leave',actor:'ada'});g.give('mail',99-(g.state.inventory.mail??0));
-  assert.equal(g.dispatch({type:'unequip',actor:'ada',slot:'body'}),false);const slot=Object.keys(g.state.actors.ada.equipment)[0];assert.equal(g.dispatch({type:'unequip',actor:'ada',slot}),false);g.give('mail',98-(g.state.inventory.mail??0));assert.ok(g.dispatch({type:'unequip',actor:'ada',slot}));assert.equal(g.state.inventory.mail,99);assert.deepEqual(g.state.actors.ada.equipment,{});
+  assert.equal(g.dispatch({type:'unequip',actor:'ada',slot:'body'}),false);const slot='armor';assert.equal(g.dispatch({type:'unequip',actor:'ada',slot}),false);g.give('mail',98-(g.state.inventory.mail??0));assert.ok(g.dispatch({type:'unequip',actor:'ada',slot}));assert.equal(g.state.inventory.mail,99);assert.deepEqual(g.state.actors.ada.equipment,{weapon:'iron_sword'});
   const vm=projectGame(g);assert.equal(vm.roster.length,10);assert.ok(vm.roster.every(a=>a.portrait));vm.roster[0].stats.hp=999;vm.roster[0].equipmentSlots.push({});assert.notEqual(g.stats('ada').hp,999);
 });
 
@@ -40,8 +40,9 @@ test('group healing skips the fallen, group guard covers the party, and MP recov
 test('MP draining never changes the saved battle replay',()=>{
   const g=newGame(119);g.dispatch({type:'travel',region:3});const copy=newGame();copy.load(g.save());
   for(const map of Object.values(data.maps)){assert.ok(map.encounterPool.length>=1);for(const e of map.encounterPool)assert.ok(data.encounters[e.encounter]);}
+  const startingMP=g.state.members.reduce((n,id)=>n+g.state.actors[id].mp,0);
   g.startBattle('wild_book_silverfish',{win:[],lose:[],escape:[]});copy.startBattle('wild_book_silverfish',{win:[],lose:[],escape:[]});
-  for(let i=0;i<4;i++){const id=activeActor(g);g.dispatch({type:'battle',action:'skill',skill:'guard',target:id});copy.dispatch({type:'battle',action:'skill',skill:'guard',target:id});}assert.equal(g.save(),copy.save());assert.equal(g.state.members.reduce((n,id)=>n+g.state.actors[id].mp,0),data.game.initial.members.reduce((n,id)=>n+data.actors[id].stats.mp,0)-4);
+  for(let i=0;i<4;i++){const id=activeActor(g);g.dispatch({type:'battle',action:'skill',skill:'guard',target:id});copy.dispatch({type:'battle',action:'skill',skill:'guard',target:id});}assert.equal(g.save(),copy.save());assert.equal(g.state.members.reduce((n,id)=>n+g.state.actors[id].mp,0),startingMP-4);
 });
 
 test('weighted encounters stay inside each map pool and reproduce after loading',()=>{

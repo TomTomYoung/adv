@@ -75,7 +75,9 @@ test('mode tables identify operands, costs and bounds, including inherited value
  const entries=battleRuleEntries(data),entry=id=>entries.find(e=>e.id===id);
  const value=(id,label,group)=>entry(id).groups.filter(g=>!group||g.title===group).flatMap(g=>g.rows).find(r=>r.label===label);
  const same=(id,label,expected,group)=>{const r=value(id,label,group);assert.equal(r.classic,expected);assert.equal(r.frontline,expected);};
- same('thundercloud','消費MP','9');same('thundercloud','対象の防御に掛ける基礎式の係数','0.25');
+ same('thundercloud','消費MP','9');
+ assert.equal(value('thundercloud','対象の防御に掛ける基礎式の係数'),undefined);
+ same('thundercloud','基礎式に入れる対象の防御','物理成分には実際の防御。魔力・炎などの成分には0');
  const storm=value('thundercloud','基礎ダメージ式');
  assert.doesNotMatch(storm.classic,/1.25/);assert.match(storm.frontline,/使用者の知力 × 1.25/);
  assert.equal(value('spear_sweep','基礎式に入れる使用者の力の係数').frontline,'1.2倍');

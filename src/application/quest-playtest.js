@@ -3,6 +3,7 @@ import {GameEngine} from '../core/engine.js';
 import {acceptedStoryRouteData} from '../core/accepted-story-routes.js';
 import {startingFrontFormation} from '../core/battle-frontline.js';
 import {nextFormation} from '../core/battle-formation.js';
+import {destroyGear} from '../core/equipment.js';
 import {canEquip} from '../core/jobs.js';
 import {syncSkillGrowth} from '../core/skill-levels.js';
 import {nextQuestPlace} from '../core/quest-navigation.js';
@@ -96,7 +97,14 @@ export function createQuestTrial(data,catalog,options){
   for(const [item,n] of Object.entries(kit.items))engine.give(item,n);
   for(const id of s.members){
     const a=s.actors[id],loadout=catalog.loadouts[id];a.job=loadout.job;a.level=level;a.xp=data.system.xpBase*(level-1)*level;a.growthHistory={[a.job]:level-1};
-    for(const item of loadout.equipment){engine.give(item,1);if(!engine.equip(id,item))throw Error(`${id}: 装備できません ${item}`);}
+    for(const [slot,item] of Object.entries(a.equipment)){
+      if(!loadout.equipment.includes(item))destroyGear(s,s.gear.equipped[id][slot]);
+    }
+    for(const item of loadout.equipment){
+      if(a.equipment[data.items[item].slot]===item)continue;
+      engine.give(item,1);
+      if(!engine.equip(id,item))throw Error(`${id}: 装備できません ${item}`);
+    }
     a.hp=engine.stats(id).hp;a.mp=engine.stats(id).mp;a.statuses=[];
   }
   syncSkillGrowth(engine);

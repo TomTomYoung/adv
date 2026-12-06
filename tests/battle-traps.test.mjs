@@ -16,6 +16,8 @@ import {trapSkillChoices} from '../src/core/trap-skills.js';
 
 const beetle='stone_beetle',slinger='goblin_5_slinger',trapper='goblin_5_trapper',dummy='kagaribi_soot_rat';
 const follow={win:[],lose:[],escape:[]};
+const pureElementSkill=(skill,element)=>({...skill,effects:skill.effects.map(effect=>
+  effect.type==='damage'?{...effect,components:[{element,weight:1}]}:effect)});
 function trial(mode,roster,skill='attack') {
   const d={...data,enemies:{...data.enemies},encounters:{...data.encounters,trial:{id:'trial',text:'罠の試験',enemies:roster,escape:true}}};
   d.enemies[dummy]={...d.enemies[dummy],stats:{hp:500,mp:50,str:28,vit:5,int:20,agi:4},ai:[{priority:0,skill,target:'random'}]};
@@ -92,7 +94,11 @@ test('返し針は三回まで発動し、反撃・投射軽減・有料魔法�
   assert.ok(foe.hp<before);assert.deepEqual(s.battle.traps[0].needles,[2]);
   before=foe.hp;enemyTurn(g,foe);assert.ok(foe.hp<before);enemyTurn(g,foe);assert.ok(!s.battle.traps);
   const arrows=trial('classic',[slinger]),a=arrows.state;
+  // Use a known 40-point physical base so the net's 75% reduction is visible
+  // above the minimum positive hit of 1 against a level-24 defender.
+  a.battle.enemies[0].stats.str=Math.floor(arrows.stats('nio').vit/2)+40;
   let hp=a.actors.nio.hp;enemyTurn(arrows,a.battle.enemies[0]);const full=hp-a.actors.nio.hp;
+  assert.equal(full,40);
   nioCast(arrows,'trap_net');hp=a.actors.nio.hp;enemyTurn(arrows,a.battle.enemies[0]);
   assert.equal(hp-a.actors.nio.hp,Math.floor(full*.25));assert.ok(!a.battle.traps);
   assert.equal(a.battle.stuns[unitKey(a.battle.enemies[0])],1);
@@ -118,9 +124,16 @@ test('煤袋は防御中、追い足縄は同じ相手の2行動目、吊り天�
 
 test('逆巻き鈴は指定属性だけを防ぎ、火走り溝は油のある相手にだけ引火させる',()=>{
   const g=trial('classic',[dummy,dummy,dummy],'fire'),s=g.state,nio=s.actors.nio,[a,b,c]=s.battle.enemies;
+  // The complete-block case is pure elemental fire, like a natural flame.
+  g.data.skills={...g.data.skills,fire:pureElementSkill(data.skills.fire,'fire')};
   nioCast(g,'trap_bell_ice');let hp=nio.hp;enemyTurn(g,a);const full=hp-nio.hp;
-  assert.ok(full>0&&s.battle.traps);nioCast(g,'trap_bell_fire');hp=nio.hp;enemyTurn(g,a);
+  const spellBase=Math.max(3,a.stats.int*1.6+4); // Nonphysical damage uses VIT=0.
+  assert.equal(full,Math.floor(spellBase));assert.ok(s.battle.traps);nioCast(g,'trap_bell_fire');hp=nio.hp;enemyTurn(g,a);
   assert.equal(hp-nio.hp,0);
+  // The authored spell also has 40% magic force, which a fire bell cannot stop.
+  g.data.skills.fire=data.skills.fire;
+  nioCast(g,'trap_bell_fire');hp=nio.hp;enemyTurn(g,a);
+  assert.equal(hp-nio.hp,Math.floor(spellBase*.4));assert.ok(!s.battle.traps);
   nioCast(g,'trap_fireline');applyStatus(g.data,s,a,'oiled');applyStatus(g.data,s,b,'oiled');
   applySkill(g,nio,a,{name:'点火',effects:[{type:'damage',element:'fire',amount:1}]},'fire',false,null,false);
   assert.ok(a.statuses.includes('ablaze')&&b.statuses.includes('ablaze'));
@@ -157,12 +170,18 @@ test('千変地下6階の通常遭遇と高層の罠師が実戦の個体Lvを�
   assert.ok(high.weight>0);assert.equal(d.enemies[d.encounters[high.encounter].enemies[0]].level,24);
 });
 
-test('逆巻き鈴で範囲魔法の全対象を守り、次の魔法には効果が残らない',()=>{
+test('逆巻き鈴は範囲攻撃の全対象から炎成分だけを防ぎ、次の攻撃には残らない',()=>{
   const g=trial('classic',[dummy],'firestorm'),s=g.state,caster=s.battle.enemies[0],ids=['nio','ada'];
+  g.data.skills={...g.data.skills,firestorm:pureElementSkill(data.skills.firestorm,'fire')};
+  caster.mp=caster.stats.mp=100;
   g.award(0,xpThreshold(data,23),['ada']);
   const fire=()=>{for(const id of ids)s.actors[id].hp=g.stats(id).hp;const before=ids.map(id=>s.actors[id].hp);enemyTurn(g,caster);return ids.map((id,i)=>before[i]-s.actors[id].hp);};
-  const full=fire();assert.ok(full.every(d=>d>0));
+  const spellBase=Math.max(3,caster.stats.int*1.15+4); // Both nonphysical shares ignore VIT.
+  const full=fire();assert.deepEqual(full,ids.map(()=>Math.floor(spellBase)));
   nioCast(g,'trap_bell_fire');assert.deepEqual(fire(),full.map(()=>0));assert.deepEqual(fire(),full);
+  g.data.skills.firestorm=data.skills.firestorm;
+  nioCast(g,'trap_bell_fire');assert.deepEqual(fire(),ids.map(()=>Math.floor(spellBase*.2)));
+  assert.deepEqual(fire(),full);
 });
 
 test('追い足縄は二連撃を1行動と数え、保存後の次の二連撃を丸ごと止める',()=>{

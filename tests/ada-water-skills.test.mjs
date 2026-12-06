@@ -121,12 +121,22 @@ for (const mode of ['classic','grid','frontline']) {
       assert.ok(e.hp < before && a.statuses.includes(status));
       assert.ok(!s.actors.nio.statuses.includes(status));
       if (status !== 'water_infusion') return;
-      e.resist = {...e.resist,water:2};
-      const strike = () => applySkill(g,a,e,{name:'斬撃',effects:[{type:'damage',amount:4,element:'physical'}]},null,false,null,false);
+      e.resist = {...e.resist,physical:1,water:2};
+      const power=data.jobs[a.job].passives.physicalPower??1;
+      const strike = () => {
+        e.hp=e.stats.hp;
+        return applySkill(g,a,e,{name:'斬撃',effects:[{type:'damage',amount:4,components:[{element:'physical',weight:1}],powerType:'physical'}]},null,false,null,false);
+      };
       const enchanted = strike();
+      // The infusion converts 40% of the physical share. Only that share uses
+      // the water weakness; all fractions survive until the hit is summed.
+      assert.equal(enchanted,Math.floor(4*power*(.6+.4*2)));
+      e.resist.water=0;
+      assert.equal(strike(),Math.floor(4*power*.6));
       for(let i=0;i<3;i++) tickStatuses(data,s,a,'turns');
       assert.ok(!a.statuses.includes(status));
-      assert.equal(enchanted,strike()*2);
+      e.resist.water=2;
+      assert.equal(strike(),Math.floor(4*power));
     });
   }
 }

@@ -1,3 +1,4 @@
+import {effectHasElement} from './damage-components.js';
 import {isRecord} from './expression.js';
 import {abilityCategory} from './ability-category.js';
 
@@ -31,7 +32,7 @@ export function relatedWeaponType(data,state,actor,id,{weapon=false,itemId,skill
   if(songs.has(id))return type==='instrument'?type:null;
   const effects=spec.effects??[],recovery=effects.some(e=>['heal','cleanse','restore_mp'].includes(e.type));
   if(id==='attack'&&effects.some(e=>e.type==='damage'))return type;
-  if(physicalWeapons.has(type)&&(weapon||effects.some(e=>e.type==='damage'&&(e.element==='physical'||e.formula==='physical'))))return type;
+  if(physicalWeapons.has(type)&&(weapon||effects.some(e=>effectHasElement(e,'physical'))))return type;
   if(type==='tool'&&(recovery||spec.materials&&Object.keys(spec.materials).length||spec.api==='inventory.convert'||effects.some(e=>e.type==='medicine'||e.itemHealing)))return type;
   if(type==='staff'&&!spec.materials&&!effects.some(e=>e.itemHealing||e.type==='medicine')&&
      (recovery||abilityCategory(id,owns(data.fieldAbilities,id))==='magic'))return type;

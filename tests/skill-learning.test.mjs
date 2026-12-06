@@ -171,8 +171,11 @@ test('a weapon-specific spellblade art requires its named weapon and class while
   assert.ok(g.dispatch({type:'job.change',actor:'ada',job:'spellblade'}));equip(g,'ada','exp_t2_sword');
   assert.ok(g.skills('ada').includes(id));assert.equal(g.state.actors.ada.skillCounters.weapons.exp_t2_sword,20);
   assert.deepEqual(learnAfterAction(g,'ada','attack'),[]);
+  g.data.enemies.learning_dummy.resist={physical:1,water:0};
   battle(g);turn(g,'ada');assert.ok(battleSkillPlan(g,'ada',id,'enemy_0').ok);
+  const enemy=g.state.battle.enemies[0],hp=enemy.hp;
   attack(g,'ada',id);
+  assert.ok(enemy.hp<hp,'water immunity leaves the physical share of the sword strike');
   assert.equal(g.state.actors.ada.skillCounters.weapons.exp_t2_sword,21);
   assert.equal(weaponProficiency(g.state,'ada','sword'),101);
   assert.ok(g.state.actors.ada.statuses.includes('water_infusion'));roundtrip(g);

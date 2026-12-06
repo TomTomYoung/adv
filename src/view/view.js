@@ -118,10 +118,10 @@ export class GameView {
     const status=node('div','status-strip');for(const text of [`${model.mode==='town'?(model.town?.name??'灯帰りの町'):model.dungeon?.name}`,`${model.gold} G`,...(model.expedition?[`技能宝石 ${model.expedition.gems}`]:[]),`依頼 ${model.completed} / ${model.total}`])status.append(node('span','',text));this.root.append(status);
     const layout=node('main','game-layout'),main=node('section','main-panel'),side=node('aside','side-panel');main.dataset.fx='screen';if(!model.battle?.frontline)side.dataset.fx='party';layout.append(main,side);this.root.append(layout);
     const tabs=node('nav','tabs');tabs.setAttribute('aria-label','表示する内容');
-    const allTabs=model.mode==='town'?[['location',model.town?.interior?'詰所':'町・施設'],...(model.town?.shop?[['shop','ショップ']]:[]),...(model.expedition?.shop?[['supply','補給・工房']]:[]),...(model.expedition?.skillShop?[['skills','スキル屋']]:[]),...(model.town?.quests?[['quests','依頼掲示板']]:[]),...(model.town?.dungeons.length?[['regions','迷宮へ']]:[]),['party','隊の状態'],['bag','旅支度'],['journal','冒険手帳']]:[['explore','探索'],['bag','旅支度'],['party','隊の状態'],['journal','冒険手帳']];
+    const allTabs=model.mode==='town'?[['location',model.town?.interior?'詰所':'町・施設'],...(model.town?.shop?[['shop',model.town.shopLabel??'ショップ']]:[]),...(model.expedition?.shop?[['supply','補給・容器改修']]:[]),...(model.expedition?.skillShop?[['skills','スキル屋']]:[]),...(model.town?.quests?[['quests','依頼掲示板']]:[]),...(model.town?.dungeons.length?[['regions','迷宮へ']]:[]),['party','隊の状態'],['bag','旅支度'],['journal','冒険手帳']]:[['explore','探索'],['bag','旅支度'],['party','隊の状態'],['journal','冒険手帳']];
     if(this.tab==='profile'&&model.mode==='town')allTabs.push(['profile','キャラクター']);
     if(!allTabs.some(([id])=>id===this.tab))this.tab=model.mode==='town'?'location':'explore';
-    if(this.inventoryAction&&(this.inventoryAction.kind==='buy'?this.tab!=='shop':this.tab!=='bag'))this.inventoryAction=null;
+    if(this.inventoryAction&&(this.inventoryAction.kind==='buy'?this.tab!=='shop'||!model.shop.some(item=>item.id===this.inventoryAction.item):this.tab!=='bag'))this.inventoryAction=null;
     for(const [id,label] of allTabs){const b=button(label,()=>{this.tab=id;this.render(model);},id===this.tab?'active':'');b.setAttribute('aria-current',id===this.tab?'page':'false');tabs.append(b);}main.append(tabs);
     if(model.town)this.townScene(main,model);
     // Party management can be opened without dismissing a pending field dialog.
@@ -156,9 +156,9 @@ export class GameView {
     if(m.worldTravel&&!t.homeDistricts)section.append(node('p','world-travel-status',`${m.worldTravel.country} ／ ${m.worldTravel.settlement??t.name} ／ 帰還先：${m.worldTravel.returnAnchor}`));
     const choices=node('div','location-choices command-window');choices.setAttribute('aria-label','プレイヤーコマンド');
     if(t.quests)choices.append(button('依頼掲示板を見る',()=>{this.tab='quests';this.render(m);}));
-    if(t.shop)choices.append(button('ショップを見る',()=>{this.tab='shop';this.render(m);}));
+    if(t.shop)choices.append(button(`${t.shopLabel??'ショップ'}を見る`,()=>{this.tab='shop';this.render(m);}));
     if(m.expedition?.skillShop)choices.append(button('スキル屋を見る',()=>{this.tab='skills';this.render(m);}));
-    if(m.expedition?.shop)choices.append(button('補給・工房を見る',()=>{this.tab='supply';this.render(m);}));
+    if(m.expedition?.shop)choices.append(button('補給・容器改修を見る',()=>{this.tab='supply';this.render(m);}));
     if(t.dungeons.length)choices.append(button(t.homeDistricts?'迷宮へ':'迷宮へ続く階段へ',()=>{this.tab='regions';this.render(m);},'primary'));
     const addService=service=>choices.append(button(service.label,()=>this.act({type:'service',id:service.id}),'',t.busy));
     const [mainService,...otherServices]=t.services;

@@ -1,3 +1,4 @@
+import {hitHasElement} from './damage-components.js';
 import {passHealing} from './battle-trap-effects.js';
 import {hasMonsterHabit, MONSTER_HABITS} from './monster-habits.js';
 import {abilityCategory} from './ability-category.js';
@@ -286,10 +287,10 @@ export function slimeAfterDamage(engine,source,target,id,element,hit,damage,cast
   }
   if(!target.instance)return;
   const has=id=>hasMonsterHabit(data,target,id);
-  if(t.glazeSource!==undefined && (element==='fire' || hit.contact || target.hp===0)){
+  if(t.glazeSource!==undefined && (hitHasElement(element,'fire') || hit.contact || target.hp===0)){
     const glazer=b.enemies.find(v=>v.instance===t.glazeSource);
     delete t.glazeSource;
-    if(element==='fire')say(engine,target,'炎で糖衣が溶けた。');
+    if(hitHasElement(element,'fire'))say(engine,target,'炎で糖衣が溶けた。');
     else if(glazer && target.hp>0)healWithSlime(engine,glazer,target,.25,'艶がけの糖衣');
   }
   if(has('loose_tapioca') && hit.contact && target.hp>0 && (t.pearls??3)>0){
@@ -306,7 +307,7 @@ export function slimeAfterDamage(engine,source,target,id,element,hit,damage,cast
   if(has('glass_body')&&hit.blunt&&!t.open){
     t.open=true;say(engine,target,'瓶が割れた。');cast(target,inRow(s,party(s),depth(s,source)),'slime_splash');
   }
-  if(has('wax_wick')&&element==='fire'&&target.hp>0){
+  if(has('wax_wick')&&hitHasElement(element,'fire')&&target.hp>0){
     t.meltedWax=true;say(engine,target,'灯芯に火がつき、蝋が溶けた。');
   }
   if(has('waking_chime')&&hit.blunt){
@@ -321,7 +322,7 @@ export function slimeAfterDamage(engine,source,target,id,element,hit,damage,cast
   if(has('scatter_beads')){
     (b.familyField.beads??={})[depth(s,target)]=true;say(engine,target,'足元に粒が転がった。');
   }
-  if(has('mirror_skin')&&(hit.contact||element==='physical')&&t.phase==='mirror')delete t.phase;
+  if(has('mirror_skin')&&(hit.contact||hitHasElement(element,'physical'))&&t.phase==='mirror')delete t.phase;
   if(has('loose_bandage')&&hit.blunt)delete t.link;
   if(has('air_leak')&&hit.thrust&&t.air){
     t.air=0;

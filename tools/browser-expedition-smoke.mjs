@@ -58,7 +58,7 @@ try{
   await page.getByRole('button',{name:/^中継設備を起動/}).click();assert.equal(await page.evaluate(()=>g.state.expedition.camps.kagaribi_central.relay),true);
   await finishText(page);
   await page.screenshot({path:path.join(output,`central-${layout}-${width}.png`)});
-  await page.evaluate(()=>{g.returnTown();g.dispatch({type:'location.move',id:'hikarigaeri_shop'});g.give('exp_t2_ticket',1);refreshView();});
+  await page.evaluate(()=>{g.returnTown();g.dispatch({type:'location.move',id:g.data.expedition.equipmentShopLocation});g.give('exp_t2_ticket',1);refreshView();});
   await page.getByRole('button',{name:/第2段階の武器を引き換える/}).click();
   await page.evaluate(()=>{while(g.state.waiting?.type==='text')g.dispatch({type:'advance'});show();});
   for(let n=0;await page.evaluate(()=>typeof view.canChoose==='function'&&!view.canChoose());n++){assert.ok(n<10);await page.getByRole('button',{name:/^次のページ/}).click();}
@@ -111,13 +111,15 @@ try{
   await page.evaluate(()=>{for(const id of ['mine_sorting','mine_hoist']){const c=g.data.expedition.camps.find(c=>c.id===id);g.teleport(c.map,c.x,c.y);g.give('rope',1);g.dispatch({type:'expedition.action',action:'repair',camp:id});}refreshView();});
   await openCamp(page,'7F 巻上詰所の給油所');await page.getByRole('button',{name:'330容量の製法を受け取る',exact:true}).click();
   assert.deepEqual(await page.evaluate(()=>g.state.expedition.workshop.claims),['mine_hoist']);await finishText(page);
-  await page.evaluate(()=>{g.returnTown();g.dispatch({type:'location.move',id:'hikarigaeri_shop'});g.state.gold=1000;g.give('machine_part',4);g.give('soft_fiber',4);refreshView();view.tab='shop';view.shopItem='exp_t2_sword';show();});
+  await page.evaluate(()=>{g.returnTown();g.dispatch({type:'location.move',id:g.data.expedition.equipmentShopLocation});g.state.gold=1000;g.give('machine_part',4);g.give('soft_fiber',4);refreshView();view.tab='shop';view.shopItem='exp_t2_sword';show();});
   const workshopBefore=await page.evaluate(()=>({gold:g.state.gold,oil:g.state.expedition.reserve+g.state.expedition.lamp.fuel+(g.state.inventory.torch??0)*90,count:g.state.inventory.exp_t2_sword}));
   await page.getByRole('button',{name:'水切り剣を1個製作',exact:true}).click();
   assert.equal(await page.evaluate(()=>g.state.gold),workshopBefore.gold-170);assert.equal(await page.evaluate(()=>g.state.inventory.exp_t2_sword),workshopBefore.count+1);
   await page.screenshot({path:path.join(output,`workshop-${layout}-${width}.png`)});
   await page.getByRole('button',{name:layout==='scene'?'閉じる':'町・施設',exact:true}).click();
-  await page.getByRole('button',{name:'補給・工房を見る',exact:true}).click();
+  await page.getByRole('button',{name:'灯帰り・篝火広場へ戻る',exact:true}).click();
+  await page.getByRole('button',{name:'道具屋',exact:true}).click();
+  await page.getByRole('button',{name:'補給・容器改修を見る',exact:true}).click();
   await page.getByRole('button',{name:'携行容量330へ改修 — 120G',exact:true}).click();assert.equal(await page.evaluate(()=>g.state.expedition.capacity),330);assert.equal(await page.evaluate(()=>g.state.gold),workshopBefore.gold-290);
   assert.equal(await page.evaluate(()=>g.state.expedition.reserve+g.state.expedition.lamp.fuel+(g.state.inventory.torch??0)*90),workshopBefore.oil);
   assert.equal(await page.getByRole('button',{name:'携行容量330へ改修 — 120G',exact:true}).isDisabled(),true);

@@ -1,7 +1,9 @@
 import {oilRoom} from './expedition-oil.js';
+import {createEquippedCopy,equipGear} from './equipment.js';
 import {canEquip} from './jobs.js';
 import {townLocation} from './world.js';
 import {evaluate} from './expression.js';
+import {shopGoods} from './shops.js';
 
 export const SHARED_BAG='shared';
 export const validHolder=(state,id)=>id===SHARED_BAG||state.members.includes(id);
@@ -42,10 +44,33 @@ export function settleHoldings(data,state,{item,source,spent=0}={}){
   }
   for(const copy of Object.values(state.gear.items))if(copy.holder&&!state.members.includes(copy.holder))delete copy.holder;
 }
+// Call only on a validated save. A stolen weapon still occupies its owner's slot.
+export function applyLegacyStartingEquipment(data,state){
+  if(state.gear.startingEquipmentApplied)return;
+  const stolen=new Set((state.battle?.enemies??[]).map(enemy=>enemy.monsterKit?.piece).filter(piece=>piece?.copy).map(piece=>piece.owner));
+  const stock=(data.shops?.goods??[]).filter(good=>!good.condition).map(good=>good.item);
+  for(const [id,actor] of Object.entries(state.actors)){
+    for(const preferred of data.actors[id].initialEquipment??[]){
+      const slot=data.items[preferred].slot;
+      if(actor.equipment[slot]||(slot==='weapon'&&stolen.has(id)))continue;
+      const allowed=item=>canEquip(data,state,id,item);
+      const item=allowed(preferred)?preferred:stock.find(item=>data.items[item]?.slot===slot&&allowed(item));
+      if(!item)continue;
+      const holder=heldGear(state,item,id).length?id:SHARED_BAG;
+      if(heldGear(state,item,holder).length){
+        equipGear(state,id,slot,item,holder);
+        state.inventory[item]--;
+      }else createEquippedCopy(state,id,slot,item);
+      actor.equipment[slot]=item;
+    }
+  }
+  state.gear.startingEquipmentApplied=true;
+}
 export function purchasePlan(engine,item,actor=SHARED_BAG){
-  const s=engine.state,d=engine.data,stock=d.shops.goods.find(g=>g.item===item);
+  const s=engine.state,d=engine.data,stock=shopGoods(d,townLocation(d,s)).find(g=>g.item===item);
   if(s.mode!=='town'||s.waiting||s.battle||d.game.world&&!townLocation(d,s)?.shop)return {ok:false,reason:'ショップで購入できます。'};
-  if(!stock||!validHolder(s,actor))return {ok:false,reason:'品物または渡す相手を選び直してください。'};
+  if(!stock)return {ok:false,reason:'この店では取り扱っていません。'};
+  if(!validHolder(s,actor))return {ok:false,reason:'渡す相手を選び直してください。'};
   if(stock.condition!==undefined&&!evaluate(stock.condition,s))return {ok:false,reason:stock.requirement??'この品物はまだ購入できません。'};
   if(d.expedition?.oil.item===item&&oilRoom(d,s)<d.expedition.oil.units)return {ok:false,reason:'隊の油の携行容量が足りません。'};
   const price=engine.price(stock.price);

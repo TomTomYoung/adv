@@ -1,6 +1,7 @@
 import {battleModeSchema,movementSchema,battleRulesSchema} from '../config/shared/battle-grid-schemas.js';
 import {skillConditionSchema,preemptiveSchema,classGrantProperties,commandGroupListSchema} from '../config/shared/skill-schemas.js';
 import {SCOUT_APIS} from '../src/core/scouting.js';
+import {DAMAGE_ELEMENTS} from '../src/core/damage-components.js';
 import {durationSchema,mapPatchSchema,impactProperties,treasureSchema,servicePackageSchema,fireHazardsSchema} from './package-schemas.mjs';
 import {INTERACTION_RANGES} from '../src/core/event-interaction.js';
 import {CAST_EASINGS} from '../src/core/cast.js';
@@ -84,7 +85,7 @@ const journeyArrival=obj({
 journeyArrival.anyOf=[{required:['points']},{required:['encounters']}];
 storySchema.properties.actions.additionalProperties.properties.journey=obj({to:string,companions:storyStrings,arrival:journeyArrival},['to','companions']);
 storySchema.properties.actions.additionalProperties.properties.depart={type:'array',items:storyEffect};
-await write('locations.schema.json',{title:'共通町ロケーション',type:'object',additionalProperties:obj({package:servicePackageSchema,id:string,name:string,description:string,parent:{type:['string','null']},background:string,links:storyStrings,enterLabel:string,exitLabel:string,dungeonEntrance:obj({dungeon:string,map:string,x:integer,y:integer,z:integer,facing:{enum:['north','east','south','west']}},['dungeon','map','x','y','facing']),cast:{type:'array',items:obj({character:string,sprite:string,x:{type:'number',minimum:0,maximum:100}})},services:storyStrings,dungeons:storyStrings,shop:boolean,party:boolean,quests:boolean},['id','name','description','parent','background','links'])});
+await write('locations.schema.json',{title:'共通町ロケーション',type:'object',additionalProperties:obj({package:servicePackageSchema,id:string,name:string,description:string,parent:{type:['string','null']},background:string,links:storyStrings,enterLabel:string,exitLabel:string,dungeonEntrance:obj({dungeon:string,map:string,x:integer,y:integer,z:integer,facing:{enum:['north','east','south','west']}},['dungeon','map','x','y','facing']),cast:{type:'array',items:obj({character:string,sprite:string,x:{type:'number',minimum:0,maximum:100}})},services:storyStrings,dungeons:storyStrings,shop:boolean,shopKind:{enum:['goods','equipment']},party:boolean,quests:boolean},['id','name','description','parent','background','links'])});
 storySchema.properties.revision={type:'integer',minimum:1};
 const interactionOnly={if:{required:['interactionRange']},then:{properties:{trigger:{enum:['interact','action']}}}};
 const questEvent=obj({fire:obj({effect:string,radius:{type:'integer',minimum:0,maximum:30},litStates:{type:'array',minItems:1,uniqueItems:true,items:string}}),id:string,title:string,dungeon:string,points:{type:'array',items:obj({dungeon:string,map:string,x:integer,y:integer,z:{type:'integer'},edge:{enum:['north','east','south','west']}},['map','x','y'])},kind:{enum:['exit','stairs','chest','fountain','trap','door','clue','decision']},trigger:{enum:FIELD_EVENT_TRIGGERS},interactionRange:{enum:INTERACTION_RANGES,description:'操作位置。未指定は同じセル。edge配置は指定セル・指定方向を優先する。'},script:string,role:string,safe:boolean,once:boolean,blocking:boolean,initialState:string,visibleWhen:value,condition:value,markerWhen:{...value,description:'！の表示条件。指定時は出現条件に優先します。実行条件・クエスト進行の判定は引き続き適用し、通行・操作には影響しません。'},requirement:string,note:obj({text:string,when:value})},['id','title','points','trigger','script']);
@@ -105,14 +106,14 @@ await fs.writeFile(path.join(folder,'sounds.schema.json'),JSON.stringify({$schem
 
 const jobStats=Object.fromEntries(['hp','mp','str','vit','agi','int'].map(k=>[k,numeric(0,100)]));
 const strings={type:'array',uniqueItems:true,items:string};
-const rates={type:'object',additionalProperties:numeric(0,3)};
+const rates={type:'object',propertyNames:{enum:DAMAGE_ELEMENTS},additionalProperties:numeric(0,3)};
 const jobSource=JSON.parse(await fs.readFile(path.resolve(import.meta.dirname,'../config/jobs.json'),'utf8'));
 const classLevelLimit=jobSource.profile?.classProgression?.battleThresholds?.length??10;
 const grants=obj({skill:string,level:{type:'integer',minimum:1,maximum:30},...classGrantProperties,classLevel:{...classGrantProperties.classLevel,maximum:classLevelLimit},api:{enum:['battle.skill','map.reveal','inventory.convert','fire.kindling','wall.break','archive.unlock','party.heal','voxel.traverse','water.traverse','party.dry','party.oil_saving','camp.route','gear.wax',...SCOUT_APIS]},target:{enum:['self','ally','enemy','all_allies','all_enemies','location']},maxTargets:{type:'integer',minimum:1,maximum:8},lifetime:{const:'equipped'}},['skill','level','api','target','maxTargets','lifetime']);
 grants.if={required:['legacyActorLevel']};grants.then={required:['classLevel']};
 const job=obj({id:string,name:string,role:string,limitation:string,growth:obj(jobStats),stats:obj(Object.fromEntries(Object.keys(jobStats).map(k=>[k,numeric(-100,100)])),[]),equipment:obj({weapon:strings,armor:strings,charm:strings}),passives:{type:'object',additionalProperties:{oneOf:[numeric(0,100),rates]}},commandGroups:commandGroupListSchema,grants:{type:'array',minItems:1,items:grants}},['id','name','role','limitation','growth','stats','equipment','passives','grants']);
 await fs.writeFile(path.join(folder,'jobs.schema.json'),JSON.stringify({$schema:base.$schema,title:'灯帰り 職業定義 v1.3',type:'object',additionalProperties:job},null,2)+'\n');
-const buff=obj({id:string,name:string,turns:{type:'integer',minimum:1,maximum:10},stats:obj(Object.fromEntries(['str','vit','agi','int'].map(k=>[k,numeric(.1,3)])),[]),resist:{type:'object',additionalProperties:numeric(0,1)},physicalPower:numeric(1,3),physicalTaken:numeric(0,1),consume:{enum:['next_action','physical_hit']},blocksMovement:boolean,classicAccuracyPenalty:numeric(0,1)},['id','name','turns','stats','resist']);
+const buff=obj({id:string,name:string,turns:{type:'integer',minimum:1,maximum:10},stats:obj(Object.fromEntries(['str','vit','agi','int'].map(k=>[k,numeric(.1,3)])),[]),resist:{type:'object',propertyNames:{enum:DAMAGE_ELEMENTS},additionalProperties:numeric(0,1)},physicalPower:numeric(1,3),physicalTaken:numeric(0,1),consume:{enum:['next_action','physical_hit']},blocksMovement:boolean,classicAccuracyPenalty:numeric(0,1)},['id','name','turns','stats','resist']);
 await fs.writeFile(path.join(folder,'buffs.schema.json'),JSON.stringify({$schema:base.$schema,title:'灯帰り 戦闘バフ',type:'object',additionalProperties:buff},null,2)+'\n');
 
 const fireEffect=obj({name:string,description:string,repels:boolean,encounterRate:numeric(0,5),enemyScale:numeric(.1,5),priority:{type:'integer',minimum:0,maximum:1000}});

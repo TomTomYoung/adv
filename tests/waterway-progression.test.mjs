@@ -2,7 +2,7 @@ import test from 'node:test';
 import {assertClassMigrationOnly} from './skill-migration-assertions.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
-import {gridTestData as data,newGridTestGame as newGame,drain,walk,navigateMaps,inspect,goTownLocation} from './helpers.mjs';
+import {withStartingEquipment,gridTestData as data,newGridTestGame as newGame,drain,walk,navigateMaps,inspect,goTownLocation} from './helpers.mjs';
 import {campPlan,checkpointPlan} from '../src/core/expedition.js';
 import {connectionBlocked,connectionSide} from '../src/core/systems/map-connections.js';
 import {validateSave} from '../src/core/save.js';
@@ -75,7 +75,7 @@ for(const options of [{size:4,mode:'grid'},{size:5,mode:'frontline',loadout:'bow
 test('actual 1.27 lower-floor save keeps water and discovery, and opens its old return route without rewards',()=>{
  const g=newGame();g.load(JSON.stringify(fixture));const s=structuredClone(g.state);
  assert.equal(s.flags.waterway.dryStairOpen,true);delete s.flags.waterway;s.contentVersion=fixture.state.contentVersion;
- assertClassMigrationOnly(s,{...fixture.state,scenarioEdition:'e1'},g.data);saved(g);
+ assertClassMigrationOnly(s,withStartingEquipment({...fixture.state,scenarioEdition:'e1'}),g.data);saved(g);
  assert.equal(connectionBlocked(data,g.state,connectionSide(dryStair,'region_1_f2')),null);
  for(const change of [s=>s.dungeons.persistent.region_1.systems.water.controls.lower_gate='false',s=>s.expedition.camps.water_lower={supply:false,relay:true}]){
   const bad=structuredClone(fixture);change(bad.state);const before=g.save();assert.throws(()=>g.load(JSON.stringify(bad)));assert.equal(g.save(),before);
