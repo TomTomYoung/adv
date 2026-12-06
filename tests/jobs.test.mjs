@@ -155,6 +155,7 @@ test('かばうは隊順の一人へ一度だけ転送し、全体攻撃・倒�
   for(const mode of ['order','chain','fallen','area']){
     const g=setup('knight',1);g.dispatch({type:'job.change',actor:'nio',job:'knight'});g.data=structuredClone(data);
     g.data.system.criticalRate=0;
+    delete g.data.enemies.waterwheel_beaver.habits; // The fixture supplies its own attack.
     const skill=mode==='area'?'probe_area':'probe_single';g.data.skills[skill]={name:'検証打撃',mp:0,target:mode==='area'?'all_enemies':'enemy',effects:[{type:'damage',amount:10,element:'physical'}]};g.data.enemies.waterwheel_beaver.ai=[{priority:1,skill,target:'weakest'}];
     g.state.actors.sera.hp=20;start(g,'wild_waterwheel_beaver');
     assert.ok(g.dispatch({type:'battle',action:'skill',skill:'cover',target:mode==='chain'?'nio':'sera'}));actAs(g,'nio');assert.ok(g.dispatch({type:'battle',action:'skill',skill:'cover',target:'sera'}));

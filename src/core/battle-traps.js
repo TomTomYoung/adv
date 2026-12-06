@@ -1,3 +1,4 @@
+import {eraseScent} from './monster-counterplay.js';
 import {TRAP_DURATION,trapSkillChoices} from './trap-skills.js';
 import {unitKey} from './buffs.js';
 import {battleAlive} from './frontline-lifecycle.js';
@@ -349,7 +350,7 @@ export function induceBattleTrap(engine,source,t,strike,ignite) {
     case 'cup': {
       const ally=units(s).filter(u=>!hostile(t,u)&&battleAlive(s,u)).sort((a,b)=>a.hp/maxHp(engine,a)-b.hp/maxHp(engine,b))[0];
       trigger(engine,t);
-      if(ally && t.reserve){const gain=Math.min(t.reserve,maxHp(engine,ally)-ally.hp);ally.hp+=gain;log(name(engine,ally)+'は受け皿で'+gain+'HP回復した。');}
+      if(ally && t.reserve){const gain=Math.min(t.reserve,maxHp(engine,ally)-ally.hp);ally.hp+=gain;if(gain>0)eraseScent(engine,ally);log(name(engine,ally)+'は受け皿で'+gain+'HP回復した。');}
       else log('受け皿は空だった。');
       break;
     }

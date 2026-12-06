@@ -1,3 +1,4 @@
+import {counterplayTurn,counterplayAfterAttack,counterplayLabels,counterplayFields} from './monster-counterplay.js';
 import {hitHasElement} from './damage-components.js';
 import {beginRegionalMonster,settleRegionalMonster,regionalStunned,regionalTurn,regionalLabels,regionalFields} from './regional-monsters.js';
 import {hasMonsterHabit} from './monster-habits.js';
@@ -72,6 +73,7 @@ function releaseBeetle(g,e){
 export function bestiaryStunned(g,e,cast){
   if(!e.instance)return;
   regionalStunned(g,e);
+  if(e.instinct?.bookmark){delete e.instinct.bookmark;log(g,e.name+'の栞が落ちた。');}
   const bug=releaseBeetle(g,e);
   if(!bug)return;
   log(g,e.name+'は石虫を魔物側に吐き落とした。');
@@ -178,7 +180,7 @@ export function ironIntercept(g,source,targets,skill,id,projectile){
   return [shield];
 }
 export function bestiaryTurn(g,e,cast){
-  if(regionalTurn(g,e,cast))return true;
+  if(counterplayTurn(g,e,cast)||regionalTurn(g,e,cast))return true;
   const odd=g.state.battle.round%2===1;
   if(has(g,e,'stitch_bones'))return carryBones(g,e);
   if(has(g,e,'mine_molt')&&odd&&!traps(g.state).some(t=>t.owner===unitKey(e))){
@@ -297,6 +299,7 @@ export function onPartyHealed(g,target,cast){
   }
 }
 export function afterBestiaryAttack(g,source,results,id,reaction,cast){
+  counterplayAfterAttack(g,source,results,id);
   const b=g.state.battle;
   const hit=results.filter(r=>r.hit).map(r=>find(g,r.key));
   for(const image of b.enemies.filter(u=>u.mirrorOf)){
@@ -311,7 +314,7 @@ export function afterBestiaryAttack(g,source,results,id,reaction,cast){
   }
 }
 export function bestiaryLabels(g,u){
-  const st=u.instinct??{},labels=regionalLabels(g,u);
+  const st=u.instinct??{},labels=[...regionalLabels(g,u),...counterplayLabels(g,u)];
   if(st.cracked)labels.push('ガラス殻が破損');
   if(st.melted)labels.push('綿毛が溶けた');
   if(st.carriedBone)labels.push('骨を組み直す・'+name(g,find(g,st.carriedBone)));
@@ -343,6 +346,7 @@ export function validBestiaryState(data,state) {
   const count=(v,max)=>Number.isInteger(v)&&v>=0&&v<=max;
   const fields={
     ...regionalFields(data,state,liveKey),
+    ...counterplayFields(data,state),
     cracked:['glass_carapace',flag],melted:['snow_dust',flag],
     carriedBone:['stitch_bones',k=>b.enemies.some(u=>u&&unitKey(u)===k&&hasMonsterHabit(data,u,'bone_revival'))],
     stones:['stone_belly',v=>count(v,2)],knowsDummy:['eat_needles',flag],

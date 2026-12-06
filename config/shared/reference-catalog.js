@@ -45608,7 +45608,7 @@ export const referenceData={
         "encounter"
       ],
       "kind": "encounters",
-      "id": "kagaribi_shallow_guards"
+      "id": "kagaribi_wick_moth"
     },
     {
       "file": "kagaribi-content.json",
@@ -45617,6 +45617,18 @@ export const referenceData={
         "kagaribi_f2",
         "encounterPool",
         2,
+        "encounter"
+      ],
+      "kind": "encounters",
+      "id": "kagaribi_shallow_guards"
+    },
+    {
+      "file": "kagaribi-content.json",
+      "path": [
+        "maps",
+        "kagaribi_f2",
+        "encounterPool",
+        3,
         "encounter"
       ],
       "kind": "encounters",
@@ -48514,6 +48526,28 @@ export const referenceData={
       "path": [
         "encounters",
         "kagaribi_oil_beetle_moth",
+        "enemies",
+        1
+      ],
+      "kind": "enemies",
+      "id": "kagaribi_ember_moth"
+    },
+    {
+      "file": "kagaribi-content.json",
+      "path": [
+        "encounters",
+        "kagaribi_wick_moth",
+        "enemies",
+        0
+      ],
+      "kind": "enemies",
+      "id": "kagaribi_wax_slime"
+    },
+    {
+      "file": "kagaribi-content.json",
+      "path": [
+        "encounters",
+        "kagaribi_wick_moth",
         "enemies",
         1
       ],
@@ -66349,6 +66383,9 @@ export const referenceData={
       },
       "garden_saw_pair": {
         "name": "garden_saw_pair"
+      },
+      "kagaribi_wick_moth": {
+        "name": "kagaribi_wick_moth"
       }
     },
     "encounterGroups": {
@@ -99100,6 +99137,13 @@ export const referenceData={
       "path": [
         "encounters",
         "kagaribi_oil_beetle_moth"
+      ]
+    },
+    "encounters/kagaribi_wick_moth": {
+      "file": "kagaribi-content.json",
+      "path": [
+        "encounters",
+        "kagaribi_wick_moth"
       ]
     },
     "sounds/se_step": {
