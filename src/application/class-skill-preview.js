@@ -2,21 +2,23 @@ import {evaluate} from '../core/expression.js';
 import {frontlineProfile} from '../core/frontline-targeting.js';
 import {guardDamageRate} from '../core/battle-turns.js';
 import {statusEffectAtLevel} from '../core/status-effects.js';
+import {damageComponents} from '../core/damage-components.js';
 import {amountList, percent, targets, weapons} from './ruleset-values.js';
-import {buffEffectText, elementLabels, statLabels} from './skill-effects.js';
+import {buffEffectText, damageElementText, damageExampleAmount, elementLabels, statLabels} from './skill-effects.js';
 
 const exampleStat = 20;
 const exampleDefense = 10;
 export const classSkillExampleNote = '技能Lv1での性能です。ダメージ・回復量の目安は使用者の力・速さ・知力を各' +
-  exampleStat + '、相手の防御を' + exampleDefense + 'とし、耐性・会心・クラス特性などの補正を加えずに計算しています。';
+  exampleStat + '、相手の防御を' + exampleDefense + 'とし、防御は物理成分だけに適用します。耐性・会心・クラス特性などの補正は含みません。';
 
 function amountExample(data, effect, series) {
   const power = series?.basis === 'power' ? series.start : 1;
   const stats = {str:exampleStat * power, int:exampleStat * power, agi:exampleStat};
   const context = {source:{stats}, target:{stats:{vit:exampleDefense}}};
+  if (effect.type === 'damage') return damageExampleAmount(data,effect,context,
+    {amountFactor:power,finalFactor:series?.basis==='final'?series.start:1});
   const raw = effect.formula ? evaluate(data.formulas[effect.formula], context) : effect.amount * power;
   if (effect.type === 'heal') return Math.floor(raw * (effect.scale ?? 1));
-  if (effect.type === 'damage' && series?.basis === 'final') return Math.floor(Math.floor(raw) * series.start);
   return Math.floor(raw);
 }
 
@@ -75,7 +77,7 @@ function effectPreview(data, skill, e, series, hostile) {
     const classic = amountExample(data, e), front = amountExample(data, e, series);
     const n = classic === front ? classic : '（クラシック' + classic + '／フロントライン' + front + '）';
     switch (e.type) {
-      case 'damage': return elementLabels[e.element] + n + 'ダメージ' + (skill.hitCount > 1 ? ' × ' + skill.hitCount + '回' : '');
+      case 'damage': return damageElementText(e) + (damageComponents(e).length>1?'・':'') + n + 'ダメージ' + (skill.hitCount > 1 ? ' × ' + skill.hitCount + '回' : '');
       case 'heal': return 'HP' + n + '回復';
       case 'restore_mp': return 'MP' + n + '回復';
       case 'drain_mp': return 'MPを' + n + '減らす';

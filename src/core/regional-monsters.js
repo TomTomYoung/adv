@@ -1,3 +1,4 @@
+import {hitHasElement} from './damage-components.js';
 import {unitKey} from './buffs.js';
 import {battleAlive,removeFrontline} from './frontline-lifecycle.js';
 import {applyStatus,removeStatus,hasActiveStatus,statusLevel} from './status-effects.js';
@@ -223,16 +224,16 @@ export function regionalGuardHit(g,source,target,skillId){
   }
 }
 export function regionalHit(g,source,target,hit,cast,burst,flame){
-  const {element,contact,blunt,projectile,skillId}=hit,b=g.state.battle;
+  const {contact,blunt,projectile,skillId}=hit,b=g.state.battle,element=hit;
   const wasOiled=active(g,target,'oiled');
   if(has(g,target,'oil_rat')&&wasOiled){
-    if(element==='fire'){removeStatus(target,'oiled');burst(target,'soot_combustion');}
+    if(hitHasElement(element,'fire')){removeStatus(target,'oiled');burst(target,'soot_combustion');}
     else if(contact)transferOil(g,target,source);
   }
   if(has(g,source,'oil_rat')&&contact&&wasOiled)transferOil(g,target,source);
   if(has(g,target,'wax_fuse')){
     const st=mem(target);
-    if(element==='fire'){delete st.waxBag;const other=find(g,st.wick);delete st.wick;
+    if(hitHasElement(element,'fire')){delete st.waxBag;const other=find(g,st.wick);delete st.wick;
       if(alive(g,other))flame(target,other,'芯を伝う火');}
     else if(st.wick&&contact&&['sword','dagger','axe','greatsword','katana'].includes(g.data.items[source.equipment?.weapon]?.equipmentType)){
       delete st.wick;log(g,'芯が切れた。');
@@ -263,10 +264,10 @@ export function regionalHit(g,source,target,hit,cast,burst,flame){
   if(has(g,source,'coin_purse')&&skillId==='vault_bite'&&!target.instance&&!source.instinct?.stole&&g.state.gold){
     const st=mem(source);st.stole=true;st.coins=Math.min(10,g.state.gold);g.state.gold-=st.coins;log(g,source.name+'が'+st.coins+'Gを奪った。');
   }
-  if(element==='lightning'&&has(g,target,'coin_purse'))refund(g,target);
+  if(hitHasElement(element,'lightning')&&has(g,target,'coin_purse'))refund(g,target);
   if(has(g,target,'torch_runner')){
     const st=mem(target);
-    if(element==='water'&&!st.torchTaken){st.doused=true;delete st.torchFlee;log(g,'松明の火が消えた。');}
+    if(hitHasElement(element,'water')&&!st.torchTaken){st.doused=true;delete st.torchFlee;log(g,'松明の火が消えた。');}
     if(contact&&!source.instance&&!st.torchTaken&&!st.doused){st.torchHolder=source.id;st.torchTaken=true;delete st.torchFlee;log(g,name(g,source)+'が燃えた松明を奪った。');}
     if(target.hp>0&&target.hp*2<=target.stats.hp&&!st.torchTaken&&!st.doused&&!st.lostFlight&&!st.torchFlee){
       st.torchFlee=true;log(g,target.name+'は暗がりへ逃げる構え。');}
@@ -275,13 +276,13 @@ export function regionalHit(g,source,target,hit,cast,burst,flame){
   if(has(g,target,'gate_beast')&&contact&&!source.instance&&!target.instinct?.intruder)mem(target).intruder=source.id;
   if(has(g,target,'ash_layers')){
     const st=mem(target);
-    if(element==='water')st.damp=true;
-    if(element==='fire')delete st.damp;
+    if(hitHasElement(element,'water'))st.damp=true;
+    if(hitHasElement(element,'fire'))delete st.damp;
     if(blunt&&(st.ash??3)>0){st.ash=(st.ash??3)-1;if(!st.damp)status(g,source,'blindness');delete st.damp;log(g,'残った灰殻は'+st.ash+'枚。');}
   }
   if(has(g,target,'coal_heap')){
     const st=mem(target);
-    if(element==='fire')st.coals=Math.min(3,(st.coals??0)+1);
+    if(hitHasElement(element,'fire'))st.coals=Math.min(3,(st.coals??0)+1);
     if(blunt&&st.coals){st.coals--;const other=pick(g,allies(g,target));if(other)flame(target,other,'こぼれた熾火');}
   }
   if(has(g,source,'pruning_jaws')&&skillId==='garden_prune'){

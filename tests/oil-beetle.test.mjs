@@ -16,7 +16,7 @@ function start(mode, encounter = solo) {
 }
 
 for (const mode of ['classic', 'grid', 'frontline']) {
-  test(mode + ' 油吹きは単体に命中し、灯蛾の術と引火爆弾の火ダメージを2倍にする', () => {
+  test(mode + ' 油吹きは単体に命中し、灯蛾の術と引火爆弾の炎成分60%だけを2倍にする', () => {
     function measure(oiled) {
       const g = start(mode, pair);
       assert.ok(g.dispatch({type:'battle.step'}));
@@ -48,22 +48,27 @@ for (const mode of ['classic', 'grid', 'frontline']) {
       return [spell, hp - actor.hp];
     }
     const plain = measure(false), covered = measure(true);
-    assert.ok(plain.every(n => n > 0));
-    assert.deepEqual(covered, plain.map(n => n * 2));
+    // Both effects inherit fire: magic 40% + fire 60%. Both shares use VIT=0,
+    // and oil doubles only the fire share before the one final rounding step.
+    const base=Math.max(3,data.enemies.kagaribi_ember_moth.stats.int*1.6+4);
+    assert.deepEqual(plain,[Math.floor(base),Math.floor(base)]);
+    const oiled=Math.floor(base*(.4+.6*2));
+    assert.deepEqual(covered,[oiled,oiled]);
   });
 }
 
-test('油は受け手だけに働き、丸めた火ダメージを倍にする。再付着・解除・持続と他属性', () => {
+test('油は受け手の炎成分を倍化し、耐性と油を掛けた後に1回丸める。再付着・解除・持続と他属性', () => {
   const g = start('classic', 'kagaribi_roaming'), actor = g.state.actors.ada, rat = g.state.battle.enemies[0];
   rat.resist = {...rat.resist, fire:0.5};
   function hit(element) {
     return applySkill(g, actor, rat, {name:'確認', effects:[{type:'damage', amount:9, element}]}, null, false, null, false);
   }
   applyStatus(data, g.state, actor, 'oiled');
-  assert.equal(hit('fire'), 4);
+  assert.equal(hit('fire'), Math.floor(9*.5));
   for (const level of [1, 2, 3]) {
     applyStatus(data, g.state, rat, 'oiled', undefined, level);
-    assert.equal(hit('fire'), 8);
+    // Keep the resistant flame's 4.5 until oil doubles it: floor(9 * .5 * 2)=9.
+    assert.equal(hit('fire'), Math.floor(9*.5*2));
     rat.hp = rat.stats.hp;
   }
   assert.equal(hit('ice'), 9);
@@ -73,7 +78,7 @@ test('油は受け手だけに働き、丸めた火ダメージを倍にする�
   applyStatus(data, g.state, rat, 'oiled');
   assert.deepEqual(rat.statusDurations.oiled, {turns:3});
   for (let i = 0; i < 3; i++) tickStatuses(data, g.state, rat, 'turns');
-  assert.equal(hit('fire'), 4);
+  assert.equal(hit('fire'), Math.floor(9*.5));
   g.finishBattle('escape');
   assert.ok(!actor.statuses.includes('oiled'));
 });

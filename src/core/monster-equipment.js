@@ -1,3 +1,4 @@
+import {hitHasElement} from './damage-components.js';
 import {battleAlive} from './frontline-lifecycle.js';
 import {battlePieces,canSheathe,initialMonsterKit,materialNames,stealableBlades,unitWeaponType} from './monster-loadouts.js';
 import {isRecord} from './expression.js';
@@ -66,11 +67,11 @@ export function monsterEquipmentHit(g,target,element,hit,skillId) {
   const kit=equipped(g.state.battle,target);
   if (!kit) return;
   const {material}=battlePieces[kit.role];
-  if (material==='iron'&&element==='fire') releasePiece(g,kit,'が赤熱し、地面に落ちた。',false,true);
-  else if (material==='wood'&&element==='fire') releasePiece(g,kit,'が燃え尽きた。',true);
+  if (material==='iron'&&hitHasElement(element,'fire')) releasePiece(g,kit,'が赤熱し、地面に落ちた。',false,true);
+  else if (material==='wood'&&hitHasElement(element,'fire')) releasePiece(g,kit,'が燃え尽きた。',true);
   else if (skillId==='stun_break'||skillId==='exp_stance_break') releasePiece(g,kit,'を叩き落とした。');
   else if (material==='bone'&&hit.blunt) releasePiece(g,kit,'が打撃で砕けた。',true);
-  else if (material==='iron'&&element==='water') {
+  else if (material==='iron'&&hitHasElement(element,'water')) {
     if (kit.piece.wear) releasePiece(g,kit,kit.piece.copy?'が錆びつき、夜盗の手を離れた。':'が錆びて折れた。',true);
     else {kit.piece.wear=1;say(g,nameOf(g.data,kit)+'が錆び、装備補正が半減した。');}
   }

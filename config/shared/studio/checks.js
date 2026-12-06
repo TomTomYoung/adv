@@ -6,6 +6,7 @@ import {collectReferences} from './references.js';
 import {get,pathLabel} from './workspace.js';
 import {recordSchemas} from './supplemental.js';
 import {validateSchema} from '../schema.js';
+import {damageDefinitionErrors,resistanceDefinitionErrors} from '../../../src/core/damage-validation.js';
 export function checkWorkspace(snapshot,files,base,schemas){
  const fake={documents:new Map([...snapshot].map(([f,value])=>[f,{value}])),value:f=>snapshot.get(f)},context=new EditorContext(fake,null,base),errors=[];
  const existingGaps=new Set((base.unresolvedReferences??[]).map(r=>JSON.stringify(r)));
@@ -18,6 +19,8 @@ export function checkWorkspace(snapshot,files,base,schemas){
  for(const file of files){const value=snapshot.get(file);if(!value)continue;
   if(file==='battle-presentation.json'){for(const message of validatePresentationDesign(value,{sounds:context.names('sounds'),effects:context.names('effects')}))fail(file,[],message);continue;}
   function walk(v,path=[]){if(!v||typeof v!=='object')return;
+   if(v.type==='damage'||['effects','selfEffects'].includes(path.at(-2)))for(const message of damageDefinitionErrors(v))fail(file,path,message);
+   if(v.resist!==undefined)for(const message of resistanceDefinitionErrors(v.resist))fail(file,[...path,'resist'],message);
    if(typeof v.map==='string'&&Number.isInteger(v.x)&&Number.isInteger(v.y)){
     const meta=maps[v.map],map=meta?.owner&&snapshot.has(meta.owner.file)?get(snapshot.get(meta.owner.file),meta.owner.path):null;
     const rows=cellSource?.maps?.[v.map]?.rows??map?.tiles,width=rows?.[0]?.length??meta?.width,height=rows?.length??meta?.height;

@@ -5,10 +5,12 @@ import {targetingErrors} from './battle-targeting.js';
 import {skillLevelDefinitionErrors,maxSkillLevel,effectiveSkill,skillLevel} from './skill-levels.js';
 import {scoutDefinitionErrors} from './scouting.js';
 import {preemptiveValid} from './battle-turns.js';
+import {DAMAGE_ELEMENTS} from './damage-components.js';
+import {damageDefinitionErrors,resistanceDefinitionErrors} from './damage-validation.js';
 function* levelVariants(spec){yield spec;if(!isRecord(spec))return;let current={...spec};for(let n=2;n<=Math.min(20,maxSkillLevel(spec));n++){current={...current,...spec.levels?.[n]};yield current;}}
 import {isRecord} from './expression.js';
 import {STAT_KEYS,FIELD_APIS,SKILL_EFFECTS,grantsFor,canEquip} from './jobs.js';
-export const ELEMENTS=['physical','fire','ice','lightning','water','light','earth','wind','dark'];
+export const ELEMENTS=DAMAGE_ELEMENTS;
 const integer=(n,min,max)=>Number.isInteger(n)&&n>=min&&n<=max;
 const own=(object,key)=>typeof key==='string'&&Object.hasOwn(object??{},key);
 const list=(value)=>Array.isArray(value)&&new Set(value).size===value.length;
@@ -31,6 +33,7 @@ export function skillDefinitionErrors(data,skill){
     if(effect.scale!==undefined&&!finite(effect.scale,0,3))fail('効果倍率不正');
     if(effect.chance!==undefined&&!finite(effect.chance,0,1))fail('確率不正');
     if(effect.element!==undefined&&!ELEMENTS.includes(effect.element))fail('属性不正');
+    errors.push(...damageDefinitionErrors(effect));
     if(effect.itemHealing!==undefined&&typeof effect.itemHealing!=='boolean')fail('道具回復指定不正');
     if(effect.type==='buff'&&!own(data.buffs,effect.buff))fail('バフ参照不正');
     if(effect.type==='status'&&!own(data.statuses,effect.status))fail('状態異常参照不正');
@@ -50,7 +53,7 @@ export function skillDefinitionErrors(data,skill){
       const hasSide=effect.permanentVitLoss===1 ? effect.status===undefined : effect.permanentVitLoss===undefined && side?.battleOnly && !side.beneficial;
       if(skill.target!=='ally' || !hasPrimary || !hasSide)fail('薬の主効果・副作用不正');
     }
-    const common=['type',...(effect.type==='medicine'?['healRate','permanentVitLoss']:[]),...(effect.type==='set_trap'?['trap']:[]),'formula','amount','scale','chance','element','itemHealing','buff','status','level',...(effect.type==='cleanse'?['statuses']:[]),...(effect.type==='stun'?['count','stack','breakGuard']:[]),...(effect.type==='frontline_knockback'?['distance','collisionDamage']:[])];
+    const common=['type',...(effect.type==='medicine'?['healRate','permanentVitLoss']:[]),...(effect.type==='set_trap'?['trap']:[]),...(effect.type==='damage'?['components','powerType']:[]),'formula','amount','scale','chance','element','itemHealing','buff','status','level',...(effect.type==='cleanse'?['statuses']:[]),...(effect.type==='stun'?['count','stack','breakGuard']:[]),...(effect.type==='frontline_knockback'?['distance','collisionDamage']:[])];
     if(Object.keys(effect).some(key=>!common.includes(key)))fail('未知の効果項目');
   }
   if(skill.effects?.some(e=>e.type==='repel')&&(skill.target!=='self'||skill.effects.length!==1||skill.selfEffects?.length||typeof skill.fireEffect!=='string'))fail('撃退技能の対象・効果が不正です');
@@ -72,6 +75,9 @@ export function skillDefinitionErrors(data,skill){
 export function validateJobs(data){
   const errors=[],fail=(p,m)=>errors.push(`${p}: ${m}`),ref=(objects,id,p)=>{if(!own(objects,id))fail(p,`参照不正: ${id}`);};
   if(!data.jobs)return errors;
+  for(const group of ['actors','enemies','items'])for(const [id,definition] of Object.entries(data[group]??{})){
+    for(const message of resistanceDefinitionErrors(definition.resist))fail(`${group}.${id}.resist`,message);
+  }
   const profile=data.jobProfile;
   if(profile?.skillActions!==undefined&&(!list(profile.skillActions)||profile.skillActions.some(id=>typeof id!=='string'||!/^[a-z][a-z0-9_]{0,63}$/.test(id))))fail('skillActions','成長行動ID不正');
   for(const id of Object.keys(data.skills))if(own(data.fieldAbilities,id))fail(id,'戦闘・探索技能のID重複');

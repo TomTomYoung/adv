@@ -39,7 +39,9 @@ for(const mode of ['classic','grid','frontline'])test(mode+' 火の魔法が灯�
   assert.equal(insect.hp,0);
   assert.equal(insect.mp,0);
   assert.equal(g.state.actors.il.mp,mp-data.skills.fire.mp);
-  assert.equal(before-ada.hp,Math.floor(g.value(data.formulas.fire,{source:{stats:insect.stats},target:{stats:g.stats('ada')}})));
+  // The inherited fire spell has magic and fire shares. Neither is physical,
+  // so both use INT * 1.6 + 4 without subtracting Ada's VIT.
+  assert.equal(before-ada.hp,Math.floor(Math.max(3,insect.stats.int*1.6+4)));
   assert.equal(g.state.records.kills[moth],1);
   assert.equal(g.state.records.wins,1);
   assert.equal(g.feedback.events.filter(e=>e.action==='引火爆弾'&&e.targets[0]?.key==='actor:ada').length,1);
@@ -172,7 +174,8 @@ for (const mode of ['classic','grid','frontline']) {
   test(mode+' 系列を持たない魔物に二核分裂を付けても元の行動で戦え、分裂後に保存できる',()=>{
     const g=game([soot],mode,g=>applyMonsterHabits(g.data.enemies,{[soot]:['split_core']}));
     const b=g.state.battle,[unit]=b.enemies;
-    damage(g,unit,{name:'光',effects:[{type:'damage',element:'light',amount:Math.ceil(unit.hp/2)}]});
+    // Set the split threshold with a standalone light hit.
+    applySkill(g,g.state.actors.il,unit,{name:'光',effects:[{type:'damage',element:'light',amount:Math.ceil(unit.hp/2)}]},null);
     assert.equal(b.enemies.length,2);
     assert.ok(b.enemies.every(u=>u.id===soot));
     assert.deepEqual(b.enemies[1].ai,data.enemies[soot].ai);

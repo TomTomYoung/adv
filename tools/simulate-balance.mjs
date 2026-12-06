@@ -4,6 +4,7 @@ import {pathToFileURL} from 'node:url';
 import {loadContent} from '../src/core/loader.js';
 import {GameEngine} from '../src/core/engine.js';
 import {activeActor,battleSkillPlan} from '../src/core/battle.js';
+import {damageRawComponents,roundDamage} from '../src/core/damage-components.js';
 const root=path.resolve(import.meta.dirname,'..');
 export function chooseBattleAction(g){
   const s=g.state,b=s.battle,id=activeActor(g),actor=s.actors[id],known=g.skills(id);
@@ -20,8 +21,10 @@ export function chooseBattleAction(g){
     for(const target of b.enemies.filter(e=>e.hp>0)){
       if(!battleSkillPlan(g,id,skillId,target.instance).ok)continue;
       let score=0;for(const victim of skill.target==='all_enemies'?b.enemies.filter(e=>e.hp>0):[target])for(const effect of skill.effects.filter(e=>e.type==='damage')){
-        const amount=g.value(g.data.formulas[effect.formula],{source:{...actor,stats:g.stats(id)},target:{...victim,stats:victim.stats}});
-        score+=Math.min(victim.hp,Math.max(1,Math.floor(amount*(victim.resist?.[effect.element]??1)*(victim.guard?.5:1))));
+        const context={source:{...actor,stats:g.stats(id)},target:{...victim,stats:victim.stats}};
+        const amount=damageRawComponents(effect,context,(formula,ctx)=>g.value(g.data.formulas[formula],ctx))
+          .reduce((sum,part)=>sum+part.raw*(victim.resist?.[part.element]??1),0);
+        score+=Math.min(victim.hp,roundDamage(amount*(victim.guard?.5:1)));
       }
       score-=skill.mp*.05;if(score>best.score)best={score,intent:intent(skillId,target.instance)};
     }
