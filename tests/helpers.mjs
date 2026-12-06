@@ -3,11 +3,17 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import {loadContent} from '../src/core/loader.js';
+import {applyLegacyStartingEquipment} from '../src/core/inventory.js';
 import {GameEngine,DIRECTIONS} from '../src/core/engine.js';
 import {activeActor,battleSkillPlan} from '../src/core/battle.js';
 import {frontlineMovePlan} from '../src/core/battle-frontline.js';
 import {dungeonInterior,locationRoot} from '../src/core/world.js';
 export const data=await loadContent(file=>fs.readFile(path.resolve(import.meta.dirname,'..',file),'utf8').then(JSON.parse));
+export function withStartingEquipment(state){
+  const expected=structuredClone(state);
+  applyLegacyStartingEquipment(data,expected);
+  return expected;
+}
 // Historical campaign simulations use the Classic command vocabulary and seeded balance.
 export const classicTestData={...data,game:{...data.game,battle:{...data.game.battle,defaultMode:'classic'}}};
 export const frontlineTestData={...data,game:{...data.game,battle:{...data.game.battle,gridEnabled:false,frontlineEnabled:true}}};

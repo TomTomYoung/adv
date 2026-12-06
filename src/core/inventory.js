@@ -1,4 +1,5 @@
 import {oilRoom} from './expedition-oil.js';
+import {createEquippedCopy,equipGear} from './equipment.js';
 import {canEquip} from './jobs.js';
 import {townLocation} from './world.js';
 import {evaluate} from './expression.js';
@@ -41,6 +42,28 @@ export function settleHoldings(data,state,{item,source,spent=0}={}){
     for(const actor of state.members){if(excess<=0)break;const take=Math.min(excess,state.carried[actor]?.[item]??0);carry(state,actor,item,-take);excess-=take;}
   }
   for(const copy of Object.values(state.gear.items))if(copy.holder&&!state.members.includes(copy.holder))delete copy.holder;
+}
+// Call only on a validated save. A stolen weapon still occupies its owner's slot.
+export function applyLegacyStartingEquipment(data,state){
+  if(state.gear.startingEquipmentApplied)return;
+  const stolen=new Set((state.battle?.enemies??[]).map(enemy=>enemy.monsterKit?.piece).filter(piece=>piece?.copy).map(piece=>piece.owner));
+  const stock=(data.shops?.goods??[]).filter(good=>!good.condition).map(good=>good.item);
+  for(const [id,actor] of Object.entries(state.actors)){
+    for(const preferred of data.actors[id].initialEquipment??[]){
+      const slot=data.items[preferred].slot;
+      if(actor.equipment[slot]||(slot==='weapon'&&stolen.has(id)))continue;
+      const allowed=item=>canEquip(data,state,id,item);
+      const item=allowed(preferred)?preferred:stock.find(item=>data.items[item]?.slot===slot&&allowed(item));
+      if(!item)continue;
+      const holder=heldGear(state,item,id).length?id:SHARED_BAG;
+      if(heldGear(state,item,holder).length){
+        equipGear(state,id,slot,item,holder);
+        state.inventory[item]--;
+      }else createEquippedCopy(state,id,slot,item);
+      actor.equipment[slot]=item;
+    }
+  }
+  state.gear.startingEquipmentApplied=true;
 }
 export function purchasePlan(engine,item,actor=SHARED_BAG){
   const s=engine.state,d=engine.data,stock=d.shops.goods.find(g=>g.item===item);

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
-import {gridTestData as data,newGridTestGame as newGame,drain,walk,navigateMaps,inspect,goTownLocation,fight} from './helpers.mjs';
+import {withStartingEquipment,gridTestData as data,newGridTestGame as newGame,drain,walk,navigateMaps,inspect,goTownLocation,fight} from './helpers.mjs';
 import {campPlan,skillPurchasePlan,expeditionShopTier} from '../src/core/expedition.js';
 import {connectionBlocked,connectionSide} from '../src/core/systems/map-connections.js';
 import {validateSave} from '../src/core/save.js';
@@ -43,7 +43,7 @@ for(const [scene,old] of Object.entries(fixtures))test(`actual 1.26 fixture: ${s
  const g=newGame();g.load(JSON.stringify(old));const s=structuredClone(g.state);s.contentVersion=old.state.contentVersion;
  for(const k of ['legacyOilRoute','legacySootRoute','legacyAltarRoute','legacyShopTier'])delete s.flags.kagaribi?.[k];
  if(!old.state.flags.kagaribi&&s.flags.kagaribi&&!Object.keys(s.flags.kagaribi).length)delete s.flags.kagaribi;
- assert.deepEqual(s,{...old.state,scenarioEdition:'e1'});checkpoint(g);
+ assert.deepEqual(s,withStartingEquipment({...old.state,scenarioEdition:'e1'}));checkpoint(g);
  if(scene==='choice'){assert.equal(g.state.waiting.type,'choice');assert.ok(g.dispatch({type:'choose',id:'open'}));drain(g);assert.ok(g.state.flags.kagaribi.kilnGate);}
  if(scene==='town'){assert.equal(g.state.expedition.learned.ada.exp_row_sweep,1);goTownLocation(g,data.expedition.skillShopLocation);assert.ok(skillPurchasePlan(data,g.state,'ada','exp_stance_break',1).reason.includes('足りません'));}
  if(scene==='field'){assert.equal(g.state.flags.kagaribi.legacyOilRoute,true);assert.equal(g.state.flags.kagaribi.legacySootRoute,true);assert.equal(g.state.flags.kagaribi.legacyAltarRoute,true);assert.equal(g.state.expedition.camps.kagaribi_gate.relay,true);}

@@ -42,16 +42,28 @@ test('全員が初期職の武器と防具を装備し、控えの加入・再�
   g.load(saved);assert.equal(g.save(),saved);
 });
 
-test('初期装備追加前の記録を読むと、購入品と空き装備枠をそのまま復元する',()=>{
+test('旧記録の空き枠を一度だけ補い、購入品・持ち主・装備個体・進行を引き継ぐ',()=>{
   const actors=Object.fromEntries(Object.entries(data.actors).map(([id,a])=>[id,{...a,initialEquipment:[]}]));
   const old=newGame(42,{...data,actors});
-  old.give('hand_axe',1);
-  assert.ok(old.equip('ada','hand_axe'));
-  const saved=old.save(),g=newGame();
-  g.load(saved);
-  assert.equal(g.save(),saved);
-  assert.deepEqual(g.state.actors.ada.equipment,{weapon:'hand_axe'});
-  assert.deepEqual(g.state.actors.berg.equipment,{});
+  old.give('hand_axe',1);assert.ok(old.equip('ada','hand_axe'));
+  old.give('staff',2);assert.ok(transfer(old,'staff','shared','il'));
+  old.give('dagger',1);assert.ok(transfer(old,'dagger','shared','ada'));
+  const sharedStaff=heldGear(old.state,'staff','shared')[0],personalStaff=heldGear(old.state,'staff','il')[0];
+  old.state.gear.items[personalStaff].salt=3;
+  assert.ok(old.changeJob('berg','mage'));
+  old.state.actors.ada.hp=1;
+  const saved=JSON.parse(old.save());delete saved.state.gear.startingEquipmentApplied;
+  const g=newGame();g.load(JSON.stringify(saved));
+  for(const actor of Object.values(g.state.actors))assert.deepEqual(Object.keys(actor.equipment).sort(),['armor','weapon'],actor.id);
+  assert.deepEqual(g.state.actors.ada.equipment,{weapon:'hand_axe',armor:'mail'});
+  assert.equal(g.state.gear.equipped.ada.weapon,old.state.gear.equipped.ada.weapon);
+  assert.equal(g.state.actors.ada.hp,1);assert.equal(g.state.gold,old.state.gold);
+  assert.equal(g.state.actors.berg.job,'mage');assert.deepEqual(g.state.actors.berg.equipment,{weapon:'staff',armor:'robe'});
+  assert.equal(g.state.gear.equipped.sera.weapon,sharedStaff);assert.equal(g.state.gear.equipped.il.weapon,personalStaff);
+  assert.equal(g.state.gear.items[personalStaff].salt,3);assert.equal(count(g,'dagger','ada'),1);
+  assert.deepEqual(validateSave(JSON.parse(g.save()),data),[]);
+  assert.ok(g.unequip('ada','weapon'));
+  const next=g.save();g.load(next);assert.equal(g.save(),next);
 });
 
 test('purchase assigns exactly one new item after validating recipient, price, location and capacity',()=>{

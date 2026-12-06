@@ -1,18 +1,21 @@
 // Equipment definitions stay item IDs; physical copies have stable identities and statuses.
-export const freshGear=()=>({next:1,items:{},bag:{},equipped:{}});
+export const freshGear=()=>({next:1,items:{},bag:{},equipped:{},startingEquipmentApplied:true});
 function createGearCopy(gear,item){
  const id=`gear_${gear.next++}`;
  gear.items[id]={item,salt:0};
  return id;
 }
+export function createEquippedCopy(state,actor,slot,item){
+ const slots=state.gear.equipped[actor]??={};
+ slots[slot]=createGearCopy(state.gear,item);
+}
 export function initialActorEquipment(data,state,actor){
- const equipment={},slots={};
+ const equipment={};
  for(const item of actor.initialEquipment??[]){
    const slot=data.items[item].slot;
-   slots[slot]=createGearCopy(state.gear,item);
+   createEquippedCopy(state,actor.id,slot,item);
    equipment[slot]=item;
  }
- if(Object.keys(slots).length)state.gear.equipped[actor.id]=slots;
  return equipment;
 }
 export function addGear(state,item,count){
@@ -42,6 +45,7 @@ export function destroyGear(state,id){
 }
 export function gearErrors(data,state){
  const g=state.gear;if(!g||!Number.isSafeInteger(g.next)||g.next<1||!g.items||!g.bag||!g.equipped)return ['装備個体の保存がありません'];
+ if(g.startingEquipmentApplied!==undefined&&g.startingEquipmentApplied!==true)return ['初期装備の配布状態が不正です'];
  const errors=[],seen=new Set(),check=(id,item)=>{if(seen.has(id)||!g.items[id]||g.items[id].item!==item)errors.push('装備個体の所在・種類が不一致です');seen.add(id);};
  for(const [item,list] of Object.entries(g.bag)){if(!data.items[item]?.slot||!Array.isArray(list)){errors.push('装備袋が不正です');continue;}if(list.length!==(state.inventory[item]??0))errors.push('装備袋の個数が不一致です');for(const id of list)check(id,item);}
  for(const [item,n] of Object.entries(state.inventory))if(data.items[item]?.slot&&(g.bag[item]?.length??0)!==n)errors.push('装備袋が不足しています');
