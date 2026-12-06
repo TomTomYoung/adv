@@ -7,7 +7,7 @@ import {scoutDefinitionErrors} from './scouting.js';
 import {preemptiveValid} from './battle-turns.js';
 function* levelVariants(spec){yield spec;if(!isRecord(spec))return;let current={...spec};for(let n=2;n<=Math.min(20,maxSkillLevel(spec));n++){current={...current,...spec.levels?.[n]};yield current;}}
 import {isRecord} from './expression.js';
-import {STAT_KEYS,FIELD_APIS,SKILL_EFFECTS,grantsFor} from './jobs.js';
+import {STAT_KEYS,FIELD_APIS,SKILL_EFFECTS,grantsFor,canEquip} from './jobs.js';
 export const ELEMENTS=['physical','fire','ice','lightning','water','light','earth','wind','dark'];
 const integer=(n,min,max)=>Number.isInteger(n)&&n>=min&&n<=max;
 const own=(object,key)=>typeof key==='string'&&Object.hasOwn(object??{},key);
@@ -115,7 +115,17 @@ export function validateJobs(data){
       if(skill?.weaponTypes&&!skill.weaponTypes.some(type=>job.equipment?.weapon?.includes(type)))fail(p,'技能に必要な武器を装備できません');
     }
   }
-  for(const [id,actor] of Object.entries(data.actors))ref(data.jobs,actor.initialJob,`actors.${id}`);
+  for(const [id,actor] of Object.entries(data.actors)){
+    ref(data.jobs,actor.initialJob,`actors.${id}`);
+    const items=actor.initialEquipment??[];
+    if(!Array.isArray(items)){fail(`actors.${id}.initialEquipment`,'初期装備は配列で指定してください');continue;}
+    const slots=new Set();
+    for(const item of items){
+      const slot=data.items[item]?.slot;
+      if(!canEquip(data,{},id,item,actor.initialJob)||slots.has(slot))fail(`actors.${id}.initialEquipment`,`初期職で装備できない品物または部位の重複 ${item}`);
+      slots.add(slot);
+    }
+  }
   for(const [id,item] of Object.entries(data.items))if(item.slot&&!profile.equipmentTypes[item.slot]?.includes(item.equipmentType))fail(`items.${id}`,'装備種類不正');
   for(const [id,buff] of Object.entries(data.buffs??{})){
     if(!isRecord(buff)||buff.id!==id||!integer(buff.turns,1,10)||typeof buff.name!=='string'){fail(`buffs.${id}`,'バフ構造不正');continue;}

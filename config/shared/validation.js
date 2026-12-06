@@ -16,7 +16,7 @@ const stats=obj(Object.fromEntries(['hp','mp','str','vit','agi','int'].map(k=>[k
 const goods=array(obj({item:str,price:uint}));
 const point=obj({map:str,x:uint,y:uint});
 const item=obj({id:str,name:str,description:str},['name']);
-const actor=obj({id:str,name:str,stats,skills:array(str)},['id','name','stats']);
+const actor=obj({id:str,name:str,stats,skills:array(str),initialEquipment:{...array(str),uniqueItems:true}},['id','name','stats']);
 const enemy=obj({undead:bool,frontlineDefeat:{enum:['remove','remain']},preemptive:preemptiveSchema,id:str,name:str,sprite:str,stats},['id','name','sprite','stats']);
 const encounter=obj({...encounterGridProperties,preemptive:preemptiveSchema,id:str,text:str,escape:bool,enemies:{...array(str),minItems:1}},['text','escape','enemies']);
 const status=obj({...actionStatusProperties,name:str,stepDamage:uint,turnDamage:uint},['name']);

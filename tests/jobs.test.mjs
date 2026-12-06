@@ -12,7 +12,7 @@ import {validateSave} from '../src/core/save.js';
 import {projectGame} from '../src/application/projection.js';
 const resources=g=>structuredClone({actors:g.state.actors,inventory:g.state.inventory,gold:g.state.gold,level:g.state.actors.ada.level,xp:g.state.actors.ada.xp,rng:g.state.rng,steps:g.state.steps,light:g.state.light,battle:g.state.battle,discovered:g.state.discovered});
 function atLevel(g,level){g.award(0,data.system.xpBase*(level-1)*level-g.state.actors.ada.xp);assert.equal(g.state.actors.ada.level,level);}
-function setup(job,level=10){const g=newGame(17);if(job!=='warrior')assert.ok(g.dispatch({type:'job.change',actor:'ada',job}));atLevel(g,level);g.state.members=['ada','nio','sera','il','berg'];g.state.partyFormation=nextFormation(g.state.members,g.state.partyFormation);g.healAll();return g;}
+function setup(job,level=10){const g=newGame(17);for(const slot of Object.keys(g.state.actors.ada.equipment))assert.ok(g.unequip('ada',slot));if(job!=='warrior')assert.ok(g.dispatch({type:'job.change',actor:'ada',job}));atLevel(g,level);g.state.members=['ada','nio','sera','il','berg'];g.state.partyFormation=nextFormation(g.state.members,g.state.partyFormation);g.healAll();return g;}
 function actAs(g,id){const b=g.state.battle,key='actor:'+id,remaining=(b.turnQueue??[]).slice(b.turnIndex).filter(slot=>slot!==key);b.acted=[];b.turnQueue=[key,...remaining];b.turnIndex=0;assert.equal(activeActor(g),id);}
 function start(g,id='wild_pair_10'){g.dispatch({type:'travel',region:10});if(id==='wild_pair_10'){const original=g.stats.bind(g);g.stats=actorId=>{const stats=original(actorId);return {...stats,agi:actorId==='ada'?1000:stats.agi};};}g.startBattle(id,{win:[],lose:[],escape:[]},{naturalPreemptive:false});actAs(g,'ada');}
 function equipSkill(g,id){const spec=data.skills[id];let item=spec.equippedItem;if(!item&&spec.weaponTypes)item=Object.keys(data.items).find(key=>spec.weaponTypes.includes(data.items[key].equipmentType));if(item){g.give(item,1-(g.state.inventory[item]??0));assert.ok(g.dispatch({type:'equip',actor:'ada',item}));}for(const [item,n] of Object.entries(spec.materials??{}))g.state.inventory[item]=n;}
@@ -71,8 +71,7 @@ test('探索特技一覧は個人の習得レベルと現在職に従い、MP不
 });
 
 test('転職の装備返却・満杯・連打・待機者・負傷は原子的です',()=>{
-  const g=newGame();g.give('iron_sword',1-(g.state.inventory.iron_sword??0));g.give('mail',1-(g.state.inventory.mail??0));
-  g.dispatch({type:'equip',actor:'ada',item:'iron_sword'});g.dispatch({type:'equip',actor:'ada',item:'mail'});
+  const g=newGame();assert.deepEqual(g.state.actors.ada.equipment,{weapon:'iron_sword',armor:'mail'});
   g.state.actors.ada.hp=9;g.state.actors.ada.mp=1;g.state.actors.ada.statuses=['poison'];g.give('mail',99-(g.state.inventory.mail??0));
   let before=resources(g);assert.equal(g.dispatch({type:'job.change',actor:'ada',job:'mage'}),false);assert.deepEqual(resources(g),before);
   g.give('mail',98-(g.state.inventory.mail??0));const rng=g.state.rng;assert.ok(g.dispatch({type:'job.change',actor:'ada',job:'mage'}));assert.deepEqual(g.state.actors.ada.equipment,{});assert.equal(g.state.inventory.iron_sword,1);assert.equal(g.state.inventory.mail,99);assert.equal(g.state.actors.ada.hp,9);assert.equal(g.state.actors.ada.mp,1);assert.deepEqual(g.state.actors.ada.statuses,['poison']);assert.equal(g.state.rng,rng);

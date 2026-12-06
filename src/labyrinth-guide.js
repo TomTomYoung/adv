@@ -322,7 +322,7 @@ function drawActor(id, job, level, mode) {
     part.append(el('small', label, 'tag'), item ? tableLink(item.name, {kind:'item', id:row.gear.equipment[slot]}) : 'なし'); kit.append(part);
   }
   gear.append(kit);
-  if (mode === 'auto') gear.append(el('p', '攻略想定はLv1〜2が装備なし、Lv3〜5が町の店売り、Lv6〜10が第1段階、Lv11以降が第2段階です。'));
+  if (mode === 'auto') gear.append(el('p', '攻略想定はLv1〜2が初期装備、Lv3〜5が町の店売り、Lv6〜10が第1段階、Lv11以降が第2段階です。'));
   if (row.gear.requirement) gear.append(el('p', '武器の解放条件　' + row.gear.requirement));
   if (mode !== 'none' && row.gear.stage !== 'none') gear.append(el('p', job === def.initialJob
     ? '武器種と防具はクエスト試遊の人物別装備に準拠します。' : '転職時は、育成職が装備できる武器・防具を想定しています。'));
