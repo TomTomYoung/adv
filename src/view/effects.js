@@ -1,4 +1,5 @@
 // Visual-only player. Timelines never advance the game or call the engine.
+import {impactEffectApplies} from '../battle-accent.js';
 import {strikePieces,strikeAngle} from './battle-effects.js';
 import {feedbackDelay} from '../feedback-timing.js';
 import {playBattleAccent,playPath} from './battle-impact.js';
@@ -50,7 +51,9 @@ export class EffectsRenderer {
   }
   damage(target,mode,source){
     const criticalLabel=source?.key?.startsWith('enemy:')?'痛恨':'会心';
-    const tags=[target.missed?'回避':target.guarded?'防御':target.weak?'弱点':target.resisted?'軽減':'',target.critical?criticalLabel:'',...(target.statusAdded??[]),...(target.statusRemoved??[]).map(s=>`${s}解除`)].filter(Boolean);
+    const blocked=(target.blockedElementNames??[]).map(name=>name+'無効');
+    const tags=[target.missed?'回避':'',target.guarded&&!target.partialBlock?'防御':'',target.weak?'弱点':'',
+      target.resisted&&!blocked.length?'軽減':'',...blocked,target.critical?criticalLabel:'',...(target.statusAdded??[]),...(target.statusRemoved??[]).map(s=>`${s}解除`)].filter(Boolean);
     if(!(target.damage>0||target.healing>0||tags.length)||mode==='off')return;
     const a=this.anchor(target),width=100,height=32;
     // Keep numbers inside the viewport, including the top-row portraits on phones.
@@ -115,7 +118,7 @@ export class EffectsRenderer {
         for(const target of event.targets){
           if(event.path&&this.design.paths[event.path])playPath(this,this.design.paths[event.path],target,source,mode);
           if(event.phase==='defeat')this.hide(this.anchor(target).element);
-          for(const id of event.effects){const effect=model.effects[id];if(effect&&!target.missed)this.play(effect,target,model.effectAssets,mode,source);}
+          for(const id of event.effects){const effect=model.effects[id];if(effect&&(!target.missed||event.phase==='flight')&&(event.phase!=='impact'||impactEffectApplies(id,target)))this.play(effect,target,model.effectAssets,mode,source);}
           if(!event.phase||event.phase==='impact')this.damage(target,mode,event.source);
         }
       };

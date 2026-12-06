@@ -95,11 +95,24 @@ export function decorateFeedback(feedback,design,catalogs={}){
     if(timeline){
       // Audio is emitted once for an area attack; visual profiles follow each result.
       const expanded=timelineEvents(design,timeline,{...catalogs,...event,seed:`${feedback.session}:${feedback.revision}`});
-      events.push(...expanded.filter(e=>!e.particles).map(e=>({...e,originalPhase:event.phase})));
+      const compound=event.phase==='impact' && event.sound?.url && event.targets.some(t=>(t.components?.length??0)>1);
+      events.push(...expanded.filter(e=>!e.particles&&!(compound&&(e.synth||e.sound))).map(e=>({...e,originalPhase:event.phase})));
       for(const target of event.targets??[]){const targetTimeline=binding(battleAccent(event,target));events.push(...timelineEvents(design,targetTimeline,{...catalogs,...event,targets:[target]}).filter(e=>e.particles));}
     }
+    if(event.phase==='impact'){
+      for(const target of event.targets??[]){
+        if(target.statusRemoved?.length && !target.damage && design.particles.cleanse_release)
+          events.push({phase:'presentation',at:event.at,effects:[],targets:[target],particles:'cleanse_release',decorated:true});
+        const mixedFire=target.components?.some(part=>part.element==='fire'&&part.damage>0) &&
+          target.components.some(part=>part.element!=='fire'&&part.damage>0);
+        if(mixedFire && !event.effects?.includes('fire_burst') && design.particles.wick_embers)
+          events.push({phase:'presentation',at:event.at,effects:[],targets:[target],particles:'wick_embers',decorated:true});
+        for(const reaction of target.reactions??[])
+          events.push(...timelineEvents(design,reaction.timeline,{...catalogs,...reaction,at:event.at+45}));
+      }
+    }
     const t=(event.targets??[]).find(t=>!t.missed&&(t.damage>0||t.guarded));
-    if(t&&['slash','pierce','heavy','critical','guard'].includes(kind)){
+    if(!event.timeline&&t&&!(event.sound?.url&&t.components?.length>1)&&['slash','pierce','heavy','critical','guard'].includes(kind)){
       const material=t.guarded?'shield':t.material,profile=design.materials[material];
       if(profile)events.push({at:event.at,phase:'presentation',targets:[t],source:event.source,effects:[],synth:profile,decorated:true});
     }
