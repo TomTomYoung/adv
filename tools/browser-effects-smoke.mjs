@@ -215,8 +215,16 @@ try{
   await page.click('#play-a');assert.equal(JSON.parse(await page.inputValue('#item-json')).voices[0].gain,.09);await page.click('#restore-a');
   assert.equal(JSON.parse(await page.inputValue('#item-json')).voices[0].gain,.16);
   await page.locator('summary').click();const original=await page.inputValue('#document-json');
-  await page.fill('#document-json',JSON.stringify({...JSON.parse(original),version:9}));await page.click('#apply-document');assert.equal(await page.locator('#status').getAttribute('data-error'),'true');
-  await page.fill('#document-json',original);await page.click('#apply-document');assert.equal(await page.locator('#status').getAttribute('data-error'),'false');
+  // Paste the complete JSON like a user; simulated typing of thousands of newlines stalls Chromium.
+  await page.context().grantPermissions(['clipboard-read','clipboard-write'],{origin:new URL(page.url()).origin});
+  for(const [text,invalid] of [[JSON.stringify({...JSON.parse(original),version:9}),true],[original,false]]){
+    await page.evaluate(value=>navigator.clipboard.writeText(value),text);
+    await page.locator('#document-json').focus();
+    await page.keyboard.press('Control+a');await page.keyboard.press('Control+v');
+    await page.waitForFunction(value=>document.querySelector('#document-json').value===value,text);
+    await page.click('#apply-document');
+    assert.equal(await page.locator('#status').getAttribute('data-error'),String(invalid));
+  }
   const downloadPromise=page.waitForEvent('download');await page.click('#export');const download=await downloadPromise;const exportPath=path.join(output,'battle-presentation-export.json');await download.saveAs(exportPath);
   const exported=JSON.parse(await fs.readFile(exportPath,'utf8'));assert.equal(exported.version,1);assert.equal(exported.profiles.heavy.voices[0].gain,.16);
   exported.profiles.heavy.name='読込検証';await page.setInputFiles('#import',{name:'design.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(exported))});await page.waitForFunction(()=>document.querySelector('#preset option[value=heavy]').textContent==='読込検証');
