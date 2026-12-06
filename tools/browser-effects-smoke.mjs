@@ -120,7 +120,18 @@ try{
   checks.push('real engine attacks: three distinct physical patterns; sound adapter and damage/impact within 50ms; 50ms heavy hold; animation never changes saved game');
   for(const width of [1280,390]){
     await page.setViewportSize({width,height:856});await page.evaluate(()=>setup());
-    await page.evaluate(async()=>{dispatch({type:'battle',action:'skill',skill:'guard',target:'ada'});const event=last.feedback.events.find(e=>e.phase==='impact'&&e.source?.key.startsWith('enemy:'));await new Promise(r=>setTimeout(r,event.at+30));freeze();});
+    await page.evaluate(async()=>{
+      // Supply a direct attack so the incoming damage anchor is exercised on the first turn.
+      for(const enemy of g.state.battle.enemies){
+        delete enemy.habits;
+        enemy.ai=[{priority:1,skill:'attack',target:'weakest'}];
+      }
+      dispatch({type:'battle',action:'skill',skill:'guard',target:'ada'});
+      const event=last.feedback.events.find(e=>e.phase==='impact'&&e.source?.key.startsWith('enemy:')&&e.targets.some(t=>t.key==='actor:ada'&&t.damage>0));
+      if(!event)throw new Error('The incoming attack must damage Ada');
+      await new Promise(r=>setTimeout(r,Math.max(0,last.feedback.startedAt+event.at+30-performance.now())));
+      freeze();
+    });
     assert.ok(await page.locator('.fx-damage').count());
     const anchored=await page.evaluate(()=>{const a=view.effects.anchor({key:'actor:ada'}),n=document.querySelector('.fx-damage').getBoundingClientRect();return {width:a.rect.width,top:a.rect.top,numberTop:n.top,fallback:Boolean(a.element?.dataset.fxFallback)};});
     assert.ok(anchored.width>0);assert.ok(Math.abs(anchored.numberTop-anchored.top)<100);assert.equal(anchored.fallback,width===390);
