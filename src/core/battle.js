@@ -672,9 +672,10 @@ function useSkill(engine,source,targets,skill,skillId,enemySource=false,itemId=n
   const bindings=engine.data.presentation?.bindings;
   const weapon=!enemySource&&skillId==='attack'?engine.data.items[source.equipment?.weapon]?.equipmentType:null;
   const cue=bindings?.weapons?.[weapon]??bindings?.skills[skillId];
+  const casting=!itemId&&abilityCategory(skillId)==='magic';
   if (skill.hitCount) {
-    for (const [index,result] of results.entries()) playBattleCue(engine,cue,origin,[result],attacking,`${sourceName}・${skill.name}`,index);
-  } else playBattleCue(engine,cue,origin,results,attacking,`${sourceName}・${skill.name}`);
+    for (const [index,result] of results.entries()) playBattleCue(engine,cue,origin,[result],attacking,`${sourceName}・${skill.name}`,index,casting);
+  } else playBattleCue(engine,cue,origin,results,attacking,`${sourceName}・${skill.name}`,0,casting);
   if (skillId === 'moth_whistle' && torchPool && dungeonEffectActive(engine.data, engine.state, 'skill', skillId)) summonMoths(engine, source);
   for(const impact of habitImpacts)emitFeedback(engine,impact);
   if(engine.state.battle.familyField)settleSkeletonCrown(engine);

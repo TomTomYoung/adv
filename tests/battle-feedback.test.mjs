@@ -123,3 +123,45 @@ test('ダメージ表示は攻撃者で会心と痛恨を区別し、防御中�
     assert.equal(c.document.body.querySelectorAll('.fx-damage small').at(-1).textContent,'防御・'+label);
   }
 });
+
+for(const mode of ['classic','frontline']){
+  test(mode+' schedules one caster call and ring, with a separate sound on each spell hit',async()=>{
+    const {instinctCast}=await import('../src/core/battle.js');
+    const {beginFeedback}=await import('../src/core/feedback.js');
+    const g=newGame(614);
+    g.startBattle('wild_pair_1',{win:[],lose:[],escape:[]},{battleMode:mode,naturalPreemptive:false});
+    assert.equal(g.state.battle.mode,mode);
+    const actor=g.state.actors.ada,[enemy,other]=g.state.battle.enemies;
+    for(const unit of [enemy,other])unit.hp=unit.maxHp=1000;
+    const cast=(source,targets,id)=>{
+      beginFeedback(g);
+      instinctCast(g,source,targets,id,data.skills[id].name);
+      return decorateFeedback(projectGame(g).feedback,defaultPresentation);
+    };
+    for(const [caster,targets,id,side,count] of [
+      [actor,[enemy,other],'fire','ally',1],
+      [actor,enemy,'class_magic_cryomancer_hail','ally',3],
+      [enemy,actor,'ice','enemy',1],
+      [actor,actor,'heal','ally',1]
+    ]){
+      const events=cast(caster,targets,id).events;
+      const calls=events.filter(e=>e.synth===side+'_cast_start');
+      assert.equal(calls.length,1);
+      const rings=events.filter(e=>e.particles===side+'_cast_start');
+      assert.equal(rings.length,1);assert.equal(rings[0].targets[0].key,calls[0].targets[0].key);
+      assert.equal(rings[0].at,calls[0].at);
+      assert.equal(calls[0].targets[0].key,side==='ally'?'actor:ada':'enemy:'+enemy.instance);
+      const hits=events.filter(e=>e.phase==='impact');
+      assert.equal(hits.length,count);
+      assert.ok(hits[0].at-calls[0].at>=113);
+      assert.ok(hits.every(e=>e.sound?.url===data.assets.audio[data.presentation.cues[data.presentation.bindings.skills[id]].sound]));
+      if(Array.isArray(targets))assert.equal(hits[0].targets.length,2);
+    }
+    // The same healing WAV is used for bandages and prayers.
+    assert.ok(!cast(actor,actor,'ant_medic_dress').events.some(e=>e.castStart));
+    const missed=freshFeedback();
+    playBattleCue({data,feedback:missed},'skill_fire',{key:'actor:ada'},[{key:'enemy:enemy_0',missed:true}],true,'灯火の術',0,true);
+    const sounds=decorateFeedback(missed,defaultPresentation).events.filter(e=>e.synth||e.sound);
+    assert.deepEqual(sounds.map(e=>e.synth),['ally_cast_start']);
+  });
+}

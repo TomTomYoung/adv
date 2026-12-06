@@ -362,7 +362,7 @@ try{
   for(const [actor,skill,impactFile] of [['ada','power','se_skill_smash.wav'],['mica','ice','se_skill_ice.wav']]){
     await captureBattleMix(browser,`http://127.0.0.1:${server.address().port}/`,audioOutput,skill,{actor,skill,impactFile});
   }
-  checks.push('real index.html skill menu: heavy strike and ice spell captured with battle BGM, attack call, skill impact and counterattack');
+  checks.push('real index.html skill menu: heavy strike and ice spell captured with battle BGM, physical windup or spell chant, skill impact and counterattack');
   if(process.env.ADV_COMPARE_PUBLISHED_AUDIO==='true'){
     try{
       await captureBattleMix(browser,'https://tomtomyoung.github.io/adv/',audioOutput,'published',{checkSelection:false});

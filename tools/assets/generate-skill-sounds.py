@@ -86,25 +86,36 @@ def physical():
 
 def elemental():
     c = Clip('fire')
-    c.layer('noise', 0, 180, 12800, 1100, 1.12, 1.5)
-    c.rhythm('pulse', [(0, 38, 430, 700), (36, 103, 355, 94)], .86)
-    c.impact(26, 149, 70, 7600); c.save()
+    # Three square-edged tongues of flame grow rougher and fall in pitch.
+    for start, pitch, hiss, length in [(0, 365, 8500, 38), (44, 275, 6000, 45),
+                                       (93, 185, 4300, 85)]:
+        c.layer('pulse', start, length, pitch, pitch * .78, .76, .65, .125)
+        c.layer('noise', start, length, hiss, hiss / 3, .92, 1.05)
+    c.layer('triangle', 96, 90, 154, 69, .74, 2)
+    c.save()
     c = Clip('inferno')
     for start, hz, length in [(0, 205, 88), (54, 280, 96), (114, 185, 162)]:
         c.impact(start, length, hz / 3, 11500, .96)
         c.layer('pulse', start, length, hz * 2, hz / 2, .77)
     c.save()
     c = Clip('ice')
-    c.rhythm('bell', [(0, 66, 1740, 1460), (23, 75, 2350, 1850), (67, 95, 1175, 820)], .85)
-    c.impact(53, 96, 148, 13900); c.save()
+    # Two widely spaced registers, then one clear sustained crystal.
+    c.rhythm('pulse', [(0, 20, 1750, 1750), (27, 19, 1100, 1100),
+                       (50, 20, 2120, 2120), (77, 18, 1290, 1290)], .67, .65)
+    c.layer('triangle', 101, 96, 1638, 1638, .98, 1.6)
+    c.layer('noise', 100, 12, 10900, 4200, .51)
+    c.save()
     c = Clip('glacier')
     c.rhythm('triangle', [(0, 32, 1850, 840), (31, 35, 2330, 1090), (64, 34, 2800, 1370)], .93)
     c.impact(94, 146, 86, 13500); c.layer('bell', 96, 140, 1640, 1510, .73); c.save()
     c = Clip('bolt')
-    for start, pitch in [(0, 1290), (31, 1950), (63, 820)]:
-        c.layer('pulse', start, 29, pitch, pitch / 4, .96, .75)
-        c.layer('noise', start, 23, 13700, 3500, 1.05)
-    c.impact(66, 118, 65, 4500); c.save()
+    # Two dry discharges separated by silence, followed by the low return stroke.
+    for start, width, hz in [(0, 20, 1780), (54, 15, 2340), (88, 28, 1080)]:
+        c.layer('pulse', start, width, hz, hz / 3, .83, .48, .125)
+        c.layer('noise', start, width, 13200, 7400, 1.12, .65)
+    c.layer('triangle', 112, 100, 188, 48, 1.18, 1.4)
+    c.layer('noise', 113, 72, 3700, 930, .84, 1.4)
+    c.save()
     c = Clip('storm')
     c.rhythm('pulse', [(0, 29, 1670, 310), (39, 24, 2130, 460), (83, 39, 1480, 210)], .96, .65)
     c.impact(6, 47, 121, 12500); c.impact(87, 180, 56, 13700)
@@ -129,15 +140,22 @@ def elemental():
 
 def support():
     c = Clip('heal')
-    c.rhythm('triangle', [(0, 74, 440, 440), (40, 81, 554, 554), (82, 128, 740, 740)], .96)
-    c.layer('bell', 82, 125, 1480, 1480, .36, 3); c.save()
+    # Connected round notes with a single overtone on the long final step.
+    c.rhythm('triangle', [(0, 60, 360, 360), (46, 60, 480, 480),
+                          (92, 60, 580, 580), (138, 112, 720, 720)], .96, .82)
+    c.layer('pulse', 141, 77, 1440, 1440, .19, 1.9, .125)
+    c.save()
     c = Clip('grace')
     c.rhythm('bell', [(0, 91, 370, 370), (39, 103, 554, 554), (78, 130, 740, 740),
                       (119, 139, 932, 932)], .84)
     c.layer('triangle', 114, 145, 466, 466, .65); c.save()
     c = Clip('cleanse')
-    c.layer('noise', 0, 58, 1500, 9500, .9)
-    c.rhythm('bell', [(24, 108, 1080, 1080), (78, 119, 1620, 1620)], .86); c.save()
+    # A noisy release leaves a descending staircase and a final high pinpoint.
+    c.layer('noise', 0, 36, 2900, 9700, .99, 1)
+    c.rhythm('pulse', [(38, 28, 1540, 1540), (73, 27, 1110, 1110),
+                       (107, 30, 820, 820)], .67, .8)
+    c.layer('triangle', 156, 60, 2030, 2030, .86, 2)
+    c.save()
     c = Clip('ward')
     c.impact(0, 100, 112, 7300, .91)
     c.rhythm('triangle', [(0, 55, 278, 278), (53, 125, 417, 417)], .93, .95)
