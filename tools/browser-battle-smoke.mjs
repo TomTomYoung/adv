@@ -36,7 +36,7 @@ try{
   const reach=async key=>{for(let n=0;n<50;n++){if(await focus()===key)return;await page.keyboard.press('ArrowDown');}assert.fail(`unreachable: ${key}`);};
   const height=()=>page.locator('.scene-dock').evaluate(e=>e.getBoundingClientRect().height);
   const fixed=await height(),saved=await page.evaluate(()=>g.save());await shot('01-actions');
-  assert.deepEqual(await page.locator('.battle-actions button').allTextContents(),['攻撃','防御','スキル','アイテム','逃走']);
+  assert.deepEqual(await page.locator('.battle-actions button').allTextContents(),['攻撃','防御','スキル','アイテム','移動（専用）','逃走']);
   await reach('battle-menu:skills');await page.keyboard.press('Enter');const skillFocus=await focus();await shot('02-skills');
   await page.keyboard.press('Enter');await shot('03-targets');assert.equal(await page.locator('.battle-targets').count(),1);
   await page.keyboard.press('Escape');assert.equal(await focus(),skillFocus);await page.keyboard.press('Escape');assert.equal(await focus(),'battle-menu:skills');

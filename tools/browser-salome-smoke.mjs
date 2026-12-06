@@ -52,7 +52,7 @@ try{
   for(const layout of ['scene','classic'])for(const width of [1440,390]){
     await page.setViewportSize({width,height:width===390?844:1000});await page.evaluate(layout=>h.start(layout),layout);
     const menu=page.locator('.location-choices');
-    assert.deepEqual(await menu.getByRole('button').allTextContents(),['迷宮へ','帰り火亭','旅道具店','灯番組合','坂下町','荷揚げ河岸']);
+    assert.deepEqual(await menu.getByRole('button').allTextContents(),['迷宮へ','帰り火亭','道具屋','武器・防具屋','灯番組合','坂下町','荷揚げ河岸']);
     await click('灯番組合');
     assert.deepEqual(await menu.getByRole('button').allTextContents(),['依頼掲示板を見る','灯番詰所','救助隊詰所','篝火広場へ戻る']);
     await revealChoices();assert.equal(await page.evaluate(()=>document.activeElement.textContent),'依頼掲示板を見る');

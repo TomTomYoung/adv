@@ -35,7 +35,7 @@ export function createDefinitions(read=browserRead){
     const script=await schema('script'),scripts=script.properties.scripts,defs=script.$defs;
     const map=await schema('map'),mapValues=dict(map);
     let shape;
-    if(family==='expedition')shape=obj({version:{const:1},oil:obj({item:{const:'torch'},units:{const:90}}),shopLocation:str,skillShopLocation:str,camps:array(obj({id:str,name:str,dungeon:str,map:str,x:uint,y:uint,facing:str,radius:uint,gems:uint,capacity:{enum:[180,270,330,390,450]},requiresQuest:str})),products:dict(obj({price:{type:'integer',minimum:1},tier:{enum:[1,2]},jobs:array(str),requiresCamp:str,requiresRelay:{type:'boolean'},upgrades:dict(str)},['price','tier','jobs'])),enemyGems:dict(uint)});
+    if(family==='expedition')shape=obj({version:{const:1},oil:obj({item:{const:'torch'},units:{const:90}}),shopLocation:str,equipmentShopLocation:str,skillShopLocation:str,camps:array(obj({id:str,name:str,dungeon:str,map:str,x:uint,y:uint,facing:str,radius:uint,gems:uint,capacity:{enum:[180,270,330,390,450]},requiresQuest:str})),products:dict(obj({price:{type:'integer',minimum:1},tier:{enum:[1,2]},jobs:array(str),requiresCamp:str,requiresRelay:{type:'boolean'},upgrades:dict(str)},['price','tier','jobs'])),enemyGems:dict(uint)});
     if(family==='habits')shape=obj({assignments:dict({...array({enum:Object.keys(MONSTER_HABITS)}),uniqueItems:true})});
     if(family==='rewards')shape=obj({drops:dict(obj({item:str,chance:{type:'number',minimum:0,maximum:1}}))});
     if(family==='maps')shape=obj({schemaVersion:{const:1},maps:mapValues,retiredMaps:array(str),retiredScriptFiles:array(str)});

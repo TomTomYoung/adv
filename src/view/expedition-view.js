@@ -23,7 +23,7 @@ export function renderSkillShop(view,parent,m){
 export function renderSupplyShop(view,parent,m){
   const e=m.expedition;if(!e?.shop)return;
   const section=node('section','panel-content supply-panel'),head=node('header','shop-heading');
-  const gold=node('p','shop-gold',`所持金 ${m.gold.toLocaleString('ja-JP')} G`);gold.setAttribute('aria-live','polite');head.append(node('h2','','補給・工房'),gold);section.append(head);
+  const gold=node('p','shop-gold',`所持金 ${m.gold.toLocaleString('ja-JP')} G`);gold.setAttribute('aria-live','polite');head.append(node('h2','','補給・容器改修'),gold);section.append(head);
   if(m.notice){const notice=node('p','notice',m.notice);notice.setAttribute('role','status');section.append(notice);}
   if(e.upgrade){const u=e.upgrade;section.append(node('h3','','携行容器の改修'),node('p','',u.done?`容量${u.value}へ改修済みです。`:u.known?`製法を記録済みです。${u.price}Gで容量${u.value}へ改修します。油そのものは増えません。`:u.reason),button(`携行容量${u.value}へ改修 — ${u.price}G`,()=>view.act({type:'expedition.action',action:'upgrade_capacity'}),!u.ok));if(u.known&&!u.done&&!u.ok)section.append(node('p','requirement',u.reason));}
   section.append(node('h3','','補給所の保管油'),node('p','',`${e.storedOil}単位を保管しています。携行容量に収まらなかった灯油を受け取れます。`),button('空き容量まで保管油を受け取る',()=>view.act({type:'expedition.action',action:'withdraw'}),!e.canWithdraw));

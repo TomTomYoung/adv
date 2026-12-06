@@ -48730,6 +48730,24 @@ export const referenceData={
     {
       "file": "locations.json",
       "path": [
+        "hikarigaeri_equipment_shop",
+        "parent"
+      ],
+      "kind": "locations",
+      "id": "hikarigaeri_square"
+    },
+    {
+      "file": "locations.json",
+      "path": [
+        "hikarigaeri_equipment_shop",
+        "background"
+      ],
+      "kind": "images",
+      "id": "location_shop"
+    },
+    {
+      "file": "locations.json",
+      "path": [
         "hikarigaeri_skill_shop",
         "parent"
       ],
@@ -67502,7 +67520,10 @@ export const referenceData={
         "name": "灯帰り・篝火広場"
       },
       "hikarigaeri_shop": {
-        "name": "旅道具店"
+        "name": "道具屋"
+      },
+      "hikarigaeri_equipment_shop": {
+        "name": "武器・防具屋"
       },
       "hikarigaeri_skill_shop": {
         "name": "スキル屋"
@@ -67682,6 +67703,9 @@ export const referenceData={
       },
       "shopLocation": {
         "name": "shopLocation"
+      },
+      "equipmentShopLocation": {
+        "name": "equipmentShopLocation"
       },
       "skillShopLocation": {
         "name": "skillShopLocation"
@@ -104442,6 +104466,12 @@ export const referenceData={
       "file": "locations.json",
       "path": [
         "hikarigaeri_shop"
+      ]
+    },
+    "locations/hikarigaeri_equipment_shop": {
+      "file": "locations.json",
+      "path": [
+        "hikarigaeri_equipment_shop"
       ]
     },
     "locations/hikarigaeri_skill_shop": {

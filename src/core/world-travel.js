@@ -122,8 +122,9 @@ export function worldTravelDefinitionErrors(data){
     if(!isRecord(s)){bad(`拠点不正 ${key}`);continue;}
     if(!id(key)||!s.name||!own(d.countries,s.country)||!data.locations[s.root]||data.locations[s.root].parent!==null||data.locations[s.root].dungeonEntrance||roots.has(s.root))bad(`拠点不正 ${key}`);
     roots.add(s.root);
+    if(s.equipmentShopLocation&&(s.equipmentShopLocation===s.shopLocation||data.locations[s.equipmentShopLocation]?.shopKind!=='equipment'||data.locations[s.shopLocation]?.shopKind!=='goods'))bad(`店舗の商品区分不正 ${key}`);
     if(s.registration&&!registrations.has(s.registration))bad(`拠点の登録不正 ${key}`);
-    for(const key of ['shopLocation','skillShopLocation','publicSupply'])if(s[key]&&(locationRoot(data,s[key])?.id!==s.root||key==='shopLocation'&&!data.locations[s[key]]?.shop))bad(`施設不正 ${s[key]}`);
+    for(const key of ['shopLocation','equipmentShopLocation','skillShopLocation','publicSupply'])if(s[key]&&(locationRoot(data,s[key])?.id!==s.root||['shopLocation','equipmentShopLocation'].includes(key)&&!data.locations[s[key]]?.shop))bad(`施設不正 ${s[key]}`);
   }
   if(d.settlements[d.home]?.root!==townRoot(data))bad('開始拠点不正');
   for(const [map,country] of Object.entries(d.mapCountries))if(!data.maps[map]||!own(d.countries,country))bad('マップの国が不正');

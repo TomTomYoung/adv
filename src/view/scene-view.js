@@ -5,7 +5,7 @@ import {messagePages,pageAtOffset} from './message-pages.js';
 import {captureFocus} from './focus.js';
 const make=(tag,className,text)=>{const e=document.createElement(tag);if(className)e.className=className;if(text!==undefined)e.textContent=text;return e;};
 const button=(text,fn,className='')=>{const e=make('button',className,text);e.type='button';e.addEventListener('click',fn);return e;};
-const panelNames={profile:'キャラクタープロフィール',bag:'旅支度',shop:'ショップ',skills:'スキル屋',supply:'補給・工房',party:'隊の状態',journal:'冒険手帳',quests:'依頼掲示板',regions:'迷宮へ',map:'測量図'};
+const panelNames={profile:'キャラクタープロフィール',bag:'旅支度',shop:'ショップ',skills:'スキル屋',supply:'補給・容器改修',party:'隊の状態',journal:'冒険手帳',quests:'依頼掲示板',regions:'迷宮へ',map:'測量図'};
 const focusable='button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), a[href], summary';
 
 export class SceneView extends GameView{
@@ -100,7 +100,7 @@ export class SceneView extends GameView{
     const allowed=[...(model.mode==='town'?['profile']:[]),'bag','party','journal',...(model.town?.shop?['shop']:[]),...(model.expedition?.shop?['supply']:[]),...(model.expedition?.skillShop?['skills']:[]),...(model.dungeon?['map']:[]),...(model.town?.quests?['quests']:[]),...(model.town?.dungeons.length?['regions']:[])];
     if(!allowed.includes(this.tab))this.tab=model.mode==='town'?'location':'explore';
     if(model.mode!=='dungeon'||model.busy||model.dialog||model.battle||this.tab!=='explore')this.windowsHidden=false;
-    if(this.inventoryAction&&(this.inventoryAction.kind==='buy'?this.tab!=='shop':this.tab!=='bag'))this.inventoryAction=null;
+    if(this.inventoryAction&&(this.inventoryAction.kind==='buy'?this.tab!=='shop'||!model.shop.some(item=>item.id===this.inventoryAction.item):this.tab!=='bag'))this.inventoryAction=null;
     this.renderedTab=this.tab;
     this.ui.cancelFeedback?.(feedbackOptions);this.effects.capture();this.root.replaceChildren();this.messageNodes=null;
     const stage=make('main','scene-stage');stage.dataset.mode=model.mode;stage.dataset.state=model.battle?'battle':model.dialog?'dialog':'idle';stage.classList.toggle('scene-windows-hidden',Boolean(model.dungeon&&this.windowsHidden));stage.setAttribute('aria-label',model.title);this.root.append(stage);
@@ -145,7 +145,7 @@ export class SceneView extends GameView{
     if(panelNames[this.tab]){
       world.inert=true;hud.inert=true;dock.inert=true;
       const overlay=make('div','scene-overlay'),panel=make('section','scene-window');panel.dataset.panel=this.tab;panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');panel.setAttribute('aria-labelledby','scene-window-title');
-      const head=make('header','scene-window-header'),title=make('h2','',panelNames[this.tab]);title.id='scene-window-title';
+      const head=make('header','scene-window-header'),title=make('h2','',this.tab==='shop'?(model.town?.shopLabel??panelNames.shop):panelNames[this.tab]);title.id='scene-window-title';
       const close=button('閉じる',()=>this.closePanel());close.className='scene-window-close';head.append(title);
       const body=make('div','scene-window-body');panel.append(head,body,close);overlay.append(panel);stage.append(overlay);
       if(this.tab==='map')this.mapPanel(body,model);else super[this.tab](body,model);

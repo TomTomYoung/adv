@@ -172,14 +172,15 @@ export class Campaign {
   const g=this.g;this.exit();goTownLocation(g,'hikarigaeri_tavern');
   if(this.options.fieldTraining&&g.state.expedition.camps.kagaribi_relay?.relay&&g.state.actors.sera.job!=='lantern_keeper')this.act({type:'job.change',actor:'sera',job:'lantern_keeper'});
   if(g.state.members.some(id=>g.state.actors[id].hp<g.stats(id).hp||g.state.actors[id].mp<g.stats(id).mp)){this.act({type:'service',id:'inn'});this.report.rests++;}
-  goTownLocation(g,'hikarigaeri_shop');
+  goTownLocation(g,data.expedition.equipmentShopLocation);
   if(g.state.expedition.camps.kagaribi_crossroads?.supply){
    for(const actor of g.state.members){const item=`exp_t1_${(this.options.fieldTraining||this.options.loadout==='bow')&&actor==='nio'?'bow':weapons[actor]}`;if(g.state.actors[actor].equipment.weapon===item)continue;if(g.state.gold<124)break;this.act({type:'buy',item});this.act({type:'equip',actor,item});this.report.purchases.push({actor,item});}
    goTownLocation(g,data.expedition.skillShopLocation);
    for(const [actor,skill] of this.options.fieldTraining?[['sera','exp_oil_spark'],['nio','exp_route_survey']]:this.options.training?[['ada','exp_second_breath'],['sera','exp_purging_pursuit']]:[['ada','exp_row_sweep'],['il','exp_chain_flame'],['sera','exp_paired_aid']])if(!g.state.expedition.learned[actor]?.[skill]&&g.state.expedition.gems>=data.expedition.products[skill].price){const before=g.state.expedition.gems;if(g.dispatch({type:'skill.buy',actor,skill,level:1})){this.report.spentGems+=before-g.state.expedition.gems;this.report.purchases.push({actor,skill});}}
   }
-  goTownLocation(g,data.expedition.shopLocation);
+  goTownLocation(g,data.expedition.equipmentShopLocation);
   for(const actor of g.state.members){const item=actor==='berg'?'mail':['sera','il'].includes(actor)?'robe':'leather';if(g.state.actors[actor].equipment.armor===item||!g.state.expedition.camps.kagaribi_crossroads?.supply||g.state.gold<204)continue;this.act({type:'buy',item});this.act({type:'equip',actor,item});this.report.purchases.push({actor,item});}
+  goTownLocation(g,data.expedition.shopLocation);
   for(const [item,n] of [['ration',3],['potion',3]])while((g.state.inventory[item]??0)<n&&g.state.gold>50)this.act({type:'buy',item});
   goTownLocation(g,data.game.world.townRoot);
  }
@@ -204,10 +205,10 @@ export class Campaign {
   if(this.options.optional)for(const id of this.options.questOrder==='reverse'?[...quests].reverse():quests){this.quest(id);this.town();}
   if(this.options.training){this.act({type:'travel',dungeon:'kagaribi'});this.go('kagaribi_ossuary',1,1);this.town();this.checkpoint('9F training');}
   this.act({type:'travel',dungeon:'kagaribi'});this.go('kagaribi_f3',5,1);this.object('altar_keeper');this.choose('fight');assert.equal(g.state.flags.kagaribi.altarGuardianWon,true);this.supply();this.checkpoint('10F');this.town();
-  goTownLocation(g,'hikarigaeri_shop');
+  goTownLocation(g,data.expedition.equipmentShopLocation);
   if(this.options.training){goTownLocation(g,data.expedition.skillShopLocation);this.act({type:'job.change',actor:'ada',job:'knight'});const before=g.state.expedition.gems;this.act({type:'skill.buy',actor:'ada',skill:'exp_parry_command',level:1});this.report.spentGems+=before-g.state.expedition.gems;this.report.purchases.push({actor:'ada',skill:'exp_parry_command'});}
-  if(this.options.fieldTraining){goTownLocation(g,data.game.world.townRoot);this.act({type:'checkpoint.travel',camp:'kagaribi_central'});this.walk(5,1);this.act({type:'job.action',actor:'nio',ability:'exp_route_survey'});this.report.measuredReturnSteps=g.state.expedition.route.path.length-1;const steps=g.state.steps;this.walk(3,1);assert.equal(g.state.steps-steps,this.report.measuredReturnSteps);assert.equal(g.state.expedition.route.path.length,1);this.checkpoint('field training');this.town();goTownLocation(g,'hikarigaeri_shop');}
-  goTownLocation(g,data.expedition.shopLocation);
+  if(this.options.fieldTraining){goTownLocation(g,data.game.world.townRoot);this.act({type:'checkpoint.travel',camp:'kagaribi_central'});this.walk(5,1);this.act({type:'job.action',actor:'nio',ability:'exp_route_survey'});this.report.measuredReturnSteps=g.state.expedition.route.path.length-1;const steps=g.state.steps;this.walk(3,1);assert.equal(g.state.steps-steps,this.report.measuredReturnSteps);assert.equal(g.state.expedition.route.path.length,1);this.checkpoint('field training');this.town();goTownLocation(g,data.expedition.equipmentShopLocation);}
+  goTownLocation(g,data.expedition.equipmentShopLocation);
   this.act({type:'service',id:'kagaribi_weapon_exchange'});this.choose('sword');assert.equal(g.state.inventory.exp_t2_sword,1);this.checkpoint('returned');
   this.report.mpSpent=this.report.battles.reduce((n,b)=>n+b.mp,0);this.report.earnedGold=g.state.gold+this.report.spentGold-data.game.initial.gold;this.report.earnedGems=g.state.expedition.gems+this.report.spentGems;this.report.losses=g.state.records.losses;return this.report;
  }

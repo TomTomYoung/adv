@@ -116,7 +116,7 @@ try{
   await guide.locator('#allies').waitFor();
   const guideNav=guide.getByRole('navigation',{name:'図鑑のページ'});
   assert.deepEqual(await guideNav.getByRole('link').allTextContents(), [
-    'キャラ図鑑','魔物図鑑','魔物編成','クラス図鑑','罠表','薬表','戦闘方式別の一覧','クラシック専用表','フロントライン専用表'
+    'キャラ図鑑','魔物図鑑','魔物編成','クラス図鑑','罠表','薬表','効果表','状態異常表','魔物の習性表','戦闘方式別の一覧','クラシック専用表','フロントライン専用表'
   ]);
   for(const [name,mode] of [['クラシック専用表','classic'],['フロントライン専用表','frontline']]){
     const link=guideNav.getByRole('link',{name,exact:true});
