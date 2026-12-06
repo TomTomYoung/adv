@@ -1,3 +1,4 @@
+import {battleMarker} from './battle-marker.js';
 import {BattlePlayback,battleVitals} from './battle-playback.js';
 import {renderSkillShop,renderSupplyShop} from './expedition-view.js';
 import {frontlineScene,renderFrontlineControls} from './battle-frontline.js';
@@ -235,6 +236,7 @@ export class GameView {
         const image=node('img');image.src=e.sprite;image.alt=e.name;image.dataset.fx=`enemy:${e.id}`;
         if(e.pose)image.dataset.slimePose=e.pose;
         b.append(image,node('span','enemy-name',e.name));
+        const marker=battleMarker(e);if(marker)b.append(marker);
         if(e.feign){
           b.classList.add('enemy-dormant');b.append(node('span','enemy-hp',e.feign));
         }else{
@@ -379,7 +381,7 @@ export class GameView {
   }
   soundButton(){const b=button(this.ui.soundLabel?.()??('音：'+(this.ui.soundEnabled()?'入':'切')),()=>this.ui.sound());b.dataset.audioToggle='true';return b;}
   updateSound(label){const b=this.root.querySelector('[data-audio-toggle]');if(b)b.textContent=label;}
-  portrait(a,className='actor-portrait'){if(!a.portrait){const fallback=node('span',className,a.class[0]);fallback.style.color=a.color;return fallback;}const img=node('img',className);img.src=a.portrait;img.alt=a.name;img.dataset.fx=`actor:${a.id}`;img.width=160;img.height=160;img.loading='lazy';return img;}
+  portrait(a,className='actor-portrait'){if(!a.portrait){const fallback=node('span',className,a.class[0]);fallback.style.color=a.color;return fallback;}const img=node('img',className);img.src=a.portrait;img.alt=a.name;img.dataset.fx=`actor:${a.id}`;if(a.smoke)img.dataset.smoke='true';img.width=160;img.height=160;img.loading='lazy';return img;}
   profile(parent,m){renderCharacter(this,parent,m);}
   party(parent,m){renderParty(this,parent,m);}
   bag(parent,m){renderBag(this,parent,m);}

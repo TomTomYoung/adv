@@ -1,4 +1,8 @@
 // Presentation-only classification, shared by the visual and audio adapters.
+const impactElements={fire_burst:'fire',ice_shards:'ice',lightning_arc:'lightning'};
+export function impactEffectApplies(effectId,target){
+  return !target.blockedElements?.includes(impactElements[effectId]);
+}
 export function battleAccent(event,target){
   if(event.phase==='windup'){
     const performer=event.targets?.[0]?.key;
@@ -13,11 +17,11 @@ export function battleAccent(event,target){
   target??=targets.find(t=>t.critical&&t.damage>0&&!t.missed)??targets.find(t=>t.damage>0&&!t.guarded&&!t.missed)??targets.find(t=>t.healing>0)??targets.find(t=>!t.missed);
   if(!target||target.missed)return null;
   if(target.healing>0)return 'heal';
-  if(target.guarded)return 'guard';
+  if(target.guarded&&!target.partialBlock)return 'guard';
   if(!(target.damage>0))return null;
   if(target.critical)return 'critical';
   const effects=event.effects??[];
-  for(const [id,kind] of [['strike_blunt','heavy'],['fire_burst','fire'],['ice_shards','ice'],['lightning_arc','lightning'],['strike_pierce','pierce']])if(effects.includes(id))return kind;
+  for(const [id,kind] of [['strike_blunt','heavy'],['fire_burst','fire'],['ice_shards','ice'],['lightning_arc','lightning'],['strike_pierce','pierce']])if(effects.includes(id)&&impactEffectApplies(id,target))return kind;
   return 'slash';
 }
 

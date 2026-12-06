@@ -99,7 +99,10 @@ export function familyTurn(engine,e,{cast,order},bonus=false) {
           if(!battleAlive(s,rat)||stunned(b,rat)||statusControl(engine.data,s,rat)||rollActionStatus(engine,rat,'actionFailureChance'))continue;
           const species=engine.data.enemies[rat.id].species??rat.id;
           if(++strikes===2)redirect=turnFork(engine,e);
+          const firstEvent=engine.feedback?.events.length??0;
           use(redirect && strikes<=3?e:target,species==='plague_rat'?'plague_bite':'attack',rat);
+          const start=engine.feedback?.events.slice(firstEvent).find(event=>event.phase==='windup' && event.targets[0]?.key===unitKey(rat));
+          if(start)start.timeline='rat_run';
         }
         return;
       }

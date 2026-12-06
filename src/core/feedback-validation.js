@@ -37,7 +37,8 @@ export function validatePresentation(data){
     if(c.battle.anticipation)ref(data.effects,c.battle.anticipation,id);
     if(c.battle.actorAnticipation)ref(data.effects,c.battle.actorAnticipation,id);
     if(c.battle.projectile)ref(data.effects,c.battle.projectile,id);
-    if(Object.keys(c.battle).some(k=>!['impact','anticipation','actorAnticipation','projectile'].includes(k)))fail(id,'未知の戦闘演出指定です');
+    for(const key of ['timeline','repeatTimeline'])if(c.battle[key])ref(defaultPresentation.timelines,c.battle[key],id);
+    if(Object.keys(c.battle).some(k=>!['impact','anticipation','actorAnticipation','projectile','timeline','repeatTimeline'].includes(k)))fail(id,'未知の戦闘演出指定です');
   }
   for(const [kind,bindings] of Object.entries(p.bindings??{}))for(const [key,cue] of Object.entries(bindings)){ref(p.cues,cue,`${kind}.${key}`);if(kind==='skills')ref(data.skills,key,key);}
   const {darkness,shade}=p.ambient??{};if(!darkness||!number(darkness.threshold,1,data.system.lightCapacity)||!number(darkness.maxOpacity,0,.65)||!colorValid(darkness.color))fail('ambient','暗さが不正です');if(!shade||!number(shade.opacity,0,.65)||!colorValid(shade.color))fail('ambient','シェードが不正です');

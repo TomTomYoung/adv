@@ -1,4 +1,5 @@
 import {hitHasElement} from './damage-components.js';
+import {describeTarget,showBattleTell} from './feedback.js';
 import {unitKey} from './buffs.js';
 import {battleAlive} from './frontline-lifecycle.js';
 import {guardDamageRate,guardLevel} from './battle-turns.js';
@@ -73,6 +74,12 @@ function inkMeal(g,e){
   return false;
 }
 
+function hitReaction(g,result,timeline,source,targets){
+  if(!result||!targets.length)return;
+  (result.reactions??=[]).push({timeline,source:describeTarget(g,unitKey(source)),
+    targets:targets.map(unit=>describeTarget(g,unitKey(unit)))});
+}
+
 export function counterplayTurn(g,e,cast){
   const st=e.instinct??{};
   if(st.burnTurns){log(g,e.name+'は燭台になって燃えている。');return true;}
@@ -91,6 +98,7 @@ export function counterplayTurn(g,e,cast){
       }
     }else{
       memory(e).sootBall=true;
+      showBattleTell(g,'soot_gather',unitKey(e),undefined,'尾に煤玉');
       log(g,e.name+'が床の煤を尾に集めた。打撃で跳ね返せる。');
     }
     return true;
@@ -135,9 +143,12 @@ export function counterplayTurn(g,e,cast){
     if(st.damLogs===2){
       delete st.damLogs;
       log(g,e.name+'が尾で堰を壊した。濁流が探索隊へ流れ込む。');
-      wet(g,foes(g));cast(e,foes(g),'water_tail','放水の尾');
+      const victims=foes(g);
+      showBattleTell(g,'dam_rush',unitKey(e),victims.map(unitKey),'堰が決壊');
+      wet(g,victims);cast(e,victims,'water_tail','放水の尾');
     }else{
       const logs=(st.damLogs??0)+1;memory(e).damLogs=logs;
+      showBattleTell(g,logs===1?'dam_first':'dam_second',unitKey(e),undefined,'流木'+logs+'本');
       log(g,e.name+(logs===1?'が流木を一本積んだ。通常攻撃で堰を崩せる。':'が二本目を積んだ。今崩せば魔物側へ水が返る。'));
     }
     return true;
@@ -171,27 +182,32 @@ export function counterplayRoundEnd(g){
   }
 }
 
-export function breakLogDam(g,source,target,skillId){
+export function breakLogDam(g,source,target,skillId,result){
   const logs=target.instinct?.damLogs;
   if(!logs||source.instance||skillId!=='attack')return false;
   delete target.instinct.damLogs;
   target.instinct.rebuildDam=true;
   log(g,name(g,source)+'が流木'+logs+'本の堰を崩した。');
+  hitReaction(g,result,'dam_break',source,[target]);
   if(logs===2){
     const b=g.state.battle,ranked=b.frontline||b.grid||b.familyField;
-    wet(g,b.enemies.filter(u=>alive(g,u)&&(u===target||!ranked||depth(g.state,u)>depth(g.state,target))));
+    const victims=b.enemies.filter(u=>alive(g,u)&&(u===target||!ranked||depth(g.state,u)>depth(g.state,target)));
+    wet(g,victims);
+    hitReaction(g,result,'dam_rush',source,victims);
   }
   return true;
 }
 
-export function counterplayHit(g,source,target,hit){
+export function counterplayHit(g,source,target,hit,result){
   const st=target.instinct;
   if(has(g,target,'candle_wick')&&hitHasElement(hit,'fire')&&alive(g,target)&&!st?.wickSpent){
     Object.assign(memory(target),{burnTurns:2,wickSpent:true});
+    hitReaction(g,result,'wick_ignite',source,[target]);
     log(g,target.name+'の芯に火がついた。灯蛾が寄ってくる。');
   }
   if(st?.sootBall&&(hitHasElement(hit,'water')||hit.blunt)){
     delete st.sootBall;
+    hitReaction(g,result,hitHasElement(hit,'water')?'soot_wash':'soot_return',source,[target]);
     if(hitHasElement(hit,'water'))log(g,'尾先の煤が水で流れた。');
     else{applyStatus(g.data,g.state,target,'blindness');log(g,'煤玉が跳ね返り、煙突掃除屋は自分の顔に煤をかぶった。');}
   }

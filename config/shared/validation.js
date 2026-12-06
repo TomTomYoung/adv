@@ -46,7 +46,7 @@ export function createDefinitions(read=browserRead){
     if(family==='entities')shape=obj({version:str,source:str,examples:str,monsters:array({...enemy,properties:{...enemy.properties,region:{type:'integer',minimum:1,maximum:10},skill:str},required:[...enemy.required,'region','skill']}),actors:dict(actor)});
     if(family==='presentation'){
       const score=obj({name:str,use:str,instrument:str,gain:{type:'number',minimum:0,maximum:1},notes:array(obj({pitch:{type:'integer',minimum:0,maximum:127},start:{type:'number',minimum:0},seconds:{type:'number',exclusiveMinimum:0},velocity:{type:'integer',minimum:0,maximum:127}}))});
-      const cue=obj({effects:array(str),sound:str,target:str,gap:{type:'number',minimum:0},battle:obj({impact:{type:'number',minimum:0,maximum:1000},anticipation:str,actorAnticipation:str,projectile:str},['impact'])},['effects','target']);
+      const cue=obj({effects:array(str),sound:str,target:str,gap:{type:'number',minimum:0},battle:obj({impact:{type:'number',minimum:0,maximum:1000},anticipation:str,actorAnticipation:str,projectile:str,timeline:str,repeatTimeline:str},['impact'])},['effects','target']);
       const file={type:'string',pattern:'^assets/audio/[\\w/-]+\\.(wav|ogg)$'};
       const sound={...obj({...score.properties,file},['name','use','gain']),if:{required:['file']},
         then:{not:{anyOf:[{required:['notes']},{required:['instrument']}]}},else:{required:['instrument','notes']}};

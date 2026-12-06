@@ -23,7 +23,7 @@ export class BattlePlayback {
     this.cancel();
     const events=next.feedback?.events??[],mode=view.ui.effectsMode?.()??'full';
     if(key===this.key||!view.model?.battle||!view.root.animate||mode==='off'||
-      next.feedback?.session!==view.model.feedback?.session||!events.some(e=>e.phase==='impact'))return false;
+      next.feedback?.session!==view.model.feedback?.session||!events.some(e=>e.phase==='impact'||e.phase==='habit'))return false;
     this.key=key;view.ui.cancelFeedback?.();view.effects.capture();
     const bar=document.createElement('div');bar.className='battle-playback';
     const label=document.createElement('span');label.setAttribute('role','status');label.textContent='';
