@@ -49634,7 +49634,7 @@ export const referenceData={
         "sound"
       ],
       "kind": "sounds",
-      "id": "se_pierce"
+      "id": "se_skill_thrust"
     },
     {
       "file": "presentation.json",
@@ -49688,7 +49688,7 @@ export const referenceData={
         "sound"
       ],
       "kind": "sounds",
-      "id": "se_fire"
+      "id": "se_skill_fire"
     },
     {
       "file": "presentation.json",
@@ -49742,7 +49742,7 @@ export const referenceData={
         "sound"
       ],
       "kind": "sounds",
-      "id": "se_ice"
+      "id": "se_skill_ice"
     },
     {
       "file": "presentation.json",
@@ -49796,7 +49796,7 @@ export const referenceData={
         "sound"
       ],
       "kind": "sounds",
-      "id": "se_lightning"
+      "id": "se_skill_bolt"
     },
     {
       "file": "presentation.json",
@@ -50138,7 +50138,7 @@ export const referenceData={
         "sound"
       ],
       "kind": "sounds",
-      "id": "se_heavy"
+      "id": "se_skill_smash"
     },
     {
       "file": "presentation.json",
@@ -50192,7 +50192,7 @@ export const referenceData={
         "sound"
       ],
       "kind": "sounds",
-      "id": "se_poison"
+      "id": "se_skill_venom"
     },
     {
       "file": "presentation.json",
@@ -50246,7 +50246,7 @@ export const referenceData={
         "sound"
       ],
       "kind": "sounds",
-      "id": "se_slash"
+      "id": "se_skill_cleave"
     },
     {
       "file": "presentation.json",
@@ -50300,7 +50300,7 @@ export const referenceData={
         "sound"
       ],
       "kind": "sounds",
-      "id": "se_heavy"
+      "id": "se_skill_smash"
     },
     {
       "file": "presentation.json",
@@ -50546,7 +50546,7 @@ export const referenceData={
         "sound"
       ],
       "kind": "sounds",
-      "id": "se_pierce"
+      "id": "se_skill_thrust"
     },
     {
       "file": "presentation.json",

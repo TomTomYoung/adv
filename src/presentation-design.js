@@ -88,8 +88,9 @@ export function decorateFeedback(feedback,design,catalogs={}){
   if(!feedback||feedback.decorated)return feedback;
   const events=[];
   for(const event of feedback.events){
-    // Older design files define only a shared windup.
-    const binding=kind=>event.timeline??design.bindings[kind]??(event.phase==='windup'?design.bindings.swing:null);
+    // Older designs can supply a plain chant or just a shared windup.
+    const plainCast=event.castStart?design.bindings[battleAccent({...event,attackStart:false})]:null;
+    const binding=kind=>event.timeline??design.bindings[kind]??plainCast??(event.phase==='windup'?design.bindings.swing:null);
     const kind=battleAccent(event),timeline=binding(kind);
     events.push({...event,decorated:true,synth:event.synth??null,particles:event.particles??null});
     if(timeline){

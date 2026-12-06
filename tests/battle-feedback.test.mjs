@@ -147,6 +147,9 @@ for(const mode of ['classic','frontline']){
       const events=cast(caster,targets,id).events;
       const calls=events.filter(e=>e.synth===side+'_cast_start');
       assert.equal(calls.length,1);
+      const charge=events.filter(e=>e.synth==='attack_spell_charge');
+      assert.equal(charge.length,id==='heal'?0:1);
+      if(charge.length)assert.deepEqual(charge[0].targets,calls[0].targets);
       const rings=events.filter(e=>e.particles===side+'_cast_start');
       assert.equal(rings.length,1);assert.equal(rings[0].targets[0].key,calls[0].targets[0].key);
       assert.equal(rings[0].at,calls[0].at);
@@ -162,6 +165,9 @@ for(const mode of ['classic','frontline']){
     const missed=freshFeedback();
     playBattleCue({data,feedback:missed},'skill_fire',{key:'actor:ada'},[{key:'enemy:enemy_0',missed:true}],true,'灯火の術',0,true);
     const sounds=decorateFeedback(missed,defaultPresentation).events.filter(e=>e.synth||e.sound);
-    assert.deepEqual(sounds.map(e=>e.synth),['ally_cast_start']);
+    assert.deepEqual(sounds.map(e=>e.synth),['ally_cast_start','attack_spell_charge']);
+    const oldDesign=structuredClone(defaultPresentation);
+    delete oldDesign.bindings.ally_attack_cast_start;
+    assert.deepEqual(decorateFeedback(missed,oldDesign).events.filter(e=>e.synth).map(e=>e.synth),['ally_cast_start']);
   });
 }
