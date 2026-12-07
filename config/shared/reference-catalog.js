@@ -52139,6 +52139,330 @@ export const referenceData={
     {
       "file": "presentation.json",
       "path": [
+        "cues",
+        "phrase_double_slash",
+        "effects",
+        0
+      ],
+      "kind": "effects",
+      "id": "strike_slash"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_double_slash",
+        "effects",
+        1
+      ],
+      "kind": "effects",
+      "id": "split_diagonal"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_double_slash",
+        "sound"
+      ],
+      "kind": "sounds",
+      "id": "se_skill_double_slash"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_double_slash",
+        "battle",
+        "anticipation"
+      ],
+      "kind": "effects",
+      "id": "enemy_advance"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_double_slash",
+        "battle",
+        "actorAnticipation"
+      ],
+      "kind": "effects",
+      "id": "actor_strike"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_sweeping_slash",
+        "effects",
+        0
+      ],
+      "kind": "effects",
+      "id": "strike_slash"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_sweeping_slash",
+        "effects",
+        1
+      ],
+      "kind": "effects",
+      "id": "split_diagonal"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_sweeping_slash",
+        "sound"
+      ],
+      "kind": "sounds",
+      "id": "se_skill_sweeping_slash"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_sweeping_slash",
+        "battle",
+        "anticipation"
+      ],
+      "kind": "effects",
+      "id": "enemy_advance"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_sweeping_slash",
+        "battle",
+        "actorAnticipation"
+      ],
+      "kind": "effects",
+      "id": "actor_strike"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_saw_impact",
+        "effects",
+        0
+      ],
+      "kind": "effects",
+      "id": "strike_slash"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_saw_impact",
+        "effects",
+        1
+      ],
+      "kind": "effects",
+      "id": "split_diagonal"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_saw_impact",
+        "sound"
+      ],
+      "kind": "sounds",
+      "id": "se_skill_saw_impact"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_saw_impact",
+        "battle",
+        "anticipation"
+      ],
+      "kind": "effects",
+      "id": "enemy_advance"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_saw_impact",
+        "battle",
+        "actorAnticipation"
+      ],
+      "kind": "effects",
+      "id": "actor_strike"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_drum_smash",
+        "effects",
+        0
+      ],
+      "kind": "effects",
+      "id": "strike_blunt"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_drum_smash",
+        "effects",
+        1
+      ],
+      "kind": "effects",
+      "id": "recoil_blunt"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_drum_smash",
+        "sound"
+      ],
+      "kind": "sounds",
+      "id": "se_skill_drum_smash"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_drum_smash",
+        "battle",
+        "anticipation"
+      ],
+      "kind": "effects",
+      "id": "enemy_advance"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_drum_smash",
+        "battle",
+        "actorAnticipation"
+      ],
+      "kind": "effects",
+      "id": "actor_strike"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_storm_rumble",
+        "effects",
+        0
+      ],
+      "kind": "effects",
+      "id": "lightning_arc"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_storm_rumble",
+        "effects",
+        1
+      ],
+      "kind": "effects",
+      "id": "hit_shake"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_storm_rumble",
+        "sound"
+      ],
+      "kind": "sounds",
+      "id": "se_skill_storm_rumble"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_storm_rumble",
+        "battle",
+        "anticipation"
+      ],
+      "kind": "effects",
+      "id": "enemy_advance"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_storm_rumble",
+        "battle",
+        "actorAnticipation"
+      ],
+      "kind": "effects",
+      "id": "actor_cast"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_burst_finale",
+        "effects",
+        0
+      ],
+      "kind": "effects",
+      "id": "fire_burst"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_burst_finale",
+        "effects",
+        1
+      ],
+      "kind": "effects",
+      "id": "hit_shake"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_burst_finale",
+        "sound"
+      ],
+      "kind": "sounds",
+      "id": "se_skill_burst_finale"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_burst_finale",
+        "battle",
+        "anticipation"
+      ],
+      "kind": "effects",
+      "id": "enemy_advance"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_burst_finale",
+        "battle",
+        "actorAnticipation"
+      ],
+      "kind": "effects",
+      "id": "actor_cast"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
         "bindings",
         "skills",
         "attack"
@@ -52284,7 +52608,7 @@ export const referenceData={
         "gate_slam"
       ],
       "kind": "cues",
-      "id": "skill_smash"
+      "id": "phrase_drum_smash"
     },
     {
       "file": "presentation.json",
@@ -52324,7 +52648,7 @@ export const referenceData={
         "saw_cut"
       ],
       "kind": "cues",
-      "id": "skill_cleave"
+      "id": "phrase_saw_impact"
     },
     {
       "file": "presentation.json",
@@ -52444,7 +52768,7 @@ export const referenceData={
         "moon_sweep"
       ],
       "kind": "cues",
-      "id": "skill_cleave"
+      "id": "phrase_sweeping_slash"
     },
     {
       "file": "presentation.json",
@@ -52454,7 +52778,7 @@ export const referenceData={
         "blade_pass"
       ],
       "kind": "cues",
-      "id": "skill_cleave"
+      "id": "phrase_sweeping_slash"
     },
     {
       "file": "presentation.json",
@@ -52495,6 +52819,76 @@ export const referenceData={
       ],
       "kind": "cues",
       "id": "cleanse"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "armament_blood_bokken_special"
+      ],
+      "kind": "cues",
+      "id": "phrase_double_slash"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "reg_iai"
+      ],
+      "kind": "cues",
+      "id": "phrase_sweeping_slash"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "ant_blade_sweep"
+      ],
+      "kind": "cues",
+      "id": "phrase_sweeping_slash"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "armament_hell_shears_special"
+      ],
+      "kind": "cues",
+      "id": "phrase_saw_impact"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "forge_crush"
+      ],
+      "kind": "cues",
+      "id": "phrase_drum_smash"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "anchor_reel"
+      ],
+      "kind": "cues",
+      "id": "phrase_drum_smash"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "armed_maul_pangolin_special"
+      ],
+      "kind": "cues",
+      "id": "phrase_drum_smash"
     },
     {
       "file": "presentation.json",
@@ -67362,6 +67756,24 @@ export const referenceData={
       },
       "se_enemy_fall": {
         "name": "撃破時の落下音"
+      },
+      "se_skill_double_slash": {
+        "name": "二度の斬撃・ズバ、ズバ"
+      },
+      "se_skill_sweeping_slash": {
+        "name": "薙ぎ払い・ヒュン、ズバー"
+      },
+      "se_skill_saw_impact": {
+        "name": "鋸・鋏の食い込み・ズギャギャ、ドン"
+      },
+      "se_skill_drum_smash": {
+        "name": "槌・重量物の打撃・ドンドン、バン"
+      },
+      "se_skill_storm_rumble": {
+        "name": "雷雲・風術・ヒューン、ゴゴゴゴ"
+      },
+      "se_skill_burst_finale": {
+        "name": "連続爆炎・ドドド、ズバーン"
       }
     },
     "presentation": {
@@ -70503,6 +70915,24 @@ export const referenceData={
       },
       "smoke_screen": {
         "name": "smoke_screen"
+      },
+      "phrase_double_slash": {
+        "name": "phrase_double_slash"
+      },
+      "phrase_sweeping_slash": {
+        "name": "phrase_sweeping_slash"
+      },
+      "phrase_saw_impact": {
+        "name": "phrase_saw_impact"
+      },
+      "phrase_drum_smash": {
+        "name": "phrase_drum_smash"
+      },
+      "phrase_storm_rumble": {
+        "name": "phrase_storm_rumble"
+      },
+      "phrase_burst_finale": {
+        "name": "phrase_burst_finale"
       }
     },
     "eventCues": {
@@ -100250,6 +100680,48 @@ export const referenceData={
         "se_enemy_fall"
       ]
     },
+    "sounds/se_skill_double_slash": {
+      "file": "presentation.json",
+      "path": [
+        "sounds",
+        "se_skill_double_slash"
+      ]
+    },
+    "sounds/se_skill_sweeping_slash": {
+      "file": "presentation.json",
+      "path": [
+        "sounds",
+        "se_skill_sweeping_slash"
+      ]
+    },
+    "sounds/se_skill_saw_impact": {
+      "file": "presentation.json",
+      "path": [
+        "sounds",
+        "se_skill_saw_impact"
+      ]
+    },
+    "sounds/se_skill_drum_smash": {
+      "file": "presentation.json",
+      "path": [
+        "sounds",
+        "se_skill_drum_smash"
+      ]
+    },
+    "sounds/se_skill_storm_rumble": {
+      "file": "presentation.json",
+      "path": [
+        "sounds",
+        "se_skill_storm_rumble"
+      ]
+    },
+    "sounds/se_skill_burst_finale": {
+      "file": "presentation.json",
+      "path": [
+        "sounds",
+        "se_skill_burst_finale"
+      ]
+    },
     "effects/hit_shake": {
       "file": "presentation.json",
       "path": [
@@ -101004,6 +101476,48 @@ export const referenceData={
       "path": [
         "cues",
         "smoke_screen"
+      ]
+    },
+    "cues/phrase_double_slash": {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_double_slash"
+      ]
+    },
+    "cues/phrase_sweeping_slash": {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_sweeping_slash"
+      ]
+    },
+    "cues/phrase_saw_impact": {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_saw_impact"
+      ]
+    },
+    "cues/phrase_drum_smash": {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_drum_smash"
+      ]
+    },
+    "cues/phrase_storm_rumble": {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_storm_rumble"
+      ]
+    },
+    "cues/phrase_burst_finale": {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_burst_finale"
       ]
     },
     "items/blasting_charge": {
@@ -106260,7 +106774,13 @@ export const referenceData={
       "se_skill_fist": "assets/audio/se/se_skill_fist.wav",
       "se_skill_staff": "assets/audio/se/se_skill_staff.wav",
       "se_skill_axe": "assets/audio/se/se_skill_axe.wav",
-      "se_enemy_fall": "assets/audio/se/se_enemy_fall.ogg"
+      "se_enemy_fall": "assets/audio/se/se_enemy_fall.ogg",
+      "se_skill_double_slash": "assets/audio/attack-phrases/v2/se_skill_double_slash.wav",
+      "se_skill_sweeping_slash": "assets/audio/attack-phrases/v2/se_skill_sweeping_slash.wav",
+      "se_skill_saw_impact": "assets/audio/attack-phrases/v2/se_skill_saw_impact.wav",
+      "se_skill_drum_smash": "assets/audio/attack-phrases/v2/se_skill_drum_smash.wav",
+      "se_skill_storm_rumble": "assets/audio/attack-phrases/v2/se_skill_storm_rumble.wav",
+      "se_skill_burst_finale": "assets/audio/attack-phrases/v2/se_skill_burst_finale.wav"
     }
   }
 };

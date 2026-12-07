@@ -968,6 +968,42 @@
           "velocity": 69
         }
       ]
+    },
+    "se_skill_double_slash": {
+      "name": "二度の斬撃・ズバ、ズバ",
+      "use": "刃を返す間を空け、二振り目を低く長くしました。",
+      "file": "assets/audio/attack-phrases/v2/se_skill_double_slash.wav",
+      "gain": 0.87
+    },
+    "se_skill_sweeping_slash": {
+      "name": "薙ぎ払い・ヒュン、ズバー",
+      "use": "上がる風切り音のあとに、低い胴鳴りを伴う長い斬撃が入ります。",
+      "file": "assets/audio/attack-phrases/v2/se_skill_sweeping_slash.wav",
+      "gain": 0.87
+    },
+    "se_skill_saw_impact": {
+      "name": "鋸・鋏の食い込み・ズギャギャ、ドン",
+      "use": "短い刃音を三度刻み、刃が止まるところで重い一発を鳴らします。",
+      "file": "assets/audio/attack-phrases/v2/se_skill_saw_impact.wav",
+      "gain": 0.87
+    },
+    "se_skill_drum_smash": {
+      "name": "槌・重量物の打撃・ドンドン、バン",
+      "use": "低い二打を刻んでから、硬く広い破裂音で締めます。",
+      "file": "assets/audio/attack-phrases/v2/se_skill_drum_smash.wav",
+      "gain": 0.87
+    },
+    "se_skill_storm_rumble": {
+      "name": "雷雲・風術・ヒューン、ゴゴゴゴ",
+      "use": "風がせり上がったあと、音程の下がる四つの低い唸りが続きます。",
+      "file": "assets/audio/attack-phrases/v2/se_skill_storm_rumble.wav",
+      "gain": 0.87
+    },
+    "se_skill_burst_finale": {
+      "name": "連続爆炎・ドドド、ズバーン",
+      "use": "短い三発のあとに間を取り、裂ける音と爆発を同時に鳴らします。",
+      "file": "assets/audio/attack-phrases/v2/se_skill_burst_finale.wav",
+      "gain": 0.87
     }
   },
   "effects": {
@@ -2513,6 +2549,90 @@
         "impact": 45,
         "timeline": "smoke_screen"
       }
+    },
+    "phrase_double_slash": {
+      "effects": [
+        "strike_slash",
+        "split_diagonal"
+      ],
+      "sound": "se_skill_double_slash",
+      "target": "target",
+      "gap": 458,
+      "battle": {
+        "impact": 130,
+        "anticipation": "enemy_advance",
+        "actorAnticipation": "actor_strike"
+      }
+    },
+    "phrase_sweeping_slash": {
+      "effects": [
+        "strike_slash",
+        "split_diagonal"
+      ],
+      "sound": "se_skill_sweeping_slash",
+      "target": "target",
+      "gap": 535,
+      "battle": {
+        "impact": 130,
+        "anticipation": "enemy_advance",
+        "actorAnticipation": "actor_strike"
+      }
+    },
+    "phrase_saw_impact": {
+      "effects": [
+        "strike_slash",
+        "split_diagonal"
+      ],
+      "sound": "se_skill_saw_impact",
+      "target": "target",
+      "gap": 540,
+      "battle": {
+        "impact": 130,
+        "anticipation": "enemy_advance",
+        "actorAnticipation": "actor_strike"
+      }
+    },
+    "phrase_drum_smash": {
+      "effects": [
+        "strike_blunt",
+        "recoil_blunt"
+      ],
+      "sound": "se_skill_drum_smash",
+      "target": "target",
+      "gap": 561,
+      "battle": {
+        "impact": 130,
+        "anticipation": "enemy_advance",
+        "actorAnticipation": "actor_strike"
+      }
+    },
+    "phrase_storm_rumble": {
+      "effects": [
+        "lightning_arc",
+        "hit_shake"
+      ],
+      "sound": "se_skill_storm_rumble",
+      "target": "target",
+      "gap": 692,
+      "battle": {
+        "impact": 130,
+        "anticipation": "enemy_advance",
+        "actorAnticipation": "actor_cast"
+      }
+    },
+    "phrase_burst_finale": {
+      "effects": [
+        "fire_burst",
+        "hit_shake"
+      ],
+      "sound": "se_skill_burst_finale",
+      "target": "target",
+      "gap": 647,
+      "battle": {
+        "impact": 130,
+        "anticipation": "enemy_advance",
+        "actorAnticipation": "actor_cast"
+      }
     }
   },
   "bindings": {
@@ -2531,11 +2651,11 @@
       "party_guard": "skill_ward",
       "inspire": "skill_chant",
       "water_tail": "skill_tide",
-      "gate_slam": "skill_smash",
+      "gate_slam": "phrase_drum_smash",
       "drill_thrust": "skill_thrust",
       "shell_roll": "skill_roll",
       "wax_flame": "skill_fire",
-      "saw_cut": "skill_cleave",
+      "saw_cut": "phrase_saw_impact",
       "iris_ray": "skill_light",
       "glass_shards": "skill_cleave",
       "type_needles": "skill_thrust",
@@ -2547,12 +2667,19 @@
       "discharge": "skill_bolt",
       "rail_charge": "skill_smash",
       "needle_lunge": "skill_thrust",
-      "moon_sweep": "skill_cleave",
-      "blade_pass": "skill_cleave",
+      "moon_sweep": "phrase_sweeping_slash",
+      "blade_pass": "phrase_sweeping_slash",
       "recover_stance": "skill_focus",
       "poison_bite": "skill_venom",
       "potion": "heal",
-      "antidote": "cleanse"
+      "antidote": "cleanse",
+      "armament_blood_bokken_special": "phrase_double_slash",
+      "reg_iai": "phrase_sweeping_slash",
+      "ant_blade_sweep": "phrase_sweeping_slash",
+      "armament_hell_shears_special": "phrase_saw_impact",
+      "forge_crush": "phrase_drum_smash",
+      "anchor_reel": "phrase_drum_smash",
+      "armed_maul_pangolin_special": "phrase_drum_smash"
     },
     "actions": {
       "advance": "select",

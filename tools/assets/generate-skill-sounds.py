@@ -265,9 +265,72 @@ WEAPON_CONTACTS = {
 }
 
 
+def slash(clip, at, length, pitch, weight):
+    clip.layer('noise', at, length * .75, 8400, 1050, .98 * weight, 1.2)
+    clip.layer('pulse', at + 6, length, pitch * 2.2, pitch * .56, .74 * weight, 1.65)
+    clip.strike(at + 9, length * .85, pitch * .38, pitch * 1.5, 5800, weight)
+
+
+def swish(clip, at, length):
+    clip.layer('noise', at, length, 620, 8500, .80, .24)
+    clip.layer('triangle', at + 7, length * .9, 275, 1060, .70, .45)
+    clip.layer('pulse', at + 11, length * .8, 182, 510, .48, .7)
+
+
+def slam(clip, at, length, weight=1):
+    clip.strike(at, length, 67, 315, 6800, weight)
+    clip.layer('sine', at + 3, length, 205, 54, 1.5 * weight, 2)
+    clip.layer('noise', at + 2, length * .38, 4200, 650, weight, 2)
+
+
+def attack_phrases(destination):
+    destination.mkdir(parents=True, exist_ok=True)
+    c = Clip('double_slash')
+    slash(c, 0, 112, 320, .96)
+    slash(c, 191, 151, 242, 1.16)
+    c.save(destination)
+
+    c = Clip('sweeping_slash')
+    swish(c, 0, 108)
+    slash(c, 196, 223, 262, 1.22)
+    c.layer('noise', 224, 158, 4700, 840, .70, 1.25)
+    c.save(destination)
+
+    c = Clip('saw_impact')
+    for at, pitch in [(0, 535), (54, 449), (110, 370)]:
+        c.layer('pulse', at, 53, pitch * 1.6, pitch * .48, .93, .7)
+        c.layer('noise', at + 3, 49, 6300, 1150, .92, .85)
+        c.layer('triangle', at, 49, pitch * .6, 116, .80, .9)
+    slam(c, 244, 183, 1.24)
+    c.save(destination)
+
+    c = Clip('drum_smash')
+    slam(c, 0, 93, .84)
+    slam(c, 149, 101, .99)
+    c.strike(313, 138, 94, 445, 8600, 1.30)
+    c.layer('noise', 313, 76, 7200, 1350, 1.5, 1.26)
+    c.impact(316, 124, 83, 5300, 1.15)
+    c.save(destination)
+
+    c = Clip('storm_rumble')
+    swish(c, 0, 155)
+    for at, low, middle in [(225, 114, 375), (289, 103, 340), (355, 93, 305), (429, 77, 277)]:
+        c.strike(at, 95 if at < 429 else 153, low, middle, 2300, .94 if at < 429 else 1.16)
+        c.layer('noise', at + 3, 76, 1550, 440, .96, 1.1)
+    c.save(destination)
+
+    c = Clip('burst_finale')
+    for at, low in [(0, 116), (82, 106), (167, 94)]:
+        c.strike(at, 64, low, 385, 4200, .85)
+    slash(c, 308, 162, 290, 1.04)
+    slam(c, 330, 204, 1.23)
+    c.layer('noise', 334, 147, 7700, 900, 1.15, 1.52)
+    c.save(destination)
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--only', choices=('weapon-contacts', 'previous-weapon-contacts'))
+    parser.add_argument('--only', choices=('weapon-contacts', 'previous-weapon-contacts', 'attack-phrases'))
     parser.add_argument('--output', type=Path)
     args = parser.parse_args()
     if args.only == 'previous-weapon-contacts' and args.output is None:
@@ -276,7 +339,10 @@ if __name__ == '__main__':
         parser.error('--output requires --only')
     destination = args.output or DEST
     destination.mkdir(parents=True, exist_ok=True)
-    if args.only == 'previous-weapon-contacts':
+    phrase_dir = DEST.parent / 'attack-phrases/v2'
+    if args.only == 'attack-phrases':
+        attack_phrases(args.output or phrase_dir)
+    elif args.only == 'previous-weapon-contacts':
         restore_weapon_contacts(destination)
     else:
         if args.only is None:
@@ -284,5 +350,6 @@ if __name__ == '__main__':
             physical()
             elemental()
             support()
+            attack_phrases(phrase_dir)
         for name, recipe in WEAPON_CONTACTS.items():
             render_recipe(name, recipe, destination)
