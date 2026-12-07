@@ -18,7 +18,7 @@
 
 ## 技能・魔法の採用音
 
-戦闘技能102件に22種の専用音を割り当てました。[技能・魔法22音の試聴](../../sound-library.html?kind=se&search=se_skill_#catalog)で音を選ぶと、対象の技名と音源ファイルが表示されます。検索欄に「炎嵐」「祓いの光」などの技名を入力して探せます。[22音の生成スクリプト](../../tools/assets/generate-skill-sounds.py)
+戦闘技能102件に22種の専用音を割り当てました。[技能・魔法22音と武器5音の試聴](../../sound-library.html?kind=se&search=se_skill_#catalog)で音を選ぶと、対象の技名と音源ファイルが表示されます。検索欄に「炎嵐」「祓いの光」などの技名を入力して探せます。[技能・武器音の生成スクリプト](../../tools/assets/generate-skill-sounds.py)
 
 ### 通常攻撃から引き継いだ設計
 
