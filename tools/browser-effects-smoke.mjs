@@ -223,11 +223,13 @@ try{
   await page.selectOption('#preset','charge');await page.click('#play');
   await page.waitForFunction(()=>document.querySelector('#wave-status').textContent.includes('ピーク'));
   assert.equal(await page.locator('#status').getAttribute('data-error'),'false');await page.click('#stop');
-  await page.selectOption('#preset','heavy');await page.click('#capture-a');
+  await page.selectOption('#preset','heavy');
+  const originalHeavyGain=JSON.parse(await page.inputValue('#item-json')).voices[0].gain;
+  await page.click('#capture-a');
   await page.getByLabel('音源1の音量',{exact:true}).fill('0.09');await page.getByLabel('音源1の音量',{exact:true}).dispatchEvent('change');
   assert.equal(JSON.parse(await page.inputValue('#item-json')).voices[0].gain,.09);
   await page.click('#play-a');assert.equal(JSON.parse(await page.inputValue('#item-json')).voices[0].gain,.09);await page.click('#restore-a');
-  assert.equal(JSON.parse(await page.inputValue('#item-json')).voices[0].gain,.16);
+  assert.equal(JSON.parse(await page.inputValue('#item-json')).voices[0].gain,originalHeavyGain);
   await page.locator('summary').click();const original=await page.inputValue('#document-json');
   // Paste the complete JSON like a user; simulated typing of thousands of newlines stalls Chromium.
   await page.context().grantPermissions(['clipboard-read','clipboard-write'],{origin:new URL(page.url()).origin});
@@ -240,7 +242,7 @@ try{
     assert.equal(await page.locator('#status').getAttribute('data-error'),String(invalid));
   }
   const downloadPromise=page.waitForEvent('download');await page.click('#export');const download=await downloadPromise;const exportPath=path.join(output,'battle-presentation-export.json');await download.saveAs(exportPath);
-  const exported=JSON.parse(await fs.readFile(exportPath,'utf8'));assert.equal(exported.version,1);assert.equal(exported.profiles.heavy.voices[0].gain,.16);
+  const exported=JSON.parse(await fs.readFile(exportPath,'utf8'));assert.equal(exported.version,1);assert.equal(exported.profiles.heavy.voices[0].gain,originalHeavyGain);
   exported.profiles.heavy.name='読込検証';await page.setInputFiles('#import',{name:'design.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(exported))});await page.waitForFunction(()=>document.querySelector('#preset option[value=heavy]').textContent==='読込検証');
   await page.selectOption('#category','timelines');await page.selectOption('#preset','arc_demo');await page.click('#play');await page.waitForFunction(()=>document.querySelectorAll('.fx-trail').length===5);
   await page.evaluate(()=>scrollTo(0,0));await page.screenshot({fullPage:true,path:path.join(output,'presentation-editor-desktop.png')});await page.click('#stop');assert.equal(await page.locator('.fx-overlay').count(),0);
@@ -250,12 +252,38 @@ try{
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));assert.ok(await page.locator('#play').isVisible());assert.ok(await page.locator('#capture-a').isVisible());await page.evaluate(()=>scrollTo(0,0));await page.screenshot({fullPage:true,path:path.join(output,'presentation-editor-mobile.png')});
   const designAudio=await page.evaluate(async()=>{
     const {defaultPresentation}=await import('./src/presentation-presets.js'),{BattleSound}=await import('./src/application/battle-sound.js'),results=[];
-    for(const id of Object.keys(defaultPresentation.profiles)){
-      const c=new OfflineAudioContext(2,44100*2,44100),synth=new BattleSound({createContext:()=>c});synth.configure(true,1);synth.play({synth:id,variationSeed:42,spatial:{pan:id==='charge'?-1:0}});const buffer=await c.startRendering();let peak=0,sum=0,right=0,tail=0;
-      for(let ch=0;ch<2;ch++){const a=buffer.getChannelData(ch);for(let i=0;i<a.length;i++){peak=Math.max(peak,Math.abs(a[i]));sum+=a[i]*a[i];if(ch===1)right+=a[i]*a[i];if(i>44100*.66)tail+=a[i]*a[i];}}results.push({id,peak,rms:Math.sqrt(sum/(44100*4)),right,tail});synth.stop();
-    }return results;
+    const rate=44100,windowFrames=Math.round(.040*rate);
+    async function render(id,design,volume){
+      const context=new OfflineAudioContext(2,2*rate,rate);
+      const synth=new BattleSound({design,createContext:()=>context});
+      synth.configure(true,volume);
+      synth.play({synth:id,variationSeed:42,spatial:{pan:id==='charge'?-1:0}});
+      const buffer=await context.startRendering(),left=buffer.getChannelData(0),rightChannel=buffer.getChannelData(1);
+      let peak=0,windowEnergy=0,maxEnergy=0,right=0,tail=0;
+      const history=new Float64Array(windowFrames);
+      for(let i=0;i<buffer.length;i++){
+        const l=left[i],r=rightChannel[i],power=(l*l+r*r)/2,slot=i%windowFrames;
+        windowEnergy+=power-history[slot];history[slot]=power;
+        maxEnergy=Math.max(maxEnergy,windowEnergy);peak=Math.max(peak,Math.abs(l),Math.abs(r));
+        right+=r*r;if(i>.66*rate)tail+=power;
+      }
+      synth.stop();return {peak,right,tail,activeDb:10*Math.log10(maxEnergy/windowFrames)};
+    }
+    for(const [id,profile] of Object.entries(defaultPresentation.profiles)){
+      for(const [variant,voices] of [profile.voices,...profile.variants??[]].entries()){
+        const design={...defaultPresentation,profiles:{...defaultPresentation.profiles,[id]:{...profile,voices,variants:[]}}};
+        const full=await render(id,design,1);
+        const normal=await render(id,design,.5*.8);
+        results.push({id,variant,peak:full.peak,right:full.right,tail:full.tail,activeDb:normal.activeDb});
+      }
+    }
+    return results;
   });
-  for(const r of designAudio){assert.ok(r.rms>.00001,r.id+' is silent');assert.ok(r.peak<.98,r.id+' peak');}
+  for(const r of designAudio){
+    const floor=r.id.endsWith('_v1')?-35:r.id.startsWith('material_')?-31:-27;
+    assert.ok(r.activeDb>=floor,r.id+' variant '+r.variant+' at default volume: '+r.activeDb+' dBFS over 40 ms');
+    assert.ok(r.peak<.98,r.id+' clips at full volume: '+r.peak);
+  }
   assert.ok(designAudio.find(r=>r.id==='charge').right<1e-10);assert.ok(designAudio.find(r=>r.id==='charge').tail>0);
   checks.push('presentation editor: JSON validation/import/export, A/B snapshots, waveform, arc/trail/beam previews, stop/reduced motion, desktop/mobile layout; all synthesized profiles rendered with echo tail and stereo checks');
   await page.goto(`http://127.0.0.1:${server.address().port}/sound-library.html`);

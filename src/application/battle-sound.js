@@ -55,10 +55,11 @@ export class BattleSound {
     if(victims.slice(0,need).some(v=>v.priority>priority))return false;
     for(const v of victims.slice(0,need))v.stop();this.last.set(kind,now);
     const pitchScale=2**(((random()*2-1)*(profile.variation?.cents??0))/1200),gainScale=1+(random()*2-1)*(profile.variation?.gain??0);
-    for(const v of plan)this.playVoice(v,event,priority,pitchScale,gainScale);
+    const outputTrim=10**((profile.trimDb??0)/20);
+    for(const v of plan)this.playVoice(v,event,priority,pitchScale,gainScale,outputTrim);
     return true;
   }
-  playVoice(v,event,priority,pitchScale,gainScale){
+  playVoice(v,event,priority,pitchScale,gainScale,outputTrim){
     if(v.gain===0)return;
     const c=this.context,start=c.currentTime+v.atMs/1000,duration=v.durationMs/1000,end=start+duration,finish=c.currentTime+voiceDuration(v)/1000+.008,nodes=[],sources=[];
     const keep=node=>{nodes.push(node);return node;},source=keep(v.wave==='noise'?c.createBufferSource():c.createOscillator());sources.push(source);
@@ -76,7 +77,7 @@ export class BattleSound {
     const mix=keep(c.createGain());envelope.connect(mix);
     if(v.echo&&c.createDelay)for(let tap=1;tap<=v.echo.taps;tap++){const delay=keep(c.createDelay(4)),gain=keep(c.createGain());delay.delayTime.value=v.echo.delayMs*tap/1000;gain.gain.value=v.echo.gain**tap;envelope.connect(delay);delay.connect(gain);gain.connect(mix);}
     if(v.reverb&&c.createConvolver){const reverb=keep(c.createConvolver()),wet=keep(c.createGain());reverb.buffer=this.impulse(v.reverb.durationMs);wet.gain.value=v.reverb.mix;envelope.connect(reverb);reverb.connect(wet);wet.connect(mix);}
-    const spatial=event.spatial??{},pan=clamp((spatial.pan??0)+(v.pan??0),-1,1);mix.gain.value=1/(1+clamp((spatial.distance??0)+(v.distance??0),0,10));
+    const spatial=event.spatial??{},pan=clamp((spatial.pan??0)+(v.pan??0),-1,1);mix.gain.value=outputTrim/(1+clamp((spatial.distance??0)+(v.distance??0),0,10));
     const panner=c.createStereoPanner?.();if(panner){keep(panner);panner.pan.setValueAtTime(pan,start);if(spatial.panEnd!==undefined)panner.pan.linearRampToValueAtTime(clamp(spatial.panEnd,-1,1),end);mix.connect(panner);panner.connect(this.output);}else mix.connect(this.output);
     let stopped=false;const voice={priority,stop:()=>{if(stopped)return;stopped=true;for(const s of sources){try{s.stop();}catch{}}for(const n of nodes)n.disconnect();this.voices.delete(voice);}};
     source.onended=voice.stop;this.voices.add(voice);source.start(start);source.stop(finish);

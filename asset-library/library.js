@@ -20,6 +20,17 @@ const normalize=value=>value.normalize('NFKC').toLowerCase();
 const refLabel=n=>labels[Math.floor(n/4)];
 const edition=['','初版','第2版','両版'];
 const keyHash=r=>'#asset='+encodeURIComponent(r.key);
+const volume=()=>Number($('listen-volume').value)/100;
+function displayVolume(value) {
+  $('listen-volume').value=Math.round(value*100);
+  $('listen-percent').value=$('listen-volume').value+'%';
+}
+$('listen-volume').oninput=()=>{
+  const value=volume();
+  displayVolume(value);
+  if(media){media.volume=value;media.muted=false;}
+  player?.setVolume(value);
+};
 const status=text=>{$('play-state').textContent=text;};
 
 function stop() {
@@ -52,8 +63,11 @@ function showItem(row) {
     ({'試聴・比較用':'聞き比べ・演出確認用です。','制作原稿':'制作に使う原稿・元データです。','登録外':'本編の素材登録・使用先は未確認です。'}[row.state]??'素材の定義があります。現在の使用先は特定できていません。');
   showUses();
   const host=$('preview');
+  const visualOnly=['画面効果','粒子','軌道'].includes(row.kind);
+  const recorded=/\.(ogg|wav|mp4)$/i.test(row.path??'');
+  $('listen-level').hidden=!(recorded||row.kind==='合成SE'||row.kind==='複合演出');
   if(!row.path) {
-    const button=element('button',row.kind==='合成SE'?'合成SEを試聴':'演出を再生','primary');
+    const button=element('button',row.kind==='合成SE'?'合成SEを試聴':visualOnly?'映像のみ再生':'演出を再生','primary');
     const cancel=element('button','停止'),stage=element('div',undefined,'scene-stage');
     for(const [key,src,alt] of [['actor:preview','assets/images/portraits/ada.webp','行動側'],['enemy:enemy_0','assets/images/monsters/construct.webp','対象']]){
       const img=element('img');img.dataset.fx=key;img.src=src;img.alt=alt;stage.append(img);
@@ -67,13 +81,15 @@ function showItem(row) {
         const {getPlayer}=await import('./preview.js');
         const ready=await getPlayer();
         if(token!==version)return;
-        player=ready;player.play(row,host,()=>{if(version===token)status('再生が終了しました。');});
-        status('再生中');
+        player=ready;player.play(row,host,volume(),()=>{if(version===token)status('再生が終了しました。');});
+        status(!visualOnly&&!volume()?'試聴音量は0%です。':'再生中');
       } catch {if(token===version)status('再生できませんでした。もう一度お試しください。');}
     };
-  } else if(/\.(ogg|wav|mp4)$/i.test(row.path)){
+  } else if(recorded){
     const m=element(row.path.endsWith('.mp4')?'video':'audio');
-    m.controls=true;m.preload='none';m.src=row.path;m.volume=.6;m.setAttribute('aria-label',row.name);
+    m.controls=true;m.preload='none';m.src=row.path;m.volume=volume();
+    m.addEventListener('volumechange',()=>{if(media===m)displayVolume(m.muted?0:m.volume);});
+    m.setAttribute('aria-label',row.name);
     m.addEventListener('error',()=>{if(media===m)status('ファイルを再生できませんでした。');});
     media=m;host.append(m);
   } else if(/\.(png|webp|svg)$/i.test(row.path)){

@@ -26,6 +26,9 @@
 
 旧共通の刺突・重打は今も専用技能が使うため削除していません。旧版の通常攻撃への割当、生成パラメータ、音量、元WAVのSHA-256は[旧版の記録](../../assets/source/audio/weapon-contact-v1.json)に保存しました。旧録音のコピーや比較動画は追加していません。次のコマンドは別の出力先に旧WAVを生成し、記録とバイト単位で一致しなければ失敗します。
 
+合成SEは音源ごとにアタックと減衰を決め、プリセットの `trimDb` で仕上げ音量を調整します。省略時は0 dBです。編集画面と素材リストでも戦闘と同じ合成器を使います。音量検査では本編の初期設定（主音量50%、SE音量80%）で実際の波形を出し、最も強い連続40ミリ秒の左右平均実効値を測ります。現行の単独音は−27 dBFS以上、命中に重ねる材質音は−31 dBFS以上を目安とし、音量100%でのピークも別に検査します。
+
+
 ```sh
 python3 tools/assets/generate-skill-sounds.py --only previous-weapon-contacts --output /tmp/adv-previous-weapon-contact
 python3 tools/assets/generate-skill-sounds.py --only weapon-contacts

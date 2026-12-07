@@ -15,7 +15,7 @@ export const defaultPresentation = {
           "wave": "noise",
           "atMs": 0,
           "durationMs": 90,
-          "gain": 0.035,
+          "gain": 0.35,
           "pitch": [
             {
               "at": 0,
@@ -37,9 +37,12 @@ export const defaultPresentation = {
               "value": 1
             },
             {
+              "at": 0.4,
+              "value": 0.57
+            },
+            {
               "at": 1,
-              "value": 0,
-              "curve": "exponential"
+              "value": 0
             }
           ],
           "filter": {
@@ -47,8 +50,44 @@ export const defaultPresentation = {
             "frequency": 1900,
             "q": 0.65
           }
+        },
+        {
+          "wave": "triangle",
+          "atMs": 7,
+          "durationMs": 106,
+          "gain": 0.23,
+          "pitch": [
+            {
+              "at": 0,
+              "value": 290
+            },
+            {
+              "at": 1,
+              "value": 130,
+              "curve": "exponential"
+            }
+          ],
+          "envelope": [
+            {
+              "at": 0,
+              "value": 0
+            },
+            {
+              "at": 0.05,
+              "value": 1
+            },
+            {
+              "at": 0.36,
+              "value": 0.56
+            },
+            {
+              "at": 1,
+              "value": 0
+            }
+          ]
         }
-      ]
+      ],
+      "trimDb": 10
     },
     "bow": {
       "name": "弓の射出",
@@ -63,7 +102,7 @@ export const defaultPresentation = {
           "wave": "triangle",
           "atMs": 0,
           "durationMs": 90,
-          "gain": 0.055,
+          "gain": 0.33,
           "pitch": [
             {
               "at": 0,
@@ -85,13 +124,52 @@ export const defaultPresentation = {
               "value": 1
             },
             {
+              "at": 0.4,
+              "value": 0.57
+            },
+            {
               "at": 1,
-              "value": 0,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "wave": "triangle",
+          "atMs": 8,
+          "durationMs": 84,
+          "gain": 0.19,
+          "pitch": [
+            {
+              "at": 0,
+              "value": 910
+            },
+            {
+              "at": 1,
+              "value": 350,
               "curve": "exponential"
+            }
+          ],
+          "envelope": [
+            {
+              "at": 0,
+              "value": 0
+            },
+            {
+              "at": 0.05,
+              "value": 1
+            },
+            {
+              "at": 0.36,
+              "value": 0.56
+            },
+            {
+              "at": 1,
+              "value": 0
             }
           ]
         }
-      ]
+      ],
+      "trimDb": 7
     },
     "slash": {
       "name": "斬撃",
@@ -106,7 +184,7 @@ export const defaultPresentation = {
           "wave": "noise",
           "atMs": 0,
           "durationMs": 75,
-          "gain": 0.1,
+          "gain": 0.33,
           "pitch": [
             {
               "at": 0,
@@ -128,9 +206,12 @@ export const defaultPresentation = {
               "value": 1
             },
             {
+              "at": 0.4,
+              "value": 0.57
+            },
+            {
               "at": 1,
-              "value": 0,
-              "curve": "exponential"
+              "value": 0
             }
           ],
           "filter": {
@@ -143,7 +224,7 @@ export const defaultPresentation = {
           "wave": "sine",
           "atMs": 0,
           "durationMs": 130,
-          "gain": 0.075,
+          "gain": 0.2475,
           "pitch": [
             {
               "at": 0,
@@ -165,9 +246,12 @@ export const defaultPresentation = {
               "value": 1
             },
             {
+              "at": 0.4,
+              "value": 0.57
+            },
+            {
               "at": 1,
-              "value": 0,
-              "curve": "exponential"
+              "value": 0
             }
           ]
         }
@@ -178,7 +262,7 @@ export const defaultPresentation = {
             "wave": "noise",
             "atMs": 0,
             "durationMs": 75,
-            "gain": 0.095,
+            "gain": 0.3135,
             "pitch": [
               {
                 "at": 0,
@@ -200,9 +284,12 @@ export const defaultPresentation = {
                 "value": 1
               },
               {
+                "at": 0.4,
+                "value": 0.57
+              },
+              {
                 "at": 1,
-                "value": 0,
-                "curve": "exponential"
+                "value": 0
               }
             ],
             "filter": {
@@ -215,7 +302,7 @@ export const defaultPresentation = {
             "wave": "sine",
             "atMs": 0,
             "durationMs": 130,
-            "gain": 0.07125,
+            "gain": 0.2351,
             "pitch": [
               {
                 "at": 0,
@@ -237,14 +324,18 @@ export const defaultPresentation = {
                 "value": 1
               },
               {
+                "at": 0.4,
+                "value": 0.57
+              },
+              {
                 "at": 1,
-                "value": 0,
-                "curve": "exponential"
+                "value": 0
               }
             ]
           }
         ]
-      ]
+      ],
+      "trimDb": 8
     },
     "pierce": {
       "name": "刺突",
@@ -259,7 +350,7 @@ export const defaultPresentation = {
           "wave": "noise",
           "atMs": 0,
           "durationMs": 55,
-          "gain": 0.085,
+          "gain": 0.3145,
           "pitch": [
             {
               "at": 0,
@@ -281,9 +372,12 @@ export const defaultPresentation = {
               "value": 1
             },
             {
+              "at": 0.4,
+              "value": 0.57
+            },
+            {
               "at": 1,
-              "value": 0,
-              "curve": "exponential"
+              "value": 0
             }
           ],
           "filter": {
@@ -296,7 +390,7 @@ export const defaultPresentation = {
           "wave": "triangle",
           "atMs": 0,
           "durationMs": 100,
-          "gain": 0.055,
+          "gain": 0.2035,
           "pitch": [
             {
               "at": 0,
@@ -318,13 +412,17 @@ export const defaultPresentation = {
               "value": 1
             },
             {
+              "at": 0.4,
+              "value": 0.57
+            },
+            {
               "at": 1,
-              "value": 0,
-              "curve": "exponential"
+              "value": 0
             }
           ]
         }
-      ]
+      ],
+      "trimDb": 13
     },
     "heavy": {
       "name": "打撃",
@@ -339,7 +437,7 @@ export const defaultPresentation = {
           "wave": "sine",
           "atMs": 0,
           "durationMs": 240,
-          "gain": 0.16,
+          "gain": 0.336,
           "pitch": [
             {
               "at": 0,
@@ -361,9 +459,12 @@ export const defaultPresentation = {
               "value": 1
             },
             {
+              "at": 0.4,
+              "value": 0.57
+            },
+            {
               "at": 1,
-              "value": 0,
-              "curve": "exponential"
+              "value": 0
             }
           ]
         },
@@ -371,7 +472,7 @@ export const defaultPresentation = {
           "wave": "noise",
           "atMs": 0,
           "durationMs": 130,
-          "gain": 0.1,
+          "gain": 0.21,
           "pitch": [
             {
               "at": 0,
@@ -393,9 +494,12 @@ export const defaultPresentation = {
               "value": 1
             },
             {
+              "at": 0.4,
+              "value": 0.57
+            },
+            {
               "at": 1,
-              "value": 0,
-              "curve": "exponential"
+              "value": 0
             }
           ],
           "filter": {
@@ -408,7 +512,7 @@ export const defaultPresentation = {
           "wave": "sine",
           "atMs": 35,
           "durationMs": 200,
-          "gain": 0.055,
+          "gain": 0.1155,
           "pitch": [
             {
               "at": 0,
@@ -430,13 +534,17 @@ export const defaultPresentation = {
               "value": 1
             },
             {
+              "at": 0.4,
+              "value": 0.57
+            },
+            {
               "at": 1,
-              "value": 0,
-              "curve": "exponential"
+              "value": 0
             }
           ]
         }
-      ]
+      ],
+      "trimDb": 5
     },
     "critical": {
       "name": "会心",
@@ -451,7 +559,7 @@ export const defaultPresentation = {
           "wave": "noise",
           "atMs": 0,
           "durationMs": 90,
-          "gain": 0.13,
+          "gain": 0.286,
           "pitch": [
             {
               "at": 0,
@@ -473,9 +581,12 @@ export const defaultPresentation = {
               "value": 1
             },
             {
+              "at": 0.4,
+              "value": 0.57
+            },
+            {
               "at": 1,
-              "value": 0,
-              "curve": "exponential"
+              "value": 0
             }
           ],
           "filter": {
@@ -488,7 +599,7 @@ export const defaultPresentation = {
           "wave": "sine",
           "atMs": 0,
           "durationMs": 240,
-          "gain": 0.14,
+          "gain": 0.308,
           "pitch": [
             {
               "at": 0,
@@ -510,9 +621,12 @@ export const defaultPresentation = {
               "value": 1
             },
             {
+              "at": 0.4,
+              "value": 0.57
+            },
+            {
               "at": 1,
-              "value": 0,
-              "curve": "exponential"
+              "value": 0
             }
           ],
           "distortion": 0.6
@@ -521,7 +635,7 @@ export const defaultPresentation = {
           "wave": "triangle",
           "atMs": 15,
           "durationMs": 170,
-          "gain": 0.045,
+          "gain": 0.099,
           "pitch": [
             {
               "at": 0,
@@ -543,13 +657,17 @@ export const defaultPresentation = {
               "value": 1
             },
             {
+              "at": 0.4,
+              "value": 0.57
+            },
+            {
               "at": 1,
-              "value": 0,
-              "curve": "exponential"
+              "value": 0
             }
           ]
         }
-      ]
+      ],
+      "trimDb": 7
     },
     "guard": {
       "name": "防御",
@@ -564,7 +682,7 @@ export const defaultPresentation = {
           "wave": "triangle",
           "atMs": 0,
           "durationMs": 160,
-          "gain": 0.07,
+          "gain": 0.28,
           "pitch": [
             {
               "at": 0,
@@ -586,9 +704,12 @@ export const defaultPresentation = {
               "value": 1
             },
             {
+              "at": 0.4,
+              "value": 0.57
+            },
+            {
               "at": 1,
-              "value": 0,
-              "curve": "exponential"
+              "value": 0
             }
           ]
         },
@@ -596,7 +717,7 @@ export const defaultPresentation = {
           "wave": "sine",
           "atMs": 0,
           "durationMs": 130,
-          "gain": 0.035,
+          "gain": 0.14,
           "pitch": [
             {
               "at": 0,
@@ -618,9 +739,12 @@ export const defaultPresentation = {
               "value": 1
             },
             {
+              "at": 0.4,
+              "value": 0.57
+            },
+            {
               "at": 1,
-              "value": 0,
-              "curve": "exponential"
+              "value": 0
             }
           ]
         },
@@ -628,7 +752,7 @@ export const defaultPresentation = {
           "wave": "noise",
           "atMs": 0,
           "durationMs": 35,
-          "gain": 0.045,
+          "gain": 0.18,
           "pitch": [
             {
               "at": 0,
@@ -650,9 +774,12 @@ export const defaultPresentation = {
               "value": 1
             },
             {
+              "at": 0.4,
+              "value": 0.57
+            },
+            {
               "at": 1,
-              "value": 0,
-              "curve": "exponential"
+              "value": 0
             }
           ],
           "filter": {
@@ -661,7 +788,8 @@ export const defaultPresentation = {
             "q": 0.65
           }
         }
-      ]
+      ],
+      "trimDb": 6
     },
     "heal": {
       "name": "回復",
@@ -676,7 +804,7 @@ export const defaultPresentation = {
           "wave": "sine",
           "atMs": 0,
           "durationMs": 220,
-          "gain": 0.045,
+          "gain": 0.1395,
           "pitch": [
             {
               "at": 0,
@@ -698,9 +826,12 @@ export const defaultPresentation = {
               "value": 1
             },
             {
+              "at": 0.4,
+              "value": 0.57
+            },
+            {
               "at": 1,
-              "value": 0,
-              "curve": "exponential"
+              "value": 0
             }
           ]
         },
@@ -708,7 +839,7 @@ export const defaultPresentation = {
           "wave": "sine",
           "atMs": 55,
           "durationMs": 220,
-          "gain": 0.04,
+          "gain": 0.124,
           "pitch": [
             {
               "at": 0,
@@ -730,9 +861,12 @@ export const defaultPresentation = {
               "value": 1
             },
             {
+              "at": 0.4,
+              "value": 0.57
+            },
+            {
               "at": 1,
-              "value": 0,
-              "curve": "exponential"
+              "value": 0
             }
           ]
         },
@@ -740,7 +874,7 @@ export const defaultPresentation = {
           "wave": "sine",
           "atMs": 110,
           "durationMs": 260,
-          "gain": 0.035,
+          "gain": 0.1085,
           "pitch": [
             {
               "at": 0,
@@ -762,9 +896,12 @@ export const defaultPresentation = {
               "value": 1
             },
             {
+              "at": 0.4,
+              "value": 0.57
+            },
+            {
               "at": 1,
-              "value": 0,
-              "curve": "exponential"
+              "value": 0
             }
           ],
           "reverb": {
@@ -772,7 +909,8 @@ export const defaultPresentation = {
             "mix": 0.14
           }
         }
-      ]
+      ],
+      "trimDb": 4
     },
     "fire": {
       "name": "炎",
@@ -787,7 +925,7 @@ export const defaultPresentation = {
           "wave": "noise",
           "atMs": 0,
           "durationMs": 240,
-          "gain": 0.13,
+          "gain": 0.39,
           "pitch": [
             {
               "at": 0,
@@ -809,9 +947,12 @@ export const defaultPresentation = {
               "value": 1
             },
             {
+              "at": 0.4,
+              "value": 0.57
+            },
+            {
               "at": 1,
-              "value": 0,
-              "curve": "exponential"
+              "value": 0
             }
           ],
           "filter": {
@@ -824,7 +965,7 @@ export const defaultPresentation = {
           "wave": "sine",
           "atMs": 0,
           "durationMs": 240,
-          "gain": 0.09,
+          "gain": 0.27,
           "pitch": [
             {
               "at": 0,
@@ -846,13 +987,17 @@ export const defaultPresentation = {
               "value": 1
             },
             {
+              "at": 0.4,
+              "value": 0.57
+            },
+            {
               "at": 1,
-              "value": 0,
-              "curve": "exponential"
+              "value": 0
             }
           ]
         }
-      ]
+      ],
+      "trimDb": 6
     },
     "ice": {
       "name": "氷",
@@ -867,7 +1012,7 @@ export const defaultPresentation = {
           "wave": "triangle",
           "atMs": 0,
           "durationMs": 180,
-          "gain": 0.055,
+          "gain": 0.22,
           "pitch": [
             {
               "at": 0,
@@ -889,9 +1034,12 @@ export const defaultPresentation = {
               "value": 1
             },
             {
+              "at": 0.4,
+              "value": 0.57
+            },
+            {
               "at": 1,
-              "value": 0,
-              "curve": "exponential"
+              "value": 0
             }
           ]
         },
@@ -899,7 +1047,7 @@ export const defaultPresentation = {
           "wave": "sine",
           "atMs": 25,
           "durationMs": 150,
-          "gain": 0.035,
+          "gain": 0.14,
           "pitch": [
             {
               "at": 0,
@@ -921,9 +1069,12 @@ export const defaultPresentation = {
               "value": 1
             },
             {
+              "at": 0.4,
+              "value": 0.57
+            },
+            {
               "at": 1,
-              "value": 0,
-              "curve": "exponential"
+              "value": 0
             }
           ]
         },
@@ -931,7 +1082,7 @@ export const defaultPresentation = {
           "wave": "noise",
           "atMs": 0,
           "durationMs": 70,
-          "gain": 0.06,
+          "gain": 0.24,
           "pitch": [
             {
               "at": 0,
@@ -953,9 +1104,12 @@ export const defaultPresentation = {
               "value": 1
             },
             {
+              "at": 0.4,
+              "value": 0.57
+            },
+            {
               "at": 1,
-              "value": 0,
-              "curve": "exponential"
+              "value": 0
             }
           ],
           "filter": {
@@ -964,7 +1118,8 @@ export const defaultPresentation = {
             "q": 0.65
           }
         }
-      ]
+      ],
+      "trimDb": 7
     },
     "lightning": {
       "name": "雷",
@@ -979,7 +1134,7 @@ export const defaultPresentation = {
           "wave": "noise",
           "atMs": 0,
           "durationMs": 55,
-          "gain": 0.11,
+          "gain": 0.352,
           "pitch": [
             {
               "at": 0,
@@ -1001,9 +1156,12 @@ export const defaultPresentation = {
               "value": 1
             },
             {
+              "at": 0.4,
+              "value": 0.57
+            },
+            {
               "at": 1,
-              "value": 0,
-              "curve": "exponential"
+              "value": 0
             }
           ],
           "filter": {
@@ -1016,7 +1174,7 @@ export const defaultPresentation = {
           "wave": "sine",
           "atMs": 0,
           "durationMs": 160,
-          "gain": 0.09,
+          "gain": 0.288,
           "pitch": [
             {
               "at": 0,
@@ -1038,9 +1196,12 @@ export const defaultPresentation = {
               "value": 1
             },
             {
+              "at": 0.4,
+              "value": 0.57
+            },
+            {
               "at": 1,
-              "value": 0,
-              "curve": "exponential"
+              "value": 0
             }
           ]
         },
@@ -1048,7 +1209,7 @@ export const defaultPresentation = {
           "wave": "noise",
           "atMs": 45,
           "durationMs": 45,
-          "gain": 0.055,
+          "gain": 0.176,
           "pitch": [
             {
               "at": 0,
@@ -1070,9 +1231,12 @@ export const defaultPresentation = {
               "value": 1
             },
             {
+              "at": 0.4,
+              "value": 0.57
+            },
+            {
               "at": 1,
-              "value": 0,
-              "curve": "exponential"
+              "value": 0
             }
           ],
           "filter": {
@@ -1081,7 +1245,8 @@ export const defaultPresentation = {
             "q": 0.65
           }
         }
-      ]
+      ],
+      "trimDb": 7
     },
     "defeat": {
       "name": "撃破",
@@ -1096,7 +1261,7 @@ export const defaultPresentation = {
           "wave": "noise",
           "atMs": 0,
           "durationMs": 320,
-          "gain": 0.065,
+          "gain": 0.208,
           "pitch": [
             {
               "at": 0,
@@ -1118,9 +1283,12 @@ export const defaultPresentation = {
               "value": 1
             },
             {
+              "at": 0.4,
+              "value": 0.57
+            },
+            {
               "at": 1,
-              "value": 0,
-              "curve": "exponential"
+              "value": 0
             }
           ],
           "filter": {
@@ -1133,7 +1301,7 @@ export const defaultPresentation = {
           "wave": "sine",
           "atMs": 0,
           "durationMs": 320,
-          "gain": 0.08,
+          "gain": 0.256,
           "pitch": [
             {
               "at": 0,
@@ -1155,13 +1323,17 @@ export const defaultPresentation = {
               "value": 1
             },
             {
+              "at": 0.4,
+              "value": 0.57
+            },
+            {
               "at": 1,
-              "value": 0,
-              "curve": "exponential"
+              "value": 0
             }
           ]
         }
-      ]
+      ],
+      "trimDb": 5
     },
     "material_flesh": {
       "name": "肉体",
@@ -1176,7 +1348,7 @@ export const defaultPresentation = {
           "wave": "sine",
           "atMs": 0,
           "durationMs": 100,
-          "gain": 0.035,
+          "gain": 0.28,
           "pitch": [
             {
               "at": 0,
@@ -1198,13 +1370,52 @@ export const defaultPresentation = {
               "value": 1
             },
             {
+              "at": 0.4,
+              "value": 0.57
+            },
+            {
               "at": 1,
-              "value": 0,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "wave": "triangle",
+          "atMs": 0,
+          "durationMs": 84,
+          "gain": 0.18,
+          "pitch": [
+            {
+              "at": 0,
+              "value": 345
+            },
+            {
+              "at": 1,
+              "value": 155,
               "curve": "exponential"
+            }
+          ],
+          "envelope": [
+            {
+              "at": 0,
+              "value": 0
+            },
+            {
+              "at": 0.05,
+              "value": 1
+            },
+            {
+              "at": 0.36,
+              "value": 0.56
+            },
+            {
+              "at": 1,
+              "value": 0
             }
           ]
         }
-      ]
+      ],
+      "trimDb": 3
     },
     "material_metal": {
       "name": "金属",
@@ -1219,7 +1430,7 @@ export const defaultPresentation = {
           "wave": "triangle",
           "atMs": 0,
           "durationMs": 180,
-          "gain": 0.028,
+          "gain": 0.252,
           "pitch": [
             {
               "at": 0,
@@ -1241,13 +1452,17 @@ export const defaultPresentation = {
               "value": 1
             },
             {
+              "at": 0.4,
+              "value": 0.57
+            },
+            {
               "at": 1,
-              "value": 0,
-              "curve": "exponential"
+              "value": 0
             }
           ]
         }
-      ]
+      ],
+      "trimDb": 3
     },
     "material_shield": {
       "name": "盾",
@@ -1262,7 +1477,7 @@ export const defaultPresentation = {
           "wave": "triangle",
           "atMs": 0,
           "durationMs": 160,
-          "gain": 0.035,
+          "gain": 0.28,
           "pitch": [
             {
               "at": 0,
@@ -1284,13 +1499,17 @@ export const defaultPresentation = {
               "value": 1
             },
             {
+              "at": 0.4,
+              "value": 0.57
+            },
+            {
               "at": 1,
-              "value": 0,
-              "curve": "exponential"
+              "value": 0
             }
           ]
         }
-      ]
+      ],
+      "trimDb": 4
     },
     "material_stone": {
       "name": "石",
@@ -1305,7 +1524,7 @@ export const defaultPresentation = {
           "wave": "noise",
           "atMs": 0,
           "durationMs": 140,
-          "gain": 0.04,
+          "gain": 0.4,
           "pitch": [
             {
               "at": 0,
@@ -1327,9 +1546,12 @@ export const defaultPresentation = {
               "value": 1
             },
             {
+              "at": 0.4,
+              "value": 0.57
+            },
+            {
               "at": 1,
-              "value": 0,
-              "curve": "exponential"
+              "value": 0
             }
           ],
           "filter": {
@@ -1337,8 +1559,44 @@ export const defaultPresentation = {
             "frequency": 1800,
             "q": 0.6
           }
+        },
+        {
+          "wave": "triangle",
+          "atMs": 0,
+          "durationMs": 88,
+          "gain": 0.25,
+          "pitch": [
+            {
+              "at": 0,
+              "value": 480
+            },
+            {
+              "at": 1,
+              "value": 185,
+              "curve": "exponential"
+            }
+          ],
+          "envelope": [
+            {
+              "at": 0,
+              "value": 0
+            },
+            {
+              "at": 0.05,
+              "value": 1
+            },
+            {
+              "at": 0.36,
+              "value": 0.56
+            },
+            {
+              "at": 1,
+              "value": 0
+            }
+          ]
         }
-      ]
+      ],
+      "trimDb": 5
     },
     "material_wood": {
       "name": "木",
@@ -1353,7 +1611,7 @@ export const defaultPresentation = {
           "wave": "triangle",
           "atMs": 0,
           "durationMs": 100,
-          "gain": 0.035,
+          "gain": 0.28,
           "pitch": [
             {
               "at": 0,
@@ -1375,13 +1633,52 @@ export const defaultPresentation = {
               "value": 1
             },
             {
+              "at": 0.4,
+              "value": 0.57
+            },
+            {
               "at": 1,
-              "value": 0,
+              "value": 0
+            }
+          ]
+        },
+        {
+          "wave": "triangle",
+          "atMs": 6,
+          "durationMs": 75,
+          "gain": 0.13,
+          "pitch": [
+            {
+              "at": 0,
+              "value": 780
+            },
+            {
+              "at": 1,
+              "value": 345,
               "curve": "exponential"
+            }
+          ],
+          "envelope": [
+            {
+              "at": 0,
+              "value": 0
+            },
+            {
+              "at": 0.05,
+              "value": 1
+            },
+            {
+              "at": 0.36,
+              "value": 0.56
+            },
+            {
+              "at": 1,
+              "value": 0
             }
           ]
         }
-      ]
+      ],
+      "trimDb": 5
     },
     "material_water": {
       "name": "水",
@@ -1396,7 +1693,7 @@ export const defaultPresentation = {
           "wave": "noise",
           "atMs": 0,
           "durationMs": 220,
-          "gain": 0.035,
+          "gain": 0.35,
           "pitch": [
             {
               "at": 0,
@@ -1418,9 +1715,12 @@ export const defaultPresentation = {
               "value": 1
             },
             {
+              "at": 0.4,
+              "value": 0.57
+            },
+            {
               "at": 1,
-              "value": 0,
-              "curve": "exponential"
+              "value": 0
             }
           ],
           "filter": {
@@ -1428,8 +1728,44 @@ export const defaultPresentation = {
             "frequency": 1800,
             "q": 0.6
           }
+        },
+        {
+          "wave": "sine",
+          "atMs": 12,
+          "durationMs": 112,
+          "gain": 0.14,
+          "pitch": [
+            {
+              "at": 0,
+              "value": 720
+            },
+            {
+              "at": 1,
+              "value": 260,
+              "curve": "exponential"
+            }
+          ],
+          "envelope": [
+            {
+              "at": 0,
+              "value": 0
+            },
+            {
+              "at": 0.05,
+              "value": 1
+            },
+            {
+              "at": 0.36,
+              "value": 0.56
+            },
+            {
+              "at": 1,
+              "value": 0
+            }
+          ]
         }
-      ]
+      ],
+      "trimDb": 5
     },
     "charge": {
       "name": "魔力の溜め",
@@ -1444,7 +1780,7 @@ export const defaultPresentation = {
           "wave": "sawtooth",
           "atMs": 0,
           "durationMs": 650,
-          "gain": 0.035,
+          "gain": 0.175,
           "pitch": [
             {
               "at": 0,
@@ -1500,7 +1836,8 @@ export const defaultPresentation = {
             "taps": 2
           }
         }
-      ]
+      ],
+      "trimDb": 6
     },
     "ally_attack_start": {
       "name": "味方の攻撃開始",
@@ -1640,7 +1977,8 @@ export const defaultPresentation = {
             }
           ]
         }
-      ]
+      ],
+      "trimDb": 3
     },
     "enemy_attack_start": {
       "name": "敵の攻撃開始",
@@ -1797,7 +2135,8 @@ export const defaultPresentation = {
             }
           ]
         }
-      ]
+      ],
+      "trimDb": 4
     },
     "ally_attack_start_v1": {
       "name": "初版・味方の上昇音",
@@ -1962,7 +2301,7 @@ export const defaultPresentation = {
           "wave": "sine",
           "atMs": 0,
           "durationMs": 85,
-          "gain": 0.16,
+          "gain": 0.384,
           "pitch": [
             {
               "at": 0,
@@ -1992,7 +2331,7 @@ export const defaultPresentation = {
           "wave": "sine",
           "atMs": 44,
           "durationMs": 85,
-          "gain": 0.09,
+          "gain": 0.216,
           "pitch": [
             {
               "at": 0,
@@ -2018,7 +2357,8 @@ export const defaultPresentation = {
             }
           ]
         }
-      ]
+      ],
+      "trimDb": 4
     },
     "frost_snap": {
       "name": "氷片の一射目",
@@ -2029,7 +2369,7 @@ export const defaultPresentation = {
           "wave": "triangle",
           "atMs": 0,
           "durationMs": 95,
-          "gain": 0.12,
+          "gain": 0.36,
           "pitch": [
             {
               "at": 0,
@@ -2059,7 +2399,7 @@ export const defaultPresentation = {
           "wave": "sine",
           "atMs": 16,
           "durationMs": 90,
-          "gain": 0.05,
+          "gain": 0.15,
           "pitch": [
             {
               "at": 0,
@@ -2085,7 +2425,8 @@ export const defaultPresentation = {
             }
           ]
         }
-      ]
+      ],
+      "trimDb": 7
     },
     "frost_crack": {
       "name": "氷の二射目",
@@ -2096,7 +2437,7 @@ export const defaultPresentation = {
           "wave": "triangle",
           "atMs": 0,
           "durationMs": 125,
-          "gain": 0.14,
+          "gain": 0.364,
           "pitch": [
             {
               "at": 0,
@@ -2126,7 +2467,7 @@ export const defaultPresentation = {
           "wave": "square",
           "atMs": 17,
           "durationMs": 63,
-          "gain": 0.04,
+          "gain": 0.104,
           "pitch": [
             {
               "at": 0,
@@ -2152,7 +2493,8 @@ export const defaultPresentation = {
             }
           ]
         }
-      ]
+      ],
+      "trimDb": 7
     },
     "piper_call": {
       "name": "ハーメルンの二音笛",
@@ -2163,7 +2505,7 @@ export const defaultPresentation = {
           "wave": "sine",
           "atMs": 0,
           "durationMs": 100,
-          "gain": 0.16,
+          "gain": 0.248,
           "pitch": [
             {
               "at": 0,
@@ -2193,7 +2535,7 @@ export const defaultPresentation = {
           "wave": "sine",
           "atMs": 121,
           "durationMs": 135,
-          "gain": 0.16,
+          "gain": 0.248,
           "pitch": [
             {
               "at": 0,
@@ -2219,7 +2561,8 @@ export const defaultPresentation = {
             }
           ]
         }
-      ]
+      ],
+      "trimDb": 3
     },
     "piper_signal": {
       "name": "標的を指す合図笛",
@@ -2230,7 +2573,7 @@ export const defaultPresentation = {
           "wave": "sine",
           "atMs": 0,
           "durationMs": 162,
-          "gain": 0.15,
+          "gain": 0.315,
           "pitch": [
             {
               "at": 0,
@@ -2256,7 +2599,8 @@ export const defaultPresentation = {
             }
           ]
         }
-      ]
+      ],
+      "trimDb": 4
     },
     "rat_feet": {
       "name": "駆け寄る足音",
@@ -2267,7 +2611,7 @@ export const defaultPresentation = {
           "wave": "triangle",
           "atMs": 0,
           "durationMs": 32,
-          "gain": 0.11,
+          "gain": 0.33,
           "pitch": [
             {
               "at": 0,
@@ -2297,7 +2641,7 @@ export const defaultPresentation = {
           "wave": "triangle",
           "atMs": 44,
           "durationMs": 35,
-          "gain": 0.1,
+          "gain": 0.3,
           "pitch": [
             {
               "at": 0,
@@ -2322,8 +2666,44 @@ export const defaultPresentation = {
               "value": 0
             }
           ]
+        },
+        {
+          "wave": "triangle",
+          "atMs": 35,
+          "durationMs": 46,
+          "gain": 0.13,
+          "pitch": [
+            {
+              "at": 0,
+              "value": 670
+            },
+            {
+              "at": 1,
+              "value": 370,
+              "curve": "exponential"
+            }
+          ],
+          "envelope": [
+            {
+              "at": 0,
+              "value": 0
+            },
+            {
+              "at": 0.05,
+              "value": 1
+            },
+            {
+              "at": 0.36,
+              "value": 0.56
+            },
+            {
+              "at": 1,
+              "value": 0
+            }
+          ]
         }
-      ]
+      ],
+      "trimDb": 6
     },
     "smoke_hiss": {
       "name": "煙幕の噴出",
@@ -2334,7 +2714,7 @@ export const defaultPresentation = {
           "wave": "noise",
           "atMs": 0,
           "durationMs": 260,
-          "gain": 0.16,
+          "gain": 0.448,
           "pitch": [
             {
               "at": 0,
@@ -2375,7 +2755,8 @@ export const defaultPresentation = {
             ]
           }
         }
-      ]
+      ],
+      "trimDb": 8
     },
     "soot_scrape": {
       "name": "尾で煤を集める音",
@@ -2386,7 +2767,7 @@ export const defaultPresentation = {
           "wave": "noise",
           "atMs": 0,
           "durationMs": 190,
-          "gain": 0.14,
+          "gain": 0.462,
           "pitch": [
             {
               "at": 0,
@@ -2426,8 +2807,44 @@ export const defaultPresentation = {
               }
             ]
           }
+        },
+        {
+          "wave": "triangle",
+          "atMs": 12,
+          "durationMs": 98,
+          "gain": 0.12,
+          "pitch": [
+            {
+              "at": 0,
+              "value": 320
+            },
+            {
+              "at": 1,
+              "value": 146,
+              "curve": "exponential"
+            }
+          ],
+          "envelope": [
+            {
+              "at": 0,
+              "value": 0
+            },
+            {
+              "at": 0.05,
+              "value": 1
+            },
+            {
+              "at": 0.36,
+              "value": 0.56
+            },
+            {
+              "at": 1,
+              "value": 0
+            }
+          ]
         }
-      ]
+      ],
+      "trimDb": 10
     },
     "log_light": {
       "name": "流木一本目",
@@ -2438,7 +2855,7 @@ export const defaultPresentation = {
           "wave": "triangle",
           "atMs": 0,
           "durationMs": 83,
-          "gain": 0.18,
+          "gain": 0.432,
           "pitch": [
             {
               "at": 0,
@@ -2464,7 +2881,8 @@ export const defaultPresentation = {
             }
           ]
         }
-      ]
+      ],
+      "trimDb": 5
     },
     "log_heavy": {
       "name": "流木二本目",
@@ -2475,7 +2893,7 @@ export const defaultPresentation = {
           "wave": "triangle",
           "atMs": 0,
           "durationMs": 147,
-          "gain": 0.19,
+          "gain": 0.38,
           "pitch": [
             {
               "at": 0,
@@ -2505,7 +2923,7 @@ export const defaultPresentation = {
           "wave": "triangle",
           "atMs": 7,
           "durationMs": 55,
-          "gain": 0.06,
+          "gain": 0.12,
           "pitch": [
             {
               "at": 0,
@@ -2531,7 +2949,8 @@ export const defaultPresentation = {
             }
           ]
         }
-      ]
+      ],
+      "trimDb": 5
     },
     "dam_surge": {
       "name": "堰から走る水",
@@ -2542,7 +2961,7 @@ export const defaultPresentation = {
           "wave": "noise",
           "atMs": 0,
           "durationMs": 300,
-          "gain": 0.17,
+          "gain": 0.476,
           "pitch": [
             {
               "at": 0,
@@ -2582,8 +3001,44 @@ export const defaultPresentation = {
               }
             ]
           }
+        },
+        {
+          "wave": "triangle",
+          "atMs": 10,
+          "durationMs": 172,
+          "gain": 0.24,
+          "pitch": [
+            {
+              "at": 0,
+              "value": 230
+            },
+            {
+              "at": 1,
+              "value": 120,
+              "curve": "exponential"
+            }
+          ],
+          "envelope": [
+            {
+              "at": 0,
+              "value": 0
+            },
+            {
+              "at": 0.05,
+              "value": 1
+            },
+            {
+              "at": 0.36,
+              "value": 0.56
+            },
+            {
+              "at": 1,
+              "value": 0
+            }
+          ]
         }
-      ]
+      ],
+      "trimDb": 9
     },
     "wick_spark": {
       "name": "灯芯の点火",
@@ -2594,7 +3049,7 @@ export const defaultPresentation = {
           "wave": "noise",
           "atMs": 0,
           "durationMs": 90,
-          "gain": 0.13,
+          "gain": 0.468,
           "pitch": [
             {
               "at": 0,
@@ -2634,8 +3089,44 @@ export const defaultPresentation = {
               }
             ]
           }
+        },
+        {
+          "wave": "triangle",
+          "atMs": 6,
+          "durationMs": 54,
+          "gain": 0.16,
+          "pitch": [
+            {
+              "at": 0,
+              "value": 1430
+            },
+            {
+              "at": 1,
+              "value": 610,
+              "curve": "exponential"
+            }
+          ],
+          "envelope": [
+            {
+              "at": 0,
+              "value": 0
+            },
+            {
+              "at": 0.05,
+              "value": 1
+            },
+            {
+              "at": 0.36,
+              "value": 0.56
+            },
+            {
+              "at": 1,
+              "value": 0
+            }
+          ]
         }
-      ]
+      ],
+      "trimDb": 12
     },
     "ally_cast_start": {
       "name": "味方の詠唱・三音",
@@ -2646,7 +3137,7 @@ export const defaultPresentation = {
           "wave": "square",
           "atMs": 0,
           "durationMs": 25,
-          "gain": 0.068,
+          "gain": 0.136,
           "pitch": [
             {
               "at": 0,
@@ -2680,7 +3171,7 @@ export const defaultPresentation = {
           "wave": "square",
           "atMs": 32,
           "durationMs": 24,
-          "gain": 0.075,
+          "gain": 0.15,
           "pitch": [
             {
               "at": 0,
@@ -2714,7 +3205,7 @@ export const defaultPresentation = {
           "wave": "triangle",
           "atMs": 64,
           "durationMs": 49,
-          "gain": 0.16,
+          "gain": 0.32,
           "pitch": [
             {
               "at": 0,
@@ -2744,7 +3235,8 @@ export const defaultPresentation = {
             }
           ]
         }
-      ]
+      ],
+      "trimDb": 2
     },
     "enemy_cast_start": {
       "name": "敵の詠唱・三音",
@@ -2755,7 +3247,7 @@ export const defaultPresentation = {
           "wave": "square",
           "atMs": 0,
           "durationMs": 25,
-          "gain": 0.068,
+          "gain": 0.136,
           "pitch": [
             {
               "at": 0,
@@ -2789,7 +3281,7 @@ export const defaultPresentation = {
           "wave": "square",
           "atMs": 32,
           "durationMs": 24,
-          "gain": 0.075,
+          "gain": 0.15,
           "pitch": [
             {
               "at": 0,
@@ -2823,7 +3315,7 @@ export const defaultPresentation = {
           "wave": "triangle",
           "atMs": 64,
           "durationMs": 49,
-          "gain": 0.16,
+          "gain": 0.32,
           "pitch": [
             {
               "at": 0,
@@ -2853,7 +3345,8 @@ export const defaultPresentation = {
             }
           ]
         }
-      ]
+      ],
+      "trimDb": 2
     },
     "attack_spell_charge": {
       "name": "攻撃魔法の溜め",
@@ -2864,7 +3357,7 @@ export const defaultPresentation = {
           "wave": "triangle",
           "atMs": 0,
           "durationMs": 110,
-          "gain": 0.26,
+          "gain": 0.39,
           "pitch": [
             {
               "at": 0,
@@ -2899,7 +3392,7 @@ export const defaultPresentation = {
           "wave": "sawtooth",
           "atMs": 0,
           "durationMs": 88,
-          "gain": 0.08,
+          "gain": 0.12,
           "pitch": [
             {
               "at": 0,
@@ -2930,7 +3423,8 @@ export const defaultPresentation = {
             }
           ]
         }
-      ]
+      ],
+      "trimDb": 4
     },
     "arrow_impact": {
       "name": "矢が食い込む衝撃",
@@ -2941,7 +3435,7 @@ export const defaultPresentation = {
           "wave": "triangle",
           "atMs": 0,
           "durationMs": 165,
-          "gain": 0.32,
+          "gain": 0.4416,
           "pitch": [
             {
               "at": 0,
@@ -2976,7 +3470,7 @@ export const defaultPresentation = {
           "wave": "square",
           "atMs": 0,
           "durationMs": 85,
-          "gain": 0.096,
+          "gain": 0.1325,
           "pitch": [
             {
               "at": 0,
@@ -3007,7 +3501,8 @@ export const defaultPresentation = {
             }
           ]
         }
-      ]
+      ],
+      "trimDb": 5
     }
   },
   "particles": {
