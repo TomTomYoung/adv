@@ -130,7 +130,7 @@ export function decorateFeedback(feedback,design,catalogs={}){
   return {...feedback,decorated:true,events:events.sort((a,b)=>a.at-b.at)};
 }
 export function feedbackDuration(feedback,design,effects={}){
-  return Math.max(0,...(feedback?.events??[]).map(e=>e.at+Math.max(240,
+  return Math.max(0,...(feedback?.events??[]).map(e=>e.at+Math.max(240,e.sound?.durationMs??0,
     ...(e.effects??[]).map(id=>effectDuration(effects[id])),profileDuration(design.profiles[e.synth]),
     design.particles[e.particles]?.durationMs??0,design.paths[e.path]?.durationMs??0,
     e.phase!=='presentation'&&e.targets?.some(t=>t.damage>0||t.healing>0)?620:0)));

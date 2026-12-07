@@ -315,14 +315,15 @@ try{
     await page.click('#stop');
   }
   await page.locator('a[href*="search=se_skill_"]').click();
-  await page.waitForFunction(()=>document.querySelector('#count').textContent==='33件');
+  const skillSoundCount=Object.keys(JSON.parse(await fs.readFile(path.join(root,'data/sounds.json'),'utf8'))).filter(id=>id.startsWith('se_skill_')).length;
+  await page.waitForFunction(n=>document.querySelector('#count').textContent===n+'件',skillSoundCount);
   for(const row of await page.locator('.row').all()){
     await row.click();await page.click('#preview');
     await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('終了'));
   }
   await page.fill('#search','祓いの光');
   assert.equal(await page.locator('#identifier').textContent(),'se_skill_light');
-  checks.push('all 33 skill and weapon WAVs play to completion and can be found by skill name');
+  checks.push('all '+skillSoundCount+' skill and weapon WAVs play to completion and can be found by skill name');
   const sampleUrl=`http://127.0.0.1:${server.address().port}/sound-library.html?kind=sample&result=miss#catalog`;
   await page.goto(sampleUrl);await page.waitForFunction(()=>!document.querySelector('#attack').disabled);
   assert.equal(await page.locator('.row').count(),10);assert.equal(await page.inputValue('#result'),'miss');

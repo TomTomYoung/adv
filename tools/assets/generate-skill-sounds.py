@@ -9,6 +9,8 @@ import json
 import sys
 import wave
 
+from battle_phrase_scores import render as render_battle_phrases
+
 RATE = 32000
 DEST = Path(__file__).resolve().parents[2] / 'assets/audio/se'
 
@@ -65,9 +67,10 @@ class Clip:
                    .98 * weight, 1.85, .31)
         self.layer('noise', start, length * .28, edge, edge * .22, .62 * weight, 2.4)
 
-    def save(self, destination=DEST):
+    def save(self, destination=DEST, peak_meter=None):
         shaped = [tanh(1.2 * value) for value in self.samples]
-        scale = .88 * 32767 / max(map(abs, shaped))
+        peak = peak_meter(shaped) if peak_meter else max(map(abs, shaped))
+        scale = .88 * 32767 / peak
         frames = array('h', (round(x * scale) for x in shaped))
         if sys.byteorder != 'little':
             frames.byteswap()
@@ -330,7 +333,7 @@ def attack_phrases(destination):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--only', choices=('weapon-contacts', 'previous-weapon-contacts', 'attack-phrases'))
+    parser.add_argument('--only', choices=('weapon-contacts', 'previous-weapon-contacts', 'attack-phrases', 'monster-magic-phrases'))
     parser.add_argument('--output', type=Path)
     args = parser.parse_args()
     if args.only == 'previous-weapon-contacts' and args.output is None:
@@ -340,7 +343,10 @@ if __name__ == '__main__':
     destination = args.output or DEST
     destination.mkdir(parents=True, exist_ok=True)
     phrase_dir = DEST.parent / 'attack-phrases/v2'
-    if args.only == 'attack-phrases':
+    new_phrases = DEST.parent / 'battle-phrases/v1'
+    if args.only == 'monster-magic-phrases':
+        render_battle_phrases(Clip, args.output or new_phrases)
+    elif args.only == 'attack-phrases':
         attack_phrases(args.output or phrase_dir)
     elif args.only == 'previous-weapon-contacts':
         restore_weapon_contacts(destination)
@@ -351,5 +357,6 @@ if __name__ == '__main__':
             elemental()
             support()
             attack_phrases(phrase_dir)
+            render_battle_phrases(Clip, new_phrases)
         for name, recipe in WEAPON_CONTACTS.items():
             render_recipe(name, recipe, destination)

@@ -52463,6 +52463,2576 @@ export const referenceData={
     {
       "file": "presentation.json",
       "path": [
+        "cues",
+        "phrase_return_rip_skill_cleave_series",
+        "effects",
+        0
+      ],
+      "kind": "effects",
+      "id": "strike_slash"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_return_rip_skill_cleave_series",
+        "effects",
+        1
+      ],
+      "kind": "effects",
+      "id": "split_diagonal"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_return_rip_skill_cleave_series",
+        "sound"
+      ],
+      "kind": "sounds",
+      "id": "se_skill_return_rip"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_return_rip_skill_cleave_series",
+        "battle",
+        "anticipation"
+      ],
+      "kind": "effects",
+      "id": "enemy_advance"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_return_rip_skill_cleave_series",
+        "battle",
+        "actorAnticipation"
+      ],
+      "kind": "effects",
+      "id": "actor_strike"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_return_rip_skill_thrust",
+        "effects",
+        0
+      ],
+      "kind": "effects",
+      "id": "strike_pierce"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_return_rip_skill_thrust",
+        "effects",
+        1
+      ],
+      "kind": "effects",
+      "id": "recoil_pierce"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_return_rip_skill_thrust",
+        "sound"
+      ],
+      "kind": "sounds",
+      "id": "se_skill_return_rip"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_return_rip_skill_thrust",
+        "battle",
+        "anticipation"
+      ],
+      "kind": "effects",
+      "id": "enemy_advance"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_return_rip_skill_thrust",
+        "battle",
+        "actorAnticipation"
+      ],
+      "kind": "effects",
+      "id": "actor_strike"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_saw_lock_phrase_saw_impact",
+        "effects",
+        0
+      ],
+      "kind": "effects",
+      "id": "strike_slash"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_saw_lock_phrase_saw_impact",
+        "effects",
+        1
+      ],
+      "kind": "effects",
+      "id": "split_diagonal"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_saw_lock_phrase_saw_impact",
+        "sound"
+      ],
+      "kind": "sounds",
+      "id": "se_skill_saw_lock"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_saw_lock_phrase_saw_impact",
+        "battle",
+        "anticipation"
+      ],
+      "kind": "effects",
+      "id": "enemy_advance"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_saw_lock_phrase_saw_impact",
+        "battle",
+        "actorAnticipation"
+      ],
+      "kind": "effects",
+      "id": "actor_strike"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_blade_bind_phrase_sweeping_slash",
+        "effects",
+        0
+      ],
+      "kind": "effects",
+      "id": "strike_slash"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_blade_bind_phrase_sweeping_slash",
+        "effects",
+        1
+      ],
+      "kind": "effects",
+      "id": "split_diagonal"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_blade_bind_phrase_sweeping_slash",
+        "sound"
+      ],
+      "kind": "sounds",
+      "id": "se_skill_blade_bind"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_blade_bind_phrase_sweeping_slash",
+        "battle",
+        "anticipation"
+      ],
+      "kind": "effects",
+      "id": "enemy_advance"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_blade_bind_phrase_sweeping_slash",
+        "battle",
+        "actorAnticipation"
+      ],
+      "kind": "effects",
+      "id": "actor_strike"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_whirl_edge_skill_thrust_series",
+        "effects",
+        0
+      ],
+      "kind": "effects",
+      "id": "strike_pierce"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_whirl_edge_skill_thrust_series",
+        "effects",
+        1
+      ],
+      "kind": "effects",
+      "id": "recoil_pierce"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_whirl_edge_skill_thrust_series",
+        "sound"
+      ],
+      "kind": "sounds",
+      "id": "se_skill_whirl_edge"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_whirl_edge_skill_thrust_series",
+        "battle",
+        "anticipation"
+      ],
+      "kind": "effects",
+      "id": "enemy_advance"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_whirl_edge_skill_thrust_series",
+        "battle",
+        "actorAnticipation"
+      ],
+      "kind": "effects",
+      "id": "actor_strike"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_shield_crack_skill_smash",
+        "effects",
+        0
+      ],
+      "kind": "effects",
+      "id": "strike_blunt"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_shield_crack_skill_smash",
+        "effects",
+        1
+      ],
+      "kind": "effects",
+      "id": "recoil_blunt"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_shield_crack_skill_smash",
+        "sound"
+      ],
+      "kind": "sounds",
+      "id": "se_skill_shield_crack"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_shield_crack_skill_smash",
+        "battle",
+        "anticipation"
+      ],
+      "kind": "effects",
+      "id": "enemy_advance"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_shield_crack_skill_smash",
+        "battle",
+        "actorAnticipation"
+      ],
+      "kind": "effects",
+      "id": "actor_strike"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_crushing_fist_skill_thrust",
+        "effects",
+        0
+      ],
+      "kind": "effects",
+      "id": "strike_pierce"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_crushing_fist_skill_thrust",
+        "effects",
+        1
+      ],
+      "kind": "effects",
+      "id": "recoil_pierce"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_crushing_fist_skill_thrust",
+        "sound"
+      ],
+      "kind": "sounds",
+      "id": "se_skill_crushing_fist"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_crushing_fist_skill_thrust",
+        "battle",
+        "anticipation"
+      ],
+      "kind": "effects",
+      "id": "enemy_advance"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_crushing_fist_skill_thrust",
+        "battle",
+        "actorAnticipation"
+      ],
+      "kind": "effects",
+      "id": "actor_strike"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_crushing_fist_skill_smash_series",
+        "effects",
+        0
+      ],
+      "kind": "effects",
+      "id": "strike_blunt"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_crushing_fist_skill_smash_series",
+        "effects",
+        1
+      ],
+      "kind": "effects",
+      "id": "recoil_blunt"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_crushing_fist_skill_smash_series",
+        "sound"
+      ],
+      "kind": "sounds",
+      "id": "se_skill_crushing_fist"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_crushing_fist_skill_smash_series",
+        "battle",
+        "anticipation"
+      ],
+      "kind": "effects",
+      "id": "enemy_advance"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_crushing_fist_skill_smash_series",
+        "battle",
+        "actorAnticipation"
+      ],
+      "kind": "effects",
+      "id": "actor_strike"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_rockfall_skill_cleave",
+        "effects",
+        0
+      ],
+      "kind": "effects",
+      "id": "strike_slash"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_rockfall_skill_cleave",
+        "effects",
+        1
+      ],
+      "kind": "effects",
+      "id": "split_diagonal"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_rockfall_skill_cleave",
+        "sound"
+      ],
+      "kind": "sounds",
+      "id": "se_skill_rockfall"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_rockfall_skill_cleave",
+        "battle",
+        "anticipation"
+      ],
+      "kind": "effects",
+      "id": "enemy_advance"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_rockfall_skill_cleave",
+        "battle",
+        "actorAnticipation"
+      ],
+      "kind": "effects",
+      "id": "actor_strike"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_rockfall_skill_smash",
+        "effects",
+        0
+      ],
+      "kind": "effects",
+      "id": "strike_blunt"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_rockfall_skill_smash",
+        "effects",
+        1
+      ],
+      "kind": "effects",
+      "id": "recoil_blunt"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_rockfall_skill_smash",
+        "sound"
+      ],
+      "kind": "sounds",
+      "id": "se_skill_rockfall"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_rockfall_skill_smash",
+        "battle",
+        "anticipation"
+      ],
+      "kind": "effects",
+      "id": "enemy_advance"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_rockfall_skill_smash",
+        "battle",
+        "actorAnticipation"
+      ],
+      "kind": "effects",
+      "id": "actor_strike"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_plate_dent_phrase_drum_smash",
+        "effects",
+        0
+      ],
+      "kind": "effects",
+      "id": "strike_blunt"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_plate_dent_phrase_drum_smash",
+        "effects",
+        1
+      ],
+      "kind": "effects",
+      "id": "recoil_blunt"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_plate_dent_phrase_drum_smash",
+        "sound"
+      ],
+      "kind": "sounds",
+      "id": "se_skill_plate_dent"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_plate_dent_phrase_drum_smash",
+        "battle",
+        "anticipation"
+      ],
+      "kind": "effects",
+      "id": "enemy_advance"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_plate_dent_phrase_drum_smash",
+        "battle",
+        "actorAnticipation"
+      ],
+      "kind": "effects",
+      "id": "actor_strike"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_barb_pull_skill_thrust",
+        "effects",
+        0
+      ],
+      "kind": "effects",
+      "id": "strike_pierce"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_barb_pull_skill_thrust",
+        "effects",
+        1
+      ],
+      "kind": "effects",
+      "id": "recoil_pierce"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_barb_pull_skill_thrust",
+        "sound"
+      ],
+      "kind": "sounds",
+      "id": "se_skill_barb_pull"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_barb_pull_skill_thrust",
+        "battle",
+        "anticipation"
+      ],
+      "kind": "effects",
+      "id": "enemy_advance"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_barb_pull_skill_thrust",
+        "battle",
+        "actorAnticipation"
+      ],
+      "kind": "effects",
+      "id": "actor_strike"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_buried_blast_skill_fire",
+        "effects",
+        0
+      ],
+      "kind": "effects",
+      "id": "fire_burst"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_buried_blast_skill_fire",
+        "effects",
+        1
+      ],
+      "kind": "effects",
+      "id": "hit_shake"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_buried_blast_skill_fire",
+        "sound"
+      ],
+      "kind": "sounds",
+      "id": "se_skill_buried_blast"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_buried_blast_skill_fire",
+        "battle",
+        "anticipation"
+      ],
+      "kind": "effects",
+      "id": "enemy_advance"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_buried_blast_skill_fire",
+        "battle",
+        "actorAnticipation"
+      ],
+      "kind": "effects",
+      "id": "actor_cast"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_screw_pierce_skill_thrust",
+        "effects",
+        0
+      ],
+      "kind": "effects",
+      "id": "strike_pierce"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_screw_pierce_skill_thrust",
+        "effects",
+        1
+      ],
+      "kind": "effects",
+      "id": "recoil_pierce"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_screw_pierce_skill_thrust",
+        "sound"
+      ],
+      "kind": "sounds",
+      "id": "se_skill_screw_pierce"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_screw_pierce_skill_thrust",
+        "battle",
+        "anticipation"
+      ],
+      "kind": "effects",
+      "id": "enemy_advance"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_screw_pierce_skill_thrust",
+        "battle",
+        "actorAnticipation"
+      ],
+      "kind": "effects",
+      "id": "actor_strike"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_bank_blade_skill_volley",
+        "effects",
+        0
+      ],
+      "kind": "effects",
+      "id": "strike_pierce"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_bank_blade_skill_volley",
+        "effects",
+        1
+      ],
+      "kind": "effects",
+      "id": "recoil_pierce"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_bank_blade_skill_volley",
+        "sound"
+      ],
+      "kind": "sounds",
+      "id": "se_skill_bank_blade"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_bank_blade_skill_volley",
+        "battle",
+        "anticipation"
+      ],
+      "kind": "effects",
+      "id": "enemy_advance"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_bank_blade_skill_volley",
+        "battle",
+        "actorAnticipation"
+      ],
+      "kind": "effects",
+      "id": "actor_cast"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_bank_blade_skill_volley",
+        "battle",
+        "projectile"
+      ],
+      "kind": "effects",
+      "id": "arrow_flight"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_parry_return_skill_thrust",
+        "effects",
+        0
+      ],
+      "kind": "effects",
+      "id": "strike_pierce"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_parry_return_skill_thrust",
+        "effects",
+        1
+      ],
+      "kind": "effects",
+      "id": "recoil_pierce"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_parry_return_skill_thrust",
+        "sound"
+      ],
+      "kind": "sounds",
+      "id": "se_skill_parry_return"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_parry_return_skill_thrust",
+        "battle",
+        "anticipation"
+      ],
+      "kind": "effects",
+      "id": "enemy_advance"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_parry_return_skill_thrust",
+        "battle",
+        "actorAnticipation"
+      ],
+      "kind": "effects",
+      "id": "actor_strike"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_disarm_ring_skill_cleave",
+        "effects",
+        0
+      ],
+      "kind": "effects",
+      "id": "strike_slash"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_disarm_ring_skill_cleave",
+        "effects",
+        1
+      ],
+      "kind": "effects",
+      "id": "split_diagonal"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_disarm_ring_skill_cleave",
+        "sound"
+      ],
+      "kind": "sounds",
+      "id": "se_skill_disarm_ring"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_disarm_ring_skill_cleave",
+        "battle",
+        "anticipation"
+      ],
+      "kind": "effects",
+      "id": "enemy_advance"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_disarm_ring_skill_cleave",
+        "battle",
+        "actorAnticipation"
+      ],
+      "kind": "effects",
+      "id": "actor_strike"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_chain_haul_skill_smash",
+        "effects",
+        0
+      ],
+      "kind": "effects",
+      "id": "strike_blunt"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_chain_haul_skill_smash",
+        "effects",
+        1
+      ],
+      "kind": "effects",
+      "id": "recoil_blunt"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_chain_haul_skill_smash",
+        "sound"
+      ],
+      "kind": "sounds",
+      "id": "se_skill_chain_haul"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_chain_haul_skill_smash",
+        "battle",
+        "anticipation"
+      ],
+      "kind": "effects",
+      "id": "enemy_advance"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_chain_haul_skill_smash",
+        "battle",
+        "actorAnticipation"
+      ],
+      "kind": "effects",
+      "id": "actor_strike"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_chain_haul_skill_thrust",
+        "effects",
+        0
+      ],
+      "kind": "effects",
+      "id": "strike_pierce"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_chain_haul_skill_thrust",
+        "effects",
+        1
+      ],
+      "kind": "effects",
+      "id": "recoil_pierce"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_chain_haul_skill_thrust",
+        "sound"
+      ],
+      "kind": "sounds",
+      "id": "se_skill_chain_haul"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_chain_haul_skill_thrust",
+        "battle",
+        "anticipation"
+      ],
+      "kind": "effects",
+      "id": "enemy_advance"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_chain_haul_skill_thrust",
+        "battle",
+        "actorAnticipation"
+      ],
+      "kind": "effects",
+      "id": "actor_strike"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_ice_fracture_skill_glacier",
+        "effects",
+        0
+      ],
+      "kind": "effects",
+      "id": "ice_shards"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_ice_fracture_skill_glacier",
+        "effects",
+        1
+      ],
+      "kind": "effects",
+      "id": "skew"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_ice_fracture_skill_glacier",
+        "sound"
+      ],
+      "kind": "sounds",
+      "id": "se_skill_ice_fracture"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_ice_fracture_skill_glacier",
+        "battle",
+        "anticipation"
+      ],
+      "kind": "effects",
+      "id": "enemy_advance"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_ice_fracture_skill_glacier",
+        "battle",
+        "actorAnticipation"
+      ],
+      "kind": "effects",
+      "id": "actor_cast"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_ice_fracture_skill_ice",
+        "effects",
+        0
+      ],
+      "kind": "effects",
+      "id": "ice_shards"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_ice_fracture_skill_ice",
+        "effects",
+        1
+      ],
+      "kind": "effects",
+      "id": "skew"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_ice_fracture_skill_ice",
+        "sound"
+      ],
+      "kind": "sounds",
+      "id": "se_skill_ice_fracture"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_ice_fracture_skill_ice",
+        "battle",
+        "anticipation"
+      ],
+      "kind": "effects",
+      "id": "enemy_advance"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_ice_fracture_skill_ice",
+        "battle",
+        "actorAnticipation"
+      ],
+      "kind": "effects",
+      "id": "actor_cast"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_arc_snap_skill_bolt",
+        "effects",
+        0
+      ],
+      "kind": "effects",
+      "id": "lightning_arc"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_arc_snap_skill_bolt",
+        "effects",
+        1
+      ],
+      "kind": "effects",
+      "id": "hit_shake"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_arc_snap_skill_bolt",
+        "sound"
+      ],
+      "kind": "sounds",
+      "id": "se_skill_arc_snap"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_arc_snap_skill_bolt",
+        "battle",
+        "anticipation"
+      ],
+      "kind": "effects",
+      "id": "enemy_advance"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_arc_snap_skill_bolt",
+        "battle",
+        "actorAnticipation"
+      ],
+      "kind": "effects",
+      "id": "actor_cast"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_oil_ignite_skill_fire",
+        "effects",
+        0
+      ],
+      "kind": "effects",
+      "id": "fire_burst"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_oil_ignite_skill_fire",
+        "effects",
+        1
+      ],
+      "kind": "effects",
+      "id": "hit_shake"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_oil_ignite_skill_fire",
+        "sound"
+      ],
+      "kind": "sounds",
+      "id": "se_skill_oil_ignite"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_oil_ignite_skill_fire",
+        "battle",
+        "anticipation"
+      ],
+      "kind": "effects",
+      "id": "enemy_advance"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_oil_ignite_skill_fire",
+        "battle",
+        "actorAnticipation"
+      ],
+      "kind": "effects",
+      "id": "actor_cast"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_sticky_snap_skill_smash",
+        "effects",
+        0
+      ],
+      "kind": "effects",
+      "id": "strike_blunt"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_sticky_snap_skill_smash",
+        "effects",
+        1
+      ],
+      "kind": "effects",
+      "id": "recoil_blunt"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_sticky_snap_skill_smash",
+        "sound"
+      ],
+      "kind": "sounds",
+      "id": "se_skill_sticky_snap"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_sticky_snap_skill_smash",
+        "battle",
+        "anticipation"
+      ],
+      "kind": "effects",
+      "id": "enemy_advance"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_sticky_snap_skill_smash",
+        "battle",
+        "actorAnticipation"
+      ],
+      "kind": "effects",
+      "id": "actor_strike"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_bee_dive_skill_thrust",
+        "effects",
+        0
+      ],
+      "kind": "effects",
+      "id": "strike_pierce"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_bee_dive_skill_thrust",
+        "effects",
+        1
+      ],
+      "kind": "effects",
+      "id": "recoil_pierce"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_bee_dive_skill_thrust",
+        "sound"
+      ],
+      "kind": "sounds",
+      "id": "se_skill_bee_dive"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_bee_dive_skill_thrust",
+        "battle",
+        "anticipation"
+      ],
+      "kind": "effects",
+      "id": "enemy_advance"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_bee_dive_skill_thrust",
+        "battle",
+        "actorAnticipation"
+      ],
+      "kind": "effects",
+      "id": "actor_strike"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_fuse_line_skill_fire",
+        "effects",
+        0
+      ],
+      "kind": "effects",
+      "id": "fire_burst"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_fuse_line_skill_fire",
+        "effects",
+        1
+      ],
+      "kind": "effects",
+      "id": "hit_shake"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_fuse_line_skill_fire",
+        "sound"
+      ],
+      "kind": "sounds",
+      "id": "se_skill_fuse_line"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_fuse_line_skill_fire",
+        "battle",
+        "anticipation"
+      ],
+      "kind": "effects",
+      "id": "enemy_advance"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_fuse_line_skill_fire",
+        "battle",
+        "actorAnticipation"
+      ],
+      "kind": "effects",
+      "id": "actor_cast"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_fire_crown_skill_fire",
+        "effects",
+        0
+      ],
+      "kind": "effects",
+      "id": "fire_burst"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_fire_crown_skill_fire",
+        "effects",
+        1
+      ],
+      "kind": "effects",
+      "id": "hit_shake"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_fire_crown_skill_fire",
+        "sound"
+      ],
+      "kind": "sounds",
+      "id": "se_skill_fire_crown"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_fire_crown_skill_fire",
+        "battle",
+        "anticipation"
+      ],
+      "kind": "effects",
+      "id": "enemy_advance"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_fire_crown_skill_fire",
+        "battle",
+        "actorAnticipation"
+      ],
+      "kind": "effects",
+      "id": "actor_cast"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_frost_stitch_skill_ice",
+        "effects",
+        0
+      ],
+      "kind": "effects",
+      "id": "ice_shards"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_frost_stitch_skill_ice",
+        "effects",
+        1
+      ],
+      "kind": "effects",
+      "id": "skew"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_frost_stitch_skill_ice",
+        "sound"
+      ],
+      "kind": "sounds",
+      "id": "se_skill_frost_stitch"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_frost_stitch_skill_ice",
+        "battle",
+        "anticipation"
+      ],
+      "kind": "effects",
+      "id": "enemy_advance"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_frost_stitch_skill_ice",
+        "battle",
+        "actorAnticipation"
+      ],
+      "kind": "effects",
+      "id": "actor_cast"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_frost_stitch_skill_glacier",
+        "effects",
+        0
+      ],
+      "kind": "effects",
+      "id": "ice_shards"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_frost_stitch_skill_glacier",
+        "effects",
+        1
+      ],
+      "kind": "effects",
+      "id": "skew"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_frost_stitch_skill_glacier",
+        "sound"
+      ],
+      "kind": "sounds",
+      "id": "se_skill_frost_stitch"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_frost_stitch_skill_glacier",
+        "battle",
+        "anticipation"
+      ],
+      "kind": "effects",
+      "id": "enemy_advance"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_frost_stitch_skill_glacier",
+        "battle",
+        "actorAnticipation"
+      ],
+      "kind": "effects",
+      "id": "actor_cast"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_forked_arc_skill_bolt",
+        "effects",
+        0
+      ],
+      "kind": "effects",
+      "id": "lightning_arc"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_forked_arc_skill_bolt",
+        "effects",
+        1
+      ],
+      "kind": "effects",
+      "id": "hit_shake"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_forked_arc_skill_bolt",
+        "sound"
+      ],
+      "kind": "sounds",
+      "id": "se_skill_forked_arc"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_forked_arc_skill_bolt",
+        "battle",
+        "anticipation"
+      ],
+      "kind": "effects",
+      "id": "enemy_advance"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_forked_arc_skill_bolt",
+        "battle",
+        "actorAnticipation"
+      ],
+      "kind": "effects",
+      "id": "actor_cast"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_forked_arc_phrase_storm_rumble",
+        "effects",
+        0
+      ],
+      "kind": "effects",
+      "id": "lightning_arc"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_forked_arc_phrase_storm_rumble",
+        "effects",
+        1
+      ],
+      "kind": "effects",
+      "id": "hit_shake"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_forked_arc_phrase_storm_rumble",
+        "sound"
+      ],
+      "kind": "sounds",
+      "id": "se_skill_forked_arc"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_forked_arc_phrase_storm_rumble",
+        "battle",
+        "anticipation"
+      ],
+      "kind": "effects",
+      "id": "enemy_advance"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_forked_arc_phrase_storm_rumble",
+        "battle",
+        "actorAnticipation"
+      ],
+      "kind": "effects",
+      "id": "actor_cast"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_water_lance_skill_tide",
+        "effects",
+        0
+      ],
+      "kind": "effects",
+      "id": "impact_burst"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_water_lance_skill_tide",
+        "effects",
+        1
+      ],
+      "kind": "effects",
+      "id": "hit_shake"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_water_lance_skill_tide",
+        "sound"
+      ],
+      "kind": "sounds",
+      "id": "se_skill_water_lance"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_water_lance_skill_tide",
+        "battle",
+        "anticipation"
+      ],
+      "kind": "effects",
+      "id": "enemy_advance"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_water_lance_skill_tide",
+        "battle",
+        "actorAnticipation"
+      ],
+      "kind": "effects",
+      "id": "actor_strike"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_tidal_wall_skill_tide",
+        "effects",
+        0
+      ],
+      "kind": "effects",
+      "id": "impact_burst"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_tidal_wall_skill_tide",
+        "effects",
+        1
+      ],
+      "kind": "effects",
+      "id": "hit_shake"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_tidal_wall_skill_tide",
+        "sound"
+      ],
+      "kind": "sounds",
+      "id": "se_skill_tidal_wall"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_tidal_wall_skill_tide",
+        "battle",
+        "anticipation"
+      ],
+      "kind": "effects",
+      "id": "enemy_advance"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_tidal_wall_skill_tide",
+        "battle",
+        "actorAnticipation"
+      ],
+      "kind": "effects",
+      "id": "actor_strike"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_wind_shear_skill_fire",
+        "effects",
+        0
+      ],
+      "kind": "effects",
+      "id": "fire_burst"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_wind_shear_skill_fire",
+        "effects",
+        1
+      ],
+      "kind": "effects",
+      "id": "hit_shake"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_wind_shear_skill_fire",
+        "sound"
+      ],
+      "kind": "sounds",
+      "id": "se_skill_wind_shear"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_wind_shear_skill_fire",
+        "battle",
+        "anticipation"
+      ],
+      "kind": "effects",
+      "id": "enemy_advance"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_wind_shear_skill_fire",
+        "battle",
+        "actorAnticipation"
+      ],
+      "kind": "effects",
+      "id": "actor_cast"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_wind_shear_phrase_storm_rumble",
+        "effects",
+        0
+      ],
+      "kind": "effects",
+      "id": "lightning_arc"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_wind_shear_phrase_storm_rumble",
+        "effects",
+        1
+      ],
+      "kind": "effects",
+      "id": "hit_shake"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_wind_shear_phrase_storm_rumble",
+        "sound"
+      ],
+      "kind": "sounds",
+      "id": "se_skill_wind_shear"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_wind_shear_phrase_storm_rumble",
+        "battle",
+        "anticipation"
+      ],
+      "kind": "effects",
+      "id": "enemy_advance"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_wind_shear_phrase_storm_rumble",
+        "battle",
+        "actorAnticipation"
+      ],
+      "kind": "effects",
+      "id": "actor_cast"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_thorn_rise_skill_root",
+        "effects",
+        0
+      ],
+      "kind": "effects",
+      "id": "heavy_shake"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_thorn_rise_skill_root",
+        "effects",
+        1
+      ],
+      "kind": "effects",
+      "id": "hit_shake"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_thorn_rise_skill_root",
+        "sound"
+      ],
+      "kind": "sounds",
+      "id": "se_skill_thorn_rise"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_thorn_rise_skill_root",
+        "battle",
+        "anticipation"
+      ],
+      "kind": "effects",
+      "id": "enemy_advance"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_thorn_rise_skill_root",
+        "battle",
+        "actorAnticipation"
+      ],
+      "kind": "effects",
+      "id": "actor_strike"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_earth_seal_skill_root",
+        "effects",
+        0
+      ],
+      "kind": "effects",
+      "id": "heavy_shake"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_earth_seal_skill_root",
+        "effects",
+        1
+      ],
+      "kind": "effects",
+      "id": "hit_shake"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_earth_seal_skill_root",
+        "sound"
+      ],
+      "kind": "sounds",
+      "id": "se_skill_earth_seal"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_earth_seal_skill_root",
+        "battle",
+        "anticipation"
+      ],
+      "kind": "effects",
+      "id": "enemy_advance"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_earth_seal_skill_root",
+        "battle",
+        "actorAnticipation"
+      ],
+      "kind": "effects",
+      "id": "actor_strike"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_prism_ray_skill_light",
+        "effects",
+        0
+      ],
+      "kind": "effects",
+      "id": "mana_orbit"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_prism_ray_skill_light",
+        "effects",
+        1
+      ],
+      "kind": "effects",
+      "id": "impact_burst"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_prism_ray_skill_light",
+        "sound"
+      ],
+      "kind": "sounds",
+      "id": "se_skill_prism_ray"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_prism_ray_skill_light",
+        "battle",
+        "anticipation"
+      ],
+      "kind": "effects",
+      "id": "enemy_advance"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_prism_ray_skill_light",
+        "battle",
+        "actorAnticipation"
+      ],
+      "kind": "effects",
+      "id": "actor_cast"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_void_siphon_skill_shadow",
+        "effects",
+        0
+      ],
+      "kind": "effects",
+      "id": "mana_orbit"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_void_siphon_skill_shadow",
+        "effects",
+        1
+      ],
+      "kind": "effects",
+      "id": "skew"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_void_siphon_skill_shadow",
+        "sound"
+      ],
+      "kind": "sounds",
+      "id": "se_skill_void_siphon"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_void_siphon_skill_shadow",
+        "battle",
+        "anticipation"
+      ],
+      "kind": "effects",
+      "id": "enemy_advance"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_void_siphon_skill_shadow",
+        "battle",
+        "actorAnticipation"
+      ],
+      "kind": "effects",
+      "id": "actor_cast"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_void_siphon_skill_drain",
+        "effects",
+        0
+      ],
+      "kind": "effects",
+      "id": "mana_orbit"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_void_siphon_skill_drain",
+        "effects",
+        1
+      ],
+      "kind": "effects",
+      "id": "skew"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_void_siphon_skill_drain",
+        "sound"
+      ],
+      "kind": "sounds",
+      "id": "se_skill_void_siphon"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_void_siphon_skill_drain",
+        "battle",
+        "anticipation"
+      ],
+      "kind": "effects",
+      "id": "enemy_advance"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_void_siphon_skill_drain",
+        "battle",
+        "actorAnticipation"
+      ],
+      "kind": "effects",
+      "id": "actor_cast"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_dawn_heal_skill_heal",
+        "effects",
+        0
+      ],
+      "kind": "effects",
+      "id": "healing_ring"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_dawn_heal_skill_heal",
+        "sound"
+      ],
+      "kind": "sounds",
+      "id": "se_skill_dawn_heal"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_dawn_heal_skill_heal",
+        "battle",
+        "anticipation"
+      ],
+      "kind": "effects",
+      "id": "enemy_advance"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_dawn_heal_skill_heal",
+        "battle",
+        "actorAnticipation"
+      ],
+      "kind": "effects",
+      "id": "actor_cast"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_acid_spit_skill_venom",
+        "effects",
+        0
+      ],
+      "kind": "effects",
+      "id": "poison_cloud"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_acid_spit_skill_venom",
+        "effects",
+        1
+      ],
+      "kind": "effects",
+      "id": "hit_shake"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_acid_spit_skill_venom",
+        "sound"
+      ],
+      "kind": "sounds",
+      "id": "se_skill_acid_spit"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_acid_spit_skill_venom",
+        "battle",
+        "anticipation"
+      ],
+      "kind": "effects",
+      "id": "enemy_advance"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_acid_spit_skill_venom",
+        "battle",
+        "actorAnticipation"
+      ],
+      "kind": "effects",
+      "id": "actor_strike"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_sleep_pollen_skill_venom",
+        "effects",
+        0
+      ],
+      "kind": "effects",
+      "id": "poison_cloud"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_sleep_pollen_skill_venom",
+        "effects",
+        1
+      ],
+      "kind": "effects",
+      "id": "hit_shake"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_sleep_pollen_skill_venom",
+        "sound"
+      ],
+      "kind": "sounds",
+      "id": "se_skill_sleep_pollen"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_sleep_pollen_skill_venom",
+        "battle",
+        "anticipation"
+      ],
+      "kind": "effects",
+      "id": "enemy_advance"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_sleep_pollen_skill_venom",
+        "battle",
+        "actorAnticipation"
+      ],
+      "kind": "effects",
+      "id": "actor_strike"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_sleep_pollen_skill_focus",
+        "effects",
+        0
+      ],
+      "kind": "effects",
+      "id": "squash"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_sleep_pollen_skill_focus",
+        "sound"
+      ],
+      "kind": "sounds",
+      "id": "se_skill_sleep_pollen"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_sleep_pollen_skill_focus",
+        "battle",
+        "anticipation"
+      ],
+      "kind": "effects",
+      "id": "enemy_advance"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_sleep_pollen_skill_focus",
+        "battle",
+        "actorAnticipation"
+      ],
+      "kind": "effects",
+      "id": "actor_cast"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_purify_bell_skill_cleanse",
+        "effects",
+        0
+      ],
+      "kind": "effects",
+      "id": "healing_ring"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_purify_bell_skill_cleanse",
+        "effects",
+        1
+      ],
+      "kind": "effects",
+      "id": "squash"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_purify_bell_skill_cleanse",
+        "sound"
+      ],
+      "kind": "sounds",
+      "id": "se_skill_purify_bell"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_purify_bell_skill_cleanse",
+        "battle",
+        "anticipation"
+      ],
+      "kind": "effects",
+      "id": "enemy_advance"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_purify_bell_skill_cleanse",
+        "battle",
+        "actorAnticipation"
+      ],
+      "kind": "effects",
+      "id": "actor_cast"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_blood_pulse_skill_heal",
+        "effects",
+        0
+      ],
+      "kind": "effects",
+      "id": "healing_ring"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_blood_pulse_skill_heal",
+        "sound"
+      ],
+      "kind": "sounds",
+      "id": "se_skill_blood_pulse"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_blood_pulse_skill_heal",
+        "battle",
+        "anticipation"
+      ],
+      "kind": "effects",
+      "id": "enemy_advance"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_blood_pulse_skill_heal",
+        "battle",
+        "actorAnticipation"
+      ],
+      "kind": "effects",
+      "id": "actor_cast"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_blood_pulse_skill_shadow",
+        "effects",
+        0
+      ],
+      "kind": "effects",
+      "id": "mana_orbit"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_blood_pulse_skill_shadow",
+        "effects",
+        1
+      ],
+      "kind": "effects",
+      "id": "skew"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_blood_pulse_skill_shadow",
+        "sound"
+      ],
+      "kind": "sounds",
+      "id": "se_skill_blood_pulse"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_blood_pulse_skill_shadow",
+        "battle",
+        "anticipation"
+      ],
+      "kind": "effects",
+      "id": "enemy_advance"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_blood_pulse_skill_shadow",
+        "battle",
+        "actorAnticipation"
+      ],
+      "kind": "effects",
+      "id": "actor_cast"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "result_parry_return",
+        "effects",
+        0
+      ],
+      "kind": "effects",
+      "id": "strike_slash"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "result_parry_return",
+        "effects",
+        1
+      ],
+      "kind": "effects",
+      "id": "recoil_slash"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "result_parry_return",
+        "sound"
+      ],
+      "kind": "sounds",
+      "id": "se_skill_parry_return"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "result_parry_return",
+        "battle",
+        "anticipation"
+      ],
+      "kind": "effects",
+      "id": "enemy_advance"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "result_parry_return",
+        "battle",
+        "actorAnticipation"
+      ],
+      "kind": "effects",
+      "id": "actor_strike"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
         "bindings",
         "skills",
         "attack"
@@ -52618,7 +55188,7 @@ export const referenceData={
         "drill_thrust"
       ],
       "kind": "cues",
-      "id": "skill_thrust"
+      "id": "phrase_screw_pierce_skill_thrust"
     },
     {
       "file": "presentation.json",
@@ -52658,7 +55228,7 @@ export const referenceData={
         "iris_ray"
       ],
       "kind": "cues",
-      "id": "skill_light"
+      "id": "phrase_prism_ray_skill_light"
     },
     {
       "file": "presentation.json",
@@ -52688,7 +55258,7 @@ export const referenceData={
         "ink_sip"
       ],
       "kind": "cues",
-      "id": "skill_drain"
+      "id": "phrase_void_siphon_skill_drain"
     },
     {
       "file": "presentation.json",
@@ -52738,7 +55308,7 @@ export const referenceData={
         "discharge"
       ],
       "kind": "cues",
-      "id": "skill_bolt"
+      "id": "phrase_arc_snap_skill_bolt"
     },
     {
       "file": "presentation.json",
@@ -52778,7 +55348,7 @@ export const referenceData={
         "blade_pass"
       ],
       "kind": "cues",
-      "id": "phrase_sweeping_slash"
+      "id": "phrase_blade_bind_phrase_sweeping_slash"
     },
     {
       "file": "presentation.json",
@@ -52838,7 +55408,7 @@ export const referenceData={
         "reg_iai"
       ],
       "kind": "cues",
-      "id": "phrase_sweeping_slash"
+      "id": "phrase_blade_bind_phrase_sweeping_slash"
     },
     {
       "file": "presentation.json",
@@ -52868,7 +55438,7 @@ export const referenceData={
         "forge_crush"
       ],
       "kind": "cues",
-      "id": "phrase_drum_smash"
+      "id": "phrase_plate_dent_phrase_drum_smash"
     },
     {
       "file": "presentation.json",
@@ -52888,7 +55458,617 @@ export const referenceData={
         "armed_maul_pangolin_special"
       ],
       "kind": "cues",
-      "id": "phrase_drum_smash"
+      "id": "phrase_plate_dent_phrase_drum_smash"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "armament_asura_cleaver_special"
+      ],
+      "kind": "cues",
+      "id": "phrase_return_rip_skill_cleave_series"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "armed_telbuche_special"
+      ],
+      "kind": "cues",
+      "id": "phrase_return_rip_skill_cleave_series"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "class_skill_assassin_sever"
+      ],
+      "kind": "cues",
+      "id": "phrase_return_rip_skill_thrust"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "saw_catch"
+      ],
+      "kind": "cues",
+      "id": "phrase_saw_lock_phrase_saw_impact"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "armament_dragon_boomerang_special"
+      ],
+      "kind": "cues",
+      "id": "phrase_whirl_edge_skill_thrust_series"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "armed_ring_octopus_special"
+      ],
+      "kind": "cues",
+      "id": "phrase_whirl_edge_skill_thrust_series"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "family_ogre_15_breaker"
+      ],
+      "kind": "cues",
+      "id": "phrase_shield_crack_skill_smash"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "armed_axe_crayfish_special"
+      ],
+      "kind": "cues",
+      "id": "phrase_shield_crack_skill_smash"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "family_ogre_15_brawler"
+      ],
+      "kind": "cues",
+      "id": "phrase_crushing_fist_skill_thrust"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "furnace_fists"
+      ],
+      "kind": "cues",
+      "id": "phrase_crushing_fist_skill_smash_series"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "family_ogre_25_avalanche"
+      ],
+      "kind": "cues",
+      "id": "phrase_rockfall_skill_cleave"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "family_ogre_5_rock"
+      ],
+      "kind": "cues",
+      "id": "phrase_rockfall_skill_smash"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "armament_nether_bamboo_special"
+      ],
+      "kind": "cues",
+      "id": "phrase_barb_pull_skill_thrust"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "reg_longpike"
+      ],
+      "kind": "cues",
+      "id": "phrase_barb_pull_skill_thrust"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "bomb_rock_throw"
+      ],
+      "kind": "cues",
+      "id": "phrase_buried_blast_skill_fire"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "armed_spiral_bee_special"
+      ],
+      "kind": "cues",
+      "id": "phrase_screw_pierce_skill_thrust"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "mine_drill_charge"
+      ],
+      "kind": "cues",
+      "id": "phrase_screw_pierce_skill_thrust"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "armament_despair_star_special"
+      ],
+      "kind": "cues",
+      "id": "phrase_bank_blade_skill_volley"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "class_skill_assassin_dusk"
+      ],
+      "kind": "cues",
+      "id": "phrase_bank_blade_skill_volley"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "class_skill_duelist_flick"
+      ],
+      "kind": "cues",
+      "id": "phrase_parry_return_skill_thrust"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "disarm"
+      ],
+      "kind": "cues",
+      "id": "phrase_disarm_ring_skill_cleave"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "family_skeleton_10_chainpull"
+      ],
+      "kind": "cues",
+      "id": "phrase_chain_haul_skill_smash"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "reg_hook"
+      ],
+      "kind": "cues",
+      "id": "phrase_chain_haul_skill_thrust"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "ice_bind"
+      ],
+      "kind": "cues",
+      "id": "phrase_ice_fracture_skill_glacier"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "class_magic_cryomancer_winter"
+      ],
+      "kind": "cues",
+      "id": "phrase_ice_fracture_skill_ice"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "skeleton_frost"
+      ],
+      "kind": "cues",
+      "id": "phrase_ice_fracture_skill_ice"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "waterway_spark"
+      ],
+      "kind": "cues",
+      "id": "phrase_arc_snap_skill_bolt"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "class_magic_stormcaller_drum"
+      ],
+      "kind": "cues",
+      "id": "phrase_arc_snap_skill_bolt"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "oil_blast"
+      ],
+      "kind": "cues",
+      "id": "phrase_oil_ignite_skill_fire"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "slime_burst"
+      ],
+      "kind": "cues",
+      "id": "phrase_oil_ignite_skill_fire"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "family_slime_5_sticky"
+      ],
+      "kind": "cues",
+      "id": "phrase_sticky_snap_skill_smash"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "family_slime_15_rubber"
+      ],
+      "kind": "cues",
+      "id": "phrase_sticky_snap_skill_smash"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "flower_lance_dive"
+      ],
+      "kind": "cues",
+      "id": "phrase_bee_dive_skill_thrust"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "class_magic_pyromancer_trail"
+      ],
+      "kind": "cues",
+      "id": "phrase_fuse_line_skill_fire"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "class_magic_pyromancer_brand"
+      ],
+      "kind": "cues",
+      "id": "phrase_fuse_line_skill_fire"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "class_magic_pyromancer_crown"
+      ],
+      "kind": "cues",
+      "id": "phrase_fire_crown_skill_fire"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "class_magic_cryomancer_needle"
+      ],
+      "kind": "cues",
+      "id": "phrase_frost_stitch_skill_ice"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "exp_ice_needles"
+      ],
+      "kind": "cues",
+      "id": "phrase_frost_stitch_skill_glacier"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "class_magic_stormcaller_fork"
+      ],
+      "kind": "cues",
+      "id": "phrase_forked_arc_skill_bolt"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "exp_chain_thunder"
+      ],
+      "kind": "cues",
+      "id": "phrase_forked_arc_phrase_storm_rumble"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "waterway_spit"
+      ],
+      "kind": "cues",
+      "id": "phrase_water_lance_skill_tide"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "water_edge"
+      ],
+      "kind": "cues",
+      "id": "phrase_water_lance_skill_tide"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "slime_wave"
+      ],
+      "kind": "cues",
+      "id": "phrase_tidal_wall_skill_tide"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "water_bash"
+      ],
+      "kind": "cues",
+      "id": "phrase_tidal_wall_skill_tide"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "gust_spell"
+      ],
+      "kind": "cues",
+      "id": "phrase_wind_shear_skill_fire"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "class_magic_mage_wind"
+      ],
+      "kind": "cues",
+      "id": "phrase_wind_shear_phrase_storm_rumble"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "class_magic_druid_thorn"
+      ],
+      "kind": "cues",
+      "id": "phrase_thorn_rise_skill_root"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "class_magic_druid_taproot"
+      ],
+      "kind": "cues",
+      "id": "phrase_thorn_rise_skill_root"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "class_magic_runesmith_keystone"
+      ],
+      "kind": "cues",
+      "id": "phrase_earth_seal_skill_root"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "class_magic_mage_meteor"
+      ],
+      "kind": "cues",
+      "id": "phrase_earth_seal_skill_root"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "slime_relicspell"
+      ],
+      "kind": "cues",
+      "id": "phrase_prism_ray_skill_light"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "class_magic_mage_siphon"
+      ],
+      "kind": "cues",
+      "id": "phrase_void_siphon_skill_shadow"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "class_magic_priest_chorus"
+      ],
+      "kind": "cues",
+      "id": "phrase_dawn_heal_skill_heal"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "class_magic_pilgrim_dawn"
+      ],
+      "kind": "cues",
+      "id": "phrase_dawn_heal_skill_heal"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "colony_acid"
+      ],
+      "kind": "cues",
+      "id": "phrase_acid_spit_skill_venom"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "colony_sleep"
+      ],
+      "kind": "cues",
+      "id": "phrase_sleep_pollen_skill_venom"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "class_magic_druid_seed"
+      ],
+      "kind": "cues",
+      "id": "phrase_sleep_pollen_skill_focus"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "class_magic_exorcist_salt"
+      ],
+      "kind": "cues",
+      "id": "phrase_purify_bell_skill_cleanse"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "class_magic_priest_clear"
+      ],
+      "kind": "cues",
+      "id": "phrase_purify_bell_skill_cleanse"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "class_magic_bloodmage_beat"
+      ],
+      "kind": "cues",
+      "id": "phrase_blood_pulse_skill_heal"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "class_magic_bloodmage_tide"
+      ],
+      "kind": "cues",
+      "id": "phrase_blood_pulse_skill_shadow"
     },
     {
       "file": "presentation.json",
@@ -67774,6 +70954,120 @@ export const referenceData={
       },
       "se_skill_burst_finale": {
         "name": "連続爆炎・ドドド、ズバーン"
+      },
+      "se_skill_return_rip": {
+        "name": "返し刃・ズバッ、ズギャーッ！"
+      },
+      "se_skill_saw_lock": {
+        "name": "鋸の噛み止まり・ギャリギャリギャリ、ガキンッ！"
+      },
+      "se_skill_blade_bind": {
+        "name": "刃の競り合い・ギィィ……ザンッ！"
+      },
+      "se_skill_whirl_edge": {
+        "name": "回転刃・シュルルル、ズシャッ！"
+      },
+      "se_skill_shield_crack": {
+        "name": "盾割り・ミシッ、メキメキ、バキィン！"
+      },
+      "se_skill_crushing_fist": {
+        "name": "圧潰拳・ゴッ、ゴリッ、ドグシャッ！"
+      },
+      "se_skill_rockfall": {
+        "name": "落石・ガツン！……ガラガラ、ズシン！"
+      },
+      "se_skill_plate_dent": {
+        "name": "鎧の陥没・グググ……ベゴォン！"
+      },
+      "se_skill_barb_pull": {
+        "name": "槍の引き抜き・ガッ、ズブブッ、ズポン！"
+      },
+      "se_skill_buried_blast": {
+        "name": "食い込み爆発・ドスッ……ボゴン！"
+      },
+      "se_skill_screw_pierce": {
+        "name": "螺旋穿孔・ギュルルル、ガリッ、ズドン！"
+      },
+      "se_skill_bank_blade": {
+        "name": "反射投刃・ギンッ、ギンッ、ドスッ！"
+      },
+      "se_skill_parry_return": {
+        "name": "受け返し・ガィン！……ズバッ！"
+      },
+      "se_skill_disarm_ring": {
+        "name": "武器落とし・キィン、キン、カララン……"
+      },
+      "se_skill_chain_haul": {
+        "name": "鎖の引き倒し・ガシッ、ジャララ、ガツン！"
+      },
+      "se_skill_ward_absorb": {
+        "name": "結界の吸収・ドムッ……ボワァン！"
+      },
+      "se_skill_ice_fracture": {
+        "name": "氷の崩壊・ピシ……ピシピシ、パリィン！"
+      },
+      "se_skill_arc_snap": {
+        "name": "蓄電破裂・ジジジ……バヂン！"
+      },
+      "se_skill_oil_ignite": {
+        "name": "油の引火・ジュワッ、ブクブク、ボフッ！"
+      },
+      "se_skill_sticky_snap": {
+        "name": "粘着反動・ベチャッ、ギュウゥ、バチン！"
+      },
+      "se_skill_bone_collapse": {
+        "name": "骸骨の崩落・カタ、カタカタ、ガシャーン！"
+      },
+      "se_skill_bee_dive": {
+        "name": "蜂の急降下・ブゥゥン、ブンッ、ドスッ！"
+      },
+      "se_skill_fuse_line": {
+        "name": "導火・チリチリ、チチッ、ボンッ！"
+      },
+      "se_skill_fire_crown": {
+        "name": "紅蓮・ボッ、ボボッ、ゴバァッ！"
+      },
+      "se_skill_frost_stitch": {
+        "name": "霜針・キン、キキン、ズシッ！"
+      },
+      "se_skill_forked_arc": {
+        "name": "分岐雷・バチッ、バリバリ、ドン！"
+      },
+      "se_skill_water_lance": {
+        "name": "水弾・キュポッ、シュバッ、バシャッ！"
+      },
+      "se_skill_tidal_wall": {
+        "name": "奔流・ザザザ……ザッパーン！"
+      },
+      "se_skill_wind_shear": {
+        "name": "風刃・フゥッ、ヒュッ、ザシュッ！"
+      },
+      "se_skill_thorn_rise": {
+        "name": "棘の発芽・コッ、ミリミリ、ザクッ！"
+      },
+      "se_skill_earth_seal": {
+        "name": "地の大印・ゴロゴロ、ガッ、ズゥン！"
+      },
+      "se_skill_prism_ray": {
+        "name": "分光・キン、フィーン、ズィン！"
+      },
+      "se_skill_void_siphon": {
+        "name": "虚空吸収・ヴゥン、キュウッ、ヴォン！"
+      },
+      "se_skill_dawn_heal": {
+        "name": "祈りの応答・ロン、ラン、ファーン"
+      },
+      "se_skill_acid_spit": {
+        "name": "蟻酸・コポ、ベチャッ、ジュウゥ！"
+      },
+      "se_skill_sleep_pollen": {
+        "name": "眠り花粉・フワッ、リン、ルゥン……"
+      },
+      "se_skill_purify_bell": {
+        "name": "浄化・リン、シャラッ、キィーン！"
+      },
+      "se_skill_blood_pulse": {
+        "name": "血の鼓動・ドク、トク、ドクン！"
       }
     },
     "presentation": {
@@ -70933,6 +74227,150 @@ export const referenceData={
       },
       "phrase_burst_finale": {
         "name": "phrase_burst_finale"
+      },
+      "phrase_return_rip_skill_cleave_series": {
+        "name": "phrase_return_rip_skill_cleave_series"
+      },
+      "phrase_return_rip_skill_thrust": {
+        "name": "phrase_return_rip_skill_thrust"
+      },
+      "phrase_saw_lock_phrase_saw_impact": {
+        "name": "phrase_saw_lock_phrase_saw_impact"
+      },
+      "phrase_blade_bind_phrase_sweeping_slash": {
+        "name": "phrase_blade_bind_phrase_sweeping_slash"
+      },
+      "phrase_whirl_edge_skill_thrust_series": {
+        "name": "phrase_whirl_edge_skill_thrust_series"
+      },
+      "phrase_shield_crack_skill_smash": {
+        "name": "phrase_shield_crack_skill_smash"
+      },
+      "phrase_crushing_fist_skill_thrust": {
+        "name": "phrase_crushing_fist_skill_thrust"
+      },
+      "phrase_crushing_fist_skill_smash_series": {
+        "name": "phrase_crushing_fist_skill_smash_series"
+      },
+      "phrase_rockfall_skill_cleave": {
+        "name": "phrase_rockfall_skill_cleave"
+      },
+      "phrase_rockfall_skill_smash": {
+        "name": "phrase_rockfall_skill_smash"
+      },
+      "phrase_plate_dent_phrase_drum_smash": {
+        "name": "phrase_plate_dent_phrase_drum_smash"
+      },
+      "phrase_barb_pull_skill_thrust": {
+        "name": "phrase_barb_pull_skill_thrust"
+      },
+      "phrase_buried_blast_skill_fire": {
+        "name": "phrase_buried_blast_skill_fire"
+      },
+      "phrase_screw_pierce_skill_thrust": {
+        "name": "phrase_screw_pierce_skill_thrust"
+      },
+      "phrase_bank_blade_skill_volley": {
+        "name": "phrase_bank_blade_skill_volley"
+      },
+      "phrase_parry_return_skill_thrust": {
+        "name": "phrase_parry_return_skill_thrust"
+      },
+      "phrase_disarm_ring_skill_cleave": {
+        "name": "phrase_disarm_ring_skill_cleave"
+      },
+      "phrase_chain_haul_skill_smash": {
+        "name": "phrase_chain_haul_skill_smash"
+      },
+      "phrase_chain_haul_skill_thrust": {
+        "name": "phrase_chain_haul_skill_thrust"
+      },
+      "phrase_ice_fracture_skill_glacier": {
+        "name": "phrase_ice_fracture_skill_glacier"
+      },
+      "phrase_ice_fracture_skill_ice": {
+        "name": "phrase_ice_fracture_skill_ice"
+      },
+      "phrase_arc_snap_skill_bolt": {
+        "name": "phrase_arc_snap_skill_bolt"
+      },
+      "phrase_oil_ignite_skill_fire": {
+        "name": "phrase_oil_ignite_skill_fire"
+      },
+      "phrase_sticky_snap_skill_smash": {
+        "name": "phrase_sticky_snap_skill_smash"
+      },
+      "phrase_bee_dive_skill_thrust": {
+        "name": "phrase_bee_dive_skill_thrust"
+      },
+      "phrase_fuse_line_skill_fire": {
+        "name": "phrase_fuse_line_skill_fire"
+      },
+      "phrase_fire_crown_skill_fire": {
+        "name": "phrase_fire_crown_skill_fire"
+      },
+      "phrase_frost_stitch_skill_ice": {
+        "name": "phrase_frost_stitch_skill_ice"
+      },
+      "phrase_frost_stitch_skill_glacier": {
+        "name": "phrase_frost_stitch_skill_glacier"
+      },
+      "phrase_forked_arc_skill_bolt": {
+        "name": "phrase_forked_arc_skill_bolt"
+      },
+      "phrase_forked_arc_phrase_storm_rumble": {
+        "name": "phrase_forked_arc_phrase_storm_rumble"
+      },
+      "phrase_water_lance_skill_tide": {
+        "name": "phrase_water_lance_skill_tide"
+      },
+      "phrase_tidal_wall_skill_tide": {
+        "name": "phrase_tidal_wall_skill_tide"
+      },
+      "phrase_wind_shear_skill_fire": {
+        "name": "phrase_wind_shear_skill_fire"
+      },
+      "phrase_wind_shear_phrase_storm_rumble": {
+        "name": "phrase_wind_shear_phrase_storm_rumble"
+      },
+      "phrase_thorn_rise_skill_root": {
+        "name": "phrase_thorn_rise_skill_root"
+      },
+      "phrase_earth_seal_skill_root": {
+        "name": "phrase_earth_seal_skill_root"
+      },
+      "phrase_prism_ray_skill_light": {
+        "name": "phrase_prism_ray_skill_light"
+      },
+      "phrase_void_siphon_skill_shadow": {
+        "name": "phrase_void_siphon_skill_shadow"
+      },
+      "phrase_void_siphon_skill_drain": {
+        "name": "phrase_void_siphon_skill_drain"
+      },
+      "phrase_dawn_heal_skill_heal": {
+        "name": "phrase_dawn_heal_skill_heal"
+      },
+      "phrase_acid_spit_skill_venom": {
+        "name": "phrase_acid_spit_skill_venom"
+      },
+      "phrase_sleep_pollen_skill_venom": {
+        "name": "phrase_sleep_pollen_skill_venom"
+      },
+      "phrase_sleep_pollen_skill_focus": {
+        "name": "phrase_sleep_pollen_skill_focus"
+      },
+      "phrase_purify_bell_skill_cleanse": {
+        "name": "phrase_purify_bell_skill_cleanse"
+      },
+      "phrase_blood_pulse_skill_heal": {
+        "name": "phrase_blood_pulse_skill_heal"
+      },
+      "phrase_blood_pulse_skill_shadow": {
+        "name": "phrase_blood_pulse_skill_shadow"
+      },
+      "result_parry_return": {
+        "name": "result_parry_return"
       }
     },
     "eventCues": {
@@ -100722,6 +104160,272 @@ export const referenceData={
         "se_skill_burst_finale"
       ]
     },
+    "sounds/se_skill_return_rip": {
+      "file": "presentation.json",
+      "path": [
+        "sounds",
+        "se_skill_return_rip"
+      ]
+    },
+    "sounds/se_skill_saw_lock": {
+      "file": "presentation.json",
+      "path": [
+        "sounds",
+        "se_skill_saw_lock"
+      ]
+    },
+    "sounds/se_skill_blade_bind": {
+      "file": "presentation.json",
+      "path": [
+        "sounds",
+        "se_skill_blade_bind"
+      ]
+    },
+    "sounds/se_skill_whirl_edge": {
+      "file": "presentation.json",
+      "path": [
+        "sounds",
+        "se_skill_whirl_edge"
+      ]
+    },
+    "sounds/se_skill_shield_crack": {
+      "file": "presentation.json",
+      "path": [
+        "sounds",
+        "se_skill_shield_crack"
+      ]
+    },
+    "sounds/se_skill_crushing_fist": {
+      "file": "presentation.json",
+      "path": [
+        "sounds",
+        "se_skill_crushing_fist"
+      ]
+    },
+    "sounds/se_skill_rockfall": {
+      "file": "presentation.json",
+      "path": [
+        "sounds",
+        "se_skill_rockfall"
+      ]
+    },
+    "sounds/se_skill_plate_dent": {
+      "file": "presentation.json",
+      "path": [
+        "sounds",
+        "se_skill_plate_dent"
+      ]
+    },
+    "sounds/se_skill_barb_pull": {
+      "file": "presentation.json",
+      "path": [
+        "sounds",
+        "se_skill_barb_pull"
+      ]
+    },
+    "sounds/se_skill_buried_blast": {
+      "file": "presentation.json",
+      "path": [
+        "sounds",
+        "se_skill_buried_blast"
+      ]
+    },
+    "sounds/se_skill_screw_pierce": {
+      "file": "presentation.json",
+      "path": [
+        "sounds",
+        "se_skill_screw_pierce"
+      ]
+    },
+    "sounds/se_skill_bank_blade": {
+      "file": "presentation.json",
+      "path": [
+        "sounds",
+        "se_skill_bank_blade"
+      ]
+    },
+    "sounds/se_skill_parry_return": {
+      "file": "presentation.json",
+      "path": [
+        "sounds",
+        "se_skill_parry_return"
+      ]
+    },
+    "sounds/se_skill_disarm_ring": {
+      "file": "presentation.json",
+      "path": [
+        "sounds",
+        "se_skill_disarm_ring"
+      ]
+    },
+    "sounds/se_skill_chain_haul": {
+      "file": "presentation.json",
+      "path": [
+        "sounds",
+        "se_skill_chain_haul"
+      ]
+    },
+    "sounds/se_skill_ward_absorb": {
+      "file": "presentation.json",
+      "path": [
+        "sounds",
+        "se_skill_ward_absorb"
+      ]
+    },
+    "sounds/se_skill_ice_fracture": {
+      "file": "presentation.json",
+      "path": [
+        "sounds",
+        "se_skill_ice_fracture"
+      ]
+    },
+    "sounds/se_skill_arc_snap": {
+      "file": "presentation.json",
+      "path": [
+        "sounds",
+        "se_skill_arc_snap"
+      ]
+    },
+    "sounds/se_skill_oil_ignite": {
+      "file": "presentation.json",
+      "path": [
+        "sounds",
+        "se_skill_oil_ignite"
+      ]
+    },
+    "sounds/se_skill_sticky_snap": {
+      "file": "presentation.json",
+      "path": [
+        "sounds",
+        "se_skill_sticky_snap"
+      ]
+    },
+    "sounds/se_skill_bone_collapse": {
+      "file": "presentation.json",
+      "path": [
+        "sounds",
+        "se_skill_bone_collapse"
+      ]
+    },
+    "sounds/se_skill_bee_dive": {
+      "file": "presentation.json",
+      "path": [
+        "sounds",
+        "se_skill_bee_dive"
+      ]
+    },
+    "sounds/se_skill_fuse_line": {
+      "file": "presentation.json",
+      "path": [
+        "sounds",
+        "se_skill_fuse_line"
+      ]
+    },
+    "sounds/se_skill_fire_crown": {
+      "file": "presentation.json",
+      "path": [
+        "sounds",
+        "se_skill_fire_crown"
+      ]
+    },
+    "sounds/se_skill_frost_stitch": {
+      "file": "presentation.json",
+      "path": [
+        "sounds",
+        "se_skill_frost_stitch"
+      ]
+    },
+    "sounds/se_skill_forked_arc": {
+      "file": "presentation.json",
+      "path": [
+        "sounds",
+        "se_skill_forked_arc"
+      ]
+    },
+    "sounds/se_skill_water_lance": {
+      "file": "presentation.json",
+      "path": [
+        "sounds",
+        "se_skill_water_lance"
+      ]
+    },
+    "sounds/se_skill_tidal_wall": {
+      "file": "presentation.json",
+      "path": [
+        "sounds",
+        "se_skill_tidal_wall"
+      ]
+    },
+    "sounds/se_skill_wind_shear": {
+      "file": "presentation.json",
+      "path": [
+        "sounds",
+        "se_skill_wind_shear"
+      ]
+    },
+    "sounds/se_skill_thorn_rise": {
+      "file": "presentation.json",
+      "path": [
+        "sounds",
+        "se_skill_thorn_rise"
+      ]
+    },
+    "sounds/se_skill_earth_seal": {
+      "file": "presentation.json",
+      "path": [
+        "sounds",
+        "se_skill_earth_seal"
+      ]
+    },
+    "sounds/se_skill_prism_ray": {
+      "file": "presentation.json",
+      "path": [
+        "sounds",
+        "se_skill_prism_ray"
+      ]
+    },
+    "sounds/se_skill_void_siphon": {
+      "file": "presentation.json",
+      "path": [
+        "sounds",
+        "se_skill_void_siphon"
+      ]
+    },
+    "sounds/se_skill_dawn_heal": {
+      "file": "presentation.json",
+      "path": [
+        "sounds",
+        "se_skill_dawn_heal"
+      ]
+    },
+    "sounds/se_skill_acid_spit": {
+      "file": "presentation.json",
+      "path": [
+        "sounds",
+        "se_skill_acid_spit"
+      ]
+    },
+    "sounds/se_skill_sleep_pollen": {
+      "file": "presentation.json",
+      "path": [
+        "sounds",
+        "se_skill_sleep_pollen"
+      ]
+    },
+    "sounds/se_skill_purify_bell": {
+      "file": "presentation.json",
+      "path": [
+        "sounds",
+        "se_skill_purify_bell"
+      ]
+    },
+    "sounds/se_skill_blood_pulse": {
+      "file": "presentation.json",
+      "path": [
+        "sounds",
+        "se_skill_blood_pulse"
+      ]
+    },
     "effects/hit_shake": {
       "file": "presentation.json",
       "path": [
@@ -101518,6 +105222,342 @@ export const referenceData={
       "path": [
         "cues",
         "phrase_burst_finale"
+      ]
+    },
+    "cues/phrase_return_rip_skill_cleave_series": {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_return_rip_skill_cleave_series"
+      ]
+    },
+    "cues/phrase_return_rip_skill_thrust": {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_return_rip_skill_thrust"
+      ]
+    },
+    "cues/phrase_saw_lock_phrase_saw_impact": {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_saw_lock_phrase_saw_impact"
+      ]
+    },
+    "cues/phrase_blade_bind_phrase_sweeping_slash": {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_blade_bind_phrase_sweeping_slash"
+      ]
+    },
+    "cues/phrase_whirl_edge_skill_thrust_series": {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_whirl_edge_skill_thrust_series"
+      ]
+    },
+    "cues/phrase_shield_crack_skill_smash": {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_shield_crack_skill_smash"
+      ]
+    },
+    "cues/phrase_crushing_fist_skill_thrust": {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_crushing_fist_skill_thrust"
+      ]
+    },
+    "cues/phrase_crushing_fist_skill_smash_series": {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_crushing_fist_skill_smash_series"
+      ]
+    },
+    "cues/phrase_rockfall_skill_cleave": {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_rockfall_skill_cleave"
+      ]
+    },
+    "cues/phrase_rockfall_skill_smash": {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_rockfall_skill_smash"
+      ]
+    },
+    "cues/phrase_plate_dent_phrase_drum_smash": {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_plate_dent_phrase_drum_smash"
+      ]
+    },
+    "cues/phrase_barb_pull_skill_thrust": {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_barb_pull_skill_thrust"
+      ]
+    },
+    "cues/phrase_buried_blast_skill_fire": {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_buried_blast_skill_fire"
+      ]
+    },
+    "cues/phrase_screw_pierce_skill_thrust": {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_screw_pierce_skill_thrust"
+      ]
+    },
+    "cues/phrase_bank_blade_skill_volley": {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_bank_blade_skill_volley"
+      ]
+    },
+    "cues/phrase_parry_return_skill_thrust": {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_parry_return_skill_thrust"
+      ]
+    },
+    "cues/phrase_disarm_ring_skill_cleave": {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_disarm_ring_skill_cleave"
+      ]
+    },
+    "cues/phrase_chain_haul_skill_smash": {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_chain_haul_skill_smash"
+      ]
+    },
+    "cues/phrase_chain_haul_skill_thrust": {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_chain_haul_skill_thrust"
+      ]
+    },
+    "cues/phrase_ice_fracture_skill_glacier": {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_ice_fracture_skill_glacier"
+      ]
+    },
+    "cues/phrase_ice_fracture_skill_ice": {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_ice_fracture_skill_ice"
+      ]
+    },
+    "cues/phrase_arc_snap_skill_bolt": {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_arc_snap_skill_bolt"
+      ]
+    },
+    "cues/phrase_oil_ignite_skill_fire": {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_oil_ignite_skill_fire"
+      ]
+    },
+    "cues/phrase_sticky_snap_skill_smash": {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_sticky_snap_skill_smash"
+      ]
+    },
+    "cues/phrase_bee_dive_skill_thrust": {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_bee_dive_skill_thrust"
+      ]
+    },
+    "cues/phrase_fuse_line_skill_fire": {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_fuse_line_skill_fire"
+      ]
+    },
+    "cues/phrase_fire_crown_skill_fire": {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_fire_crown_skill_fire"
+      ]
+    },
+    "cues/phrase_frost_stitch_skill_ice": {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_frost_stitch_skill_ice"
+      ]
+    },
+    "cues/phrase_frost_stitch_skill_glacier": {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_frost_stitch_skill_glacier"
+      ]
+    },
+    "cues/phrase_forked_arc_skill_bolt": {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_forked_arc_skill_bolt"
+      ]
+    },
+    "cues/phrase_forked_arc_phrase_storm_rumble": {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_forked_arc_phrase_storm_rumble"
+      ]
+    },
+    "cues/phrase_water_lance_skill_tide": {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_water_lance_skill_tide"
+      ]
+    },
+    "cues/phrase_tidal_wall_skill_tide": {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_tidal_wall_skill_tide"
+      ]
+    },
+    "cues/phrase_wind_shear_skill_fire": {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_wind_shear_skill_fire"
+      ]
+    },
+    "cues/phrase_wind_shear_phrase_storm_rumble": {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_wind_shear_phrase_storm_rumble"
+      ]
+    },
+    "cues/phrase_thorn_rise_skill_root": {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_thorn_rise_skill_root"
+      ]
+    },
+    "cues/phrase_earth_seal_skill_root": {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_earth_seal_skill_root"
+      ]
+    },
+    "cues/phrase_prism_ray_skill_light": {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_prism_ray_skill_light"
+      ]
+    },
+    "cues/phrase_void_siphon_skill_shadow": {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_void_siphon_skill_shadow"
+      ]
+    },
+    "cues/phrase_void_siphon_skill_drain": {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_void_siphon_skill_drain"
+      ]
+    },
+    "cues/phrase_dawn_heal_skill_heal": {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_dawn_heal_skill_heal"
+      ]
+    },
+    "cues/phrase_acid_spit_skill_venom": {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_acid_spit_skill_venom"
+      ]
+    },
+    "cues/phrase_sleep_pollen_skill_venom": {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_sleep_pollen_skill_venom"
+      ]
+    },
+    "cues/phrase_sleep_pollen_skill_focus": {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_sleep_pollen_skill_focus"
+      ]
+    },
+    "cues/phrase_purify_bell_skill_cleanse": {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_purify_bell_skill_cleanse"
+      ]
+    },
+    "cues/phrase_blood_pulse_skill_heal": {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_blood_pulse_skill_heal"
+      ]
+    },
+    "cues/phrase_blood_pulse_skill_shadow": {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "phrase_blood_pulse_skill_shadow"
+      ]
+    },
+    "cues/result_parry_return": {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "result_parry_return"
       ]
     },
     "items/blasting_charge": {
@@ -106780,7 +110820,45 @@ export const referenceData={
       "se_skill_saw_impact": "assets/audio/attack-phrases/v2/se_skill_saw_impact.wav",
       "se_skill_drum_smash": "assets/audio/attack-phrases/v2/se_skill_drum_smash.wav",
       "se_skill_storm_rumble": "assets/audio/attack-phrases/v2/se_skill_storm_rumble.wav",
-      "se_skill_burst_finale": "assets/audio/attack-phrases/v2/se_skill_burst_finale.wav"
+      "se_skill_burst_finale": "assets/audio/attack-phrases/v2/se_skill_burst_finale.wav",
+      "se_skill_return_rip": "assets/audio/battle-phrases/v1/se_skill_return_rip.wav",
+      "se_skill_saw_lock": "assets/audio/battle-phrases/v1/se_skill_saw_lock.wav",
+      "se_skill_blade_bind": "assets/audio/battle-phrases/v1/se_skill_blade_bind.wav",
+      "se_skill_whirl_edge": "assets/audio/battle-phrases/v1/se_skill_whirl_edge.wav",
+      "se_skill_shield_crack": "assets/audio/battle-phrases/v1/se_skill_shield_crack.wav",
+      "se_skill_crushing_fist": "assets/audio/battle-phrases/v1/se_skill_crushing_fist.wav",
+      "se_skill_rockfall": "assets/audio/battle-phrases/v1/se_skill_rockfall.wav",
+      "se_skill_plate_dent": "assets/audio/battle-phrases/v1/se_skill_plate_dent.wav",
+      "se_skill_barb_pull": "assets/audio/battle-phrases/v1/se_skill_barb_pull.wav",
+      "se_skill_buried_blast": "assets/audio/battle-phrases/v1/se_skill_buried_blast.wav",
+      "se_skill_screw_pierce": "assets/audio/battle-phrases/v1/se_skill_screw_pierce.wav",
+      "se_skill_bank_blade": "assets/audio/battle-phrases/v1/se_skill_bank_blade.wav",
+      "se_skill_parry_return": "assets/audio/battle-phrases/v1/se_skill_parry_return.wav",
+      "se_skill_disarm_ring": "assets/audio/battle-phrases/v1/se_skill_disarm_ring.wav",
+      "se_skill_chain_haul": "assets/audio/battle-phrases/v1/se_skill_chain_haul.wav",
+      "se_skill_ward_absorb": "assets/audio/battle-phrases/v1/se_skill_ward_absorb.wav",
+      "se_skill_ice_fracture": "assets/audio/battle-phrases/v1/se_skill_ice_fracture.wav",
+      "se_skill_arc_snap": "assets/audio/battle-phrases/v1/se_skill_arc_snap.wav",
+      "se_skill_oil_ignite": "assets/audio/battle-phrases/v1/se_skill_oil_ignite.wav",
+      "se_skill_sticky_snap": "assets/audio/battle-phrases/v1/se_skill_sticky_snap.wav",
+      "se_skill_bone_collapse": "assets/audio/battle-phrases/v1/se_skill_bone_collapse.wav",
+      "se_skill_bee_dive": "assets/audio/battle-phrases/v1/se_skill_bee_dive.wav",
+      "se_skill_fuse_line": "assets/audio/battle-phrases/v1/se_skill_fuse_line.wav",
+      "se_skill_fire_crown": "assets/audio/battle-phrases/v1/se_skill_fire_crown.wav",
+      "se_skill_frost_stitch": "assets/audio/battle-phrases/v1/se_skill_frost_stitch.wav",
+      "se_skill_forked_arc": "assets/audio/battle-phrases/v1/se_skill_forked_arc.wav",
+      "se_skill_water_lance": "assets/audio/battle-phrases/v1/se_skill_water_lance.wav",
+      "se_skill_tidal_wall": "assets/audio/battle-phrases/v1/se_skill_tidal_wall.wav",
+      "se_skill_wind_shear": "assets/audio/battle-phrases/v1/se_skill_wind_shear.wav",
+      "se_skill_thorn_rise": "assets/audio/battle-phrases/v1/se_skill_thorn_rise.wav",
+      "se_skill_earth_seal": "assets/audio/battle-phrases/v1/se_skill_earth_seal.wav",
+      "se_skill_prism_ray": "assets/audio/battle-phrases/v1/se_skill_prism_ray.wav",
+      "se_skill_void_siphon": "assets/audio/battle-phrases/v1/se_skill_void_siphon.wav",
+      "se_skill_dawn_heal": "assets/audio/battle-phrases/v1/se_skill_dawn_heal.wav",
+      "se_skill_acid_spit": "assets/audio/battle-phrases/v1/se_skill_acid_spit.wav",
+      "se_skill_sleep_pollen": "assets/audio/battle-phrases/v1/se_skill_sleep_pollen.wav",
+      "se_skill_purify_bell": "assets/audio/battle-phrases/v1/se_skill_purify_bell.wav",
+      "se_skill_blood_pulse": "assets/audio/battle-phrases/v1/se_skill_blood_pulse.wav"
     }
   }
 };
