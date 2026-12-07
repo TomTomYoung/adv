@@ -4,6 +4,7 @@ import {basename} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {loadPlayableContent} from '../src/core/loader.js';
 import {needs} from '../asset-library/needs.js';
+import {habitActiveAtLevel} from '../src/core/monster-habits.js';
 import {MAP_ASSETS} from '../src/view/minimap.js';
 import {FEIGNED_BONE_IMAGE} from '../src/core/feigned-death.js';
 
@@ -78,6 +79,7 @@ for(const [path,name] of Object.entries({
 })) rows.get(path).name=name;
 const groups={skills:'技',weapons:'通常攻撃',actions:'操作',objects:'探索物',events:'出来事'};
 const words={sword:'剣',dagger:'短剣',axe:'斧',spear:'槍',bow:'弓',fist:'拳',staff:'杖',tool:'薬箱',instrument:'楽器',advance:'進む',choose:'選択',buy:'購入',equip:'装備',unequip:'装備解除',party:'仲間の編成',accept:'依頼受注','job.change':'転職',chest:'宝箱',door:'扉',trap:'罠',fountain:'泉',clue:'手掛かり',step:'歩行',bump:'衝突',enter:'入場',stairs:'階段',return:'帰還',complete:'依頼達成',encounter:'遭遇',victory:'勝利',defeat:'敗北',escape:'逃走',field_poison:'探索中の毒',recovery:'回復',light:'灯火',item:'道具'};
+const habitSkills={saw_hook:'saw_catch',wax_fuse:'oil_blast',bomb_rock_throw:'bomb_rock_throw',flower_lance:'flower_lance_dive',furnace_gauntlets:'furnace_fists',freeze_wet:'skeleton_frost',castle_tide:'slime_wave'};
 const materials={flesh:'肉体',metal:'金属',shield:'盾',stone:'石',wood:'木',water:'水'};
 const reactions={rat_run:'笛吹きの呼び寄せ',soot_gather:'煤玉をためる',soot_return:'打撃で煤玉を返す',soot_wash:'水で煤玉を流す',dam_first:'堰の流木1本目',dam_second:'堰の流木2本目',dam_break:'堰の破壊',dam_rush:'堰の決壊',wick_ignite:'燭芯への着火'};
 for (const [index,edition] of ['e1','e2'].entries()) {
@@ -130,9 +132,20 @@ for (const [index,edition] of ['e1','e2'].entries()) {
   for (const [k,name] of entries({cleanse_release:'状態異常の解除',wick_embers:'炎を含む複合ダメージ'})) use(files('particles',k),'戦闘・'+name,bit);
   for (const [material,profile] of entries(design.materials)) use(files('profiles',profile),'命中時の材質・'+(materials[material]??material),bit);
   sound('se_guard','戦闘・攻撃を防御したとき');sound('se_enemy_fall','戦闘・対象を倒したとき');effect('fade_out','戦闘・撃破時の消失');
+  sound('se_skill_ward_absorb','戦闘・イージスフィールドで飛び道具を無効化');
   for (const [id,e] of entries(data.enemies)) {
     const label=title(e.name,id);
     image(e.sprite,'魔物・'+label,e.name);
+    const skillIds=new Set([e.skill,e.classSkill,...(e.ai??[]).map(rule=>rule.skill)]);
+    for(const habit of e.habits??[])if(habitSkills[habit]&&habitActiveAtLevel(habit,e.level??e.levelBand??1))skillIds.add(habitSkills[habit]);
+    if(e.classSkill==='family_skeleton_20_twoheads')skillIds.add('skeleton_frost');
+    for(const skill of skillIds){
+      const id=data.presentation.cues[data.presentation.bindings.skills[skill]]?.sound;
+      if(lookup.audio[id]?.path?.startsWith('assets/audio/battle-phrases/'))
+        sound(id,'魔物・'+label+'／'+data.skills[skill].name);
+    }
+    if(e.habits?.includes('bone_revival'))sound('se_skill_bone_collapse','魔物・'+label+'／仮死に移るとき');
+    if(e.habits?.some(h=>h==='windup_counter'||h==='watch_counter'))sound('se_skill_parry_return','魔物・'+label+'／迎撃反応');
     if (e.habits?.includes('bone_revival')) image(FEIGNED_BONE_IMAGE,'仮死・'+label,'スケルトンの仮死');
     const material=e.impactMaterial??design.materialSprites[e.sprite]??'flesh';
     use(files('profiles',design.materials[material]),'該当材質の魔物・'+label,bit);

@@ -2,11 +2,11 @@
 export const kinds = ['収録SE','合成SE','BGM','画面効果','粒子','軌道','複合演出','画像','試聴音源','比較動画','制作原稿','制作資料'];
 
 const soundUses = {
-  '攻撃・会心': 'swing bow slash pierce heavy critical arrow_impact ally_call enemy_warning thick_blade chip_ally chip_enemy chip_contact double_slash sweeping_slash saw_impact drum_smash axe cleave dagger fist smash spear staff thrust volley ally_attack_start enemy_attack_start ally_attack_start_v1 enemy_attack_start_v1 arc_demo',
-  '魔法・属性': 'fire ice lightning mana bolt glacier inferno light root shadow storm tide venom drain charge frost_crack frost_snap water_drop storm_rumble burst_finale ally_cast_start enemy_cast_start attack_spell_charge ally_attack_cast_start enemy_attack_cast_start beam_demo frost_finish frost_hit rain_hit',
-  '防御・回復・補助': 'guard heal focus chant grace cleanse ward recovery',
+  '攻撃・会心': 'return_rip saw_lock blade_bind whirl_edge shield_crack crushing_fist rockfall plate_dent barb_pull buried_blast screw_pierce bank_blade parry_return disarm_ring chain_haul swing bow slash pierce heavy critical arrow_impact ally_call enemy_warning thick_blade chip_ally chip_enemy chip_contact double_slash sweeping_slash saw_impact drum_smash axe cleave dagger fist smash spear staff thrust volley ally_attack_start enemy_attack_start ally_attack_start_v1 enemy_attack_start_v1 arc_demo',
+  '魔法・属性': 'ice_fracture arc_snap fuse_line fire_crown frost_stitch forked_arc water_lance tidal_wall wind_shear thorn_rise earth_seal prism_ray void_siphon dawn_heal acid_spit sleep_pollen purify_bell blood_pulse fire ice lightning mana bolt glacier inferno light root shadow storm tide venom drain charge frost_crack frost_snap water_drop storm_rumble burst_finale ally_cast_start enemy_cast_start attack_spell_charge ally_attack_cast_start enemy_attack_cast_start beam_demo frost_finish frost_hit rain_hit',
+  '防御・回復・補助': 'ward_absorb guard heal focus chant grace cleanse ward recovery',
   '戦闘の開始・終了': 'encounter victory defeat escape enemy_fall',
-  '魔物の仕掛け': 'dam_surge log_light log_heavy piper_call piper_signal rat_feet smoke_hiss soot_scrape wick_spark dam_break dam_first dam_rush dam_second rat_run smoke_screen soot_gather soot_return soot_wash wick_ignite',
+  '魔物の仕掛け': 'oil_ignite sticky_snap bone_collapse bee_dive dam_surge log_light log_heavy piper_call piper_signal rat_feet smoke_hiss soot_scrape wick_spark dam_break dam_first dam_rush dam_second rat_run smoke_screen soot_gather soot_return soot_wash wick_ignite',
   '探索・操作': 'accept bump chest complete door enter equip item join poison return select stairs step trap'
 };
 const bySound = new Map(Object.entries(soundUses).flatMap(([use, ids]) => ids.split(' ').map(id => [id,use])));

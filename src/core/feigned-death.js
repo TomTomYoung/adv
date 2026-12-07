@@ -1,3 +1,4 @@
+import {emitFeedback} from './feedback.js';
 import {battleDeparture} from './frontline-lifecycle.js';
 import {revivePosition} from './battle-grid.js';
 import {unitKey} from './buffs.js';
@@ -14,6 +15,8 @@ export function markFeignedDeaths(engine) {
   for (const u of b.enemies) {
     if (u.hp!==0 || u.sealed || feigning(u) || b.recordedKills?.includes(u.instance) ||
         battleDeparture(b,unitKey(u)) || !engine.data.enemies[u.id]?.habits?.includes('bone_revival')) continue;
+    if(engine.feedback && engine.data.sounds?.se_skill_bone_collapse)
+      emitFeedback(engine,{phase:'defeat',sound:'se_skill_bone_collapse',targets:[unitKey(u)]});
     u.reviveRound=b.round+BATTLE_STATUS_DEFINITIONS.feigned_death.rounds;
     if(u.tactics)for(const key of ['holding','ready','mark','hook','notes'])delete u.tactics[key];
     clearGuard(b,u);

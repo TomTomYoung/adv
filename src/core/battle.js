@@ -277,7 +277,7 @@ function applySkillEffects(engine,source,target,skill,skillId,enemySource,itemId
   if(chanceToHit<1&&engine.random()>=chanceToHit){if(series)series.didHit=false;if(feedback)feedback.missed=true;(b?.log??s.log).push(`${source.name??engine.data.actors[source.id]?.name}の${skill.name}は${targetName}に当たらなかった。`);return 0;}
   if (offensive && hasActiveStatus(engine.data,s,target,'aegis_ward') && isProjectile(engine.data,source,skill,skillId)) {
     removeStatus(target,'aegis_ward');
-    if (feedback) { feedback.guarded=true; feedback.blocked=true; }
+    if (feedback) { feedback.guarded=true; feedback.blocked=true; feedback.wardAbsorbed=true; }
     b.log.push(`${targetName}の飛び道具の結界が${skill.name}を防いで消えた。`);
     return 0;
   }
@@ -675,10 +675,17 @@ function useSkill(engine,source,targets,skill,skillId,enemySource=false,itemId=n
   const attacking=skill.effects.some(effect=>effect.type==='damage');
   const bindings=engine.data.presentation?.bindings;
   const weapon=!enemySource&&skillId==='attack'?engine.data.items[source.equipment?.weapon]?.equipmentType:null;
-  const cue=bindings?.weapons?.[weapon]??bindings?.skills[skillId];
+  const parry=reaction&&skillId==='attack'&&enemySource&&
+    (hasMonsterHabit(engine.data,source,'windup_counter')||hasMonsterHabit(engine.data,source,'watch_counter'));
+  const cue=parry?'result_parry_return':bindings?.weapons?.[weapon]??bindings?.skills[skillId];
   const casting=!itemId&&abilityCategory(skillId)==='magic';
   if (skill.hitCount) {
-    for (const [index,result] of results.entries()) playBattleCue(engine,cue,origin,[result],attacking,`${sourceName}・${skill.name}`,index,casting);
+    const once=engine.data.presentation?.cues[cue]?.battle?.soundOnce;
+    let sounded=false;
+    for (const [index,result] of results.entries()) {
+      const played=playBattleCue(engine,cue,origin,[result],attacking,`${sourceName}・${skill.name}`,index,casting,once&&sounded);
+      sounded ||= played;
+    }
   } else playBattleCue(engine,cue,origin,results,attacking,`${sourceName}・${skill.name}`,0,casting);
   if (skillId === 'moth_whistle' && torchPool && dungeonEffectActive(engine.data, engine.state, 'skill', skillId)) summonMoths(engine, source);
   for(const impact of habitImpacts)emitFeedback(engine,impact);

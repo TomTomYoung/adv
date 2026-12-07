@@ -147,8 +147,12 @@ function filter(target) {
   page=current?Math.floor(filtered.indexOf(current)/pageSize):0;
   showItem(current);drawList();
 }
+function inventoryHash(){
+  const query=$('search').value.trim();
+  return '#inventory'+inventoryKinds.suffix()+(query?'&q='+encodeURIComponent(query):'');
+}
 function inventoryChanged(){
-  history.replaceState(null,'','#inventory'+inventoryKinds.suffix());filter();
+  history.replaceState(null,'',inventoryHash());filter();
 }
 function requirements(){
   const host=$('requirements');host.replaceChildren();
@@ -182,7 +186,8 @@ function navigate(){
   const key=route.get('asset'),item=byKey.get(key);
   inventoryKinds.select(route.get('kind')??item?.kind,route.get('use'));
   if(item&&!inventoryKinds.matches(item))inventoryKinds.select(item.kind);
-  if(key){$('search').value='';$('state').value='';}
+  $('search').value=key?'':route.get('q')??'';
+  if(key||route.has('q'))$('state').value='';
   filter((key&&byKey.get(key))||selected||byId.get('se_chip_contact'));
 }
 try{
@@ -194,7 +199,7 @@ try{
   ({items,labels}=catalog);
   for(const r of items){
     byKey.set(r.key,r);for(const id of r.ids)if(!byId.has(id))byId.set(id,r);
-    searchable.set(r,normalize([r.name,r.kind,r.key,...r.ids,...r.refs.map(refLabel)].join(' ')));
+    searchable.set(r,normalize([r.name,r.kind,r.key,r.path?.startsWith('assets/audio/battle-phrases/')?'戦闘フレーズ集':'',...r.ids,...r.refs.map(refLabel)].join(' ')));
   }
   revisions=soundHistory(changes??[],byKey,refLabel,keyHash);
   if(!changes)$('history-entries').textContent='改造履歴を取得できませんでした。ページを再読み込みしてください。';
@@ -210,7 +215,7 @@ try{
     inspection=data;showInspection(selected);
   }).catch(()=>{});
   for(const [id,event] of [['search','input'],['state','change']]) $(id).addEventListener(event,inventoryChanged);
-  for(const [id,step] of [['previous',-1],['next',1]]) $(id).onclick=()=>{page+=step;showItem(filtered[page*pageSize]);history.replaceState(null,'','#inventory'+inventoryKinds.suffix());drawList();};
+  for(const [id,step] of [['previous',-1],['next',1]]) $(id).onclick=()=>{page+=step;showItem(filtered[page*pageSize]);history.replaceState(null,'',inventoryHash());drawList();};
   $('more').onclick=showUses;$('need-state').onchange=requirements;
   window.addEventListener('hashchange',navigate);window.addEventListener('pagehide',()=>{version++;revisions.stop();player?.stop();media?.pause();});
   document.addEventListener('visibilitychange',()=>{if(document.hidden){version++;revisions.stop();player?.stop();media?.pause();status('');}});
