@@ -42,8 +42,13 @@ test('layered SE shares the impact deadline; skip cancels it and restores ducked
   t.mock.timers.tick(129);assert.equal(calls.length,0);assert.equal(a.audio.volume,.5);
   t.mock.timers.tick(1);assert.deepEqual(calls,['impact']);assert.equal(a.audio.volume,.32);assert.ok(Math.abs(tracks.at(-1).volume-(.5*.8*.7*.20))<1e-10);
   a.sync(model);assert.equal(calls.length,1);t.mock.timers.tick(190);assert.equal(a.audio.volume,.5);
+  t.mock.timers.tick(92);assert.equal(a.audio.volume,.5);
+  t.mock.timers.tick(1);assert.equal(a.audio.volume,.32);
+  t.mock.timers.tick(190);assert.equal(a.audio.volume,.5);
   a.sync({...model,feedback:{...model.feedback,revision:2}});a.stopEffects();t.mock.timers.tick(1000);assert.equal(calls.length,1);assert.equal(a.duckTimers.size,0);assert.equal(a.audio.volume,.5);
-  a.sync({...model,feedback:{...model.feedback,revision:3}});a.configure(false,.5,.8);t.mock.timers.tick(1000);assert.equal(calls.length,1);assert.ok(tracks.every(n=>n.paused));
+  a.sync({...model,feedback:{...model.feedback,revision:3}});t.mock.timers.tick(130);a.cancelFeedback({skip:true});
+  t.mock.timers.tick(283);assert.equal(a.audio.volume,.5);assert.equal(a.duckTimers.size,0);
+  a.sync({...model,feedback:{...model.feedback,revision:4}});a.configure(false,.5,.8);t.mock.timers.tick(1000);assert.equal(calls.length,2);assert.ok(tracks.every(n=>n.paused));
 });
 test('critical, healing and defeat particles remain local and stop on skip or reduced motion',t=>{
   const dom=installDOM(),animations=[];Object.getPrototypeOf(dom.root).animate=function(frames){const a={frames,finished:Promise.resolve(),cancel(){}};animations.push(a);return a;};

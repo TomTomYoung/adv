@@ -41,11 +41,14 @@ export class GameAudio {
             if(event.originalPhase==='flight'&&event.source){const from=this.locate(event.source);if(from)spatial={...spatial,pan:from.pan,panEnd:spatial.pan};}
             const priority=event.priority??profile?.priority??40;
             if(event.sound?.url)this.playEffect(event.sound.url,event.sound.gain??1,{priority,spatial,cooldownMs:event.cooldownMs??0,impact:isAttackImpact(event),keepOnSkip});
-            if(event.synth)this.battleSound?.play({...event,phase:event.originalPhase??event.phase,spatial});
+            if(event.synth){
+              const played=this.battleSound?.play({...event,phase:event.originalPhase??event.phase,spatial});
+              if(played&&profile?.duckAtMs>0)this.scheduleEffect(profile.duckAtMs,()=>this.duckMusic());
+            }
             if(['heavy','critical','defeat'].includes(accent)||priority>=this.design.mixer.duckPriority)this.duckMusic();
           },delay=feedbackDelay(model.feedback,event.at);
           if(event===firstImpact)this.pendingImpact=play;
-          if(delay>0){let timer;timer=this.schedule(()=>{this.effectTimers.delete(timer);play();},delay);this.effectTimers.add(timer);}else play();
+          if(delay>0)this.scheduleEffect(delay,play);else play();
         }
       }
     }else{
@@ -76,6 +79,10 @@ export class GameAudio {
       if(!keepSkippedHits||!this.effectMeta.get(effect).keepOnSkip)this.finishEffect(effect);
     }
     this.battleSound?.stop();for(const timer of this.duckTimers)this.cancel(timer);this.duckTimers.clear();this.duck=1;if(this.audio)this.audio.volume=this.volume;
+  }
+  scheduleEffect(delay,play){
+    const timer=this.schedule(()=>{this.effectTimers.delete(timer);play();},delay);
+    this.effectTimers.add(timer);
   }
   duckMusic(){
     if(!this.enabled||!this.volume||!this.seVolume)return;
