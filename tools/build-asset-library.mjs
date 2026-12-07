@@ -1,4 +1,5 @@
 import {readFile, writeFile, readdir} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
 import {basename} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {loadPlayableContent} from '../src/core/loader.js';
@@ -46,6 +47,19 @@ const files = (category,id) => rows.get(category+'/'+id);
 for (const [category,kind] of entries({profiles:'合成SE',particles:'粒子',paths:'軌道',timelines:'複合演出'})) {
   for (const [id,def] of entries(design[category])) {
     const r=record(category+'/'+id,kind,def.name);r.ids.add(id);r.registered=true;
+  }
+}
+const histories=await read('asset-library/sound-history.json');
+const historicalDigests=new Map();
+const historyIds=new Set();
+for(const entry of histories){
+  if(historyIds.has(entry.id)||!rows.has(entry.asset)||entry.versions.length<2)throw Error('Invalid sound history: '+entry.id);
+  historyIds.add(entry.id);
+  for(const version of entry.versions){
+    if(!rows.has(version.file))throw Error('Missing historical audio: '+version.file);
+    if(!historicalDigests.has(version.file))historicalDigests.set(version.file,createHash('sha256').update(await readFile(version.file)).digest('hex'));
+    if(historicalDigests.get(version.file)!==version.sha256)throw Error('Historical audio changed: '+version.file);
+    if(version.file.startsWith('assets/audio/auditions/history/'))rows.get(version.file).name='旧版・'+basename(version.file).split('-')[0];
   }
 }
 const auditionDir='assets/audio/auditions/attack-v1/';

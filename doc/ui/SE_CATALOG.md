@@ -2,7 +2,7 @@
 
 音符・波形・音量変化・重ね方の記述例と追加合成音の全プリセットは[音・戦闘演出の記述形式](SOUND_AND_EFFECT_FORMAT.md)を参照してください。
 
-2026-12-07現在、本編には62種の収録SEがあります。29種はAIMusicで合成したOGGです。残る33種はADV用に制作したWAVです。
+2026-12-07現在、本編には68種の収録SEがあります。29種はAIMusicで合成したOGGです。残る39種はADV用に制作したWAVです。
 
 味方は `se_chip_ally`、敵は `se_chip_enemy` で攻撃を予告します。通常の斬撃が命中すると `se_chip_contact` が鳴ります。[味方の開始音](../../assets/audio/se/se_chip_ally.wav) ／ [敵の開始音](../../assets/audio/se/se_chip_enemy.wav) ／ [命中音](../../assets/audio/se/se_chip_contact.wav)
 
@@ -29,6 +29,12 @@
 炎嵐・爆炎調合は三連の炸裂、雷雲・渡り雷は放電の後に低い雷鳴が残ります。祓いの光には上昇する倍音と硬い打点、根の拘束には木の割れる音と低い振動、血の灯には半音で沈む脈を割り当てました。通常攻撃のうち短剣・槍・拳・杖・斧は専用の命中音を使います。防御、傷薬、解毒薬には従来の音を使います。
 
 [素材リスト](../../asset-library.html)の各項目に個別の点検結果を掲載しています。壁への接触は同じ試聴音量で[現行版](../../asset-library.html#asset=assets%2Faudio%2Fse%2Fse_bump.ogg)と[修正前](../../asset-library.html#asset=assets%2Faudio%2Fauditions%2Fwall-contact%2Fprevious.ogg)を比較できます。
+
+## 間を使った攻撃音と改造履歴
+
+[音の改造履歴](../../asset-library.html#history)で各素材の変更前と変更後を同じ音量で再生できます。刃の返し、薙ぎ払い、鋸・鋏、重量物、雷雲・風術、連続爆炎の6種類を27の技に割り当てています。各項目に現在の使用技を掲載しています。
+
+6音は `python3 tools/assets/generate-skill-sounds.py --only attack-phrases` で再生成できます。さらに改造するときは別の版のファイルに出力し、`asset-library/sound-history.json` の該当素材の `versions` に追記します。各版の音源とSHA-256を残すと、過去版も引き続き再生できます。
 
 ## 収録SE一覧
 

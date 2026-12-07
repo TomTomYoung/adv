@@ -1,3 +1,4 @@
+import {soundHistory} from './history.js';
 import {needs} from './needs.js';
 
 const $=id=>document.getElementById(id);
@@ -12,7 +13,7 @@ function link(text,url) {
   node.href=url;return node;
 }
 const pageSize=24, usageBatch=30;
-let inspection,items=[],labels=[],filtered=[],selected,page=0,shown=0,media,player,version=0;
+let revisions,inspection,items=[],labels=[],filtered=[],selected,page=0,shown=0,media,player,version=0;
 const byKey=new Map(),byId=new Map(),searchable=new Map();
 const kinds=['収録SE','合成SE','BGM','画面効果','粒子','軌道','複合演出','画像','試聴音源','比較動画','制作原稿','制作資料'];
 const states=['本編に割当','登録・用途未特定','試聴・比較用','制作原稿','登録外'];
@@ -81,6 +82,8 @@ function showItem(row) {
     const other=row.key===current?previous:row.key===previous?current:null;
     if(other&&byKey.has(other))$('source').append('　',link(row.key===current?'修正前と聞き比べる':'現行版と聞き比べる',keyHash(byKey.get(other))));
   }
+  for(const entry of revisions?.byAsset.get(row.key)??[])
+    $('source').append('　',link('改造履歴・'+entry.name,'#history='+encodeURIComponent(entry.id)));
   showInspection(row);
   if(!row.path) $('source').append('　',link('演出の定義を開く',row.key.startsWith('effects/')?'data/effects.json':'config/battle-presentation.json'));
   if(row.path) $('source').append('　',link('元ファイルを開く',row.path),element('code',row.path));
@@ -162,23 +165,32 @@ function requirements(){
 }
 function navigate(){
   const planning=location.hash==='#needs';
-  $('inventory').hidden=planning;$('needs').hidden=!planning;
-  for(const [id,active] of [['needs-tab',planning],['inventory-tab',!planning]]) {
+  const selectedHistory=new URLSearchParams(location.hash.slice(1)).get('history');
+  const historyOpen=location.hash==='#history'||selectedHistory!==null;
+  revisions.stop();
+  $('inventory').hidden=planning||historyOpen;$('needs').hidden=!planning;$('history').hidden=!historyOpen;
+  for(const [id,active] of [['needs-tab',planning],['inventory-tab',!planning&&!historyOpen],['history-tab',historyOpen]]) {
     if(active)$(id).setAttribute('aria-current','page');else $(id).removeAttribute('aria-current');
   }
+  if(historyOpen){stop();if(selectedHistory)revisions.reveal(selectedHistory);return;}
   if(planning){stop();requirements();return;}
   const key=new URLSearchParams(location.hash.slice(1)).get('asset');
   if(key){$('search').value='';$('kind').value='';$('state').value='';}
   filter((key&&byKey.get(key))||selected||byId.get('se_chip_contact'));
 }
 try{
-  const response=await fetch('asset-library/catalog.json');
-  if(!response.ok)throw Error('load');
-  ({items,labels}=await response.json());
+  async function loadIndex(name){
+    const response=await fetch('asset-library/'+name+'.json');
+    if(!response.ok)throw Error('load');return response.json();
+  }
+  const [catalog,changes]=await Promise.all([loadIndex('catalog'),loadIndex('sound-history').catch(()=>null)]);
+  ({items,labels}=catalog);
   for(const r of items){
     byKey.set(r.key,r);for(const id of r.ids)if(!byId.has(id))byId.set(id,r);
     searchable.set(r,normalize([r.name,r.kind,r.key,...r.ids,...r.refs.map(refLabel)].join(' ')));
   }
+  revisions=soundHistory(changes??[],byKey,refLabel,keyHash);
+  if(!changes)$('history-entries').textContent='改造履歴を取得できませんでした。ページを再読み込みしてください。';
   items.sort((a,b)=>kinds.indexOf(a.kind)-kinds.indexOf(b.kind)||a.name.localeCompare(b.name,'ja'));
   choices($('kind'),kinds);choices($('state'),states);choices($('need-state'),[...new Set(needs.map(row=>row[2]))]);
   $('load').hidden=true;navigate();
@@ -189,6 +201,6 @@ try{
   for(const [id,event] of [['search','input'],['kind','change'],['state','change']]) $(id).addEventListener(event,()=>{history.replaceState(null,'','#inventory');filter();});
   for(const [id,step] of [['previous',-1],['next',1]]) $(id).onclick=()=>{page+=step;showItem(filtered[page*pageSize]);history.replaceState(null,'','#inventory');drawList();};
   $('more').onclick=showUses;$('need-state').onchange=requirements;
-  window.addEventListener('hashchange',navigate);window.addEventListener('pagehide',()=>{version++;player?.stop();media?.pause();});
-  document.addEventListener('visibilitychange',()=>{if(document.hidden){version++;player?.stop();media?.pause();status('');}});
+  window.addEventListener('hashchange',navigate);window.addEventListener('pagehide',()=>{version++;revisions.stop();player?.stop();media?.pause();});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){version++;revisions.stop();player?.stop();media?.pause();status('');}});
 }catch{$('load').hidden=false;$('load').textContent='素材リストを取得できませんでした。ページを再読み込みしてください。';}
