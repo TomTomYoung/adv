@@ -50520,6 +50520,276 @@ export const referenceData={
       "file": "presentation.json",
       "path": [
         "cues",
+        "weapon_dagger",
+        "effects",
+        0
+      ],
+      "kind": "effects",
+      "id": "strike_pierce"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "weapon_dagger",
+        "effects",
+        1
+      ],
+      "kind": "effects",
+      "id": "recoil_pierce"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "weapon_dagger",
+        "sound"
+      ],
+      "kind": "sounds",
+      "id": "se_skill_dagger"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "weapon_dagger",
+        "battle",
+        "anticipation"
+      ],
+      "kind": "effects",
+      "id": "enemy_advance"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "weapon_dagger",
+        "battle",
+        "actorAnticipation"
+      ],
+      "kind": "effects",
+      "id": "actor_strike"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "weapon_spear",
+        "effects",
+        0
+      ],
+      "kind": "effects",
+      "id": "strike_pierce"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "weapon_spear",
+        "effects",
+        1
+      ],
+      "kind": "effects",
+      "id": "recoil_pierce"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "weapon_spear",
+        "sound"
+      ],
+      "kind": "sounds",
+      "id": "se_skill_spear"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "weapon_spear",
+        "battle",
+        "anticipation"
+      ],
+      "kind": "effects",
+      "id": "enemy_advance"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "weapon_spear",
+        "battle",
+        "actorAnticipation"
+      ],
+      "kind": "effects",
+      "id": "actor_strike"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "weapon_fist",
+        "effects",
+        0
+      ],
+      "kind": "effects",
+      "id": "strike_blunt"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "weapon_fist",
+        "effects",
+        1
+      ],
+      "kind": "effects",
+      "id": "recoil_blunt"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "weapon_fist",
+        "sound"
+      ],
+      "kind": "sounds",
+      "id": "se_skill_fist"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "weapon_fist",
+        "battle",
+        "anticipation"
+      ],
+      "kind": "effects",
+      "id": "enemy_advance"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "weapon_fist",
+        "battle",
+        "actorAnticipation"
+      ],
+      "kind": "effects",
+      "id": "actor_strike"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "weapon_staff",
+        "effects",
+        0
+      ],
+      "kind": "effects",
+      "id": "strike_blunt"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "weapon_staff",
+        "effects",
+        1
+      ],
+      "kind": "effects",
+      "id": "recoil_blunt"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "weapon_staff",
+        "sound"
+      ],
+      "kind": "sounds",
+      "id": "se_skill_staff"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "weapon_staff",
+        "battle",
+        "anticipation"
+      ],
+      "kind": "effects",
+      "id": "enemy_advance"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "weapon_staff",
+        "battle",
+        "actorAnticipation"
+      ],
+      "kind": "effects",
+      "id": "actor_strike"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "weapon_axe",
+        "effects",
+        0
+      ],
+      "kind": "effects",
+      "id": "strike_blunt"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "weapon_axe",
+        "effects",
+        1
+      ],
+      "kind": "effects",
+      "id": "recoil_blunt"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "weapon_axe",
+        "sound"
+      ],
+      "kind": "sounds",
+      "id": "se_skill_axe"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "weapon_axe",
+        "battle",
+        "anticipation"
+      ],
+      "kind": "effects",
+      "id": "enemy_advance"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "weapon_axe",
+        "battle",
+        "actorAnticipation"
+      ],
+      "kind": "effects",
+      "id": "actor_strike"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "cues",
         "bow_attack",
         "effects",
         0
@@ -52504,7 +52774,7 @@ export const referenceData={
         "dagger"
       ],
       "kind": "cues",
-      "id": "pierce"
+      "id": "weapon_dagger"
     },
     {
       "file": "presentation.json",
@@ -52514,7 +52784,7 @@ export const referenceData={
         "axe"
       ],
       "kind": "cues",
-      "id": "power"
+      "id": "weapon_axe"
     },
     {
       "file": "presentation.json",
@@ -52524,7 +52794,7 @@ export const referenceData={
         "spear"
       ],
       "kind": "cues",
-      "id": "pierce"
+      "id": "weapon_spear"
     },
     {
       "file": "presentation.json",
@@ -52544,7 +52814,7 @@ export const referenceData={
         "fist"
       ],
       "kind": "cues",
-      "id": "power"
+      "id": "weapon_fist"
     },
     {
       "file": "presentation.json",
@@ -52554,7 +52824,7 @@ export const referenceData={
         "staff"
       ],
       "kind": "cues",
-      "id": "power"
+      "id": "weapon_staff"
     },
     {
       "file": "presentation.json",
@@ -67074,6 +67344,21 @@ export const referenceData={
       },
       "se_skill_drain": {
         "name": "吸収・逆流"
+      },
+      "se_skill_dagger": {
+        "name": "短剣の食い込み"
+      },
+      "se_skill_spear": {
+        "name": "槍の押し込み"
+      },
+      "se_skill_fist": {
+        "name": "拳の重い一発"
+      },
+      "se_skill_staff": {
+        "name": "杖の木の胴鳴り"
+      },
+      "se_skill_axe": {
+        "name": "斧の打ち下ろし"
       }
     },
     "presentation": {
@@ -70110,6 +70395,21 @@ export const referenceData={
       },
       "level_up": {
         "name": "level_up"
+      },
+      "weapon_dagger": {
+        "name": "weapon_dagger"
+      },
+      "weapon_spear": {
+        "name": "weapon_spear"
+      },
+      "weapon_fist": {
+        "name": "weapon_fist"
+      },
+      "weapon_staff": {
+        "name": "weapon_staff"
+      },
+      "weapon_axe": {
+        "name": "weapon_axe"
       },
       "bow_attack": {
         "name": "bow_attack"
@@ -99772,6 +100072,41 @@ export const referenceData={
         "se_skill_thrust"
       ]
     },
+    "sounds/se_skill_dagger": {
+      "file": "presentation.json",
+      "path": [
+        "sounds",
+        "se_skill_dagger"
+      ]
+    },
+    "sounds/se_skill_spear": {
+      "file": "presentation.json",
+      "path": [
+        "sounds",
+        "se_skill_spear"
+      ]
+    },
+    "sounds/se_skill_fist": {
+      "file": "presentation.json",
+      "path": [
+        "sounds",
+        "se_skill_fist"
+      ]
+    },
+    "sounds/se_skill_staff": {
+      "file": "presentation.json",
+      "path": [
+        "sounds",
+        "se_skill_staff"
+      ]
+    },
+    "sounds/se_skill_axe": {
+      "file": "presentation.json",
+      "path": [
+        "sounds",
+        "se_skill_axe"
+      ]
+    },
     "sounds/se_skill_volley": {
       "file": "presentation.json",
       "path": [
@@ -100414,6 +100749,41 @@ export const referenceData={
       "path": [
         "cues",
         "level_up"
+      ]
+    },
+    "cues/weapon_dagger": {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "weapon_dagger"
+      ]
+    },
+    "cues/weapon_spear": {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "weapon_spear"
+      ]
+    },
+    "cues/weapon_fist": {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "weapon_fist"
+      ]
+    },
+    "cues/weapon_staff": {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "weapon_staff"
+      ]
+    },
+    "cues/weapon_axe": {
+      "file": "presentation.json",
+      "path": [
+        "cues",
+        "weapon_axe"
       ]
     },
     "cues/bow_attack": {
@@ -105874,7 +106244,12 @@ export const referenceData={
       "se_skill_ward": "assets/audio/se/se_skill_ward.wav",
       "se_skill_chant": "assets/audio/se/se_skill_chant.wav",
       "se_skill_focus": "assets/audio/se/se_skill_focus.wav",
-      "se_skill_drain": "assets/audio/se/se_skill_drain.wav"
+      "se_skill_drain": "assets/audio/se/se_skill_drain.wav",
+      "se_skill_dagger": "assets/audio/se/se_skill_dagger.wav",
+      "se_skill_spear": "assets/audio/se/se_skill_spear.wav",
+      "se_skill_fist": "assets/audio/se/se_skill_fist.wav",
+      "se_skill_staff": "assets/audio/se/se_skill_staff.wav",
+      "se_skill_axe": "assets/audio/se/se_skill_axe.wav"
     }
   }
 };
