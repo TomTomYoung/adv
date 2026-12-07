@@ -92,12 +92,21 @@ export function decorateFeedback(feedback,design,catalogs={}){
     const plainCast=event.castStart?design.bindings[battleAccent({...event,attackStart:false})]:null;
     const binding=kind=>event.timeline??design.bindings[kind]??plainCast??(event.phase==='windup'?design.bindings.swing:null);
     const kind=battleAccent(event),timeline=binding(kind);
-    events.push({...event,decorated:true,synth:event.synth??null,particles:event.particles??null});
+    const criticalTimeline=kind==='critical' ? design.bindings.critical : null;
+    const hasCriticalAudio=design.timelines[criticalTimeline]?.tracks.some(t=>t.kind==='synth'||t.kind==='sound');
+    // Keep the weapon contact on the first beat below the four cuts and the final thud.
+    const sound=hasCriticalAudio && event.sound?.url ? {...event.sound,gain:(event.sound.gain??1)*.20} : event.sound;
+    events.push({...event,sound,decorated:true,synth:event.synth??null,particles:event.particles??null});
     if(timeline){
       // Audio is emitted once for an area attack; visual profiles follow each result.
-      const expanded=timelineEvents(design,timeline,{...catalogs,...event,seed:`${feedback.session}:${feedback.revision}`});
+      const params={...catalogs,...event,seed:`${feedback.session}:${feedback.revision}`};
+      const expanded=timelineEvents(design,timeline,params);
       const compound=event.phase==='impact' && event.sound?.url && event.targets.some(t=>(t.components?.length??0)>1);
-      events.push(...expanded.filter(e=>!e.particles&&!(compound&&(e.synth||e.sound))).map(e=>({...e,originalPhase:event.phase})));
+      const audible=e=>Boolean(e.synth||e.sound);
+      const playTimelineAudio=hasCriticalAudio ? timeline===criticalTimeline : !compound;
+      const tracks=expanded.filter(e=>!e.particles&&(playTimelineAudio||!audible(e)));
+      if(hasCriticalAudio && timeline!==criticalTimeline)tracks.push(...timelineEvents(design,criticalTimeline,params).filter(audible));
+      events.push(...tracks.map(e=>({...e,originalPhase:event.phase})));
       for(const target of event.targets??[]){const targetTimeline=binding(battleAccent(event,target));events.push(...timelineEvents(design,targetTimeline,{...catalogs,...event,targets:[target]}).filter(e=>e.particles));}
     }
     if(event.phase==='impact'){

@@ -16,6 +16,21 @@ test('external JSON and generated defaults agree; loader validates before return
   assert.deepEqual(await loadPresentationDesign('memory',{read:async()=>raw}),preset);
   await assert.rejects(loadPresentationDesign('memory',{read:async()=>'{"version":2}'}));
 });
+test('one critical phrase survives a compound impact and a skill-specific timeline',()=>{
+  const target={key:'enemy:enemy_0',damage:16,critical:true,components:[{damage:8},{damage:8}]};
+  const recorded={url:'hit.wav',gain:.8};
+  for(const timeline of [undefined,'frost_finish']){
+    const hit=event({sound:recorded,timeline,targets:[target,{...target,key:'enemy:enemy_1'}]});
+    const result=decorateFeedback({events:[hit]},preset).events;
+    assert.deepEqual(result.filter(e=>e.synth).map(e=>e.synth),['critical']);
+    assert.ok(result[0].sound.gain < recorded.gain);
+    assert.equal(hit.sound.gain,.8);
+    if(timeline)assert.ok(result.some(e=>e.particles==='ice'));
+    const ordinary=decorateFeedback({events:[{...hit,targets:[{...target,critical:false}]}]},preset).events;
+    assert.equal(ordinary[0].sound.gain,.8);
+    assert.equal(ordinary.some(e=>e.synth==='critical'),false);
+  }
+});
 test('malformed curves, processors, repeats and references are rejected with paths',()=>{
   for(const change of [d=>d.version=2,d=>d.profiles.heavy.voices[0].envelope[1].at=0,d=>d.profiles.heavy.voices[0].pitch[0].value=0,d=>d.profiles.heavy.voices[0].filter={type:'magic',frequency:900,q:0},d=>d.profiles.heavy.voices[0].echo={delayMs:20,gain:9,taps:20},d=>d.timelines.heavy.tracks[0].profile='missing',d=>d.timelines.heavy.tracks[0].repeat=4,d=>d.timelines.heavy.tracks[0].intervalMs=-1,d=>d.particles.heavy.count=3000,d=>d.bindings.heavy='missing',d=>d.materialSprites.construct='missing',d=>d.profiles.heavy.voices[0].envelope=[null],d=>d.profiles.heavy.voices[0].oscillator='unknown']){
     const d=clone();change(d);const errors=validatePresentationDesign(d);assert.ok(errors.length);assert.ok(errors[0].includes(':'));assert.throws(()=>parsePresentationDesign(d));

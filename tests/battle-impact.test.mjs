@@ -12,6 +12,7 @@ test('accents distinguish hit results; a missed or harmless event has no impact 
   assert.equal(battleAccent(hit({critical:true})),'critical');assert.equal(battleAccent(hit({guarded:true,damage:0})),'guard');
   assert.equal(battleAccent(hit({healing:8,damage:0})),'heal');assert.equal(battleAccent(hit({missed:true,critical:true})) ,null);
   assert.equal(battleAccent(hit({damage:0})),null);assert.equal(battleAccent({effects:['strike_slash'],targets:[{damage:12}]}),null);
+  const guarded=hit({critical:true,guarded:true});guarded.targets.push({critical:true,damage:9});assert.equal(battleAccent(guarded),'critical');
   const e=hit({missed:true});e.targets.push({damage:12,critical:true});assert.equal(battleAccent(e),'critical');
 });
 
@@ -39,7 +40,7 @@ test('layered SE shares the impact deadline; skip cancels it and restores ducked
   const a=new GameAudio({battleSound:synth,createAudio:url=>{const n={url,paused:true,addEventListener(){},pause(){this.paused=true;},play(){this.paused=false;return Promise.resolve();}};tracks.push(n);return n;}});
   a.configure(true,.5,.8);const model={music:'battle.ogg',feedback:{session:1,revision:1,events:[hit({critical:true})]}};a.sync(model);
   t.mock.timers.tick(129);assert.equal(calls.length,0);assert.equal(a.audio.volume,.5);
-  t.mock.timers.tick(1);assert.deepEqual(calls,['impact']);assert.equal(a.audio.volume,.32);assert.ok(Math.abs(tracks.at(-1).volume-.28)<1e-10);
+  t.mock.timers.tick(1);assert.deepEqual(calls,['impact']);assert.equal(a.audio.volume,.32);assert.ok(Math.abs(tracks.at(-1).volume-(.5*.8*.7*.20))<1e-10);
   a.sync(model);assert.equal(calls.length,1);t.mock.timers.tick(190);assert.equal(a.audio.volume,.5);
   a.sync({...model,feedback:{...model.feedback,revision:2}});a.stopEffects();t.mock.timers.tick(1000);assert.equal(calls.length,1);assert.equal(a.duckTimers.size,0);assert.equal(a.audio.volume,.5);
   a.sync({...model,feedback:{...model.feedback,revision:3}});a.configure(false,.5,.8);t.mock.timers.tick(1000);assert.equal(calls.length,1);assert.ok(tracks.every(n=>n.paused));
