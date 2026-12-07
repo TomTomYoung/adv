@@ -3,6 +3,9 @@ from array import array
 from math import cos, exp, pi, sin, tanh
 from pathlib import Path
 from random import Random
+import argparse
+import hashlib
+import json
 import sys
 import wave
 
@@ -62,34 +65,24 @@ class Clip:
                    .98 * weight, 1.85, .31)
         self.layer('noise', start, length * .28, edge, edge * .22, .62 * weight, 2.4)
 
-    def save(self):
+    def save(self, destination=DEST):
         shaped = [tanh(1.2 * value) for value in self.samples]
         scale = .88 * 32767 / max(map(abs, shaped))
         frames = array('h', (round(x * scale) for x in shaped))
         if sys.byteorder != 'little':
             frames.byteswap()
-        with wave.open(str(DEST / f'se_skill_{self.name}.wav'), 'wb') as out:
+        path = destination / f'se_skill_{self.name}.wav'
+        with wave.open(str(path), 'wb') as out:
             out.setparams((1, 2, RATE, 0, 'NONE', 'not compressed'))
             out.writeframes(frames.tobytes())
+        return path
 
 
 def physical():
-    c = Clip('smash')
-    c.impact(0, 175, 62, 6900); c.impact(46, 114, 92, 3900, .66)
-    c.layer('triangle', 0, 116, 370, 70, .8, 2.1)
-    c.strike(0, 256, 72, 350, 4300, 1.12)
-    c.strike(48, 125, 93, 265, 1800, 0.57)
-    c.save()
     c = Clip('cleave')
     c.rhythm('noise', [(0, 46, 1500, 12900), (48, 93, 10300, 1800)], 1)
     c.layer('pulse', 4, 86, 720, 155, .55); c.impact(47, 109, 83, 8200)
     c.strike(15, 195, 99, 485, 7200, 1.15)
-    c.save()
-    c = Clip('thrust')
-    c.layer('pulse', 0, 39, 360, 1540, .79)
-    c.rhythm('bell', [(29, 69, 1240, 780), (65, 71, 802, 470)], .68)
-    c.impact(32, 108, 104, 9900)
-    c.strike(9, 165, 121, 510, 5700, 1.18)
     c.save()
     c = Clip('volley')
     for start, pitch in [(0, 1180), (43, 1460), (84, 1740)]:
@@ -215,7 +208,81 @@ def support():
     c.layer('sine', 16, 173, 278, 91, .81); c.save()
 
 
+def render_recipe(name, recipe, destination):
+    clip = Clip(name)
+    for method, *args in recipe:
+        if method not in ('impact', 'layer', 'rhythm', 'strike'):
+            raise ValueError(f'Unknown recipe operation: {method}')
+        getattr(clip, method)(*args)
+    return clip.save(destination)
+
+
+def restore_weapon_contacts(destination, *, verify=True):
+    history_file = DEST.parents[1] / 'source/audio/weapon-contact-v1.json'
+    history = json.loads(history_file.read_text(encoding='utf-8'))
+    for name, definition in history['clips'].items():
+        path = render_recipe(name, definition['operations'], destination)
+        if verify and hashlib.sha256(path.read_bytes()).hexdigest() != definition['sha256']:
+            raise ValueError(f'Original PCM mismatch: {path.name}')
+
+
+WEAPON_CONTACTS = {
+    # Dense short bite, not a thin chime.
+    'dagger': [
+        ('strike', 0, 126, 117, 520, 6400, 1.24),
+        ('impact', 0, 76, 116, 8100, .96),
+        ('layer', 'noise', 12, 41, 5800, 1250, 1.03, 1.6),
+        ('layer', 'triangle', 21, 77, 260, 103, .7, 2.5),
+    ],
+    # A single long shove after the point catches.
+    'spear': [
+        ('strike', 0, 234, 77, 322, 4500, 1.2),
+        ('impact', 0, 116, 91, 7000, .84),
+        ('layer', 'noise', 28, 147, 2300, 420, 1.22, 1.6),
+        ('layer', 'triangle', 37, 152, 206, 82, 1.1, 2.3),
+    ],
+    # Compact compression without metallic harmonics.
+    'fist': [
+        ('impact', 0, 149, 71, 4200, 1.4),
+        ('layer', 'triangle', 0, 112, 283, 89, 1.26, 2.15),
+        ('layer', 'noise', 0, 56, 4300, 620, .93, 1.55),
+        ('layer', 'sine', 25, 98, 151, 59, .78, 2.2),
+    ],
+    # Dry wood knock followed by a midrange woody resonance.
+    'staff': [
+        ('strike', 0, 192, 92, 383, 3050, 1.17),
+        ('impact', 0, 136, 101, 3750, .92),
+        ('layer', 'triangle', 7, 113, 690, 438, .72, 3.4),
+        ('layer', 'triangle', 22, 152, 330, 243, .76, 2.5),
+    ],
+    # Blade bite above the deepest, longest landing.
+    'axe': [
+        ('strike', 0, 294, 61, 292, 5900, 1.33),
+        ('impact', 0, 191, 57, 6000, 1.1),
+        ('layer', 'noise', 7, 106, 8100, 870, .95, 1.8),
+        ('layer', 'triangle', 25, 198, 367, 141, .88, 2.15),
+    ],
+}
+
+
 if __name__ == '__main__':
-    physical()
-    elemental()
-    support()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--only', choices=('weapon-contacts', 'previous-weapon-contacts'))
+    parser.add_argument('--output', type=Path)
+    args = parser.parse_args()
+    if args.only == 'previous-weapon-contacts' and args.output is None:
+        parser.error('--output is required when restoring the previous clips')
+    if args.output is not None and args.only is None:
+        parser.error('--output requires --only')
+    destination = args.output or DEST
+    destination.mkdir(parents=True, exist_ok=True)
+    if args.only == 'previous-weapon-contacts':
+        restore_weapon_contacts(destination)
+    else:
+        if args.only is None:
+            restore_weapon_contacts(destination)
+            physical()
+            elemental()
+            support()
+        for name, recipe in WEAPON_CONTACTS.items():
+            render_recipe(name, recipe, destination)
