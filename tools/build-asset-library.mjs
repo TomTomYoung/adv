@@ -1,0 +1,166 @@
+import {readFile, writeFile, readdir} from 'node:fs/promises';
+import {basename} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {loadPlayableContent} from '../src/core/loader.js';
+import {needs} from '../asset-library/needs.js';
+import {MAP_ASSETS} from '../src/view/minimap.js';
+import {FEIGNED_BONE_IMAGE} from '../src/core/feigned-death.js';
+
+process.chdir(fileURLToPath(new URL('..', import.meta.url)));
+const read = async path => JSON.parse(await readFile(path, 'utf8'));
+const design = await read('config/battle-presentation.json');
+const rows = new Map();
+const labels = new Map();
+const entries = Object.entries;
+const title = (name,id) => name && name !== id ? name+'（'+id+'）' : id;
+const sort = (a,b) => a < b ? -1 : a > b ? 1 : 0;
+function record(key, kind, name, path) {
+  if (!rows.has(key)) rows.set(key,{key,kind,name,path,ids:new Set(),use:new Map(),registered:false});
+  return rows.get(key);
+}
+function use(row, label, edition) {
+  if (!row || !label) return;
+  row.use.set(label,(row.use.get(label)??0)|edition);
+}
+function visit(node, fn) {
+  if (!node || typeof node!=='object') return;
+  fn(node);
+  for (const child of Object.values(node)) visit(child,fn);
+}
+const fileKind = path => {
+  if (path.startsWith('assets/source/')) return '制作原稿';
+  if (/\.mp4$/.test(path)) return '比較動画';
+  if (/\.(wav|ogg)$/.test(path)) return '試聴音源';
+  if (/\.(png|svg|webp)$/.test(path)) return '画像';
+  return '制作資料';
+};
+async function list(dir) {
+  for (const ent of await readdir(dir,{withFileTypes:true})) {
+    const path=dir+'/'+ent.name;
+    if (ent.isDirectory()) await list(path);
+    else if (dir!=='assets') record(path,fileKind(path),basename(path),path);
+  }
+}
+await list('assets');
+const files = (category,id) => rows.get(category+'/'+id);
+for (const [category,kind] of entries({profiles:'合成SE',particles:'粒子',paths:'軌道',timelines:'複合演出'})) {
+  for (const [id,def] of entries(design[category])) {
+    const r=record(category+'/'+id,kind,def.name);r.ids.add(id);r.registered=true;
+  }
+}
+const auditionDir='assets/audio/auditions/attack-v1/';
+for (const item of await read(auditionDir+'catalog.json')) rows.get(auditionDir+item.file).name=item.name;
+const groups={skills:'技',weapons:'通常攻撃',actions:'操作',objects:'探索物',events:'出来事'};
+const words={sword:'剣',dagger:'短剣',axe:'斧',spear:'槍',bow:'弓',fist:'拳',staff:'杖',tool:'薬箱',instrument:'楽器',advance:'進む',choose:'選択',buy:'購入',equip:'装備',unequip:'装備解除',party:'仲間の編成',accept:'依頼受注','job.change':'転職',chest:'宝箱',door:'扉',trap:'罠',fountain:'泉',clue:'手掛かり',step:'歩行',bump:'衝突',enter:'入場',stairs:'階段',return:'帰還',complete:'依頼達成',encounter:'遭遇',victory:'勝利',defeat:'敗北',escape:'逃走',field_poison:'探索中の毒',recovery:'回復',light:'灯火',item:'道具'};
+const materials={flesh:'肉体',metal:'金属',shield:'盾',stone:'石',wood:'木',water:'水'};
+const reactions={rat_run:'笛吹きの呼び寄せ',soot_gather:'煤玉をためる',soot_return:'打撃で煤玉を返す',soot_wash:'水で煤玉を流す',dam_first:'堰の流木1本目',dam_second:'堰の流木2本目',dam_break:'堰の破壊',dam_rush:'堰の決壊',wick_ignite:'燭芯への着火'};
+for (const [index,edition] of ['e1','e2'].entries()) {
+  const bit=1<<index, data=await loadPlayableContent(read,{edition});
+  const lookup={};
+  for (const [type,mapping] of entries(data.assets)) {
+    lookup[type]={};
+    for (const [id,path] of entries(mapping)) {
+      const r=rows.get(path);
+      if (!r) throw Error('登録ファイルなし '+path);
+      lookup[type][id]=r;r.registered=true;r.ids.add(id);
+      if (type==='audio') {
+        const se=data.sounds[id];r.kind=se?'収録SE':'BGM';r.name=se?.name??({battle:'戦闘曲',exploration:'探索曲'}[id]??id);
+      }
+    }
+  }
+  const image=(id,label,displayName)=> {
+    const r=lookup.images[id];use(r,label,bit);
+    if (r && displayName && r.name===basename(r.path)) r.name=displayName;
+  };
+  const sound=(id,label)=>use(lookup.audio[data.sounds[id]?.asset??id],label,bit);
+  function effect(id,label) {
+    const def=data.effects[id];if(!def)return;
+    const r=record('effects/'+id,'画面効果',def.name);
+    r.ids.add(id);r.registered=true;use(r,label,bit);
+    for (const track of def.tracks) if(track.asset) image(track.asset,label,def.name+'・連番画像');
+  }
+  function timeline(id,label) {
+    const def=design.timelines[id];if(!def)return;
+    use(files('timelines',id),label,bit);
+    for (const t of def.tracks) {
+      if(t.kind==='sound') for (const s of [t.sound,...t.alternates??[]]) sound(s,label);
+      else if(t.kind==='effect') effect(t.effect,label);
+      else use(files(({synth:'profiles',particles:'particles',path:'paths'})[t.kind],t.profile),label,bit);
+    }
+  }
+  for (const id of Object.keys(data.effects)) effect(id);
+  for (const [category,bindings] of entries(data.presentation.bindings)) {
+    for (const [id,cueId] of entries(bindings)) {
+      const c=data.presentation.cues[cueId];
+      const label=groups[category]+'・'+title(category==='skills'?data.skills[id]?.name:words[id],id);
+      sound(c.sound,label);
+      for (const fx of [...c.effects,c.battle?.anticipation,c.battle?.actorAnticipation,c.battle?.projectile]) effect(fx,label);
+      if(c.battle?.anticipation&&!c.battle.actorAnticipation) effect('actor_strike',label);
+      timeline(c.battle?.timeline,label);timeline(c.battle?.repeatTimeline,label);
+    }
+  }
+  for (const [id,t] of entries(design.bindings)) timeline(t,'戦闘・'+title(design.timelines[t].name,id));
+  for (const [id,label] of entries(reactions)) timeline(id,'魔物の行動・'+label);
+  for (const [k,name] of entries({cleanse_release:'状態異常の解除',wick_embers:'炎を含む複合ダメージ'})) use(files('particles',k),'戦闘・'+name,bit);
+  for (const [material,profile] of entries(design.materials)) use(files('profiles',profile),'命中時の材質・'+(materials[material]??material),bit);
+  sound('se_guard','戦闘・攻撃を防御したとき');sound('se_bump','戦闘・対象を倒したとき');effect('fade_out','戦闘・撃破時の消失');
+  for (const [id,e] of entries(data.enemies)) {
+    const label=title(e.name,id);
+    image(e.sprite,'魔物・'+label,e.name);
+    if (e.habits?.includes('bone_revival')) image(FEIGNED_BONE_IMAGE,'仮死・'+label,'スケルトンの仮死');
+    const material=e.impactMaterial??design.materialSprites[e.sprite]??'flesh';
+    use(files('profiles',design.materials[material]),'該当材質の魔物・'+label,bit);
+  }
+  const character=(c,label,display)=>{if(!c)return;image(c.portrait,label,c.name+'・肖像');image(c.sprite,label,c.name+'・立ち絵');if(display?.asset)image(display.asset,label);};
+  for (const [id,c] of entries(data.actors)) character(c,'仲間・'+title(c.name,id));
+  for (const [id,c] of entries(data.characters)) character(c,'登場人物・'+title(c.name,id));
+  for (const [id,s] of entries(data.locations)) image(s.background,'施設・'+title(s.name,id),s.name+'・背景');
+  for (const [id,dungeon] of entries(data.dungeons)) {
+    for (const [part,art] of entries(dungeon.art??{})) {
+      if(art.asset) image(art.asset,'迷宮・'+title(dungeon.name,id)+'／'+({walls:'壁',wall:'壁',floor:'床',devices:'装置',device:'装置'}[part]??part));
+    }
+  }
+  image('monster_slime_molt_shell','戦闘・スライムが脱皮して列に残した殻','脱皮後の抜け殻');
+  for (const [id,m] of entries(data.maps)) {
+    const label='マップ・'+title(m.name,id);
+    image(m.background,label,m.name+'・背景');sound(m.music,label);
+  }
+  sound('battle','戦闘開始から戦闘終了まで');sound('exploration','町・帰還後の探索');
+  for (const [id,script] of entries(data.scripts)) {
+    const q=data.quests[script.storyQuest??id.split('.')[0]];
+    const label=q?'依頼・'+title(q.title,q.id):'場面・'+id;
+    visit(script,c=>{
+      if(c.op==='scene.background') image(c.asset,label);
+      if(c.op==='audio.bgm'||c.op==='audio.se') sound(c.asset,label);
+      if(c.op==='effect.play') effect(c.effect,label);
+      if(c.op==='scene.cast') for(const p of c.cast??[]) character(data.characters[p.character],label,p.display);
+    });
+  }
+  for (const q of Object.values(data.quests)) for (const scene of Object.values(q.story?.scenes??{})) {
+    const label='依頼・'+title(q.title,q.id);
+    for (const role of scene.cast??[]) {
+      const id=q.story.entities[role.entity]?.character;
+      character(data.characters[id],label,role.display);
+    }
+  }
+}
+for (const id of MAP_ASSETS) use(rows.get('assets/images/map/'+id+'.svg'),'探索・ミニマップ（'+id+'）',3);
+const ordered=[...rows.values()].sort((a,b)=>sort(a.key,b.key));
+const items=ordered.map(r=>{
+  const refs=[...r.use].sort(([a],[b])=>sort(a,b)).map(([name,mask])=>{
+    if(!labels.has(name)) labels.set(name,labels.size);
+    return labels.get(name)*4+mask;
+  });
+  return {key:r.key,kind:r.kind,name:r.name,...(r.path?{path:r.path}:{}),ids:[...r.ids].sort(),state:refs.length?'本編に割当':r.registered?'登録・用途未特定':r.kind==='制作原稿'?'制作原稿':r.key.includes('/auditions/')?'試聴・比較用':'登録外',refs};
+});
+const relatedIds=new Set(items.flatMap(r=>[r.key,...r.ids]));
+for(const [,name,,,related] of needs) {
+  for(const id of related) if(!relatedIds.has(id)) throw Error(name+' の関連素材なし '+id);
+}
+const lines=values=>values.map(value=>JSON.stringify(value)).join(',\n');
+const output='{"labels":[\n'+lines([...labels.keys()])+ '\n],"items":[\n'+lines(items)+'\n]}\n';
+const path='asset-library/catalog.json';
+if(process.argv.includes('--check')) {
+  if(await readFile(path,'utf8')!==output) throw Error('素材台帳を npm run build:assets で更新してください。');
+} else await writeFile(path,output);
+console.log(items.length+' 素材 / '+labels.size+' 用途');

@@ -1,0 +1,149 @@
+import {needs} from './needs.js';
+
+const $=id=>document.getElementById(id);
+function element(tag,text,className) {
+  const node=document.createElement(tag);
+  if(text!==undefined) node.textContent=text;
+  if(className) node.className=className;
+  return node;
+}
+function link(text,url) {
+  const node=element('a',text);
+  node.href=url;return node;
+}
+const pageSize=24, usageBatch=30;
+let items=[],labels=[],filtered=[],selected,page=0,shown=0,media,player,version=0;
+const byKey=new Map(),byId=new Map(),searchable=new Map();
+const kinds=['収録SE','合成SE','BGM','画面効果','粒子','軌道','複合演出','画像','試聴音源','比較動画','制作原稿','制作資料'];
+const states=['本編に割当','登録・用途未特定','試聴・比較用','制作原稿','登録外'];
+const normalize=value=>value.normalize('NFKC').toLowerCase();
+const refLabel=n=>labels[Math.floor(n/4)];
+const edition=['','初版','第2版','両版'];
+const keyHash=r=>'#asset='+encodeURIComponent(r.key);
+const status=text=>{$('play-state').textContent=text;};
+
+function stop() {
+  version++;
+  if(media) {media.pause();media.removeAttribute('src');media.load();media=null;}
+  player?.stop();status('');
+}
+function choices(select,options) {
+  for(const text of options) select.add(new Option(text,text));
+}
+function showUses() {
+  const refs=selected?.refs??[];
+  const chunk=refs.slice(shown,shown+usageBatch);
+  for(const n of chunk){
+    const li=element('li',refLabel(n)+' ');
+    li.append(element('small',edition[n%4]));$('uses').append(li);
+  }
+  shown+=chunk.length;$('more').hidden=shown>=refs.length;
+}
+function showItem(row) {
+  stop();selected=row;shown=0;
+  for(const id of ['preview','uses','source']) $(id).replaceChildren();
+  $('detail').hidden=!row;if(!row)return;
+  $('name').textContent=row.name;
+  $('meta').textContent=[row.kind,row.state,...row.ids].join('　·　');
+  $('source').append(link('この素材へのリンク',keyHash(row)));
+  if(!row.path) $('source').append('　',link('演出の定義を開く',row.key.startsWith('effects/')?'data/effects.json':'config/battle-presentation.json'));
+  if(row.path) $('source').append('　',link('元ファイルを開く',row.path),element('code',row.path));
+  $('usage-note').textContent=row.refs.length?'確認できた割り当て '+row.refs.length+'件。表示形式・戦闘結果に応じて使われる素材も含みます。':
+    ({'試聴・比較用':'聞き比べ・演出確認用です。','制作原稿':'制作に使う原稿・元データです。','登録外':'本編の素材登録・使用先は未確認です。'}[row.state]??'素材の定義があります。現在の使用先は特定できていません。');
+  showUses();
+  const host=$('preview');
+  if(!row.path) {
+    const button=element('button',row.kind==='合成SE'?'合成SEを試聴':'演出を再生','primary');
+    const cancel=element('button','停止'),stage=element('div',undefined,'scene-stage');
+    for(const [key,src,alt] of [['actor:preview','assets/images/portraits/ada.webp','行動側'],['enemy:enemy_0','assets/images/monsters/construct.webp','対象']]){
+      const img=element('img');img.dataset.fx=key;img.src=src;img.alt=alt;stage.append(img);
+    }
+    if(row.kind!=='合成SE') host.append(stage);
+    host.append(button,cancel);
+    cancel.onclick=()=>{version++;player?.stop();status('停止しました。');};
+    button.onclick=async()=>{
+      const token=++version;player?.stop();status('読み込み中…');
+      try {
+        const {getPlayer}=await import('./preview.js');
+        const ready=await getPlayer();
+        if(token!==version)return;
+        player=ready;player.play(row,host,()=>{if(version===token)status('再生が終了しました。');});
+        status('再生中');
+      } catch {if(token===version)status('再生できませんでした。もう一度お試しください。');}
+    };
+  } else if(/\.(ogg|wav|mp4)$/i.test(row.path)){
+    const m=element(row.path.endsWith('.mp4')?'video':'audio');
+    m.controls=true;m.preload='none';m.src=row.path;m.volume=.6;m.setAttribute('aria-label',row.name);
+    m.addEventListener('error',()=>{if(media===m)status('ファイルを再生できませんでした。');});
+    media=m;host.append(m);
+  } else if(/\.(png|webp|svg)$/i.test(row.path)){
+    const img=element('img',undefined,'art');img.src=row.path;img.alt=row.name;host.append(img);
+  } else host.append(link('制作データを開く',row.path));
+}
+function drawList(){
+  const start=page*pageSize,end=Math.min(start+pageSize,filtered.length);
+  $('list').replaceChildren();
+  for(const r of filtered.slice(start,end)){
+    const b=element('button',undefined,'result');
+    b.append(element('small',r.kind),element('span',r.name));b.setAttribute('aria-pressed',String(selected===r));
+    b.onclick=()=>{history.replaceState(null,'',keyHash(r));showItem(r);drawList();if(matchMedia('(max-width: 760px)').matches)$('detail').focus();};
+    $('list').append(b);
+  }
+  if(!end)$('list').append(element('p','該当する素材はありません。'));
+  $('count').textContent=filtered.length+'件';
+  $('page').textContent=end?(start+1)+'–'+end+' / '+filtered.length:'0件';
+  $('previous').disabled=page===0;$('next').disabled=end>=filtered.length;
+}
+function filter(target) {
+  const words=normalize($('search').value).trim().split(/\s+/).filter(Boolean);
+  filtered=items.filter(r=>(!$('kind').value||r.kind===$('kind').value)&&(!$('state').value||r.state===$('state').value)&&words.every(w=>searchable.get(r).includes(w)));
+  const current=filtered.includes(target)?target:filtered[0];
+  page=current?Math.floor(filtered.indexOf(current)/pageSize):0;
+  showItem(current);drawList();
+}
+function requirements(){
+  const host=$('requirements');host.replaceChildren();
+  const groups=new Map();
+  for(const [category,title,state,description,refs] of needs) {
+    if($('need-state').value&&$('need-state').value!==state)continue;
+    if(!groups.has(category)){
+      const section=element('section');section.append(element('h3',category));host.append(section);groups.set(category,section);
+    }
+    const card=element('article');
+    card.append(element('small',state),element('h4',title),element('p',description));
+    const related=element('div',undefined,'related');
+    for(const ref of refs){
+      const r=byKey.get(ref)??byId.get(ref);
+      if(r)related.append(link(r.name,keyHash(r)));
+    }
+    card.append(related);groups.get(category).append(card);
+  }
+}
+function navigate(){
+  const planning=location.hash==='#needs';
+  $('inventory').hidden=planning;$('needs').hidden=!planning;
+  for(const [id,active] of [['needs-tab',planning],['inventory-tab',!planning]]) {
+    if(active)$(id).setAttribute('aria-current','page');else $(id).removeAttribute('aria-current');
+  }
+  if(planning){stop();requirements();return;}
+  const key=new URLSearchParams(location.hash.slice(1)).get('asset');
+  if(key){$('search').value='';$('kind').value='';$('state').value='';}
+  filter((key&&byKey.get(key))||selected||byId.get('se_chip_contact'));
+}
+try{
+  const response=await fetch('asset-library/catalog.json');
+  if(!response.ok)throw Error('load');
+  ({items,labels}=await response.json());
+  for(const r of items){
+    byKey.set(r.key,r);for(const id of r.ids)if(!byId.has(id))byId.set(id,r);
+    searchable.set(r,normalize([r.name,r.kind,r.key,...r.ids,...r.refs.map(refLabel)].join(' ')));
+  }
+  items.sort((a,b)=>kinds.indexOf(a.kind)-kinds.indexOf(b.kind)||a.name.localeCompare(b.name,'ja'));
+  choices($('kind'),kinds);choices($('state'),states);choices($('need-state'),[...new Set(needs.map(row=>row[2]))]);
+  $('load').hidden=true;navigate();
+  for(const [id,event] of [['search','input'],['kind','change'],['state','change']]) $(id).addEventListener(event,()=>{history.replaceState(null,'','#inventory');filter();});
+  for(const [id,step] of [['previous',-1],['next',1]]) $(id).onclick=()=>{page+=step;showItem(filtered[page*pageSize]);history.replaceState(null,'','#inventory');drawList();};
+  $('more').onclick=showUses;$('need-state').onchange=requirements;
+  window.addEventListener('hashchange',navigate);window.addEventListener('pagehide',()=>{version++;player?.stop();media?.pause();});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){version++;player?.stop();media?.pause();status('');}});
+}catch{$('load').hidden=false;$('load').textContent='素材リストを取得できませんでした。ページを再読み込みしてください。';}
