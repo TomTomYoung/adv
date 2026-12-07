@@ -22,8 +22,18 @@ test('presentation does not consume random numbers or change battle and quest st
  for(const g of [enabled,silent]){g.dispatch({type:'accept',id:'q001'});g.dispatch({type:'travel',region:1});g.startBattle('wild_pair_1',{win:[],lose:[],escape:[]});}
  let actions=0;while(enabled.state.battle){const id=activeActor(enabled),target=enabled.state.battle.enemies.find(e=>e.hp>0).instance;const intent={type:'battle',action:'skill',skill:'attack',target};assert.ok(enabled.dispatch(intent));assert.ok(silent.dispatch(intent));assert.equal(enabled.save(),silent.save());assert.ok(++actions<100);}
 });
+test('walking into the same wall twice emits one contact per input without spending a step',()=>{
+ const g=newGame();g.dispatch({type:'travel',region:1});
+ const start={...g.state.location},steps=g.state.steps;
+ for(let i=0;i<2;i++){
+  assert.equal(g.dispatch({type:'move',direction:'back'}),false);
+  assert.deepEqual(g.feedback.events.map(e=>e.sound),['se_bump']);
+  assert.deepEqual(g.state.location,start);assert.equal(g.state.steps,steps);
+ }
+ assert.ok(g.dispatch({type:'move',direction:'forward'}));assert.deepEqual(g.feedback.events.map(e=>e.sound),['se_step']);
+});
 test('last blows keep the defeated enemy image, group skills emit one sound for all targets',()=>{
- const g=newGame();g.dispatch({type:'travel',region:1});g.startBattle('wild_waterwheel_beaver',{win:[],lose:[],escape:[]});g.state.battle.enemies[0].hp=1;g.dispatch({type:'battle',action:'skill',skill:'attack',target:'enemy_0'});assert.equal(g.state.battle,null);const hit=g.feedback.events.find(e=>e.effects.includes('strike_pierce'));assert.equal(hit.targets[0].image,'monster_waterwheel_beaver');assert.ok(g.feedback.events.some(e=>e.sound==='se_victory'));
+ const g=newGame();g.dispatch({type:'travel',region:1});g.startBattle('wild_waterwheel_beaver',{win:[],lose:[],escape:[]});g.state.battle.enemies[0].hp=1;g.dispatch({type:'battle',action:'skill',skill:'attack',target:'enemy_0'});assert.equal(g.state.battle,null);const hit=g.feedback.events.find(e=>e.effects.includes('strike_pierce'));assert.equal(hit.targets[0].image,'monster_waterwheel_beaver');assert.ok(g.feedback.events.some(e=>e.sound==='se_victory'));assert.equal(g.feedback.events.find(e=>e.phase==='defeat').sound,'se_enemy_fall');
  const h=newGame();h.state.members=['toma','dora'];h.state.partyFormation=nextFormation(h.state.members,h.state.partyFormation);h.startBattle('wild_pair_1',{win:[],lose:[],escape:[]});h.dispatch({type:'battle',action:'skill',skill:'group_heal'});const heals=h.feedback.events.filter(e=>e.sound==='se_skill_heal');assert.equal(heals.length,1);assert.equal(heals[0].targets.length,2);
 });
 test('field atmosphere follows light and malformed effect scripts and transforms are rejected',()=>{

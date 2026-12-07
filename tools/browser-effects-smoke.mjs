@@ -189,7 +189,7 @@ try{
     const cues=data.presentation.cues;
     for(const [kind,effects,extra,se] of [
       ['slash',['strike_slash'],{},cues.attack.sound],['pierce',['strike_pierce'],{},cues.pierce.sound],['heavy',['strike_blunt'],{},cues.power.sound],['critical',['strike_slash'],{critical:true},cues.attack.sound],
-      ['guard',[],{guarded:true},cues.guard.sound],['heal',[],{damage:0,healing:8},cues.skill_heal.sound],['fire',['fire_burst'],{},cues.skill_fire.sound],['ice',['ice_shards'],{},cues.skill_ice.sound],['lightning',['lightning_arc'],{},cues.skill_bolt.sound],['defeat',[],{},'se_bump']
+      ['guard',[],{guarded:true},cues.guard.sound],['heal',[],{damage:0,healing:8},cues.skill_heal.sound],['fire',['fire_burst'],{},cues.skill_fire.sound],['ice',['ice_shards'],{},cues.skill_ice.sound],['lightning',['lightning_arc'],{},cues.skill_bolt.sound],['defeat',[],{},'se_enemy_fall']
     ]){
       const c=new OfflineAudioContext(1,44100*2,44100),synth=new BattleSound({createContext:()=>c});synth.configure(true,1);
       const buffer=await c.decodeAudioData(await (await fetch(data.assets.audio[se])).arrayBuffer()),sample=c.createBufferSource(),gain=c.createGain();sample.buffer=buffer;gain.gain.value=data.sounds[se].gain*(kind==='defeat'?.55:1);sample.connect(gain);gain.connect(synth.limiter);sample.start();

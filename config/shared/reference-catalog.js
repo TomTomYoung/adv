@@ -67359,6 +67359,9 @@ export const referenceData={
       },
       "se_skill_axe": {
         "name": "斧の打ち下ろし"
+      },
+      "se_enemy_fall": {
+        "name": "撃破時の落下音"
       }
     },
     "presentation": {
@@ -100240,6 +100243,13 @@ export const referenceData={
         "se_skill_drain"
       ]
     },
+    "sounds/se_enemy_fall": {
+      "file": "presentation.json",
+      "path": [
+        "sounds",
+        "se_enemy_fall"
+      ]
+    },
     "effects/hit_shake": {
       "file": "presentation.json",
       "path": [
@@ -106249,7 +106259,8 @@ export const referenceData={
       "se_skill_spear": "assets/audio/se/se_skill_spear.wav",
       "se_skill_fist": "assets/audio/se/se_skill_fist.wav",
       "se_skill_staff": "assets/audio/se/se_skill_staff.wav",
-      "se_skill_axe": "assets/audio/se/se_skill_axe.wav"
+      "se_skill_axe": "assets/audio/se/se_skill_axe.wav",
+      "se_enemy_fall": "assets/audio/se/se_enemy_fall.ogg"
     }
   }
 };
