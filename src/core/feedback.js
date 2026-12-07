@@ -49,7 +49,7 @@ export function playBattleCue(engine,id,source,targets,attacking=false,action,hi
   const sound=effects.length===cue.effects.length?cue.sound:null;
   emitFeedback(engine,{timeline:!missed&&landed&&!guarded?timeline:null,effects:missed||zero?[]:effects,sound:missed?null:guarded?'se_guard':zero?null:sound,source,targets,at:impact,phase:'impact',action});
   const defeated=targets.filter(t=>t.defeated);
-  if(defeated.length)emitFeedback(engine,{effects:['fade_out'],sound:'se_bump',gain:.55,targets:defeated,at:impact+160,phase:'defeat'});
+  if(defeated.length)emitFeedback(engine,{effects:['fade_out'],sound:'se_enemy_fall',gain:.55,targets:defeated,at:impact+160,phase:'defeat'});
   // Borrow from the recovery for the longer call. Leave the hit a short beat of its own.
   const gap=cue.gap??0,recovery=Math.max(Math.min(90,gap),gap-(motion-start));
   engine.feedback.clock=Math.min(5000,impact+Math.max(recovery,defeated.length?420:0));

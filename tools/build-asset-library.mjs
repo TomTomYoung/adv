@@ -50,6 +50,11 @@ for (const [category,kind] of entries({profiles:'合成SE',particles:'粒子',pa
 }
 const auditionDir='assets/audio/auditions/attack-v1/';
 for (const item of await read(auditionDir+'catalog.json')) rows.get(auditionDir+item.file).name=item.name;
+for(const [path,name] of Object.entries({
+  'assets/audio/auditions/wall-contact/previous.ogg':'壁への接触（修正前）',
+  'assets/audio/exploration.ogg':'探索曲（初版・音量調整前）',
+  'assets/audio/battle.ogg':'戦闘曲（初版・音量調整前）'
+})) rows.get(path).name=name;
 const groups={skills:'技',weapons:'通常攻撃',actions:'操作',objects:'探索物',events:'出来事'};
 const words={sword:'剣',dagger:'短剣',axe:'斧',spear:'槍',bow:'弓',fist:'拳',staff:'杖',tool:'薬箱',instrument:'楽器',advance:'進む',choose:'選択',buy:'購入',equip:'装備',unequip:'装備解除',party:'仲間の編成',accept:'依頼受注','job.change':'転職',chest:'宝箱',door:'扉',trap:'罠',fountain:'泉',clue:'手掛かり',step:'歩行',bump:'衝突',enter:'入場',stairs:'階段',return:'帰還',complete:'依頼達成',encounter:'遭遇',victory:'勝利',defeat:'敗北',escape:'逃走',field_poison:'探索中の毒',recovery:'回復',light:'灯火',item:'道具'};
 const materials={flesh:'肉体',metal:'金属',shield:'盾',stone:'石',wood:'木',water:'水'};
@@ -103,7 +108,7 @@ for (const [index,edition] of ['e1','e2'].entries()) {
   for (const [id,label] of entries(reactions)) timeline(id,'魔物の行動・'+label);
   for (const [k,name] of entries({cleanse_release:'状態異常の解除',wick_embers:'炎を含む複合ダメージ'})) use(files('particles',k),'戦闘・'+name,bit);
   for (const [material,profile] of entries(design.materials)) use(files('profiles',profile),'命中時の材質・'+(materials[material]??material),bit);
-  sound('se_guard','戦闘・攻撃を防御したとき');sound('se_bump','戦闘・対象を倒したとき');effect('fade_out','戦闘・撃破時の消失');
+  sound('se_guard','戦闘・攻撃を防御したとき');sound('se_enemy_fall','戦闘・対象を倒したとき');effect('fade_out','戦闘・撃破時の消失');
   for (const [id,e] of entries(data.enemies)) {
     const label=title(e.name,id);
     image(e.sprite,'魔物・'+label,e.name);

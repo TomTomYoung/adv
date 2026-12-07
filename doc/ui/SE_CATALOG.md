@@ -2,7 +2,7 @@
 
 音符・波形・音量変化・重ね方の記述例と追加合成音の全プリセットは[音・戦闘演出の記述形式](SOUND_AND_EFFECT_FORMAT.md)を参照してください。
 
-2026-12-07現在、本編には61種の収録SEがあります。28種はAIMusicで合成したOGGです。残る33種はADV用に制作したWAVです。
+2026-12-07現在、本編には62種の収録SEがあります。29種はAIMusicで合成したOGGです。残る33種はADV用に制作したWAVです。
 
 味方は `se_chip_ally`、敵は `se_chip_enemy` で攻撃を予告します。通常の斬撃が命中すると `se_chip_contact` が鳴ります。[味方の開始音](../../assets/audio/se/se_chip_ally.wav) ／ [敵の開始音](../../assets/audio/se/se_chip_enemy.wav) ／ [命中音](../../assets/audio/se/se_chip_contact.wav)
 
@@ -28,6 +28,8 @@
 
 炎嵐・爆炎調合は三連の炸裂、雷雲・渡り雷は放電の後に低い雷鳴が残ります。祓いの光には上昇する倍音と硬い打点、根の拘束には木の割れる音と低い振動、血の灯には半音で沈む脈を割り当てました。通常攻撃のうち短剣・槍・拳・杖・斧は専用の命中音を使います。防御、傷薬、解毒薬には従来の音を使います。
 
+[素材リスト](../../asset-library.html)の各項目に個別の点検結果を掲載しています。壁への接触は同じ試聴音量で[現行版](../../asset-library.html#asset=assets%2Faudio%2Fse%2Fse_bump.ogg)と[修正前](../../asset-library.html#asset=assets%2Faudio%2Fauditions%2Fwall-contact%2Fprevious.ogg)を比較できます。
+
 ## 収録SE一覧
 
 ID：se_skill_dagger / SE：短剣の食い込み / 再生する場面：短剣の通常命中 / [WAV](../../assets/audio/se/se_skill_dagger.wav)
@@ -40,10 +42,11 @@ ID：se_skill_staff / SE：杖の木の胴鳴り / 再生する場面：杖の�
 
 ID：se_skill_axe / SE：斧の打ち下ろし / 再生する場面：斧の通常命中 / [WAV](../../assets/audio/se/se_skill_axe.wav)
 
+ID：se_step / SE：石床の足音 / 再生する場面：移動成功 / 合成音色：pluck
 
-ID：se_step / SE：石床の足音 / 再生する場面：移動成功 / 合成音色：kick
+ID：se_enemy_fall / SE：撃破時の落下音 / 再生する場面：敵を倒した直後の低い落下音 / 合成音色：bass
 
-ID：se_bump / SE：壁への接触 / 再生する場面：移動できないとき / 合成音色：bass
+ID：se_bump / SE：壁への接触 / 再生する場面：迷宮で壁や通行できない境界にぶつかったとき / 合成音色：bass
 
 ID：se_select / SE：選択 / 再生する場面：本文送り・選択肢 / 合成音色：pluck
 
@@ -69,9 +72,9 @@ ID：se_return / SE：帰還 / 再生する場面：町へ帰る / 合成音色�
 
 ID：se_trap / SE：罠 / 再生する場面：罠作動 / 合成音色：snare
 
-ID：se_slash / SE：斬撃 / 再生する場面：剣・鋸・刃 / 合成音色：hat
+ID：se_slash / SE：斬撃 / 再生する場面：剣・鋸・刃 / 合成音色：pluck
 
-ID：se_heavy / SE：重打 / 再生する場面：強打・体当たり / 合成音色：kick
+ID：se_heavy / SE：重打 / 再生する場面：強打・体当たり / 合成音色：bass
 
 ID：se_pierce / SE：貫通 / 再生する場面：突き・針 / 合成音色：pulse
 
@@ -103,15 +106,17 @@ ID：se_encounter / SE：敵出現 / 再生する場面：戦闘開始 / 合成�
 
 ## 作成した音源
 
-実装中にAIMusicで全28種を合成し、OGGを再デコードして無音・非有限値・クリッピングがないことを確認しました。ピーク値は再生前の音源そのものです。実際の再生音量には全体音量×SE音量×各SEのgainを掛けます。SE音量の初期値は80%です。
+実装中にAIMusicで全29種を合成し、OGGを再デコードして無音・非有限値・クリッピングがないことを確認しました。ピーク値は再生前の音源そのものです。実際の再生音量には全体音量×SE音量×各SEのgainを掛けます。SE音量の初期値は80%です。
 
-SE：石床の足音 / 音源：[OGG](../../assets/audio/se/se_step.ogg) / 編集用AIMusic：[music.json](../../assets/source/se/se_step.music.json) / 秒数：0.223 / ピーク dBFS：-5.0 / 個別gain：0.33
+SE：石床の足音 / 音源：[OGG](../../assets/audio/se/se_step.ogg) / 編集用AIMusic：[music.json](../../assets/source/se/se_step.music.json) / 秒数：0.152 / ピーク dBFS：-2.1 / 個別gain：0.46
 
-SE：壁への接触 / 音源：[OGG](../../assets/audio/se/se_bump.ogg) / 編集用AIMusic：[music.json](../../assets/source/se/se_bump.music.json) / 秒数：0.261 / ピーク dBFS：-5.0 / 個別gain：0.7
+SE：撃破時の落下音 / 音源：[OGG](../../assets/audio/se/se_enemy_fall.ogg) / 編集用AIMusic：[music.json](../../assets/source/se/se_enemy_fall.music.json) / 秒数：0.261 / ピーク dBFS：-5.1 / 個別gain：0.7
+
+SE：壁への接触 / 音源：[OGG](../../assets/audio/se/se_bump.ogg) / 編集用AIMusic：[music.json](../../assets/source/se/se_bump.music.json) / 秒数：0.192 / ピーク dBFS：-1.3 / 個別gain：0.94
 
 SE：選択 / 音源：[OGG](../../assets/audio/se/se_select.ogg) / 編集用AIMusic：[music.json](../../assets/source/se/se_select.music.json) / 秒数：0.337 / ピーク dBFS：-5.0 / 個別gain：0.33
 
-SE：扉の軋み / 音源：[OGG](../../assets/audio/se/se_door.ogg) / 編集用AIMusic：[music.json](../../assets/source/se/se_door.music.json) / 秒数：0.401 / ピーク dBFS：-5.0 / 個別gain：0.7
+SE：扉の軋み / 音源：[OGG](../../assets/audio/se/se_door.ogg) / 編集用AIMusic：[music.json](../../assets/source/se/se_door.music.json) / 秒数：0.373 / ピーク dBFS：-5.2 / 個別gain：0.74
 
 SE：宝箱 / 音源：[OGG](../../assets/audio/se/se_chest.ogg) / 編集用AIMusic：[music.json](../../assets/source/se/se_chest.music.json) / 秒数：0.842 / ピーク dBFS：-5.2 / 個別gain：0.7
 
@@ -125,7 +130,7 @@ SE：依頼受注 / 音源：[OGG](../../assets/audio/se/se_accept.ogg) / 編集
 
 SE：依頼完了 / 音源：[OGG](../../assets/audio/se/se_complete.ogg) / 編集用AIMusic：[music.json](../../assets/source/se/se_complete.music.json) / 秒数：0.993 / ピーク dBFS：-5.3 / 個別gain：0.7
 
-SE：迷宮へ / 音源：[OGG](../../assets/audio/se/se_enter.ogg) / 編集用AIMusic：[music.json](../../assets/source/se/se_enter.music.json) / 秒数：0.784 / ピーク dBFS：-5.0 / 個別gain：0.7
+SE：迷宮へ / 音源：[OGG](../../assets/audio/se/se_enter.ogg) / 編集用AIMusic：[music.json](../../assets/source/se/se_enter.music.json) / 秒数：0.784 / ピーク dBFS：-5.1 / 個別gain：0.7
 
 SE：階段 / 音源：[OGG](../../assets/audio/se/se_stairs.ogg) / 編集用AIMusic：[music.json](../../assets/source/se/se_stairs.music.json) / 秒数：0.517 / ピーク dBFS：-5.1 / 個別gain：0.7
 
@@ -133,9 +138,9 @@ SE：帰還 / 音源：[OGG](../../assets/audio/se/se_return.ogg) / 編集用AIM
 
 SE：罠 / 音源：[OGG](../../assets/audio/se/se_trap.ogg) / 編集用AIMusic：[music.json](../../assets/source/se/se_trap.music.json) / 秒数：0.331 / ピーク dBFS：-5.6 / 個別gain：0.7
 
-SE：斬撃 / 音源：[OGG](../../assets/audio/se/se_slash.ogg) / 編集用AIMusic：[music.json](../../assets/source/se/se_slash.music.json) / 秒数：0.173 / ピーク dBFS：-5.1 / 個別gain：0.7
+SE：斬撃 / 音源：[OGG](../../assets/audio/se/se_slash.ogg) / 編集用AIMusic：[music.json](../../assets/source/se/se_slash.music.json) / 秒数：0.238 / ピーク dBFS：-2.2 / 個別gain：0.78
 
-SE：重打 / 音源：[OGG](../../assets/audio/se/se_heavy.ogg) / 編集用AIMusic：[music.json](../../assets/source/se/se_heavy.music.json) / 秒数：0.354 / ピーク dBFS：-5.0 / 個別gain：0.7
+SE：重打 / 音源：[OGG](../../assets/audio/se/se_heavy.ogg) / 編集用AIMusic：[music.json](../../assets/source/se/se_heavy.music.json) / 秒数：0.238 / ピーク dBFS：-2.1 / 個別gain：0.82
 
 SE：貫通 / 音源：[OGG](../../assets/audio/se/se_pierce.ogg) / 編集用AIMusic：[music.json](../../assets/source/se/se_pierce.music.json) / 秒数：0.280 / ピーク dBFS：-4.2 / 個別gain：0.7
 
@@ -159,7 +164,7 @@ SE：逃走 / 音源：[OGG](../../assets/audio/se/se_escape.ogg) / 編集用AIM
 
 SE：魔力 / 音源：[OGG](../../assets/audio/se/se_mana.ogg) / 編集用AIMusic：[music.json](../../assets/source/se/se_mana.music.json) / 秒数：0.482 / ピーク dBFS：-5.1 / 個別gain：0.7
 
-SE：敵出現 / 音源：[OGG](../../assets/audio/se/se_encounter.ogg) / 編集用AIMusic：[music.json](../../assets/source/se/se_encounter.music.json) / 秒数：0.408 / ピーク dBFS：-5.2 / 個別gain：0.7
+SE：敵出現 / 音源：[OGG](../../assets/audio/se/se_encounter.ogg) / 編集用AIMusic：[music.json](../../assets/source/se/se_encounter.music.json) / 秒数：0.408 / ピーク dBFS：-5.1 / 個別gain：0.7
 
 ## 再作成と確認
 
@@ -168,3 +173,5 @@ SE：敵出現 / 音源：[OGG](../../assets/audio/se/se_encounter.ogg) / 編集
 SEはAIMusicの出力を発音末尾まで切り詰め、両端5msのフェードとピーク0.55への音量調整を行い、FFmpeg/libvorbisでOGGへ変換します。足音や斬撃は合成打楽器、炎はノイズ系打楽器、雷は短いパルス列で、録音素材ではありません。音色の合成方法と値は原稿・生成器・編集用music.jsonに残しています。
 
 [測定データ](../../assets/source/effects-report.json)と[素材の来歴](../../assets/PROVENANCE.md)を参照してください。ビュー用プレビューの「SEを試聴」でも個別に鳴らせます。試聴はクリック時だけ始まり、進行や保存を読みません。戦闘の発音指示と命中表示のタイミングはChromiumで確認しました（[検証記録](../development/PROGRESS.md)）。スピーカーでの聴感と実際の音声出力遅延は未確認です。
+
+全素材の個別点検は、既存のブラウザー検査と同じPlaywright環境で `node tools/inspect-asset-library.mjs` を実行すると再作成できます。音量は左右の信号で最も強い連続40msの実効値を取り、全帯域と300〜4,500 Hzの両方を測ります。収録音・合成音・複合演出の再生経路と全音量でのピークも確認します。

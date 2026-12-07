@@ -18,7 +18,7 @@ for(const [id,s] of Object.entries(plan.sounds)){
  const project=blankProject(id);Object.assign(project,{title:s.name,tempo:240,bars:1,master:1});const core=new MusicCore(project),track=newTrack(id,s.name,s.instrument);track.volume=1;
  track.notes=s.notes.map((n,i)=>({id:`n${i}`,pitch:INSTRUMENTS[s.instrument].drum??n.pitch,start:Math.round(n.start*1920),duration:Math.round(n.seconds*1920),velocity:n.velocity}));
  core.applyBatch({projectId:id,expectedRevision:core.getState().revision,operationId:'original-se',commands:[{type:'track.add',track}]});const score=core.getProject(),pcm=renderPCM(score,{sampleRate:22050,mode:'tail'});
- const seconds=Math.max(...s.notes.map(n=>n.start+n.seconds+RELEASE[s.instrument]))+.015,frames=Math.ceil(seconds*pcm.sampleRate),gain=.55/pcm.report.peak;
+ const seconds=Math.max(...s.notes.map(n=>n.start+n.seconds+RELEASE[s.instrument]))+.015,frames=Math.ceil(seconds*pcm.sampleRate),gain=(s.renderPeak??.55)/pcm.report.peak;
  const channels=[pcm.left.slice(0,frames),pcm.right.slice(0,frames)];for(const ch of channels)for(let i=0;i<ch.length;i++)ch[i]*=gain*Math.min(1,i/110,(ch.length-1-i)/110);
  const wave=encodeWAV({sampleRate:pcm.sampleRate,left:channels[0],right:channels[1]});const temp=`tools/assets/generated/${id}.wav`;write(temp,wave);json(`assets/source/se/${id}.music.json`,score);
  const output=`assets/audio/se/${id}.ogg`;fs.mkdirSync(path.join(root,'assets/audio/se'),{recursive:true});const encoded=spawnSync('ffmpeg',['-v','error','-y','-i',path.join(root,temp),'-c:a','libvorbis','-q:a','4',path.join(root,output)],{encoding:'utf8'});if(encoded.status!==0)throw Error(encoded.stderr);

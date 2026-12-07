@@ -422,7 +422,7 @@ export const defaultPresentation = {
           ]
         }
       ],
-      "trimDb": 13
+      "trimDb": 11
     },
     "heavy": {
       "name": "打撃",
@@ -509,18 +509,18 @@ export const defaultPresentation = {
           }
         },
         {
-          "wave": "sine",
-          "atMs": 35,
-          "durationMs": 200,
-          "gain": 0.1155,
+          "wave": "triangle",
+          "atMs": 13,
+          "durationMs": 106,
+          "gain": 0.24,
           "pitch": [
             {
               "at": 0,
-              "value": 68
+              "value": 630
             },
             {
               "at": 1,
-              "value": 38,
+              "value": 290,
               "curve": "exponential"
             }
           ],
@@ -530,12 +530,12 @@ export const defaultPresentation = {
               "value": 0
             },
             {
-              "at": 0.02,
+              "at": 0.045,
               "value": 1
             },
             {
-              "at": 0.4,
-              "value": 0.57
+              "at": 0.38,
+              "value": 0.58
             },
             {
               "at": 1,
@@ -1244,6 +1244,41 @@ export const defaultPresentation = {
             "frequency": 3200,
             "q": 0.65
           }
+        },
+        {
+          "wave": "triangle",
+          "atMs": 3,
+          "durationMs": 78,
+          "gain": 0.19,
+          "pitch": [
+            {
+              "at": 0,
+              "value": 940
+            },
+            {
+              "at": 1,
+              "value": 430,
+              "curve": "exponential"
+            }
+          ],
+          "envelope": [
+            {
+              "at": 0,
+              "value": 0
+            },
+            {
+              "at": 0.045,
+              "value": 1
+            },
+            {
+              "at": 0.38,
+              "value": 0.58
+            },
+            {
+              "at": 1,
+              "value": 0
+            }
+          ]
         }
       ],
       "trimDb": 7
@@ -1331,6 +1366,41 @@ export const defaultPresentation = {
               "value": 0
             }
           ]
+        },
+        {
+          "wave": "triangle",
+          "atMs": 18,
+          "durationMs": 136,
+          "gain": 0.17,
+          "pitch": [
+            {
+              "at": 0,
+              "value": 690
+            },
+            {
+              "at": 1,
+              "value": 320,
+              "curve": "exponential"
+            }
+          ],
+          "envelope": [
+            {
+              "at": 0,
+              "value": 0
+            },
+            {
+              "at": 0.045,
+              "value": 1
+            },
+            {
+              "at": 0.38,
+              "value": 0.58
+            },
+            {
+              "at": 1,
+              "value": 0
+            }
+          ]
         }
       ],
       "trimDb": 5
@@ -1381,17 +1451,17 @@ export const defaultPresentation = {
         },
         {
           "wave": "triangle",
-          "atMs": 0,
-          "durationMs": 84,
-          "gain": 0.18,
+          "atMs": 2,
+          "durationMs": 72,
+          "gain": 0.3,
           "pitch": [
             {
               "at": 0,
-              "value": 345
+              "value": 640
             },
             {
               "at": 1,
-              "value": 155,
+              "value": 310,
               "curve": "exponential"
             }
           ],
@@ -1401,12 +1471,12 @@ export const defaultPresentation = {
               "value": 0
             },
             {
-              "at": 0.05,
+              "at": 0.045,
               "value": 1
             },
             {
-              "at": 0.36,
-              "value": 0.56
+              "at": 0.38,
+              "value": 0.58
             },
             {
               "at": 1,

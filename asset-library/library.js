@@ -12,7 +12,7 @@ function link(text,url) {
   node.href=url;return node;
 }
 const pageSize=24, usageBatch=30;
-let items=[],labels=[],filtered=[],selected,page=0,shown=0,media,player,version=0;
+let inspection,items=[],labels=[],filtered=[],selected,page=0,shown=0,media,player,version=0;
 const byKey=new Map(),byId=new Map(),searchable=new Map();
 const kinds=['収録SE','合成SE','BGM','画面効果','粒子','軌道','複合演出','画像','試聴音源','比較動画','制作原稿','制作資料'];
 const states=['本編に割当','登録・用途未特定','試聴・比較用','制作原稿','登録外'];
@@ -50,6 +50,26 @@ function showUses() {
   }
   shown+=chunk.length;$('more').hidden=shown>=refs.length;
 }
+const comparisons=[
+  ['assets/audio/se/se_bump.ogg','assets/audio/auditions/wall-contact/previous.ogg'],
+  ['assets/audio/exploration-v2.ogg','assets/audio/exploration.ogg'],
+  ['assets/audio/battle-v2.ogg','assets/audio/battle.ogg'],
+  ['timelines/ally_attack_start','profiles/ally_attack_start_v1'],
+  ['timelines/enemy_attack_start','profiles/enemy_attack_start_v1']
+];
+function showInspection(row){
+  const box=$('inspection'),r=inspection?.items?.[row?.key];box.hidden=!r;
+  if(!r)return;
+  if(r.check==='media'||r.check==='mix'){
+    const inGame=['収録SE','BGM','合成SE','複合演出'].includes(row.kind);
+    const range='300〜4,500 Hz';
+    box.textContent='音量点検（'+inspection.measured+'）　試聴60%で最も強い40ms：'+r.previewLevel+' dBFS ／ 中音域（'+range+'）：'+r.previewBand+' dBFS。';
+    if(inGame)box.append(' ゲームの初期音量では '+r.level+' dBFS（中音域 '+r.band+' dBFS）。');
+    if(r.cases>1)box.append(' '+r.cases+'通りを再生し、最小値を表示。');
+  }else{
+    box.textContent='点検結果　'+({image:'画像を展開済み（'+r.width+' × '+r.height+'）。',json:'JSONを読み取り済み。',html:'ページを読み取り済み。',zip:'全ファイルのCRCを照合済み。',visual:'素材リストのプレビューで演出を再生済み。'}[r.check]);
+  }
+}
 function showItem(row) {
   stop();selected=row;shown=0;
   for(const id of ['preview','uses','source']) $(id).replaceChildren();
@@ -57,6 +77,11 @@ function showItem(row) {
   $('name').textContent=row.name;
   $('meta').textContent=[row.kind,row.state,...row.ids].join('　·　');
   $('source').append(link('この素材へのリンク',keyHash(row)));
+  for(const [current,previous] of comparisons){
+    const other=row.key===current?previous:row.key===previous?current:null;
+    if(other&&byKey.has(other))$('source').append('　',link(row.key===current?'修正前と聞き比べる':'現行版と聞き比べる',keyHash(byKey.get(other))));
+  }
+  showInspection(row);
   if(!row.path) $('source').append('　',link('演出の定義を開く',row.key.startsWith('effects/')?'data/effects.json':'config/battle-presentation.json'));
   if(row.path) $('source').append('　',link('元ファイルを開く',row.path),element('code',row.path));
   $('usage-note').textContent=row.refs.length?'確認できた割り当て '+row.refs.length+'件。表示形式・戦闘結果に応じて使われる素材も含みます。':
@@ -157,6 +182,10 @@ try{
   items.sort((a,b)=>kinds.indexOf(a.kind)-kinds.indexOf(b.kind)||a.name.localeCompare(b.name,'ja'));
   choices($('kind'),kinds);choices($('state'),states);choices($('need-state'),[...new Set(needs.map(row=>row[2]))]);
   $('load').hidden=true;navigate();
+  // Inspection is supplementary. Browsing and playback are ready while it loads.
+  fetch('asset-library/inspection.json').then(r=>r.ok?r.json():null).then(data=>{
+    inspection=data;showInspection(selected);
+  }).catch(()=>{});
   for(const [id,event] of [['search','input'],['kind','change'],['state','change']]) $(id).addEventListener(event,()=>{history.replaceState(null,'','#inventory');filter();});
   for(const [id,step] of [['previous',-1],['next',1]]) $(id).onclick=()=>{page+=step;showItem(filtered[page*pageSize]);history.replaceState(null,'','#inventory');drawList();};
   $('more').onclick=showUses;$('need-state').onchange=requirements;
