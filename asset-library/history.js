@@ -1,3 +1,5 @@
+import {categoryPicker,kinds} from './categories.js';
+
 // Each revision points to the bytes that were heard at the time of the change.
 export function soundHistory(entries, items, usageLabel, assetHash) {
   const root = document.getElementById('history-entries');
@@ -6,6 +8,7 @@ export function soundHistory(entries, items, usageLabel, assetHash) {
   const volume = document.getElementById('history-volume');
   const byAsset = new Map();
   const cards = [];
+  const sections = new Map();
   let active, activeVersion, context, gain, generation = 0;
   function auditionGain() {
     return document.getElementById('history-boost').checked ? activeVersion?.listenBoost ?? 1 : 1;
@@ -55,7 +58,7 @@ export function soundHistory(entries, items, usageLabel, assetHash) {
     const item = items.get(entry.asset);
     const article = document.createElement('article');
     article.id = 'revision-' + entry.id;
-    article.append(node('h3', entry.name), node('p', entry.note));
+    article.append(node('h4', entry.name), node('p', entry.note));
     if (entry.versions.some(v => v.listenBoost)) article.append(node('p', '小さかった旧音は当時の音量です。上の「小さい旧音を増幅」で聞き取りやすくできます。'));
     const controls = document.createElement('div');
     controls.className = 'revision-controls';
@@ -101,26 +104,45 @@ export function soundHistory(entries, items, usageLabel, assetHash) {
       date.dateTime = entry.date;
       article.append(date);
     }
-    root.append(article);
-    cards.push({article, text: [entry.id, article.textContent].join(' ').normalize('NFKC').toLowerCase()});
+    const row = item ?? {kind:'試聴音源',key:entry.asset};
+    if (!sections.has(row.kind)) {
+      const section = document.createElement('section');
+      section.className = 'revision-group';
+      section.append(node('h3', row.kind));
+      sections.set(row.kind,section);
+    }
+    sections.get(row.kind).append(article);
+    cards.push({article,row, text: [entry.id, article.textContent].join(' ').normalize('NFKC').toLowerCase()});
+  }
+  for (const kind of new Set([...kinds,...sections.keys()])) {
+    if (sections.has(kind)) root.append(sections.get(kind));
   }
   const search = document.getElementById('history-query');
+  const picker = categoryPicker(document.getElementById('history-kinds'),cards.map(c=>c.row),()=>{
+    history.replaceState(null,'','#history'+picker.suffix());stop();filter();
+  });
   function filter() {
     const words = search.value.normalize('NFKC').toLowerCase().trim().split(/\s+/).filter(Boolean);
     let matches = 0;
-    for (const {article, text} of cards) {
-      article.hidden = !words.every(word => text.includes(word));
+    for (const {article, row, text} of cards) {
+      article.hidden = !picker.matches(row) || !words.every(word => text.includes(word));
       if (!article.hidden) matches++;
     }
+    for(const section of sections.values())section.hidden=!section.querySelector('article:not([hidden])');
     document.getElementById('history-count').textContent = matches + '件';
   }
   search.oninput = () => {stop(); filter();};
   filter();
-  function reveal(id) {
-    const card = document.getElementById('revision-' + id);
-    if (!card) return;
-    if (card.hidden) {search.value = ''; filter();}
-    card.scrollIntoView({block: 'center'});
+  function open(route) {
+    const id = route.get('history');
+    const record = cards.find(c => c.article.id === 'revision-'+id);
+    picker.select(route.get('kind') ?? record?.row.kind,route.get('use'));
+    if (record) {
+      search.value = '';
+      if (!picker.matches(record.row)) picker.select(record.row.kind);
+    }
+    filter();
+    record?.article.scrollIntoView({block:'center'});
   }
-  return {byAsset, stop, reveal};
+  return {byAsset, stop, open};
 }

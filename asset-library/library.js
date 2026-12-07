@@ -1,4 +1,5 @@
 import {soundHistory} from './history.js';
+import {categoryPicker,kinds} from './categories.js';
 import {needs} from './needs.js';
 
 const $=id=>document.getElementById(id);
@@ -13,9 +14,8 @@ function link(text,url) {
   node.href=url;return node;
 }
 const pageSize=24, usageBatch=30;
-let revisions,inspection,items=[],labels=[],filtered=[],selected,page=0,shown=0,media,player,version=0;
+let inventoryKinds,neededKinds,revisions,inspection,items=[],labels=[],filtered=[],selected,page=0,shown=0,media,player,version=0;
 const byKey=new Map(),byId=new Map(),searchable=new Map();
-const kinds=['収録SE','合成SE','BGM','画面効果','粒子','軌道','複合演出','画像','試聴音源','比較動画','制作原稿','制作資料'];
 const states=['本編に割当','登録・用途未特定','試聴・比較用','制作原稿','登録外'];
 const normalize=value=>value.normalize('NFKC').toLowerCase();
 const refLabel=n=>labels[Math.floor(n/4)];
@@ -127,10 +127,12 @@ function showItem(row) {
 function drawList(){
   const start=page*pageSize,end=Math.min(start+pageSize,filtered.length);
   $('list').replaceChildren();
+  let heading;
   for(const r of filtered.slice(start,end)){
+    if(heading!==r.kind){heading=r.kind;$('list').append(element('h3',heading,'list-kind'));}
     const b=element('button',undefined,'result');
     b.append(element('small',r.kind),element('span',r.name));b.setAttribute('aria-pressed',String(selected===r));
-    b.onclick=()=>{history.replaceState(null,'',keyHash(r));showItem(r);drawList();if(matchMedia('(max-width: 760px)').matches)$('detail').focus();};
+    b.onclick=()=>{history.replaceState(null,'',keyHash(r)+inventoryKinds.suffix());showItem(r);drawList();if(matchMedia('(max-width: 760px)').matches)$('detail').focus();};
     $('list').append(b);
   }
   if(!end)$('list').append(element('p','該当する素材はありません。'));
@@ -140,15 +142,19 @@ function drawList(){
 }
 function filter(target) {
   const words=normalize($('search').value).trim().split(/\s+/).filter(Boolean);
-  filtered=items.filter(r=>(!$('kind').value||r.kind===$('kind').value)&&(!$('state').value||r.state===$('state').value)&&words.every(w=>searchable.get(r).includes(w)));
+  filtered=items.filter(r=>inventoryKinds.matches(r)&&(!$('state').value||r.state===$('state').value)&&words.every(w=>searchable.get(r).includes(w)));
   const current=filtered.includes(target)?target:filtered[0];
   page=current?Math.floor(filtered.indexOf(current)/pageSize):0;
   showItem(current);drawList();
+}
+function inventoryChanged(){
+  history.replaceState(null,'','#inventory'+inventoryKinds.suffix());filter();
 }
 function requirements(){
   const host=$('requirements');host.replaceChildren();
   const groups=new Map();
   for(const [category,title,state,description,refs] of needs) {
+    if(!neededKinds.matches({kind:category}))continue;
     if($('need-state').value&&$('need-state').value!==state)continue;
     if(!groups.has(category)){
       const section=element('section');section.append(element('h3',category));host.append(section);groups.set(category,section);
@@ -164,18 +170,19 @@ function requirements(){
   }
 }
 function navigate(){
-  const planning=location.hash==='#needs';
-  const selectedHistory=new URLSearchParams(location.hash.slice(1)).get('history');
-  const historyOpen=location.hash==='#history'||selectedHistory!==null;
+  const route=new URLSearchParams(location.hash.slice(1));
+  const planning=route.has('needs'),historyOpen=route.has('history');
   revisions.stop();
   $('inventory').hidden=planning||historyOpen;$('needs').hidden=!planning;$('history').hidden=!historyOpen;
   for(const [id,active] of [['needs-tab',planning],['inventory-tab',!planning&&!historyOpen],['history-tab',historyOpen]]) {
     if(active)$(id).setAttribute('aria-current','page');else $(id).removeAttribute('aria-current');
   }
-  if(historyOpen){stop();if(selectedHistory)revisions.reveal(selectedHistory);return;}
-  if(planning){stop();requirements();return;}
-  const key=new URLSearchParams(location.hash.slice(1)).get('asset');
-  if(key){$('search').value='';$('kind').value='';$('state').value='';}
+  if(historyOpen){stop();revisions.open(route);return;}
+  if(planning){stop();neededKinds.select(route.get('kind'));requirements();return;}
+  const key=route.get('asset'),item=byKey.get(key);
+  inventoryKinds.select(route.get('kind')??item?.kind,route.get('use'));
+  if(item&&!inventoryKinds.matches(item))inventoryKinds.select(item.kind);
+  if(key){$('search').value='';$('state').value='';}
   filter((key&&byKey.get(key))||selected||byId.get('se_chip_contact'));
 }
 try{
@@ -192,14 +199,18 @@ try{
   revisions=soundHistory(changes??[],byKey,refLabel,keyHash);
   if(!changes)$('history-entries').textContent='改造履歴を取得できませんでした。ページを再読み込みしてください。';
   items.sort((a,b)=>kinds.indexOf(a.kind)-kinds.indexOf(b.kind)||a.name.localeCompare(b.name,'ja'));
-  choices($('kind'),kinds);choices($('state'),states);choices($('need-state'),[...new Set(needs.map(row=>row[2]))]);
+  inventoryKinds=categoryPicker($('inventory-kinds'),items,inventoryChanged);
+  neededKinds=categoryPicker($('needs-kinds'),needs.map(([kind])=>({kind})),()=>{
+    history.replaceState(null,'','#needs'+neededKinds.suffix());requirements();
+  },[]);
+  choices($('state'),states);choices($('need-state'),[...new Set(needs.map(row=>row[2]))]);
   $('load').hidden=true;navigate();
   // Inspection is supplementary. Browsing and playback are ready while it loads.
   fetch('asset-library/inspection.json').then(r=>r.ok?r.json():null).then(data=>{
     inspection=data;showInspection(selected);
   }).catch(()=>{});
-  for(const [id,event] of [['search','input'],['kind','change'],['state','change']]) $(id).addEventListener(event,()=>{history.replaceState(null,'','#inventory');filter();});
-  for(const [id,step] of [['previous',-1],['next',1]]) $(id).onclick=()=>{page+=step;showItem(filtered[page*pageSize]);history.replaceState(null,'','#inventory');drawList();};
+  for(const [id,event] of [['search','input'],['state','change']]) $(id).addEventListener(event,inventoryChanged);
+  for(const [id,step] of [['previous',-1],['next',1]]) $(id).onclick=()=>{page+=step;showItem(filtered[page*pageSize]);history.replaceState(null,'','#inventory'+inventoryKinds.suffix());drawList();};
   $('more').onclick=showUses;$('need-state').onchange=requirements;
   window.addEventListener('hashchange',navigate);window.addEventListener('pagehide',()=>{version++;revisions.stop();player?.stop();media?.pause();});
   document.addEventListener('visibilitychange',()=>{if(document.hidden){version++;revisions.stop();player?.stop();media?.pause();status('');}});

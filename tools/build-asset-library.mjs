@@ -51,6 +51,7 @@ for (const [category,kind] of entries({profiles:'合成SE',particles:'粒子',pa
 }
 const histories=await read('asset-library/sound-history.json');
 const historicalDigests=new Map();
+const auditionNames=new Map();
 const historyIds=new Set();
 for(const entry of histories){
   if(historyIds.has(entry.id)||!rows.has(entry.asset)||entry.versions.length<2)throw Error('Invalid sound history: '+entry.id);
@@ -59,8 +60,14 @@ for(const entry of histories){
     if(!rows.has(version.file))throw Error('Missing historical audio: '+version.file);
     if(!historicalDigests.has(version.file))historicalDigests.set(version.file,createHash('sha256').update(await readFile(version.file)).digest('hex'));
     if(historicalDigests.get(version.file)!==version.sha256)throw Error('Historical audio changed: '+version.file);
-    if(version.file.startsWith('assets/audio/auditions/history/'))rows.get(version.file).name='旧版・'+basename(version.file).split('-')[0];
+    if(version.file.startsWith('assets/audio/auditions/history/')){
+      if(!auditionNames.has(version.file))auditionNames.set(version.file,new Set());
+      auditionNames.get(version.file).add(entry.name+'（'+version.label+'）');
+    }
   }
+}
+for(const [file,names] of auditionNames){
+  rows.get(file).name='試聴記録・'+(names.size===1?[...names][0]:basename(file).split('-')[0]);
 }
 const auditionDir='assets/audio/auditions/attack-v1/';
 for (const item of await read(auditionDir+'catalog.json')) rows.get(auditionDir+item.file).name=item.name;
