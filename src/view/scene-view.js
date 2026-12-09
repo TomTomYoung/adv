@@ -155,6 +155,11 @@ export class SceneView extends GameView{
     const measure=(refocus=true,force=false)=>{
       if(!stage.isConnected)return;
       const top=hud.getBoundingClientRect().height,bottom=dock.getBoundingClientRect().height,height=stage.getBoundingClientRect().height;
+      if(model.dialog){
+        const fuelRows=hud.querySelectorAll('.lamp-fuel');
+        const fuelHeight=Math.max(0,...Array.from(fuelRows,row=>row.getBoundingClientRect().height));
+        stage.style.setProperty('--scene-lamp-height',fuelHeight+'px');
+      }
       stage.style.setProperty('--scene-hud-height',`${top}px`);stage.style.setProperty('--scene-dock-height',`${bottom}px`);stage.style.setProperty('--scene-play-height',`${Math.max(60,height-top-bottom)}px`);
       const before=captureFocus(this.root);if(this.measureMessage(force)&&refocus)this.finishInput(before);
       this.ui.layoutChanged?.();

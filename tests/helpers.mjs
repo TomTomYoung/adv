@@ -94,10 +94,10 @@ export function walk(engine,x,y,{heal=false,maintain=false,settleDestination=tru
 }
 // Maintain light on long routes using the party’s own oil and flint.
 export function tendTravelLamp(g){
-  const lamp=g.state.personalLights?.find(l=>l.owner==='ada');
+  const lamp=g.state.personalLights?.find(l=>g.state.members.includes(l.owner));
   if(!lamp||g.state.mode!=='dungeon'||g.state.battle||g.state.waiting)return;
-  if(lamp.fuel<10&&g.state.inventory.torch>0)g.dispatch({type:'item',item:'torch',actor:'ada',lamp:lamp.id});
-  if(!lamp.lit&&lamp.fuel>0)g.dispatch({type:'lamp',method:'flint',actor:'ada',lamp:lamp.id});
+  if(lamp.fuel<10&&g.state.inventory.torch>0)g.dispatch({type:'item',item:'torch',actor:lamp.owner,lamp:lamp.id});
+  if(!lamp.lit&&lamp.fuel>0)g.dispatch({type:'lamp',method:'flint',actor:lamp.owner,lamp:lamp.id});
 }
 export function maintainParty(g){
   // Long post-q001 journeys need real fuel upkeep as well as healing. Never
