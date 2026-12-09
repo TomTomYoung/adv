@@ -46,6 +46,11 @@ for(const [edition,data] of Object.entries(editions))test(`${edition}: every que
     assert.equal(g.state.quests[quest].stage,'active',label);assert.equal(report.status,'playing',label);assert.ok(!trial.prerequisites.includes(quest),label);
     assert.deepEqual(validateSave(JSON.parse(g.save()),data),[],label);
     assert.deepEqual(g.state.members,catalog.parties[party].members,label);
+    if(start==='reception'){
+      const [torch]=g.state.personalLights;
+      assert.equal(torch.owner,g.state.members.includes('ada')?'ada':g.state.members[0],label);
+      assert.ok(torch.lit&&torch.fuel>0,label);
+    }
     assert.ok(g.state.members.every(id=>g.state.actors[id].level===p.level.standard),label);
     assert.equal(g.state.records.wins,0,label);assert.equal(g.state.gold,catalog.supplies[p.supplies].gold,label);count++;
   }

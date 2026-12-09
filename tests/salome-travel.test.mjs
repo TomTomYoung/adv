@@ -1,3 +1,4 @@
+import {setTestFuel} from './helpers.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {loadContent} from '../src/core/loader.js';
@@ -36,7 +37,7 @@ test('Salome reuses the six existing facilities, preserves twenty stories and al
 });
 
 test('a new party walks both highland sections for its first visit, keeps expedition state, and returns with no money or oil',()=>{
- const g=fresh();g.state.gold=0;g.state.light=0;g.state.expedition.lamp.fuel=0;g.state.expedition.reserve=0;
+ const g=fresh();g.state.gold=0;setTestFuel(g,0);g.state.expedition.lamp.fuel=0;g.state.expedition.reserve=0;
  assert.equal(g.accept('q241'),false);assert.equal(g.dispatch({type:'location.move',id:'e2_academy'}),false);assert.equal(g.dispatch({type:'world.ride',route:'salome_coach'}),false);
  assert.equal(g.dispatch({type:'world.cross',route:'salome_road_gate'}),false);
  go(g,place('e2_sakashita'));cross(g,'salome_road_home');const number=g.state.dungeons.active.run;checkpoint(g);

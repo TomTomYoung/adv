@@ -1,3 +1,4 @@
+import {isLampItem,publishLamps,settleLampStock} from './personal-lights.js';
 import {oilRoom} from './expedition-oil.js';
 import {createEquippedCopy,equipGear} from './equipment.js';
 import {canEquip} from './jobs.js';
@@ -12,6 +13,7 @@ export function heldGear(state,item,holder){
   return (state.gear.bag[item]??[]).filter(id=>holder===undefined||(state.gear.items[id].holder??SHARED_BAG)===holder);
 }
 export function heldCount(data,state,item,holder=SHARED_BAG){
+  if(isLampItem(item)&&state.personalLights)return state.personalLights.filter(l=>l.item===item&&l.owner===holder).length;
   if(data.items[item]?.slot)return heldGear(state,item,holder).length;
   if(holder!==SHARED_BAG)return state.carried?.[holder]?.[item]??0;
   return (state.inventory[item]??0)-Object.values(state.carried??{}).reduce((n,items)=>n+(items[item]??0),0);
@@ -23,6 +25,10 @@ function carry(state,holder,item,count){
   if(!Object.keys(items).length)delete state.carried[holder];
 }
 export function moveHolding(data,state,item,from,to,count=1){
+  if(isLampItem(item)&&state.personalLights){
+    for(const l of state.personalLights.filter(l=>l.item===item&&l.owner===from).slice(0,count)){l.owner=to;if(to==='shared')l.lit=false;}
+    publishLamps(data,state);return;
+  }
   if(data.items[item].slot){
     for(const id of heldGear(state,item,from).sort((a,b)=>state.gear.items[a].salt-state.gear.items[b].salt).slice(0,count)){
       if(to===SHARED_BAG)delete state.gear.items[id].holder;else state.gear.items[id].holder=to;
@@ -32,7 +38,7 @@ export function moveHolding(data,state,item,from,to,count=1){
 // Inventory is the party total used by scripts. Ownership partitions that total;
 // rewards go to the shared bag, and shared costs use it before personal supplies.
 export function settleHoldings(data,state,{item,source,spent=0}={}){
-  state.carried??={};
+  state.carried??={};settleLampStock(data,state);
   if(item&&!data.items[item]?.slot&&source&&source!==SHARED_BAG&&spent>0)carry(state,source,item,-spent);
   for(const actor of Object.keys(state.carried))if(!state.members.includes(actor))delete state.carried[actor];
   const items=new Set([...Object.keys(state.inventory),...Object.values(state.carried).flatMap(items=>Object.keys(items))]);

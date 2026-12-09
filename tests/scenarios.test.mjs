@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
-import {data,newGame,drain,fight,exploreSpot,goWorldLocation} from './helpers.mjs';
+import {data,newGame,drain,fight,exploreSpot,tendTravelLamp,goWorldLocation} from './helpers.mjs';
 import {finishJourney} from './structure-routes.mjs';
 import {storyCanAct} from '../src/core/story.js';
 import {commandsAt} from '../src/core/script.js';
@@ -70,7 +70,7 @@ for(const q of Object.values(data.quests))test(`${q.id} ${q.title}: every ending
    if(q.story?.worldPlaces){
     const place=q.story.worldPlaces[q.story.scenes[g.state.stories[q.id]?.scene??'entry'].place];
     if(place.kind==='town'){goWorldLocation(g,place.location);assert.ok(g.dispatch({type:'story.resume',quest:q.id}));drain(g);}
-    else exploreSpot(g,place,{heal:true});
+    else exploreSpot(g,place,{heal:true,beforeStep:q.number>200?tendTravelLamp:null});
    }else{g.run(visit(q.id));drain(g);}
   }
   assert.equal(g.state.waiting?.type,'choice');

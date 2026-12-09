@@ -1,3 +1,4 @@
+import {partyLamps,publishLamps,refillLamps} from './personal-lights.js';
 // Oil in the lamp, the shared reserve and sealed bottles uses one party capacity.
 // Existing saves opt in at their first repaired supply point; overflow is kept
 // in the supply depot rather than silently deleted.
@@ -20,6 +21,7 @@ export function oilFire(data,state){
   return pair&&active?.systems?.[pair[0]]?{spec:pair[1],run:active.systems[pair[0]]}:null;
 }
 export function oilLamp(data,state){
+  if(state.personalLights){const l=partyLamps(state)[0];return {fuel:l?.fuel??0,effect:l?.lit?l.effect:null,capacity:data.system.lightCapacity};}
   const fire=oilFire(data,state);
   if(fire)return {fuel:fire.run.portable?.fuel??0,effect:fire.run.portable?.effect,capacity:fire.spec.portable.capacity};
   if(state.mode==='dungeon')return {fuel:state.light,effect:state.light>0?(state.expedition?.lamp.effect??null):null,capacity:data.system.lightCapacity};
@@ -31,6 +33,7 @@ export function rememberOil(data,state){
 }
 export function restoreOil(data,state){
   if(!managesOil(state))return;
+  if(state.personalLights){publishLamps(data,state);return;}
   const saved=state.expedition.lamp,fire=oilFire(data,state);
   if(fire){
     const fuel=Math.min(saved.fuel,fire.spec.portable.capacity),effect=fuel>0?(fire.spec.effects[saved.effect]?saved.effect:fire.spec.portable.entryEffect):null;
@@ -40,13 +43,18 @@ export function restoreOil(data,state){
 }
 export function oilTotal(data,state){
   if(!managesOil(state))return 0;
-  return oilLamp(data,state).fuel+state.expedition.reserve+(state.inventory[data.expedition.oil.item]??0)*data.expedition.oil.units;
+  const fuel=state.personalLights?partyLamps(state).reduce((n,l)=>n+l.fuel,0):oilLamp(data,state).fuel;
+  return fuel+state.expedition.reserve+(state.inventory[data.expedition.oil.item]??0)*data.expedition.oil.units;
 }
-export const oilRoom=(data,state)=>managesOil(state)?Math.max(0,state.expedition.capacity-oilTotal(data,state)):Infinity;
+export function oilCapacity(data,state){
+  const extraTanks=partyLamps(state).slice(1);
+  return state.expedition.capacity+extraTanks.reduce((n,l)=>n+l.capacity,0);
+}
+export const oilRoom=(data,state)=>managesOil(state)?Math.max(0,oilCapacity(data,state)-oilTotal(data,state)):Infinity;
 export function balanceOil(data,state){
   if(!managesOil(state))return;
   const e=state.expedition,{item,units}=data.expedition.oil;
-  let excess=oilTotal(data,state)-e.capacity;
+  let excess=oilTotal(data,state)-oilCapacity(data,state);
   if(excess>0){
     const depot=oilStore(data,state,true);
     const bottles=Math.min(state.inventory[item]??0,Math.ceil(excess/units));
@@ -54,6 +62,18 @@ export function balanceOil(data,state){
     if(excess>0){const n=Math.min(e.reserve,excess);e.reserve-=n;depot.storedOil=Math.min(1e9,depot.storedOil+n);}
   }
   rememberOil(data,state);
+}
+export function supplyPartyOil(data,state){
+  const managed=managesOil(state),before=managed?oilTotal(data,state):0;
+  if(managed){
+    const missing=partyLamps(state).reduce((total,lamp)=>total+lamp.capacity-lamp.fuel,0);
+    state.expedition.reserve-=Math.min(state.expedition.reserve,missing);
+  }
+  refillLamps(data,state);
+  if(!managed)return;
+  balanceOil(data,state);
+  state.expedition.reserve+=oilRoom(data,state);
+  return oilTotal(data,state)-before;
 }
 export function enableOil(data,state){
   if(managesOil(state))return;
@@ -64,10 +84,16 @@ export function oilFuelPlan(data,state,needed){
   if(state.expedition.reserve>0)return {ok:true,oilCost:Math.min(needed,state.expedition.reserve),fuelCost:false};
   return (state.inventory[data.expedition.oil.item]??0)>0?{ok:true,oilCost:0,fuelCost:true}:{ok:false,reason:'予備油がありません。修理した給油設備で汲むか、灯油を用意してください。'};
 }
-export function useReserve(engine){
+export function useReserve(engine,lampId){
   const {data,state}=engine,e=state.expedition;
   if(!managesOil(state)||state.mode!=='dungeon'||state.waiting||state.battle)return false;
   const fire=oilFire(data,state);if(fire)return false; // Fire-network ignition uses its own hazard checks.
+  if(state.personalLights){
+    const lamp=partyLamps(state).find(l=>l.fuel<l.capacity&&(lampId===undefined||l.id===lampId));
+    if(!lamp||!e.reserve)return false;
+    const n=Math.min(e.reserve,lamp.capacity-lamp.fuel);e.reserve-=n;lamp.fuel+=n;publishLamps(data,state);
+    engine.notify(`${data.actors[lamp.owner].name}の灯具に燃料を${n}補充しました。`);return true;
+  }
   if(!e.reserve||state.light>=data.system.lightCapacity)return false;
   const reason=ignitionReason(data,state);if(reason){engine.notify(reason);return false;}
   const n=Math.min(e.reserve,data.system.lightCapacity-state.light);e.reserve-=n;

@@ -68805,6 +68805,18 @@ export const referenceData={
       },
       "doused_torch_stub": {
         "name": "火の消えた松明"
+      },
+      "hand_torch": {
+        "name": "松明"
+      },
+      "hand_light": {
+        "name": "ライト"
+      },
+      "hand_lantern": {
+        "name": "行燈"
+      },
+      "flint": {
+        "name": "火打石"
       }
     },
     "enemies": {

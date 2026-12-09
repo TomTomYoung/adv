@@ -134,7 +134,10 @@ export function fieldActionPlan(data,state,id,abilityId,target){
   const reason=statusAbilityReason(data,state,state.actors[id],abilityId,true)||costProblem(data,state,id,ability);if(reason)return {ok:false,reason};
   if(ability.api==='party.dry'&&dungeonFloodLevel(data,state)>0)return {ok:false,reason:'水没していない場所で炎を使ってください。'};
   if(ability.api==='map.reveal'&&(!state.location||!Number.isInteger(ability.radius)||ability.radius<1||ability.radius>8))return {ok:false,reason:'測量できる場所ではありません。'};
-  if(ability.api==='fire.kindling'){const plan=fireSkillPlan(data,state,id,abilityId);if(!plan.ok)return plan;}
+  if(ability.api==='fire.kindling'){const plan=fireSkillPlan(data,state,id,abilityId);if(!plan.ok)return plan;
+    if(state.personalLights){const lamps=state.personalLights.filter(l=>state.members.includes(l.owner)),l=target===undefined&&lamps.length===1?lamps[0]:lamps.find(l=>l.id===target);
+      if(!l||!l.fuel||state.actors[l.owner].statuses.includes('wet'))return {ok:false,reason:'燃料のある乾いた灯具を選んでください。'};
+    }}
   if(['wall.break','archive.unlock','voxel.traverse','water.traverse'].includes(ability.api))return {...dungeonFieldPlan(data,state,id,abilityId),ability};
   const scouting=SCOUT_APIS.includes(ability.api)?scoutingPlan(data,state,id,ability,target):{};if(scouting.ok===false)return scouting;
   const expedition=EXPEDITION_FIELD_APIS.includes(ability.api)?expeditionFieldPlan(data,state,ability,target):{};if(expedition.ok===false)return expedition;
@@ -153,7 +156,7 @@ export function fieldAction(engine,id,abilityId,target){
   if(plan.dungeonIntent){const changed=dungeonAction(engine,plan.dungeonIntent);if(changed)recordAction();return changed;}
   payCost(engine,id,plan.ability);engine.state.inventory=plan.inventory;
   if(plan.ability.api==='map.reveal')engine.reveal(plan.ability.radius);
-  if(plan.ability.api==='fire.kindling'&&!kindlePortable(engine.data,engine.state,plan.ability.effect,engine)){recordAction();return true;}
+  if(plan.ability.api==='fire.kindling'&&!kindlePortable(engine.data,engine.state,plan.ability.effect,engine,target)){recordAction();return true;}
   if(plan.ability.api==='party.dry')for(const member of engine.state.members)removeStatus(engine.state.actors[member],'wet');
   if(plan.ability.api==='party.heal')for(const member of engine.state.members){const a=engine.state.actors[member];if(a.hp>0)a.hp=Math.min(engine.stats(member).hp,a.hp+plan.ability.amount);}
   if(EXPEDITION_FIELD_APIS.includes(plan.ability.api))applyExpeditionField(engine,plan.ability,plan);

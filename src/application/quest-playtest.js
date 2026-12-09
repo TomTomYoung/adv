@@ -1,4 +1,5 @@
 import {playableBattleMode} from '../core/battle-modes.js';
+import {moveHolding} from '../core/inventory.js';
 import {GameEngine} from '../core/engine.js';
 import {acceptedStoryRouteData} from '../core/accepted-story-routes.js';
 import {startingFrontFormation} from '../core/battle-frontline.js';
@@ -93,7 +94,9 @@ export function createQuestTrial(data,catalog,options){
   s.vm=[];s.waiting=null;s.battle=null;s.battleResult=null;s.notice='';s.log=[];
   delete s.presentation.message;delete s.presentation.cast;delete s.presentation.castCue;
   s.members=[...team.members];s.partyFormation=nextFormation(s.members);s.partyFrontlineFormation=startingFrontFormation(s);s.battleModePreference=battleMode;
-  const kit=catalog.supplies[plan.supplies];s.gold=kit.gold;s.inventory={};s.carried={};
+  const kit=catalog.supplies[plan.supplies];s.gold=kit.gold;s.inventory=s.personalLights?{hand_torch:1,flint:1}:{};s.carried={};
+  // Each trial party takes the starting torch on departure, including rosters without Ada.
+  if(s.personalLights&&!s.members.includes('ada'))moveHolding(data,s,'hand_torch','ada',s.members[0]);
   for(const [item,n] of Object.entries(kit.items))engine.give(item,n);
   for(const id of s.members){
     const a=s.actors[id],loadout=catalog.loadouts[id];a.job=loadout.job;a.level=level;a.xp=data.system.xpBase*(level-1)*level;a.growthHistory={[a.job]:level-1};

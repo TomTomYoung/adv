@@ -1,3 +1,4 @@
+import {partyLamps,lampActionReason,lampName,hasFlint} from '../core/personal-lights.js';
 import {weaponCraftPlan} from '../core/expedition-workshop.js';
 import {fieldItemUser} from '../core/status-effects.js';
 import {canEquip} from '../core/jobs.js';
@@ -11,6 +12,10 @@ export function projectInventory(engine){
   const d=engine.data,s=engine.state,busy=Boolean(s.waiting||s.battle);
   const details=(id,count,holder='shared')=>{
     const item=d.items[id];
+    if(id==='flint'){
+      const actors=holder==='shared'?s.members:[holder],lamps=actors.filter(a=>hasFlint(s,a)).flatMap(actor=>partyLamps(s).map(l=>({actor,lamp:l.id,label:d.actors[actor].name+' → '+lampName(d,l),reason:lampActionReason(d,s,actor,l,'flint')})));
+      return {id,count,...clone(item),field:true,lamps,useEnabled:!busy&&s.mode==='dungeon'&&lamps.some(l=>!l.reason),useReason:busy?'会話・戦闘中です。':s.mode!=='dungeon'?'探索中に使えます。':lamps.every(l=>l.reason)?'点灯できる灯具がありません。':'',allowedActors:s.members.slice()};
+    }
     const reason=busy?'会話・戦闘が終わってから使えます。':!item.field?'探索や仕掛けで使う品物です。':!dungeonEffectActive(d,s,'item',id)||item.battleSkill&&dungeonAbilityReason(d,s,item.battleSkill,'battle.skill')?'この場所では使用できません。':fieldItemUser(d,s,holder).reason??'';
     return {id,count,...clone(item),useEnabled:!reason,useReason:reason,allowedActors:item.slot?s.members.filter(actor=>canEquip(d,s,actor,id)&&s.actors[actor].hp>0):s.members.slice()};
   };

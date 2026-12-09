@@ -1,3 +1,4 @@
+import {publishLamps} from '../src/core/personal-lights.js';
 import {commandDialog,commandTargets} from '../src/core/player-commands.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -9,8 +10,18 @@ import {activeActor,battleSkillPlan} from '../src/core/battle.js';
 import {frontlineMovePlan} from '../src/core/battle-frontline.js';
 import {dungeonInterior,locationRoot} from '../src/core/world.js';
 export const data=await loadContent(file=>fs.readFile(path.resolve(import.meta.dirname,'..',file),'utf8').then(JSON.parse));
+export function setTestFuel(g,fuel){
+  const lamp=g.state.personalLights.find(l=>l.item==='hand_torch');
+  if(lamp){lamp.fuel=fuel;lamp.lit=fuel>0;}
+  publishLamps(g.data,g.state);
+}
 export function withStartingEquipment(state){
   const expected=structuredClone(state);
+  if(!expected.personalLights&&data.items.hand_torch){
+    const old=expected.dungeons?.active?.systems?.fires?.portable,fuel=old?.fuel??(expected.mode==='town'&&expected.expedition?.managed?expected.expedition.lamp.fuel:expected.light);
+    expected.personalLights=[{id:1,owner:'ada',item:'hand_torch',capacity:data.system.lightCapacity,fuel,lit:fuel>0,effect:old?.effect??'ordinary'}];
+    expected.inventory.hand_torch=1;expected.inventory.flint??=1;
+  }
   applyLegacyStartingEquipment(data,expected);
   return expected;
 }
@@ -80,6 +91,13 @@ export function walk(engine,x,y,{heal=false,maintain=false,settleDestination=tru
     if(stopOnRescue&&engine.state.mode==='town'&&engine.state.records.losses>initialLosses)return;
     assert.equal(engine.state.mode,'dungeon','party survived route');
   }
+}
+// Maintain light on long routes using the party’s own oil and flint.
+export function tendTravelLamp(g){
+  const lamp=g.state.personalLights?.find(l=>g.state.members.includes(l.owner));
+  if(!lamp||g.state.mode!=='dungeon'||g.state.battle||g.state.waiting)return;
+  if(lamp.fuel<10&&g.state.inventory.torch>0)g.dispatch({type:'item',item:'torch',actor:lamp.owner,lamp:lamp.id});
+  if(!lamp.lit&&lamp.fuel>0)g.dispatch({type:'lamp',method:'flint',actor:lamp.owner,lamp:lamp.id});
 }
 export function maintainParty(g){
   // Long post-q001 journeys need real fuel upkeep as well as healing. Never

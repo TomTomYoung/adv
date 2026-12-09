@@ -1,3 +1,5 @@
+import {scaleForDarkness} from './battle-light.js';
+import {personalLightErrors} from './personal-lights.js';
 import {validBestiaryState} from './bestiary-combat.js';
 import {familySaveValid} from './monster-family-field.js';
 import {freshWorldTravel,worldTravelSaveErrors} from './world-travel.js';
@@ -394,6 +396,7 @@ export function validateSave(save,data){
   data=acceptedStoryRouteData(data,s);
   try{if(readSavedScenarioEdition(save)!==resolveScenarioEdition(data.scenarioEditions,data.scenarioEdition??'e1'))return ['記録と読込中のシナリオ版が一致しません'];}catch(error){return [error.message];}
   const revisionError=scenarioRevisionError(save,data);if(revisionError)return [revisionError];
+  errors.push(...personalLightErrors(data,s));
   if('level' in s||'xp' in s)fail('隊共通経験値の旧形式です');
   if(s.gameId!==data.game.id||s.contentVersion!==data.game.version||s.version!==1)fail('状態のバージョン不正');
   for(const key of ['flags','vars','actors','inventory','quests','objects','events','discovered','presentation'])if(!isRecord(s[key]))fail(`${key}不正`);
@@ -529,6 +532,7 @@ export function validateSave(save,data){
       if(!validBestiaryState(data,s))fail('魔物の習性状態不正');
       if(b.reinforcements&&b.enemies.filter(u=>u?.hp>0&&!u.mirrorOf&&!battleDeparture(b,`enemy:${u.instance}`)).length>Math.max(5,e.enemies.length))fail('増援戦の生存数超過');
       if(b.pacedExperience!==undefined&&(b.pacedExperience!==true||!data.encounters[b.encounter]?.progression))fail('経験値設定不正');
+      if(b.unlit!==undefined&&b.unlit!==true||b.fieldDoused!==undefined&&b.fieldDoused!==true||b.shadePending!==undefined&&b.shadePending!==true||b.shadowThrough!==undefined&&b.shadowThrough!==b.round)fail('戦闘中の灯火状態が不正です');
       if(b.enemyScale!==undefined&&(!Number.isFinite(b.enemyScale)||b.enemyScale<.1||b.enemyScale>5))fail('敵の環境倍率不正');
       if(data.game.recordVersion===1&&(!Array.isArray(b.recordedKills)||new Set(b.recordedKills).size!==b.recordedKills.length||b.recordedKills.some(id=>!b.enemies.some(e=>e?.instance===id&&(e.hp===0||b.mode==='frontline'||battleDeparture(b,'enemy:'+id))))))fail('撃破記録不正');
       if(new Set(b.acted).size!==b.acted.length||new Set(b.guards).size!==b.guards.length||b.acted.some(id=>!s.members.includes(id))||b.guards.some(id=>!s.members.includes(id)))fail('行動済み隊員不正');
@@ -548,6 +552,8 @@ export function validateSave(save,data){
           if (!integer(enemy.drumStacks,1,drumLimit) || !b.enemies.some(u=>u!==enemy && data.enemies[u?.id]?.classSkill==='family_orc_5_drummer')) fail('骨太鼓の段階不正');
           else def.stats=drumStats(def.stats,enemy.drumStacks);
         }
+        if(b.unlit)scaleForDarkness(def,true);
+        if(Boolean(enemy?.darkBoost)!==Boolean(def.darkBoost))fail('暗所の能力補正が一致しません');
         if (enemy?.forgedBy !== undefined && !b.enemies.some(u=>u!==enemy && u?.instance===enemy.forgedBy && data.enemies[u?.id]?.classSkill==='family_orc_10_smith') ||
             enemy?.forgeRound !== undefined && (!enemy.forgedBy || !integer(enemy.forgeRound,1,b.round))) fail('鍛冶強化の状態不正');
         if(!isRecord(enemy)||enemy.id!==def.id||enemy.frontlineDefeat!==def.frontlineDefeat||enemy.instance!==`enemy_${i}`||JSON.stringify(enemy.stats)!==JSON.stringify(def.stats)||JSON.stringify(enemy.resist)!==JSON.stringify(def.resist)||JSON.stringify(enemy.ai)!==JSON.stringify(def.ai)||JSON.stringify(enemy.rewards)!==JSON.stringify(def.rewards)||!integer(enemy.hp,0,def.stats.hp)||!integer(enemy.mp,0,def.stats.mp)||!Array.isArray(enemy.statuses)||enemy.statuses.some(x=>!data.statuses[x]))fail('敵状態不正');});

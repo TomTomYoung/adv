@@ -1,3 +1,4 @@
+import {setTestFuel} from './helpers.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {objectVisible} from '../src/core/quest-events.js';
@@ -68,7 +69,7 @@ for(const old of [false,true])for(const result of ['win','escape','lose']){
 
 test('q112 the actual light threshold gates the side passage and HP gates loaded extraction',()=>{
   for(const [start,expected] of [[4,false],[5,false],[6,true]]){
-    const g=ready(q);g.state.light=start;step(g,'descend');
+    const g=ready(q);setTestFuel(g,start);step(g,'descend');
     assert.equal(g.state.light,start-4);assert.equal(option(g,'fight').enabled,expected);
     if(!expected){assert.equal(g.dispatch({type:'choose',id:'fight'}),false);assert.ok(option(g,'lighten').enabled);assert.ok(option(g,'signal').enabled);}
   }

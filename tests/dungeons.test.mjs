@@ -13,7 +13,7 @@ import {projectGame} from '../src/application/projection.js';
 function begin(job=false){const g=newGame(417);if(job)g.dispatch({type:'job.change',actor:'ada',job:'lantern_keeper'});assert.ok(g.dispatch({type:'travel',dungeon:'kagaribi'}));return g;}
 const action=(g,action,target='portable',extra={})=>g.dispatch({type:'dungeon.action',system:'fires',action,target,...extra});
 const place=(g,map,x,y,facing='east')=>g.teleport(map,x,y,facing);
-const flame=g=>fireContext(g.data,g.state).run.portable;
+const flame=g=>g.state.personalLights[0];
 const roundtrip=g=>{assert.deepEqual(validateSave(JSON.parse(g.save()),g.data),[]);const saved=g.save();g.load(saved);assert.equal(g.save(),saved);};
 const mutable=()=>{const g=begin();g.data=structuredClone(g.data);return g;};
 
@@ -30,12 +30,12 @@ test('seed overrides a pedestal only until extinguished; ordinary ignition resto
   assert.ok(action(g,'collect','calm'));assert.ok(action(g,'extinguish'));assert.ok(action(g,'transplant'));assert.equal(flame(g).effect,'calm');assert.equal(dungeonEncounter(data,g.state).enemyScale,.6);
   roundtrip(g);
 });
-test('fuel consumes successful steps only, gives both warnings once, and persists without duplicate ticks',()=>{
+test('fuel consumes successful steps only, warns once below ten, and persists without duplicate ticks',()=>{
   const g=begin();const start=flame(g).fuel;g.dispatch({type:'move',direction:'left'});g.dispatch({type:'move',direction:'forward'});assert.equal(flame(g).fuel,start);
-  g.dispatch({type:'move',direction:'right'});flame(g).fuel=26;
-  g.dispatch({type:'move',direction:'forward'});assert.equal(flame(g).fuel,25);assert.ok(g.state.log.some(t=>t.includes('残り25歩')));roundtrip(g);
-  g.dispatch({type:'move',direction:'back'});assert.equal(g.state.log.filter(t=>t.includes('残り25歩')).length,1);
-  flame(g).fuel=9;g.dispatch({type:'move',direction:'forward'});assert.equal(flame(g).fuel,8);assert.ok(g.state.log.some(t=>t.includes('残り8歩')));
+  g.dispatch({type:'move',direction:'right'});flame(g).fuel=11;
+  g.dispatch({type:'move',direction:'forward'});assert.equal(flame(g).fuel,10);assert.ok(!g.state.log.some(t=>t.includes('残り10未満')));roundtrip(g);
+  g.dispatch({type:'move',direction:'back'});assert.equal(flame(g).fuel,9);assert.equal(g.state.log.filter(t=>t.includes('残り10未満')).length,1);
+  g.dispatch({type:'move',direction:'forward'});assert.equal(flame(g).fuel,8);assert.equal(g.state.log.filter(t=>t.includes('残り10未満')).length,1);
   flame(g).fuel=1;g.dispatch({type:'move',direction:'back'});assert.equal(flame(g).lit,false);assert.equal(g.state.battle,null,'entry fire protects the exhausted torch');roundtrip(g);
 });
 test('aura follows connected passages and is limited to the configured map',()=>{

@@ -1,3 +1,4 @@
+import {partyLamps,lampName} from '../core/personal-lights.js';
 import {inducibleTraps,trapKey,trapLabel} from '../core/battle-traps.js';
 import {trapSpellCost} from '../core/battle-trap-effects.js';
 import {frontlineSkillView} from './frontline-projection.js';
@@ -33,7 +34,9 @@ export function projectActorJob(engine,id){
     buffs:buffView(d,s.battle,`actor:${id}`).map(b=>({...b,name:b.name+(dungeonEffectActive(d,s,'buff',b.id)?'':'（停止中）')})),
     covering:(s.battle?.covers??[]).filter(c=>c.sourceActor===id).map(c=>({name:d.actors[c.target.slice(6)].name,remaining:c.remaining})),
     jobOptions:Object.values(d.jobs).map(j=>{const plan=jobChangePlan(d,s,id,j.id);return {id:j.id,current:j.id===a.job,classLevel:classLevel(d,s,id,j.id),battles:classBattleCount(s,id,j.id),enabled:plan.ok,reason:plan.reason??'',stats:plan.ok?clone(plan.stats):null,returned:(plan.returned??[]).map(item=>d.items[item].name)};}),
-    fieldAbilities:grantsFor(d,s,id).filter(g=>g.api!=='battle.skill'&&grantAvailable(d,s,id,g)).map(g=>{const spec=effectiveSkill(d,s,id,g.skill),plan=fieldActionPlan(d,s,id,g.skill);return {id:g.skill,field:true,...skillCommandFields(d,s,id,g.skill,{grant:g,field:true,skill:spec}),...skillGrowthView(d,s,id,g.skill),targets:(plan.targets??[]).map(t=>({...t,enabled:fieldActionPlan(d,s,id,g.skill,t.id).ok})),category:abilityCategory(g.skill,true),name:spec.name,level:g.level,classLevel:g.classLevel??null,mp:spec.mp,description:spec.description,enabled:plan.ok,reason:plan.reason??''};})
+    fieldAbilities:grantsFor(d,s,id).filter(g=>g.api!=='battle.skill'&&grantAvailable(d,s,id,g)).map(g=>{const spec=effectiveSkill(d,s,id,g.skill),plan=fieldActionPlan(d,s,id,g.skill);
+      if(spec.api==='fire.kindling'&&s.personalLights){plan.targets=partyLamps(s).map(l=>({id:l.id,name:lampName(d,l)}));plan.ok=plan.targets.some(t=>fieldActionPlan(d,s,id,g.skill,t.id).ok);if(plan.ok)delete plan.reason;}
+      return {id:g.skill,field:true,...skillCommandFields(d,s,id,g.skill,{grant:g,field:true,skill:spec}),...skillGrowthView(d,s,id,g.skill),targets:(plan.targets??[]).map(t=>({...t,enabled:fieldActionPlan(d,s,id,g.skill,t.id).ok})),category:abilityCategory(g.skill,true),name:spec.name,level:g.level,classLevel:g.classLevel??null,mp:spec.mp,description:spec.description,enabled:plan.ok,reason:plan.reason??''};})
   };
 }
 export function projectBattleSkills(engine,id){

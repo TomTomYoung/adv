@@ -57,37 +57,33 @@ test('all bottles including personally carried ones share capacity and overflow 
   const gold=g.state.gold;town(g);assert.equal(g.dispatch({type:'buy',item:'torch',actor:'ada'}),false);assert.equal(g.state.gold,gold);
   g.give('torch',2);assert.equal(g.state.inventory.torch,1);assert.equal(g.state.expedition.storedBottles,14);roundtrip(g);
 });
-test('free oil is repeatable but limited; refuel preserves fire, costs only transferred oil, and never heals',()=>{
-  const g=game();repair(g);const flame=fireContext(g.data,g.state).run.portable;flame.fuel=20;flame.effect='deep';
+test('drawing free oil fills personal tanks and available reserve, preserves fire and never heals',()=>{
+  const g=game();repair(g);const flame=g.state.personalLights[0];flame.fuel=20;flame.effect='deep';
   g.state.actors.ada.hp=1;g.state.actors.il.mp=1;const before=structuredClone(g.state.actors);
-  assert.ok(action(g,'draw'));assert.equal(oilTotal(g.data,g.state),180);assert.equal(g.state.expedition.reserve,70);assert.equal(action(g,'draw'),false);
-  assert.ok(g.dispatch({type:'dungeon.action',system:'fires',action:'refuel',target:'portable'}));
-  assert.equal(flame.fuel,90);assert.equal(flame.effect,'deep');assert.equal(g.state.expedition.reserve,0);assert.deepEqual(g.state.actors,before);
-  flame.fuel=30;assert.ok(action(g,'draw'));assert.equal(g.state.expedition.reserve,60);assert.equal(oilTotal(g.data,g.state),180);roundtrip(g);
+  assert.ok(action(g,'draw'));assert.equal(oilTotal(g.data,g.state),180);assert.equal(action(g,'draw'),false);
+  assert.equal(flame.fuel,90);assert.equal(flame.effect,'deep');assert.deepEqual(g.state.actors,before);
+  flame.fuel=30;assert.ok(action(g,'draw'));assert.equal(flame.fuel,90);roundtrip(g);
 });
-test('taking a seed flame cannot create free carrying fuel; a partial reserve transfers only its quantity',()=>{
+test('transplanting a seed and relighting use fuel already in the lamp',()=>{
   const g=game();repair(g);const ctx=fireContext(g.data,g.state);g.give('torch',-(g.state.inventory.torch??0));g.state.expedition.reserve=12;
-  assert.ok(g.dispatch({type:'dungeon.action',system:'fires',action:'collect',target:'portable'}));
-  assert.ok(g.dispatch({type:'dungeon.action',system:'fires',action:'extinguish',target:'portable'}));
-  assert.ok(g.dispatch({type:'dungeon.action',system:'fires',action:'transplant',target:'portable'}));
-  assert.equal(ctx.run.portable.fuel,12);assert.equal(g.state.expedition.reserve,0);assert.equal(ctx.run.ember,null);
-  assert.ok(g.dispatch({type:'dungeon.action',system:'fires',action:'extinguish',target:'portable'}));
-  assert.equal(g.dispatch({type:'dungeon.action',system:'fires',action:'ignite',target:'portable'}),false);roundtrip(g);
+  for(const action of ['collect','extinguish','transplant','extinguish','ignite'])assert.ok(g.dispatch({type:'dungeon.action',system:'fires',action,target:'portable'}));
+  assert.equal(ctx.run.portable.fuel,90);assert.equal(g.state.expedition.reserve,12);assert.equal(ctx.run.ember,null);roundtrip(g);
 });
 test('bottling, withdrawals, returns and fresh departures do not duplicate or auto-fill oil',()=>{
   const g=game();repair(g);g.give('torch',-(g.state.inventory.torch??0));assert.ok(action(g,'draw'));assert.equal(g.state.expedition.reserve,90);
   const total=oilTotal(g.data,g.state);assert.ok(action(g,'bottle'));assert.equal(oilTotal(g.data,g.state),total);assert.equal(g.state.inventory.torch,1);
-  fireContext(g.data,g.state).run.portable.fuel=19;rememberOil(g.data,g.state);town(g);const missing=180-oilTotal(g.data,g.state),stored=g.state.expedition.storedBottles*90;
+  g.state.personalLights[0].fuel=19;rememberOil(g.data,g.state);town(g);const missing=180-oilTotal(g.data,g.state),stored=g.state.expedition.storedBottles*90;
   assert.ok(action(g,'withdraw'));assert.equal(g.state.expedition.reserve,missing);assert.equal(g.state.expedition.storedOil+g.state.expedition.storedBottles*90,stored-missing);
   goTownLocation(g,g.data.game.world.townRoot);assert.ok(g.dispatch({type:'travel',dungeon:'kagaribi'}));assert.equal(oilLamp(g.data,g.state).fuel,19);roundtrip(g);
 });
-test('normal lamps use the shared reserve and still respect water and gas ignition hazards',()=>{
-  const g=game();repair(g,'mine_upper');g.give('torch',-(g.state.inventory.torch??0));g.state.light=0;rememberOil(g.data,g.state);assert.ok(action(g,'draw','mine_upper'));
+test('reserve refuels a dry or wet lamp without lighting it; a subsequent ignition still checks gas and leaks',()=>{
+  const g=game();repair(g,'mine_upper');g.give('torch',-(g.state.inventory.torch??0));assert.ok(action(g,'draw','mine_upper'));
+  const l=g.state.personalLights[0];l.lit=false;l.fuel=0;
   const d=g.data.dungeons.region_2;d.hazards=[{id:'wet_probe',name:'漏水',kind:'water_leak',condition:true,points:[{map:g.state.location.map,x:1,y:1}]}];
-  const before=g.state.expedition.reserve;assert.equal(action(g,'refill'),false);assert.equal(g.state.expedition.reserve,before);
-  d.hazards=[];assert.ok(action(g,'refill'));assert.equal(g.state.light,90);assert.equal(g.state.expedition.reserve,before-90);
-  g.state.light=0;d.hazards=[{id:'gas_probe',name:'ガス',kind:'gas_leak',condition:true,points:[{map:g.state.location.map,x:1,y:1}],explosion:{damage:1,target:'party',patches:[]}}];
-  assert.ok(action(g,'refill'));assert.equal(g.state.light,0);assert.equal(g.state.expedition.reserve,0);
+  assert.ok(action(g,'refill'));assert.equal(l.fuel,90);assert.equal(l.lit,false);
+  const ignite={type:'lamp',actor:'ada',method:'flint',lamp:l.id};assert.equal(g.dispatch(ignite),false);
+  d.hazards=[{id:'gas_probe',name:'ガス',kind:'gas_leak',condition:true,points:[{map:g.state.location.map,x:1,y:1}],explosion:{damage:1,target:'party',patches:[]}}];
+  const hp=g.state.actors.ada.hp;assert.ok(g.dispatch(ignite));assert.equal(l.lit,false);assert.ok(g.state.actors.ada.hp<hp);
 });
 test('relay unlock and capacity persist; checkpoint starts require the real town entrance and retain HP/MP',()=>{
   const g=game();repair(g,'kagaribi_relay');assert.equal(checkpointPlan(g,'kagaribi_relay').ok,false);assert.ok(action(g,'relay','kagaribi_relay'));assert.equal(g.state.expedition.capacity,270);

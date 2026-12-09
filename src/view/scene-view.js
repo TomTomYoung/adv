@@ -155,6 +155,11 @@ export class SceneView extends GameView{
     const measure=(refocus=true,force=false)=>{
       if(!stage.isConnected)return;
       const top=hud.getBoundingClientRect().height,bottom=dock.getBoundingClientRect().height,height=stage.getBoundingClientRect().height;
+      if(model.dialog){
+        const fuelRows=hud.querySelectorAll('.lamp-fuel');
+        const fuelHeight=Math.max(0,...Array.from(fuelRows,row=>row.getBoundingClientRect().height));
+        stage.style.setProperty('--scene-lamp-height',fuelHeight+'px');
+      }
       stage.style.setProperty('--scene-hud-height',`${top}px`);stage.style.setProperty('--scene-dock-height',`${bottom}px`);stage.style.setProperty('--scene-play-height',`${Math.max(60,height-top-bottom)}px`);
       const before=captureFocus(this.root);if(this.measureMessage(force)&&refocus)this.finishInput(before);
       this.ui.layoutChanged?.();
@@ -169,6 +174,7 @@ export class SceneView extends GameView{
     const party=make('div','scene-party');party.dataset.fx='party';
     for(const a of m.party){const b=button('',()=>m.mode==='town'?this.openCharacter(a.id):(this.partySelection={...this.partySelection,party:a.id},this.openPanel('party')),'scene-member'+(a.hp<=0?' fallen':''));
       b.dataset.focus=`character:${a.id}`;b.dataset.fxFallback=`actor:${a.id}`;b.append(this.portrait(a,'scene-member-portrait'),make('span','',a.name),battleVitals(make('span','scene-member-values',`HP ${a.hp}/${a.maxHp}${m.battle?' / MP '+a.mp+'/'+a.maxMp:''}`),`actor:${a.id}`,a,'text',Boolean(m.battle)));
+      b.append(make('span','scene-member-values lamp-fuel',(a.lamps??[]).join(' ／ ')||'灯具なし'));
       if(a.statuses.length)b.append(make('span','scene-member-status',a.statuses.join('・')));party.append(b);
     }parent.append(party);
   }

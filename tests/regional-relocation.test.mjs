@@ -47,8 +47,8 @@ for(const [dungeon,prepare] of Object.entries(prepareSystems))test(`${dungeon}: 
   for(const engine of [old,g])assert.ok(engine.dispatch({type:'travel',dungeon}));
   const expected=withoutQuests(old);
   // The border release deliberately stopped refilling light on town departure.
-  // Only pre-border definitions refill to 90; loading itself must never do so.
-  if(!before.worldTravel){assert.equal(old.state.light,90);assert.equal(g.state.light,retainedLight);expected.light=retainedLight;}
+  // Personal tanks keep their fuel across all departures, including pre-border scenarios.
+  if(!before.worldTravel&&!old.state.personalLights){assert.equal(old.state.light,90);assert.equal(g.state.light,retainedLight);expected.light=retainedLight;}
   assert.deepEqual(withoutQuests(g),expected);assert.deepEqual(validateSave(JSON.parse(g.save()),data),[]);
  }
 });

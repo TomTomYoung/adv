@@ -1,3 +1,4 @@
+import {refillLamps} from './personal-lights.js';
 import {syncFrontFormation} from './battle-frontline.js';
 import {nextFormation} from './battle-formation.js';
 import {trainSkill,recordSkillAction} from './skill-levels.js';
@@ -119,7 +120,7 @@ export function pump(engine){
       case 'job.action':engine.jobAction(c.actor,c.ability,c.target);break;
       case 'skill.train':trainSkill(engine,c.actor,c.skill);break;
       case 'skill.action':recordSkillAction(engine,c.actor,c.action);break;
-      case 'party.heal_all':engine.healAll(c.ratio??1);state.light=engine.data.system.lightCapacity;break;
+      case 'party.heal_all':engine.healAll(c.ratio??1);if(state.personalLights)refillLamps(engine.data,state);else state.light=engine.data.system.lightCapacity;break;
       case 'party.join':returnRecon(engine);if(!state.members.includes(c.actor)&&state.members.length<engine.data.system.maxParty){state.members.push(c.actor);state.partyFormation=nextFormation(state.members,state.partyFormation);syncFrontFormation(state);}break;
       case 'party.leave':returnRecon(engine);if(state.members.length>1&&state.members.some(id=>id!==c.actor&&state.actors[id].hp>0)){state.members=state.members.filter(id=>id!==c.actor);state.partyFormation=nextFormation(state.members,state.partyFormation);syncFrontFormation(state);}break;
       case 'status.apply':case 'status.remove':{
@@ -130,7 +131,7 @@ export function pump(engine){
       case 'dungeon.restriction.set':setDungeonRestriction(engine,c);signalFieldChange(engine.data,state,'state');break;
       case 'dungeon.restriction.clear':clearDungeonRestriction(engine,c);signalFieldChange(engine.data,state,'state');break;
       case 'fire.portable.set':engine.setPortableFire(c);break;
-      case 'light.refill':if(attemptIgnition(engine)){state.light=engine.data.system.lightCapacity;engine.eventCue('light');}break;
+      case 'light.refill':if(state.personalLights||attemptIgnition(engine)){if(state.personalLights)refillLamps(engine.data,state);else state.light=engine.data.system.lightCapacity;engine.eventCue('light');}break;
       case 'facing.set':state.location.facing=c.direction;break;
       case 'object.state.set':{
         const key=`${c.map??state.location.map}/${c.object}`;
@@ -151,7 +152,7 @@ export function pump(engine){
       case 'screen.set':case 'screen.clear':setScreenLayer(engine,c);break;
       case 'rest':{
         if(state.gold<(c.cost??0)){engine.notify('宿代が足りません。施療所で応急手当を受けられます。');break;}
-        engine.eventCue('recovery');state.gold-=c.cost??0;engine.healAll(c.ratio??1);state.light=engine.data.system.lightCapacity;break;
+        engine.eventCue('recovery');state.gold-=c.cost??0;engine.healAll(c.ratio??1);if(state.personalLights)refillLamps(engine.data,state);else state.light=engine.data.system.lightCapacity;break;
       }
       case 'town.return':engine.returnTown();break;
       case 'ending.set':state.ending={title:c.title,text:c.text};break;

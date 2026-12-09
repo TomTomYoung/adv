@@ -100,8 +100,8 @@ test('live torch and wall-lamp state produce detached per-cell lighting and dark
  g.finishBattle('win');drain(g);m=projectGame(g);assert.equal(m.dungeon.lighting.current,8);assert.equal(m.atmosphere.find(l=>l.lighting).opacity,0);
  assert.equal(m.dungeon.cells[g.state.location.y][g.state.location.x].illumination,8);
  m.dungeon.lighting.levels[1][9]=99;assert.notEqual(projectGame(g).dungeon.lighting.levels[1][9],99);
- const ctx=fireContext(data,g.state);ctx.run.portable.lit=false;for(const f of Object.values(ctx.persistent.fixtures))f.lit=false;
+ const ctx=fireContext(data,g.state);g.state.personalLights[0].lit=false;for(const f of Object.values(ctx.persistent.fixtures))f.lit=false;
  for(const o of g.map().objects.filter(o=>o.fire))g.state.objects[`${g.map().id}/${o.id}`]='extinguished';
  assert.equal(lightSources(data,g.state).length,0);assert.ok(projectGame(g).dungeon.lighting.levels.flat().every(n=>n===0));
- ctx.run.portable.lit=true;g.state.location.x=8;assert.equal(lightSources(data,g.state).find(s=>s.id==='portable').x,8);
+ g.state.personalLights[0].lit=true;g.state.location.x=8;assert.equal(lightSources(data,g.state).find(s=>s.id==='portable').x,8);
 });
