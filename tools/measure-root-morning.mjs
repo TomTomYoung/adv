@@ -1,13 +1,14 @@
 import assert from 'node:assert/strict';
 import {pathToFileURL} from 'node:url';
 import {createQuestTrial,dispatchQuestTrial,questTrialReport} from '../src/application/quest-playtest.js';
+import {tendTravelLamp} from '../tests/helpers.mjs';
 import {data,catalog,routes,drain,fight,go,arrive} from '../tests/q030-helpers.mjs';
 
 export function measureRootMorning({levels=[3,4],starts=['site','reception']}={}){
   const results=[];
   for(const start of starts)for(const level of levels)for(const party of ['balanced','sustain','explore'])for(const route of routes){
     const t=createQuestTrial(data,catalog,{quest:'q030',party,level,start,seed:1907,outcome:route.outcome}),g=t.engine;
-    drain(g);const options={maintain:true};
+    drain(g);const options={maintain:true,beforeStep:tendTravelLamp};
     if(start==='reception'){
       go(g,'garden',options);
       if(!g.state.stories.q030){assert.ok(g.dispatch({type:'story.resume',quest:'q030'}));drain(g);}
