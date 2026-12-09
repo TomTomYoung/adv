@@ -1,7 +1,7 @@
 import {isRecord} from './expression.js';
 import {locationRoot,townRoot,dungeonInterior,atWorldPlace,worldPlaceErrors} from './world.js';
 import {dungeonRestrictionReason} from './dungeon-restrictions.js';
-import {managesOil,oilRoom} from './expedition-oil.js';
+import {managesOil,oilRoom,supplyPartyOil} from './expedition-oil.js';
 
 const own=(o,k)=>typeof k==='string'&&Object.hasOwn(o??{},k);
 export const freshWorldTravel=data=>({version:data.worldTravel.version,visited:{[data.worldTravel.home]:true},registrations:{},returnAnchor:data.worldTravel.home,oilStores:{}});
@@ -77,7 +77,8 @@ export function crossWorldRoute(engine,id){
 export function publicSupply(engine){
   const {data,state}=engine,settlement=data.worldTravel?.settlements[townSettlement(data,state)];
   if(!settlement?.publicSupply||state.townLocation!==settlement.publicSupply||state.waiting||state.battle||state.vm.length)return false;
-  if(managesOil(state)){
+  if(state.personalLights)supplyPartyOil(data,state);
+  else if(managesOil(state)){
     const e=state.expedition,pour=Math.min(data.system.lightCapacity-e.lamp.fuel,e.reserve);
     e.reserve-=pour;e.lamp.fuel+=pour;
     e.lamp.fuel+=Math.min(data.system.lightCapacity-e.lamp.fuel,oilRoom(data,state));

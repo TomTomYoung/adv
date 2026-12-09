@@ -1,3 +1,4 @@
+import {partyLamps} from './personal-lights.js';
 import {expeditionFacility} from './world-travel.js';
 import {workshopCapacity,capacityRecipePlan,claimCapacityRecipe,capacityUpgradePlan,upgradeCapacity,workshopSaveValid,workshopDefinitionErrors} from './expedition-workshop.js';
 import {expeditionFieldCards,expeditionFieldSaveValid} from './expedition-field.js';
@@ -8,7 +9,7 @@ import {dungeonInterior} from './world.js';
 import {dungeonEntryReason} from './quest-navigation.js';
 import {dungeonRestrictionReason} from './dungeon-restrictions.js';
 import {canInteractAt} from './event-interaction.js';
-import {managesOil,oilStore,oilLamp,oilFire,oilTotal,oilRoom,balanceOil,enableOil,useReserve} from './expedition-oil.js';
+import {managesOil,oilStore,oilLamp,oilFire,oilTotal,oilCapacity,oilRoom,balanceOil,enableOil,useReserve,supplyPartyOil} from './expedition-oil.js';
 
 const own=(o,k)=>typeof k==='string'&&Object.hasOwn(o??{},k);
 const int=(n,min=0,max=1e9)=>Number.isSafeInteger(n)&&n>=min&&n<=max;
@@ -62,12 +63,12 @@ export function campPlan(data,state,intent){
   if(!progress?.supply)return {ok:false,reason:'先に給油設備を修理してください。'};
   if(intent.action==='recipe')return {...capacityRecipePlan(data,state,c.id),c};
   if(intent.action==='relay')return c.relayEnabled===false?{ok:false,reason:'ここは給油専用です。再出発は4F・7F・10Fの中継所から行えます。'}:progress.relay?{ok:false,reason:'中継設備は起動済みです。'}:{ok:true,c};
-  if(intent.action==='draw')return oilRoom(data,state)>0?{ok:true,c}:{ok:false,reason:'隊の携行容量がいっぱいです。'};
+  if(intent.action==='draw')return oilRoom(data,state)>0||partyLamps(state).some(l=>l.fuel<l.capacity)?{ok:true,c}:{ok:false,reason:'隊の携行容量がいっぱいです。'};
   return {ok:false,reason:'未知の設備操作です。'};
 }
 export function expeditionAction(engine,intent){
   const {data,state}=engine,e=state.expedition;if(!e||state.waiting||state.battle)return false;
-  if(intent.action==='refill')return useReserve(engine);
+  if(intent.action==='refill')return useReserve(engine,intent.lamp);
   if(intent.action==='upgrade_capacity')return upgradeCapacity(engine);
   if(intent.action==='bottle'){
     if(!managesOil(state)||state.mode!=='dungeon'||e.reserve<data.expedition.oil.units||(state.inventory[data.expedition.oil.item]??0)>=data.system.maxStack)return false;
@@ -86,7 +87,7 @@ export function expeditionAction(engine,intent){
     engine.notify(`${c.name}の給油設備を修理しました。油を自由に汲めます。技能宝石${c.gems}個${c.xp?`、生存隊員へ経験値${c.xp}`:''}を受け取りました。余分な灯油は町の補給所で保管します。`);
   }else if(intent.action==='relay'){
     progress.relay=true;e.capacity=Math.max(e.capacity,c.capacity??180);engine.notify(`${c.name}の中継設備を起動しました。次回は町からここへ出発できます。隊の携行容量は${e.capacity}単位です。`);
-  }else {const n=oilRoom(data,state);e.reserve+=n;engine.notify(`油を${n}単位汲みました。携行${oilTotal(data,state)}/${e.capacity}。HP・MPは変化しません。`);}
+  }else {const n=supplyPartyOil(data,state);engine.notify(`油を${n}単位汲みました。携行${oilTotal(data,state)}/${oilCapacity(data,state)}。HP・MPは変化しません。`);}
   return true;
 }
 export function checkpointPlan(engine,id){
@@ -103,10 +104,12 @@ export function expeditionView(data,state){
   const e=state.expedition,visible=data.expedition.camps.filter(c=>!c.requiresQuest||state.quests[c.requiresQuest]?.stage==='completed'),camps=visible.filter(c=>canInteractAt(data,state,c));
   if(!camps.length&&!e.managed)return null;
   const cards=camps.map(c=>({name:c.name,text:e.camps[c.id]?.supply?(c.relayEnabled===false?'修理済みの給油専用設備です。':'給油設備は修理済みです。中継設備を起動すると次回の出発点になります。'):'配油管が破損しています。ロープ1本で固定できます。',actions:[['repair','給油設備を修理（ロープ1）'],['relay','中継設備を起動'],['draw','油を容量いっぱい汲む（無料）'],...(data.expedition.workshop?.capacity.camps.includes(c.id)?[['recipe',e.workshop?.claims.length?'330製法を照合（重複は予備部材）':'330容量の製法を受け取る']]:[])].filter(([action])=>action!=='relay'||c.relayEnabled!==false).map(([action,label])=>{const intent={type:'expedition.action',camp:c.id,action},p=campPlan(data,state,intent);return {label,intent,enabled:p.ok,reason:p.reason??'',consumes:action==='repair',explicit:true};})}));
-  const lamp=oilLamp(data,state),actions=[],oilText=`携行 ${oilTotal(data,state)}/${e.capacity}単位 ／ 予備油 ${e.reserve} ／ 灯油瓶 ${state.inventory.torch??0}本。補給所の保管 ${oilStore(data,state).storedOil+oilStore(data,state).storedBottles*90}単位。`;
+  const lamp=oilLamp(data,state),actions=[],oilText=`携行 ${oilTotal(data,state)}/${oilCapacity(data,state)}単位 ／ 予備油 ${e.reserve} ／ 灯油瓶 ${state.inventory.torch??0}本。補給所の保管 ${oilStore(data,state).storedOil+oilStore(data,state).storedBottles*90}単位。`;
   cards.push(...expeditionFieldCards(data,state));
   if(e.managed){
-    if(!oilFire(data,state))actions.push({label:'予備油を携行灯へ補充',intent:{type:'expedition.action',action:'refill'},enabled:!state.waiting&&!state.battle&&e.reserve>0&&lamp.fuel<lamp.capacity,consumes:true});
+    if(!oilFire(data,state)&&state.personalLights){
+      for(const l of partyLamps(state))actions.push({label:`${data.actors[l.owner].name}の灯具 #${l.id}に予備油を補充`,intent:{type:'expedition.action',action:'refill',lamp:l.id},enabled:!state.waiting&&!state.battle&&e.reserve>0&&l.fuel<l.capacity,consumes:true});
+    }else if(!oilFire(data,state))actions.push({label:'予備油を携行灯へ補充',intent:{type:'expedition.action',action:'refill'},enabled:!state.waiting&&!state.battle&&e.reserve>0&&lamp.fuel<lamp.capacity,consumes:true});
     actions.push({label:'予備油90単位を灯油1瓶へ詰める',intent:{type:'expedition.action',action:'bottle'},enabled:!state.waiting&&!state.battle&&e.reserve>=90&&(state.inventory.torch??0)<data.system.maxStack,consumes:true});
     if(camps.length)cards.unshift({name:'隊の携行油',text:oilText,actions});
   }
@@ -133,7 +136,7 @@ export function expeditionSaveErrors(data,state){
   const e=state.expedition,fail=()=>['遠征・技能購入の保存状態不正'];
   if(!isRecord(e)||e.version!==1||typeof e.managed!=='boolean'||![180,270,330,390,450].includes(e.capacity)||!['gems','reserve','storedOil','storedBottles'].every(k=>int(e[k]))||!isRecord(e.camps)||!isRecord(e.learned)||!isRecord(e.lamp)||!int(e.lamp.fuel,0,90)||e.lamp.effect!==null&&!Object.values(data.dungeons).some(d=>Object.values(d.systems).some(s=>s.use==='fire_network'&&own(s.effects,e.lamp.effect))))return fail();
   for(const [id,c] of Object.entries(e.camps))if(!campById(data,id)||!isRecord(c)||typeof c.supply!=='boolean'||typeof c.relay!=='boolean'||c.relay&&!c.supply)return fail();
-  if(e.managed!==Object.values(e.camps).some(c=>c.supply)||!e.managed&&(e.reserve||e.storedOil||e.storedBottles)||e.managed&&oilTotal(data,state)>e.capacity)return fail();
+  if(e.managed!==Object.values(e.camps).some(c=>c.supply)||!e.managed&&(e.reserve||e.storedOil||e.storedBottles)||e.managed&&oilTotal(data,state)>oilCapacity(data,state))return fail();
   if(!workshopSaveValid(data,state))return fail();
   const capacity=Math.max(workshopCapacity(data,state),...data.expedition.camps.filter(c=>e.camps[c.id]?.relay).map(c=>c.capacity??180));if(e.capacity!==capacity)return fail();
   for(const [actor,skills] of Object.entries(e.learned)){

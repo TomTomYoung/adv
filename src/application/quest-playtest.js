@@ -93,7 +93,7 @@ export function createQuestTrial(data,catalog,options){
   s.vm=[];s.waiting=null;s.battle=null;s.battleResult=null;s.notice='';s.log=[];
   delete s.presentation.message;delete s.presentation.cast;delete s.presentation.castCue;
   s.members=[...team.members];s.partyFormation=nextFormation(s.members);s.partyFrontlineFormation=startingFrontFormation(s);s.battleModePreference=battleMode;
-  const kit=catalog.supplies[plan.supplies];s.gold=kit.gold;s.inventory={};s.carried={};
+  const kit=catalog.supplies[plan.supplies];s.gold=kit.gold;s.inventory=s.personalLights?{hand_torch:1,flint:1}:{};s.carried={};
   for(const [item,n] of Object.entries(kit.items))engine.give(item,n);
   for(const id of s.members){
     const a=s.actors[id],loadout=catalog.loadouts[id];a.job=loadout.job;a.level=level;a.xp=data.system.xpBase*(level-1)*level;a.growthHistory={[a.job]:level-1};

@@ -1,3 +1,5 @@
+import {updateBattleLight,enemyLampAction} from './battle-light.js';
+import {partyLamps,lampActionReason,actOnLamp,waterOnLamps} from './personal-lights.js';
 import {breakLogDam,counterplayHit,counterplayRoundEnd,eraseScent,imprintHit,printAction} from './monster-counterplay.js';
 import {DAMAGE_ELEMENTS,damagePowerType,damageRawComponents,effectHasElement,infuseDamageEffect,roundDamage,damageHitPacket,hitHasElement} from './damage-components.js';
 import {monsterEquipmentHit,monsterEquipmentStats,monsterEquipmentTurn,monsterWeaponType,recoverMonsterLoot} from './monster-equipment.js';
@@ -83,6 +85,7 @@ export function startBattle(engine,id,continuations,options={}){
     engine.state.battle.bestiary=true;
     beginBestiary(engine);
   }
+  updateBattleLight(engine,true);
   resolvePreemptive(engine,encounter,options);
   if(engine.state.battle.preemptive?.side==='enemies')prepareAmbushTraps(engine);
   prepareFrontlineRound(engine,(u,on,attacker)=>frontlineReact(engine,u,on,attacker));
@@ -148,7 +151,10 @@ export function battleSkillPlan(engine,actorId,skillId,targetId,options={}){
   if(skill.effects.some(e=>e.type==='disarm_trap')&&!b.traps?.length)return fail('戦場に解除できる罠がありません。');
   if(skill.effects.some(e=>e.type==='repel')){
     if(!canRepel(engine.data,s,skill))return fail('この火で撃退できるのは、篝火の迷宮のくらがりです。');
+    const lamps=partyLamps(s),lamp=lamps.find(l=>l.id===targetId)||(lamps.length===1?lamps[0]:null);
     const wetReason=ignitionReason(engine.data,s);if(wetReason)return fail(wetReason);
+    if(s.personalLights&&(!lamp||!lamp.fuel||s.actors[lamp.owner].statuses.includes('wet')||s.actors[actorId].statuses.includes('wet')))return fail('燃料のある乾いた灯具を選んでください。');
+    if(s.personalLights)return {ok:true,skill,targets:[s.actors[actorId]],lamp:lamp.id};
   }
   if(spatial(s)){
     if(!Number.isInteger(grant.maxTargets)||grant.maxTargets<1)return fail('対象数の許可が不正です。');
@@ -670,6 +676,11 @@ function useSkill(engine,source,targets,skill,skillId,enemySource=false,itemId=n
       results.push(hit(selectHitTarget(target),null));
     }
   }
+  if(enemySource&&(source.id==='slime_5_drop'||skill.effects.some(e=>e.type==='damage'&&effectHasElement(e,'water')))){
+    const hitActors=new Set(results.filter(r=>r.hit&&r.key?.startsWith('actor:')).map(r=>r.key.slice(6)));
+    for(const id of hitActors)waterOnLamps(engine,id);
+    if(hitActors.size)updateBattleLight(engine);
+  }
   if(chain)delete chain.anchorTarget;
   finishHitEffects(engine,trapAction);
   const attacking=skill.effects.some(effect=>effect.type==='damage');
@@ -782,12 +793,16 @@ function performSkill(engine,source,selection){
     if(utility!==undefined)return utility;
   }
   if(skill.effects.some(e=>e.type==='repel')){
-    const lit=kindlePortable(engine.data,s,skill.fireEffect,engine);
+    const lit=kindlePortable(engine.data,s,skill.fireEffect,engine,selection.lamp);
     if(s.battle&&lit){
       const bindings=engine.data.presentation?.bindings;
       engine.cue(bindings?.skills?.[skillId]??bindings?.events?.light);
       recordAction();
-      endBattle(engine,'repel');
+      if(!s.battle.enemies.some(e=>e.id!=='kuragari'&&battleAlive(s,e)))endBattle(engine,'repel');
+      else{
+        for(const e of s.battle.enemies.filter(e=>e.id==='kuragari'&&e.hp>0))e.hp=0;
+        s.battle.log.push('くらがりは火を恐れ、戦場から去った。');updateBattleLight(engine);
+      }
     }
     return;
   }
@@ -947,7 +962,7 @@ function performEnemyAction(engine,enemy,bonus=false){
     if(!battleAlive(s,enemy))return;
     const wasGuarding = enemy.guard;
     clearGuard(b,enemy,true);
-    if(consumeStun(engine,enemy)||actionOverridden(engine,enemy))return;
+    if(consumeStun(engine,enemy)||actionOverridden(engine,enemy)||enemyLampAction(engine,enemy))return;
     const forged = readyForgeSkill(engine,enemy);
     if (forged && !statusAbilityReason(engine.data,s,enemy,forged) && !dungeonAbilityReason(engine.data,s,forged,'battle.skill')) {
       const skill = engine.data.skills[forged];
@@ -1049,7 +1064,7 @@ function finishRound(engine){
   if(s.members.every(id=>!battleAlive(engine.state,s.actors[id]))){endBattle(engine,'lose');return;}
   if(b.traps)settleTrapDeaths(engine);
   for(const unit of [...s.members.map(id=>s.actors[id]),...b.enemies])if(battleAlive(s,unit)){tickStatuses(engine.data,s,unit,'turns',poisonTicked.has(unit)?null:'poison');recoverStatuses(engine,unit);}
-  tickBuffs(b,engine.data);b.acted=[];for(const id of [...b.guards])clearGuard(b,s.actors[id]);b.turnQueue=null;b.turnIndex=0;b.round++;b.log=b.log.slice(-30);
+  tickBuffs(b,engine.data);b.acted=[];for(const id of [...b.guards])clearGuard(b,s.actors[id]);b.turnQueue=null;b.turnIndex=0;b.round++;if(b.shadowThrough!==undefined&&b.round>b.shadowThrough){delete b.shadowThrough;updateBattleLight(engine);}else if(b.shadePending)updateBattleLight(engine);b.log=b.log.slice(-30);
   if(b.familyField)settleSkeletonCrown(engine);
   for(const enemy of b.enemies)if(feigning(enemy)&&enemy.reviveRound<=b.round)reviveBones(engine,enemy);
   joinReinforcements(engine);
@@ -1110,7 +1125,11 @@ export function battleAction(engine,intent){
   }
   if(b.bestiary&&['escape','move'].includes(intent.action)){const blocked=regionalRestriction(engine,actor,false);if(blocked){engine.notify(blocked);return false;}}
   let selection;
-  if(intent.action==='escape'){
+  const lampMethod=intent.action==='item'&&intent.item==='flint'?'flint':intent.action==='skill'?({lamp_kindle:'kindle',lamp_guard:'guard'})[intent.skill]:null;
+  if(lampMethod){
+    const reason=lampActionReason(engine.data,s,actorId,partyLamps(s).find(l=>l.id===intent.lamp),lampMethod);
+    if(reason){engine.notify(reason);return false;}
+  }else if(intent.action==='escape'){
     if(!engine.data.encounters[b.encounter].escape)return false;
   }else if(intent.action==='move'){
     selection=isFrontline(s)?frontlineMovePlan(s,actor,intent.to,engine.data):gridMovePlan(s,actor,intent.to,engine.data);
@@ -1119,13 +1138,18 @@ export function battleAction(engine,intent){
     selection=battleItemPlan(engine,actorId,intent.item,intent.target);
     if(!selection.ok){engine.notify(selection.reason);return false;}
   }else if(intent.action==='skill'){
-    selection=battleSkillPlan(engine,actorId,intent.skill,intent.target);
+    selection=battleSkillPlan(engine,actorId,intent.skill,intent.lamp??intent.target);
     if(!selection.ok){engine.notify(selection.reason);return false;}
     selection.skillId=intent.skill;
   }else return false;
   // Only a valid, committed action rolls. Previews, invalid commands and menu
   // cancellation never consume RNG, costs or a slot.
   if(actionOverridden(engine,actor)){if(s.battle===b)finishAction(engine,actorId,consumed);return true;}
+  if(lampMethod){
+    if(b.bestiary&&lampMethod==='flint'&&breakWaxSeal(engine,actor)){finishAction(engine,actorId,consumed);return true;}
+    if(!actOnLamp(engine,actorId,intent.lamp,lampMethod))return false;
+    if(s.battle===b){updateBattleLight(engine);finishAction(engine,actorId,consumed);}return true;
+  }
   if(b.bestiary&&['move','escape'].includes(intent.action))printAction(engine,actor,null);
   if(intent.action==='escape'){
     if(engine.random()<Math.min(1,engine.data.system.escapeRate+engine.partyEffect('escapeBonus',0,'max')))endBattle(engine,'escape');

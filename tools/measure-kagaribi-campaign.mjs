@@ -97,8 +97,12 @@ export class Campaign {
  upkeep(){
   const g=this.g;if(g.state.waiting||g.state.battle||g.state.quests.q001.stage!=='completed')return;
   if(this.options.fieldTraining&&g.state.expedition.learned.sera?.exp_oil_spark&&!this.report.skillUses.exp_oil_spark&&g.state.actors.sera.mp>=18)this.act({type:'job.action',actor:'sera',ability:'exp_oil_spark'});
-  const lamp=g.state.dungeons.active?.systems.fires?.portable;
-  if(lamp&&lamp.fuel<15&&g.state.expedition.reserve>0)this.act({type:'dungeon.action',system:'fires',action:lamp.lit?'refuel':'ignite',target:'portable'});
+  const lamp=g.state.personalLights?.find(l=>g.state.members.includes(l.owner));
+  if(lamp&&lamp.fuel<15){
+    if(g.state.expedition.reserve>0)this.act(g.state.dungeons.active?.systems.fires?{type:'dungeon.action',system:'fires',action:'refuel',target:'portable',lamp:lamp.id}:{type:'expedition.action',action:'refill'});
+    else if(g.state.inventory.torch>(g.state.quests.q203.stage==='active'?1:0))this.act({type:'item',item:'torch',actor:lamp.owner,lamp:lamp.id});
+  }
+  if(lamp&&!lamp.lit&&lamp.fuel&&!g.state.actors[lamp.owner].statuses.includes('wet'))this.act({type:'item',item:'flint',actor:lamp.owner,lamp:lamp.id});
   for(const id of g.state.members){const a=g.state.actors[id];if(a.statuses.includes('poison')&&g.state.inventory.antidote>0)this.act({type:'item',item:'antidote',actor:id});if(a.hp>0&&a.hp<g.stats(id).hp*.45&&g.state.inventory.potion>0)this.act({type:'item',item:'potion',actor:id});}
   if(g.state.inventory.ration>0&&(g.state.members.some(id=>['priest','mage'].includes(g.state.actors[id].job)&&g.state.actors[id].hp>0&&g.state.actors[id].mp<8)||g.state.members.some(id=>g.state.actors[id].hp<g.stats(id).hp*.5)))this.act({type:'item',item:'ration',actor:'ada'});
  }
@@ -181,12 +185,16 @@ export class Campaign {
   goTownLocation(g,data.expedition.equipmentShopLocation);
   for(const actor of g.state.members){const item=actor==='berg'?'mail':['sera','il'].includes(actor)?'robe':'leather';if(g.state.actors[actor].equipment.armor===item||!g.state.expedition.camps.kagaribi_crossroads?.supply||g.state.gold<204)continue;this.act({type:'buy',item});this.act({type:'equip',actor,item});this.report.purchases.push({actor,item});}
   goTownLocation(g,data.expedition.shopLocation);
+  const supply=data.worldTravel?.settlements[data.worldTravel.home]?.publicSupply;
+  if(supply){goTownLocation(g,supply);this.act({type:'world.supply'});goTownLocation(g,data.expedition.shopLocation);}
+  if(!g.state.inventory.torch&&!g.state.expedition.managed)this.act({type:'buy',item:'torch'});
   for(const [item,n] of [['ration',3],['potion',3]])while((g.state.inventory[item]??0)<n&&g.state.gold>50)this.act({type:'buy',item});
   goTownLocation(g,data.game.world.townRoot);
  }
  quest(id){
   const g=this.g;this.act({type:'accept',id});const q=data.quests[id];
   this.act({type:'quest.travel',id});
+  if(id==='q203'&&!g.state.inventory.torch&&g.state.expedition.reserve>=90)this.act({type:'expedition.action',action:'bottle'});
   for(let n=0;g.state.quests[id].stage!=='completed';n++){
    assert.ok(n<70,`quest stalled: ${id}`);this.battle();
    if(g.state.waiting?.type==='choice'){const scene=g.state.stories[id].scene;this.choose(choices[id][scene]);continue;}

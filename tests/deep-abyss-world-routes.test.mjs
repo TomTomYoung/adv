@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs';
 import {projectGame} from '../src/application/projection.js';
 import {objectVisible} from '../src/core/quest-events.js';
 import {arrive,checkpoint,choose,depart,go,resume} from './world-route-helpers.mjs';
-import {drain,fight,goTownLocation} from './helpers.mjs';
+import {drain,fight,goTownLocation,tendTravelLamp} from './helpers.mjs';
 import {data,previous,ready,migrated,routes,states,setupRoute,expectedValues,oldDecision} from './deep-abyss-helpers.mjs';
 
 const blobs={q096:'a339e58c099c6446be018c463d12fdb696a93bdb',q097:'ecf342d72324ecfacaeeeadbf780c14777474fc2',q098:'f0060f582278b53429c087ae56a07b7ce91bfe9a',q099:'50191de3bb00e1437b27fcbe0da9afe4d5f82e74',q100:'d8ce34219fbd76141866e5267fac70ea73e6ceb5'};
@@ -102,7 +102,7 @@ for(const [q,id,encounter] of [['q098','open','guard_10'],['q099','bring','guard
   test(q+' loss and retry preserve the unopened route and winning does not finish it',()=>{
     const g=ready(q);depart(g,id);assert.equal(g.state.battle.encounter,encounter);checkpoint(g);
     g.defeat();drain(g);checkpoint(g);assert.equal(values(g,q).guardDown,false);assert.equal(g.state.quests[q].stage,'active');
-    const entry=data.quests[q].story.scenes.entry.place;go(g,q,entry);resume(g,q);choose(g,q,id);checkpoint(g);
+    const entry=data.quests[q].story.scenes.entry.place;go(g,q,entry,{beforeStep:tendTravelLamp});resume(g,q);choose(g,q,id);checkpoint(g);
     assert.equal(values(g,q).guardDown,true);assert.equal(g.state.quests[q].stage,'active');
     if(q==='q100'){assert.equal(values(g,q).keyAt,'gate');assert.equal(g.state.ending,null);}
   });

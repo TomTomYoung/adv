@@ -1,3 +1,4 @@
+import {setTestFuel} from './helpers.mjs';
 import {loadStages} from '../tools/audit-regional-relocation.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -96,8 +97,8 @@ test('foreign facilities support free treatment, oil, the shared party and purch
   assert.ok(g.dispatch({type:'location.move',id:'oddland_border'}));assert.ok(g.dispatch({type:'location.move',id:'oddland_supply'}));
   assert.equal(projectGame(g).expedition.storedOil,0);assert.equal(g.dispatch({type:'expedition.action',action:'withdraw'}),false);
   assert.ok(g.dispatch({type:'world.supply'}));assert.equal(oilTotal(data,g.state),g.state.expedition.capacity);
-  g.state.expedition.reserve+=g.state.expedition.lamp.fuel;g.state.expedition.lamp.fuel=0;g.state.light=0;
-  assert.ok(g.dispatch({type:'world.supply'}));assert.equal(g.state.light,90);assert.equal(oilTotal(data,g.state),g.state.expedition.capacity);
+  g.state.expedition.reserve+=g.state.expedition.lamp.fuel;g.state.expedition.lamp.fuel=0;setTestFuel(g,0);
+  assert.ok(g.dispatch({type:'world.supply'}));assert.equal(g.state.personalLights[0].fuel,90);assert.equal(g.state.personalLights[0].lit,false);assert.equal(oilTotal(data,g.state),g.state.expedition.capacity);
   assert.equal(g.dispatch({type:'buy',item:'rope'}),false);g.state.gold=500;assert.ok(g.dispatch({type:'buy',item:'rope'}));
   g.give('torch',1);assert.equal(oilStore(data,g.state).storedBottles,1);assert.deepEqual({storedOil:g.state.expedition.storedOil,storedBottles:g.state.expedition.storedBottles},homeOil);
   assert.ok(g.dispatch({type:'location.move',id:'oddland_border'}));assert.ok(g.dispatch({type:'location.move',id:'oddland_inn'}));assert.ok(g.dispatch({type:'party',action:'join',actor:'berg'}));

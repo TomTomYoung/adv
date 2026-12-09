@@ -25,7 +25,7 @@ import {signalFieldChange} from './field-signals.js';
 import {dungeonInterior} from './world.js';
 
 // Dungeon IDs are data. Only reusable system implementations belong in this registry.
-export const DUNGEON_SYSTEMS={map_connections:mapConnections,compartment_water:compartmentWater,voxel_space:voxelSpace,fire_network:fireNetwork,waterworks,corrosion,breakable_walls:breakableWalls,plant_garden:plantGarden,warp_network:warpNetwork,terrain_shift:terrainShift,vector_curse:vectorCurse,suppression_zone:suppressionZone,skill_library:skillLibrary,air_supply:airSupply,market_pacts:marketPacts,power_grid:powerGrid};
+export const DUNGEON_SYSTEMS={map_connections:mapConnections,compartment_water:compartmentWater,voxel_space:voxelSpace,get fire_network(){return fireNetwork;},waterworks,corrosion,breakable_walls:breakableWalls,plant_garden:plantGarden,warp_network:warpNetwork,terrain_shift:terrainShift,vector_curse:vectorCurse,suppression_zone:suppressionZone,skill_library:skillLibrary,air_supply:airSupply,market_pacts:marketPacts,power_grid:powerGrid};
 export const freshDungeons=()=>({version:1,nextRun:1,active:null,persistent:{}});
 export const dungeonForMap=(data,map)=>Object.values(data.dungeons??{}).find(d=>d.maps.includes(map))??null;
 export function dungeonContexts(data,state){

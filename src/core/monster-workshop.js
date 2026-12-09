@@ -18,6 +18,7 @@ export function beatDrum(engine, drummer, allies) {
     const base = scaledEnemy(engine.data.enemies[ally.id], 0, b.enemyScale ?? 1).stats;
     ally.drumStacks = (ally.drumStacks ?? 0) + 1;
     ally.stats = drumStats(base, ally.drumStacks);
+    if(ally.darkBoost)for(const key of Object.keys(ally.stats))ally.stats[key]*=2;
     b.log.push(drummer.name + 'の骨太鼓。' + ally.name + 'の全能力が上がった（' + ally.drumStacks + '/3）。通常攻撃に専念する。');
   }
 }

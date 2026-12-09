@@ -32,6 +32,13 @@ function commit(view,intent,action){
 function choice(view,section,m,item,action){
   const panel=make('section','inventory-choice');panel.setAttribute('aria-label',action.kind==='buy'?'購入先を選ぶ':action.kind==='transfer'?'渡す相手を選ぶ':action.kind==='equip'?'装備する仲間を選ぶ':'使う相手を選ぶ');
   panel.append(description(item));
+  if(action.kind==='use'&&item.lamps){
+    panel.append(make('h3','inventory-prompt','火打石を使う人と点灯する灯具'));
+    for(const l of item.lamps){
+      const b=button(l.label,()=>commit(view,{type:'item',item:'flint',source:action.source,actor:l.actor,lamp:l.lamp},action),`lamp:${l.actor}:${l.lamp}`,Boolean(l.reason));b.title=l.reason;panel.append(b);
+    }
+    panel.append(button('持ち物に戻る',()=>cancelInventoryAction(view),'inventory:cancel'));section.append(panel);return;
+  }
   const title=action.kind==='buy'?`誰に持たせる？　1個 ${item.price.toLocaleString('ja-JP')} G`:action.kind==='transfer'?'誰に渡す？':action.kind==='equip'?'誰が装備する？':'誰に使う？';
   panel.append(make('h3','inventory-prompt',title));
   if(action.kind==='buy')panel.append(make('p','muted',item.canBuy?`購入後の所持金 ${(m.gold-item.price).toLocaleString('ja-JP')} G` : item.reason));

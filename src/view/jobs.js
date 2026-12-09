@@ -31,6 +31,9 @@ export function jobPanel(actor,model,dispatch){
 export function fieldSkills(actor,dispatch){
   const wrap=node('div','field-skills');
   for(const ability of actor.fieldAbilities??[]){
+    if(ability.targets?.length){
+      for(const t of ability.targets){const b=node('button','',ability.name+' → '+t.name);b.type='button';b.disabled=!t.enabled;b.addEventListener('click',()=>dispatch({type:'job.action',actor:actor.id,ability:ability.id,target:t.id}));wrap.append(b);}continue;
+    }
     const button=node('button','',`${ability.name} MP${ability.mp}（${grantLevel(ability)}）`);button.type='button';button.disabled=!ability.enabled;button.title=ability.reason||ability.description;
     button.addEventListener('click',()=>dispatch({type:'job.action',actor:actor.id,ability:ability.id}));wrap.append(button);
     if(!ability.enabled)wrap.append(node('small','muted',ability.reason));

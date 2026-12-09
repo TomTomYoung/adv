@@ -1,3 +1,4 @@
+import {scaleForDarkness} from './battle-light.js';
 import {beginRegionalMonster} from './regional-monsters.js';
 import {bestiaryHabits} from './bestiary-habits.js';
 import {bindSplit} from './battle-trap-effects.js';
@@ -34,6 +35,10 @@ export function reinforcementRoster(encounter, records, round = 1e6, enemies = {
     const row = records[i];
     if (!isRecord(row) || !integer(row.round, previousRound, round)) return null;
     previousRound = row.round;
+    if(row.kind==='kuragari'){
+      if(!enemies.kuragari||row.eventId!==undefined&&!integer(row.eventId,1,1e9)||Object.keys(row).some(k=>!['kind','round','eventId'].includes(k)))return null;
+      roster.push('kuragari');continue;
+    }
     if (row.caller !== undefined) {
       if (typeof row.caller !== 'string' || !/^enemy_(0|[1-9]\d*)$/.test(row.caller)) return null;
       const caller = roster[Number(row.caller.slice(6))];
@@ -107,6 +112,7 @@ function freePositions(s, preferred) {
 function appendReinforcement(engine, species, position, record) {
   const b = engine.state.battle;
   const unit = scaledEnemy(engine.data.enemies[species], b.enemies.length, b.enemyScale ?? 1);
+  if(b.unlit)scaleForDarkness(unit,true);
   if (record.kind==='image') delete unit.monsterKit;
   b.enemies.push(unit);
   if(record.kind!=='image'&&unit.habits?.some(id=>Object.hasOwn(bestiaryHabits,id))){b.bestiary=true;beginRegionalMonster(engine,unit);}
@@ -131,6 +137,13 @@ function slimeJoinCell(engine, preferred) {
   return freePositions(s, preferred)[0];
 }
 
+export function summonKuragari(engine){
+  const position=slimeJoinCell(engine);if(!position)return false;
+  const front=engine.state.battle.frontline;
+  const unit=appendReinforcement(engine,'kuragari',position,{kind:'kuragari',...(front?{eventId:front.eventSerial+1}:{})});
+  syncFamilyBattle(engine);traceFrontline(engine,'reinforcements',{units:[unitKey(unit)]});
+  engine.state.battle.log.push('灯りの途絶えた通路から、くらがりが増援に現れた。');return true;
+}
 export function callMonsterAlly(engine, caller) {
   const b = engine.state.battle, definition=engine.data.enemies[caller.id], species=definition?.allyCall;
   if (definition?.allyCallWhen==='equipped_wounded_ally' &&

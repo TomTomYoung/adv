@@ -1,3 +1,4 @@
+import {setTestFuel} from './helpers.mjs';
 import assert from 'node:assert/strict';
 import {beforeWorldRoute,data,catalog,migrated} from './abyss-world-helpers.mjs';
 import {arrive,depart} from './world-route-helpers.mjs';
@@ -61,7 +62,7 @@ export function states(){
     for(const id of old?['supply']:['descend','fight','search','find','lamp'])step(g,id);
     (old?legacy:current).set('dry',{scene:old?'supply':'unlit',save:g.save()});
   }
-  const g=ready(q);g.state.light=5;step(g,'descend');assert.ok(g.state.light<2);
+  const g=ready(q);setTestFuel(g,5);step(g,'descend');assert.ok(g.state.light<2);
   current.set('dim',{scene:'injured',save:g.save()});
   return {current:[...current.values()],legacy:[...legacy.values()]};
 }

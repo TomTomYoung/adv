@@ -71,7 +71,7 @@ function fieldTargets(view,row,actor,ability,context,page){
 }
 export function characterCard(view,actor,key,selected,fn){
   const card=button('',key,fn);card.className='character-card'+(actor.hp<=0?' fallen':'');card.setAttribute('aria-pressed',String(selected));
-  const body=make('span','character-card-values');body.append(make('span','character-card-name',`${actor.name} Lv.${actor.level}`),make('span','',`HP ${actor.hp}/${actor.maxHp}`),make('span','',`MP ${actor.mp}/${actor.maxMp}`));
+  const body=make('span','character-card-values');body.append(make('span','character-card-name',`${actor.name} Lv.${actor.level}`),make('span','',`HP ${actor.hp}/${actor.maxHp}`),make('span','lamp-fuel',(actor.lamps??[]).join(' ／ ')||'灯具なし'),make('span','',`MP ${actor.mp}/${actor.maxMp}`));
   card.append(view.portrait(actor,'character-card-portrait'),body);return card;
 }
 function profile(view,actor,m,{context,page='overview',jobs=false,onPage}){

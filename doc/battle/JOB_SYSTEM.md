@@ -151,7 +151,7 @@ JobSpecとactor.job / actor.growthHistoryを分離します。職業変更はjob
 
 ### 斥候 (scout)
 
-罠と未探索域を調べ、敵との接触順を整えて隊を導く。
+罠と未探索域を調べ、敵との接触順を整えて隊を導く。 火起こしで仲間の灯具を点灯し、火覆いで消火を1回防ぐ。
 
 人物Lvごとの成長：HP 6.5 / MP 2 / STR 1.8 / VIT 0.9 / AGI 0.8 / INT 1.3。現在職の加算：なし。
 装備：weapon＝dagger・bow / armor＝light / charm＝charm。
@@ -268,7 +268,7 @@ JobSpecとactor.job / actor.growthHistoryを分離します。職業変更はjob
 
 ### 灯番 (lantern_keeper)
 
-灯と隊を守る。篝火の迷宮では携帯松明や台座を点火し、くらがりを撃退する。
+灯と隊を守る。篝火の迷宮では携帯松明や台座を点火し、くらがりを撃退する。 仲間の灯具も点灯でき、護灯で消火を2回防ぐ。
 
 人物Lvごとの成長：HP 7 / MP 2.4 / STR 1.4 / VIT 1.1 / AGI 0.2 / INT 2。現在職の加算：なし。
 装備：weapon＝tool・staff / armor＝light・robe / charm＝charm。

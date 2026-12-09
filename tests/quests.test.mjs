@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {data,newGame,drain,fight,exploreSpot,maintainParty,goTownLocation} from './helpers.mjs';
+import {data,newGame,drain,fight,exploreSpot,maintainParty,tendTravelLamp,goTownLocation} from './helpers.mjs';
 import {routeTo,finishJourney} from './structure-routes.mjs';
 import {dungeonActionPlan} from '../src/core/dungeons.js';
 import {validateSave} from '../src/core/save.js';
@@ -27,9 +27,9 @@ test('full 100-quest campaign is completable from normal starting stats and earn
   for(const q of Object.values(data.quests).filter(q=>q.number<=100)){
     if(g.state.mode==='dungeon')g.dispatch({type:'retreat'});
     goTownLocation(g,'hikarigaeri_tavern');g.dispatch({type:'service',id:'inn'});drain(g);goTownLocation(g,'hikarigaeri_shop');
-    for(const [item,min] of [['rope',1],['antidote',3],['potion',4],['ration',3]])while((g.state.inventory[item]??0)<min&&g.dispatch({type:'buy',item}));
+    for(const [item,min] of [['rope',1],['antidote',3],['potion',4],['ration',3],['torch',2]])while((g.state.inventory[item]??0)<min&&g.dispatch({type:'buy',item}));
     assert.ok(g.dispatch({type:'accept',id:q.id}),q.id);
-    maintainParty(g);exploreSpot(g,q.locations.find(l=>l.role==='decision'),{maintain:true,beforeStep:clearMarketGuards});
+    maintainParty(g);exploreSpot(g,q.locations.find(l=>l.role==='decision'),{maintain:true,beforeStep:e=>{clearMarketGuards(e);if(q.number>1)tendTravelLamp(e);}});
     for(const id of routeTo(q.id,'informed')){assert.ok(g.dispatch({type:'choose',id}),q.id+'/'+id);drain(g);if(g.state.battle)fight(g);drain(g);finishJourney(g);if(g.state.battle)fight(g);}
     assert.equal(g.state.quests[q.id].stage,'completed',q.id+' completed without debug healing');
   }

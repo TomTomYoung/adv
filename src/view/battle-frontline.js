@@ -49,6 +49,7 @@ function memberCard(view,actor,depth,status,focus,onClick){
  head.append(view.portrait(actor,'frontline-member-portrait'),make('strong','',actor.name),make('small','',depth===0?'前衛':'後衛'));
  const values=make('span','frontline-member-values');
  values.append(battleVitals(make('span','',`HP ${actor.hp}/${actor.maxHp}`),key,actor),
+  make('span','lamp-fuel',(actor.lamps??[]).join(' ／ ')||'灯具なし'),
   battleVitals(make('span','',`MP ${actor.mp}/${actor.maxMp}`),key,actor,'mp'));
  card.append(head,values);
  if(status){card.append(make('span','frontline-member-status',status));card.title=status;}

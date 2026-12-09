@@ -1,3 +1,4 @@
+import {waterOnLamps} from './personal-lights.js';
 import {applyStatus,statusDurationValid} from './status-effects.js';
 import {applyMapPatch,mapPatchErrors} from './map-mutations.js';
 import {fireContext} from './systems/fire-network.js';
@@ -22,7 +23,10 @@ export function applyImpact(engine,spec){
   const {data,state}=engine,alive=state.members.filter(id=>state.actors[id].hp>0),targets=spec.target==='leader'?alive.slice(0,1):alive,damage=Math.floor(spec.damage*engine.partyEffect('trapDamage'));
   for(const id of targets){const a=state.actors[id];a.hp=Math.max(0,a.hp-damage);for(const status of spec.statuses)applyStatus(data,state,a,status.status,status.duration,status.level??1);}
   for(const patch of spec.patches)applyMapPatch(engine,patch);
-  for(const id of spec.extinguish)extinguishFire(data,state,id);
+  for(const id of spec.extinguish){
+    if(id==='portable'&&state.personalLights){for(const actor of targets)waterOnLamps(engine,actor);}
+    else extinguishFire(data,state,id);
+  }
   if(damage)engine.eventCue('field_poison');
   if(state.members.every(id=>state.actors[id].hp<=0)){if(state.battle)engine.finishBattle('lose');else engine.defeat();return false;}
   return true;

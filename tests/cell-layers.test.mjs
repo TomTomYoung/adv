@@ -1,3 +1,4 @@
+import {setTestFuel} from './helpers.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {data,drain} from './helpers.mjs';
@@ -42,7 +43,7 @@ test('opacity, material, ambient illumination and per-cell overrides do not chan
   const {g,d,m}=game();override(m,2,1,{visual:{opaque:true,image:'slime'},parameters:{illumination:5,water_passable:false}});
   const vm=projectGame(g).dungeon,c=vm.cells[1][2];
   assert.ok(g.walkable(m,2,1));assert.equal(c.wall,false);assert.equal(c.floor,true);assert.equal(c.opaque,true);assert.equal(c.art.url,d.assets.images.slime);assert.equal(traceDungeonRay(vm,1.5,1.5,1,0).distance,.5);assert.equal(vm.cells[1][3].illumination,0);
-  g.state.light=0;assert.equal(projectGame(g).dungeon.cells[1][2].illumination,5);
+  setTestFuel(g,0);assert.equal(projectGame(g).dungeon.cells[1][2].illumination,5);
   const before=JSON.stringify(d.cellTypes);c.parameters.illumination=8;c.art.rect.width=.1;assert.equal(JSON.stringify(d.cellTypes),before);assert.equal(m.cells.overrides['2,1'].parameters.illumination,5);
   step(g,'forward');assert.equal(g.state.location.x,2);
 });

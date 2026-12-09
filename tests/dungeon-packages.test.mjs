@@ -59,7 +59,7 @@ test('all nine trap presets compile to existing VM commands and apply their dist
  const c=game(),{g,d,m}=c;const definitions={
  rockfall:{damage:2,target:'leader'},cave_in:{damage:2,patches:[{map:m.id,edge:'v:4,1',preset:'stone_partition'}]},needle:{},arrow:{damage:2},gas:{},magic_circle:{},pit:{destination:{map:m.id,x:4,y:1}},explosion:{damage:2,patches:[{map:m.id,edge:'v:4,1',preset:'open_passage'}]},drip:{}};
  for(const [kind,options] of Object.entries(definitions)){
-  g.healAll();const hp=g.state.actors.ada.hp;d.scripts[`trap.${kind}`]={commands:compileTrap({kind,...options,message:false})};g.run(`trap.${kind}`);
+  if(kind==='drip')g.random=()=>0;g.healAll();const hp=g.state.actors.ada.hp;d.scripts[`trap.${kind}`]={commands:compileTrap({kind,...options,message:false})};g.run(`trap.${kind}`);
   if(['rockfall','cave_in','arrow','explosion'].includes(kind))assert.ok(g.state.actors.ada.hp<hp);
   if(kind==='rockfall')assert.equal(g.state.actors[g.state.members[1]].hp,g.stats(g.state.members[1]).hp);
   if(['needle','arrow','gas','magic_circle'].includes(kind))assert.ok(g.state.actors.ada.statuses.length);
@@ -104,7 +104,7 @@ test('status immunity, fallen actors and cleanse use the same status rules as ba
 function leak(c,kind,points=[{map:c.m.id,x:1,y:1}]){c.d.dungeons.kagaribi.hazards=[{id:'broken_pipe',name:'破損した配管',kind,points,condition:{op:'ne',left:{ref:'flags.pipeFixed'},right:true},...(kind==='gas_leak'?{explosion:{damage:4,patches:[]}}:{})}];}
 test('drips extinguish both portable and selected fixed fires; water blocks every ignition path until repaired',()=>{
  const c=game('kagaribi_f1'),{g,d}=c,ctx=fireContext(d,g.state),fixture=ctx.spec.fixtures[0];
- applyImpact(g,emptyImpact({extinguish:['portable',fixture.id]}));assert.equal(ctx.run.portable.lit,false);assert.equal(ctx.persistent.fixtures[fixture.id].lit,false);
+ g.random=()=>0;applyImpact(g,emptyImpact({extinguish:['portable',fixture.id]}));assert.equal(ctx.run.portable.lit,false);assert.equal(ctx.persistent.fixtures[fixture.id].lit,false);
  leak(c,'water_leak');const fuel=g.state.inventory[ctx.spec.fuelItem],action={type:'dungeon.action',system:ctx.id,target:'portable',action:'ignite'};
  assert.equal(g.dispatch(action),false);assert.equal(g.state.inventory[ctx.spec.fuelItem],fuel);g.setPortableFire({fuel:10,effect:ctx.spec.portable.baseEffect});assert.equal(ctx.run.portable.lit,false);
  roundtrip(g);g.state.flags.pipeFixed=true;assert.ok(g.dispatch(action));assert.equal(fireContext(d,g.state).run.portable.lit,true);
@@ -112,10 +112,10 @@ test('drips extinguish both portable and selected fixed fires; water blocks ever
  d.enemies.kuragari.stats.agi=0;g.startBattle('kuragari_hunt',{win:[],lose:[],escape:[]});const mp=g.state.actors.ada.mp;
  assert.match(battleSkillPlan(g,'ada','repel_kuragari','ada').reason,/漏水/);assert.equal(g.dispatch({type:'battle',action:'skill',skill:'repel_kuragari',target:'ada'}),false);assert.equal(g.state.actors.ada.mp,mp);assert.deepEqual(g.state.battle.acted,[]);roundtrip(g);
 });
-test('gas explosions use the shared explosion impact, spend the ignition cost, and persist until the cause is fixed',()=>{
- const c=game('kagaribi_f1'),{g,d}=c;leak(c,'gas_leak');const ctx=fireContext(d,g.state);applyImpact(g,emptyImpact({extinguish:['portable']}));
+test('gas ignition applies the explosion, retains the reusable flint and persists until repaired',()=>{
+ const c=game('kagaribi_f1'),{g,d}=c;leak(c,'gas_leak');const ctx=fireContext(d,g.state);g.random=()=>0;applyImpact(g,emptyImpact({extinguish:['portable']}));
  const hp=g.state.actors.ada.hp,fuel=g.state.inventory[ctx.spec.fuelItem],action={type:'dungeon.action',system:ctx.id,target:'portable',action:'ignite'};
- assert.ok(g.dispatch(action));assert.equal(g.state.actors.ada.hp,hp-4);assert.equal(ctx.run.portable.lit,false);assert.equal(g.state.inventory[ctx.spec.fuelItem],fuel-1);roundtrip(g);
+ assert.ok(g.dispatch(action));assert.equal(g.state.actors.ada.hp,hp-4);assert.equal(ctx.run.portable.lit,false);assert.equal(g.state.inventory[ctx.spec.fuelItem],fuel);roundtrip(g);
  g.state.flags.pipeFixed=true;g.give(ctx.spec.fuelItem,1);assert.ok(g.dispatch(action));assert.equal(fireContext(d,g.state).run.portable.lit,true);
 });
 test('bringing an existing flame into gas or water does not ignite or extinguish it',()=>{
@@ -123,7 +123,7 @@ test('bringing an existing flame into gas or water does not ignite or extinguish
  c.d.dungeons.kagaribi.hazards[0].kind='water_leak';delete c.d.dungeons.kagaribi.hazards[0].explosion;move(g,'back');move(g);assert.equal(fireContext(d,g.state).run.portable.lit,true);
 });
 test('fire protection obeys mutated cell walls and shared opaque edges',()=>{
- const {g,d,m}=game('kagaribi_f1'),ctx=fireContext(d,g.state);applyImpact(g,emptyImpact({extinguish:['portable']}));
+ const {g,d,m}=game('kagaribi_f1'),ctx=fireContext(d,g.state);g.random=()=>0;applyImpact(g,emptyImpact({extinguish:['portable']}));
  g.teleport(m.id,2,1,'east');assert.ok(fireEnvironment(ctx).protected);
  applyMapPatch(g,{map:m.id,edge:'v:2,1',preset:'stone_partition'});assert.equal(fireEnvironment(ctx).protected,false);
  applyMapPatch(g,{map:m.id,edge:'v:2,1',preset:'open_passage'});assert.equal(fireEnvironment(ctx).protected,true);

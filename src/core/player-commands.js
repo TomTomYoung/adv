@@ -1,3 +1,4 @@
+import {partyLamps,lampName,lampLine,lampJobs,lampActionReason,actOnLamp,hasFlint} from './personal-lights.js';
 import {worldTravelView,crossWorldRoute} from './world-travel.js';
 import {expeditionView,expeditionAction} from './expedition.js';
 import {treasurePlan} from './treasures.js';
@@ -22,6 +23,18 @@ export function commandTargets(engine,command='interact'){
     const signature=extra.signature??inspectionSignature([name,text,actions.map(a=>[a.label,a.enabled,a.reason])]);
     targets.push({id,name,text,actions,signature,record:receiptKey(state,id),...extra});
   };
+  if(command==='portable')for(const lamp of partyLamps(state)){
+    const actions=[];
+    for(const actor of state.members){
+      const job=state.actors[actor].job;
+      const methods=[...(hasFlint(state,actor)?[['flint','火打石で点灯']]:[]),...(lampJobs[job]?[['kindle',lampJobs[job]],['guard',job==='scout'?'火覆い（消火1回防止）':'護灯（消火2回防止）']]:[]),...(actor===lamp.owner?[['extinguish','消灯']]:[])];
+      for(const [method,label] of methods){
+        const reason=lampActionReason(data,state,actor,lamp,method);
+        actions.push({label:data.actors[actor].name+'：'+label,reason,enabled:!reason,consumes:false,explicit:true,intent:{type:'lamp',method,actor,lamp:lamp.id}});
+      }
+    }
+    add('lamp:'+lamp.id,lampName(data,lamp),lampLine(lamp),actions);
+  }
   for(const system of [...dungeonViews(data,state),expeditionView(data,state)].filter(Boolean)){
     if(command==='portable'){
       if(system.portable)add(`portable:${system.id}`,system.portable.name,system.portable.text??flameText(system.portable),system.portable.actions);
@@ -76,7 +89,7 @@ export function playerCommands(engine){
   const enabled=!engine.state.waiting&&!engine.state.battle&&!engine.state.vm.length;
   const reason=dungeonRestrictionReason(engine.state,'return_mark');
   const command=(id,label)=>({id,label:id==='retreat'&&reason?'帰還印封印中':label,enabled:enabled&&!(id==='retreat'&&reason),reason:id==='retreat'?reason:'',intent:{type:'player.command',id}});
-  return {title:'プレイヤーコマンド',restrictions:[...new Set(dungeonRestrictions(engine.state).map(r=>r.reason))],movement:[['前へ','forward'],['左を向く','left'],['後ろへ','back'],['右を向く','right']].map(([label,direction])=>({label,direction,enabled,intent:{type:'move',direction}})),actions:[command('interact','便利調べる'),command('inspect','任意調べる'),...(commandTargets(engine,'portable').length?[command('portable','携帯松明を扱う')]:[]),...(commandTargets(engine,'environment').length?[command('environment','待機・周囲への行動')]:[]),command('retreat','帰還印で町へ戻る')]};
+  return {title:'プレイヤーコマンド',restrictions:[...new Set(dungeonRestrictions(engine.state).map(r=>r.reason))],movement:[['前へ','forward'],['左を向く','left'],['後ろへ','back'],['右を向く','right']].map(([label,direction])=>({label,direction,enabled,intent:{type:'move',direction}})),actions:[command('interact','便利調べる'),command('inspect','任意調べる'),...(commandTargets(engine,'portable').length?[command('portable','灯具を点灯・管理')]:[]),...(commandTargets(engine,'environment').length?[command('environment','待機・周囲への行動')]:[]),command('retreat','帰還印で町へ戻る')]};
 }
 
 export function commandDialog(engine){
@@ -103,7 +116,8 @@ function performTarget(engine,target,action){
   const s=engine.state;remember(engine,target);
   if(target.script)s.inspectionActive={record:target.record,script:target.script,args:target.args,information:target.information};
   let changed;
-  if(action.intent.type==='quest.event')changed=openQuestEvent(engine,action.intent.quest,action.intent.id);
+  if(action.intent.type==='lamp')changed=actOnLamp(engine,action.intent.actor,action.intent.lamp,action.intent.method);
+  else if(action.intent.type==='quest.event')changed=openQuestEvent(engine,action.intent.quest,action.intent.id);
   else if(action.intent.type==='field.object')changed=engine.trigger('interact',action.intent.id);
   else if(action.intent.type==='location.enter')changed=engine.enterLocation(action.intent.id);
   else if(action.intent.type==='world.cross')changed=crossWorldRoute(engine,action.intent.route);

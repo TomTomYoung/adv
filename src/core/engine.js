@@ -1,3 +1,4 @@
+import {initLamps,publishLamps,settleLampStock,burnLamps,addLampCopies,actOnLamp} from './personal-lights.js';
 import {recoverMonsterLoot} from './monster-equipment.js';
 import {SHIFTING_DUNGEON,shiftingDungeonData,savedShiftingSeed} from './shifting-dungeon.js';
 import {freshWorldTravel,rememberDeparture,returnLocation,crossWorldRoute,publicSupply,rideShuttle,questReceptionReason,departureSettlementReason} from './world-travel.js';
@@ -7,6 +8,7 @@ import {freshExpedition,expeditionAction,buySkill,travelCheckpoint,campSafe,addG
 import {rememberOil,restoreOil,balanceOil,managesOil} from './expedition-oil.js';
 import {setFrontFormation,syncFrontFormation,restorePartyRanks} from './battle-frontline.js';
 import {syncFamilyBattle} from './monster-family-field.js';
+import {updateBattleLight} from './battle-light.js';
 import {stepBattle} from './battle.js';
 import {floorBattlePool,battleModes,playerBattleMode,gridBattleEnabled,frontlineBattleEnabled} from './battle-modes.js';
 import {resumeFrontlineAsClassic} from './frontline-lifecycle.js';
@@ -64,7 +66,7 @@ export class GameEngine {
     for(const [item,count] of Object.entries(this.state.inventory))if(data.items[item]?.slot)addGear(this.state,item,count);
     for(const actor of Object.values(data.actors)) this.state.actors[actor.id]={id:actor.id,level:1,xp:0,hp:actor.stats.hp,mp:actor.stats.mp,statuses:[],equipment:initialActorEquipment(data,this.state,actor)};
     this.state.partyFormation=nextFormation(this.state.members);this.state.battleModePreference=playerBattleMode(data);
-    this.state.carried={};
+    this.state.carried={};initLamps(data,this.state);
     if(data.expedition)this.state.expedition=freshExpedition();
     if(data.worldTravel)this.state.worldTravel=freshWorldTravel(data);
     if(data.jobs)for(const actor of Object.values(this.state.actors)){initializeJob(data,actor);const stats=actorStats(data,this.state,actor.id,false);actor.hp=stats.hp;actor.mp=stats.mp;}
@@ -115,6 +117,7 @@ export class GameEngine {
     const next=(this.state.inventory[item]??0)+count;
     if(next<0) throw new Error('所持数が足りません');
     const capped=Math.min(this.data.system.maxStack,next);if(this.data.items[item].slot)addGear(this.state,item,capped-(this.state.inventory[item]??0));
+    addLampCopies(this.data,this.state,item,capped-(this.state.inventory[item]??0));
     this.state.inventory[item]=capped;
     if(count>0)balanceOil(this.data,this.state);
     if(!this.dispatching)settleHoldings(this.data,this.state);
@@ -183,7 +186,7 @@ export class GameEngine {
     }
     this.state.mode='dungeon';this.state.townLocation=null;this.state.location={map:mapId,x,y,facing,...(map.voxels?{z}: {})};enterDungeon(this,mapId);
     if(freshLayout)this.state.dungeons.persistent[SHIFTING_DUNGEON].layoutSeed=destination.shiftingLayoutSeed;
-    restoreOil(this.data,this.state);enterVoxelMap(this.data,this.state,map);this.reveal();syncWorldStories(this);
+    restoreOil(this.data,this.state);publishLamps(this.data,this.state);enterVoxelMap(this.data,this.state,map);this.reveal();syncWorldStories(this);
     this.state.presentation.background=map.background;this.state.presentation.music=map.music;
     recordFieldEntry(this.state,continueEntry);
     signalFieldChange(this.data,this.state,'enter');
@@ -241,7 +244,9 @@ export class GameEngine {
     const effects=this.state.scouting?.effects,oilSaving=this.state.expedition?.oilSaving;
     try{
     const loc=this.state.location,{x,y}=point,z=point.z??0;
-    const from={...loc};collapseAfterLeaving(this,from,{...loc,x,y});loc.x=x;loc.y=y;if(this.map().voxels)loc.z=z;syncWorldStories(this);this.state.steps++;this.eventCue('step');advanceCampRoute(this.state);if(!dungeonReplacesLight(this.data,this.state)&&!oilStepSaved(this))this.state.light=Math.max(0,this.state.light-1);this.reveal();
+    const from={...loc};collapseAfterLeaving(this,from,{...loc,x,y});loc.x=x;loc.y=y;if(this.map().voxels)loc.z=z;syncWorldStories(this);this.state.steps++;this.eventCue('step');advanceCampRoute(this.state);if(!dungeonReplacesLight(this.data,this.state)&&!oilStepSaved(this)){
+      if(this.state.personalLights)burnLamps(this);else this.state.light=Math.max(0,this.state.light-1);
+    }this.reveal();
     for(const id of this.state.members){const actor=this.state.actors[id];if(actor.hp<=0)continue;const max=this.stats(id);for(const status of actor.statuses)applyStatusClock(this.data,this.state,actor,status,'steps',max,{lethal:false});}
     if(this.state.members.some(id=>this.state.actors[id].statuses.some(status=>['poison','virulent_poison','curse_poison','hollow_curse'].includes(status))))this.eventCue('field_poison');
     for(const id of this.state.members)if(this.state.actors[id].hp>0)tickStatuses(this.data,this.state,this.state.actors[id],'steps');
@@ -303,7 +308,7 @@ export class GameEngine {
   startBattle(id,continuations,options){startBattle(this,id,continuations,options);}
   dispatch(intent){
     if(intent?.type==='party.frontline.set'||intent?.type==='party.formation.set'||(intent?.type==='party.order'&&intent.group==='party'))return this.perform(intent);
-    beginFeedback(this);const commandPrompt=this.state.waiting?.type==='command',before=this.state.inventory[intent?.item]??0;this.dispatching=true;
+    settleLampStock(this.data,this.state);beginFeedback(this);const commandPrompt=this.state.waiting?.type==='command',before=this.state.inventory[intent?.item]??0;this.dispatching=true;
     try{
       const changed=this.perform(intent);
       // Attribute direct item consumption before follow-up scripts can award more.
@@ -328,6 +333,7 @@ export class GameEngine {
     if(type==='battle')return battleAction(this,intent);
     if(type==='battle.mode.set'){if(!battleModes(this.data).includes(intent.mode))return false;this.state.battleModePreference=intent.mode;return true;}
     if(this.state.waiting||this.state.battle)return false;
+    if(type==='lamp'&&this.state.mode==='dungeon')return actOnLamp(this,intent.actor,intent.lamp,intent.method);
     if(type==='world.cross')return crossWorldRoute(this,intent.route);
     if(type==='world.supply')return publicSupply(this);
     if(type==='world.ride')return rideShuttle(this,intent.route);
@@ -399,6 +405,16 @@ export class GameEngine {
     if(type==='equip')return this.equip(intent.actor,intent.item,intent.source);
     if(type==='item'){
       if(intent.source!==undefined&&(!validHolder(this.state,intent.source)||heldCount(this.data,this.state,intent.item,intent.source)<1)){this.state.notice='選んだ持ち主は、その品物を持っていません。';return false;}
+      if(intent.item==='flint')return this.state.mode==='dungeon'&&actOnLamp(this,intent.actor,intent.lamp,'flint');
+      if(intent.item==='torch'&&this.state.personalLights){
+        if(!(this.state.inventory.torch>0)||!this.state.members.includes(intent.actor))return false;
+        const lamps=this.state.personalLights.filter(l=>l.owner===intent.actor),l=intent.lamp===undefined?lamps.find(l=>l.fuel<l.capacity):lamps.find(l=>l.id===intent.lamp);
+        if(!l||l.fuel===l.capacity){this.notify('燃料を補充する灯具を持つ仲間を選んでください。');return false;}
+        const user=fieldItemUser(this.data,this.state,intent.source);if(!user.ok){this.notify(user.reason);return false;}
+        if(!dungeonEffectActive(this.data,this.state,'item','torch'))return false;
+        this.give('torch',-1);l.fuel=l.capacity;publishLamps(this.data,this.state);this.reveal(3);
+        signalFieldChange(this.data,this.state,'light');this.notify(`${this.data.actors[l.owner].name}の灯具を満タンにしました。`);return true;
+      }
       return this.useItem(intent.item,intent.actor,intent.source);
     }
     return false;
@@ -439,7 +455,7 @@ export class GameEngine {
     else return false;
     if(!next.some(id=>s.actors[id].hp>0))return false;
     const formation=nextFormation(next,s.partyFormation,action==='swap'?{from:replaceId,to:actorId}:null);if(!formation)return false;
-    s.partyFormation=formation;s.members=next;syncFrontFormation(s,action==='swap'?{from:replaceId,to:actorId}:null);this.notify(`${this.data.actors[actorId].name}は${action==='leave'?`${this.data.worldTravel?townLocation(this.data,this.state)?.name??'拠点':'帰り火亭'}で待機します`:'隊に加わりました'}。`);return true;
+    s.partyFormation=formation;s.members=next;publishLamps(this.data,s);syncFrontFormation(s,action==='swap'?{from:replaceId,to:actorId}:null);this.notify(`${this.data.actors[actorId].name}は${action==='leave'?`${this.data.worldTravel?townLocation(this.data,this.state)?.name??'拠点':'帰り火亭'}で待機します`:'隊に加わりました'}。`);return true;
   }
   unequip(actorId,slot){
     const s=this.state,a=s.actors[actorId];if(s.waiting||s.battle||!a||(s.mode!=='town'||dungeonInterior(this.data,s))&&!s.members.includes(actorId))return false;
@@ -458,8 +474,8 @@ export class GameEngine {
     if(item.battleSkill&&recordWeaponUse(this,user.actor,item.battleSkill,{itemId,skill:this.data.skills[item.battleSkill]}))learnAfterAction(this,user.actor,item.battleSkill,{itemId});
     return true;
   }
-  setPortableFire(command){setPortableFire(this.data,this.state,command,this);}
-  save(){return JSON.stringify({saveVersion:1,...(Object.values(this.state.actors).some(a=>a.level>=30)?{levelCap:this.data.system.maxLevel}:{}),gameId:this.data.game.id,contentVersion:this.data.game.version,scenarioEdition:this.state.scenarioEdition,...(this.state.scenarioRevision?{scenarioRevision:this.state.scenarioRevision}:{}),state:clone(this.state)});}
+  setPortableFire(command){setPortableFire(this.data,this.state,command,this);if(this.state.battle)updateBattleLight(this);}
+  save(){const snapshot=clone(this.state);settleLampStock(this.data,snapshot);return JSON.stringify({saveVersion:1,...(Object.values(this.state.actors).some(a=>a.level>=30)?{levelCap:this.data.system.maxLevel}:{}),gameId:this.data.game.id,contentVersion:this.data.game.version,scenarioEdition:this.state.scenarioEdition,...(this.state.scenarioRevision?{scenarioRevision:this.state.scenarioRevision}:{}),state:snapshot});}
   load(text){
     if(typeof text!=='string'||text.length>this.data.system.maxSaveBytes)throw new Error('セーブのサイズが不正です');
     const source=acceptedRouteSource(this.data),save=migrateSave(JSON.parse(text),source),errors=validateSave(save,source);
@@ -468,6 +484,7 @@ export class GameEngine {
     const catalog=seed || source.shiftingLayoutSeed!==undefined ? shiftingDungeonData(source,seed) : source;
     this.data=acceptedStoryRouteData(catalog,save.state);
     this.state=clone(save.state);
+    initLamps(this.data,this.state);
     applyLegacyStartingEquipment(this.data,this.state);
     this.restoredCastCueId=this.state.presentation.castCue?.id;this.state.carried??={};this.feedback=freshFeedback();restoreWorldConversations(this);
     if(this.state.battle && !this.state.battle.familyField)syncFamilyBattle(this);

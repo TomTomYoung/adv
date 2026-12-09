@@ -4,7 +4,7 @@ import {loadContent} from '../src/core/loader.js';
 import {createQuestTrial} from '../src/application/quest-playtest.js';
 import {data,catalog,migrated} from './abyss-world-helpers.mjs';
 import {choose,collectStates} from './world-route-helpers.mjs';
-import {drain,exploreSpot} from './helpers.mjs';
+import {drain,exploreSpot,tendTravelLamp} from './helpers.mjs';
 export {data,catalog,migrated};
 export {arrive} from './world-route-helpers.mjs';
 
@@ -50,7 +50,7 @@ export function setupRoute(g,q,route){
 }
 export function oldDecision(g,q,scene){
   const p=previous.quests[q].events.find(e=>e.role==='decision').points[0];
-  exploreSpot(g,p,{maintain:true,interact:false});assert.deepEqual([g.map().id,g.state.location.x,g.state.location.y],[p.map,p.x,p.y]);
+  exploreSpot(g,p,{maintain:true,interact:false,beforeStep:tendTravelLamp});assert.deepEqual([g.map().id,g.state.location.x,g.state.location.y],[p.map,p.x,p.y]);
   g.run(q+'.'+scene);drain(g);
 }
 export function states(q){

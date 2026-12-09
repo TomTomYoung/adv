@@ -1,3 +1,4 @@
+import {partyLamps,burningLamps,publishLamps,burnLamps,hasFlint,lampName} from '../personal-lights.js';
 import {oilStepSaved} from '../expedition-field.js';
 import {managesOil,oilFuelPlan} from '../expedition-oil.js';
 import {ignitionReason,attemptIgnition,activeFireHazards} from '../fire-hazards.js';
@@ -41,7 +42,9 @@ export function fireEnvironment(ctx){
   const active=[];
   for(const fixture of ctx.spec.fixtures){const flame=ctx.persistent.fixtures[fixture.id];if(burning(flame)&&reaches(ctx,fixture))active.push({id:fixture.id,effect:flame.effect??fixture.effect});}
   for(const fixture of ctx.data.maps[ctx.state.location.map].objects){if(!fixture.fire||!objectVisible(ctx.state,ctx.data.maps[ctx.state.location.map],fixture))continue;const status=ctx.state.objects[`${ctx.state.location.map}/${fixture.id}`]??fixture.initialState;if(fixture.fire.litStates.includes(status)&&reaches(ctx,{...fixture,map:ctx.state.location.map,radius:fixture.fire.radius}))active.push({id:fixture.id,effect:fixture.fire.effect});}
-  if((ctx.state.inventory[ctx.spec.portable.item]??0)>0&&burning(ctx.run.portable))active.push({id:'portable',effect:ctx.run.portable.effect});
+  if(ctx.state.personalLights){
+    for(const l of burningLamps(ctx.state))active.push({id:l.id===1?'portable':'lamp-'+l.id,effect:ctx.spec.effects[l.effect]?l.effect:ctx.spec.portable.baseEffect});
+  }else if((ctx.state.inventory[ctx.spec.portable.item]??0)>0&&burning(ctx.run.portable))active.push({id:'portable',effect:ctx.run.portable.effect});
   active.sort((a,b)=>ctx.spec.effects[b.effect].priority-ctx.spec.effects[a.effect].priority||a.id.localeCompare(b.id,'en'));
   const strongest=active.length?ctx.spec.effects[active[0].effect]:null;
   return {protected:active.some(a=>ctx.spec.effects[a.effect].repels),sources:active,rate:strongest?.encounterRate??1,enemyScale:strongest?.enemyScale??1};
@@ -51,36 +54,50 @@ export function fireSkillPlan(data,state,actor,ability){
   if(!ctx||!spec||spec.api!=='fire.kindling'||!ctx.spec.effects[spec.effect])return {ok:false,reason:'この迷宮ではその火を灯せません。'};
   if(!state.members.includes(actor)||!permission(data,state,actor,ability,'fire.kindling'))return {ok:false,reason:'この探索特技は習得していません。'};
   if(!(state.inventory[ctx.spec.portable.item]>0))return {ok:false,reason:'携帯松明がありません。'};
-  const wetReason=ignitionReason(data,state);if(wetReason)return {ok:false,reason:wetReason};
+  const wetReason=state.actors[actor]?.statuses.includes('wet')?'濡れているため点灯できません。':ignitionReason(data,state);if(wetReason)return {ok:false,reason:wetReason};
   const reason=costProblem(data,state,actor,spec);return reason?{ok:false,reason}:{ok:true,ctx,ability:spec};
 }
-export function kindlePortable(data,state,effect,engine){
+export function kindlePortable(data,state,effect,engine,lampId){
   const ctx=fireContext(data,state);if(!ctx||!ctx.spec.effects[effect])return false;
+  const lamps=partyLamps(state),l=lampId===undefined&&lamps.length===1?lamps[0]:lamps.find(l=>l.id===lampId);
+  if(state.personalLights&&(!l||!l.fuel||state.actors[l.owner].statuses.includes('wet')))return false;
   if(ignitionReason(data,state)||(engine?!attemptIgnition(engine):activeFireHazards(data,state).some(h=>h.kind==='gas_leak')))return false;
-  state.inventory[ctx.spec.portable.item]=1;ctx.run.portable=freshFlame(effect,ctx.spec.portable.capacity);signalFieldChange(data,state,'light');return true;
+  if(l){l.lit=true;l.effect=effect;publishLamps(data,state);}
+  else ctx.run.portable=freshFlame(effect,ctx.spec.portable.capacity);
+  state.inventory[ctx.spec.portable.item]=1;signalFieldChange(data,state,'light');return true;
 }
 export function canRepel(data,state,skill){
   const ctx=fireContext(data,state),battle=state.battle;
-  return Boolean(ctx&&battle&&ctx.spec.threat.encounterPool.some(e=>e.encounter===battle.encounter)&&ctx.spec.effects[skill.fireEffect]?.repels);
+  return Boolean(ctx&&battle&&battle.enemies.some(e=>e.id==='kuragari'&&e.hp>0)&&ctx.spec.effects[skill.fireEffect]?.repels);
 }
 function plan(ctx,intent){
   const {spec,run,persistent,state}=ctx,portable=intent.target==='portable';
   const fixture=portable?null:spec.fixtures.find(f=>f.id===intent.target);
   if(!portable&&(!fixture||!closeTo(ctx,fixture)))return {ok:false,reason:'台座のセルに立って選んでください。壁付きの台座は、その壁を向いて操作します。'};
   if(portable&&!(state.inventory[spec.portable.item]>0))return {ok:false,reason:'携帯松明がありません。'};
-  const flame=portable?run.portable:persistent.fixtures[fixture.id],lit=burning(flame);
+  const lamp=portable&&state.personalLights?(intent.lamp===undefined?partyLamps(state)[0]:partyLamps(state).find(l=>l.id===intent.lamp)):null;
+  if(portable&&state.personalLights&&!lamp)return {ok:false,reason:'灯具の持ち主を選んでください。'};
+  const flame=lamp??(portable?run.portable:persistent.fixtures[fixture.id]),lit=burning(flame);
+  if(['ignite','transplant','skill'].includes(intent.action)&&lamp&&state.actors[lamp.owner].statuses.includes('wet'))return {ok:false,reason:'濡れを解除してから点灯してください。'};
+  if(intent.action==='ignite'&&state.personalLights&&!state.members.some(id=>state.actors[id].hp>0&&!state.actors[id].statuses.includes('wet')&&hasFlint(state,id)))return {ok:false,reason:'火打石を使える仲間が必要です。'};
+  if(intent.action==='ignite'&&lamp){if(lit||!lamp.fuel)return {ok:false,reason:lit?'すでに点灯しています。':'先に燃料を補充してください。'};const reason=ignitionReason(ctx.data,state);return reason?{ok:false,reason}:{ok:true,flame,fixture,effect:spec.portable.baseEffect,fuelAmount:lamp.fuel};}
   if(intent.action==='collect')return !lit?{ok:false,reason:'灯っている火から種火を採ってください。'}:run.ember?.effect===(flame.effect??fixture?.effect)?{ok:false,reason:'同じ種火をすでに持っています。'}:{ok:true,fixture,flame};
   if(intent.action==='extinguish')return lit?{ok:true,fixture,flame}:{ok:false,reason:'すでに消えています。'};
   if(!['ignite','transplant','skill','refuel'].includes(intent.action))return {ok:false,reason:'未知の火の操作です。'};
   const wetReason=ignitionReason(ctx.data,state,portable?state.location:fixture);if(intent.action!=='refuel'&&wetReason)return {ok:false,reason:wetReason};
   if(intent.action==='skill'){
+    if(lamp&&!lamp.fuel)return {ok:false,reason:'先に燃料を補充してください。'};
     const skill=fireSkillPlan(ctx.data,state,intent.actor,intent.ability);if(!skill.ok)return skill;
     if(!portable&&lit)return {ok:false,reason:'先に台座の火を消してください。'};
-    return {ok:true,fixture,flame,effect:skill.ability.effect,ability:skill.ability};
+    return {ok:true,fixture,flame,effect:skill.ability.effect,ability:skill.ability,...(lamp?{fuelAmount:lamp.fuel}:{})};
   }
   if(intent.action==='refuel'){
-    if(!lit||flame.fuel===null||flame.fuel===(portable?spec.portable.capacity:fixture.capacity))return {ok:false,reason:'燃料補充が必要な火を選んでください。'};
+    if(!lamp&&!lit||flame.fuel===null||flame.fuel===(portable?spec.portable.capacity:fixture.capacity))return {ok:false,reason:'燃料補充が必要な火を選んでください。'};
   }else if(lit)return {ok:false,reason:'先に火を消してください。'};
+  if(intent.action==='transplant'&&lamp&&run.ember){
+    if(!lamp.fuel)return {ok:false,reason:'先に燃料を補充してください。'};
+    return {ok:true,lamp,flame,fixture,effect:run.ember.effect,fuelAmount:lamp.fuel};
+  }
   if(intent.action==='transplant'&&!run.ember)return {ok:false,reason:'先に種火を採ってください。'};
   if(managesOil(state)){
     const capacity=portable?spec.portable.capacity:fixture.capacity,needed=capacity===null?1:capacity-(intent.action==='refuel'?flame.fuel:0),fuel=oilFuelPlan(ctx.data,state,needed);
@@ -92,16 +109,17 @@ function plan(ctx,intent){
   return {ok:true,fixture,flame,effect:intent.action==='refuel'?flame.effect:portable?spec.portable.baseEffect:fixture.effect,fuelCost:true};
 }
 function act(ctx,intent,p){
-  const {engine,spec,run}=ctx,portable=intent.target==='portable',name=portable?'携帯松明':p.fixture.name;
+  const {engine,spec,run}=ctx,portable=intent.target==='portable',lamp=portable&&ctx.state.personalLights?p.flame:null,name=lamp?lampName(ctx.data,lamp):portable?'携帯松明':p.fixture.name;
   if(intent.action==='collect'){run.ember={effect:p.flame.effect??p.fixture.effect};ctx.state.inventory[spec.emberItem]=1;engine.notify(`${name}から「${spec.effects[run.ember.effect].name}」の種火を採りました。`);return;}
-  if(intent.action==='extinguish'){p.flame.lit=false;p.flame.effect=null;p.flame.fuel=0;engine.notify(`${name}の火を消しました。移した火の効果も消えました。`);return;}
+  if(intent.action==='extinguish'){p.flame.lit=false;if(lamp){lamp.effect='ordinary';publishLamps(ctx.data,ctx.state);}else {p.flame.effect=null;p.flame.fuel=0;}engine.notify(`${name}の火を消しました。${lamp?'残燃料 '+lamp.fuel+'。':'移した火の効果も消えました。'}`);return;}
   if(p.ability)payCost(engine,intent.actor,p.ability);
   if(p.oilCost)ctx.state.expedition.reserve-=p.oilCost;
   if(p.fuelCost)engine.give(spec.fuelItem,-1);
   if(intent.action!=='refuel'&&!attemptIgnition(engine,portable?ctx.state.location:p.fixture)){if(intent.action==='transplant'){run.ember=null;ctx.state.inventory[spec.emberItem]=0;}return;}
   const effect=p.effect??p.fixture?.effect;
   const capacity=portable?spec.portable.capacity:p.fixture.capacity,amount=capacity===null?null:p.fuelAmount===undefined?capacity:Math.min(capacity,(intent.action==='refuel'?p.flame.fuel:0)+p.fuelAmount);
-  Object.assign(p.flame,freshFlame(effect,amount));
+  if(lamp&&intent.action==='refuel'){lamp.fuel=amount;publishLamps(ctx.data,ctx.state);engine.notify(`${name}の燃料を${amount}に補充しました。`);return;}
+  Object.assign(p.flame,freshFlame(effect,amount));if(lamp)publishLamps(ctx.data,ctx.state);
   if(intent.action==='transplant'){run.ember=null;ctx.state.inventory[spec.emberItem]=0;}
   engine.eventCue('light');engine.notify(`${name}に「${spec.effects[effect].name}」が灯りました。`);
 }
@@ -146,35 +164,38 @@ function validateState(spec,persistent,run,state){
 }
 function project(ctx){
   const environment=fireEnvironment(ctx),{spec,run,state}=ctx;
-  const makeTarget=(id,name,flame,base,capacity)=>{
+  const makeTarget=(id,name,flame,base,capacity,lamp)=>{
     const actions=[];
-    for(const [action,label] of [['ignite','普通の火を灯す'],['refuel','燃料を補充'],['collect','種火を採る'],['extinguish','火を消す'],['transplant','種火を移す']]){
-      const intent={type:'dungeon.action',system:ctx.id,action,target:id},p=plan(ctx,intent);actions.push({label:(action==='collect'&&run.ember?'種火を持ち替える':label)+(['ignite','refuel'].includes(action)?(managesOil(state)?'（予備油、空なら灯油瓶）':`（${ctx.data.items[spec.fuelItem].name}×1）`):''),intent,enabled:p.ok&&!state.waiting&&!state.battle,reason:p.reason??'',consumes:actionConsumes(ctx,intent,p)});
+    for(const [action,label] of [['ignite','火打石で普通の火を灯す'],['refuel','燃料を補充'],['collect','種火を採る'],['extinguish','火を消す'],['transplant','種火を移す']]){
+      const intent={type:'dungeon.action',system:ctx.id,action,target:id,...(lamp?{lamp:lamp.id}:{})},p=plan(ctx,intent);actions.push({label:(action==='collect'&&run.ember?'種火を持ち替える':label)+((action==='refuel'||action==='ignite'&&!lamp)?(managesOil(state)?'（予備油、空なら灯油瓶）':`（${ctx.data.items[spec.fuelItem].name}×1）`):''),intent,enabled:p.ok&&!state.waiting&&!state.battle,reason:p.reason??'',consumes:actionConsumes(ctx,intent,p)});
     }
     for(const actor of state.members)for(const grant of ctx.data.jobs?.[state.actors[actor].job]?.grants??[])if(grant.api==='fire.kindling'){
-      const ability=ctx.data.fieldAbilities[grant.skill],intent={type:'dungeon.action',system:ctx.id,action:'skill',target:id,actor,ability:grant.skill},p=plan(ctx,intent);
+      const ability=ctx.data.fieldAbilities[grant.skill],intent={type:'dungeon.action',system:ctx.id,action:'skill',target:id,actor,ability:grant.skill,...(lamp?{lamp:lamp.id}:{})},p=plan(ctx,intent);
       actions.push({label:`${ctx.data.actors[actor].name}：${ability.name}（MP${ability.mp}）`,intent,enabled:p.ok&&!state.waiting&&!state.battle,reason:p.reason??'',consumes:actionConsumes(ctx,intent,p)});
     }
     return {id,name,lit:burning(flame),effect:burning(flame)?spec.effects[flame.effect??base].name:'消灯',baseEffect:spec.effects[base].name,fuel:flame.fuel,capacity,actions};
   };
+  const personal=partyLamps(state).map(l=>makeTarget('portable',lampName(ctx.data,l),l,spec.portable.baseEffect,l.capacity,l));
   const fixtures=spec.fixtures.filter(f=>closeTo(ctx,f)).map(f=>makeTarget(f.id,f.name,ctx.persistent.fixtures[f.id],f.effect,f.capacity));
   const markers=spec.fixtures.filter(f=>f.map===state.location.map&&(state.discovered[f.map]??[]).includes(`${f.x},${f.y}`)).map(f=>({id:f.id,name:f.name,x:f.x,y:f.y,...(f.edge?{edge:f.edge}:{}),kind:'brazier',glyph:burning(ctx.persistent.fixtures[f.id])?'灯':'台',lit:burning(ctx.persistent.fixtures[f.id]),inInteractionRange:closeTo(ctx,f)}));
-  return {kind:'fire_network',id:ctx.id,title:'火と種火',protected:environment.protected,encounterRate:environment.rate,enemyScale:environment.enemyScale,ember:run.ember?spec.effects[run.ember.effect].name:null,portable:makeTarget('portable','携帯松明',run.portable,spec.portable.baseEffect,spec.portable.capacity),fixtures,markers};
+  return {kind:'fire_network',id:ctx.id,title:'火と種火',protected:environment.protected,encounterRate:environment.rate,enemyScale:environment.enemyScale,ember:run.ember?spec.effects[run.ember.effect].name:null,portable:personal[0]??makeTarget('portable','携帯松明',run.portable,spec.portable.baseEffect,spec.portable.capacity),fixtures:[...personal.slice(1),...fixtures],markers};
 }
 export const fireNetwork={
   replacesLight:true,
-  itemIntent:(ctx,item)=>item===ctx.spec.fuelItem?{target:'portable',action:ctx.run.portable.lit?'refuel':'ignite'}:null,
+  itemIntent:(ctx,item)=>item===ctx.spec.fuelItem?{target:'portable',action:ctx.state.personalLights||ctx.run.portable.lit?'refuel':'ignite'}:null,
   createPersistent:spec=>({ember:null,fixtures:Object.fromEntries(spec.fixtures.map(f=>[f.id,f.initiallyLit?freshFlame(f.effect,f.capacity):{lit:false,effect:null,fuel:0}]))}),
   createRun:spec=>({portable:freshFlame(spec.portable.entryEffect,spec.portable.capacity),ember:null}),
   enter:ctx=>{
     ctx.run.ember=ctx.persistent.ember?{...ctx.persistent.ember}:null;ctx.state.inventory[ctx.spec.emberItem]=Number(ctx.run.ember!==null);
     ctx.state.inventory[ctx.spec.portable.item]=1;
     const f=ctx.spec.fixtures.find(f=>f.id===ctx.spec.entryFixture);ctx.persistent.fixtures[f.id]=freshFlame(f.effect,f.capacity);
-    ctx.engine.notify('入口の灯番から、くらがり除けの松明を受け取りました。携帯松明と台座の火を確かめて進んでください。');
+    const l=partyLamps(ctx.state)[0];if(l?.lit)l.effect=ctx.spec.portable.entryEffect;
+    publishLamps(ctx.data,ctx.state);ctx.engine.notify('入口の篝火が灯っています。手元の灯具と台座の火を確かめて進んでください。');
   },
   leave:ctx=>{ctx.persistent.ember=ctx.run.ember?{...ctx.run.ember}:null;ctx.state.inventory[ctx.spec.portable.item]=0;},
   step:ctx=>{
-    if(!oilStepSaved(ctx.engine))burn(ctx.run.portable,ctx.spec.portable.capacity,ctx.spec.portable.warnings,t=>ctx.engine.notify(t),'携帯松明');
+    if(ctx.state.personalLights){if(!oilStepSaved(ctx.engine))burnLamps(ctx.engine);}
+    else if(!oilStepSaved(ctx.engine))burn(ctx.run.portable,ctx.spec.portable.capacity,ctx.spec.portable.warnings,t=>ctx.engine.notify(t),'携帯松明');
     // Nearby flames can go out in view even before the party reaches their cell.
     for(const f of ctx.spec.fixtures){const nearby=closeTo(ctx,f,'here-or-front');burn(ctx.persistent.fixtures[f.id],f.capacity,[],t=>{if(nearby)ctx.engine.notify(t);},f.name);}
   },
@@ -193,6 +214,7 @@ export const fireNetwork={
 export function setPortableFire(data,state,{fuel,effect},engine){
  const ctx=fireContext(data,state);if(!ctx||!Number.isInteger(fuel)||fuel<0||fuel>ctx.spec.portable.capacity||fuel>0&&!ctx.spec.effects[effect])throw Error("携行松明の状態指定が不正です");
  if(fuel>0&&(ignitionReason(data,state)||(engine?!attemptIgnition(engine):activeFireHazards(data,state).some(h=>h.kind==='gas_leak'))))return false;
+ if(state.personalLights){const l=partyLamps(state)[0];if(!l)return false;Object.assign(l,{lit:fuel>0,fuel,effect:effect??'ordinary'});publishLamps(data,state);signalFieldChange(data,state,'light');return true;}
  const next={lit:fuel>0,fuel,effect:fuel>0?effect:null};
  if(Object.entries(next).some(([key,value])=>ctx.run.portable[key]!==value)){Object.assign(ctx.run.portable,next);signalFieldChange(data,state,'light');}
 }

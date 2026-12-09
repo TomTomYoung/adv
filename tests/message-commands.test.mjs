@@ -46,9 +46,10 @@ test('saved prompts rebuild current plans and cannot inject actions or use stale
 });
 
 test('portable torch choices are commands and opening or cancelling them cannot trigger danger or burn fuel',()=>{
- const g=start('kagaribi');g.state.dungeons.active.systems.fires.portable.lit=false;const before=stable(g);
- open(g,'portable');assert.match(projectGame(g).dialog.text,/携帯松明/);assert.equal(g.state.battle,null);pick(g,'離れる');assert.deepEqual(stable(g),before);assert.equal(g.state.battle,null);
- open(g,'portable');const o=projectGame(g).dialog.options.find(o=>o.text.startsWith('普通の火を灯す'));assert.ok(g.dispatch({type:'choose',id:o.id}));assert.equal(g.state.dungeons.active.systems.fires.portable.lit,true);drain(g);
+ const g=start('kagaribi');assert.ok(g.dispatch({type:'lamp',actor:'ada',method:'extinguish',lamp:1}));const before=stable(g);
+ open(g,'portable');assert.ok(projectGame(g).dialog.options.some(o=>o.text==='アダの松明 #1'));assert.equal(g.state.battle,null);pick(g,'離れる');assert.deepEqual(stable(g),before);assert.equal(g.state.battle,null);
+ open(g,'portable');pick(g,'アダの松明 #1');pick(g,'アダ：火打石で点灯');assert.equal(g.state.personalLights[0].lit,true);drain(g);
+
 });
 
 test('all nearby system actions remain reachable through inspect or a player command',()=>{

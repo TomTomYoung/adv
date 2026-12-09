@@ -27,7 +27,7 @@ export function projectDungeonSurfaces(engine,systems){
   terrain.boundaries={...terrain.boundaries,...authored.boundaries,...connections.boundaries};terrain.doors=connections.doors;
   terrain.lighting=fieldLighting(data,state,terrain.geometry,occlusion);
   for(const row of terrain.cells)for(const cell of row){
-    cell.illumination=Math.max(terrain.lighting.levels[cell.y][cell.x],cell.parameters?.illumination??0);
+    cell.illumination=state.battle?.shadowThrough>=state.battle?.round?0:Math.max(terrain.lighting.levels[cell.y][cell.x],state.battle?.fieldDoused?0:cell.parameters?.illumination??0);
     terrain.lighting.levels[cell.y][cell.x]=cell.illumination;
   }
   terrain.lighting.current=terrain.lighting.levels[loc.y][loc.x];

@@ -331,13 +331,23 @@ export class GameView {
     else if(m.battle.round===1 && m.battle.openingSide)commands.append(node('p','battle-preemptive',m.battle.openingSide==='allies'?'味方が先制しました。':'敵が先制しました。'));
     const chooseAction=(action,id,target,name,focus)=>{
       const intent={type:'battle',action,[action]:id};
-      if(target==='trap'||m.battle.grid||m.battle.frontline){this.gridChoice=null;this.pendingBattleAction={intent,target,name,focus};this.render(m);return;}
+      if(target==='lamp'||target==='trap'||m.battle.grid||m.battle.frontline){this.gridChoice=null;this.pendingBattleAction={intent,target,name,focus};this.render(m);return;}
       if(!['enemy','ally'].includes(target)){this.act({...intent,target:m.battle.actorId});return;}
       this.pendingBattleAction={intent,target,name,focus};this.render(m);
     };
     const pending=this.pendingBattleAction;
     if(m.battle.stunned){commands.append(node('p','requirement','スタンで今回の行動はできません。'),button('行動を進める',()=>this.act({type:'battle',action:'wait'})));}
     else if(m.battle.control){commands.append(node('p','requirement',m.battle.control.reason),button('行動を進める',()=>this.act({type:'battle',action:'wait'})));}
+    else if(pending?.target==='lamp'){
+      const entry=(pending.intent.action==='item'?m.battle.items:m.battle.skills).find(e=>e.id===(pending.intent.item??pending.intent.skill));
+      commands.append(node('h3','battle-menu-title',pending.name+'を使う灯具'));
+      const targets=node('div','battle-targets');
+      for(const lamp of entry?.lamps??[]){
+        const b=button(lamp.label,()=>{this.pendingBattleAction=null;this.battleMenu=null;this.act({...pending.intent,lamp:lamp.id});},'battle-target',Boolean(lamp.reason));
+        b.title=lamp.reason;b.dataset.focus='target:lamp:'+lamp.id;targets.append(b);
+      }
+      targets.append(button('戻る',()=>this.cancel()));commands.append(targets);
+    }
     else if(pending?.target==='trap'){
       const targets=node('div','battle-targets');
       commands.append(node('h3','battle-menu-title','誘発する罠'),targets);
@@ -406,7 +416,7 @@ export class GameView {
   }
   sidebar(parent,m){
     if(!m.battle?.frontline){
-      const party=node('section','side-section');party.append(node('span','eyebrow','冒険者の隊'));for(const a of m.party){const row=m.mode==='town'?button('',()=>this.openCharacter(a.id),`party-row ${a.hp<=0?'fallen':''}`):node('div',`party-row ${a.hp<=0?'fallen':''}`);row.dataset.focus=`character:${a.id}`;row.dataset.fxFallback=`actor:${a.id}`;const avatar=this.portrait(a,'actor-symbol actor-thumb');const body=node('div','party-body');body.append(node('div','party-name',`${a.name} Lv.${a.level}　${a.class}${a.statuses.length?' / '+a.statuses.join('・'):''}${buffLabels(a).length?' / '+buffLabels(a).join('・'):''}`),battleVitals(node('div','party-values',`HP ${a.hp}/${a.maxHp}　MP ${a.mp}/${a.maxMp}`),`actor:${a.id}`,a,'text',true),battleVitals(meter(a.hp,a.maxHp,'hp'),`actor:${a.id}`,a,'meter'),meter(a.mp,a.maxMp,'mp'));row.append(avatar,body);party.append(row);}parent.append(party);
+      const party=node('section','side-section');party.append(node('span','eyebrow','冒険者の隊'));for(const a of m.party){const row=m.mode==='town'?button('',()=>this.openCharacter(a.id),`party-row ${a.hp<=0?'fallen':''}`):node('div',`party-row ${a.hp<=0?'fallen':''}`);row.dataset.focus=`character:${a.id}`;row.dataset.fxFallback=`actor:${a.id}`;const avatar=this.portrait(a,'actor-symbol actor-thumb');const body=node('div','party-body');body.append(node('div','party-name',`${a.name} Lv.${a.level}　${a.class}${a.statuses.length?' / '+a.statuses.join('・'):''}${buffLabels(a).length?' / '+buffLabels(a).join('・'):''}`),battleVitals(node('div','party-values',`HP ${a.hp}/${a.maxHp}　MP ${a.mp}/${a.maxMp}`),`actor:${a.id}`,a,'text',true),battleVitals(meter(a.hp,a.maxHp,'hp'),`actor:${a.id}`,a,'meter'),meter(a.mp,a.maxMp,'mp'),node('div','lamp-fuel',(a.lamps??[]).join(' ／ ')||'灯具なし'));row.append(avatar,body);party.append(row);}parent.append(party);
     }
     if(m.dungeon)parent.append(mapSection(m,{onExpand:()=>this.openMap()}));
     if(m.tracked){const tracked=node('section','side-section tracked-note');tracked.append(node('span','eyebrow','メインクエスト'),node('h3','',m.tracked.title),node('p','muted',m.tracked.brief));this.questDestination(tracked,m.tracked);parent.append(tracked);}
