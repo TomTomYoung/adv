@@ -37,8 +37,13 @@ function action(g,id,skill,enemy){
 }
 function tick(g){
   const b=g.state.battle,n=b.round;
-  for(let i=0;i<40&&b===g.state.battle&&b.round===n;i++)assert.ok(g.dispatch({type:'battle.step'}));
+  const revivals=[];
+  for(let i=0;i<40&&b===g.state.battle&&b.round===n;i++){
+    assert.ok(g.dispatch({type:'battle.step'}));
+    revivals.push(...g.feedback.events.filter(event=>event.sound==='se_bone_revive'));
+  }
   assert.ok(g.state.battle!==b||b.round===n+1);
+  return revivals;
 }
 function restore(g){
   const saved=g.save();g.load(saved);
@@ -64,7 +69,11 @@ for(const mode of ['classic','grid','frontline']){
     assert.ok(battleSkillPlan(g,'sera','lay_to_rest',u.instance).ok);
     const ordinary={...data.skills.attack,targeting:data.skills.lay_to_rest.targeting,frontlineTargeting:data.skills.lay_to_rest.frontlineTargeting};
     applySkill(g,g.state.actors.sera,u,ordinary,'attack');assert.equal(u.reviveRound,b.round+3);
-    tick(g);tick(g);assert.ok(feigning(u));restore(g);assert.equal(projectGame(g).battle.enemies[0].sprite,data.assets.images.monster_skeleton_feigned);tick(g);
+    assert.deepEqual(tick(g),[]);assert.deepEqual(tick(g),[]);assert.ok(feigning(u));
+    restore(g);assert.equal(projectGame(g).battle.enemies[0].sprite,data.assets.images.monster_skeleton_feigned);
+    const revivals=tick(g);
+    assert.deepEqual(revivals.map(event=>event.targets.map(t=>t.key)),[['enemy:'+u.instance]]);
+    assert.equal(revivals[0].targets[0].image,data.enemies[u.id].sprite);
     const healed=g.state.battle.enemies[0];assert.equal(healed.hp,Math.ceil(healed.stats.hp/2));assert.equal(healed.reviveRound,undefined);
     assert.equal(projectGame(g).battle.enemies[0].feign,undefined);
     assert.equal(projectGame(g).battle.enemies[0].sprite,data.assets.images[data.enemies[u.id].sprite]);
@@ -76,7 +85,7 @@ for(const mode of ['classic','grid','frontline']){
     knockOut(g,first);const mp=g.state.actors.sera.mp;
     assert.ok(action(g,'sera','lay_to_rest',first));assert.equal(g.state.actors.sera.mp,mp-3);
     assert.ok(first.sealed);assert.ok(!feigning(first));assert.equal(g.state.records.kills[first.id],1);
-    restore(g);for(let i=0;i<3;i++)tick(g);
+    restore(g);for(let i=0;i<3;i++)assert.deepEqual(tick(g),[]);
     const units=g.state.battle.enemies;assert.equal(units[0].hp,0);assert.ok(!battleSkillPlan(g,'sera','lay_to_rest',units[0].instance).ok);
     knockOut(g,units[2]);assert.equal(feigning(units[2]),false);
     units[1].hp=1;
@@ -101,6 +110,8 @@ test('王冠の継承は仲間がまだ戦えるときだけ発動する',()=>{
     const g=encounter('classic',ids),[heir,king]=g.state.battle.enemies;
     knockOut(g,heir);king.hp=1;
     assert.ok(action(g,'il','fire',king));
+    const revived=g.feedback.events.filter(event=>event.sound==='se_bone_revive').flatMap(event=>event.targets.map(t=>t.key));
+    assert.deepEqual(revived,supporter?['enemy:'+heir.instance]:[]);
     if(supporter){
       assert.equal(heir.hp,Math.ceil(heir.stats.hp/2));
       assert.ok(heir.tactics.wearsCrown);assert.ok(feigning(king));restore(g);

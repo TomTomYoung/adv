@@ -77,8 +77,9 @@ export function soundHistory(entries, items, usageLabel, assetHash) {
     controls.className = 'revision-controls';
     for (const [i, version] of entry.versions.entries()) {
       const current = i === entry.versions.length - 1;
-      const label = (current ? '変更後' : i === entry.versions.length - 2 ? '変更前' : '過去版') + 'を再生';
-      const button = node('button', version.label === '変更前' ? label : label + '（' + version.label + '）');
+      const role = entry.versions.length === 1 ? '初版' : current ? '変更後' : i === entry.versions.length - 2 ? '変更前' : '過去版';
+      const label = role + 'を再生';
+      const button = node('button', version.label === role || version.label === '変更前' ? label : label + '（' + version.label + '）');
       button.type = 'button';
       button.setAttribute('aria-pressed', 'false');
       button.setAttribute('aria-label', entry.name + '・' + button.textContent);

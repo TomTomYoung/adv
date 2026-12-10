@@ -40,6 +40,8 @@ export function reviveBones(engine,unit) {
   delete unit.reviveRound;
   unit.hp=Math.max(1,Math.ceil(unit.stats.hp/2));
   b.log.push(unit.name+'は骨を組み直し、HP'+unit.hp+'で復活した。');
+  if(engine.feedback && engine.data.sounds?.se_bone_revive)
+    emitFeedback(engine,{phase:'reaction',sound:'se_bone_revive',targets:[unitKey(unit)]});
   return true;
 }
 

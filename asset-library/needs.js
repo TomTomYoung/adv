@@ -16,7 +16,7 @@ export const needs=[
   ['魔物の仕掛け','連射の初撃・追撃・最終弾','実装済み','雨矢と霜羽の二矢。繰り返す着弾と最後の一撃を個別に再生できます。',['timelines/rain_hit','timelines/frost_hit','timelines/frost_finish']],
   ['魔物の仕掛け','煤玉・堰・燭芯の予告と反応','実装済み','煤玉の溜め・跳ね返し・洗浄、流木の積み上げ・決壊、燭芯の着火に対応します。',['timelines/soot_gather','timelines/soot_return','timelines/soot_wash','timelines/dam_first','timelines/dam_second','timelines/dam_break','timelines/dam_rush','timelines/wick_ignite']],
   ['魔物の仕掛け','仮死中の骨の姿','実装済み','復活待ちの骨系魔物に表示する専用差分です。',['monster_skeleton_feigned']],
-  ['魔物の仕掛け','仮死から骨が組み上がる復活音','新規候補','仮死画像を基準に、復活の一拍で骨のまとまる低い音を付ける候補です。',['monster_skeleton_feigned']],
+  ['魔物の仕掛け','仮死から骨が組み上がる復活音','実装済み','骨が崩れるときは落下音、組み直して立ち上がるときは木と石の三連打が鳴ります。',['se_bone_revive','se_skill_bone_collapse','monster_skeleton_feigned']],
   ['魔物の仕掛け','罠の設置・誘発・解除','新規候補','既存の探索罠音を比較元に、戦闘中の設置と強制発動、解除を聞き分ける音が候補です。',['se_trap']],
   ['場面・操作','戦闘・探索BGM','実装済み','戦闘曲と、探索・帰還時の曲。各曲を使うマップも検索できます。',['battle','exploration']],
   ['場面・操作','移動・扉・宝箱・買物・依頼','実装済み','足音、衝突、開扉、開箱、道具、受注・達成を確認します。',['se_step','se_bump','se_door','se_chest','se_item','se_accept','se_complete']],

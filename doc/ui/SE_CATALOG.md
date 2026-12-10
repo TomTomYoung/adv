@@ -2,7 +2,7 @@
 
 音符・波形・音量変化・重ね方の記述例と追加合成音の全プリセットは[音・戦闘演出の記述形式](SOUND_AND_EFFECT_FORMAT.md)を参照してください。
 
-2026-12-07現在、本編には68種の収録SEがあります。29種はAIMusicで合成したOGGです。残る39種はADV用に制作したWAVです。
+2026-12-10現在、本編の収録SEは107種（OGG 29種、WAV 78種）です。仮死中の骨系魔物が立ち上がるときは木杖と石の三連打を鳴らします。[復活音の試聴と編集原稿](../../asset-library.html#history=bone_revive)
 
 味方は `se_chip_ally`、敵は `se_chip_enemy` で攻撃を予告します。通常の斬撃が命中すると `se_chip_contact` が鳴ります。[味方の開始音](../../assets/audio/se/se_chip_ally.wav) ／ [敵の開始音](../../assets/audio/se/se_chip_enemy.wav) ／ [命中音](../../assets/audio/se/se_chip_contact.wav)
 

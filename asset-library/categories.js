@@ -6,7 +6,7 @@ const soundUses = {
   '魔法・属性': 'ice_fracture arc_snap fuse_line fire_crown frost_stitch forked_arc water_lance tidal_wall wind_shear thorn_rise earth_seal prism_ray void_siphon dawn_heal acid_spit sleep_pollen purify_bell blood_pulse fire ice lightning mana bolt glacier inferno light root shadow storm tide venom drain charge frost_crack frost_snap water_drop storm_rumble burst_finale ally_cast_start enemy_cast_start attack_spell_charge ally_attack_cast_start enemy_attack_cast_start beam_demo frost_finish frost_hit rain_hit',
   '防御・回復・補助': 'ward_absorb guard heal focus chant grace cleanse ward recovery',
   '戦闘の開始・終了': 'encounter victory defeat escape enemy_fall',
-  '魔物の仕掛け': 'oil_ignite sticky_snap bone_collapse bee_dive dam_surge log_light log_heavy piper_call piper_signal rat_feet smoke_hiss soot_scrape wick_spark dam_break dam_first dam_rush dam_second rat_run smoke_screen soot_gather soot_return soot_wash wick_ignite',
+  '魔物の仕掛け': 'oil_ignite sticky_snap bone_collapse bone_revive bee_dive dam_surge log_light log_heavy piper_call piper_signal rat_feet smoke_hiss soot_scrape wick_spark dam_break dam_first dam_rush dam_second rat_run smoke_screen soot_gather soot_return soot_wash wick_ignite',
   '探索・操作': 'accept bump chest complete door enter equip item join poison return select stairs step trap'
 };
 const bySound = new Map(Object.entries(soundUses).flatMap(([use, ids]) => ids.split(' ').map(id => [id,use])));

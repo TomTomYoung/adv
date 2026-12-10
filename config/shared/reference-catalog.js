@@ -71080,6 +71080,9 @@ export const referenceData={
       },
       "se_skill_blood_pulse": {
         "name": "血の鼓動・ドク、トク、ドクン！"
+      },
+      "se_bone_revive": {
+        "name": "骸骨の復活・コツ、コツ、ゴトッ"
       }
     },
     "presentation": {
@@ -104438,6 +104441,13 @@ export const referenceData={
         "se_skill_blood_pulse"
       ]
     },
+    "sounds/se_bone_revive": {
+      "file": "presentation.json",
+      "path": [
+        "sounds",
+        "se_bone_revive"
+      ]
+    },
     "effects/hit_shake": {
       "file": "presentation.json",
       "path": [
@@ -110870,7 +110880,8 @@ export const referenceData={
       "se_skill_acid_spit": "assets/audio/battle-phrases/v1/se_skill_acid_spit.wav",
       "se_skill_sleep_pollen": "assets/audio/battle-phrases/v1/se_skill_sleep_pollen.wav",
       "se_skill_purify_bell": "assets/audio/battle-phrases/v1/se_skill_purify_bell.wav",
-      "se_skill_blood_pulse": "assets/audio/battle-phrases/v1/se_skill_blood_pulse.wav"
+      "se_skill_blood_pulse": "assets/audio/battle-phrases/v1/se_skill_blood_pulse.wav",
+      "se_bone_revive": "assets/audio/se/se_bone_revive.wav"
     }
   }
 };

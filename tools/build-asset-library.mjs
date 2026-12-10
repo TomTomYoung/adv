@@ -62,7 +62,7 @@ async function verifyHistoryFile(path, sha256) {
   if (historicalDigests.get(path)!==sha256) throw Error('History file changed: '+path);
 }
 for(const entry of histories){
-  if(historyIds.has(entry.id)||!rows.has(entry.asset)||entry.versions.length<2)throw Error('Invalid sound history: '+entry.id);
+  if(historyIds.has(entry.id)||!rows.has(entry.asset)||!entry.versions.length)throw Error('Invalid sound history: '+entry.id);
   historyIds.add(entry.id);
   for(const version of entry.versions){
     await verifyHistoryFile(version.file,version.sha256);
@@ -72,7 +72,9 @@ for(const entry of histories){
       await verifyHistoryFile(recipe,recipeSha256);
       await verifyHistoryFile(wav,wavSha256);
       const pair={recipe,wav};
-      for (const path of new Set([version.file,wav,recipe])) {
+      const paths=new Set([version.file,wav,recipe]);
+      if (version===entry.versions.at(-1)) paths.add(entry.asset);
+      for (const path of paths) {
         const row=rows.get(path);
         if (row.workshop && (row.workshop.recipe!==recipe || row.workshop.wav!==wav)) {
           throw Error('Conflicting workshop pair: '+path);
@@ -163,7 +165,10 @@ for (const [index,edition] of ['e1','e2'].entries()) {
       if(lookup.audio[id]?.path?.startsWith('assets/audio/battle-phrases/'))
         sound(id,'魔物・'+label+'／'+data.skills[skill].name);
     }
-    if(e.habits?.includes('bone_revival'))sound('se_skill_bone_collapse','魔物・'+label+'／仮死に移るとき');
+    if(e.habits?.includes('bone_revival')){
+      sound('se_skill_bone_collapse','魔物・'+label+'／仮死に移るとき');
+      sound('se_bone_revive','魔物・'+label+'／骨を組み直して復活するとき');
+    }
     if(e.habits?.some(h=>h==='windup_counter'||h==='watch_counter'))sound('se_skill_parry_return','魔物・'+label+'／迎撃反応');
     if (e.habits?.includes('bone_revival')) image(FEIGNED_BONE_IMAGE,'仮死・'+label,'スケルトンの仮死');
     const material=e.impactMaterial??design.materialSprites[e.sprite]??'flesh';
