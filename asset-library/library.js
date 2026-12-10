@@ -158,7 +158,7 @@ function inventoryChanged(){
 function requirements(){
   const host=$('requirements');host.replaceChildren();
   const groups=new Map();
-  for(const [category,title,state,description,refs] of needs) {
+  for(const [category,title,state,description,refs,audition] of needs) {
     if(!neededKinds.matches({kind:category}))continue;
     if($('need-state').value&&$('need-state').value!==state)continue;
     if(!groups.has(category)){
@@ -167,6 +167,7 @@ function requirements(){
     const card=element('article');
     card.append(element('small',state),element('h4',title),element('p',description));
     const related=element('div',undefined,'related');
+    if(audition)related.append(link(audition.label,audition.url));
     for(const ref of refs){
       const r=byKey.get(ref)??byId.get(ref);
       if(r)related.append(link(r.name,keyHash(r)));

@@ -333,7 +333,7 @@ def attack_phrases(destination):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--only', choices=('weapon-contacts', 'previous-weapon-contacts', 'attack-phrases', 'monster-magic-phrases'))
+    parser.add_argument('--only', choices=('weapon-contacts', 'previous-weapon-contacts', 'attack-phrases', 'monster-magic-phrases', 'skill-sparks'))
     parser.add_argument('--output', type=Path)
     args = parser.parse_args()
     if args.only == 'previous-weapon-contacts' and args.output is None:
@@ -344,7 +344,13 @@ if __name__ == '__main__':
     destination.mkdir(parents=True, exist_ok=True)
     phrase_dir = DEST.parent / 'attack-phrases/v2'
     new_phrases = DEST.parent / 'battle-phrases/v1'
-    if args.only == 'monster-magic-phrases':
+    if args.only == 'skill-sparks':
+        scores = DEST.parents[1] / 'source/audio/skill-spark-v1.json'
+        folder = args.output or DEST.parent / 'auditions/skill-spark'
+        folder.mkdir(parents=True, exist_ok=True)
+        for name, clip in json.loads(scores.read_text(encoding='utf-8'))['clips'].items():
+            render_recipe(name, clip['operations'], folder)
+    elif args.only == 'monster-magic-phrases':
         render_battle_phrases(Clip, args.output or new_phrases)
     elif args.only == 'attack-phrases':
         attack_phrases(args.output or phrase_dir)

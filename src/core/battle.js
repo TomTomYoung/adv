@@ -780,11 +780,16 @@ function performSkill(engine,source,selection){
   if(itemId)engine.give(itemId,-1);
   else if(enemySource)source.mp-=paid.mp;
   else payCost(engine,source.id,paid);
+  const actionStart=engine.feedback.clock;
   const recordAction=()=>{
     if(enemySource||selection.reaction)return;
     if(itemId)recordWeaponUse(engine,source.id,skillId,{itemId,skill});
     else recordSkillUse(engine,source.id,skillId==='battle_disarm'?'trap_disarm':skillId,{skill,weapon:skill.effects.some(e=>effectHasElement(e,'physical'))});
-    learnAfterAction(engine,source.id,skillId,{itemId});
+    const gained=learnAfterAction(engine,source.id,skillId,{itemId});
+    // Resolve learning after the committed action, but sound its cue at the start of that action.
+    if(engine.data.sounds?.se_skill_spark && gained.some(id=>engine.data.skills[id].learn.mode==='spark')){
+      emitFeedback(engine,{phase:'reaction',sound:'se_skill_spark',targets:[unitKey(source)],at:actionStart});
+    }
   };
   if(!itemId)magicPaid(engine,source,skillId,paid.mp);
   medicineOnMagic(engine.data,s,source,skillId,itemId);

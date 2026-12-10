@@ -1,6 +1,6 @@
 import {GameAudio} from './application/audio.js';
 import {loadContent} from './core/loader.js';
-import {createSkeletonTrial,createTesterEngine,testerPreset} from './application/battle-tester-model.js';
+import {createSkillSparkTrial,createSkeletonTrial,createTesterEngine,testerPreset} from './application/battle-tester-model.js';
 import {projectGame} from './application/projection.js';
 import {SceneView} from './view/scene-view.js';
 import {GameView} from './view/view.js';
@@ -42,9 +42,15 @@ function setLayout(next){
 }
 function load(next,nextLayout=layout){
   try{
-    const candidate=structuredClone(next),nextEngine=candidate.example==='skeleton'?createSkeletonTrial(base,candidate.mode):createTesterEngine(base,candidate,{manualTurns:false});
+    const candidate=structuredClone(next);
+    let nextEngine;
+    if(candidate.example==='skill-spark')nextEngine=createSkillSparkTrial(base,candidate.mode,candidate.sound);
+    else if(candidate.example==='skeleton')nextEngine=createSkeletonTrial(base,candidate.mode);
+    else nextEngine=createTesterEngine(base,candidate,{manualTurns:false});
     config=candidate;engine=nextEngine;setLayout(nextLayout);
-    const message=`${config.mode}を本編の画面へロードしました。敵は自動で行動します。`;
+    const message=config.example==='skill-spark'
+      ? `候補${config.sound.toUpperCase()}（${config.mode}）。音を入れてアダの「攻撃」で練習相手を選ぶと、閃光斬りを閃きます。`
+      : `${config.mode}を本編の画面へロードしました。敵は自動で行動します。`;
     status(message);reply('loaded',message);return true;
   }catch(error){status(error.message);reply('error',error.message);return false;}
 }
@@ -68,7 +74,9 @@ try{
   if(embedded)reply('ready');
   else{
     const params=new URLSearchParams(location.search);
-    if(params.get('trial')==='frontline'){
+    if(params.get('trial')==='skill-spark'){
+      load({example:'skill-spark',mode:params.get('mode')??'classic',sound:params.get('sound')});
+    }else if(params.get('trial')==='frontline'){
       document.body.classList.add('frontline-trial');
       const controls=$('playtest-controls'),settings=document.createElement('details');
       const summary=document.createElement('summary'),options=document.createElement('div');
