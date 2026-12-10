@@ -1,4 +1,4 @@
-import {soundHistory} from './history.js';
+import {soundHistory,workshopDownloads} from './history.js';
 import {categoryPicker,kinds} from './categories.js';
 import {needs} from './needs.js';
 
@@ -78,6 +78,7 @@ function showItem(row) {
   $('name').textContent=row.name;
   $('meta').textContent=[row.kind,row.state,...row.ids].join('　·　');
   $('source').append(link('この素材へのリンク',keyHash(row)));
+  if(row.workshop) $('source').append('　',workshopDownloads(row.workshop));
   for(const [current,previous] of comparisons){
     const other=row.key===current?previous:row.key===previous?current:null;
     if(other&&byKey.has(other))$('source').append('　',link(row.key===current?'修正前と聞き比べる':'現行版と聞き比べる',keyHash(byKey.get(other))));

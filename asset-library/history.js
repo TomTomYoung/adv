@@ -1,5 +1,18 @@
 import {categoryPicker,kinds} from './categories.js';
 
+export function workshopDownloads({recipe,wav}) {
+  const group=document.createElement('span');
+  group.className='workshop-downloads';
+  for (const [label,path] of [['編集原稿JSONを保存',recipe],['WAVを保存',wav]]) {
+    const link=document.createElement('a');
+    link.textContent=label;
+    link.href=path;
+    link.download='';
+    group.append(link);
+  }
+  return group;
+}
+
 // Each revision points to the bytes that were heard at the time of the change.
 export function soundHistory(entries, items, usageLabel, assetHash) {
   const root = document.getElementById('history-entries');
@@ -84,7 +97,12 @@ export function soundHistory(entries, items, usageLabel, assetHash) {
           if (token === generation) {resetButton(); status.textContent = '音源を再生できませんでした。';}
         }
       };
-      controls.append(button);
+      if (version.workshop) {
+        const group=node('div','');
+        group.className='revision-downloads';
+        group.append(button,workshopDownloads({recipe:version.workshop.recipe,wav:version.workshop.wav??version.file}));
+        controls.append(group);
+      } else controls.append(button);
     }
     article.append(controls);
     const skills = (item?.refs ?? []).map(usageLabel).filter(name => name.startsWith('技・')).map(name => name.slice(2).split('（')[0]);

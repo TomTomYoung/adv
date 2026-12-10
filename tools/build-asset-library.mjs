@@ -54,13 +54,32 @@ const histories=await read('asset-library/sound-history.json');
 const historicalDigests=new Map();
 const auditionNames=new Map();
 const historyIds=new Set();
+async function verifyHistoryFile(path, sha256) {
+  if (!rows.has(path)) throw Error('Missing history file: '+path);
+  if (!historicalDigests.has(path)) {
+    historicalDigests.set(path,createHash('sha256').update(await readFile(path)).digest('hex'));
+  }
+  if (historicalDigests.get(path)!==sha256) throw Error('History file changed: '+path);
+}
 for(const entry of histories){
   if(historyIds.has(entry.id)||!rows.has(entry.asset)||entry.versions.length<2)throw Error('Invalid sound history: '+entry.id);
   historyIds.add(entry.id);
   for(const version of entry.versions){
-    if(!rows.has(version.file))throw Error('Missing historical audio: '+version.file);
-    if(!historicalDigests.has(version.file))historicalDigests.set(version.file,createHash('sha256').update(await readFile(version.file)).digest('hex'));
-    if(historicalDigests.get(version.file)!==version.sha256)throw Error('Historical audio changed: '+version.file);
+    await verifyHistoryFile(version.file,version.sha256);
+    if (version.workshop) {
+      const {recipe,recipeSha256,wav=version.file,wavSha256=version.sha256}=version.workshop;
+      if (!recipe.endsWith('.se.json') || !wav.endsWith('.wav')) throw Error('Invalid workshop pair: '+entry.id);
+      await verifyHistoryFile(recipe,recipeSha256);
+      await verifyHistoryFile(wav,wavSha256);
+      const pair={recipe,wav};
+      for (const path of new Set([version.file,wav,recipe])) {
+        const row=rows.get(path);
+        if (row.workshop && (row.workshop.recipe!==recipe || row.workshop.wav!==wav)) {
+          throw Error('Conflicting workshop pair: '+path);
+        }
+        row.workshop=pair;
+      }
+    }
     if(version.file.startsWith('assets/audio/auditions/history/')){
       if(!auditionNames.has(version.file))auditionNames.set(version.file,new Set());
       auditionNames.get(version.file).add(entry.name+'（'+version.label+'）');
@@ -190,7 +209,7 @@ const items=ordered.map(r=>{
     if(!labels.has(name)) labels.set(name,labels.size);
     return labels.get(name)*4+mask;
   });
-  return {key:r.key,kind:r.kind,name:r.name,...(r.path?{path:r.path}:{}),ids:[...r.ids].sort(),state:refs.length?'本編に割当':r.registered?'登録・用途未特定':r.kind==='制作原稿'?'制作原稿':r.key.includes('/auditions/')?'試聴・比較用':'登録外',refs};
+  return {key:r.key,kind:r.kind,name:r.name,...(r.path?{path:r.path}:{}),...(r.workshop?{workshop:r.workshop}:{}),ids:[...r.ids].sort(),state:refs.length?'本編に割当':r.registered?'登録・用途未特定':r.kind==='制作原稿'?'制作原稿':r.key.includes('/auditions/')?'試聴・比較用':'登録外',refs};
 });
 const relatedIds=new Set(items.flatMap(r=>[r.key,...r.ids]));
 for(const [,name,,,related] of needs) {

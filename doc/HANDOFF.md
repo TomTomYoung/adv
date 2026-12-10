@@ -1,5 +1,15 @@
 # 実装引き継ぎ
 
+## 2026-12-10　接触音の編集原稿を素材リストに登録
+
+[壁への接触](../asset-library.html#history=se_bump)、[盾割り](../asset-library.html#history=shield_crack)、[氷の崩壊](../asset-library.html#history=ice_fracture_se_skill_glacier)の採用版から、編集原稿JSONとWAVを保存できます。氷縛と冬至の封輪・蒼骨の冷気は同じ採用音を使い、各履歴からそれぞれの旧音と比較できます。
+
+3原稿はAIMusic接触音工房の第1版です。接触・破断・崩壊の打点は順に0、278、282ミリ秒で、低域・高域の調整はいずれも0 dBです。[検証に使用した工房](https://github.com/TomTomYoung/AIMusic/tree/7e20e3b72049f3aa7d3fd538c8a79c5dfa1b6cc3)の「Bに原稿を開く」で読み込めます。盾と氷には本編WAVを使い、壁には本編OGGに対応する工房のPCM版を収録しました。3件とも原稿からの書き出しと登録WAVのSHA-256が一致します。
+
+Chromiumで390px・1440pxの両幅から各4履歴のJSONとWAVを保存し、素材詳細と旧音へのリンクを確認しました。
+
+次に工房で別の調整を採用した際は、原稿と書き出したWAVを新しいパスに置き、`asset-library/sound-history.json` の該当する版に登録します。`workshop.recipe` と `workshop.recipeSha256` は編集原稿を指します。試聴ファイルがOGGの場合は `workshop.wav` と `workshop.wavSha256` で対応するWAVを指定します。`npm run build:assets` でファイルの指紋を照合して台帳を更新できます。
+
 ## 技能と魔法の効果音（2026-11-22）
 
 技能102件に技能・魔法用の22音を割り当てました。炎と爆炎、氷と氷縛、雷と雷雲、回復と大回復を聞き比べられます。[技能・魔法の試聴](../sound-library.html?kind=se&search=se_skill_#catalog) ／ [音の設計と割り当て](ui/SE_CATALOG.md#技能魔法の採用音)
