@@ -1,5 +1,11 @@
 # 実装引き継ぎ
 
+## 2026-12-10　骨が組み上がる復活音と会心第4版の編集原稿
+
+[骸骨の復活音](../asset-library.html#history=bone_revive)を初採用しました。木杖で石を三度打ち、最後の一打を最も強くしています。自然復活と仲間による早期復活は同じ発音箇所を通ります。仮死に入ったときは従来の崩落音が鳴り、鎮魂した骨は静かなままです。原稿はAIMusicの「武器楽器・接触音工房」で開けます。
+
+[会心第4版](../asset-library.html#history=synth_critical)には「戦闘効果音室」で開ける原稿を登録しました。各履歴からWAVと原稿を取得できます。次の未制作候補は[必要素材・制作候補](../asset-library.html#needs)の「戦闘中に技を閃いた瞬間」です。
+
 ## 2026-12-10　接触音の編集原稿を素材リストに登録
 
 [壁への接触](../asset-library.html#history=se_bump)、[盾割り](../asset-library.html#history=shield_crack)、[氷の崩壊](../asset-library.html#history=ice_fracture_se_skill_glacier)の採用版から、編集原稿JSONとWAVを保存できます。氷縛と冬至の封輪・蒼骨の冷気は同じ採用音を使い、各履歴からそれぞれの旧音と比較できます。
