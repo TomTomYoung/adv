@@ -111512,7 +111512,7 @@ export const referenceData={
       "se_skill_purify_bell": "assets/audio/battle-phrases/v1/se_skill_purify_bell.wav",
       "se_skill_blood_pulse": "assets/audio/battle-phrases/v1/se_skill_blood_pulse.wav",
       "se_bone_revive": "assets/audio/se/se_bone_revive.wav",
-      "se_skill_spark": "assets/audio/skill-spark/v5/se_skill_spark.wav"
+      "se_skill_spark": "assets/audio/skill-spark/v6/se_skill_spark.wav"
     }
   }
 };

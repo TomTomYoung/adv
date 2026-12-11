@@ -84,13 +84,13 @@ for(const mode of ['classic','frontline'])test(`${mode}: the tenth real weapon a
   roundtrip(g);
 });
 
-test('the shipped spark bends audibly upward through the third note',()=>{
+test('the shipped spark has three soft onsets and bends upward through the third note',()=>{
   const wav=readFileSync(new URL('../'+data.assets.audio.se_skill_spark,import.meta.url));
   const rate=wav.readUInt32LE(24), pcm=wav.indexOf('data',36)+8;
   // On the sustained note, positive zero crossings measure pitch over equal 40 ms windows.
-  function windowAt(ms){
-    const start=Math.round(rate*ms/1000), end=start+Math.round(rate*.04);
-    let crossings=0,energy=0,previous=wav.readInt16LE(pcm+2*(start-1));
+  function windowAt(ms,lengthMs=40){
+    const start=Math.round(rate*ms/1000), end=start+Math.round(rate*lengthMs/1000);
+    let crossings=0,energy=0,previous=start ? wav.readInt16LE(pcm+2*(start-1)) : 0;
     for(let i=start;i<end;i++){
       const sample=wav.readInt16LE(pcm+2*i);
       if(previous<=0 && sample>0)crossings++;
@@ -98,6 +98,10 @@ test('the shipped spark bends audibly upward through the third note',()=>{
       previous=sample;
     }
     return {crossings,energy};
+  }
+  for(const start of [0,87,178]){
+    const attack=windowAt(start,5),body=windowAt(start+28,5);
+    assert.ok(body.energy>0 && attack.energy<body.energy*.05,'note fades in before reaching its sustained level');
   }
   const onset=windowAt(202),middle=windowAt(360),ending=windowAt(520);
   assert.ok(middle.crossings>onset.crossings*1.12);
@@ -116,7 +120,7 @@ for(const mode of ['classic','grid','frontline']){
     actor.weaponTypeUses={sword:14};actor.learnedSkills=['weapon_sword_cut'];g.random=()=>.02;
     attack(g);
     const events=projectGame(g).feedback.events;
-    const cue=events.filter(event=>event.sound?.url==='assets/audio/skill-spark/v5/se_skill_spark.wav');
+    const cue=events.filter(event=>event.sound?.url==='assets/audio/skill-spark/v6/se_skill_spark.wav');
     assert.equal(cue.length,1);
     assert.ok(actor.learnedSkills.includes('spark_sword_flash'));
     assert.deepEqual(cue[0].targets.map(target=>target.key),['actor:ada']);
