@@ -106,7 +106,13 @@ test('the shipped spark has three soft onsets and bends upward through the third
   const onset=windowAt(202),middle=windowAt(360),ending=windowAt(520);
   assert.ok(middle.crossings>onset.crossings*1.12);
   assert.ok(ending.crossings>middle.crossings*1.12);
-  assert.ok(ending.energy>onset.energy*.03,'rising tail remains audible');
+  assert.ok(ending.energy>onset.energy*.03,'rising tone remains audible');
+  // At 570 ms the oscillator stops. Measure the room return well beyond its release.
+  const earlyReturn=windowAt(645),lateReturn=windowAt(1060);
+  assert.equal(wav.readUInt32LE(pcm-4)/2,Math.round(rate*1.53));
+  assert.ok(earlyReturn.energy>ending.energy*.04,'room return is audible on its own');
+  assert.ok(lateReturn.energy>ending.energy*.0005 && lateReturn.energy<earlyReturn.energy*.2,
+    'reflections persist and decay after the oscillator has stopped');
 });
 
 const sparkCues=g=>g.feedback.events.filter(event=>event.sound==='se_skill_spark');
@@ -120,7 +126,7 @@ for(const mode of ['classic','grid','frontline']){
     actor.weaponTypeUses={sword:14};actor.learnedSkills=['weapon_sword_cut'];g.random=()=>.02;
     attack(g);
     const events=projectGame(g).feedback.events;
-    const cue=events.filter(event=>event.sound?.url==='assets/audio/skill-spark/v6/se_skill_spark.wav');
+    const cue=events.filter(event=>event.sound?.url==='assets/audio/skill-spark/v7/se_skill_spark.wav');
     assert.equal(cue.length,1);
     assert.ok(actor.learnedSkills.includes('spark_sword_flash'));
     assert.deepEqual(cue[0].targets.map(target=>target.key),['actor:ada']);

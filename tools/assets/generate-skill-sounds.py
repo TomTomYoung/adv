@@ -60,6 +60,60 @@ class Clip:
                 edge = edge * edge * (3 - 2 * edge)
             self.samples[offset + i] += gain * edge * exp(-decay * t) * sample
 
+    def glide_voice(self, start_ms, pitch_points, vibrato_hz, vibrato_cents, gain):
+        """A continuous voiced glide; its upper partials open as the pitch rises."""
+        offset = round(start_ms * RATE / 1000)
+        frames = round(pitch_points[-1][0] * RATE / 1000)
+        self.samples.extend([0.] * max(0, offset + frames - len(self.samples)))
+        phase = 0.
+        segment = 0
+        for i in range(frames):
+            ms = 1000 * i / RATE
+            while ms > pitch_points[segment + 1][0]:
+                segment += 1
+            t0, low = pitch_points[segment]
+            t1, high = pitch_points[segment + 1]
+            hz = low * (high / low) ** ((ms - t0) / (t1 - t0))
+            opening = min(1., ms / 150)
+            shimmer = opening * vibrato_cents * sin(2 * pi * vibrato_hz * i / RATE)
+            phase = (phase + hz * 2 ** (shimmer / 1200) / RATE) % 1.
+            angle = 2 * pi * phase
+            voice = sin(angle) + (.08 + .36 * opening) * sin(2 * angle) + .12 * opening * sin(3 * angle)
+            edge = min(1., ms / 20, (frames - 1 - i) / (.023 * RATE))
+            self.samples[offset + i] += gain * edge * edge * (3 - 2 * edge) * voice
+
+    def room(self, start_ms, tail_ms, rt60_ms, wet_gain):
+        """Reverberate only the selected phrase, leaving space for its decay in the WAV."""
+        offset = round(start_ms * RATE / 1000)
+        dry = self.samples[offset:]
+        tail = round(tail_ms * RATE / 1000)
+        self.samples.extend([0.] * tail)
+        wet = [0.] * (len(dry) + tail)
+        # Parallel damped reflections build up across different room paths.
+        for delay_ms in (31.7, 37.1, 41.1, 47.9):
+            delay = round(delay_ms * RATE / 1000)
+            line = [0.] * delay
+            feedback = 10 ** (-3 * delay_ms / rt60_ms)
+            filtered = 0.
+            for i in range(len(wet)):
+                pos = i % delay
+                reflected = line[pos]
+                filtered += .78 * (reflected - filtered)
+                line[pos] = (dry[i] if i < len(dry) else 0.) + feedback * filtered
+                wet[i] += .5 * reflected
+        # Two series all-pass filters diffuse individual repeats into a continuous tail.
+        for delay_ms in (6.3, 9.7):
+            delay = round(delay_ms * RATE / 1000)
+            line = [0.] * delay
+            for i, value in enumerate(wet):
+                pos = i % delay
+                reflected = line[pos]
+                wet[i] = reflected - .58 * value
+                line[pos] = value + .58 * wet[i]
+        for i, value in enumerate(wet):
+            fade = min(1., (len(wet) - 1 - i) / (.05 * RATE))
+            self.samples[offset + i] += wet_gain * value * fade
+
     def rhythm(self, wave_type, notes, gain, decay=1.5):
         for start, duration, pitch, end in notes:
             self.layer(wave_type, start, duration, pitch, end, gain, decay)
@@ -222,16 +276,16 @@ def support():
 def render_recipe(name, recipe, destination):
     clip = Clip(name)
     for method, *args in recipe:
-        if method not in ('impact', 'layer', 'rhythm', 'strike'):
+        if method not in ('impact', 'layer', 'rhythm', 'strike', 'glide_voice', 'room'):
             raise ValueError(f'Unknown recipe operation: {method}')
         getattr(clip, method)(*args)
     return clip.save(destination)
 
 
 def render_adopted_spark(destination=None):
-    destination = destination or DEST.parent / 'skill-spark/v6'
+    destination = destination or DEST.parent / 'skill-spark/v7'
     destination.mkdir(parents=True, exist_ok=True)
-    score = DEST.parents[1] / 'source/audio/skill-spark-pepekoon-v6.json'
+    score = DEST.parents[1] / 'source/audio/skill-spark-pepekoon-v7.json'
     recipe = json.loads(score.read_text(encoding='utf-8'))
     return render_recipe('spark', recipe['operations'], destination)
 
