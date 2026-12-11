@@ -333,8 +333,17 @@ try{
     await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('終了'));
   }
   await page.goto(sampleUrl.split('?')[0]);await page.waitForFunction(()=>!document.querySelector('#attack').disabled);
-  await page.selectOption('#kind','bgm');assert.equal(await page.locator('.row').count(),4);
+  await page.selectOption('#kind','bgm');assert.equal(await page.locator('.row').count(),7);
   await page.click('#preview');await page.waitForFunction(()=>performance.getEntriesByType('resource').some(e=>e.name.includes('exploration-v2.ogg')));await page.click('#stop');
+  await page.fill('#search','explore_');
+  assert.equal(await page.locator('.row').count(),3);
+  for(const [i,id] of ['explore_border','explore_royal','explore_salome'].entries()){
+    await page.locator('.row').nth(i).click();
+    assert.equal(await page.locator('#identifier').textContent(),id);
+    await page.click('#preview');
+    await page.waitForFunction(id=>performance.getEntriesByType('resource').some(e=>e.name.endsWith('/'+id+'.ogg')),id);
+    await page.click('#stop');
+  }
   await page.selectOption('#kind','se');await page.fill('#search','se_slash');assert.equal(await page.locator('.row').count(),1);
   await page.click('#preview');await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('終了'));
   await page.fill('#name','試聴用斬撃');await page.locator('#gain').evaluate(el=>{el.value='0.23';el.dispatchEvent(new Event('input'));});await page.getByRole('button',{name:'変更を保存'}).click();
