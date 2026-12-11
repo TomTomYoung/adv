@@ -22,7 +22,7 @@ export const needs=[
   ['場面・操作','移動・扉・宝箱・買物・依頼','実装済み','足音、衝突、開扉、開箱、道具、受注・達成を確認します。',['se_step','se_bump','se_door','se_chest','se_item','se_accept','se_complete']],
   ['場面・操作','地域別の探索曲','実装済み','国境宿場は跳ねる撥弦、旧王領は笛の三拍子、サロメは鍵盤と鐘の掛け合い。町と周辺の街道・迷宮でループします。',['explore_border','explore_royal','explore_salome']],
   ['場面・操作','国境回廊・市場・水路・湖岸の環境ループ','実装済み','国境回廊・市場・水路・湖岸では、探索曲に重ねてそれぞれの環境音を繰り返します。',['ambience_border','ambience_market','ambience_canal','ambience_lakeshore']],
-  ['場面・操作','書庫・工房・墓地の環境ループ','新規候補','紙をめくる音、遠い作業音、屋外の風を別々に制作する候補です。',['exploration']],
+  ['場面・操作','書庫・工房・墓地の環境ループ','実装済み','書庫で紙をめくる音、工房で工具ややすりを使う音、墓地で木の葉を揺らす風の音を探索曲に重ねます。',['ambience_archive','ambience_workshop','ambience_graveyard']],
   ['人物・背景','仲間の肖像・NPCの立ち絵・魔物の姿','実装済み','戦闘、会話、図鑑で使う画像。関連素材から代表例を開けます。',['portrait_ada','npc_rine','sprite_rine','monster_skeleton_feigned']],
   ['人物・背景','汚水槽・待避場・灯番詰所の専用背景','共通背景から分化','現在は酒場、広場、組合の背景をそれぞれ共用しています。排水設備、避難設備、当直席の違いを描き分けます。',['location_tavern','location_square','location_guild']],
   ['人物・背景','修理・稼働・封鎖の小物差分','新規候補','水門の修理前後、工房の作業台、関所の検査器具・登録札。操作前後で変わった箇所を見せます。',['location_checkpoint']],

@@ -26,18 +26,22 @@ export async function checkRegionalAmbience(browser,base) {
   const borderGame=border(fresh()),salome=fresh();
   go(salome,{kind:'town',location:'e2_sakashita'});
   assert.ok(salome.dispatch({type:'world.cross',route:'salome_road_home'}));
-  for(const [game,place,ambient,music] of [
-    [borderGame,'e2_trade_corridor','border','border'],
-    [borderGame,'oddland_market','market','border'],
-    [salome,'e2_salome_canal','canal','salome'],
-    [borderGame,'e2_royal_lakeshore','lakeshore','royal']
-  ]) {
+  const routes=[
+    [borderGame,'e2_trade_corridor','border','explore_border'],
+    [borderGame,'oddland_market','market','explore_border'],
+    [salome,'e2_salome_canal','canal','explore_salome'],
+    [borderGame,'e2_royal_lakeshore','lakeshore','explore_royal'],
+    [salome,'library_copy_room','archive','explore_salome'],
+    [salome,'e2_q105_shop','workshop','exploration'],
+    [salome,'e2_two_graves_cemetery','graveyard','exploration']
+  ];
+  for(const [game,place,ambient,music] of routes) {
     const destination=data.locations[place]?{kind:'town',location:place}
       :data.worldTravel.routes.flatMap(route=>[route.a,route.b]).find(end=>end.map===place);
     go(game,destination);
     const page=await browser.newPage();
     try {
-      const bgm='explore_'+music+'.ogg',loop='ambience_'+ambient+'.ogg';
+      const bgm=data.assets.audio[music].split('/').pop(),loop='ambience_'+ambient+'.ogg';
       await page.addInitScript(installMediaProbe,game.save());
       await page.goto(new URL('index.html',base).href,{waitUntil:'domcontentloaded'});
       const toggle=page.locator('[data-audio-toggle]');
@@ -60,8 +64,8 @@ export async function checkRegionalAmbience(browser,base) {
     await page.addInitScript(installMediaProbe);
     await page.goto(new URL('sound-library.html?kind=ambience#catalog',base).href);
     await page.locator('.row').first().waitFor();
-    assert.equal(await page.locator('.row').count(),4);
-    for(const id of ['border','market','canal','lakeshore']) {
+    assert.equal(await page.locator('.row').count(),routes.length);
+    for(const [,,id] of routes) {
       const name='ambience_'+id;
       await page.fill('#search',name);
       assert.equal(await page.locator('#identifier').textContent(),name);

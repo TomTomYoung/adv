@@ -63,13 +63,39 @@ test('first-edition waterways use the water loop and the neighbouring ordinary f
   expectSound(game,null,'exploration');
 });
 
-test('the asset library lists four distinct playable environment recordings and identifies the editions using them',async()=>{
+test('archive, workshop and graveyard sounds follow the activity at each site',()=>{
+  const game=fresh();
+  for(const [place,ambience,music] of [
+    ['library_copy_room','ambience_archive','explore_salome'],
+    ['library_clock',null,'explore_salome'],
+    ['e2_q105_shop','ambience_workshop','exploration'],
+    ['e2_q109_forge',null,'exploration'],
+    ['e2_two_graves_cemetery','ambience_graveyard','exploration'],
+    ['e2_pillar_archive','ambience_archive','exploration'],
+    ['e2_levee',null,'exploration']
+  ]){
+    go(game,town(place));
+    expectSound(game,ambience,music);
+  }
+});
+
+test('entering the first-edition archive starts the same archive loop with its original exploration score',()=>{
+  const game=newGame();
+  assert.ok(game.dispatch({type:'travel',dungeon:'region_5'}));
+  assert.equal(game.state.location.map,'region_5_f1');
+  expectSound(game,'ambience_archive','exploration');
+});
+
+test('the asset library lists seven distinct playable environment recordings and identifies the editions using them',async()=>{
   const catalog=JSON.parse(await readFile(new URL('../asset-library/catalog.json',import.meta.url),'utf8'));
   const sites=[
     ['ambience_border','e2_border_customs',2],
     ['ambience_market','oddland_market',2],
     ['ambience_canal','region_1_canal_a',3],
-    ['ambience_lakeshore','e2_royal_lakeshore',2]
+    ['ambience_lakeshore','e2_royal_lakeshore',2],
+    ['ambience_archive','region_5_f1',3],
+    ['ambience_workshop','e2_q105_shop',2],
+    ['ambience_graveyard','e2_two_graves_cemetery',2]
   ];
   const recordings=new Set();
   for(const [id,site,editions] of sites){

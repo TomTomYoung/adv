@@ -14,5 +14,17 @@ export const fieldAmbiences = {
   ambience_lakeshore: {
     name: '湖岸「葦際のさざ波」',
     use: '風に擦れる葦のそばへ、間隔と強さを変えて波が寄せる。引き際には泡の音が残る。'
+  },
+  ambience_archive: {
+    name: '書庫「棚の間の紙音」',
+    use: '静かな書架の間で、紙の端をつまんでめくる音がする。'
+  },
+  ambience_workshop: {
+    name: '工房「奥の作業台」',
+    use: '奥の作業台から、工具を打ちつける鈍い音と、やすりを往復させる擦れ音が聞こえる。'
+  },
+  ambience_graveyard: {
+    name: '墓地「墓標を抜ける風」',
+    use: '墓標の間を風が抜け、少し遅れて木の葉がざわめく。'
   }
 };

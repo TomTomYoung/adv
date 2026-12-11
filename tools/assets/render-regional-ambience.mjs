@@ -1,4 +1,4 @@
-// Rebuild the four original field loops with Node and ffmpeg (libvorbis).
+// Rebuild the original field loops with Node and ffmpeg (libvorbis).
 import { execFileSync } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -179,9 +179,78 @@ function lakeshore(s) {
   }
 }
 
+function archive(s) {
+  const room = noiseBand(s.random, 84, 430);
+  const distance = [noiseBand(s.random, 210, 630), noiseBand(s.random, 200, 590)];
+  s.bed(t => {
+    const hush = room() * (.052 + .009 * Math.sin(.46 * t));
+    return [hush + .022 * distance[0](), hush + .022 * distance[1]()];
+  });
+  // Each sheet lifts, flexes in several little creases, then settles on the stack.
+  for (const at of [1.8, 5.45, 9.1, 10.2, 16.9, 22.7, 26.5]) {
+    const pan = s.random() * .94 - .47, weight = .11 + .08 * s.random();
+    const duration = .36 + .37 * s.random(), flutter = 8 + 8 * s.random();
+    const edge = noiseBand(s.random, 880, 5100), body = noiseBand(s.random, 340, 1900);
+    s.event(at, duration, pan, (t, p) => {
+      const bend = Math.sin(Math.PI * p) ** 1.4;
+      const ripple = .55 + .45 * Math.sin(tau * flutter * (t + t * t)) ** 4;
+      return weight * bend * (edge() * ripple + body() * (.35 + .65 * p));
+    });
+    const landing = noiseBand(s.random, 280, 1640);
+    s.event(at + duration * .86, .19, pan, (t, p) => weight * 1.17 * landing()
+      * Math.min(1, t * 95) * (1 - p) ** 3);
+  }
+}
+
+function workshop(s) {
+  const air = noiseBand(s.random, 80, 340);
+  const walls = [noiseBand(s.random, 155, 550), noiseBand(s.random, 185, 510)];
+  s.bed(t => {
+    const room = air() * (.11 + .015 * Math.sin(.72 * t));
+    return [room + .062 * walls[0](), room + .062 * walls[1]()];
+  });
+  // A bench and a hand tool heard through a wall. The room returns a duller second tap.
+  for (const [start, count, pitch, pan] of [[1.2, 4, 163, -.27], [7.3, 3, 189, .3],
+    [14.6, 5, 158, -.27], [22.7, 3, 187, .3]]) {
+    let at = start;
+    for (let i = 0; i < count; i++) {
+      const level = .18 + .15 * s.random(), hz = pitch * (.95 + .10 * s.random());
+      knock(s, at, hz, pan, level);
+      s.event(at + .035, .32, -pan, (t, p) => level * .28 * Math.min(1, t * 190) * (1 - p)
+        * (Math.sin(tau * (hz * 2.35) * t) + .3 * Math.sin(tau * (hz * 4.22) * t)) * Math.exp(-t * 17));
+      at += .31 + .32 * s.random();
+    }
+  }
+  for (const at of [4.5, 5.3, 11.3, 12.2, 19.1, 20, 25.2]) {
+    const scrape = noiseBand(s.random, 280, 1390);
+    const duration = .47 + .36 * s.random(), teeth = 22 + 12 * s.random();
+    s.event(at, duration, .22, (t, p) => .21 * scrape() * Math.sin(Math.PI * p) ** 1.3
+      * (.68 + .32 * Math.sin(tau * teeth * (1.2 * t - .38 * t * t))));
+  }
+}
+
+function graveyard(s) {
+  const breeze = noiseBand(s.random, 50, 350);
+  const trees = [noiseBand(s.random, 250, 710), noiseBand(s.random, 270, 810)];
+  s.bed(t => {
+    const low = breeze() * (.21 + .063 * Math.sin(.51 * t) + .036 * Math.sin(1.06 * t + .4));
+    const drift = .11 + .047 * Math.sin(.65 * t - .8);
+    return [low + trees[0]() * drift, low + trees[1]() * (.21 - drift)];
+  });
+  for (const [at, duration, pan] of [[.8, 3.4, -.55], [7.1, 2.6, .42], [13.2, 4.5, .18],
+    [21.3, 2.9, -.38], [27.4, 3.3, .54]]) {
+    const gust = noiseBand(s.random, 190, 850), leaves = noiseBand(s.random, 920, 3400);
+    s.event(at, duration, pan, (t, p) => .18 * gust() * Math.sin(Math.PI * p) ** 2);
+    s.event(at + .46, duration, -pan, (t, p) => .10 * leaves() * Math.sin(Math.PI * p) ** 2
+      * (.64 + .20 * Math.sin(17.6 * t) + .14 * Math.sin(28.2 * t)));
+  }
+}
+
 for (const [id, seconds, seed, compose] of [
   ['ambience_border', 26, 1147, border], ['ambience_market', 29, 4127, market],
-  ['ambience_canal', 23, 9883, canal], ['ambience_lakeshore', 31, 2117, lakeshore]
+  ['ambience_canal', 23, 9883, canal], ['ambience_lakeshore', 31, 2117, lakeshore],
+  ['ambience_archive', 28, 2777, archive], ['ambience_workshop', 27, 3659, workshop],
+  ['ambience_graveyard', 32, 9419, graveyard]
 ]) {
   const s = scene(seconds, seed);
   compose(s);

@@ -1,8 +1,12 @@
 # 実装引き継ぎ
 
+## 2026-12-12　書庫・工房・墓地の環境音
+
+書庫で紙がめくれる音、工房の奥から届く工具の音、墓地の木立を抜ける風を追加しました。[全7音の試聴](../sound-library.html?kind=ambience#catalog) ／ [割り当て地点と再生成手順](ui/SE_CATALOG.md#探索中の環境音)。次の音候補は、足音の遠近、井戸、鏡、扉、葬列、舞台など、場面の進行や操作に合わせて鳴らす効果音です。[不足素材台帳](world/ASSET_BACKLOG.md)
+
 ## 2026-12-12　国境回廊・市場・水路・湖岸の環境音
 
-探索曲に重ねる環境音を4種追加しました。[4音の試聴](../sound-library.html?kind=ambience#catalog) ／ [鳴る場所と音の構成](ui/SE_CATALOG.md#探索中の環境音)。再生成は `node tools/assets/render-regional-ambience.mjs`。次の制作候補は[書庫・工房・墓地の環境ループ](../asset-library.html#needs)です。
+探索曲に重ねる環境音を4種追加しました。[環境音の試聴](../sound-library.html?kind=ambience#catalog) ／ [鳴る場所と音の構成](ui/SE_CATALOG.md#探索中の環境音)。再生成は `node tools/assets/render-regional-ambience.mjs`。
 
 ## 2026-12-12　地域別の探索曲
 
