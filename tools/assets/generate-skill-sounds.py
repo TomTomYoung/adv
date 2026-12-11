@@ -283,11 +283,16 @@ def render_recipe(name, recipe, destination):
 
 
 def render_adopted_spark(destination=None):
-    destination = destination or DEST.parent / 'skill-spark/v7'
+    destination = destination or DEST.parent / 'skill-spark/v8'
+    root = DEST.parents[2]
+    recipe = json.loads((root / 'assets/source/audio/skill-spark-metal-v8.json').read_text(encoding='utf-8'))
+    audio = (root / recipe['master']).read_bytes()
+    if hashlib.sha256(audio).hexdigest() != recipe['sha256']:
+        raise ValueError('AIMusicの閃き音のマスターが制作原本と一致しません。')
     destination.mkdir(parents=True, exist_ok=True)
-    score = DEST.parents[1] / 'source/audio/skill-spark-pepekoon-v7.json'
-    recipe = json.loads(score.read_text(encoding='utf-8'))
-    return render_recipe('spark', recipe['operations'], destination)
+    path = destination / 'se_skill_spark.wav'
+    path.write_bytes(audio)
+    return path
 
 
 def restore_weapon_contacts(destination, *, verify=True):

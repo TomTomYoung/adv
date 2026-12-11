@@ -32,6 +32,19 @@ for(const timing of ['before impact','during impact','after the sound ends']){
   });
 }
 
+test('a playing skill spark keeps its metal tail across a scene redraw but stops on mute',()=>{
+  const {player,tracks}=setup();player.configure(true,1);
+  const feedback={session:1,revision:1,decorated:true,events:[
+    {phase:'reaction',at:0,sound:{url:'spark.wav'}},
+    {phase:'reaction',at:0,sound:{url:'other.wav'}}
+  ]};
+  const model={feedback,soundAssets:{se_skill_spark:'spark.wav'}};
+  player.sync(model);player.cancelFeedback();
+  player.sync({...model,feedback:{...feedback,revision:2,events:[]}});
+  assert.deepEqual(tracks.map(a=>[a.url,a.paused]),[['spark.wav',false],['other.wav',true]]);
+  player.configure(false,1);assert.ok(tracks[0].paused);
+});
+
 test('misses, non-attack effects and muted feedback add no impact on skip',t=>{
   t.mock.timers.enable({apis:['setTimeout']});
   const {player,tracks}=setup();player.configure(true,1);

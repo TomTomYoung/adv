@@ -84,40 +84,31 @@ for(const mode of ['classic','frontline'])test(`${mode}: the tenth real weapon a
   roundtrip(g);
 });
 
-test('the shipped spark has three soft onsets and bends upward through the third note',()=>{
+test('the shipped metal cue uses the AIMusic master and its two rising notes',()=>{
   const wav=readFileSync(new URL('../'+data.assets.audio.se_skill_spark,import.meta.url));
+  const master=readFileSync(new URL('../assets/source/audio/skill-spark-metal-v8.wav',import.meta.url));
+  assert.deepEqual(wav,master);
   const rate=wav.readUInt32LE(24), pcm=wav.indexOf('data',36)+8;
-  // On the sustained note, positive zero crossings measure pitch over equal 40 ms windows.
-  function windowAt(ms,lengthMs=40){
-    const start=Math.round(rate*ms/1000), end=start+Math.round(rate*lengthMs/1000);
-    let crossings=0,energy=0,previous=start ? wav.readInt16LE(pcm+2*(start-1)) : 0;
-    for(let i=start;i<end;i++){
-      const sample=wav.readInt16LE(pcm+2*i);
-      if(previous<=0 && sample>0)crossings++;
-      energy+=sample*sample;
-      previous=sample;
+  assert.equal(wav.readUInt32LE(pcm-4)/2/rate,1.48);
+  function energy(ms,hz){
+    const start=Math.round(rate*ms/1000),count=Math.round(rate*.035);
+    let re=0,im=0;
+    for(let i=0;i<count;i++){
+      const sample=wav.readInt16LE(pcm+2*(i+start))*(1-Math.cos(2*Math.PI*i/count));
+      const phase=2*Math.PI*i*hz/rate;
+      re+=sample*Math.cos(phase);im+=sample*Math.sin(phase);
     }
-    return {crossings,energy};
+    return re*re+im*im;
   }
-  for(const start of [0,87,178]){
-    const attack=windowAt(start,5),body=windowAt(start+28,5);
-    assert.ok(body.energy>0 && attack.energy<body.energy*.05,'note fades in before reaching its sustained level');
-  }
-  const onset=windowAt(202),middle=windowAt(360),ending=windowAt(520);
-  assert.ok(middle.crossings>onset.crossings*1.12);
-  assert.ok(ending.crossings>middle.crossings*1.12);
-  assert.ok(ending.energy>onset.energy*.03,'rising tone remains audible');
-  // At 570 ms the oscillator stops. Measure the room return well beyond its release.
-  const earlyReturn=windowAt(645),lateReturn=windowAt(1060);
-  assert.equal(wav.readUInt32LE(pcm-4)/2,Math.round(rate*1.53));
-  assert.ok(earlyReturn.energy>ending.energy*.04,'room return is audible on its own');
-  assert.ok(lateReturn.energy>ending.energy*.0005 && lateReturn.energy<earlyReturn.energy*.2,
-    'reflections persist and decay after the oscillator has stopped');
+  assert.ok(energy(30,988)>10*energy(30,1580));
+  assert.ok(energy(380,1580)>10*energy(380,988));
+  assert.ok(energy(380,2180)>energy(380,2270)*5,'the pitched tube has inharmonic ringing');
+  assert.ok(energy(1060,1580)>0 && energy(1060,1580)>energy(1270,1580));
 });
 
 const sparkCues=g=>g.feedback.events.filter(event=>event.sound==='se_skill_spark');
 for(const mode of ['classic','grid','frontline']){
-  test(`${mode}: the first spark uses the shipped Pepekoon recording before impact`,()=>{
+  test(`${mode}: the first spark uses the shipped metallic Pikoon recording before impact`,()=>{
     const g=game();
     g.data.game.battle.gridEnabled=true;
     equip(g,'ada','iron_sword');battle(g,mode);turn(g,'ada');
@@ -126,7 +117,7 @@ for(const mode of ['classic','grid','frontline']){
     actor.weaponTypeUses={sword:14};actor.learnedSkills=['weapon_sword_cut'];g.random=()=>.02;
     attack(g);
     const events=projectGame(g).feedback.events;
-    const cue=events.filter(event=>event.sound?.url==='assets/audio/skill-spark/v7/se_skill_spark.wav');
+    const cue=events.filter(event=>event.sound?.url==='assets/audio/skill-spark/v8/se_skill_spark.wav');
     assert.equal(cue.length,1);
     assert.ok(actor.learnedSkills.includes('spark_sword_flash'));
     assert.deepEqual(cue[0].targets.map(target=>target.key),['actor:ada']);
