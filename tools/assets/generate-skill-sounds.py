@@ -21,16 +21,17 @@ class Clip:
         self.samples = []
         self.random = Random(name)
 
-    def layer(self, wave_type, start_ms, length_ms, pitch, end_pitch, gain, decay=2, duty=.25, glide_ms=None):
+    def layer(self, wave_type, start_ms, length_ms, pitch, end_pitch, gain, decay=2, duty=.25, glide_ms=None, hold_ms=0):
         offset = round(start_ms * RATE / 1000)
         frames = round(length_ms * RATE / 1000)
+        hold_frames = round(hold_ms * RATE / 1000)
         glide_frames = frames if glide_ms is None else max(1, round(glide_ms * RATE / 1000))
         self.samples.extend([0.] * max(0, offset + frames - len(self.samples)))
         phase = low = previous = 0.
         value = self.random.uniform(-1, 1)
         for i in range(frames):
             t = i / frames
-            hz = pitch * (end_pitch / pitch) ** min(i / glide_frames, 1)
+            hz = pitch * (end_pitch / pitch) ** min(max(0, i - hold_frames) / glide_frames, 1)
             phase += hz / RATE
             if phase >= 1:
                 phase -= 1
@@ -222,9 +223,9 @@ def render_recipe(name, recipe, destination):
 
 
 def render_adopted_spark(destination=None):
-    destination = destination or DEST.parent / 'skill-spark/v4'
+    destination = destination or DEST.parent / 'skill-spark/v5'
     destination.mkdir(parents=True, exist_ok=True)
-    score = DEST.parents[1] / 'source/audio/skill-spark-pepekoon-v4.json'
+    score = DEST.parents[1] / 'source/audio/skill-spark-pepekoon-v5.json'
     recipe = json.loads(score.read_text(encoding='utf-8'))
     return render_recipe('spark', recipe['operations'], destination)
 
