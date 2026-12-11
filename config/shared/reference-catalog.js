@@ -56074,6 +56074,626 @@ export const referenceData={
       "file": "presentation.json",
       "path": [
         "bindings",
+        "skills",
+        "ant_blade_set"
+      ],
+      "kind": "cues",
+      "id": "guard"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "ant_conch_wake"
+      ],
+      "kind": "cues",
+      "id": "skill_chant"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "ant_conch_march"
+      ],
+      "kind": "cues",
+      "id": "skill_chant"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "ant_rifle_load"
+      ],
+      "kind": "cues",
+      "id": "guard"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "ant_rifle_shot"
+      ],
+      "kind": "cues",
+      "id": "skill_smash"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "ant_field_signal"
+      ],
+      "kind": "cues",
+      "id": "skill_chant"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "ant_jitte_bind"
+      ],
+      "kind": "cues",
+      "id": "skill_smash"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "ant_rope_catch"
+      ],
+      "kind": "cues",
+      "id": "skill_root"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "ant_last_orders"
+      ],
+      "kind": "cues",
+      "id": "skill_chant"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "ant_medic_dress"
+      ],
+      "kind": "cues",
+      "id": "skill_heal"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "ant_lamp_clear"
+      ],
+      "kind": "cues",
+      "id": "skill_ward"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "ant_lamp_glare"
+      ],
+      "kind": "cues",
+      "id": "skill_ward"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "ant_bridge_clear"
+      ],
+      "kind": "cues",
+      "id": "skill_root"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "ant_bridge_cross"
+      ],
+      "kind": "cues",
+      "id": "skill_chant"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "furnace_stoke"
+      ],
+      "kind": "cues",
+      "id": "guard"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "anchor_cast"
+      ],
+      "kind": "cues",
+      "id": "skill_thrust"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "vesper_ring"
+      ],
+      "kind": "cues",
+      "id": "guard"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "ram_recover"
+      ],
+      "kind": "cues",
+      "id": "guard"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "ram_charge"
+      ],
+      "kind": "cues",
+      "id": "skill_smash"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "ram_brace"
+      ],
+      "kind": "cues",
+      "id": "skill_thrust"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "gate_wall"
+      ],
+      "kind": "cues",
+      "id": "guard"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "mourning_vow"
+      ],
+      "kind": "cues",
+      "id": "skill_cleave"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "amber_communion"
+      ],
+      "kind": "cues",
+      "id": "skill_heal"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "needle_reprise"
+      ],
+      "kind": "cues",
+      "id": "skill_thrust"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "needle_first"
+      ],
+      "kind": "cues",
+      "id": "skill_thrust"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "wax_shield_bash"
+      ],
+      "kind": "cues",
+      "id": "skill_smash"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "reg_pike_wall"
+      ],
+      "kind": "cues",
+      "id": "skill_thrust"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "reg_guard_line"
+      ],
+      "kind": "cues",
+      "id": "guard"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "reg_bodkin"
+      ],
+      "kind": "cues",
+      "id": "skill_smash"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "reg_standard"
+      ],
+      "kind": "cues",
+      "id": "skill_chant"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "reg_bivouac"
+      ],
+      "kind": "cues",
+      "id": "guard"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "reg_sheathe"
+      ],
+      "kind": "cues",
+      "id": "skill_ward"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "reg_crimson"
+      ],
+      "kind": "cues",
+      "id": "skill_cleave"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "reg_last_stand"
+      ],
+      "kind": "cues",
+      "id": "skill_smash"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "reg_fan"
+      ],
+      "kind": "cues",
+      "id": "skill_chant"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "reg_squire"
+      ],
+      "kind": "cues",
+      "id": "skill_heal"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "reg_charge"
+      ],
+      "kind": "cues",
+      "id": "skill_ward"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "reg_lance"
+      ],
+      "kind": "cues",
+      "id": "skill_smash"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "reg_pennon"
+      ],
+      "kind": "cues",
+      "id": "skill_chant"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "reg_twin"
+      ],
+      "kind": "cues",
+      "id": "skill_cleave"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "reg_black"
+      ],
+      "kind": "cues",
+      "id": "skill_thrust"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "reg_holy"
+      ],
+      "kind": "cues",
+      "id": "skill_ward"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "reg_sun"
+      ],
+      "kind": "cues",
+      "id": "skill_light"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "reg_sortie"
+      ],
+      "kind": "cues",
+      "id": "skill_cleave"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "forge_twin"
+      ],
+      "kind": "cues",
+      "id": "skill_cleave"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "forge_pierce"
+      ],
+      "kind": "cues",
+      "id": "skill_thrust"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "forge_volley"
+      ],
+      "kind": "cues",
+      "id": "skill_cleave"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "colony_call"
+      ],
+      "kind": "cues",
+      "id": "guard"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "colony_stitch"
+      ],
+      "kind": "cues",
+      "id": "skill_heal"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "colony_barb"
+      ],
+      "kind": "cues",
+      "id": "skill_venom"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "colony_mandible"
+      ],
+      "kind": "cues",
+      "id": "skill_cleave"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "colony_guard"
+      ],
+      "kind": "cues",
+      "id": "guard"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "armament_outlaw_blade_special"
+      ],
+      "kind": "cues",
+      "id": "skill_smash"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "armament_wrath_hammer_special"
+      ],
+      "kind": "cues",
+      "id": "skill_smash"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "armament_oni_bat_special"
+      ],
+      "kind": "cues",
+      "id": "skill_smash"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "armament_convict_kanabo_special"
+      ],
+      "kind": "cues",
+      "id": "skill_smash"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "armed_iron_fan_bird_special"
+      ],
+      "kind": "cues",
+      "id": "skill_cleave"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "armed_shield_turtle_special"
+      ],
+      "kind": "cues",
+      "id": "skill_smash"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "reef_bite"
+      ],
+      "kind": "cues",
+      "id": "skill_venom"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "armed_sickle_hare_special"
+      ],
+      "kind": "cues",
+      "id": "skill_cleave"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "armed_crossbow_bat_special"
+      ],
+      "kind": "cues",
+      "id": "skill_smash"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
+        "skills",
+        "armed_lance_woodpecker_special"
+      ],
+      "kind": "cues",
+      "id": "skill_cleave"
+    },
+    {
+      "file": "presentation.json",
+      "path": [
+        "bindings",
         "actions",
         "advance"
       ],
