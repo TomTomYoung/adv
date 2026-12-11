@@ -85,6 +85,22 @@ for(const mode of ['classic','frontline'])test(`${mode}: the tenth real weapon a
 
 const sparkCues=g=>g.feedback.events.filter(event=>event.sound==='se_skill_spark');
 for(const mode of ['classic','grid','frontline']){
+  test(`${mode}: the first spark uses the shipped Pikoon recording before impact`,()=>{
+    const g=game();
+    g.data.game.battle.gridEnabled=true;
+    equip(g,'ada','iron_sword');battle(g,mode);turn(g,'ada');
+    assert.equal(g.state.battle.mode,mode);
+    const actor=g.state.actors.ada;
+    actor.weaponTypeUses={sword:14};actor.learnedSkills=['weapon_sword_cut'];g.random=()=>.02;
+    attack(g);
+    const events=projectGame(g).feedback.events;
+    const cue=events.filter(event=>event.sound?.url==='assets/audio/se/se_skill_spark.wav');
+    assert.equal(cue.length,1);
+    assert.ok(actor.learnedSkills.includes('spark_sword_flash'));
+    assert.deepEqual(cue[0].targets.map(target=>target.key),['actor:ada']);
+    assert.ok(events.some(event=>event.phase==='impact' && event.at>cue[0].at));
+    attack(g);assert.equal(sparkCues(g).length,0);
+  });
   test(`${mode}: first spark plays once before the original attack lands, including a multi-hit action`,()=>{
     const g=createSkillSparkTrial(data,mode,'b'),actor=g.state.actors.ada,mp=actor.mp;
     assert.equal(g.state.battle.mode,mode);

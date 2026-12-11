@@ -220,6 +220,12 @@ def render_recipe(name, recipe, destination):
     return clip.save(destination)
 
 
+def render_adopted_spark(destination):
+    score = DEST.parents[1] / 'source/audio/skill-spark-pikoon-v1.json'
+    recipe = json.loads(score.read_text(encoding='utf-8'))
+    return render_recipe('spark', recipe['operations'], destination)
+
+
 def restore_weapon_contacts(destination, *, verify=True):
     history_file = DEST.parents[1] / 'source/audio/weapon-contact-v1.json'
     history = json.loads(history_file.read_text(encoding='utf-8'))
@@ -333,7 +339,7 @@ def attack_phrases(destination):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--only', choices=('weapon-contacts', 'previous-weapon-contacts', 'attack-phrases', 'monster-magic-phrases', 'skill-sparks'))
+    parser.add_argument('--only', choices=('weapon-contacts', 'previous-weapon-contacts', 'attack-phrases', 'monster-magic-phrases', 'skill-sparks', 'skill-spark'))
     parser.add_argument('--output', type=Path)
     args = parser.parse_args()
     if args.only == 'previous-weapon-contacts' and args.output is None:
@@ -344,7 +350,9 @@ if __name__ == '__main__':
     destination.mkdir(parents=True, exist_ok=True)
     phrase_dir = DEST.parent / 'attack-phrases/v2'
     new_phrases = DEST.parent / 'battle-phrases/v1'
-    if args.only == 'skill-sparks':
+    if args.only == 'skill-spark':
+        render_adopted_spark(destination)
+    elif args.only == 'skill-sparks':
         scores = DEST.parents[1] / 'source/audio/skill-spark-v1.json'
         folder = args.output or DEST.parent / 'auditions/skill-spark'
         folder.mkdir(parents=True, exist_ok=True)
@@ -359,6 +367,7 @@ if __name__ == '__main__':
     else:
         if args.only is None:
             restore_weapon_contacts(destination)
+            render_adopted_spark(destination)
             physical()
             elemental()
             support()
