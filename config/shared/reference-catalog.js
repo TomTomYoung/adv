@@ -71705,7 +71705,7 @@ export const referenceData={
         "name": "骸骨の復活・コツ、コツ、ゴトッ"
       },
       "se_skill_spark": {
-        "name": "技能の閃き・金属のピコーン↑"
+        "name": "技能の閃き・小さなピ（真鍮 L05-02）"
       }
     },
     "presentation": {
@@ -111512,7 +111512,7 @@ export const referenceData={
       "se_skill_purify_bell": "assets/audio/battle-phrases/v1/se_skill_purify_bell.wav",
       "se_skill_blood_pulse": "assets/audio/battle-phrases/v1/se_skill_blood_pulse.wav",
       "se_bone_revive": "assets/audio/se/se_bone_revive.wav",
-      "se_skill_spark": "assets/audio/skill-spark/v8/se_skill_spark.wav"
+      "se_skill_spark": "assets/audio/skill-spark/v9/se_skill_spark.wav"
     }
   }
 };
