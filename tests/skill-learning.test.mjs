@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {data,newGame} from './helpers.mjs';
+import {createSkillSparkTrial} from '../src/application/battle-tester-model.js';
 import {activeActor,battleSkillPlan} from '../src/core/battle.js';
 import {classBattleCount,classLevel,weaponProficiency} from '../src/core/skill-progression.js';
 import {learnAfterAction,skillLearningDefinitionErrors,skillLearningStateErrors} from '../src/core/skill-learning.js';
@@ -81,6 +82,46 @@ for(const mode of ['classic','frontline'])test(`${mode}: the tenth real weapon a
   assert.equal(g.state.actors.ada.learnedSkills.filter(id=>id==='weapon_sword_cut').length,1);
   roundtrip(g);
 });
+
+const sparkCues=g=>g.feedback.events.filter(event=>event.sound==='se_skill_spark');
+for(const mode of ['classic','grid','frontline']){
+  test(`${mode}: first spark plays once before the original attack lands, including a multi-hit action`,()=>{
+    const g=createSkillSparkTrial(data,mode,'b'),actor=g.state.actors.ada,mp=actor.mp;
+    assert.equal(g.state.battle.mode,mode);
+    g.data={...g.data,skills:{...g.data.skills,attack:{...g.data.skills.attack,hitCount:3}}};
+    g.random=()=>.02;
+    attack(g);
+    assert.ok(actor.learnedSkills.includes('spark_sword_flash'));
+    const cues=sparkCues(g);assert.equal(cues.length,1);
+    assert.deepEqual(cues[0].targets.map(t=>t.key),['actor:ada']);
+    const hits=g.feedback.events.filter(e=>e.phase==='impact'&&e.source?.key==='actor:ada');
+    assert.equal(hits.length,3);assert.ok(hits.every(e=>e.at>cues[0].at));
+    assert.equal(actor.mp,mp);assert.equal(actor.skillProgress.attack.uses,1);
+    assert.equal(actor.skillProgress.spark_sword_flash,undefined);
+    const projected=projectGame(g).feedback.events.find(e=>e.sound?.url?.endsWith('se_skill_spark_b.wav'));
+    assert.equal(projected?.at,cues[0].at);
+    roundtrip(g);assert.equal(sparkCues(g).length,0);
+    attack(g);assert.equal(sparkCues(g).length,0);
+  });
+  test(`${mode}: practice, a failed spark and a rejected action have no spark cue`,()=>{
+    const g=createSkillSparkTrial(data,mode,'e'),a=g.state.actors.ada;
+    a.weaponTypeUses.sword=9;a.learnedSkills=[];g.random=()=>.5;
+    assert.equal(g.dispatch({type:'battle',action:'skill',skill:'spark_sword_flash',target:'enemy_0'}),false);
+    assert.equal(sparkCues(g).length,0);assert.equal(a.weaponTypeUses.sword,9);
+    attack(g);assert.ok(a.learnedSkills.includes('weapon_sword_cut'));assert.equal(sparkCues(g).length,0);
+    a.weaponTypeUses.sword=14;attack(g);assert.equal(a.weaponTypeUses.sword,15);
+    assert.ok(!a.learnedSkills.includes('spark_sword_flash'));assert.equal(sparkCues(g).length,0);
+  });
+  test(`${mode}: each candidate reaches the same first-turn spark in the isolated audition`,()=>{
+    const original=data.assets.audio.se_skill_spark;
+    for(const id of ['a','b','c','d','e']){
+      const g=createSkillSparkTrial(data,mode,id);
+      attack(g);assert.equal(sparkCues(g).length,1);
+      assert.ok(projectGame(g).feedback.events.some(e=>e.sound?.url?.endsWith('se_skill_spark_'+id+'.wav')));
+    }
+    assert.equal(data.assets.audio.se_skill_spark,original);
+  });
+}
 
 test('multiple hits advance the weapon once and add only one eligible spark roll',()=>{
   const run=uses=>{

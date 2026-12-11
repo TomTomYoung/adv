@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>技能の閃き｜灯帰りの迷宮 SE試聴室</title>
+<link rel="stylesheet" href="../../../../src/view/sound-library.css">
+<style>
+main,header{max-width:56rem}header{align-items:baseline}main{padding-bottom:3rem}
+h2{margin:.8rem 0}.clip{display:grid;grid-template-columns:minmax(0,1fr) minmax(13rem,17rem);gap:.65rem 1.4rem;padding:1rem 0;border-top:1px solid var(--line)}
+audio{width:100%;max-width:20rem;height:2.55rem}.clip nav,.clip details{font-size:.88rem}.clip details p{margin:.5rem 0}.clip h3{font-size:1.12rem;margin-bottom:.22rem}
+audio:focus-visible,summary:focus-visible{outline:2px solid var(--accent)}.letter{color:var(--accent);margin-right:.65em}
+summary{cursor:pointer;color:var(--muted)}section+section{margin-top:1rem}.trials{gap:.6rem}
+@media(max-width:620px){.clip{grid-template-columns:minmax(0,1fr)}.clip audio{grid-row:2}header{gap:.3rem}}
+</style></head>
+<body>
+<header><div><a href="../../../../sound-library.html" class="repo-link">灯帰りの迷宮 ｜ SE・音源管理</a><h1>技能の閃き</h1></div></header>
+<main>
+<section aria-labelledby="candidates"><h2 id="candidates">採用候補を聴き比べる</h2>
+<p>各案を単音で再生できます。<span class="repo-link">戦闘試聴では音を入れてアダの「攻撃」を選んでください。最初の一撃で閃光斬りを習得します。</span></p>
+<div id="clips" aria-live="polite"></div><nav><a id="recipe" href="../../../source/audio/skill-spark-v1.json" download="skill-spark-v1.json">5案の編集原稿を保存（JSON）</a></nav></section>
+<section aria-labelledby="comparisons"><h2 id="comparisons">既存の戦闘音</h2>
+<div class="clip"><div><h3>会心・第4版</h3><p>四連斬りのあと、低い打撃で締めます。</p></div><audio controls preload="none" aria-label="会心・第4版" src="../history/critical-3e2e9cfa20c0.wav"></audio></div>
+<div class="clip"><div><h3>レベルアップ</h3><p>鐘でド・ミ・ソ・ドと上がる四音です。</p></div><audio controls preload="none" aria-label="レベルアップ" src="../../se/se_complete.ogg"></audio></div>
+<div class="clip"><div><h3>構え・照準</h3><p>既存の集中動作に付く合図です。</p></div><audio controls preload="none" aria-label="構え・照準" src="../../se/se_skill_focus.wav"></audio></div></section>
+</main>
+<template id="clip"><article class="clip"><div><h3><span class="letter"></span><span class="name"></span></h3><p class="note"></p></div>
+<audio controls preload="none"></audio><details><summary>音高・倍音・包絡線</summary><p class="design"></p><p class="envelope"></p><p class="harmonics"></p></details>
+<nav class="trials"><a class="download">WAV保存</a></nav></article></template>
+<script type="module">
+const response=await fetch(document.getElementById('recipe').href);
+if(!response.ok)throw Error('編集原稿を読み込めませんでした。');
+const score=await response.json();
+for(const [id,clip] of Object.entries(score.clips)){
+  const article=document.getElementById('clip').content.cloneNode(true);
+  const find=q=>article.querySelector(q);
+  const letter=id.slice(-1), file='se_skill_'+id+'.wav';
+  find('.letter').textContent=letter.toUpperCase();
+  find('.name').textContent=clip.name;
+  find('.note').textContent=clip.note;
+  find('.design').textContent=clip.design;
+  find('.envelope').textContent=score.envelope;
+  find('.harmonics').textContent=score.harmonics;
+  const media=find('audio');
+  media.src=file;media.setAttribute('aria-label',clip.name);
+  find('.download').href=media.src;find('.download').download=file;
+  for(const label of ['Classic','Grid','Frontline']){
+    const a=document.createElement('a');a.textContent=label;a.className='repo-link';
+    a.href='../../../../battle-engine-playtest.html?trial=skill-spark&sound='+letter+'&mode='+label.toLowerCase();
+    a.setAttribute('aria-label',clip.name+'を'+label+'の戦闘で試聴');
+    find('.trials').append(a);
+  }
+  document.getElementById('clips').append(article);
+}
+const players=[...document.querySelectorAll('audio')];
+for(const player of players){
+  player.volume=.6;
+  player.addEventListener('play',()=>{
+    for(const other of players)if(other!==player&&!other.paused){other.pause();other.currentTime=0;}
+  });
+}
+</script></body></html>

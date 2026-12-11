@@ -39,6 +39,25 @@ export function createSkeletonTrial(base,mode=playableBattleMode(base,'frontline
  g.startBattle(id,{win:[],lose:[],escape:[]},{battleMode:mode});
  return g;
 }
+// Isolated audition. Only this tester instance resolves the optional sound ID to a candidate WAV.
+export function createSkillSparkTrial(base,mode,candidate){
+  if(!['classic','grid','frontline'].includes(mode)||!['a','b','c','d','e'].includes(candidate))throw Error('閃きの試聴設定が不正です。');
+  const audio='se_skill_spark',dummy='spark_training_dummy',opponent=base.enemies.guard_1;
+  const data={...base,
+    game:{...base.game,initial:{...base.game.initial,members:['ada']},battle:{...base.game.battle,gridEnabled:true,frontlineEnabled:true}},
+    assets:{...base.assets,audio:{...base.assets.audio,[audio]:`assets/audio/auditions/skill-spark/se_skill_spark_${candidate}.wav`}},
+    sounds:{...base.sounds,[audio]:{asset:audio,name:'閃き試聴 '+candidate.toUpperCase(),gain:.82}},
+    enemies:{...base.enemies,[dummy]:{...opponent,id:dummy,name:'練習相手',stats:{...opponent.stats,hp:999,agi:0},ai:[{priority:1,skill:'guard',target:'self'}]}},
+    encounters:{...base.encounters,skill_spark_trial:{text:'閃きの試聴',escape:true,enemies:[dummy]}}
+  };
+  const g=new GameEngine(data,42);
+  while(g.state.waiting?.type==='text')g.dispatch({type:'advance'});
+  g.state.actors.ada.weaponTypeUses={sword:14};
+  g.state.actors.ada.learnedSkills=['weapon_sword_cut'];
+  g.startBattle('skill_spark_trial',{win:[],lose:[],escape:[]},{battleMode:mode,naturalPreemptive:false});
+  g.state.rng=1; // Replay the same successful first attack with every sound and ruleset.
+  return g;
+}
 // Convert an older case on import; invalid or overlapping source slots still fail validation.
 export function importTesterCase(c){
  if(c?.mode!=='frontline'||!Array.isArray(c.allies)||!c.allies.some(u=>u.depth===2))return c;

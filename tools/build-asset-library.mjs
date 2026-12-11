@@ -91,6 +91,10 @@ for(const entry of histories){
 for(const [file,names] of auditionNames){
   rows.get(file).name='試聴記録・'+(names.size===1?[...names][0]:basename(file).split('-')[0]);
 }
+const sparkScores=await read('assets/source/audio/skill-spark-v1.json');
+for(const [id,clip] of entries(sparkScores.clips)){
+  rows.get('assets/audio/auditions/skill-spark/se_skill_'+id+'.wav').name='閃き候補 '+id.slice(-1).toUpperCase()+'・'+clip.name;
+}
 const auditionDir='assets/audio/auditions/attack-v1/';
 for (const item of await read(auditionDir+'catalog.json')) rows.get(auditionDir+item.file).name=item.name;
 for(const [path,name] of Object.entries({
