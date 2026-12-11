@@ -34,3 +34,24 @@ export function fieldMusic(data,state,key){
   if(owner)return settlementMusic(travel,owner);
   return country==='oddland'||country==='border'?'explore_border':key;
 }
+
+const townAmbience={
+  oddland_market:'ambience_market', e2_market:'ambience_market', library_market:'ambience_market',
+  e2_canal_night_market:'ambience_market', e2_q115_market:'ambience_market',
+  e2_canal_quarter:'ambience_canal', e2_canal_bridgehead:'ambience_canal'
+};
+
+const mapAmbience={
+  e2_trade_corridor:'ambience_border', e2_trade_refuge:'ambience_border', e2_border_customs:'ambience_border',
+  region_1_canal_a:'ambience_canal', region_1_canal_b:'ambience_canal',
+  region_1_canal_c:'ambience_canal', region_1_canal_d:'ambience_canal', e2_salome_canal:'ambience_canal',
+  e2_royal_lakeshore:'ambience_lakeshore', e2_royal_island:'ambience_lakeshore'
+};
+
+export function fieldAmbience(data,state){
+  if(state.battle||state.battleResult||(state.presentation&&state.presentation.music!=='exploration'))return null;
+  if(state.mode==='town'&&data.locations?.[state.townLocation])return townAmbience[state.townLocation]??null;
+  const map=state.location?.map;
+  if(state.mode==='dungeon'&&data.maps?.[map])return mapAmbience[map]??null;
+  return null;
+}
