@@ -85,7 +85,7 @@ for(const mode of ['classic','frontline'])test(`${mode}: the tenth real weapon a
 
 const sparkCues=g=>g.feedback.events.filter(event=>event.sound==='se_skill_spark');
 for(const mode of ['classic','grid','frontline']){
-  test(`${mode}: the first spark uses the shipped Pikoon recording before impact`,()=>{
+  test(`${mode}: the first spark uses the shipped Pepekoon recording before impact`,()=>{
     const g=game();
     g.data.game.battle.gridEnabled=true;
     equip(g,'ada','iron_sword');battle(g,mode);turn(g,'ada');
@@ -94,7 +94,7 @@ for(const mode of ['classic','grid','frontline']){
     actor.weaponTypeUses={sword:14};actor.learnedSkills=['weapon_sword_cut'];g.random=()=>.02;
     attack(g);
     const events=projectGame(g).feedback.events;
-    const cue=events.filter(event=>event.sound?.url==='assets/audio/skill-spark/v3/se_skill_spark.wav');
+    const cue=events.filter(event=>event.sound?.url==='assets/audio/skill-spark/v4/se_skill_spark.wav');
     assert.equal(cue.length,1);
     assert.ok(actor.learnedSkills.includes('spark_sword_flash'));
     assert.deepEqual(cue[0].targets.map(target=>target.key),['actor:ada']);

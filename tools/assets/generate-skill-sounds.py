@@ -222,9 +222,9 @@ def render_recipe(name, recipe, destination):
 
 
 def render_adopted_spark(destination=None):
-    destination = destination or DEST.parent / 'skill-spark/v3'
+    destination = destination or DEST.parent / 'skill-spark/v4'
     destination.mkdir(parents=True, exist_ok=True)
-    score = DEST.parents[1] / 'source/audio/skill-spark-pikoon-v3.json'
+    score = DEST.parents[1] / 'source/audio/skill-spark-pepekoon-v4.json'
     recipe = json.loads(score.read_text(encoding='utf-8'))
     return render_recipe('spark', recipe['operations'], destination)
 
