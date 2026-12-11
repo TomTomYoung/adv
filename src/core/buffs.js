@@ -28,9 +28,11 @@ export function addBuff(engine,id,target,source,skill){
 }
 export const actionBuffs=(data,battle,target)=>(battle?.buffs??[]).filter(b=>b.target===target&&data.buffs[b.id].consume==='next_action');
 export const actionPower=(data,battle,target)=>Math.max(1,...actionBuffs(data,battle,target).map(b=>data.buffs[b.id].physicalPower??1));
-export function consumePhysicalHitRate(data,battle,target,active=battle){
+const parryBuffs=new Set(['exp_parry80','exp_parry70','weapon_cut_guard']);
+export function consumePhysicalHitRate(data,battle,target,active=battle,onParry){
   const buffs=(active?.buffs??[]).filter(b=>b.target===target&&data.buffs[b.id].consume==='physical_hit'),rate=Math.min(1,...buffs.map(b=>data.buffs[b.id].physicalTaken??1));
   if(battle)battle.buffs=battle.buffs.filter(b=>!buffs.includes(b));
+  if(onParry && rate<1 && buffs.some(b=>parryBuffs.has(b.id) && data.buffs[b.id].physicalTaken===rate))onParry();
   return rate;
 }
 export function takePhysicalHit(data,battle,target,damage,active=battle){

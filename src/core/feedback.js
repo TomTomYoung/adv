@@ -28,7 +28,12 @@ export function emitFeedback(engine,{effects=[],sound=null,targets=['scene'],sou
 }
 // Battle results are already resolved. This schedules presentation only; no waits or RNG.
 export function playBattleCue(engine,id,source,targets,attacking=false,action,hitIndex=0,casting=false,skipSkillSound=false){
-  const cue=engine.data.presentation?.cues[id];if(!cue)return;
+  const parries=targets.filter(t=>t.parried);
+  const cue=engine.data.presentation?.cues[id];
+  if(!cue){
+    if(parries.length)emitFeedback(engine,{phase:'reaction',sound:'se_skill_parry_contact',targets:parries});
+    return;
+  }
   const start=engine.feedback.clock,travel=cue.battle?.impact??0;
   const ally=source.key.startsWith('actor:');
   const lead=attacking && cue.battle?.anticipation ? engine.data.presentation.attackLead?.[ally?'ally':'enemy']??0 : 0;
@@ -49,8 +54,10 @@ export function playBattleCue(engine,id,source,targets,attacking=false,action,hi
   const sound=!skipSkillSound&&effects.length===cue.effects.length?cue.sound:null;
   const wards=targets.filter(t=>t.wardAbsorbed);
   const wardOnly=wards.length>0&&targets.every(t=>t.wardAbsorbed||t.missed);
-  const impactSound=missed?null:wardOnly?'se_skill_ward_absorb':guarded?'se_guard':zero?null:sound;
+  const parryOnly=parries.length>0&&targets.every(t=>t.parried||t.missed);
+  const impactSound=missed?null:wardOnly?'se_skill_ward_absorb':parryOnly?'se_skill_parry_contact':guarded?'se_guard':zero?null:sound;
   emitFeedback(engine,{timeline:!missed&&landed&&!guarded?timeline:null,effects:missed||zero?[]:effects,sound:impactSound,source,targets,at:impact,phase:'impact',action});
+  if(parries.length&&!parryOnly)emitFeedback(engine,{phase:'reaction',sound:'se_skill_parry_contact',targets:parries,at:impact});
   if(wards.length&&!wardOnly)emitFeedback(engine,{phase:'reaction',sound:'se_skill_ward_absorb',targets:wards,at:impact});
   const fallenBones=[],defeated=[];
   for(const target of targets.filter(t=>t.defeated)){

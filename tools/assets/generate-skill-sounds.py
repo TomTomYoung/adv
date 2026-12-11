@@ -361,6 +361,16 @@ def slam(clip, at, length, weight=1):
     clip.layer('noise', at + 2, length * .38, 4200, 650, weight, 2)
 
 
+def parry_contact(destination):
+    clip = Clip('parry_contact')
+    # Contact edge, moving scrape and two short inharmonic steel resonances.
+    clip.layer('noise', 0, 15, 9800, 4200, .59, 2.4)
+    clip.layer('noise', 4, 86, 2300, 7800, .83, 1.6, smooth_edges_ms=(8, 16))
+    clip.layer('sine', 3, 99, 1550, 2120, .38, 2.8, glide_ms=62)
+    clip.layer('sine', 9, 142, 3350, 3372, .19, 3.2)
+    return clip.save(destination)
+
+
 def attack_phrases(destination):
     destination.mkdir(parents=True, exist_ok=True)
     c = Clip('double_slash')
@@ -408,7 +418,7 @@ def attack_phrases(destination):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--only', choices=('weapon-contacts', 'previous-weapon-contacts', 'attack-phrases', 'monster-magic-phrases', 'skill-sparks', 'skill-spark', 'spark-timbres'))
+    parser.add_argument('--only', choices=('weapon-contacts', 'previous-weapon-contacts', 'attack-phrases', 'monster-magic-phrases', 'skill-sparks', 'skill-spark', 'spark-timbres', 'parry-contact'))
     parser.add_argument('--output', type=Path)
     args = parser.parse_args()
     if args.only == 'previous-weapon-contacts' and args.output is None:
@@ -419,7 +429,9 @@ if __name__ == '__main__':
     destination.mkdir(parents=True, exist_ok=True)
     phrase_dir = DEST.parent / 'attack-phrases/v2'
     new_phrases = DEST.parent / 'battle-phrases/v1'
-    if args.only == 'spark-timbres':
+    if args.only == 'parry-contact':
+        parry_contact(destination)
+    elif args.only == 'spark-timbres':
         from spark_timbres import render
         render(Clip, RATE, args.output or DEST.parent / 'auditions/skill-spark/timbres')
     elif args.only == 'skill-spark':
@@ -440,6 +452,7 @@ if __name__ == '__main__':
         if args.only is None:
             restore_weapon_contacts(destination)
             render_adopted_spark()
+            parry_contact(destination)
             physical()
             elemental()
             support()
