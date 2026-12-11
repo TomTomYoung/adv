@@ -283,9 +283,9 @@ def render_recipe(name, recipe, destination):
 
 
 def render_adopted_spark(destination=None):
-    destination = destination or DEST.parent / 'skill-spark/v8'
+    destination = destination or DEST.parent / 'skill-spark/v9'
     root = DEST.parents[2]
-    recipe = json.loads((root / 'assets/source/audio/skill-spark-metal-v8.json').read_text(encoding='utf-8'))
+    recipe = json.loads((root / 'assets/source/audio/skill-spark-brass-l05-02-v9.json').read_text(encoding='utf-8'))
     audio = (root / recipe['master']).read_bytes()
     if hashlib.sha256(audio).hexdigest() != recipe['sha256']:
         raise ValueError('AIMusicの閃き音のマスターが制作原本と一致しません。')

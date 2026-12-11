@@ -1,5 +1,9 @@
 # 実装引き継ぎ
 
+## 2026-12-11　技能の閃き音にL05-02「小さなピ」を暫定採用
+
+[本編の第9版](../assets/audio/skill-spark/v9/se_skill_spark.wav)はAIMusicの試聴番号02と同じWAVです。[比較用ZIP](https://raw.githubusercontent.com/TomTomYoung/AIMusic/1739699e4b625dc319b614365395ead16637a38a/examples/brass-l05.zip)に原音と全10案の番号・編集内容・個別WAVを記録しました。[ADVの試聴室](../assets/audio/auditions/skill-spark/index.html)では第8版以前とも比較できます。
+
 ## 2026-12-11　閃き音の第7版を保存し、10音色を試作
 
 本編の保存版は[第7版のWAV](../assets/audio/skill-spark/v7/se_skill_spark.wav)と[合成原稿](../assets/source/audio/skill-spark-pepekoon-v7.json)です。[音色の試聴室](../assets/audio/auditions/skill-spark/timbres/index.html)で新しい10音色を同じフレーズで比較できます。各案は素の音と残響ありの2通りで、同じ音量係数を使っています。[新音色の原稿](../assets/source/audio/skill-spark-timbres-v1.json)から `python3 tools/assets/generate-skill-sounds.py --only spark-timbres` でWAV、試聴ページ、オフライン用ZIPを再生成できます。

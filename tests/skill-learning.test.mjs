@@ -84,12 +84,12 @@ for(const mode of ['classic','frontline'])test(`${mode}: the tenth real weapon a
   roundtrip(g);
 });
 
-test('the shipped metal cue uses the AIMusic master and its two rising notes',()=>{
+test('the shipped L05-02 cue uses the adopted AIMusic master with a quiet lead and a higher bell',()=>{
   const wav=readFileSync(new URL('../'+data.assets.audio.se_skill_spark,import.meta.url));
-  const master=readFileSync(new URL('../assets/source/audio/skill-spark-metal-v8.wav',import.meta.url));
+  const master=readFileSync(new URL('../assets/source/audio/skill-spark-brass-l05-02-v9.wav',import.meta.url));
   assert.deepEqual(wav,master);
   const rate=wav.readUInt32LE(24), pcm=wav.indexOf('data',36)+8;
-  assert.equal(wav.readUInt32LE(pcm-4)/2/rate,1.48);
+  assert.equal(Math.round(wav.readUInt32LE(pcm-4)/2/rate*1000),data.sounds.se_skill_spark.durationMs);
   function energy(ms,hz){
     const start=Math.round(rate*ms/1000),count=Math.round(rate*.035);
     let re=0,im=0;
@@ -100,10 +100,9 @@ test('the shipped metal cue uses the AIMusic master and its two rising notes',()
     }
     return re*re+im*im;
   }
-  assert.ok(energy(30,988)>10*energy(30,1580));
-  assert.ok(energy(380,1580)>10*energy(380,988));
-  assert.ok(energy(380,2180)>energy(380,2270)*5,'the pitched tube has inharmonic ringing');
-  assert.ok(energy(1060,1580)>0 && energy(1060,1580)>energy(1270,1580));
+  const lead=energy(30,1064),bell=energy(295,2218);
+  assert.ok(lead>10*energy(30,2218),'the quiet first note is present');
+  assert.ok(bell>10*lead && bell>10*energy(295,1064),'the high bell dominates the lead');
 });
 
 const sparkCues=g=>g.feedback.events.filter(event=>event.sound==='se_skill_spark');
@@ -117,7 +116,7 @@ for(const mode of ['classic','grid','frontline']){
     actor.weaponTypeUses={sword:14};actor.learnedSkills=['weapon_sword_cut'];g.random=()=>.02;
     attack(g);
     const events=projectGame(g).feedback.events;
-    const cue=events.filter(event=>event.sound?.url==='assets/audio/skill-spark/v8/se_skill_spark.wav');
+    const cue=events.filter(event=>event.sound?.url==='assets/audio/skill-spark/v9/se_skill_spark.wav');
     assert.equal(cue.length,1);
     assert.ok(actor.learnedSkills.includes('spark_sword_flash'));
     assert.deepEqual(cue[0].targets.map(target=>target.key),['actor:ada']);
