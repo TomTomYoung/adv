@@ -111443,6 +111443,9 @@ export const referenceData={
       "monster_scabbard_hermit": "assets/images/monsters/scabbard_hermit.webp"
     },
     "audio": {
+      "explore_border": "assets/audio/explore_border.ogg",
+      "explore_royal": "assets/audio/explore_royal.ogg",
+      "explore_salome": "assets/audio/explore_salome.ogg",
       "exploration": "assets/audio/exploration-v2.ogg",
       "battle": "assets/audio/battle-v2.ogg",
       "se_step": "assets/audio/se/se_step.ogg",

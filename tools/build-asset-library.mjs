@@ -3,6 +3,7 @@ import {createHash} from 'node:crypto';
 import {basename} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {loadPlayableContent} from '../src/core/loader.js';
+import {regionalTracks,fieldMusic} from '../src/core/regional-music.js';
 import {needs} from '../asset-library/needs.js';
 import {habitActiveAtLevel} from '../src/core/monster-habits.js';
 import {MAP_ASSETS} from '../src/view/minimap.js';
@@ -117,7 +118,7 @@ for (const [index,edition] of ['e1','e2'].entries()) {
       if (!r) throw Error('登録ファイルなし '+path);
       lookup[type][id]=r;r.registered=true;r.ids.add(id);
       if (type==='audio') {
-        const se=data.sounds[id];r.kind=se?'収録SE':'BGM';r.name=se?.name??({battle:'戦闘曲',exploration:'探索曲'}[id]??id);
+        const se=data.sounds[id];r.kind=se?'収録SE':'BGM';r.name=se?.name??({battle:'戦闘曲',exploration:'探索曲',...regionalTracks}[id]??id);
       }
     }
   }
@@ -188,7 +189,12 @@ for (const [index,edition] of ['e1','e2'].entries()) {
   const character=(c,label,display)=>{if(!c)return;image(c.portrait,label,c.name+'・肖像');image(c.sprite,label,c.name+'・立ち絵');if(display?.asset)image(display.asset,label);};
   for (const [id,c] of entries(data.actors)) character(c,'仲間・'+title(c.name,id));
   for (const [id,c] of entries(data.characters)) character(c,'登場人物・'+title(c.name,id));
-  for (const [id,s] of entries(data.locations)) image(s.background,'施設・'+title(s.name,id),s.name+'・背景');
+  for (const [id,s] of entries(data.locations)) {
+    const label='施設・'+title(s.name,id);
+    image(s.background,label,s.name+'・背景');
+    const music=fieldMusic(data,{mode:'town',townLocation:id},'exploration');
+    if(music!=='exploration')sound(music,label);
+  }
   for (const [id,dungeon] of entries(data.dungeons)) {
     for (const [part,art] of entries(dungeon.art??{})) {
       if(art.asset) image(art.asset,'迷宮・'+title(dungeon.name,id)+'／'+({walls:'壁',wall:'壁',floor:'床',devices:'装置',device:'装置'}[part]??part));
@@ -197,7 +203,7 @@ for (const [index,edition] of ['e1','e2'].entries()) {
   image('monster_slime_molt_shell','戦闘・スライムが脱皮して列に残した殻','脱皮後の抜け殻');
   for (const [id,m] of entries(data.maps)) {
     const label='マップ・'+title(m.name,id);
-    image(m.background,label,m.name+'・背景');sound(m.music,label);
+    image(m.background,label,m.name+'・背景');sound(fieldMusic(data,{mode:'dungeon',location:{map:id}},m.music),label);
   }
   sound('battle','戦闘開始から戦闘終了まで');sound('exploration','町・帰還後の探索');
   for (const [id,script] of entries(data.scripts)) {

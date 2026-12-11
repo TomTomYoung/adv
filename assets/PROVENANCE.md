@@ -129,3 +129,7 @@ All five images were visually inspected and registered in `assets/manifest.json`
 鞘ヤドカリの戦闘画像は、空の藍塗りの鞘を背負った赤いヤドカリとして個別に生成し、透過WebP（512×512）にしました。
 
 武器そのものの魔物10種と武具を装備する生物10種の画像は、このゲーム用に生成した透過アトラスから各個体の輪郭を切り出したものです。`assets/images/monsters/armory/` に個別の透過WebP（512×512）を収録しています。
+
+## 地域別の探索曲
+
+国境宿場「石橋を渡る荷車」、旧王領「葦の向こうの砦」、学術都市サロメ「学門坂の時計」はADV用に作曲しました。各曲の譜面は `assets/source/audio/explore_*.music.json` でAIMusicに読み込めます。`node tools/assets/render-regional-music.mjs` は同梱のAIMusicで譜面を44.1 kHzステレオにレンダリングし、末尾の余韻を先頭につないでOgg Vorbisに書き出します。
