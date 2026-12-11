@@ -14,6 +14,26 @@
 
 旧版は `se_ally_call` と `se_enemy_warning` の号令に `se_thick_blade` の命中音を組み合わせます。[A03 戦列の号令](../../assets/audio/auditions/windup-20/A03.wav) ／ [E07 魔将の宣告](../../assets/audio/auditions/windup-20/E07.wav) ／ [01 厚刃の一閃](../../assets/audio/auditions/attack-v1/01_atsuba.wav)
 
+## 探索中の環境音
+
+第2版の町と探索マップの計44地点で、地域の探索曲に7種の環境音が重なります。同じ環境音の場所を移動するとループは続き、探索中の会話でも鳴ります。戦闘・戦果画面と、探索曲以外の曲を指定した場面では止まります。環境音の音量は「全体音量 × 効果音音量 × 0.5」です。[7音を試聴](../../sound-library.html?kind=ambience#catalog)
+
+**国境回廊「風を切る荷車」（26秒、3地点）**　乾いた交易回廊、交易回廊の退避所、オッドランド側の出入窓口。吹き抜ける風に、車輪が石を打つ音と車軸の軋みが重なります。[国境回廊のOGG](../../assets/audio/ambience_border.ogg)
+
+**市場「露店のざわめき」（29秒、5地点）**　石橋の交易市、地下街・赤壺の市場、サロメの生活市、夜市、朝の市場。高さと間合いが違う五人の話し声に、木箱を置く音が二度混じります。[市場のOGG](../../assets/audio/ambience_market.ogg)
+
+**水路「石沿いの流れ」（23秒、7地点）**　地下水道沿いの運河通り、運河橋のたもと、サロメの水路沿い、灯守の地下水道の第一水路（2F）・排水支路（4F）・給金箱の水路（7F）・避難水路（9F）。速い水の流れに、石際に落ちた水滴の短い反響が重なります。[水路のOGG](../../assets/audio/ambience_canal.ogg)
+
+**湖岸「葦際のさざ波」（31秒、2地点）**　湖の渡し場と湖の島の野営地。岸に間を空けて波が寄せ、引き際には泡の音が残ります。風に擦れる葦の音が奥で続きます。[湖岸のOGG](../../assets/audio/ambience_lakeshore.ogg)
+
+**書庫「棚の間の紙音」（28秒、13地点）**　厚みの違う紙がたわみ、次のページに落ちます。町の10地点は、学術都市・灰時計の書庫受付、灰時計の書庫・踏査回廊、巡礼台地の資料受入室、村の航路記録室、観測記録と歌集の資料室、灯帰りの礼拝堂・保管室、坑道組合・監視記録資料室、書庫の貸出・居住契約窓口、書庫の控え・写本室、戦史原本の共同保管庫です。探索中は灰時計の書庫・地下1層と地下2層、燃え残る図書館で鳴ります。[書庫のOGG](../../assets/audio/ambience_archive.ogg)
+
+**工房「奥の作業台」（27秒、11地点）**　工具の打音が壁越しに届き、合間にやすりの音が入ります。村の船大工の工房、観測器の工房、鍵屋の作業台、木屑の残る工房、セドの作業台、エンの鍛冶場、村の鍛冶場、鎧商の工房、三つ辻の作業場、道標職人の彫台、義肢の槌作業台で鳴ります。[工房のOGG](../../assets/audio/ambience_workshop.ogg)
+
+**墓地「墓標を抜ける風」（32秒、3地点）**　木立を風が吹き抜け、少し遅れて葉がざわめきます。灯帰りの礼拝堂・裏の墓地、家の墓地、サロメ外縁の墓地道で鳴ります。[墓地のOGG](../../assets/audio/ambience_graveyard.ogg)
+
+7音とも44.1 kHzのステレオです。FFmpegを用意し、リポジトリ直下で `node tools/assets/render-regional-ambience.mjs` を実行すると、7本のOgg Vorbisファイルを書き出せます。[生成スクリプト](../../tools/assets/render-regional-ambience.mjs)
+
 ## 通常攻撃の実戦録音
 
 旧版の号令とFC風の採用版で、同じセーブからアダの通常攻撃と敵の反撃を1回ずつ録音しました。戦闘BGMを含むステレオ原音です。比較動画では旧版、採用版の順に再生します。[4秒の比較動画](../../assets/audio/auditions/battle-turn-fc/comparison.mp4) ／ [旧版のWAV](../../assets/audio/auditions/battle-turn-fc/previous.wav) ／ [採用版のWAV](../../assets/audio/auditions/battle-turn-fc/adopted.wav)

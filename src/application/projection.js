@@ -8,7 +8,7 @@ import {battleTrapLabels} from '../core/battle-traps.js';
 import {slimeSprite} from '../core/slime-actions.js';
 import {FEIGNED_BONE_IMAGE,feigning,feignLabel} from '../core/feigned-death.js';
 import {familyBattleLabels} from '../core/monster-family-field.js';
-import {fieldMusic} from '../core/regional-music.js';
+import {fieldAmbience,fieldMusic} from '../core/regional-music.js';
 import {worldTravelView,questReceptionReason} from '../core/world-travel.js';
 import {expeditionView,projectExpedition} from '../core/expedition.js';
 import {orderedQuests} from '../core/quest-order.js';
@@ -118,6 +118,7 @@ export function projectGame(engine){
     party,roster,formation:gridBattleEnabled(d)?projectFormation(engine):null,frontlineFormation:frontlineBattleEnabled(d)?projectFrontFormation(engine):null,frontlineFormationEditable:frontlineBattleEnabled(d)&&s.members.length>0&&canEditFormation(s),battleModePreference:playerBattleMode(d,s.battleModePreference),jobs:jobCatalog(engine),statNames:clone(d.jobProfile?.statNames??{}),tavern:{name:d.worldTravel&&s.mode==='town'&&d.locations[s.townLocation]?.party?d.locations[s.townLocation].name:d.game.tavern?.name??'帰り火亭',description:d.game.tavern?.description??'',maxParty:d.system.maxParty,editable},quests,regions:clone(d.regions),dungeons:d.dungeons?Object.values(d.dungeons).sort((a,b)=>a.region-b.region||Object.keys(a.systems).length-Object.keys(b.systems).length).map(v=>({id:v.id,canEnter:canEnter(v.id),art:projectArt(d,v.art?.wall),name:v.name,description:v.description,preview:dungeonPreview(d,v),region:v.region,mapCount:v.maps.length,recommendedLevel:v.recommendedLevel,color:d.regions.find(r=>r.id===v.region)?.color??'#c6ae77'})):null,tracked:quests.find(q=>q.id===s.trackedQuest&&q.stage==='active')??null,services:clone(d.game.services),
     ...projectInventory(engine),
     dungeon:map?{lowFuel:lowLamps(s),systems,wall,floorArt,scenes,name:map.name,region:map.region,floor:map.floor,location:clone(s.location),width:map.tiles[0].length,height:map.tiles.length,objects,here:current,background:d.assets.images[s.presentation.background]??d.assets.images[map.background],color:d.regions[map.region-1].color,...terrain}:null,
-    dialog,battle,fieldNotes,busy:Boolean(s.waiting||s.battle),journal:clone(s.journal),log:s.log.slice(-20),notice:s.notice,ending:clone(s.ending),music:d.assets.audio[fieldMusic(d,s,s.presentation.music)]??null,se:null
+    dialog,battle,fieldNotes,busy:Boolean(s.waiting||s.battle),journal:clone(s.journal),log:s.log.slice(-20),notice:s.notice,ending:clone(s.ending),music:d.assets.audio[fieldMusic(d,s,s.presentation.music)]??null,
+    ambience:d.assets.audio[fieldAmbience(d,s)]??null,se:null
   };
 }

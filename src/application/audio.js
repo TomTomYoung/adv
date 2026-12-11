@@ -4,12 +4,14 @@ import {battleAccent} from '../battle-accent.js';
 import {BattleSound} from './battle-sound.js';
 import {defaultPresentation} from '../presentation-presets.js';
 import {decorateFeedback,parsePresentationDesign} from '../presentation-design.js';
+const ambienceGain=.5;
 const isAttackImpact=event=>event.phase==='impact'&&event.sound?.url&&event.targets?.some(t=>!t.missed&&(t.hit||t.damage>0||t.guarded));
 export class GameAudio {
   constructor({createAudio=url=>new Audio(url),onChange=()=>{},schedule=(fn,delay)=>setTimeout(fn,delay),cancel=id=>clearTimeout(id),battleSound=new BattleSound(),locate=()=>null,design=defaultPresentation}={}){
     if(design!==defaultPresentation)battleSound?.setDesign?.(design);
     this.design=design;this.locate=locate;this.effectMeta=new WeakMap();this.lastRecorded=new Map();this.battleSound=battleSound;this.duck=1;this.duckTimers=new Set();
     this.schedule=schedule;this.cancel=cancel;this.effectTimers=new Set();this.effectGains=new WeakMap();this.seVolume=1;this.feedbackKey=null;this.preloaded=new Map();this.createAudio=createAudio;this.onChange=onChange;this.enabled=false;this.volume=.5;this.music=null;this.audio=null;this.pending=null;this.generation=0;this.state='off';this.effectKey=null;this.effects=new Set();
+    this.ambience=null;
   }
   setDesign(design){const next=parsePresentationDesign(design);this.stopEffects();this.design=next;this.battleSound?.setDesign?.(next);this.feedbackKey=null;}
   setState(state){if(this.state!==state){this.state=state;this.onChange(this.label());}}
@@ -18,13 +20,17 @@ export class GameAudio {
     this.seVolume=Math.max(0,Math.min(1,Number.isFinite(seVolume)?seVolume:1));
     this.enabled=Boolean(enabled);this.volume=Math.max(0,Math.min(1,Number.isFinite(volume)?volume:.5));
     if(this.audio)this.audio.volume=this.volume*this.duck;
+    if(this.ambience){
+      if(this.enabled&&this.volume&&this.seVolume)this.ambience.audio.volume=this.volume*this.seVolume*ambienceGain;
+      else this.stopAmbience();
+    }
     this.battleSound?.configure(this.enabled,this.volume*this.seVolume);
     for(const effect of this.effects)effect.volume=Math.max(0,Math.min(1,this.volume*this.seVolume*(this.effectGains.get(effect)??1)));
     if(!this.enabled){this.generation++;this.audio?.pause();this.pending=null;this.stopEffects();this.setState('off');}
     if(!this.volume||!this.seVolume)this.stopEffects();
     this.onChange(this.label());
   }
-  sync(model){
+  sync(model,visible=model){
     model={...model,feedback:decorateFeedback(model.feedback,this.design,{sounds:model.sounds,soundAssets:model.soundAssets})};
     if(model.feedback){
       const key=`${model.feedback.session}/${model.feedback.revision}`;
@@ -59,12 +65,34 @@ export class GameAudio {
       const key=model.se?`${model.se.url}/${model.se.revision}`:null;
       if(key!==this.effectKey){this.effectKey=key;if(model.se?.url)this.playEffect(model.se.url);}
     }
-    if(model.music!==this.music){
-      this.generation++;this.audio?.pause();this.pending=null;this.music=model.music;this.audio=model.music?this.createAudio(model.music):null;
+    // During battle playback, play the new cues over the scene still on screen.
+    if(visible.music!==this.music){
+      this.generation++;this.audio?.pause();this.pending=null;this.music=visible.music;this.audio=visible.music?this.createAudio(visible.music):null;
       if(this.audio){const audio=this.audio;audio.loop=true;audio.preload='auto';audio.volume=this.volume*this.duck;audio.addEventListener('playing',()=>{if(this.audio===audio&&this.enabled)this.setState('playing');});audio.addEventListener('error',()=>{if(this.audio===audio&&this.enabled)this.setState('error');});}
       this.setState('off');
     }
     if(this.enabled&&this.audio?.paused&&!this.pending&&!['blocked','error'].includes(this.state))this.play();
+    this.syncAmbience(visible.ambience);
+  }
+  stopAmbience(){
+    this.ambience?.audio.pause();
+    this.ambience=null;
+  }
+  syncAmbience(url){
+    if(!url||!this.enabled||!this.volume||!this.seVolume){
+      this.stopAmbience();
+      return;
+    }
+    if(this.ambience?.url===url)return;
+    this.stopAmbience();
+    const audio=this.createAudio(url);
+    const track={url,audio,failed:false};
+    this.ambience=track;
+    audio.loop=true;
+    audio.preload='auto';
+    audio.volume=this.volume*this.seVolume*ambienceGain;
+    audio.addEventListener('error',()=>{track.failed=true;});
+    audio.play().catch(()=>{track.failed=true;});
   }
   preload(urls){for(const url of urls)if(!this.preloaded.has(url)){const audio=this.createAudio(url);audio.preload='auto';this.preloaded.set(url,audio);}}
   cancelFeedback({skip=false}={}){
@@ -109,5 +137,12 @@ export class GameAudio {
     const promise=audio.play();this.pending=promise;
     promise.then(()=>{if(this.generation===generation&&this.enabled)this.setState('playing');}).catch(error=>{if(this.generation!==generation||!this.enabled)return;this.setState(error.name==='NotAllowedError'?'blocked':'error');}).finally(()=>{if(this.pending===promise)this.pending=null;});
   }
-  retry(){this.setState('off');this.play();}
+  retry(){
+    this.setState('off');this.play();
+    if(this.ambience?.failed){
+      const {url}=this.ambience;
+      this.stopAmbience();
+      this.syncAmbience(url);
+    }
+  }
 }

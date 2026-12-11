@@ -1,3 +1,4 @@
+import {fieldAmbiences} from './core/field-ambiences.js';
 import {regionalTracks} from './core/regional-music.js';
 import {GameAudio} from './application/audio.js';
 import {freshFeedback,playBattleCue} from './core/feedback.js';
@@ -5,7 +6,7 @@ import {defaultPresentation as design} from './presentation-presets.js';
 import {feedbackDuration,decorateFeedback,profileDuration} from './presentation-design.js';
 
 const $=id=>document.getElementById(id);
-const types={synth:'合成SE',se:'収録SE',bgm:'BGM',sample:'命中音サンプル'};
+const types={synth:'合成SE',se:'収録SE',bgm:'BGM',ambience:'環境音',sample:'命中音サンプル'};
 const storageKey='adv.sound-library.recorded.v1';
 const audio=new GameAudio();
 let assets,sounds,plan,presentation,items=[],current,drafts={},media,finishTimer;
@@ -20,9 +21,9 @@ function stop(){
   audio.configure(false,volume());
 }
 function finishAfter(ms){finishTimer=setTimeout(()=>report('試聴が終了しました。'),ms);}
-function playFile(url,gain){
+function playFile(url,gain,loop=false){
   const playing=new Audio(url);
-  media=playing;
+  media=playing;playing.loop=loop;
   playing.volume=volume()*gain;
   playing.onended=()=>{if(media===playing)report('試聴が終了しました。');};
   playing.onerror=()=>{if(media===playing)report('音源を再生できませんでした。');};
@@ -32,7 +33,10 @@ function preview(){
   if(!current)return;
   stop();
   report(title(current)+' を試聴中');
-  if(current.kind!=='synth'){playFile(current.url,current.kind==='se'?recorded(current.id).gain:1);return;}
+  if(current.kind!=='synth'){
+    playFile(current.url,current.kind==='se'?recorded(current.id).gain:1,current.kind==='ambience');
+    return;
+  }
   audio.configure(true,volume());
   if(audio.battleSound.play({synth:current.id}))finishAfter(profileDuration(design.profiles[current.id])+50);
   else report(volume()?'合成音を再生できませんでした。':'試聴音量は0%です。');
@@ -170,7 +174,8 @@ try{
     ...Object.entries(design.profiles).map(([id,p])=>({kind:'synth',id,name:p.name,use:profileDuration(p)+' ms'})),
     ...samplesList.map(({id,name,use,file})=>({kind:'sample',id,name,use,url:sampleFolder+file})),
     ...Object.entries(sounds).map(([id,s])=>({kind:'se',id,url:assets.audio[s.asset],use:plan.sounds[id]?.use??''})),
-    ...Object.entries(assets.audio).filter(([id])=>!samples.has(id)).map(([id,url])=>({kind:'bgm',id,url,name:({exploration:'探索',battle:'戦闘',...regionalTracks})[id]??id,use:'本編で使用する背景音楽'})),
+    ...Object.entries(fieldAmbiences).map(([id,item])=>({kind:'ambience',id,url:assets.audio[id],...item})),
+    ...Object.entries(assets.audio).filter(([id])=>!samples.has(id)&&!Object.hasOwn(fieldAmbiences,id)).map(([id,url])=>({kind:'bgm',id,url,name:({exploration:'探索',battle:'戦闘',...regionalTracks})[id]??id,use:'本編で使用する背景音楽'})),
     {kind:'bgm',id:'exploration_original',name:'探索（初版）',url:'assets/audio/exploration.ogg',use:'音量調整前の原音'},
     {kind:'bgm',id:'battle_original',name:'戦闘（初版）',url:'assets/audio/battle.ogg',use:'音量調整前の原音'}
   ];

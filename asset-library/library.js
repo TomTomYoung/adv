@@ -62,9 +62,9 @@ function showInspection(row){
   const box=$('inspection'),r=inspection?.items?.[row?.key];box.hidden=!r;
   if(!r)return;
   if(r.check==='media'||r.check==='mix'){
-    const inGame=['収録SE','BGM','合成SE','複合演出'].includes(row.kind);
+    const inGame=['収録SE','BGM','環境音','合成SE','複合演出'].includes(row.kind);
     const range='300〜4,500 Hz';
-    box.textContent='音量点検（'+inspection.measured+'）　試聴60%で最も強い40ms：'+r.previewLevel+' dBFS ／ 中音域（'+range+'）：'+r.previewBand+' dBFS。';
+    box.textContent='音量点検（'+(r.measured??inspection.measured)+'）　試聴60%で最も強い40ms：'+r.previewLevel+' dBFS ／ 中音域（'+range+'）：'+r.previewBand+' dBFS。';
     if(inGame)box.append(' ゲームの初期音量では '+r.level+' dBFS（中音域 '+r.band+' dBFS）。');
     if(r.cases>1)box.append(' '+r.cases+'通りを再生し、最小値を表示。');
   }else{
@@ -116,7 +116,7 @@ function showItem(row) {
     };
   } else if(recorded){
     const m=element(row.path.endsWith('.mp4')?'video':'audio');
-    m.controls=true;m.preload='none';m.src=row.path;m.volume=volume();
+    m.controls=true;m.loop=row.kind==='環境音';m.preload='none';m.src=row.path;m.volume=volume();
     m.addEventListener('volumechange',()=>{if(media===m)displayVolume(m.muted?0:m.volume);});
     m.setAttribute('aria-label',row.name);
     m.addEventListener('error',()=>{if(media===m)status('ファイルを再生できませんでした。');});

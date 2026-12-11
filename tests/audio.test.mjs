@@ -76,3 +76,53 @@ test('sound effects fire once per revision, follow volume, and stop when sound i
   const {player,tracks}=setup();player.configure(true,.5);const model={music:null,se:{url:'step.ogg',revision:1}};player.sync(model);tracks[0].resolve();await flush();player.sync(model);assert.equal(tracks.length,1);
   player.configure(true,.2);assert.equal(tracks[0].volume,.2);player.sync({...model,se:{...model.se,revision:2}});assert.equal(tracks.length,2);player.configure(false,.2);assert.ok(tracks.every(a=>a.paused));assert.equal(player.effects.size,0);tracks[1].resolve();await flush();
 });
+
+test('the field loop follows master and SE volume, survives feedback redraws and leaves the music running on an SE mute',()=>{
+  const {player,tracks}=setup();
+  const field={music:'explore.ogg',ambience:'market.ogg'};
+  const loops=()=>tracks.filter(a=>a.loop&&!a.paused);
+  player.sync(field);
+  assert.deepEqual(loops(),[]);
+  player.configure(true,.8,.5);
+  player.sync(field);
+  const [music,market]=loops();
+  assert.deepEqual([music.url,music.volume,market.url,market.volume],['explore.ogg',.8,'market.ogg',.2]);
+  player.sync({...field,feedback:{session:1,revision:1,decorated:true,events:[]}});
+  player.cancelFeedback();
+  player.sync(field);
+  assert.deepEqual(loops(),[music,market]);
+  assert.equal(market.calls,1);
+  player.configure(true,.4,.5);
+  assert.equal(market.volume,.1);
+  player.configure(true,.4,0);
+  player.sync(field);
+  assert.deepEqual(loops(),[music]);
+  player.configure(true,.4,.5);
+  player.sync(field);
+  assert.deepEqual(loops().map(a=>a.url),['explore.ogg','market.ogg']);
+  player.sync({...field,ambience:'canal.ogg'});
+  assert.deepEqual(loops().map(a=>a.url),['explore.ogg','canal.ogg']);
+  player.configure(true,0,.5);
+  player.sync(field);
+  assert.ok(tracks.filter(a=>a.url!=='explore.ogg').every(a=>a.paused));
+  player.configure(false,.8,.5);
+  player.sync(field);
+  assert.deepEqual(loops(),[]);
+  assert.equal(music.calls,1);
+});
+
+test('a held battle frame plays its final cue before restoring the field music and ambience',()=>{
+  const {player,tracks}=setup();
+  player.configure(true,.5);
+  const battle={music:'battle.ogg',ambience:null};
+  const field={music:'explore.ogg',ambience:'shore.ogg',feedback:{
+    session:1,revision:1,decorated:true,events:[{phase:'reaction',at:0,sound:{url:'victory.wav'}}]
+  }};
+  player.sync(battle);
+  player.sync(field,battle);
+  assert.deepEqual(tracks.map(a=>a.url),['battle.ogg','victory.wav']);
+  player.sync(field);
+  assert.ok(tracks[0].paused);
+  assert.deepEqual(tracks.filter(a=>a.loop&&!a.paused).map(a=>a.url),['explore.ogg','shore.ogg']);
+  assert.equal(tracks.filter(a=>a.url==='victory.wav').length,1);
+});

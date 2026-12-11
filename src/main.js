@@ -34,12 +34,12 @@ function syncSystemPlacement(){
   statusElement.style.setProperty('--scene-status-left',`${left}px`);statusElement.style.setProperty('--scene-status-bottom',`${Math.max(8,innerHeight-r.bottom+12)}px`);statusElement.style.setProperty('--scene-status-width',`${r.width-24}px`);
 }
 function closeButton(){dialog.append(btn(systemControls.parent?'戻る':'閉じる',()=>systemControls.back()));dialog.lastChild.className='modal-close';systemControls.finish();}
-function syncAudio(){sound.configure(settings.sound,settings.volume,settings.seVolume);sound.sync({...lastModel,music:view?.playback.active?view.model.music:lastModel.music});}
+function syncAudio(){sound.configure(settings.sound,settings.volume,settings.seVolume);sound.sync(lastModel,view?.playback.active?view.model:lastModel);}
 function toggleSound(){
   if(settings.sound&&['blocked','error'].includes(sound.state))sound.retry();
   else{settings.sound=!settings.sound;syncAudio();}
   storageWrite('settings',JSON.stringify(settings));view.updateSound(sound.label());
-  if(settings.sound)status('探索・戦闘BGMを再生します。音量は「記録」で調整できます。');
+  if(settings.sound)status('BGM・環境音・効果音を再生します。音量は「記録」で調整できます。');
 }
 const presentationClock=new PresentationClock(intent=>dispatch(intent));
 function syncPresentationClock(){presentationClock.sync(lastModel?.presentationWait,dialog.open||document.hidden||Boolean(view?.playback.active)||editionActionPending||Boolean(editionSession?.busy));}

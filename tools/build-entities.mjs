@@ -1,4 +1,5 @@
 import fs from 'node:fs/promises';
+import {fieldAmbiences} from '../src/core/field-ambiences.js';
 import {regionalTracks} from '../src/core/regional-music.js';
 import {applyPresentation} from './build-presentation.mjs';
 import {migrateDamageComponents} from './damage-component-migration.mjs';
@@ -48,7 +49,7 @@ export async function applyEntityExpansion(){
     }
   }
   for(const a of Object.values(plan.actors))assets.images[a.portrait]=`assets/images/portraits/${a.id}.webp`;
-  for(const id of Object.keys(regionalTracks))assets.audio[id]=`assets/audio/${id}.ogg`;
+  for(const id of [...Object.keys(regionalTracks),...Object.keys(fieldAmbiences)])assets.audio[id]=`assets/audio/${id}.ogg`;
   assets.audio.exploration='assets/audio/exploration-v2.ogg';assets.audio.battle='assets/audio/battle-v2.ogg';
   game.version=plan.version;game.tavern={name:'帰り火亭',description:'出発する仲間を選びます。待機中も傷・魔力・装備は残ります。',candidates:Object.keys(plan.actors)};
   game.migrations={'1.0.0':{actors:['ada','nio','sera','il','berg']}};

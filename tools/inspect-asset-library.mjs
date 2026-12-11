@@ -68,7 +68,7 @@ try{
         if(/\.(ogg|wav|mp4)$/i.test(p)){
           await playFile(row);const buf=await decode(p);
           const id=row.ids.find(k=>sounds[k]);if(id)recordings.set(p,buf);
-          const gain=id?sounds[id].gain*.4:row.kind==='BGM'?.5:.6;
+          const gain=id?sounds[id].gain*.4:row.kind==='BGM'?.5:row.kind==='環境音'?.2:.6;
           const r=measure(buf,gain),raw=measure(buf),preview=measure(buf,.6);
           if(r.level < (p.startsWith('assets/audio/auditions/history/') ? -85 : -60)||!Number.isFinite(r.band))throw Error('silent');
           results[row.key]={check:'media',seconds:Math.round(buf.duration*1000)/1000,...r,previewLevel:preview.level,previewBand:preview.band,sourcePeak:raw.peak};
@@ -153,15 +153,20 @@ try{
   assert.deepEqual(errors,[]);assert.equal(Object.keys(results).length,catalog.items.length);
   // Historical volume comparisons keep their original mix. Evaluate them for silence and clipping too.
   const originals=new Set(['assets/audio/auditions/wall-contact/previous.ogg','assets/audio/battle.ogg','assets/audio/exploration.ogg','profiles/ally_attack_start_v1','profiles/enemy_attack_start_v1']);
+  const ambiences=new Set(catalog.items.filter(item=>item.kind==='環境音').map(item=>item.key));
   for(const [key,row] of Object.entries(results)){
     if(!['mix','media'].includes(row.check))continue;
     assert(row.sourcePeak<0,key+' clips at maximum level: '+row.sourcePeak);
     // Archival snapshots retain the actual old mix, including versions corrected for near-silence.
     const minimum=key.startsWith('assets/audio/auditions/history/') ? -85 : -45;
     assert(row.level>minimum&&row.band>minimum,key+' is inaudible');
-    if(!originals.has(key)&&!key.startsWith('assets/audio/auditions/history/'))assert(row.band>=-34,key+' has a weak 300–4500 Hz band: '+row.band);
+    if(!originals.has(key)&&!key.startsWith('assets/audio/auditions/history/')){
+      // Inspect the source clarity of quiet field loops at the library's audition level.
+      const band=ambiences.has(key)?row.previewBand:row.band;
+      assert(band>=-34,key+' has a weak 300–4500 Hz band: '+band);
+    }
   }
-  const measured=new Date().toISOString().slice(0,10);
+  const measured=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo'}).format(new Date());
   const report={version:1,measured,needs:needs.length,items:results};
   const file=process.argv[2]??path.join(root,'asset-library/inspection.json');
   await fs.writeFile(file,'{"version":1,"measured":'+JSON.stringify(measured)+',"needs":'+report.needs+',"items":{\n'+Object.entries(results).map(([k,v])=>JSON.stringify(k)+':'+JSON.stringify(v)).join(',\n')+'\n}}\n');
