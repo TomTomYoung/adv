@@ -2,7 +2,9 @@
 
 音符・波形・音量変化・重ね方の記述例と追加合成音の全プリセットは[音・戦闘演出の記述形式](SOUND_AND_EFFECT_FORMAT.md)を参照してください。
 
-2026-12-10現在、本編の収録SEは107種（OGG 29種、WAV 78種）です。仮死中の骨系魔物が立ち上がるときは木杖と石の三連打を鳴らします。[復活音の試聴と編集原稿](../../asset-library.html#history=bone_revive)
+2026-12-11現在、本編の収録SEは108種（OGG 29種、WAV 79種）です。戦闘中に初めて技を閃くと、行動の着弾前に「ピコーン」が一度鳴ります。[閃きの採用音・試作5案・戦闘試聴](../../assets/audio/auditions/skill-spark/index.html)
+
+仮死中の骨系魔物が立ち上がるときは木杖と石の三連打を鳴らします。[復活音の試聴と編集原稿](../../asset-library.html#history=bone_revive)
 
 味方は `se_chip_ally`、敵は `se_chip_enemy` で攻撃を予告します。通常の斬撃が命中すると `se_chip_contact` が鳴ります。[味方の開始音](../../assets/audio/se/se_chip_ally.wav) ／ [敵の開始音](../../assets/audio/se/se_chip_enemy.wav) ／ [命中音](../../assets/audio/se/se_chip_contact.wav)
 

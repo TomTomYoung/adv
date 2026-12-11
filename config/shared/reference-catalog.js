@@ -71494,6 +71494,21 @@ export const referenceData={
       "se_skill_thrust": {
         "name": "穿突・鋼の芯"
       },
+      "se_skill_dagger": {
+        "name": "短剣の食い込み"
+      },
+      "se_skill_spear": {
+        "name": "槍の押し込み"
+      },
+      "se_skill_fist": {
+        "name": "拳の重い一発"
+      },
+      "se_skill_staff": {
+        "name": "杖の木の胴鳴り"
+      },
+      "se_skill_axe": {
+        "name": "斧の打ち下ろし"
+      },
       "se_skill_volley": {
         "name": "連射・三本矢"
       },
@@ -71550,21 +71565,6 @@ export const referenceData={
       },
       "se_skill_drain": {
         "name": "吸収・逆流"
-      },
-      "se_skill_dagger": {
-        "name": "短剣の食い込み"
-      },
-      "se_skill_spear": {
-        "name": "槍の押し込み"
-      },
-      "se_skill_fist": {
-        "name": "拳の重い一発"
-      },
-      "se_skill_staff": {
-        "name": "杖の木の胴鳴り"
-      },
-      "se_skill_axe": {
-        "name": "斧の打ち下ろし"
       },
       "se_enemy_fall": {
         "name": "撃破時の落下音"
@@ -71703,6 +71703,9 @@ export const referenceData={
       },
       "se_bone_revive": {
         "name": "骸骨の復活・コツ、コツ、ゴトッ"
+      },
+      "se_skill_spark": {
+        "name": "技能の閃き・ピコーン"
       }
     },
     "presentation": {
@@ -105068,6 +105071,13 @@ export const referenceData={
         "se_bone_revive"
       ]
     },
+    "sounds/se_skill_spark": {
+      "file": "presentation.json",
+      "path": [
+        "sounds",
+        "se_skill_spark"
+      ]
+    },
     "effects/hit_shake": {
       "file": "presentation.json",
       "path": [
@@ -111501,7 +111511,8 @@ export const referenceData={
       "se_skill_sleep_pollen": "assets/audio/battle-phrases/v1/se_skill_sleep_pollen.wav",
       "se_skill_purify_bell": "assets/audio/battle-phrases/v1/se_skill_purify_bell.wav",
       "se_skill_blood_pulse": "assets/audio/battle-phrases/v1/se_skill_blood_pulse.wav",
-      "se_bone_revive": "assets/audio/se/se_bone_revive.wav"
+      "se_bone_revive": "assets/audio/se/se_bone_revive.wav",
+      "se_skill_spark": "assets/audio/se/se_skill_spark.wav"
     }
   }
 };

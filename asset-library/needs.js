@@ -9,7 +9,7 @@ export const needs=[
   ['物理攻撃','短剣の近接刺突と槍の踏み込み','実装済み','短剣は密度の高い短い一打、槍は穂先が当たったあとの低い押し込み。通常命中を分け、技能に残る旧共通音も比較できます。',['se_skill_dagger','se_skill_spear','se_skill_thrust']],
   ['物理攻撃','拳・杖・斧の通常命中','実装済み','拳は金属の響きを省いた衝撃、杖は乾いた木の胴鳴り、斧は刃が掛かったあとに沈む重い一打。技能に残る旧共通音も比較できます。',['se_skill_fist','se_skill_staff','se_skill_axe','se_skill_smash']],
   ['物理攻撃','受け流し成功の専用音','新規候補','盾で止めた鈍い防御音に対し、刃が外側に流れたことを短い金属の擦過音で伝える候補です。',['se_guard','profiles/material_metal']],
-  ['場面・操作','戦闘中に技を閃いた瞬間','試聴・採用待ち','初めて閃いた行動の着弾前に鳴る専用SEを5案試作。会心・レベルアップ・集中音との比較と、3方式での戦闘試聴ができます。',['se_skill_focus','se_complete','profiles/critical'],{label:'閃き5案を試聴する',url:'assets/audio/auditions/skill-spark/index.html'}],
+  ['場面・操作','戦闘中に技を閃いた瞬間','実装済み','習得者の位置で「ピコーン」が一度鳴ります。採用音と試作5案を単音・戦闘中の両方で試聴できます。',['se_skill_spark'],{label:'閃きの試聴室',url:'assets/audio/auditions/skill-spark/index.html'}],
   ['魔法・状態','攻撃魔法の詠唱と着弾','実装済み','味方・敵の詠唱に続けて、炎・氷・雷の命中音と画像を確認します。',['timelines/ally_attack_cast_start','timelines/enemy_attack_cast_start','se_skill_fire','se_skill_ice','se_skill_bolt','effects/fire_burst','effects/ice_shards','effects/lightning_arc']],
   ['魔法・状態','広域魔法・水・土・光・闇・毒','実装済み','強い炎・氷・雷の音と、水流、根、光、影、毒の各技能音です。',['se_skill_inferno','se_skill_glacier','se_skill_storm','se_skill_tide','se_skill_root','se_skill_light','se_skill_shadow','se_skill_venom']],
   ['魔法・状態','回復・浄化・結界・吸収','実装済み','回復の広がりや解除の瞬間を、支援詠唱と効果発生の順で聞き分けます。',['timelines/ally_cast_start','se_skill_heal','se_skill_cleanse','se_skill_ward','se_skill_drain','particles/cleanse_release']],

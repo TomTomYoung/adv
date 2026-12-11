@@ -49,7 +49,7 @@ function load(next,nextLayout=layout){
     else nextEngine=createTesterEngine(base,candidate,{manualTurns:false});
     config=candidate;engine=nextEngine;setLayout(nextLayout);
     const message=config.example==='skill-spark'
-      ? `候補${config.sound.toUpperCase()}（${config.mode}）。音を入れてアダの「攻撃」で練習相手を選ぶと、閃光斬りを閃きます。`
+      ? `${config.sound && config.sound !== 'adopted' ? '候補' + config.sound.toUpperCase() : '採用音・ピコーン'}（${config.mode}）。音を入れてアダの「攻撃」で練習相手を選ぶと、閃光斬りを閃きます。`
       : `${config.mode}を本編の画面へロードしました。敵は自動で行動します。`;
     status(message);reply('loaded',message);return true;
   }catch(error){status(error.message);reply('error',error.message);return false;}
@@ -75,7 +75,7 @@ try{
   else{
     const params=new URLSearchParams(location.search);
     if(params.get('trial')==='skill-spark'){
-      load({example:'skill-spark',mode:params.get('mode')??'classic',sound:params.get('sound')});
+      load({example:'skill-spark',mode:params.get('mode')??'classic',sound:params.get('sound')??'adopted'});
     }else if(params.get('trial')==='frontline'){
       document.body.classList.add('frontline-trial');
       const controls=$('playtest-controls'),settings=document.createElement('details');
