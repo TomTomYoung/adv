@@ -1,5 +1,9 @@
 # 実装引き継ぎ
 
+## 2026-12-12　地域別の探索曲
+
+[国境宿場・旧王領・サロメの3曲を試聴](../sound-library.html?kind=bgm&search=explore_#catalog)。町、街道、周辺の迷宮で曲を切り替え、戦闘終了時にはその地域の曲に戻ります。AIMusicの編集譜は [assets/source/audio](../assets/source/audio/)、再生成は `node tools/assets/render-regional-music.mjs`。次の音の候補は[国境回廊・市場・水路・湖岸の環境音](../asset-library.html#needs)です。
+
 ## 2026-12-12　戦闘罠の設置・発動・解除
 
 [3音の試聴と発音条件](ui/SE_CATALOG.md)を追加しました。設置、自然発動・強制誘発、ダミーを含む解除に対応しています。再生成は `python3 tools/assets/generate-skill-sounds.py --only battle-traps`。

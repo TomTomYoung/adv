@@ -1,3 +1,4 @@
+import {regionalTracks} from './core/regional-music.js';
 import {GameAudio} from './application/audio.js';
 import {freshFeedback,playBattleCue} from './core/feedback.js';
 import {defaultPresentation as design} from './presentation-presets.js';
@@ -169,7 +170,7 @@ try{
     ...Object.entries(design.profiles).map(([id,p])=>({kind:'synth',id,name:p.name,use:profileDuration(p)+' ms'})),
     ...samplesList.map(({id,name,use,file})=>({kind:'sample',id,name,use,url:sampleFolder+file})),
     ...Object.entries(sounds).map(([id,s])=>({kind:'se',id,url:assets.audio[s.asset],use:plan.sounds[id]?.use??''})),
-    ...Object.entries(assets.audio).filter(([id])=>!samples.has(id)).map(([id,url])=>({kind:'bgm',id,url,name:({exploration:'探索',battle:'戦闘'})[id]??id,use:'本編で使用する背景音楽'})),
+    ...Object.entries(assets.audio).filter(([id])=>!samples.has(id)).map(([id,url])=>({kind:'bgm',id,url,name:({exploration:'探索',battle:'戦闘',...regionalTracks})[id]??id,use:'本編で使用する背景音楽'})),
     {kind:'bgm',id:'exploration_original',name:'探索（初版）',url:'assets/audio/exploration.ogg',use:'音量調整前の原音'},
     {kind:'bgm',id:'battle_original',name:'戦闘（初版）',url:'assets/audio/battle.ogg',use:'音量調整前の原音'}
   ];
