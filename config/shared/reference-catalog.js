@@ -71709,6 +71709,15 @@ export const referenceData={
       },
       "se_skill_parry_contact": {
         "name": "受け流し・刃の擦過音"
+      },
+      "se_skill_trap_set": {
+        "name": "戦闘罠の設置・カチ、カチッ"
+      },
+      "se_skill_trap_trigger": {
+        "name": "戦闘罠の発動・バチン"
+      },
+      "se_skill_trap_disarm": {
+        "name": "戦闘罠の解除・スッ、コト"
       }
     },
     "presentation": {
@@ -105088,6 +105097,27 @@ export const referenceData={
         "se_skill_parry_contact"
       ]
     },
+    "sounds/se_skill_trap_set": {
+      "file": "presentation.json",
+      "path": [
+        "sounds",
+        "se_skill_trap_set"
+      ]
+    },
+    "sounds/se_skill_trap_trigger": {
+      "file": "presentation.json",
+      "path": [
+        "sounds",
+        "se_skill_trap_trigger"
+      ]
+    },
+    "sounds/se_skill_trap_disarm": {
+      "file": "presentation.json",
+      "path": [
+        "sounds",
+        "se_skill_trap_disarm"
+      ]
+    },
     "effects/hit_shake": {
       "file": "presentation.json",
       "path": [
@@ -111523,7 +111553,10 @@ export const referenceData={
       "se_skill_blood_pulse": "assets/audio/battle-phrases/v1/se_skill_blood_pulse.wav",
       "se_bone_revive": "assets/audio/se/se_bone_revive.wav",
       "se_skill_spark": "assets/audio/skill-spark/v9/se_skill_spark.wav",
-      "se_skill_parry_contact": "assets/audio/se/se_skill_parry_contact.wav"
+      "se_skill_parry_contact": "assets/audio/se/se_skill_parry_contact.wav",
+      "se_skill_trap_set": "assets/audio/se/se_skill_trap_set.wav",
+      "se_skill_trap_trigger": "assets/audio/se/se_skill_trap_trigger.wav",
+      "se_skill_trap_disarm": "assets/audio/se/se_skill_trap_disarm.wav"
     }
   }
 };

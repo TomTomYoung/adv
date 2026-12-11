@@ -19,8 +19,9 @@ export function describeTarget(engine,key='scene'){
 export function emitFeedback(engine,{effects=[],sound=null,targets=['scene'],source,at=engine.feedback.clock,gain=1,phase,action,attackStart,castStart,timeline}){
   const f=engine.feedback;
   if(f.events.length>=64){
-    // Optional monster tells must never displace a resolved strike.
-    const optional=f.events.findLastIndex(event=>event.phase==='habit');
+    // Additional trap sounds and monster tells must never displace a resolved strike.
+    if(phase==='trap')return;
+    const optional=f.events.findLastIndex(event=>event.phase==='habit'||event.phase==='trap');
     if(optional<0)throw Error('一度の演出数が多すぎます');
     f.events.splice(optional,1);
   }

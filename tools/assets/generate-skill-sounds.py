@@ -361,6 +361,30 @@ def slam(clip, at, length, weight=1):
     clip.layer('noise', at + 2, length * .38, 4200, 650, weight, 2)
 
 
+def battle_trap_cues(destination):
+    # A ratchet catching twice, a loaded spring snapping, a latch lifted free.
+    setting = Clip('trap_set')
+    for at, pitch, gain in [(0, 1450, .35), (43, 1890, .58)]:
+        setting.layer('noise', at, 16, 6000, 2100, gain, 2.1)
+        setting.layer('triangle', at + 2, 32, pitch, pitch * .77, gain * .53, 3)
+    setting.layer('sine', 46, 62, 520, 340, .23, 3)
+    setting.save(destination)
+
+    spring = Clip('trap_trigger')
+    spring.layer('noise', 0, 66, 9300, 820, .80, 2.6)
+    spring.layer('pulse', 3, 93, 860, 170, .50, 2.8, .29)
+    spring.layer('bell', 9, 116, 1210, 1060, .22, 3)
+    spring.layer('sine', 15, 122, 280, 84, .62, 3)
+    spring.save(destination)
+
+    release = Clip('trap_disarm')
+    release.layer('noise', 0, 95, 1250, 3600, .35, .8, smooth_edges_ms=(21, 16))
+    release.layer('sine', 12, 86, 930, 1120, .27, 1.8, smooth_edges_ms=(16, 14))
+    release.layer('noise', 115, 18, 4800, 1800, .38, 3)
+    release.layer('sine', 116, 70, 720, 540, .30, 3)
+    release.save(destination)
+
+
 def parry_contact(destination):
     clip = Clip('parry_contact')
     # Contact edge, moving scrape and two short inharmonic steel resonances.
@@ -418,7 +442,7 @@ def attack_phrases(destination):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--only', choices=('weapon-contacts', 'previous-weapon-contacts', 'attack-phrases', 'monster-magic-phrases', 'skill-sparks', 'skill-spark', 'spark-timbres', 'parry-contact'))
+    parser.add_argument('--only', choices=('weapon-contacts', 'previous-weapon-contacts', 'attack-phrases', 'monster-magic-phrases', 'skill-sparks', 'skill-spark', 'spark-timbres', 'parry-contact', 'battle-traps'))
     parser.add_argument('--output', type=Path)
     args = parser.parse_args()
     if args.only == 'previous-weapon-contacts' and args.output is None:
@@ -429,7 +453,9 @@ if __name__ == '__main__':
     destination.mkdir(parents=True, exist_ok=True)
     phrase_dir = DEST.parent / 'attack-phrases/v2'
     new_phrases = DEST.parent / 'battle-phrases/v1'
-    if args.only == 'parry-contact':
+    if args.only == 'battle-traps':
+        battle_trap_cues(destination)
+    elif args.only == 'parry-contact':
         parry_contact(destination)
     elif args.only == 'spark-timbres':
         from spark_timbres import render
@@ -452,6 +478,7 @@ if __name__ == '__main__':
         if args.only is None:
             restore_weapon_contacts(destination)
             render_adopted_spark()
+            battle_trap_cues(destination)
             parry_contact(destination)
             physical()
             elemental()

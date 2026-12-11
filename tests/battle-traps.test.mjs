@@ -12,6 +12,9 @@ import {recordDefeated} from '../src/core/records.js';
 import {reviveBones} from '../src/core/feigned-death.js';
 import {shiftingDungeonData} from '../src/core/shifting-dungeon.js';
 import {setBattleTrap} from '../src/core/battle-traps.js';
+import {beginFeedback} from '../src/core/feedback.js';
+import {projectGame} from '../src/application/projection.js';
+import {trapRoundEnd} from '../src/core/battle-trap-effects.js';
 import {trapSkillChoices} from '../src/core/trap-skills.js';
 
 const beetle='stone_beetle',slinger='goblin_5_slinger',trapper='goblin_5_trapper',dummy='kagaribi_soot_rat';
@@ -363,6 +366,27 @@ function induce(g,trap) {
 }
 
 for(const mode of ['classic','grid','frontline']){
+  test(mode+' 設置・発動・解除の音は処理成立時だけ鳴り、試聴WAVに解決される',()=>{
+    const g=trial(mode,[dummy]),s=g.state,nio=s.actors.nio;
+    function assertCue(kind){
+      const events=projectGame(g).feedback.events.filter(e=>e.phase==='trap');
+      if(!kind){assert.deepEqual(events,[]);return;}
+      assert.equal(events.length,1);
+      assert.equal(events[0].sound.url,'assets/audio/se/se_skill_trap_'+kind+'.wav');
+      assert.deepEqual(events[0].targets.map(t=>t.key),['actor:nio']);
+    }
+    nioCast(g,'trap_barb');assertCue('set');
+    const trap=s.battle.traps[0];
+    enemyTurn(g,s.battle.enemies[0]);assertCue('trigger');assert.deepEqual(trap.needles,[2]);
+    assert.ok(induce(g,trap));assertCue('trigger');assert.deepEqual(trap.needles,[1]);
+    assert.ok(induce(g,trap));assertCue('trigger');assert.equal(s.battle.traps,undefined);
+    assert.equal(induce(g,trap),false);assertCue(null);
+    nioCast(g,'trap_dummy');assertCue('set');
+    next(g,nio);assert.equal(g.dispatch({type:'battle',action:'skill',skill:'trap_dummy'}),false);assertCue(null);
+    reload(g);assertCue(null);
+    for(let left=2;left>=0;left--){nioCast(g,'battle_disarm');assertCue('disarm');}
+    next(g,g.state.actors.nio);assert.equal(g.dispatch({type:'battle',action:'skill',skill:'battle_disarm'}),false);assertCue(null);
+  });
   test(mode+' 罠誘発で選んだ返し針だけが空振りし、水の鈴を選ぶと敵味方の油が消える',()=>{
     const g=trial(mode,[dummy]),s=g.state,nio=s.actors.nio,foe=s.battle.enemies[0];
     setBattleTrap(g,foe,foe,'trap_barb');setBattleTrap(g,foe,foe,'trap_barb');
@@ -435,4 +459,17 @@ test('ゴブリン罠師は本物の前にダミーを解除し、高Lvでは自
   enemyTurn(g,gob);
   assert.ok(s.battle.traps.includes(net));
   assert.equal(s.battle.traps.find(t=>t.owner===unitKey(gob)&&t.skill==='trap_dummy')?.remaining,3);
+});
+
+test('罠の上書き・期限切れは解除音を出さず、同時設置は両方の位置を1音にまとめる',()=>{
+  const g=trial('classic',[dummy]),a=g.state.actors.nio,e=g.state.battle.enemies[0];
+  beginFeedback(g);
+  setBattleTrap(g,a,a,'trap_barb');setBattleTrap(g,e,e,'trap_dummy');
+  const cues=()=>g.feedback.events.filter(v=>v.phase==='trap');
+  assert.equal(cues().length,1);
+  assert.deepEqual(cues()[0].targets.map(t=>t.key),[unitKey(a),unitKey(e)]);
+  beginFeedback(g);setBattleTrap(g,a,a,'trap_net');
+  assert.deepEqual(cues().map(v=>v.sound),['se_skill_trap_set']);
+  beginFeedback(g);g.state.battle.traps.find(t=>t.skill==='trap_dummy').expires=g.state.battle.round;
+  trapRoundEnd(g,()=>{});assert.deepEqual(cues(),[]);
 });

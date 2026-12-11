@@ -1,5 +1,9 @@
 # 実装引き継ぎ
 
+## 2026-12-12　戦闘罠の設置・発動・解除
+
+[3音の試聴と発音条件](ui/SE_CATALOG.md)を追加しました。設置、自然発動・強制誘発、ダミーを含む解除に対応しています。再生成は `python3 tools/assets/generate-skill-sounds.py --only battle-traps`。
+
 ## 2026-12-12　受け流し成功の専用音
 
 [受け流しのWAV](../assets/audio/se/se_skill_parry_contact.wav)を物理ダメージの軽減が成立した着弾に割り当てました。通常防御と反撃の受け返しには従来の音が鳴ります。再生成は `python3 tools/assets/generate-skill-sounds.py --only parry-contact`。次の戦闘音候補は[戦闘罠の設置・誘発・解除](../asset-library.html#needs)です。

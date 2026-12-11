@@ -8,7 +8,7 @@ import {applyStatus,hasActiveStatus} from './status-effects.js';
 import {hasMonsterHabit,MONSTER_HABITS} from './monster-habits.js';
 import {abilityCategory} from './ability-category.js';
 
-import {units,unit,name,enemySide,hostile,traps,spec,owned,remove,trigger} from './battle-trap-state.js';
+import {units,unit,name,enemySide,hostile,traps,spec,owned,remove,trapCue,trigger} from './battle-trap-state.js';
 import {advancedTrapLabel,afterMarkedAttack,settleMarkedTarget,advancePendulum,fireBeacon,finishHitEffects,returnStrike,spreadLegacyPoison} from './battle-trap-effects.js';
 
 export function disarmBattleTrap(engine, source) {
@@ -17,6 +17,7 @@ export function disarmBattleTrap(engine, source) {
   const side=enemyTraps.length?enemyTraps:list;
   const trap=side.find(t=>t.skill==='trap_dummy')??side[0];
   if(!trap)return;
+  trapCue(engine,'se_skill_trap_disarm',trap.target);
   if(trap.skill==='trap_dummy'){
     if(--trap.remaining===0)remove(engine.state,trap);
     engine.state.battle.log.push(name(engine,source)+'はダミー罠を1基解除した。残り'+trap.remaining+'基。');
@@ -65,12 +66,14 @@ function placeTrap(engine,owner,target,id,prepared) {
   if(kind==='dummy'){
     const remaining=3;
     (s.battle.traps??=[]).push({owner:unitKey(owner),target:unitKey(owner),skill:id,remaining,expires:s.battle.round+TRAP_DURATION.dummy-1});
+    trapCue(engine,'se_skill_trap_set',unitKey(owner));
     s.battle.log.push(name(engine,owner)+'はダミー罠を'+remaining+'基仕掛けた。');
     return;
   }
   if(!prepared && previous?.prepared)return;
   if(!prepared && kind==='barb' && previous?.skill===id){
     (previous.needles??=[3]).push(3);
+    trapCue(engine,'se_skill_trap_set',previous.target);
     s.battle.log.push(name(engine,owner)+'は返し針を重ねた。残り'+previous.needles.length+'本。');
     return;
   }
@@ -89,6 +92,7 @@ function placeTrap(engine,owner,target,id,prepared) {
   if(kind==='pendulum'){t.towardEnemy=!Boolean(owner.instance);t.remaining=3;}
   if(kind==='beacon')t.remaining=3;
   (s.battle.traps??=[]).push(t);
+  trapCue(engine,'se_skill_trap_set',t.target);
   s.battle.log.push(name(engine,owner)+'は'+name(engine,target)+'に'+skill.name+'を仕掛けた。');
 }
 export function goblinTrap(engine,owner,allies,foes) {
@@ -182,6 +186,7 @@ export function bellBlocksDamage(engine,source,target,element,action) {
   const bell=traps(engine.state).find(t=>hostile(t,source) && spec(engine,t).trap==='bell' && spec(engine,t).element===element && !t.charged);
   if(!bell)return false;
   if(element==='lightning'){
+    trigger(engine,bell,false);
     bell.charged=true;bell.expires=engine.state.battle.round+1;
     engine.state.battle.log.push('雷の鈴が雷を受け止めた。次の魔法を敵味方どちらでも最大6MP肩代わりする。');
   }else{
@@ -251,7 +256,7 @@ function releaseBarbs(engine,t,source,strike){
     if(uses>1 && engine.random()>=.2)remaining.push(uses-1);
   }
   t.needles=remaining;
-  if(!remaining.length)trigger(engine,t);
+  trigger(engine,t,!remaining.length);
 }
 export function viseStopsCover(engine,cover) {
   if(!guarded(engine.state.battle,cover))return false;
@@ -322,6 +327,7 @@ export function induceBattleTrap(engine,source,t,strike,ignite) {
       break;
     case 'bell':
       if(element==='lightning' && !t.charged){
+        trigger(engine,t,false);
         t.charged=true;t.expires=s.battle.round+1;
         log('雷の鈴に電気がたまった。次の魔法の消費MPを最大6肩代わりする。');
       }else{
@@ -345,7 +351,7 @@ export function induceBattleTrap(engine,source,t,strike,ignite) {
       break;
     case 'chime':
       if(t.charged)trigger(engine,t);
-      else{t.charged=true;log('小鐘が鳴った。'+name(engine,target)+'が次に使う魔法の消費MPを最大12肩代わりする。');}
+      else{trigger(engine,t,false);t.charged=true;log('小鐘が鳴った。'+name(engine,target)+'が次に使う魔法の消費MPを最大12肩代わりする。');}
       break;
     case 'cup': {
       const ally=units(s).filter(u=>!hostile(t,u)&&battleAlive(s,u)).sort((a,b)=>a.hp/maxHp(engine,a)-b.hp/maxHp(engine,b))[0];
@@ -367,7 +373,7 @@ export function induceBattleTrap(engine,source,t,strike,ignite) {
       else log('札に反撃者が記録されていない。');
       break;
     case 'ring':
-      if(!t.partner || --t.remaining===0)trigger(engine,t);
+      trigger(engine,t,!t.partner || --t.remaining===0);
       log('留め輪が鳴った。分けるダメージがなく、誰のHPも減らなかった。');
       break;
     case 'net': case 'siphon': case 'soot': case 'snare': case 'vise':

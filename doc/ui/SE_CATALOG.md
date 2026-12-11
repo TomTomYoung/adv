@@ -2,7 +2,9 @@
 
 音符・波形・音量変化・重ね方の記述例と追加合成音の全プリセットは[音・戦闘演出の記述形式](SOUND_AND_EFFECT_FORMAT.md)を参照してください。
 
-2026-12-12現在、本編の収録SEは109種（OGG 29種、WAV 80種）です。戦闘中に初めて技を閃くと、行動の着弾前に「ピコーン」が一度鳴ります。[閃きの採用音・試作5案・戦闘試聴](../../assets/audio/auditions/skill-spark/index.html)
+2026-12-12現在、本編の収録SEは112種（OGG 29種、WAV 83種）です。戦闘中に初めて技を閃くと、行動の着弾前に「ピコーン」が一度鳴ります。[閃きの採用音・試作5案・戦闘試聴](../../assets/audio/auditions/skill-spark/index.html)
+
+戦闘罠には[設置](../../assets/audio/se/se_skill_trap_set.wav)、[発動・強制誘発](../../assets/audio/se/se_skill_trap_trigger.wav)、[解除](../../assets/audio/se/se_skill_trap_disarm.wav)の3音があります。ダミー3基を置くときはまとめて1回、外すときは1基ごとに解除音が鳴ります。期限切れや置き換えでは解除音は鳴りません。
 
 受け流しや払いの構えで一撃の物理成分を軽減したとき、刃が滑る短い金属音が鳴ります。連撃では構えを消費した一撃に対応します。[受け流しのWAV](../../assets/audio/se/se_skill_parry_contact.wav) ／ [通常防御のOGG](../../assets/audio/se/se_guard.ogg)
 
