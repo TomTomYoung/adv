@@ -1,5 +1,9 @@
 # 実装引き継ぎ
 
+## 2026-12-11　閃き音の第7版を保存し、10音色を試作
+
+本編の保存版は[第7版のWAV](../assets/audio/skill-spark/v7/se_skill_spark.wav)と[合成原稿](../assets/source/audio/skill-spark-pepekoon-v7.json)です。[音色の試聴室](../assets/audio/auditions/skill-spark/timbres/index.html)で新しい10音色を同じフレーズで比較できます。各案は素の音と残響ありの2通りで、同じ音量係数を使っています。[新音色の原稿](../assets/source/audio/skill-spark-timbres-v1.json)から `python3 tools/assets/generate-skill-sounds.py --only spark-timbres` でWAV、試聴ページ、オフライン用ZIPを再生成できます。
+
 ## 2026-12-11　技能の閃き音「ペペコーン↑」を本編に採用
 
 [閃きの試聴室](../assets/audio/auditions/skill-spark/index.html)でA・針先の火花、B・巻きばね、C・硝子のしずく、D・ひらめきの木片、E・焦点を試聴できます。会心第4版、レベルアップ、構え・照準の現行音も同じ画面で再生できます。各案のWAVと[編集原稿](../assets/source/audio/skill-spark-v1.json)を保存しました。採用版は試作5案とは別に制作した[ペペコーン↑ 第7版](../assets/audio/skill-spark/v7/se_skill_spark.wav)です。最初の二音を短く区切り、三音目は485 Hzからせり上がって細かく揺れる高音に移ります。570 msで直接音が終わり、そのあと960 msの残響が続きます。試聴室で前版と比較できます。戦闘中に鳴らすタイミングの参考は[SFC版ロマサガ2の戦闘映像（7分19秒から）](https://archive.org/download/knbnitkrs_Romancing_SaGa_2_in_1.08.30.85/romancingsaga2-tas-knbnitkr.mp4#t=439)です。

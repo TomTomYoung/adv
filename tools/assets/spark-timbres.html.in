@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>閃き音・10音色の試聴室</title>
+<style>
+:root{color-scheme:dark;--bg:#15191e;--panel:#20262c;--ink:#f1f2ec;--dim:#c0c7c4;--line:#46504f;--link:#c6e9d3}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;margin:0}
+main{max-width:58rem;margin:auto;padding:2rem clamp(1rem,4vw,3rem) 4rem}h1{font-size:clamp(1.7rem,4vw,2.6rem);margin:0}h2{font-size:1.08rem;margin:0}p{color:var(--dim);margin:.3rem 0}
+a{color:var(--link);text-underline-offset:.2em}fieldset{display:flex;gap:1.5rem;flex-wrap:wrap;border:0;margin:1rem 0;padding:0}legend{color:var(--dim);padding:0;margin-bottom:.35rem}
+.reel{display:grid;align-items:center;gap:.7rem;border:1px solid var(--line);background:var(--panel);border-radius:.65rem;padding:.9rem 1rem;margin:1rem 0}
+.reel audio{width:min(100%,32rem)}article{border-top:1px solid var(--line);padding:.9rem 0;display:grid;grid-template-columns:1fr minmax(13rem,17rem) 4.8rem;gap:1rem;align-items:center}
+article p{font-size:.88rem}article audio{width:100%;height:2.45rem}.num{color:var(--dim);font:normal .83em ui-monospace,monospace;margin-right:.65rem}label{cursor:pointer}input{accent-color:var(--link)}
+@media(max-width:600px){article{grid-template-columns:1fr auto;gap:.5rem}article div{grid-column:1/-1}}
+</style>
+<main>
+<h1>閃き音・10音色の試聴室</h1>
+<p>すべて同じ「ペ・ペ・キュイィィン↑」を別の音源で合成しています。</p>
+<section class="reel" aria-label="10案の通し試聴">
+<strong>01から10まで通して聴く（素の音）</strong>
+<audio controls preload="none" aria-label="素の音・10案の通し試聴" src="ADV-spark-10.wav"></audio>
+<div><a href="ADV-spark-10.zip" download id="bundle">全10案をまとめて保存（ZIP）</a></div>
+</section>
+<fieldset><legend>個別試聴</legend>
+<label><input type="radio" name="mix" value="dry" checked> 素の音</label><label><input type="radio" name="mix" value="room"> 残響あり</label>
+</fieldset>
+<!-- voices -->
+</main>
+<script>
+const rows = [...document.querySelectorAll('article')];
+const players = [...document.querySelectorAll('audio')];
+for (const player of players) {
+  player.addEventListener('play', () => {
+    for (const other of players) if (other !== player && !other.paused) other.pause();
+  });
+}
+for (const input of document.querySelectorAll('input[name="mix"]')) {
+  input.addEventListener('change', () => {
+    const active = rows.find(row => !row.querySelector('audio').paused);
+    for (const row of rows) {
+      const player = row.querySelector('audio');
+      const path = 'se_skill_' + row.dataset.id + '-' + input.value + '.wav';
+      player.src = path;
+      row.querySelector('a').href = path;
+    }
+    if (active) active.querySelector('audio').play().catch(() => {});
+  });
+}
+if (location.protocol === 'file:') document.getElementById('bundle').hidden = true;
+</script>
+</html>
