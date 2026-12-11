@@ -94,7 +94,7 @@ for(const mode of ['classic','grid','frontline']){
     actor.weaponTypeUses={sword:14};actor.learnedSkills=['weapon_sword_cut'];g.random=()=>.02;
     attack(g);
     const events=projectGame(g).feedback.events;
-    const cue=events.filter(event=>event.sound?.url==='assets/audio/se/se_skill_spark.wav');
+    const cue=events.filter(event=>event.sound?.url==='assets/audio/skill-spark/v2/se_skill_spark.wav');
     assert.equal(cue.length,1);
     assert.ok(actor.learnedSkills.includes('spark_sword_flash'));
     assert.deepEqual(cue[0].targets.map(target=>target.key),['actor:ada']);

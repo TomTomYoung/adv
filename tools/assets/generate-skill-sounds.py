@@ -21,15 +21,16 @@ class Clip:
         self.samples = []
         self.random = Random(name)
 
-    def layer(self, wave_type, start_ms, length_ms, pitch, end_pitch, gain, decay=2, duty=.25):
+    def layer(self, wave_type, start_ms, length_ms, pitch, end_pitch, gain, decay=2, duty=.25, glide_ms=None):
         offset = round(start_ms * RATE / 1000)
         frames = round(length_ms * RATE / 1000)
+        glide_frames = frames if glide_ms is None else max(1, round(glide_ms * RATE / 1000))
         self.samples.extend([0.] * max(0, offset + frames - len(self.samples)))
         phase = low = previous = 0.
         value = self.random.uniform(-1, 1)
         for i in range(frames):
             t = i / frames
-            hz = pitch * (end_pitch / pitch) ** t
+            hz = pitch * (end_pitch / pitch) ** min(i / glide_frames, 1)
             phase += hz / RATE
             if phase >= 1:
                 phase -= 1
@@ -220,8 +221,10 @@ def render_recipe(name, recipe, destination):
     return clip.save(destination)
 
 
-def render_adopted_spark(destination):
-    score = DEST.parents[1] / 'source/audio/skill-spark-pikoon-v1.json'
+def render_adopted_spark(destination=None):
+    destination = destination or DEST.parent / 'skill-spark/v2'
+    destination.mkdir(parents=True, exist_ok=True)
+    score = DEST.parents[1] / 'source/audio/skill-spark-pikoon-v2.json'
     recipe = json.loads(score.read_text(encoding='utf-8'))
     return render_recipe('spark', recipe['operations'], destination)
 
@@ -351,7 +354,7 @@ if __name__ == '__main__':
     phrase_dir = DEST.parent / 'attack-phrases/v2'
     new_phrases = DEST.parent / 'battle-phrases/v1'
     if args.only == 'skill-spark':
-        render_adopted_spark(destination)
+        render_adopted_spark(args.output)
     elif args.only == 'skill-sparks':
         scores = DEST.parents[1] / 'source/audio/skill-spark-v1.json'
         folder = args.output or DEST.parent / 'auditions/skill-spark'
@@ -367,7 +370,7 @@ if __name__ == '__main__':
     else:
         if args.only is None:
             restore_weapon_contacts(destination)
-            render_adopted_spark(destination)
+            render_adopted_spark()
             physical()
             elemental()
             support()
