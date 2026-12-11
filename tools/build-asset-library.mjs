@@ -159,6 +159,9 @@ for (const [index,edition] of ['e1','e2'].entries()) {
   for (const skill of Object.values(data.skills)) {
     if (skill.learn?.mode === 'spark') sound('se_skill_spark', '閃き・' + skill.name + 'を初めて習得');
   }
+  sound('se_skill_trap_set','戦闘・罠を設置');
+  sound('se_skill_trap_trigger','戦闘・罠の自然発動と強制誘発');
+  sound('se_skill_trap_disarm','戦闘・本物またはダミーを解除');
   sound('se_skill_parry_contact','戦闘・受け流しで物理ダメージを軽減したとき');
   sound('se_guard','戦闘・攻撃を防御したとき');sound('se_enemy_fall','戦闘・対象を倒したとき');effect('fade_out','戦闘・撃破時の消失');
   sound('se_skill_ward_absorb','戦闘・イージスフィールドで飛び道具を無効化');

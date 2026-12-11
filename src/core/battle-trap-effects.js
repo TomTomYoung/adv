@@ -38,7 +38,7 @@ export function swingPendulum(engine,source,guard) {
 }
 export function advancePendulum(engine,t){
   t.towardEnemy=!t.towardEnemy;
-  if(--t.remaining===0)trigger(engine,t);
+  trigger(engine,t,--t.remaining===0);
 }
 export function turnFork(engine,source) {
   const t=find(engine,'fork',t=>hostile(t,source));
@@ -118,7 +118,7 @@ export function afterMarkedAttack(engine,source,targets,results,contact,strike) 
       if(!loss)continue;
       const other=unit(s,key===t.target?t.partner:t.target), damage=Math.floor(loss*.6);
       if(battleAlive(s,other)){other.hp=Math.max(0,other.hp-damage);if(damage)wakeOnDamage(engine,other);s.battle.log.push(name(engine,other)+'に留め輪で'+damage+'。');}
-      if(--t.remaining===0||!battleAlive(s,victim)||!battleAlive(s,other))trigger(engine,t);
+      trigger(engine,t,--t.remaining===0||!battleAlive(s,victim)||!battleAlive(s,other));
     }
   }
 }
@@ -177,6 +177,7 @@ export function trapRoundEnd(engine,strike){
 }
 
 export function fireBeacon(engine,t,strike){
+  trigger(engine,t,false);
   const s=engine.state,target=unit(s,t.target);
   if(battleAlive(s,target)){
     const resist=target.resist??engine.data.actors[target.id]?.resist??{};
