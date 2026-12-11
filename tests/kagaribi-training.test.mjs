@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import {gridTestData as data,newGridTestGame as newGame,drain,goTownLocation} from './helpers.mjs';
 import {GameEngine} from '../src/core/engine.js';
 import {skillPurchasePlan} from '../src/core/expedition.js';
-import {activeActor,battleSkillPlan,applySkill} from '../src/core/battle.js';
+import {activeActor,battleSkillPlan,applySkill,instinctCast} from '../src/core/battle.js';
+import {beginFeedback} from '../src/core/feedback.js';
+import {projectGame} from '../src/application/projection.js';
 import {addBuff,tickBuffs} from '../src/core/buffs.js';
 import {frontlineState} from '../src/core/frontline-lifecycle.js';
 import {validateSave} from '../src/core/save.js';
@@ -73,6 +75,40 @@ for(const mode of ['classic','grid','frontline'])test(`${mode}: parry grants sep
  const first=hit('physical'),second=hit('physical');assert.equal(first,Math.floor(second*.8));
  assert.equal(b.buffs.length,1);assert.equal(b.buffs[0].target,'actor:nio');
  tickBuffs(b,g.data);tickBuffs(b,g.data);assert.equal(b.buffs.length,0);assert.ok(other.hp>0);roundtrip(g);
+});
+for(const mode of ['classic','grid','frontline'])test(mode+' plays the parry contact on the hit that spends the ward',()=>{
+ const g=shop();start(g,mode);g.random=()=>.35;
+ const enemy=g.state.battle.enemies[0],a=g.state.actors.ada,other=g.state.actors.nio;
+ const parry='se_skill_parry_contact',soundPath=g.data.assets.audio[parry];
+ function strike(target,action='attack'){
+   beginFeedback(g);
+   instinctCast(g,enemy,target,action,'試験',null,false);
+   return g.feedback.events.filter(e=>e.sound===parry);
+ }
+ addBuff(g,'exp_parry80',a,a,'exp_parry_command');
+ assert.deepEqual(strike(a,{id:'attack',effects:[{type:'damage',amount:4,element:'fire'}]}),[]);
+ const battle=g.state.battle;
+ battle.guards=['ada'];battle.guardLevels={'actor:ada':3};
+ assert.deepEqual(strike(a),[]);
+ assert.ok(battle.buffs.some(b=>b.id==='exp_parry80'));
+ assert.ok(g.feedback.events.some(event=>event.sound==='se_guard'));
+ battle.guards=[];delete battle.guardLevels;
+ const contacts=strike([a,other]);
+ assert.equal(contacts.length,1);
+ assert.deepEqual(contacts[0].targets.map(t=>t.key),['actor:ada']);
+ const impact=g.feedback.events.find(e=>e.phase==='impact');
+ assert.ok(impact.sound && impact.sound!==parry);
+ assert.equal(contacts[0].at,impact.at);
+ assert.ok(projectGame(g).feedback.events.some(e=>e.sound?.url===soundPath));
+ assert.deepEqual(strike(a),[]);
+ addBuff(g,'weapon_cut_guard',a,a,'weapon_sword_cut');
+ g.data.skills.attack={...g.data.skills.attack,hitCount:2};
+ const double=strike(a);
+ assert.equal(double.length,1);
+ assert.equal(double[0],g.feedback.events.find(e=>e.phase==='impact'));
+ addBuff(g,'class_rearguard',a,a,'class_rearguard');
+ addBuff(g,'exp_parry80',a,a,'exp_parry_command');
+ assert.deepEqual(strike(a),[]);
 });
 test('parry keeps only the strongest reduction per hit, does not spend on complete guard, and protects only one hit in a series',()=>{
  const g=shop();unlock(g);g.dispatch({type:'job.change',actor:'ada',job:'knight'});for(const n of [1,2,3])buy(g,'ada','exp_parry_command',n);start(g);

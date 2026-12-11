@@ -1,5 +1,9 @@
 # 実装引き継ぎ
 
+## 2026-12-12　受け流し成功の専用音
+
+[受け流しのWAV](../assets/audio/se/se_skill_parry_contact.wav)を物理ダメージの軽減が成立した着弾に割り当てました。通常防御と反撃の受け返しには従来の音が鳴ります。再生成は `python3 tools/assets/generate-skill-sounds.py --only parry-contact`。次の戦闘音候補は[戦闘罠の設置・誘発・解除](../asset-library.html#needs)です。
+
 ## 2026-12-11　技能の閃き音にL05-02「小さなピ」を暫定採用
 
 [本編の第9版](../assets/audio/skill-spark/v9/se_skill_spark.wav)はAIMusicの試聴番号02と同じWAVです。[比較用ZIP](https://raw.githubusercontent.com/TomTomYoung/AIMusic/1739699e4b625dc319b614365395ead16637a38a/examples/brass-l05.zip)に原音と全10案の番号・編集内容・個別WAVを記録しました。[ADVの試聴室](../assets/audio/auditions/skill-spark/index.html)では第8版以前とも比較できます。

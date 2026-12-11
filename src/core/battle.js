@@ -402,7 +402,13 @@ function applySkillEffects(engine,source,target,skill,skillId,enemySource,itemId
         }
       }
       const physicalPart=parts.find(part=>part.element==='physical'&&part.damage>0);
-      if(physicalPart)physicalPart.damage*=consumePhysicalHitRate(engine.data,b,unitKey(target),dungeonBuffs(engine.data,s));
+      if(physicalPart){
+        const targetKey=unitKey(target);
+        physicalPart.damage*=consumePhysicalHitRate(engine.data,b,targetKey,dungeonBuffs(engine.data,s),()=>{
+          if(feedback)feedback.parried=true;
+          else emitFeedback(engine,{phase:'reaction',sound:'se_skill_parry_contact',targets:[targetKey]});
+        });
+      }
       if(parts.some(part=>part.damage>0)&&(b?.traps || trapAction?.bells)){
         const rate=trapDamageRate(engine,source,target,null,projectile,trapAction??{});
         for(const part of parts)part.damage*=rate;
@@ -1259,6 +1265,8 @@ function frontlineReact(engine,reactor,on,attacker){
       feedback.hit=!feedback.missed&&!feedback.blocked;results.push(feedback);
     }
   }
+  const parries=results.filter(hit=>hit.parried);
+  if(parries.length)emitFeedback(engine,{phase:'reaction',sound:'se_skill_parry_contact',targets:parries});
   finishHitEffects(engine,trapAction);
   if(b.traps)finishTrapAction(engine,reactor,actual,results,skill,rule.skill,null);
   if(wasOiled && skill.effects.some(e=>effectHasElement(e,'fire')))igniteOil(engine,reactor);

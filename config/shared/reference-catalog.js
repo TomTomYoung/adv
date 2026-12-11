@@ -71706,6 +71706,9 @@ export const referenceData={
       },
       "se_skill_spark": {
         "name": "技能の閃き・小さなピ（真鍮 L05-02）"
+      },
+      "se_skill_parry_contact": {
+        "name": "受け流し・刃の擦過音"
       }
     },
     "presentation": {
@@ -105078,6 +105081,13 @@ export const referenceData={
         "se_skill_spark"
       ]
     },
+    "sounds/se_skill_parry_contact": {
+      "file": "presentation.json",
+      "path": [
+        "sounds",
+        "se_skill_parry_contact"
+      ]
+    },
     "effects/hit_shake": {
       "file": "presentation.json",
       "path": [
@@ -111512,7 +111522,8 @@ export const referenceData={
       "se_skill_purify_bell": "assets/audio/battle-phrases/v1/se_skill_purify_bell.wav",
       "se_skill_blood_pulse": "assets/audio/battle-phrases/v1/se_skill_blood_pulse.wav",
       "se_bone_revive": "assets/audio/se/se_bone_revive.wav",
-      "se_skill_spark": "assets/audio/skill-spark/v9/se_skill_spark.wav"
+      "se_skill_spark": "assets/audio/skill-spark/v9/se_skill_spark.wav",
+      "se_skill_parry_contact": "assets/audio/se/se_skill_parry_contact.wav"
     }
   }
 };
