@@ -1,12 +1,12 @@
 # 実装引き継ぎ
 
-## 2026-12-11　技能の閃き音「ペペコーン」を本編に採用
+## 2026-12-11　技能の閃き音「ペペコーン↑」を本編に採用
 
-[閃きの試聴室](../assets/audio/auditions/skill-spark/index.html)でA・針先の火花、B・巻きばね、C・硝子のしずく、D・ひらめきの木片、E・焦点を試聴できます。会心第4版、レベルアップ、構え・照準の現行音も同じ画面で再生できます。各案のWAVと[編集原稿](../assets/source/audio/skill-spark-v1.json)を保存しました。採用版は試作5案とは別に制作した[ペペコーン 第4版](../assets/audio/skill-spark/v4/se_skill_spark.wav)です。同じ高さの短音を二回刻み、三打目で高い音を長く響かせます。試聴室には歴代3版を残しています。戦闘中に鳴らすタイミングの参考は[SFC版ロマサガ2の戦闘映像（7分19秒から）](https://archive.org/download/knbnitkrs_Romancing_SaGa_2_in_1.08.30.85/romancingsaga2-tas-knbnitkr.mp4#t=439)です。
+[閃きの試聴室](../assets/audio/auditions/skill-spark/index.html)でA・針先の火花、B・巻きばね、C・硝子のしずく、D・ひらめきの木片、E・焦点を試聴できます。会心第4版、レベルアップ、構え・照準の現行音も同じ画面で再生できます。各案のWAVと[編集原稿](../assets/source/audio/skill-spark-v1.json)を保存しました。採用版は試作5案とは別に制作した[ペペコーン↑ 第5版](../assets/audio/skill-spark/v5/se_skill_spark.wav)です。同じ高さの短音を二回刻み、三打目の余韻を960 Hzから1680 Hzまで上げて終えます。試聴室では第4版とも比較できます。戦闘中に鳴らすタイミングの参考は[SFC版ロマサガ2の戦闘映像（7分19秒から）](https://archive.org/download/knbnitkrs_Romancing_SaGa_2_in_1.08.30.85/romancingsaga2-tas-knbnitkr.mp4#t=439)です。
 
 各候補のClassic・Grid・Frontlineリンクは独立した試験戦闘です。剣の行動回数が14回のアダで通常攻撃を選ぶと、固定シードの15回目で閃光斬りの4%判定に成功します。着弾音の前に、選んだ候補を習得者の位置で一度鳴らします。練習相手はガードを選び、続けて再習得することはありません。
 
-原稿の各層には波形、発音時刻、長さ、開始・終了周波数、出力、減衰を記録しています。`python3 tools/assets/generate-skill-sounds.py --only skill-sparks`で5案を再生成できます。採用版は[専用原稿](../assets/source/audio/skill-spark-pepekoon-v4.json)から `python3 tools/assets/generate-skill-sounds.py --only skill-spark` で再生成します。本編の登録原本は `config/presentation.json` の `sounds.se_skill_spark`（gain 0.82、570 ms）です。`node tools/build-presentation.mjs` で配布用の音と素材の登録を更新します。
+原稿の各層には波形、発音時刻、長さ、開始・終了周波数、出力、減衰を記録しています。`python3 tools/assets/generate-skill-sounds.py --only skill-sparks`で5案を再生成できます。採用版は[専用原稿](../assets/source/audio/skill-spark-pepekoon-v5.json)から `python3 tools/assets/generate-skill-sounds.py --only skill-spark` で再生成します。本編の登録原本は `config/presentation.json` の `sounds.se_skill_spark`（gain 0.82、570 ms）です。`node tools/build-presentation.mjs` で配布用の音と素材の登録を更新します。
 
 ## 2026-12-10　骨が組み上がる復活音と会心第4版の編集原稿
 
