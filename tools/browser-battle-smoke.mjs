@@ -155,7 +155,7 @@ try{
         const forward=await p.locator('.movement-pad .forward').boundingBox();
         const x=forward.x+3,y=forward.y+forward.height-3;
         // Send the entire click burst without a save read or DOM inspection between clicks.
-        await p.mouse.click(x,y,{clickCount:6,delay:10});
+        await p.mouse.click(x,y,{clickCount:6});
         assert.equal(await p.evaluate(({x,y})=>document.elementFromPoint(x,y)?.closest('button')?.dataset.focus,{x,y}),'skill:attack','the old Forward corner really overlaps Attack');
         assert.equal(await p.locator('.frontline-targets').count(),0);
         assert.equal(await p.evaluate(()=>intents.filter(i=>i.type==='battle').length),0);
