@@ -4,7 +4,7 @@
 
 作品版 1.34.0。配布JSONから生成した作者向けページ。真相と結末を含む。本編3場面・5結末。
 
-<!-- quest-page-source:b048b83da8dcd7766f5c636fbcd794de7a67b1c932d2425048b44a4545370582 -->
+<!-- quest-page-source:788ea242d816eb6a17d36da53bf320cfe14f00b97fa0688976c7562e1669df47 -->
 
 ## 依頼の焦点と分岐の意味
 

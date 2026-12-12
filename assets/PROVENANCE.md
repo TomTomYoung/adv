@@ -133,3 +133,7 @@ All five images were visually inspected and registered in `assets/manifest.json`
 ## 地域別の探索曲
 
 国境宿場「石橋を渡る荷車」、旧王領「葦の向こうの砦」、学術都市サロメ「学門坂の時計」はADV用に作曲しました。各曲の譜面は `assets/source/audio/explore_*.music.json` でAIMusicに読み込めます。`node tools/assets/render-regional-music.mjs` は同梱のAIMusicで譜面を44.1 kHzステレオにレンダリングし、末尾の余韻を先頭につないでOgg Vorbisに書き出します。
+
+## 灯帰りの汚水槽・待避場・灯番詰所
+
+2026-12-12に3施設の背景を個別に生成しました。[制作記録](source/world-locations/hikarigaeri-2026-12-12.json)に英語の生成指定、日本語訳、原本PNG・配布WebPのパスとSHA-256を収録しています。配布用は1536×1024のまま品質90のWebPに変換しています。
