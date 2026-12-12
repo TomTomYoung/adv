@@ -7,12 +7,16 @@ import {previousQ171,q171Routes,q171Threat,q171AcceptedRoutes,q171WifeScenes,q17
 const story=g=>g.state.stories.q171,values=g=>story(g).values,cast=g=>projectGame(g).dialog.scene?.cast.map(c=>c.id);
 const familyLocation=g=>{const d=data.quests.q171.story;assert.equal(values(g).wifeAt,'family');assert.equal(storyPlace(d,story(g),'wife'),storyPlace(d,story(g),'family'));};
 
-test('q171 only adds family membership, four casts and migration; all original actions, prose and rewards remain identical',()=>{
+test('q171 adds family membership, casts and two footstep cues while preserving action outcomes, prose and rewards',()=>{
  const q=structuredClone(data.quests.q171);assert.equal(q.story.revision,2);assert.deepEqual(q.model.storyUpgrades[0].previous,previousQ171.story);
  assert.deepEqual(q.model.storyUpgrades[0].values,[{key:'wifeAt',value:'family'}]);
  assert.deepEqual(q.story.entities.wife,{holder:'wifeAt',kind:'person',character:'q171_wife'});
  assert.deepEqual(q.story.registry.wifeAt.values,['family']);assert.equal(q.story.registry.wifeAt.initial,'family');
  for(const key of ['portrait','sprite'])assert.equal(data.characters.q171_wife[key],undefined);
+ for(const [action,sound] of [['watch_wait','se_scene_step_near'],['watch_return','se_scene_step_far']]){
+  assert.equal(q.story.actions[action].sound,sound);
+  delete q.story.actions[action].sound;
+ }
  delete q.story.entities.wife;delete q.story.registry.wifeAt;delete q.model.storyUpgrades;
  for(const id of q171WifeScenes)q.story.scenes[id].cast=structuredClone(previousQ171.story.scenes[id].cast);
  q.story.revision=q.model.edition.revision=1;assert.deepEqual(q,previousQ171);

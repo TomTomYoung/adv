@@ -1,7 +1,7 @@
 // Editorial audit: candidate IDs are local; connected roles cite their game entity.
 // Update a fingerprint only after rereading the changed quest and its evidence.
 export const RELOCATED_CAST_REVIEW={
- reviewedAt:'2026-11-17',
+ reviewedAt:'2026-12-12',
  quests:{
   q090:{
     "sourceSha256": "df43aab0e8fc21d6e7503ab13a776918e85aba4f40af9cb0976fbfc6cf415056",
@@ -2502,12 +2502,12 @@ export const RELOCATED_CAST_REVIEW={
     "next": "全4場面のcast、既存3旅程・8行動・3結末、贈呈前後の条件本文、旧保存・旧受注の保存互換と一回報酬を検証する。次工程はq143。"
   },
   q141:{
-    "sourceSha256": "1378d61617429864dfe30d7134dc39671bc97d941b1a05e75ea0b23a7b53ba31",
+    "sourceSha256": "ac5b3417c9dc4e42e38820b7f44386974c52fe90c02633066dce45cd7f35f1ed",
     "identityNotes": [
       "原稿volume-05のGQ041、初版2場面、第2版7場面・8旅程・11行動・3結末を精読した。楽団長ポルは依頼人だが、現行7場面の本文で同席位置を特定できないため、本人の画像や同行を補わない。",
       "入口で試奏する楽団、洗濯場のサナ、本番会場で演奏する楽団だけを場面に接続する。サナは洗濯場に残り、全旅程のcompanionsは空のまま。楽団は会場の実到着後に独立して移り、旅程の同行者にはしない。",
       "サナの出演拒否と、曲の使用許可musicAllowed・記名許可nameAllowedを別に保持する。既存のperformerAgreed=falseは変更しない。許諾曲を使わない新曲経路、無音の旗で演奏する経路を独立させる。",
-      "旗は相談卓から出発時に隊が携行し、楽譜は写本室の出発時に携行する。実会場到着だけで受渡し・演奏・報酬を確定せず、finish時に旗・楽譜を渡す。3結末・既存本文・報酬は変更しない。",
+      "旗は相談卓、楽譜は写本室から出発時に隊が携行する。本番会場に着いた時点では楽団は受け取りを待つ。許諾曲と新曲の経路はfinishで旗と楽譜を、無音の旗の経路は旗だけを渡し、楽団が演奏を始める。",
       "物語改訂1→2では全体を旧定義で検証後、楽団の所在のみ追加する。実到着済み3旅程の履歴で会場への移動を復元する。既存のサナ、旗、楽譜、同意旗、進行、旧受注経路を保持する。"
     ],
     "relatedClients": {},
@@ -2556,8 +2556,8 @@ export const RELOCATED_CAST_REVIEW={
         "people": [
           "q141_band"
         ],
-        "evidence": "楽団へ楽譜と旗を渡した。",
-        "reason": "実到着した本番会場で楽団が受渡しの相手になる。サナは出演を拒否しており登場しない。",
+        "evidence": "本番の楽団が待っている。",
+        "reason": "本番会場で楽団が旗と楽譜の受け取りを待つ。サナは楽譜と演目札に名があるが、本人は洗濯場に残る。",
         "visual": "楽団の所在は会場到着時に移り、旗と楽譜の保持者はfinishで確定する。"
       },
       "score_new": {
@@ -2572,8 +2572,8 @@ export const RELOCATED_CAST_REVIEW={
         "people": [
           "q141_band"
         ],
-        "evidence": "楽団へ新曲の楽譜と旗を渡し",
-        "reason": "本番会場に到着した楽団への受渡しが明記される。ポルが若手を止めなかった結末の言及だけで本人の同席を確定しない。",
+        "evidence": "楽団が旗と新しい楽譜を待っている。",
+        "reason": "新曲を携えて会場に着くと、待っている楽団の姿を確認できる。ポルへの言及は後の結末にある。",
         "visual": "新曲の受渡しはfinishで確定。楽団をサナの同意とは独立して表示する。"
       },
       "performed_silent": {
@@ -6532,7 +6532,7 @@ export const RELOCATED_CAST_REVIEW={
   "next": "q170の既存sefへ全11場面の呼称表示を接続した。湖岸・島・補給店・3結末を保持し、次はq171のダイ・妻・家族を監査する。"
 },
   q171:{
-  "sourceSha256": "c104728d44fe6357c3dd541da45534c4ca7c7f0794d2071298297b1e8dd38140",
+  "sourceSha256": "b88d57b2c25005664279a6f079cf60e2e6a563dbef95d5a16db7c526886985a0",
   "identityNotes": [
     "依頼人は靴職人ダイの妻。wifeは既存group familyの構成員として所在を参照し、自宅・移動中・避難先でfamilyと同じ位置を取る。妻個人と家族集団を同じ場面へ二重表示しない。",
     "ダイはhomeを初期位置とし、onsite_begin以降は既存journeyのcompanionsとして境界・境界標・靴店・試験路・封じの輪・機関廟入口・家・避難先を移動する。人物表示のために同行やtimeを追加しない。",
@@ -6706,7 +6706,7 @@ export const RELOCATED_CAST_REVIEW={
   "next": "妻の呼称表示を4場面へ接続し、未接続候補を解消した。新旧保存・全場面と旅程・戦闘敗北後の避難・家族との非重複・両画面を検証する。原稿の台詞・既存行動・4結末は保持し、素材制作と残作業票の未実装事項は別に扱う。"
 },
   q172:{
-  "sourceSha256": "a6d6b42b9bc433c50a3623e6b9b35f600db11ac4d2fadeb8094a7130686cd011",
+  "sourceSha256": "1a793f0b21877f3afac8002e4859b344a052739665ae2c6bca9ed5eaf1f167f9",
   "identityNotes": [
     "依頼人は織工ルイで、既存person lui。luiAtの初期位置はworkshopであり、entryの相談受付には本人を自動配置しない。onsiteから井戸へ同行した後は、選んだ経路に従って工房・母の家・水源窓口へ実移動する。",
     "母はmother_heardとrestoredで現在の話者として明示されるため、専用person motherPersonを母の家に固定して接続した。氏名・容貌・家族構成は追加しない。市場の出品記録を確認するmarket_heardには店員や記録係を追加しない。",
@@ -6909,7 +6909,7 @@ export const RELOCATED_CAST_REVIEW={
   "next": "テラと墓守の精霊を実所在へ接続済み。3結末・双方の同意・旧保存を保持した。q174の娘と足を傷めた人たちの監査も完了し、次はその表示とq175の出演監査。"
 },
   q174:{
-  "sourceSha256": "0deb6387b2f37e6f76e3ac66c650e570284a9d97a2c19c7c6a260024709be14f",
+  "sourceSha256": "46c1685369ceb3b9f3818816b9442e79dd0460d405783764e2824e40e216ca00",
   "identityNotes": [
     "原稿authoring/reference/volume-08.mdのGQ074、初版q174、現場接続後の全6場面と所在・受渡し・3結末を精読した。村長は依頼人名義で、受付や葬列への本人の同席は確定しない。",
     "娘は既存person daughterPersonでprocessionに残る。列に加わっていないことと、葬列の現場で話すことを区別し、負傷者集団に含めない。名前・年齢・容貌は補わない。",
@@ -7236,7 +7236,7 @@ export const RELOCATED_CAST_REVIEW={
   "next": "q176の4役と所在・旧保存を接続した。次はq177の配達人と告知を受ける客の表示、続いてq178の出演監査。"
 },
   q177:{
-  "sourceSha256": "b253b0d5617425e6a11c5983f6469d616f54f51a551a47cf4a7c81175c0d90fe",
+  "sourceSha256": "b01640326cfd4ba5d3210f72b18441ba5c43207305a91122af0b1d9b7eb947f1",
   "identityNotes": [
     "原稿authoring/reference/volume-08.mdのGQ077、初版q177、現場接続後の全9場面・証拠の保持者・4結末を精読した。",
     "鏡が映すのは遠方で既に起きた出来事であり、未来予知ではない。商人は当初信じていたが途中で気づいても宣伝を変えていなかった。像の内容を選択に合わせて変えない。",
@@ -7323,15 +7323,15 @@ export const RELOCATED_CAST_REVIEW={
     "window": {
       "decision": "no-person-evidence",
       "people": [],
-      "evidence": "同意した場所だけを映す窓として設定し、予言の宣伝を取り下げた。",
-      "reason": "同意した場所へ鏡を設定し宣伝を取り下げる操作。店主と客の対話は完了後の結末にあり、この未完了場面へ先取りしない。",
-      "visual": "相手の同意範囲を映す窓として設定した鏡。"
+      "evidence": "店の鏡の前で、相手が同意した場所と設定を照合した。",
+      "reason": "隊が同意範囲を鏡の前で照合する。店主と客の対話は設定を終えた後の結末にある。",
+      "visual": "照合の対象は鏡と同意範囲。設定を実行したときにガラスが鳴る。"
     }
   },
   "next": "q177の2役と固定所在・旧保存を接続した。次はq178の越境・受渡し本文と実状態の差を整理して人物表示を実装し、続いてq179を精読する。"
 },
   q178:{
-  "sourceSha256": "25211ed644872466af0f32136851895c6c68e236971699a26389173a9a34c257",
+  "sourceSha256": "6d20f2ac19bc96db7c57c69a1a8e53127c0106b0aa1eecd44e8e9631ac341c57",
   "identityNotes": [
     "原稿authoring/reference/volume-08.mdのGQ078、初版q178、現場接続後の全9場面・8旅程・3結末と状態値・品物の受渡しを再精読した。",
     "娘daughterPerson・親parentPerson・手紙の受取役hostPersonの3役を呼称で接続した。宿主と親の同一性は本文から確定せず、別人であるとも断定しない。役ごとの所在を扱い、同時表示や新しい関係を作らない。",

@@ -1,6 +1,7 @@
 // Real Chromium rendering/clock check; audio adapter is instrumented, not listened to.
 import assert from 'node:assert/strict';
 import {captureBattleMix} from './browser-battle-mix.mjs';
+import {checkSceneSounds} from './browser-scene-sounds.mjs';
 import {checkRegionalAmbience} from './browser-regional-ambience.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -409,6 +410,8 @@ try{
   assert.equal(await page.locator('.clip[aria-pressed="true"]').count(),0);
   checks.push('windup auditions: all twenty WAVs play to completion, fast side switch, stop, mobile and desktop layouts');
   await fs.writeFile(path.join(output,'design-audio.json'),JSON.stringify(designAudio,null,2)+'\n');
+  await checkSceneSounds(browser,`http://127.0.0.1:${server.address().port}/`);
+  checks.push('story sounds: one door crossing in the game, a silent reload, and seven recorded previews through media end');
   await checkRegionalAmbience(browser,`http://127.0.0.1:${server.address().port}/`);
   checks.push('seven field ambiences play alongside their local scores, stop on mute, leave the inn quiet, and loop in the sound library');
   const audioOutput=path.join(output,'battle-mix');

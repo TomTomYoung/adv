@@ -10,6 +10,10 @@ test('q178 adds three role displays and corrects three timing paragraphs while p
  for(const id of ['daughterPerson','parentPerson'])delete q.story.entities[id].character;delete q.story.entities.hostPerson;delete q.story.registry.hostPersonAt;
  for(const scene of Object.values(q.story.scenes))scene.cast=[];
  for(const id of ['daughter_door','player_door','delivered']){const old=previousQ178.model.graph.find(n=>n.id===id).text,node=q.model.graph.find(n=>n.id===id);assert.notEqual(node.text,old);node.text=old;q.scripts['q178.machine.'+id].commands.find(c=>c.op==='narrate').text=old;}
+ for(const id of ['player_door_cross','daughter_door_morning']){
+  assert.equal(q.story.actions[id].journey.departSound,'se_scene_door');
+  delete q.story.actions[id].journey.departSound;
+ }
  delete q.model.storyUpgrades;q.story.revision=q.model.edition.revision=1;assert.deepEqual(q,previousQ178);
  for(const id of ['q178_daughter','q178_parent','q178_host']){assert.equal(data.characters[id].portrait,undefined);assert.equal(data.characters[id].sprite,undefined);}
 });

@@ -2,7 +2,7 @@
 
 音符・波形・音量変化・重ね方の記述例と追加合成音の全プリセットは[音・戦闘演出の記述形式](SOUND_AND_EFFECT_FORMAT.md)を参照してください。
 
-2026-12-12現在、本編の収録SEは112種（OGG 29種、WAV 83種）です。戦闘中に初めて技を閃くと、行動の着弾前に「ピコーン」が一度鳴ります。[閃きの採用音・試作5案・戦闘試聴](../../assets/audio/auditions/skill-spark/index.html)
+2026-12-12現在、本編の収録SEは119種（OGG 29種、WAV 90種）です。戦闘中に初めて技を閃くと、行動の着弾前に「ピコーン」が一度鳴ります。[閃きの採用音・試作5案・戦闘試聴](../../assets/audio/auditions/skill-spark/index.html)
 
 戦闘罠には[設置](../../assets/audio/se/se_skill_trap_set.wav)、[発動・強制誘発](../../assets/audio/se/se_skill_trap_trigger.wav)、[解除](../../assets/audio/se/se_skill_trap_disarm.wav)の3音があります。ダミー3基を置くときはまとめて1回、外すときは1基ごとに解除音が鳴ります。期限切れや置き換えでは解除音は鳴りません。
 
@@ -13,6 +13,24 @@
 味方は `se_chip_ally`、敵は `se_chip_enemy` で攻撃を予告します。通常の斬撃が命中すると `se_chip_contact` が鳴ります。[味方の開始音](../../assets/audio/se/se_chip_ally.wav) ／ [敵の開始音](../../assets/audio/se/se_chip_enemy.wav) ／ [命中音](../../assets/audio/se/se_chip_contact.wav)
 
 旧版は `se_ally_call` と `se_enemy_warning` の号令に `se_thick_blade` の命中音を組み合わせます。[A03 戦列の号令](../../assets/audio/auditions/windup-20/A03.wav) ／ [E07 魔将の宣告](../../assets/audio/auditions/windup-20/E07.wav) ／ [01 厚刃の一閃](../../assets/audio/auditions/attack-v1/01_atsuba.wav)
+
+## 場面の動作に合わせた効果音
+
+第2版で新規受注した6依頼の11の行動に、7種類の専用音を割り当てています。鳴るのは下記の行動が成立したときに1回です。通常の選択音 `se_select`、迷宮で一歩進むときの `se_step`、迷宮の扉を調べる `se_door` は従来の場面で使います。第1版と旧受注の経路も従来どおりです。[7音を個別に試聴](../../sound-library.html?kind=se&search=se_scene_#catalog)
+
+**q171「足音を持ち帰る」**　ダイの後を何者かの足音がついてきます。「もう一回、歩く足音を観察する」を選び、歩行試験路への旅程を終えると「足音・近くの二歩」（580 ms）が鳴ります（`watch_wait`）。「追跡者が現れる前に迷宮へ道を返す」を選び、機関廟の入口で足音を切り離すと「足音・遠くの二歩」（709 ms）が鳴ります（`watch_return`）。遠い音は同じ靴の二歩を約13 dB小さくし、高音を抑えて反射を長くしました。[近い二歩](../../assets/audio/se/se_scene_step_near.wav) ／ [遠い二歩](../../assets/audio/se/se_scene_step_far.wav)
+
+**q172「名前を返す井戸」**　刺繍工房で「井戸の主と話す」を選び、ルイと井戸に着いたとき、内壁に水滴の音が反響します（`onsite_well`）。この時点では名前を返す交渉は始まったばかりです。[井戸・水滴の反響（978 ms）](../../assets/audio/se/se_scene_well.wav)
+
+**q174「泣かない葬列」**　現場へ向かって止まらない葬列に初めて合流したとき（`entry_visit`）と、道化師の遺書を小屋に置いて列へ戻ったとき（`letter_back`）に、歩調のずれたすり足が聞こえます。[葬列・不揃いなすり足（1,530 ms）](../../assets/audio/se/se_scene_procession.wav)
+
+**q177「嘘をつかない鏡」**　相手の同意を得て鏡店へ戻り、「同意した場所だけが映ることを確かめる」を選ぶと、鏡の設定が確定してガラスが短く共鳴します（`window_finish`、`windowConfigured` が真）。[鏡・ガラスの共鳴（660 ms）](../../assets/audio/se/se_scene_mirror.wav)
+
+**q178「扉の向こうの明日」**　主人公と娘がそろって翌朝へ越える場合（`player_door_cross`）と、娘一人が越え、主人公は普通に朝を待つ場合（`daughter_door_morning`）に、蝶番と掛け金の音がします。発音は扉を越えたことが確定する出発時です。家族全員で普通の朝を待つ経路ではこの扉を通りません。[一方通行の扉・蝶番と掛け金（547 ms）](../../assets/audio/se/se_scene_door.wav)
+
+**q141「音の出ない優勝旗」**　祭の本番会場で「楽団が奏でる許諾曲の第一音を聴く」または「楽団が奏でる今年の新曲の第一音を聴く」を選ぶと、旗と楽譜の受け渡しが成立し、手太鼓・撥弦・短笛の第一音がそろいます（`performed_use_finish`、`performed_new_finish`）。「旗を渡し、旗を鳴らさず楽団の演奏を始める」場合は、旗は静かなまま楽団が演奏します（`performed_silent_finish`）。3経路とも演奏成立（`performed` が真）が発音条件です。[舞台・楽団の第一音（584 ms）](../../assets/audio/se/se_scene_stage.wav)
+
+7音は32 kHz・モノラルの16 bit PCM WAVです。リポジトリ直下で `python3 tools/assets/render-scene-sounds.py` を実行するとすべて再生成できます。[生成スクリプト](../../tools/assets/render-scene-sounds.py)
 
 ## 探索中の環境音
 

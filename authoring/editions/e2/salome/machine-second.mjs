@@ -17,6 +17,8 @@ export function machineSecondSource(q,{cast=true}={}){
   for(const id of ['watch','onsite','rule_done','ward_done','wait_done','ring','loop_home','returned','return_home','defended'])node(id).cast=[{entity:'dai',display:{x:50}}];
   for(const id of ['defense','collect_family','evacuated'])node(id).cast=[{entity:'dai',display:{x:31}},{entity:'family',display:{x:69}}];
   if(cast){
+   choice('watch','wait').sound='se_scene_step_near';
+   choice('watch','return').sound='se_scene_step_far';
    // The wife belongs to the existing family; its journey is her journey too.
    // Intake names the subject of a request, but does not place her at the desk.
    entity('wife','family','person');x.entities.wife.character='q171_wife';
@@ -35,6 +37,7 @@ export function machineSecondSource(q,{cast=true}={}){
   for(const id of ['onsite','restored_confirm','named','water'])node(id).cast=[{entity:'lui',display:{x:50}}];
   node('mother_heard').cast=[{entity:'motherPerson',display:{x:50}}];
   node('restored').cast=[{entity:'lui',display:{x:31}},{entity:'motherPerson',display:{x:69}}];
+  if(cast)choice('onsite','well').sound='se_scene_well';
  }
  if(q.number===173){
   town('home','テラの家','machine_tera');field('grave','墓守の精霊との面談場所','cemetery',3,5);entity('tera','home','person');entity('spiritPerson','grave','person');const from=intake('home','夜に帰る姿について、テラの家を訪ねる。本人と精霊の話は別々に聞く。');node('spirit').place='grave';
@@ -55,6 +58,10 @@ export function machineSecondSource(q,{cast=true}={}){
   x.entities.daughterPerson.character='q174_daughter';x.entities.injured.character='q174_injured';
   for(const id of ['onsite','sealed','named'])node(id).cast=[{entity:'daughterPerson',display:{x:31}},{entity:'injured',display:{x:69}}];
   node('rescued').cast=[{entity:'injured',display:{x:50}}];
+  if(cast){
+   choice('entry','visit').sound='se_scene_procession';
+   choice('letter','back').sound='se_scene_procession';
+  }
  }
  if(q.number===175){
   field('lair','獣の寝床と訓練標','valley',7,3);town('practice','非公開の稽古場','library_rehearsal');town('public','偽の突撃を見せる広場','library_stage');field('route_place','畑を避けて空ける谷道','valley',11,5);field('warning_place','谷の向こうの集落の見張り場','valley',15,7);entity('miro','lair','person');entity('sister','lair','person');const crew=['miro','sister'];const from=intake('lair','獣の動きを調べるため、ミロの待つ谷へ向かう。');node('hidden').place='practice';node('route').place='public';node('warning').place='route_place';
@@ -92,6 +99,9 @@ export function machineSecondSource(q,{cast=true}={}){
   add('close','shop','営業を止め、鏡と取引記録を壊さず保管した。',[opt('notice','営業停止と証拠の保管を窓口へ届ける','closed',{depart:[transfer('evidence','party','shop'),set('closed'),set('evidencePreserved')]})]);end('closed','public','営業停止を告知した。調査前なら像の日時は未確認のまま残す。','close',[set('closurePosted')]);
   route('proof','window','consent');add('consent','post','配達所を通じて、相手側が映す場所の範囲に同意した返事を受け取った。',[opt('return','同意範囲を持ち、店の鏡を設定する','window',{depart:[set('consentReceived')]})]);end('window','shop','同意した場所だけを映す窓として設定し、予言の宣伝を取り下げた。','window',[give('evidence','party','shop'),set('windowConfigured')]);
   if(cast){
+   node('window').text='店の鏡の前で、相手が同意した場所と設定を照合した。';
+   choice('window','finish').text='同意した場所だけが映ることを確かめる';
+   choice('window','finish').sound='se_scene_mirror';
    entity('courierPerson','shop','person');entity('customers','public','group');
    x.entities.courierPerson.character='q177_courier';x.entities.customers.character='q177_customers';
    node('onsite').cast=[{entity:'courierPerson',display:{x:50}}];
@@ -105,6 +115,8 @@ export function machineSecondSource(q,{cast=true}={}){
   route('family','player','player_door',{companions:['daughterPerson'],depart:[set('playerAgreed')]});add('player_door','entry','娘に続いて翌朝へ越える。夜の判断へ戻る行為はない。',[opt('cross','戻れない扉を越えて翌朝へ進む','morning',{companions:['daughterPerson'],depart:[set('playerCrossed'),set('daughterCrossed'),set('nightClosed')]})]);node('morning').place='morning_place';route('morning','finish','delivered',{depart:[give('letterSheet','morning_place','party')]});end('delivered','host','机の手紙を宿主へ渡した。言えなかった話は済んだことにせず、髪紐は忘れ物として残す。','cross',[give('letterSheet','party','host'),set('letterDelivered')]);
   for(const src of ['entry','family'])route(src,'close','closed');end('closed','entry','扉を封じた。人は越えず、明日のことは明日確かめる。','close',[set('doorSealed')]);
   if(cast){
+   choice('daughter_door','morning').departSound='se_scene_door';
+   choice('player_door','cross').departSound='se_scene_door';
    node('daughter_door').text='戻れないことを承知した娘は、扉を越えると決めた。今夜の話し合いを済ませたことにはしない。';
    node('player_door').text='娘と翌朝へ越えることを決めた。越えれば夜の判断へは戻れない。';
    node('delivered').text='机の手紙を持って宿主の席へ着いた。言えなかった話は済んだことにせず、髪紐は忘れ物として残す。';

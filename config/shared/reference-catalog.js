@@ -71718,6 +71718,27 @@ export const referenceData={
       },
       "se_skill_trap_disarm": {
         "name": "戦闘罠の解除・スッ、コト"
+      },
+      "se_scene_step_near": {
+        "name": "足音・近くの二歩"
+      },
+      "se_scene_step_far": {
+        "name": "足音・遠くの二歩"
+      },
+      "se_scene_well": {
+        "name": "井戸・水滴の反響"
+      },
+      "se_scene_mirror": {
+        "name": "鏡・ガラスの共鳴"
+      },
+      "se_scene_door": {
+        "name": "一方通行の扉・蝶番と掛け金"
+      },
+      "se_scene_procession": {
+        "name": "葬列・不揃いなすり足"
+      },
+      "se_scene_stage": {
+        "name": "舞台・楽団の第一音"
       }
     },
     "presentation": {
@@ -105118,6 +105139,55 @@ export const referenceData={
         "se_skill_trap_disarm"
       ]
     },
+    "sounds/se_scene_step_near": {
+      "file": "presentation.json",
+      "path": [
+        "sounds",
+        "se_scene_step_near"
+      ]
+    },
+    "sounds/se_scene_step_far": {
+      "file": "presentation.json",
+      "path": [
+        "sounds",
+        "se_scene_step_far"
+      ]
+    },
+    "sounds/se_scene_well": {
+      "file": "presentation.json",
+      "path": [
+        "sounds",
+        "se_scene_well"
+      ]
+    },
+    "sounds/se_scene_mirror": {
+      "file": "presentation.json",
+      "path": [
+        "sounds",
+        "se_scene_mirror"
+      ]
+    },
+    "sounds/se_scene_door": {
+      "file": "presentation.json",
+      "path": [
+        "sounds",
+        "se_scene_door"
+      ]
+    },
+    "sounds/se_scene_procession": {
+      "file": "presentation.json",
+      "path": [
+        "sounds",
+        "se_scene_procession"
+      ]
+    },
+    "sounds/se_scene_stage": {
+      "file": "presentation.json",
+      "path": [
+        "sounds",
+        "se_scene_stage"
+      ]
+    },
     "effects/hit_shake": {
       "file": "presentation.json",
       "path": [
@@ -111566,7 +111636,14 @@ export const referenceData={
       "se_skill_parry_contact": "assets/audio/se/se_skill_parry_contact.wav",
       "se_skill_trap_set": "assets/audio/se/se_skill_trap_set.wav",
       "se_skill_trap_trigger": "assets/audio/se/se_skill_trap_trigger.wav",
-      "se_skill_trap_disarm": "assets/audio/se/se_skill_trap_disarm.wav"
+      "se_skill_trap_disarm": "assets/audio/se/se_skill_trap_disarm.wav",
+      "se_scene_step_near": "assets/audio/se/se_scene_step_near.wav",
+      "se_scene_step_far": "assets/audio/se/se_scene_step_far.wav",
+      "se_scene_well": "assets/audio/se/se_scene_well.wav",
+      "se_scene_mirror": "assets/audio/se/se_scene_mirror.wav",
+      "se_scene_door": "assets/audio/se/se_scene_door.wav",
+      "se_scene_procession": "assets/audio/se/se_scene_procession.wav",
+      "se_scene_stage": "assets/audio/se/se_scene_stage.wav"
     }
   }
 };

@@ -160,7 +160,12 @@ try{
     // Archival snapshots retain the actual old mix, including versions corrected for near-silence.
     const minimum=key.startsWith('assets/audio/auditions/history/') ? -85 : -45;
     assert(row.level>minimum&&row.band>minimum,key+' is inaudible');
-    if(!originals.has(key)&&!key.startsWith('assets/audio/auditions/history/')){
+    if(key==='assets/audio/se/se_scene_step_far.wav'){
+      // The distant take of the same two steps loses both level and upper frequencies.
+      const near=results['assets/audio/se/se_scene_step_near.wav'];
+      const attenuation=near.level-row.level;
+      assert(attenuation>=6 && near.band-row.band>=attenuation+3,'Near and far footsteps lack distance contrast');
+    }else if(!originals.has(key)&&!key.startsWith('assets/audio/auditions/history/')){
       // Inspect the source clarity of quiet field loops at the library's audition level.
       const band=ambiences.has(key)?row.previewBand:row.band;
       assert(band>=-34,key+' has a weak 300–4500 Hz band: '+band);

@@ -14,6 +14,7 @@ export function assetUse(row) {
   const path = row.path ?? row.key;
   if (row.kind === '収録SE' || row.kind === '合成SE' || row.kind === '複合演出') {
     const id = (row.ids?.[0] ?? path.split('/').pop()).replace(/^se_(?:skill_)?/, '');
+    if (id.startsWith('scene_')) return 'シナリオの場面音';
     if (id.startsWith('material_')) return '命中した材質';
     return bySound.get(id) ?? '';
   }
