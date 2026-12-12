@@ -10,6 +10,10 @@ test('q174 keeps the original funeral routes and offers a return from the hut',(
  for(const s of Object.values(q.story.scenes))s.cast=[];
  assert.equal(q.model.graph.find(n=>n.id==='letter').options.pop().id,'back');
  assert.equal(q.scripts['q174.machine.letter'].commands.at(-1).options.pop().id,'back');
+ for(const action of ['entry_visit','letter_back']){
+  assert.equal(q.story.actions[action].sound,'se_scene_procession');
+  delete q.story.actions[action].sound;
+ }
  delete q.story.actions.letter_back;
  assert.deepEqual(q,previousQ174);assert.equal(q.story.revision,1);
  assert.equal(q.story.entities.injured.kind,'group');assert.equal(q.story.entities.daughterPerson.kind,'person');

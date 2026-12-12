@@ -224,11 +224,24 @@ for (const [index,edition] of ['e1','e2'].entries()) {
       if(c.op==='scene.cast') for(const p of c.cast??[]) character(data.characters[p.character],label,p.display);
     });
   }
-  for (const q of Object.values(data.quests)) for (const scene of Object.values(q.story?.scenes??{})) {
+  for (const q of Object.values(data.quests)) {
+    if(!q.story)continue;
     const label='依頼・'+title(q.title,q.id);
-    for (const role of scene.cast??[]) {
-      const id=q.story.entities[role.entity]?.character;
-      character(data.characters[id],label,role.display);
+    for (const [id,action] of entries(q.story.actions)) {
+      if(action.journey?.departSound){
+        const destination=q.story.scenes[action.to].title;
+        sound(action.journey.departSound,label+'／'+title(destination+'への出発',id));
+      }
+      if(action.sound){
+        const scene=q.story.scenes[action.to??action.from[0]];
+        sound(action.sound,label+(action.journey?'／到着・':'／行動成立・')+title(scene.title,id));
+      }
+    }
+    for (const scene of Object.values(q.story.scenes)) {
+      for (const role of scene.cast??[]) {
+        const id=q.story.entities[role.entity]?.character;
+        character(data.characters[id],label,role.display);
+      }
     }
   }
 }

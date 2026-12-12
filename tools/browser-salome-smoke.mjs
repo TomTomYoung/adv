@@ -122,7 +122,7 @@ try{
     assert.equal(await page.evaluate(()=>h.g.state.stories.q141.values.sanaAt),'laundry');assert.equal(await page.evaluate(()=>h.g.state.stories.q141.values.performerAgreed),false);
     await click('サロメ・学門前へ戻る');await click('学術都市・灰時計の書庫受付');await click('書庫の控え・写本室');await page.evaluate(()=>h.settle());
     await click('許諾された楽譜と旗を本番会場へ運ぶ');await page.evaluate(()=>{h.settle();h.resume();});await click('学術都市・灰時計の書庫受付へ戻る');await click('サロメ・学門前へ戻る');await click('サロメの祭の舞台');await page.evaluate(()=>h.settle());
-    await page.screenshot({path:path.join(output,`${layout}-${width}-library-composer.png`),fullPage:true});await click('相手と結果を確かめ、依頼を終える');await page.evaluate(()=>{h.settle();h.resume();});
+    await page.screenshot({path:path.join(output,`${layout}-${width}-library-composer.png`),fullPage:true});await click('楽団が奏でる許諾曲の第一音を聴く');await page.evaluate(()=>{h.settle();h.resume();});
     assert.equal(await page.evaluate(()=>h.g.state.quests.q141.outcome),'use');assert.equal(await page.evaluate(()=>h.g.state.stories.q141.values.sanaAt),'laundry');await click('サロメ・学門前へ戻る');
     // The quiet delivery must pass the actual canal before the recipient can receive it.
     await click('サロメの共同依頼所');await click('依頼掲示板を見る');

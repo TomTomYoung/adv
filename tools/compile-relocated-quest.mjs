@@ -5,7 +5,7 @@ const prose=text=>typeof text==='string'?[{op:'narrate',text}]:Array.isArray(tex
 export function compileRelocatedQuest(first,x,{prefix,eventPrefix,settlement,settlementName,board,boardName,source,stage,scope,preserveAcceptedRoute=false,battle='boss_4'}){
  const q=structuredClone(first),id=q.id,sid=node=>`${id}.${prefix}.${node}`;
  // Keep payment and combat local; the next explicit action begins the trip.
- for(const n of [...x.nodes])for(const a of n.options){const target=x.nodes.find(t=>t.id===a.to);if(target&&target.place!==n.place&&(a.cost||a.combat)){const ready=`${n.id}_${a.id}_ready`,travel={...a,id:'continue',text:'準備した相手・品物と目的地へ向かう'};delete travel.cost;delete travel.combat;delete travel.when;delete travel.visible;x.nodes.push({id:ready,place:n.place,cast:a.readyCast??[],text:a.combat?'戦いに勝利し、先へ進む道が開いた。次の場所まで歩いて確かめる。':'必要な道具を使って準備を整えた。ここから目的地まで運ぶ。',options:[travel]});a.to=ready;a.effects=a.preparation??[];delete a.depart;delete a.companions;}}
+ for(const n of [...x.nodes])for(const a of n.options){const target=x.nodes.find(t=>t.id===a.to);if(target&&target.place!==n.place&&(a.cost||a.combat)){const ready=`${n.id}_${a.id}_ready`,travel={...a,id:'continue',text:'準備した相手・品物と目的地へ向かう'};delete travel.cost;delete travel.combat;delete travel.when;delete travel.visible;x.nodes.push({id:ready,place:n.place,cast:a.readyCast??[],text:a.combat?'戦いに勝利し、先へ進む道が開いた。次の場所まで歩いて確かめる。':'必要な道具を使って準備を整えた。ここから目的地まで運ぶ。',options:[travel]});a.to=ready;a.effects=a.preparation??[];delete a.depart;delete a.companions;delete a.sound;delete a.departSound;}}
  const s=story(q.number,Object.fromEntries(Object.entries(x.places).map(([key,p])=>[key,p.name])),[]);
  s.enum('resolution','pending',['pending',...Object.keys(q.outcomes)],'現地で実行した解決方法');s.bool('finished',false,'現地の結果を確認して依頼を終えた');
  for(const [key,value] of Object.entries(x.flags))s.bool(key,value,key);
@@ -18,7 +18,9 @@ export function compileRelocatedQuest(first,x,{prefix,eventPrefix,settlement,set
   const target=x.nodes.find(t=>t.id===a.to),action=s.story.actions[`${n.id}_${a.id}`];
   if(typeof target?.text==='string'&&target.text.includes(q.model.reveal.newInformation))action.effects.push(see('truth',target.place));
   if(target&&target.place!==n.place)route(`${n.id}_${a.id}`,target.place,{companions:a.companions??[],depart:a.depart??[],arrive:action.effects});
-  else if(a.depart?.length)throw Error(`${id}/${n.id}/${a.id}: departure effects require a journey`);
+  else if(a.depart?.length||a.departSound)throw Error(`${id}/${n.id}/${a.id}: departure effects require a journey`);
+  if(a.sound)action.sound=a.sound;
+  if(a.departSound)action.journey.departSound=a.departSound;
  }
  for(const [key,o] of Object.entries(q.outcomes)){
   const places=x.nodes.filter(n=>n.options.some(a=>a.to==='@'+key)).map(n=>n.place);

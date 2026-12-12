@@ -5,10 +5,22 @@ import {projectGame} from '../src/application/projection.js';
 import {data,read,start,choose,go,drain,checkpoint} from './machine-helpers.mjs';
 import {previousQ177,previousQ177Data,q177Routes,q177AcceptedRoutes,q177Cast,q177Engine,q177AcceptedEngine,upgradedQ177Save,upgradeQ177,truthMirrorArtFixtures} from '../tools/truth-mirror-art-fixtures.mjs';
 
-test('q177 adds only two fixed-location roles, cast and explicit migration without changing prose, routes or item owners',()=>{
+const setMirrorLabel='同意した場所だけが映ることを確かめる';
+const mirrorSetupText='店の鏡の前で、相手が同意した場所と設定を照合した。';
+
+test('q177 preserves routes, item owners and migration, with two fixed roles and an explicit mirror setup action',()=>{
  const q=structuredClone(data.quests.q177);assert.deepEqual(q.model.storyUpgrades[0],{fromRevision:1,toRevision:2,previous:previousQ177.story,values:[{key:'courierPersonAt',value:'shop'},{key:'customersAt',value:'public'}]});
  for(const id of ['courierPerson','customers']){delete q.story.entities[id];delete q.story.registry[id+'At'];}
- for(const scene of Object.values(q.story.scenes))scene.cast=[];delete q.model.storyUpgrades;q.story.revision=q.model.edition.revision=1;assert.deepEqual(q,previousQ177);
+ for(const scene of Object.values(q.story.scenes))scene.cast=[];delete q.model.storyUpgrades;q.story.revision=q.model.edition.revision=1;
+ const expected=structuredClone(previousQ177);
+ const windowScene=expected.model.graph.find(scene=>scene.id==='window');
+ windowScene.text=mirrorSetupText;
+ windowScene.options.find(option=>option.id==='finish').text=setMirrorLabel;
+ const commands=expected.scripts['q177.machine.window'].commands;
+ commands.find(command=>command.op==='narrate').text=mirrorSetupText;
+ commands.find(command=>command.op==='choice').options.find(option=>option.id==='finish').text=setMirrorLabel;
+ expected.story.actions.window_finish.sound='se_scene_mirror';
+ assert.deepEqual(q,expected);
  for(const id of ['q177_courier','q177_customers']){assert.equal(data.characters[id].portrait,undefined);assert.equal(data.characters[id].sprite,undefined);}
  assert.ok(Object.values(q.story.actions).every(a=>!a.journey?.companions.length));
 });
@@ -16,7 +28,13 @@ test('q177 adds only two fixed-location roles, cast and explicit migration witho
 test('q177 current and revision-one saves preserve all waiting phases, journeys and completion; q176 migrates alongside it',async()=>{
  const phases=new Set(),scenes=new Set(),journeys=new Set();
  const observe=g=>{
-  const raw=g.save(),now=upgradeQ177(raw);assert.equal(g.save(),raw);const before=projectGame(g).dialog,after=projectGame(now).dialog;assert.equal(after?.text,before?.text);assert.deepEqual(after?.options,before?.options);
+  const raw=g.save(),now=upgradeQ177(raw);assert.equal(g.save(),raw);const before=projectGame(g).dialog,after=projectGame(now).dialog;assert.equal(after?.text,before?.text);
+  const expectedOptions=structuredClone(before?.options);
+  if(g.state.stories.q177.scene==='window'&&expectedOptions?.length){
+   assert.equal(expectedOptions.length,1);assert.equal(expectedOptions[0].id,'finish');
+   expectedOptions[0].text=setMirrorLabel;
+  }
+  assert.deepEqual(after?.options,expectedOptions);
   const story=now.state.stories.q177;assert.equal(story.values.courierPersonAt,'shop');assert.equal(story.values.customersAt,'public');
   phases.add(g.state.journey?'journey':g.state.quests.q177.stage==='completed'?'completed':g.state.waiting?.type);if(story.scene)scenes.add(story.scene);if(after?.scene)assert.deepEqual(after.scene.cast.map(c=>c.id),q177Cast(story.scene));
   if(now.state.journey){const j=now.state.journey,a=data.quests.q177.story.actions[j.action];journeys.add(j.action);assert.equal(story.scene,null);assert.equal(after?.scene,undefined);assert.equal(now.dispatch({type:'story.resume',quest:'q177'}),false);now.random=()=>.999999;go(now,data.quests.q177.story.worldPlaces[a.journey.to]);drain(now);assert.equal(now.state.journey,null);checkpoint(now);assert.deepEqual(projectGame(now).dialog.scene.cast.map(c=>c.id),q177Cast(now.state.stories.q177.scene));assert.equal(story.values.courierPersonAt,'shop');assert.equal(story.values.customersAt,'public');}

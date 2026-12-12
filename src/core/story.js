@@ -1,3 +1,4 @@
+import {emitFeedback} from './feedback.js';
 import {placementValid} from './cast.js';
 import {atWorldPlace,worldPlaceName,worldStoryPlace,legacyWorldPlace,legacyWorldStoryPlace,continuesWorldConversation,finishWorldConversations,resolveStoryWorldPlace,storyJourneyPlaces,storyJourneyArrival,bindStoryArrival,storyArrivalErrors,consumeStoryArrivalEntry} from './world.js';
 import {clone,evaluate,isRecord} from './expression.js';
@@ -123,14 +124,21 @@ export function storyActionPlan(data,state,id,actionId,{depart=false,arrive=fals
     }
     for(const who of ['party',...a.journey.companions])s.values[d.entities[who].holder]='transit';
     s.scene=null;assertValid(d,s,state,id,data);
-    return {story:s,gold,inventory,journey:{quest:id,action:actionId,from:current.scene}};
+    return {story:s,gold,inventory,sound:a.journey.departSound,journey:{quest:id,action:actionId,from:current.scene}};
   }
   if(!s.events.includes(actionId))s.events.push(actionId);
   if(arrival)bindStoryArrival(d,s,actionId,arrival);
   assertValid(d,s,state,id,data);
   if(a.to){assertScene(d,s,state,id,a.to);s.scene=a.to;}
   if(a.ending&&!check(d.endings[a.ending],state,id,s))throw Error(`${id}/${a.ending}: 結末条件不成立`);
-  return {story:s,gold,inventory};
+  return {story:s,gold,inventory,sound:a.sound};
+}
+
+function commitStoryAction(engine,id,plan){
+  engine.state.stories[id]=plan.story;
+  engine.state.gold=plan.gold;
+  engine.state.inventory=plan.inventory;
+  if(plan.sound)emitFeedback(engine,{sound:plan.sound});
 }
 export function applyStoryAction(engine,id,action,{afterDefeat=false}={}){
   // A battle loss moves the party to its return town before the authored callback.
@@ -138,7 +146,7 @@ export function applyStoryAction(engine,id,action,{afterDefeat=false}={}){
   const settleAfterRescue=afterDefeat&&engine.state.mode==='town'&&Boolean(engine.data.quests[id]?.story?.actions[action]?.ending);
   const plan=storyActionPlan(engine.data,engine.state,id,action,{continuing:settleAfterRescue||continuesWorldConversation(engine,id)});
   // There is no await or text/save boundary between these assignments.
-  engine.state.stories[id]=plan.story;engine.state.gold=plan.gold;engine.state.inventory=plan.inventory;
+  commitStoryAction(engine,id,plan);
 }
 export function storyCanAct(engine,id,action){try{storyActionPlan(engine.data,engine.state,id,action,{depart:Boolean(engine.data.quests[id]?.story?.actions[action]?.journey),continuing:continuesWorldConversation(engine,id)});return true;}catch{return false;}}
 export function storyEnding(engine,id,outcome){
@@ -173,6 +181,9 @@ export function validateStories(data,expression=()=>{}){
       }
       for(const [key,a] of Object.entries(d.actions)){
         if(!a.from.length||a.from.some(n=>!d.scenes[n])||Boolean(a.to)===Boolean(a.ending)||a.to&&!d.scenes[a.to]||a.ending&&!q.outcomes[a.ending]||!Array.isArray(a.effects))throw Error(`${key}: 行動の参照が不正です`);
+        for(const sound of [a.sound,a.journey?.departSound]){
+          if(sound!==undefined&&(typeof sound!=='string'||!own(data.sounds,sound)||!own(data.assets?.audio,sound)))throw Error(`${key}: 未登録の場面SE ${sound}`);
+        }
         guard(a.requires,`${key}.requires`);
         for(const [item,count] of Object.entries(a.cost??{}))if(!Number.isInteger(count)||count<=0||item!=='gold'&&!data.items[item])throw Error(`${key}: 費用不正`);
         for(const e of [...a.effects,...(a.depart??[])]){
@@ -204,7 +215,7 @@ export function validateStories(data,expression=()=>{}){
 
 export function beginStoryJourney(engine,id,action){
   const p=storyActionPlan(engine.data,engine.state,id,action,{depart:true,continuing:continuesWorldConversation(engine,id)});
-  engine.state.stories[id]=p.story;engine.state.gold=p.gold;engine.state.inventory=p.inventory;engine.state.journey=p.journey;
+  commitStoryAction(engine,id,p);engine.state.journey=p.journey;
   engine.state.vm=[];engine.state.waiting=null;
   finishWorldConversations(engine);
   const d=engine.data.quests[id].story;engine.notify(`${worldPlaceName(engine.data,storyJourneyPlaces(d,p.story,action)[0])}へ向かう。`);
@@ -212,7 +223,7 @@ export function beginStoryJourney(engine,id,action){
 export function arriveStoryJourney(engine,{encounter}={}){
   const j=engine.state.journey;if(!j)return false;
   let p;try{p=storyActionPlan(engine.data,engine.state,j.quest,j.action,{arrive:true,encounter});}catch(e){engine.notify(e.message);return false;}
-  engine.state.stories[j.quest]=p.story;engine.state.gold=p.gold;engine.state.inventory=p.inventory;engine.state.journey=null;
+  commitStoryAction(engine,j.quest,p);engine.state.journey=null;
   engine.state.vm=[];engine.state.waiting=null;
   const q=engine.data.quests[j.quest],unit=q.model.narrative.units.find(n=>n.id===p.story.scene);
   consumeStoryArrivalEntry(engine.state,j.quest,q.story.scenes[p.story.scene].place);

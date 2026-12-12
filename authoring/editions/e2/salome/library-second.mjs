@@ -26,6 +26,17 @@ export function librarySecondSource(q,{cast=true}={}){
   // The ensemble performs at the consultation site and then arrives at the
   // festival independently. The party never gains an ensemble companion.
   node('sana').options.push(opt('silent','旗を鳴らさず演奏する','performed_silent'));
+  node('performed_use').text='本番の楽団が待っている。楽譜と演目札にはサナの名があり、出演を断った本人は洗濯場に残っている。';
+  node('performed_new').text='今年の新曲を携えて会場に着いた。楽団が旗と新しい楽譜を待っている。';
+  for(const [scene,label] of [
+   ['performed_use','楽団が奏でる許諾曲の第一音を聴く'],
+   ['performed_new','楽団が奏でる今年の新曲の第一音を聴く'],
+   ['performed_silent','旗を渡し、旗を鳴らさず楽団の演奏を始める']
+  ]){
+   const perform=choice(scene,'finish');
+   perform.text=label;
+   perform.sound='se_scene_stage';
+  }
   node('performed_silent').text='会場で楽団が旗を待っている。旗を渡したら、今年は鳴らさずに演奏する。';
   for(const [from,key] of [['entry','silent'],['sana','silent'],['score_use','carry'],['score_new','carry']])
    (choice(from,key).effects??=[]).push({...move('band','entry','transit','stage'),when:eq(v('bandAt'),'entry')});
