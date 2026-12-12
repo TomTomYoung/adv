@@ -86,12 +86,12 @@ try{
   }
   checks.push('impact-aligned HP and skip without duplicate actions in all three battle modes and both views');
   for(const layout of ['scene','classic']){
-    for(const input of ['mouse','keyboard']){
+    for(const input of ['left','right','keyboard']){
       await page.evaluate(options=>setup(options),{layout});
       const attack=page.locator('[data-focus="skill:attack"]');
       await attack.scrollIntoViewIfNeeded();
       const box=await attack.boundingBox(),x=box.x+box.width/2,y=box.y+box.height/2;
-      if(input==='mouse'){
+      if(input!=='keyboard'){
         await page.mouse.click(x,y);
         await page.mouse.click(x,y);
       }else{
@@ -101,24 +101,21 @@ try{
       }
       assert.ok(await page.evaluate(()=>Boolean(view.playback.active)),'attack confirmation starts playback');
       const saved=await page.evaluate(()=>g.save());
-      if(input==='mouse'){
-        await page.mouse.click(x,y,{button:'right'});
-        assert.ok(await page.evaluate(()=>Boolean(view.playback.active)));
-        await page.mouse.click(x,y);
-      }else await page.keyboard.press('Enter');
+      if(input==='keyboard')await page.keyboard.press('Enter');
+      else await page.mouse.click(x,y,{button:input});
       assert.ok(await page.evaluate(()=>!view.playback.active&&view.model===last),'next input immediately settles playback');
       assert.equal(await page.evaluate(()=>g.save()),saved);
       assert.equal(await page.locator(':focus').getAttribute('data-focus'),'skill:attack');
       const nextTarget=await page.evaluate(()=>g.state.battle.enemies.find(enemy=>enemy.hp>0)?.instance);
       assert.ok(nextTarget,'the next attack must have a living enemy to select');
-      if(input==='mouse')await page.mouse.click(x,y);
+      if(input!=='keyboard')await page.mouse.click(x,y);
       else await page.keyboard.press('Enter');
       assert.equal(await page.locator(':focus').getAttribute('data-focus'),`target:${nextTarget}`);
       assert.equal(await page.evaluate(()=>g.save()),saved);
       assert.equal(await page.evaluate(()=>voices.filter(v=>v.url.endsWith('/se_chip_contact.wav')).length),1);
     }
   }
-  checks.push('repeat left click at the attack position or press Enter to skip immediately in both layouts');
+  checks.push('left click, right-click cancel and Enter each settle playback without repeating an attack in both layouts');
   checks.push('real engine attacks: three distinct physical patterns; sound adapter and damage/impact within 50ms; 50ms heavy hold; animation never changes saved game');
   for(const width of [1280,390]){
     await page.setViewportSize({width,height:856});await page.evaluate(()=>setup());

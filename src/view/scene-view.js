@@ -188,6 +188,18 @@ export class SceneView extends GameView{
     const measure=(refocus=true,force=false)=>{
       if(!stage.isConnected)return;
       const top=hud.getBoundingClientRect().height,bottom=dock.getBoundingClientRect().height,height=stage.getBoundingClientRect().height;
+      if(model.dialog && stage.dataset.dockMode==='frontline' && world.querySelector('.scene-actor img') && globalThis.getComputedStyle){
+        // Cast positions were composed above the story dock. Fit that visible span
+        // to the battle dock with the HUD as its fixed upper edge.
+        const css=getComputedStyle(stage),sceneHeight=stage.clientHeight;
+        const storyDock=Math.max(sceneHeight*Number(css.getPropertyValue('--story-dock-fraction')),parseFloat(css.getPropertyValue('--story-dock-min')));
+        const storySpan=sceneHeight-top-storyDock;
+        const gutter=parseFloat(getComputedStyle(dock).paddingTop);
+        const scale=bottom>storyDock&&storySpan>0?Math.max(0,(sceneHeight-top-bottom-gutter)/storySpan):1;
+        stage.style.setProperty('--cast-scale',String(scale));
+        stage.style.setProperty('--cast-top',top*(1-scale)+'px');
+        stage.style.setProperty('--cast-bottom',(sceneHeight-top)*(1-scale)+'px');
+      }
       if(model.dialog){
         const fuelRows=hud.querySelectorAll('.lamp-fuel');
         const fuelHeight=Math.max(0,...Array.from(fuelRows,row=>row.getBoundingClientRect().height));
