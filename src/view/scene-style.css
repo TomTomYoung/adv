@@ -152,6 +152,10 @@
 .scene-stage:has(.battle-panel[data-mode="frontline"]) {
   --frontline-dock-size: clamp(185px, 31%, 310px);
 }
+/* Rank and party insets must resize in the same frame as the command dock. */
+.scene-stage:has(.battle-panel[data-mode="frontline"]) > .scene-world {
+  --scene-dock-height: var(--frontline-dock-size);
+}
 .scene-dock:has(> .battle-panel[data-mode="frontline"]) {
   flex-basis: var(--frontline-dock-size);
   height: var(--frontline-dock-size);

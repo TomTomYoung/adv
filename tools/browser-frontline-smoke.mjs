@@ -66,8 +66,14 @@ try{
    await page.waitForFunction(()=>document.querySelector('.frontline-stage')?.dataset.ready==='true');
    for(const viewport of [{width:1440,height:390},{width:320,height:568}]){
     await page.setViewportSize(viewport);
-    const field=await page.locator('.frontline-stage').evaluate(async stage=>{
-     await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+    // The scene measures HUD and dock in a ResizeObserver and publishes both on the next frame.
+    await page.waitForFunction(({width,height})=>{
+     const scene=document.querySelector('.scene-stage');
+     const measured=(name,selector)=>Number.parseFloat(scene.style.getPropertyValue(name))===scene.querySelector(selector).getBoundingClientRect().height;
+     return innerWidth===width&&innerHeight===height
+      &&measured('--scene-hud-height','.scene-hud')&&measured('--scene-dock-height','.scene-dock');
+    },viewport);
+    const field=await page.locator('.frontline-stage').evaluate(stage=>{
      const rect=stage.getBoundingClientRect(),ranks=[...stage.querySelectorAll('.frontline-rank')].map(rank=>rank.getBoundingClientRect());
      return {height:rect.height,count:ranks.length,visible:ranks.every((r,i)=>r.height>0&&r.top>=rect.top-1&&r.bottom<=rect.bottom+1
       &&(i===0||r.top>=ranks[i-1].bottom-1))};
