@@ -311,6 +311,16 @@ export class GameView {
     }
     return list;
   }
+  enemyVitalsCard(enemy){
+    const key=`enemy:${enemy.id}`,card=node('div','battle-vitals-card');
+    const status=enemy.feign||(enemy.state==='down'?'戦闘不能':'');
+    const label=enemy.name+(status?'（'+status+'）':'');
+    card.dataset.unit=key;card.title=label;
+    card.append(node('span','battle-vitals-name',label),
+      battleVitals(node('span','',`HP ${enemy.hp}/${enemy.maxHp}`),key,enemy),
+      battleVitals(meter(enemy.hp,enemy.maxHp,'enemy-meter'),key,enemy,'meter'));
+    return card;
+  }
   battle(parent,m){
     if(!m.battle.enemies.some(e=>e.id===this.selectedTarget&&canSelectCombatant(e)))this.selectedTarget=m.battle.enemies.find(e=>e.hp>0&&canSelectCombatant(e))?.id;
     if(!m.party.some(a=>a.id===this.selectedAlly&&canSelectCombatant(a)))this.selectedAlly=m.party.find(canSelectCombatant)?.id;
@@ -320,15 +330,16 @@ export class GameView {
     if(this.battleMenu&&this.battleMenu!=='items'&&!groups.some(group=>group.id===this.battleMenu)){this.battleMenu=null;this.pendingBattleAction=null;this.gridChoice=null;}
     this.scene(parent,m);if(m.battle.event&&m.dialog){this.dialog(parent,m.dialog);return;}
     const section=node('div','battle-panel'),commands=node('section','battle-commands');section.dataset.mode=m.battle.mode;commands.setAttribute('aria-label','戦闘コマンド');
-    if(m.battle.grid||m.battle.frontline){
+    if(m.battle.grid){
       const vitals=node('div','battle-enemy-vitals');
-      for(const e of m.battle.enemies.filter(canSelectCombatant)){
-        const card=node('div');card.append(node('span','',e.name+(e.feign?'（'+e.feign+'）':'')),battleVitals(node('span','',`HP ${e.hp}/${e.maxHp}`),`enemy:${e.id}`,e),battleVitals(meter(e.hp,e.maxHp,'enemy-meter'),`enemy:${e.id}`,e,'meter'));vitals.append(card);
-      }section.append(vitals);
+      for(const enemy of m.battle.enemies.filter(canSelectCombatant))vitals.append(this.enemyVitalsCard(enemy));
+      section.append(vitals);
     }
-    commands.append(node('h2','battle-actor',`${m.battle.actorName} の行動`));section.append(commands);
-    if(m.battle.preemptive)commands.append(node('p','battle-preemptive',`${m.battle.preemptive.side==='allies'?'味方':'敵'}の先制　残り${m.battle.preemptive.remaining}回`));
-    else if(m.battle.round===1 && m.battle.openingSide)commands.append(node('p','battle-preemptive',m.battle.openingSide==='allies'?'味方が先制しました。':'敵が先制しました。'));
+    const heading=m.battle.frontline?node('div','battle-command-heading'):commands;
+    if(heading!==commands)commands.append(heading);
+    heading.append(node('h2','battle-actor',`${m.battle.actorName} の行動`));section.append(commands);
+    if(m.battle.preemptive)heading.append(node('p','battle-preemptive',`${m.battle.preemptive.side==='allies'?'味方':'敵'}の先制　残り${m.battle.preemptive.remaining}回`));
+    else if(m.battle.round===1 && m.battle.openingSide)heading.append(node('p','battle-preemptive',m.battle.openingSide==='allies'?'味方が先制しました。':'敵が先制しました。'));
     const chooseAction=(action,id,target,name,focus)=>{
       const intent={type:'battle',action,[action]:id};
       if(target==='lamp'||target==='trap'||m.battle.grid||m.battle.frontline){this.gridChoice=null;this.pendingBattleAction={intent,target,name,focus};this.render(m);return;}

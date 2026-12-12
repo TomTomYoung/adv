@@ -4,6 +4,8 @@ import {battleVitals} from './battle-playback.js';
 const make=(tag,cls,text)=>{const e=document.createElement(tag);e.className=cls??'';if(text!==undefined)e.textContent=text;return e;};
 const button=(text,key,fn)=>{const e=make('button','',text);e.type='button';e.dataset.focus=key;e.addEventListener('click',fn);return e;};
 const depths=['前衛','中衛','後衛'];
+const rowGround=[.94,.70,.44];
+const byLane=(a,b)=>a.lane-b.lane||a.id.localeCompare(b.id);
 const imageCache=new Map();
 export function spritePixels(url){
  if(imageCache.has(url))return imageCache.get(url);
@@ -13,24 +15,40 @@ export function spritePixels(url){
   if(x1<0)reject(Error('空のスプライト'));else resolve({img,x:x0,y:y0,width:x1-x0+1,height:y1-y0+1});
  };img.onerror=()=>reject(Error('スプライトを読み込めません'));img.src=url;});imageCache.set(url,promise);return promise;
 }
-export function layoutFrontlineSprites(entries,width,height,{rowScale=[1,.85,.7],overlap=.33}={}){
- const rows=[0,1,2].map(depth=>entries.filter(e=>e.depth===depth).sort((a,b)=>a.lane-b.lane||a.id.localeCompare(b.id)).map(e=>({...e,h:height*.48*rowScale[depth]*(e.scale??1),w:height*.48*rowScale[depth]*(e.scale??1)*e.bounds.width/e.bounds.height})));
- const span=row=>row.reduce((n,e,i)=>n+e.w-(i?overlap*Math.min(e.w,row[i-1].w):0),0),fit=Math.min(1,...rows.filter(r=>r.length).map(r=>(width-20)/span(r)),...rows.flat().map(e=>height*.48*rowScale[e.depth]/e.h));
- return rows.flatMap((row,depth)=>{let left=(width-span(row)*fit)/2;return row.map((e,i)=>{if(i)left-=overlap*Math.min(e.w,row[i-1].w)*fit;const result={...e,left,top:height*([.94,.70,.44][depth])-e.h*fit,width:e.w*fit,height:e.h*fit,z:(2-depth)*100+i};left+=e.w*fit;return result;});});
+export function layoutFrontlineSprites(entries,width,height,{rowScale=[1,.85,.7],overlap=.33,leftInset=0}={}){
+ const rows=[0,1,2].map(depth=>entries.filter(e=>e.depth===depth).sort(byLane).map(e=>({...e,h:height*.48*rowScale[depth]*(e.scale??1),w:height*.48*rowScale[depth]*(e.scale??1)*e.bounds.width/e.bounds.height})));
+ const span=row=>row.reduce((n,e,i)=>n+e.w-(i?overlap*Math.min(e.w,row[i-1].w):0),0),fit=Math.min(1,...rows.filter(r=>r.length).map(r=>Math.max(0,width-leftInset-20)/span(r)),...rows.flat().map(e=>height*.48*rowScale[e.depth]/e.h));
+ return rows.flatMap((row,depth)=>{let left=Math.max(leftInset+10,(width-span(row)*fit)/2);return row.map((e,i)=>{if(i)left-=overlap*Math.min(e.w,row[i-1].w)*fit;const result={...e,left,top:height*rowGround[depth]-e.h*fit,width:e.w*fit,height:e.h*fit,z:(2-depth)*100+i};left+=e.w*fit;return result;});});
 }
-export function renderFrontlineSprites(parent,enemies,positions,options={}){
+export function renderFrontlineSprites(parent,enemies,positions,options={},enemyCard){
  const stage=make('div','frontline-stage');stage.setAttribute('aria-label','前衛・中衛・後衛の敵');parent.append(stage);
- for(const depth of [2,1,0]){const row=make('span','frontline-row-label',depths[depth]);row.style.top=`${[87,63,37][depth]}%`;stage.append(row);}
  // The layout sizes cropped silhouettes by height. Keep a low bone pile at ground level.
  const entries=enemies.filter(e=>e.state?e.state!=='removed':e.hp>0||e.feign).map(e=>({
   ...e,...positions[`enemy:${e.id}`],scale:(e.scale??1)*(e.feign ? 0.38 : 1)
  }));
+ const ranks=[];
+ for(const depth of [2,1,0]){
+  const rank=make('div','frontline-rank');
+  rank.dataset.depth=String(depth);rank.style.bottom=`${(1-rowGround[depth])*100}%`;
+  rank.setAttribute('role','group');rank.setAttribute('aria-label',depths[depth]);
+  rank.append(make('span','frontline-row-label',depths[depth]));
+  if(enemyCard){
+   const cards=make('div','frontline-rank-cards');
+   cards.dataset.scroll='enemy-rank:'+depth;
+   const row=entries.filter(e=>e.depth===depth).sort(byLane);
+   for(const enemy of row)cards.append(enemyCard(enemy));
+   rank.append(cards);
+  }
+  stage.append(rank);ranks.push(rank);
+ }
  const canvases=new Map(),markers=new Map();
  for(const e of entries){const c=make('canvas','frontline-sprite');c.dataset.fx=`enemy:${e.id}`;c.dataset.unit=`enemy:${e.id}`;if(e.pose)c.dataset.slimePose=e.pose;if(e.marker?.kind==='smoke')c.dataset.smoke='true';if(e.state==='down'&&!e.feign)c.classList.add('frontline-down');c.setAttribute('role','img');c.setAttribute('aria-label',`${e.name}・${depths[e.depth]}${e.feign?'・'+e.feign:e.state==='down'?'・戦闘不能':''}`);if(options.targets?.includes(`enemy:${e.id}`))c.classList.add('affected');stage.append(c);canvases.set(e.id,c);
   const marker=battleMarker(e);if(marker){stage.append(marker);markers.set(e.id,marker);}}
  if(typeof Image==='undefined'){stage.ready=Promise.resolve(stage);return stage;}
  const ready=Promise.all(entries.map(async e=>({...e,bounds:await spritePixels(e.sprite)}))).then(loaded=>{
-  const draw=()=>{if(!stage.isConnected)return;const r=stage.getBoundingClientRect(),layout=layoutFrontlineSprites(loaded,r.width,r.height,options);
+  const draw=()=>{if(!stage.isConnected)return;const r=stage.getBoundingClientRect();
+   const leftInset=enemyCard?Math.max(...ranks.map(rank=>rank.offsetWidth)):0;
+   const layout=layoutFrontlineSprites(loaded,r.width,r.height,{...options,leftInset});
    for(const e of layout){const c=canvases.get(e.id),b=e.bounds;c.width=b.width;c.height=b.height;c.getContext('2d').drawImage(b.img,b.x,b.y,b.width,b.height,0,0,b.width,b.height);Object.assign(c.style,{left:e.left+'px',top:e.top+'px',width:e.width+'px',height:e.height+'px',zIndex:String(e.z)});const marker=markers.get(e.id);
     if(marker)Object.assign(marker.style,{left:(e.left+e.width/2)+'px',top:Math.max(0,e.top)+'px',zIndex:String(310+e.z)});
     c.dataset.depth=e.depth;c.dataset.lane=e.lane;c.dataset.sourceRatio=String(b.width/b.height);}
@@ -48,9 +66,10 @@ function memberCard(view,actor,depth,status,focus,onClick){
  const head=make('span','frontline-member-head');
  head.append(view.portrait(actor,'frontline-member-portrait'),make('strong','',actor.name),make('small','',depth===0?'前衛':'後衛'));
  const values=make('span','frontline-member-values');
+ const lamps=make('span','lamp-fuel',(actor.lamps??[]).join(' ／ ')||'灯具なし');
+ lamps.title=lamps.textContent;
  values.append(battleVitals(make('span','',`HP ${actor.hp}/${actor.maxHp}`),key,actor),
-  make('span','lamp-fuel',(actor.lamps??[]).join(' ／ ')||'灯具なし'),
-  battleVitals(make('span','',`MP ${actor.mp}/${actor.maxMp}`),key,actor,'mp'));
+  battleVitals(make('span','',`MP ${actor.mp}/${actor.maxMp}`),key,actor,'mp'),lamps);
  card.append(head,values);
  if(status){card.append(make('span','frontline-member-status',status));card.title=status;}
  return card;
@@ -58,7 +77,7 @@ function memberCard(view,actor,depth,status,focus,onClick){
 export function frontlineScene(view,parent,m){
  const f=m.battle.frontline;
  parent.classList.add('frontline-field');
- renderFrontlineSprites(parent,m.battle.enemies,f.positions,f.presentation);
+ renderFrontlineSprites(parent,m.battle.enemies,f.positions,f.presentation,enemy=>view.enemyVitalsCard(enemy));
  const party=make('div','frontline-party');
  party.setAttribute('aria-label','味方の隊列');party.dataset.fx='party';
  for(const a of m.party){
@@ -82,9 +101,14 @@ export function renderFrontlineControls(view,parent,m){
  const list=make('div','battle-targets frontline-targets');
  parent.append(make('h3','battle-menu-title',moving?'移動する段':`${pending.name}の対象`),list);
 
- const highlight=(targets=[])=>{
-  for(const sprite of view.root.querySelectorAll('.frontline-sprite, .frontline-member')){
-   sprite.classList.toggle('affected',targets.includes(sprite.dataset.unit));
+ const highlight=(targets=[],aim)=>{
+  for(const unit of view.root.querySelectorAll('.frontline-sprite, .frontline-member, .frontline-rank .battle-vitals-card')){
+   unit.classList.toggle('affected',targets.includes(unit.dataset.unit));
+   if(unit.dataset.unit===aim&&unit.classList.contains('battle-vitals-card')){
+    const strip=unit.parentElement,card=unit.getBoundingClientRect(),area=strip.getBoundingClientRect();
+    if(card.left<area.left)strip.scrollLeft+=card.left-area.left;
+    else if(card.right>area.right)strip.scrollLeft+=card.right-area.right;
+   }
   }
  };
  for(const choice of choices){
@@ -106,8 +130,8 @@ export function renderFrontlineControls(view,parent,m){
    }
   }
   if(detail.length)target.append(make('small','frontline-choice-info',detail.join(' ／ ')));
-  target.addEventListener('focus',()=>highlight(choice.targets));
-  target.addEventListener('pointermove',()=>highlight(choice.targets));
+  target.addEventListener('focus',()=>highlight(choice.targets,choice.id));
+  target.addEventListener('pointermove',()=>highlight(choice.targets,choice.id));
   list.append(target);
  }
  const back=button('戻る','battle:back',()=>view.cancel());

@@ -149,20 +149,74 @@
 .world-travel-status{font-size:12px;line-height:1.5;overflow-wrap:anywhere}
 
 
+.scene-stage:has(.battle-panel[data-mode="frontline"]) {
+  --frontline-dock-size: clamp(185px, 31%, 310px);
+}
+/* Rank and party insets must resize in the same frame as the command dock. */
+.scene-stage:has(.battle-panel[data-mode="frontline"]) > .scene-world {
+  --scene-dock-height: var(--frontline-dock-size);
+}
 .scene-dock:has(> .battle-panel[data-mode="frontline"]) {
-  --frontline-dock-size: clamp(300px, 38%, 380px);
   flex-basis: var(--frontline-dock-size);
   height: var(--frontline-dock-size);
   grid-template-rows: minmax(0, 1fr);
 }
 @media (max-width: 760px) and (orientation: portrait) {
   .scene-stage[data-state="dialog"] .scene-cast:has(.scene-actor img){top:var(--scene-lamp-height,0px);bottom:var(--scene-lamp-height,0px)}
-  .scene-dock:has(> .battle-panel[data-mode="frontline"]) {
-    --frontline-dock-size: clamp(330px, 45%, 400px);
+  .scene-stage:has(.battle-panel[data-mode="frontline"]) {
+    --frontline-dock-size: clamp(275px, 36%, 340px);
+  }
+}
+/* Keep the battlefield visible above the party even when the toolbar is narrow. */
+@media (max-height: 640px) {
+  #app[data-view="scene"]:has(.battle-panel[data-mode="frontline"]) { padding-block: 4px; }
+  .scene-stage:has(.battle-panel[data-mode="frontline"]) {
+    --frontline-dock-size: clamp(185px, 31dvh, 310px);
+    height: calc(100dvh - 8px);
+    /* 90px for three compact enemy ranks, plus field insets and stage borders. */
+    min-height: calc(var(--scene-hud-height) + var(--party-band) + var(--frontline-dock-size) + 112px);
+  }
+  .scene-stage:has(.battle-panel[data-mode="frontline"]) .scene-hud { padding: 4px 8px; }
+  .scene-stage:has(.battle-panel[data-mode="frontline"]) .scene-place {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    max-width: 100%;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: thin;
+    pointer-events: auto;
+  }
+  .scene-stage:has(.battle-panel[data-mode="frontline"]) .scene-place .eyebrow { display: none; }
+  .scene-stage:has(.battle-panel[data-mode="frontline"]) .scene-toolbar {
+    justify-content: start;
+    flex-wrap: nowrap;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+  .scene-stage:has(.battle-panel[data-mode="frontline"]) .scene-toolbar button { flex: none; }
+  .scene-stage:has(.battle-panel[data-mode="frontline"]) .scene-notice {
+    position: static;
+    width: fit-content;
+    max-width: 100%;
+    margin-top: 3px;
+    padding: 2px 6px;
+  }
+}
+@media (max-width: 760px) and (max-height: 640px) and (orientation: portrait) {
+  .scene-stage:has(.battle-panel[data-mode="frontline"]) {
+    --frontline-dock-size: 230px;
   }
 }
 @media (max-height: 550px) and (orientation: landscape) {
-  .scene-dock:has(> .battle-panel[data-mode="frontline"]) {
-    --frontline-dock-size: clamp(200px, 50%, 225px);
+  .scene-stage:has(.battle-panel[data-mode="frontline"]) {
+    --frontline-dock-size: clamp(151px, 38dvh, 180px);
+  }
+}
+@media (max-width: 760px) and (max-height: 550px) and (orientation: landscape) {
+  .scene-stage:has(.battle-panel[data-mode="frontline"]) {
+    /* Narrow buttons can wrap 移動（専用） onto three lines. */
+    --frontline-dock-size: clamp(166px, 38dvh, 180px);
   }
 }

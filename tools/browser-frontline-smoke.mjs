@@ -38,9 +38,50 @@ try{
    const {loadContent}=await import('./src/core/loader.js'),{createTesterEngine,testerPreset}=await import('./src/application/battle-tester-model.js'),{projectGame}=await import('./src/application/projection.js'),{GameView}=await import('./src/view/view.js'),{SceneView}=await import('./src/view/scene-view.js'),{handleGameKey}=await import('./src/view/keyboard.js'),{applyTheme,THEME_DEFAULT}=await import('./src/view/theme.js');
    applyTheme(THEME_DEFAULT);const d=await loadContent(),c=testerPreset(d,'crowd'),g=createTesterEngine(d,c);delete g.state.battle.manualTurns;const root=document.querySelector('#app');root.dataset.view=layout;let v;const dispatch=intent=>{const ok=g.dispatch(intent);v.render(projectGame(g));return ok;};v=new (layout==='scene'?SceneView:GameView)(root,dispatch,{status(){},soundEnabled:()=>false,effectsMode:()=> 'off',menu(){},help(){}});v.tab='location';v.render(projectGame(g));Object.assign(window,{g,v,projectGame});document.addEventListener('keydown',e=>handleGameKey(e,{view:v,model:v.model,dispatch}));
   },layout);await page.waitForFunction(()=>document.querySelector('.frontline-stage')?.dataset.ready==='true');assert.equal(await page.locator('.battle-grid-cell').count(),0);
-  const saved=await page.evaluate(()=>g.save());await page.locator('[data-focus="skill:lab_strike"]').count().then(async n=>{if(!n){const group=await page.evaluate(()=>v.model.battle.commandGroups.find(group=>group.skills.includes('lab_strike')).id);await page.locator(`[data-focus="battle-menu:${group}"]`).click();}});await page.locator('[data-focus="skill:lab_strike"]').click();await page.locator('[data-focus="front:choice:enemy:enemy_4"]').hover();assert.equal(await page.evaluate(()=>g.save()),saved);await page.keyboard.press('Escape');assert.equal(await page.evaluate(()=>g.save()),saved);assert.equal(await page.locator(':focus').getAttribute('data-focus'),'skill:lab_strike');
+  const row=page.locator('.frontline-rank[data-depth="0"] .frontline-rank-cards');
+  assert.deepEqual(await row.locator('.battle-vitals-card').evaluateAll(cards=>cards.map(card=>card.dataset.unit)),
+   Array.from({length:5},(_,i)=>'enemy:enemy_'+i));
+  const saved=await page.evaluate(()=>g.save()),strike=page.locator('[data-focus="skill:lab_strike"]');
+  if(!await strike.count()){
+   const group=await page.evaluate(()=>v.model.battle.commandGroups.find(group=>group.skills.includes('lab_strike')).id);
+   await page.locator(`[data-focus="battle-menu:${group}"]`).click();
+  }
+  await strike.click();
+  await row.evaluate(strip=>{strip.scrollLeft=0;});
+  await page.locator('[data-focus="front:choice:enemy:enemy_4"]').hover();
+  const lastVisible=await row.locator('[data-unit="enemy:enemy_4"]').evaluate(card=>{
+   const bounds=card.getBoundingClientRect(),strip=card.parentElement.getBoundingClientRect();
+   return card.classList.contains('affected')&&bounds.width>0&&bounds.height>0&&bounds.left>=strip.left-1&&bounds.right<=strip.right+1;
+  });
+  assert.ok(lastVisible,`${layout} ${width}: targeting the fifth enemy reveals its HP card`);
+  assert.equal(await page.evaluate(()=>g.save()),saved);await page.keyboard.press('Escape');
+  assert.equal(await page.evaluate(()=>g.save()),saved);assert.equal(await page.locator(':focus').getAttribute('data-focus'),'skill:lab_strike');
   await page.waitForFunction(()=>document.querySelector('.frontline-stage')?.dataset.ready==='true');assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);await page.screenshot({path:path.join(output,`${layout}-${width}.png`)});
-  if(layout==='scene'){const rects=await page.evaluate(()=>{const r=q=>{const x=document.querySelector(q).getBoundingClientRect();return {top:x.top,bottom:x.bottom};};return {sprites:r('.frontline-stage'),hud:r('.scene-hud'),dock:r('.scene-dock')};});assert.ok(rects.sprites.top>=rects.hud.bottom&&rects.sprites.bottom<=rects.dock.top,JSON.stringify(rects));}await page.close();
+  if(layout==='scene'){const rects=await page.evaluate(()=>{const r=q=>{const x=document.querySelector(q).getBoundingClientRect();return {top:x.top,bottom:x.bottom};};return {sprites:r('.frontline-stage'),hud:r('.scene-hud'),dock:r('.scene-dock')};});assert.ok(rects.sprites.top>=rects.hud.bottom&&rects.sprites.bottom<=rects.dock.top,JSON.stringify(rects));}
+  if(layout==='scene'&&width===1280){
+   await page.evaluate(async()=>{
+    const {createTesterEngine,testerPreset}=await import('./src/application/battle-tester-model.js');
+    v.render(projectGame(createTesterEngine(g.data,testerPreset(g.data,'ranks'))));
+   });
+   await page.waitForFunction(()=>document.querySelector('.frontline-stage')?.dataset.ready==='true');
+   for(const viewport of [{width:1440,height:390},{width:320,height:568}]){
+    await page.setViewportSize(viewport);
+    // The scene measures HUD and dock in a ResizeObserver and publishes both on the next frame.
+    await page.waitForFunction(({width,height})=>{
+     const scene=document.querySelector('.scene-stage');
+     const measured=(name,selector)=>Number.parseFloat(scene.style.getPropertyValue(name))===scene.querySelector(selector).getBoundingClientRect().height;
+     return innerWidth===width&&innerHeight===height
+      &&measured('--scene-hud-height','.scene-hud')&&measured('--scene-dock-height','.scene-dock');
+    },viewport);
+    const field=await page.locator('.frontline-stage').evaluate(stage=>{
+     const rect=stage.getBoundingClientRect(),ranks=[...stage.querySelectorAll('.frontline-rank')].map(rank=>rank.getBoundingClientRect());
+     return {height:rect.height,count:ranks.length,visible:ranks.every((r,i)=>r.height>0&&r.top>=rect.top-1&&r.bottom<=rect.bottom+1
+      &&(i===0||r.top>=ranks[i-1].bottom-1))};
+    });
+    assert.ok(field.height>=60&&field.count===3&&field.visible,`three distinct visible ranks at ${viewport.width}×${viewport.height}: ${JSON.stringify(field)}`);
+   }
+  }
+  await page.close();
  }
  assert.deepEqual(errors,[]);console.log('FRONTLINE BROWSER VALID: PC/mobile, opaque silhouette overlap, real Core controls, interrupt, advancement replay, save/load and both game views');
 }finally{await browser?.close();await new Promise(r=>server.close(r));}

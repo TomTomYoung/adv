@@ -92,7 +92,7 @@ try{
  await settings.click();
  await shipped.selectOption('#effects','off');
  await settings.click();
- for(const [width,height] of [[1440,900],[390,844],[320,640],[720,400]]){
+ for(const [width,height] of [[1440,900],[1030,660],[390,844],[320,640],[720,400]]){
   await shipped.setViewportSize({width,height});
   for(const layout of ['normal','scene']){
    await settings.click();await shipped.selectOption('#layout',layout);await settings.click();
@@ -109,10 +109,13 @@ try{
     assert.equal(await shipped.locator('.scene-hud .scene-party').count(),0);
    }
    const box=await shipped.locator('.battle-actions').evaluate(list=>{
-    const area=list.getBoundingClientRect(),panel=list.closest('.battle-panel').getBoundingClientRect();
+    const rect=selector=>document.querySelector(selector)?.getBoundingClientRect();
+    const area=list.getBoundingClientRect(),commands=rect('.battle-commands'),log=rect('.battle-log');
+    const panel=rect('.battle-panel'),stage=rect('.scene-stage'),dock=rect('.scene-dock');
     const actions=[...list.querySelectorAll('button')];
     const buttons=actions.map(b=>b.getBoundingClientRect());
-    return {width:area.width,panelWidth:panel.width,commands:actions.map(b=>b.dataset.focus),
+    return {commandsWidth:commands.width,panelWidth:panel.width,split:(commands.left-log.left)/(commands.right-log.left),
+     dockTop:stage&&(dock.top-stage.top)/stage.height,commands:actions.map(b=>b.dataset.focus),
      fit:buttons.every(b=>b.top>=area.top-1&&b.bottom<=area.bottom+1&&b.left>=area.left&&b.right<=area.right&&b.height>=44),
      onScreen:buttons.every(b=>b.top>=0&&b.bottom<=innerHeight+1),field:document.querySelector('.frontline-stage').clientHeight};
    });
@@ -120,8 +123,12 @@ try{
    assert.deepEqual(box.commands,['skill:attack','skill:guard',...groups,'battle-menu:items','battle:move','battle:escape'],
     `${layout} ${width}: opening actions include the current actor's command groups`);
    assert.ok(box.fit,`${layout} ${width}: every opening action fits in the command list`);
-   const minimumWidthRatio = width < 500 ? 0.85 : 0.5;
-   assert.ok(box.width>=box.panelWidth*minimumWidthRatio,`${layout} ${width}: command list width`);
+   if(width>height){
+    assert.ok(Math.abs(box.split-.60)<.03,`${layout} ${width}: expected command panel at 60%, got ${box.split}`);
+    if(layout==='scene'&&height>=640)assert.ok(box.dockTop>=.65&&box.dockTop<=.73,`dock starts at ${box.dockTop} of scene`);
+   }else{
+    assert.ok(box.commandsWidth>=box.panelWidth*.85,`${layout} ${width}: full-width commands on portrait screens`);
+   }
    if(layout==='scene'){
     assert.ok(box.field>=60,`visible enemies at ${width}`);
     if(height>=640)assert.ok(box.onScreen,`opening actions on screen at ${width}`);
@@ -141,16 +148,18 @@ try{
    const {spritePixels}=await import('./src/view/battle-frontline.js');
    const {engine}=battlePlaytest,art=await spritePixels(engine.data.assets.images.monster_skeleton_feigned);
    const stage=document.querySelector('.frontline-stage');await stage.ready;
-   return [...stage.querySelectorAll('.frontline-sprite')].map(canvas=>({
-    key:canvas.dataset.unit,depth:Number(canvas.dataset.depth),label:canvas.getAttribute('aria-label'),
-    boneSize:canvas.width===art.width&&canvas.height===art.height,
-    width:canvas.getBoundingClientRect().width,height:canvas.getBoundingClientRect().height
-   }));
+   return [...stage.querySelectorAll('.frontline-sprite')].map(canvas=>{
+    const card=[...stage.querySelectorAll('.battle-vitals-card')].find(card=>card.dataset.unit===canvas.dataset.unit);
+    const rank=card.closest('.frontline-rank'),spriteBounds=canvas.getBoundingClientRect(),rankBounds=rank.getBoundingClientRect();
+    return {key:canvas.dataset.unit,depth:Number(canvas.dataset.depth),label:canvas.getAttribute('aria-label'),
+     cardDepth:Number(rank.dataset.depth),aligned:Math.abs(spriteBounds.bottom-rankBounds.bottom)<2&&rankBounds.right<=spriteBounds.left+1,
+     boneSize:canvas.width===art.width&&canvas.height===art.height,width:spriteBounds.width,height:spriteBounds.height};
+   });
   });
   assert.equal(result.length,3);
   for(const id of ['enemy:enemy_0','enemy:enemy_1']){
    const pile=result.find(s=>s.key===id);
-   assert.equal(pile.boneSize,true);assert.match(pile.label,/仮死/);assert.equal(pile.depth,expectedDepth);
+   assert.equal(pile.boneSize,true);assert.match(pile.label,/仮死/);assert.equal(pile.depth,expectedDepth);assert.equal(pile.cardDepth,expectedDepth);assert.ok(pile.aligned,'card and bone pile share a visible row');
    assert.ok(pile.width>pile.height*1.5&&pile.height>5);
   }
  };

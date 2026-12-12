@@ -63,12 +63,30 @@ for(const View of [GameView,SceneView])test(`${View.name}: party cards show both
   assert.equal(root.querySelectorAll('.frontline-member').length,6);v.destroy?.();
  }finally{dom.restore();}
 });
-for(const View of [GameView,SceneView])test(`${View.name}: retained enemy body stays visible and an explicit removal clears it`,async()=>{
+for(const View of [GameView,SceneView])test(`${View.name}: enemy HP cards follow ranks, retained bodies and explicit removal`,async()=>{
  const {testerPreset,createTesterEngine}=await import('../src/application/battle-tester-model.js');
  const dom=installDOM();try{
   const g=createTesterEngine(data,testerPreset(data,'zombies'),{manualTurns:false}),root=document.createElement('div');document.body.append(root);
   const v=new View(root,intent=>{const ok=g.dispatch(intent);v.render(projectGame(g));return ok;},{status(){},soundEnabled:()=>false,effectsMode:()=> 'off',menu(){},help(){}});v.tab='location';v.render(projectGame(g));
   const click=key=>{const e=[...root.querySelectorAll('[data-focus]')].find(e=>e.dataset.focus===key);assert.ok(e&&!e.disabled,key);e.click();};
-  assert.equal(root.querySelectorAll('.frontline-down').length,1);const removeGroup=v.model.battle.commandGroups.find(group=>group.skills.includes('lab_remove')).id;click('battle-menu:'+removeGroup);click('skill:lab_remove');click('front:choice:enemy:enemy_0');assert.equal(root.querySelectorAll('.frontline-down').length,0);v.destroy?.();
+  assert.equal(root.querySelectorAll('.frontline-down').length,1);
+  assert.equal(root.querySelector('.battle-panel .battle-enemy-vitals'),null);
+  const stage=root.querySelector('.frontline-stage');
+  assert.equal(stage.querySelectorAll('.battle-vitals-card').length,3);
+  for(const e of v.model.battle.enemies){
+   const unit='enemy:'+e.id,depth=v.model.battle.frontline.positions[unit].depth;
+   const card=stage.querySelector(`.frontline-rank[data-depth="${depth}"] .battle-vitals-card[data-unit="${unit}"]`);
+   assert.ok(card,unit+' in rank '+depth);
+   assert.ok(card.textContent.includes(e.name));
+   const hp=card.querySelector(`[data-battle-vitals="${unit}"][data-vitals-kind="text"]`);
+   assert.equal(hp.textContent,`HP ${e.hp}/${e.maxHp}`);
+   assert.ok(card.querySelector(`[data-battle-vitals="${unit}"][data-vitals-kind="meter"]`));
+  }
+  const removeGroup=v.model.battle.commandGroups.find(group=>group.skills.includes('lab_remove')).id;
+  click('battle-menu:'+removeGroup);click('skill:lab_remove');click('front:choice:enemy:enemy_0');
+  assert.equal(root.querySelectorAll('.frontline-down').length,0);
+  assert.equal(root.querySelector('.battle-vitals-card[data-unit="enemy:enemy_0"]'),null);
+  assert.equal(root.querySelectorAll('.frontline-stage .battle-vitals-card').length,2);
+  v.destroy?.();
  }finally{dom.restore();}
 });
