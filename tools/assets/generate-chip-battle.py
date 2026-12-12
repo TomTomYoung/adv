@@ -19,7 +19,7 @@ def write(name, samples, peak):
         wav.writeframes(pcm.tobytes())
 
 
-def pulse_cue(notes, duty, body):
+def pulse_cue(notes, duty, body, *, pulse_gain=1.0, quarter_gain=0.0):
     # Synthesize harmonics below Nyquist and keep oscillator phase across pitch steps.
     phase = 0.0
     result = []
@@ -31,7 +31,7 @@ def pulse_cue(notes, duty, body):
             phase += 2 * pi * pitch / RATE
             edge = min(1, (i + 1) / 22, (frames - i) / 24)
             pulse = sum(g * sin(n * phase) for n, g in harmonics)
-            tone = .62 * pulse + body * (sin(phase / 2) + .52 * sin(phase / 4))
+            tone = pulse_gain * pulse + body * (sin(phase / 2) + quarter_gain * sin(phase / 4))
             result.append(tanh(1.15 * tone) * edge * (.84 + .16 * exp(-t / .009)) * (1 if step < 3 else .93))
     return result
 
@@ -60,6 +60,7 @@ def contact():
     return result
 
 
-write('se_chip_ally', pulse_cue([(740, 29), (815, 33), (655, 34), (724, 30), (828, 33), (622, 39)], .31, .83), .84)
-write('se_chip_enemy', pulse_cue([(446, 34), (328, 30), (502, 35), (422, 34), (355, 30), (476, 39)], .43, .91), .87)
+write('se_chip_ally', pulse_cue([(1460, 29), (1620, 33), (1340, 34), (1475, 30), (1650, 33), (1310, 39)], .27, .22), .84)
+write('se_chip_enemy', pulse_cue([(446, 34), (328, 30), (502, 35), (422, 34), (355, 30), (476, 39)], .43, .91,
+                                pulse_gain=.62, quarter_gain=.52), .87)
 write('se_chip_contact', contact(), .91)

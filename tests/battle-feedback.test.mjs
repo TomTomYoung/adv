@@ -10,12 +10,39 @@ import {freshFeedback,playBattleCue} from '../src/core/feedback.js';
 import {decorateFeedback} from '../src/presentation-design.js';
 import {defaultPresentation} from '../src/presentation-presets.js';
 import {feedbackDelay} from '../src/feedback-timing.js';
+import {GameAudio} from '../src/application/audio.js';
+import {GameView} from '../src/view/view.js';
+import {SceneView} from '../src/view/scene-view.js';
 
 function battle(){const g=newGame(311);g.state.members=['ada'];g.state.partyFormation=nextFormation(g.state.members,g.state.partyFormation);g.startBattle('wild_pair_1',{win:[],lose:[],escape:[]},{naturalPreemptive:false});for(const e of g.state.battle.enemies){e.hp=1000;delete e.habits;e.ai=[{priority:1,skill:'attack',target:'weakest'}];}return g;}
 
 test('view and audio delays share the render origin and never schedule in the past',()=>{
   assert.equal(100+feedbackDelay({startedAt:80},130,100),160+feedbackDelay({startedAt:80},130,160));
   assert.equal(feedbackDelay({startedAt:80},130,400),0);assert.equal(feedbackDelay({},130,400),130);
+});
+
+for(const View of [GameView,SceneView])test(`${View.name}: opening and cancelling an attack target with animations off preserves queued enemy sounds`,t=>{
+  t.mock.timers.enable({apis:['setTimeout']});
+  const dom=installDOM(),g=battle(),played=[];
+  const audio=new GameAudio({createAudio:url=>({
+    pause(){},addEventListener(){},play(){played.push(url);return Promise.resolve();}
+  })});
+  audio.configure(true,1);
+  const view=new View(dom.root,()=>assert.fail('choosing a target menu must not commit an action'),{
+    effectsMode:()=> 'off',cancelFeedback:options=>audio.cancelFeedback(options),soundEnabled:()=>true
+  });
+  t.after(()=>{audio.stopEffects();view.destroy();dom.restore();});
+  g.dispatch({type:'battle',action:'skill',skill:'attack',target:'enemy_0'});
+  const model=projectGame(g);
+  view.render(model);audio.sync(model);
+  const starts=()=>played.filter(url=>url===data.assets.audio.se_chip_ally||url===data.assets.audio.se_chip_enemy);
+  assert.deepEqual(starts(),[data.assets.audio.se_chip_ally]);
+  dom.root.querySelector('[data-focus="skill:attack"]').click();
+  assert.ok(view.pendingBattleAction);
+  view.cancel();
+  assert.equal(view.pendingBattleAction,null);
+  t.mock.timers.tick(2000);
+  assert.deepEqual(starts(),[data.assets.audio.se_chip_ally,data.assets.audio.se_chip_enemy,data.assets.audio.se_chip_enemy]);
 });
 
 test('one impact carries sound, recoil and the resolved damage; enemy advance precedes its own hit',()=>{
