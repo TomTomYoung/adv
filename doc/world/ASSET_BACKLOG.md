@@ -70,7 +70,8 @@
 - 薬草路の休息所と奥の花畑：`e2_herbs`、`e2_garden`。入口の休息地、採集路、地熱のある花畑を分ける。
 - 救助隊詰所と避難訓練場：`e2_rescue`、`e2_watch`。現状は広場。担架と出動準備、避難訓練の柵を分ける。
 - 灯帰りの舞踊家の家と花の静養室：`library_dancer`、`library_flower_rest`。現状は組合背景。サロメの施設と誤認させない。
-- 初版からの仮用：`hikarigaeri_tavern_cistern` の汚水槽が酒場、`hikarigaeri_waterwatch` の待避場が広場、`hikarigaeri_lamplighter_post` の詰所が組合。`kagaribi_post` と関所の留置室も関所背景共用で、必要な設備差分を補う。
+- 2026-12-12に初版と第2版で[宿屋裏の汚水槽](../../assets/images/locations/tavern_cistern.webp)、[地下水道上層の待避場](../../assets/images/locations/waterwatch.webp)、[灯番詰所](../../assets/images/locations/lamplighter_post.webp)を専用背景に変更した。[生成原稿と配布画像](../../assets/source/world-locations/hikarigaeri-2026-12-12.json)
+- `kagaribi_post` と関所の留置室は引き続き関所背景を共用している。
 
 ### 国境・巡礼台地
 

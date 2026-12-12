@@ -1,10 +1,14 @@
 # 実装引き継ぎ
 
+## 2026-12-12　灯帰りの三つの施設に専用背景を追加
+
+初版と第2版の[宿屋裏の汚水槽](../assets/images/locations/tavern_cistern.webp)、[地下水道上層の待避場](../assets/images/locations/waterwatch.webp)、[灯番詰所](../assets/images/locations/lamplighter_post.webp)に専用背景を割り当てました。縦長のScene画面でも手回し車、水位標、巡灯用ランタンが見えます。旧セーブは現在地から表示を決めるため、そのまま再開できます。
+
+[制作原稿と画像の記録](../assets/source/world-locations/hikarigaeri-2026-12-12.json) ／ [移動と旧セーブの試験](../tests/hikarigaeri-backgrounds.test.mjs)。次の[制作候補](../asset-library.html#needs)は水門の修理前後、工房の作業台、関所の検査器具と登録札です。
+
 ## 2026-12-12　場面の動作に合わせた効果音
 
 足音の遠近、井戸、鏡、扉、葬列、舞台に7種類の効果音を追加しました。[場面ごとの操作・発音条件](ui/SE_CATALOG.md#場面の動作に合わせた効果音) ／ [7音を個別に試聴](../sound-library.html?kind=se&search=se_scene_#catalog)。再生成は `python3 tools/assets/render-scene-sounds.py`。
-
-素材台帳に残る制作候補は、汚水槽・待避場・灯番詰所の専用背景と、水門の修理前後・工房の作業台・関所の検査器具の差分です。[必要素材・制作候補](../asset-library.html#needs)
 
 ## 2026-12-12　書庫・工房・墓地の環境音
 

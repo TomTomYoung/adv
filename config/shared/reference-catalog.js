@@ -49128,7 +49128,7 @@ export const referenceData={
         "background"
       ],
       "kind": "images",
-      "id": "location_guild"
+      "id": "location_lamplighter_post"
     },
     {
       "file": "locations.json",
@@ -49146,7 +49146,7 @@ export const referenceData={
         "background"
       ],
       "kind": "images",
-      "id": "location_square"
+      "id": "location_waterwatch"
     },
     {
       "file": "locations.json",
@@ -49164,7 +49164,7 @@ export const referenceData={
         "background"
       ],
       "kind": "images",
-      "id": "location_tavern"
+      "id": "location_tavern_cistern"
     },
     {
       "file": "locations.json",
@@ -111510,7 +111510,10 @@ export const referenceData={
       "monster_slime_10_tapioca": "assets/images/monsters/families/slime_10_tapioca.webp",
       "monster_slime_25_oilking": "assets/images/monsters/families/slime_25_oilking.webp",
       "monster_slime_15_glacage": "assets/images/monsters/families/slime_15_glacage.webp",
-      "monster_scabbard_hermit": "assets/images/monsters/scabbard_hermit.webp"
+      "monster_scabbard_hermit": "assets/images/monsters/scabbard_hermit.webp",
+      "location_tavern_cistern": "assets/images/locations/tavern_cistern.webp",
+      "location_waterwatch": "assets/images/locations/waterwatch.webp",
+      "location_lamplighter_post": "assets/images/locations/lamplighter_post.webp"
     },
     "audio": {
       "exploration": "assets/audio/exploration-v2.ogg",

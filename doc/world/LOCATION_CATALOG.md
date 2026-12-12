@@ -110,7 +110,7 @@
 
 機能: 古い帰還記録を照合する。
 
-背景: [location_guild](../../assets/images/locations/guild.webp)。
+背景: [location_lamplighter_post](../../assets/images/locations/lamplighter_post.webp)。
 
 参照場面: q001「帰らない灯番」 / post。
 
@@ -122,7 +122,7 @@
 
 機能: 会話・調査。
 
-背景: [location_square](../../assets/images/locations/square.webp)。
+背景: [location_waterwatch](../../assets/images/locations/waterwatch.webp)。
 
 参照場面: q003「逆流する鐘」 / relay。
 
@@ -136,7 +136,7 @@
 
 機能: 会話・調査。
 
-背景: [location_tavern](../../assets/images/locations/tavern.webp)。
+背景: [location_tavern_cistern](../../assets/images/locations/tavern_cistern.webp)。
 
 参照場面: q003「逆流する鐘」 / reservoir。
 

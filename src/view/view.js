@@ -148,7 +148,7 @@ export class GameView {
   }
   townScene(parent,m){
     const t=m.town,scene=node('div','town-scene');scene.dataset.fx='scene';
-    const background=node('img','town-background');background.src=t.background;background.alt=t.name;scene.append(background);
+    const background=node('img','town-background');background.dataset.location=t.id;background.src=t.background;background.alt=t.name;scene.append(background);
     for(const c of t.cast){const image=node('img','town-character');image.src=c.sprite;image.alt=c.name;image.style.left=`${c.x}%`;scene.append(image);}
     const title=node('div','town-caption');title.append(node('span','eyebrow',t.headingPath??t.breadcrumbs.map(l=>l.name).join(' / ')),node('h2','',t.name));scene.append(title);parent.append(scene);
   }
