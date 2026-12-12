@@ -17,14 +17,17 @@ export class BattlePlayback {
     const next=this.active?.next;if(!next)return;
     this.cancel();this.view.render(next,feedbackOptions);this.view.ui.feedbackFinished?.();
   }
-  present(next){
+  present(next,feedbackOptions){
     const view=this.view,key=next.feedback?`${next.feedback.session}/${next.feedback.revision}`:null;
     // A new render/load is authoritative; never leave old HP or a disabled UI.
     this.cancel();
     const events=next.feedback?.events??[],mode=view.ui.effectsMode?.()??'full';
+    // With animations off, menus can redraw the same battle while its enemy cues are still queued.
+    const menuRedraw=mode==='off'&&next.battle&&next===view.model;
+    if(!menuRedraw||feedbackOptions?.skip)view.ui.cancelFeedback?.(feedbackOptions);
     if(key===this.key||!view.model?.battle||!view.root.animate||mode==='off'||
       next.feedback?.session!==view.model.feedback?.session||!events.some(e=>e.phase==='impact'||e.phase==='habit'))return false;
-    this.key=key;view.ui.cancelFeedback?.();view.effects.capture();
+    this.key=key;view.effects.capture();
     const bar=document.createElement('div');bar.className='battle-playback';
     const label=document.createElement('span');label.setAttribute('role','status');label.textContent='';
     const skip=document.createElement('button');skip.type='button';skip.textContent='演出を省略';skip.dataset.focus='battle:skip';bar.append(label,skip);
