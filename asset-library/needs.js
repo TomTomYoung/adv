@@ -1,6 +1,6 @@
 // Related IDs point to a current asset for comparison, including shared substitutes.
 export const needs=[
-  ['物理攻撃','味方の振り始め','実装済み','味方が動く瞬間の重い踏み込み。空振りでもここまでは鳴ります。',['se_chip_ally']],
+  ['物理攻撃','味方の振り始め','実装済み','味方が攻撃を振り始める瞬間に鳴る、高い六段のパルス音。空振りでもここまでは鳴ります。',['se_chip_ally']],
   ['物理攻撃','敵の振り始め','実装済み','味方と聞き分けられる低い予告音。敵先制でも攻撃の始点を示します。',['se_chip_enemy']],
   ['物理攻撃','斬撃と薙ぎ払い','実装済み','通常斬撃の一打と、広く振る刃の音。刃の当たりと敵ののけぞりを合わせます。',['se_chip_contact','se_skill_cleave','effects/strike_slash','effects/recoil_slash']],
   ['物理攻撃','刺突と矢の着弾','実装済み','武器が前に出る動き、矢の飛行、着弾を順に確認できます。',['se_skill_thrust','effects/arrow_flight','effects/strike_pierce']],
