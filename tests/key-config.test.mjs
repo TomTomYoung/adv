@@ -122,3 +122,15 @@ test('Tab cancels capture and stays available for native focus traversal',()=>{
   try{c.key('r',{repeat:true});assert.equal(c.intents.length,0);c.key('r');assert.deepEqual(c.intents.at(-1),{type:'player.command',id:'inspect'});assert.ok(c.view.model.dialog.options.some(o=>o.text==='足元のセル'));c.key('x');c.bindings.inspectManual=['KeyQ',null];const count=c.intents.length;c.key('r');assert.equal(c.intents.length,count);c.key('q');assert.deepEqual(c.intents.at(-1),{type:'player.command',id:'inspect'});}
   finally{c.cleanup();}
  });
+
+
+test('right-click cancels key capture, then settings, then the record dialog without saving the draft',()=>{
+  const c=editorSetup();
+  const back=()=>assert.equal(c.dialog.dispatchEvent(new Event('contextmenu',{bubbles:true,cancelable:true})),false);
+  try{
+    c.click('binding:confirm:0');back();assert.equal(c.controls.title,'キー設定');
+    assert.doesNotMatch(c.dialog.querySelector('[data-focus="binding:confirm:0"]').textContent,/入力待ち/);
+    c.click('binding:confirm:0');c.key('z');back();assert.equal(c.controls.title,'記録');
+    back();assert.equal(c.dialog.open,false);assert.equal(c.written,null);
+  }finally{c.cleanup();}
+});

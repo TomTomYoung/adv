@@ -99,7 +99,8 @@ export function renderFrontlineControls(view,parent,m){
   : m.battle.skills.find(skill=>skill.id===pending.intent.skill);
  const choices=moving ? m.battle.frontline.moves : entry?.choices??[];
  const list=make('div','battle-targets frontline-targets');
- parent.append(make('h3','battle-menu-title',moving?'移動する段':`${pending.name}の対象`),list);
+ list.setAttribute('aria-label',moving?'移動する段':`${pending.name}の対象`);
+ parent.append(list);
 
  const highlight=(targets=[],aim)=>{
   for(const unit of view.root.querySelectorAll('.frontline-sprite, .frontline-member, .frontline-rank .battle-vitals-card')){

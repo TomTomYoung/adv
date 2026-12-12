@@ -39,6 +39,7 @@ export function installDOM(){
     setAttribute(k,v){this.attrs[k]=String(v);if(k==='id')this.id=String(v);if(k==='class')this.className=String(v);if(k.startsWith('data-'))this.dataset[dataName(k)]=String(v);}
     getAttribute(k){if(k.startsWith('data-'))return this.dataset[dataName(k)]??null;if(k==='id')return this.id??null;if(k==='class')return this.className;if(k==='hidden')return this.hidden?'':null;if(k==='href')return this.href??null;return this.attrs[k]??null;}
     addEventListener(type,listener){(this.listeners[type]??=[]).push(listener);}
+    removeEventListener(type,listener){this.listeners[type]=this.listeners[type]?.filter(fn=>fn!==listener);}
     dispatchEvent(event){if(!event.target)Object.defineProperty(event,'target',{value:this,configurable:true});for(const fn of this.listeners[event.type]??[])fn(event);if(event.bubbles)this.parentElement?.dispatchEvent(event);return !event.defaultPrevented;}
     click(){if(!this.disabled&&!this.closest('[inert]'))this.dispatchEvent({type:'click',bubbles:true,preventDefault(){this.defaultPrevented=true;}});}
     set inert(v){this.attrs.inert=v?'':undefined;if(!v)delete this.attrs.inert;}get inert(){return this.attrs.inert!==undefined;}

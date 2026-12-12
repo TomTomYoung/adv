@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import http from 'node:http';
+import {loadPlayableContent} from '../src/core/loader.js';
+import {GameEngine} from '../src/core/engine.js';
 import {createRequire} from 'node:module';
 const require=createRequire(import.meta.url);
 const {chromium}=require(process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES?process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES+'/playwright':'playwright');
@@ -92,9 +94,9 @@ try{
       data.scripts.browser_entry_battle={commands:[command]};
       data.scripts.browser_battle_dialogue={commands:[{...command,events:[{id:'intro',triggers:['start'],commands:[{op:'say',text:'動くな。敵が来る。'},{op:'choice',options:[{id:'ready',text:'構える',commands:[]}]}]}]}]};
       const ui={status(){},soundEnabled:()=>false,effectsMode:()=> 'off',menu(){},help(){}};
-      window.reset=()=>{
+      window.reset=(mode='classic')=>{
         window.view?.destroy();window.g=new GameEngine(data,29);while(g.state.waiting?.type==='text')g.dispatch({type:'advance'});
-        g.dispatch({type:'battle.mode.set',mode:'classic'});
+        g.dispatch({type:'battle.mode.set',mode});
         g.dispatch({type:'travel',dungeon:'kagaribi'});g.teleport('kagaribi_f1',3,1,'west');
         window.intents=[];window.dispatch=intent=>{intents.push(intent);const changed=g.dispatch(intent);if(changed)view.render(projectGame(g));return changed;};
         window.view=new SceneView(document.querySelector('#app'),dispatch,ui);view.render(projectGame(g));
@@ -146,7 +148,160 @@ try{
     // rather than implicitly activating the previous-page control on small screens.
     await p.locator('[data-focus="choice:ready"]').click();assert.equal(await p.locator('.battle-menu-title').textContent(),'行動？');
     checks.push(`${width}x${height}${coarse?' touch':''}: same exploration/battle bounds, forward centre/corners inert after entry, attack/first target share coordinates, cancellation free, one attack per confirmation, battle intro text/choice safe`);
+    if(width===844){
+      for(const release of ['move','pause']){
+        await p.evaluate(()=>{data.maps.kagaribi_f1.objects.find(o=>o.id==='browser_entry').script='browser_entry_battle';reset('frontline');});
+        await settleEntry();
+        const forward=await p.locator('.movement-pad .forward').boundingBox();
+        const x=forward.x+3,y=forward.y+forward.height-3;
+        // Send the entire click burst without a save read or DOM inspection between clicks.
+        await p.mouse.click(x,y,{clickCount:6});
+        assert.equal(await p.evaluate(({x,y})=>document.elementFromPoint(x,y)?.closest('button')?.dataset.focus,{x,y}),'skill:attack','the old Forward corner really overlaps Attack');
+        assert.equal(await p.locator('.frontline-targets').count(),0);
+        assert.equal(await p.evaluate(()=>intents.filter(i=>i.type==='battle').length),0);
+        const attack=await p.locator('[data-focus="skill:attack"]').boundingBox();
+        const next=release==='move'?{x:attack.x+attack.width/2,y:attack.y+attack.height/2}:{x,y};
+        if(release==='pause')await new Promise(resolve=>setTimeout(resolve,500));
+        await p.mouse.click(next.x,next.y);
+        const first=await p.locator('.frontline-targets .battle-target:enabled').first().getAttribute('data-focus');
+        await p.mouse.click(next.x,next.y);
+        assert.deepEqual(await p.evaluate(()=>intents.filter(i=>i.type==='battle')),[{type:'battle',action:'skill',skill:'attack',target:first.slice('front:choice:'.length)}]);
+      }
+      checks.push('Frontline entry ignores repeated Forward clicks over Attack; moving or pausing permits a fresh two-click attack');
+    }
     await context.close();
   }
+  await checkSceneMouseControls(browser, `http://127.0.0.1:${server.address().port}`);
   assert.deepEqual(errors,[]);await fs.writeFile(path.join(output,'results.json'),JSON.stringify({checks,errors},null,2)+'\n');console.log(JSON.stringify({passed:true,checks,errors},null,2));
 }finally{await browser?.close();server.close();}
+
+async function checkSceneMouseControls(browser, origin) {
+  const data = await loadPlayableContent(file => fs.readFile(path.join(root, file), 'utf8').then(JSON.parse), {edition: 'e2'});
+  const game = new GameEngine(data, 234);
+  while (game.state.waiting?.type === 'text') game.dispatch({type: 'advance'});
+  assert.ok(game.dispatch({type: 'location.move', id: 'hikarigaeri_shop'}));
+  const town = game.save();
+  game.teleport('kagaribi_oilstore', 1, 2, 'south');
+  const dungeon = game.save();
+  game.startBattle('kagaribi_oil_pair', {win: [], lose: [], escape: []}, {battleMode: 'frontline', naturalPreemptive: false});
+  const oilBattle = game.save();
+  game.load(dungeon);
+  game.startBattle('shifting_labyrinth_f5_lv5_goblin_squad_1', {win: [], lose: [], escape: []}, {battleMode: 'frontline', naturalPreemptive: false});
+  const mixedRangeBattle = game.save();
+
+  const frames = async (page, battle) => Promise.all(
+    ['.scene-dock', battle ? '.battle-log' : '.scene-description', battle ? '.battle-commands' : '.scene-dungeon-controls']
+      .map(selector => page.locator(selector).boundingBox())
+  );
+  function matchFrames(actual, expected, stage) {
+    for (const [i, pane] of ['dock', 'messages', 'commands'].entries()) {
+      for (const edge of ['x', 'y', 'width', 'height']) {
+        assert.ok(Math.abs(actual[i][edge] - expected[i][edge]) < 1,
+          `${stage}: ${pane} ${edge} ${actual[i][edge]} vs ${expected[i][edge]}`);
+      }
+    }
+  }
+  const readSave = page => page.evaluate(() => JSON.parse(localStorage.getItem('lantern-archive:v1:scenario:saves')).editions.e2.auto);
+  for (const [width, height, touch] of [[1280, 856, false], [1440, 390, false], [390, 844, true], [320, 568, true]]) {
+    const context = await browser.newContext({viewport: {width, height}, hasTouch: touch, isMobile: touch});
+    try {
+      const page = await context.newPage();
+      page.on('pageerror', error => errors.push(error.message));
+      // Install each real save before launching the production entry point.
+      await page.goto(origin + '/');
+      const load = async (save, ready) => {
+        await page.evaluate(save => {
+          const prefix = 'lantern-archive:v1:';
+          localStorage.setItem(prefix + 'settings', JSON.stringify({scenarioEdition: 'e2', viewLayout: 'scene', sound: false, effects: 'off'}));
+          localStorage.setItem(prefix + 'scenario:saves', JSON.stringify({schemaVersion: 1, preference: 'e2', active: 'e2', editions: {e2: {auto: save}}}));
+        }, save);
+        await page.goto(origin + '/index.html');
+        const bootError = page.locator('#app > [role="alert"]');
+        await page.locator(ready).or(bootError).waitFor();
+        if (await bootError.count()) assert.fail(await bootError.innerText());
+        await page.evaluate(async () => {
+          await document.fonts.ready;
+          await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        });
+      };
+      const cancel = () => page.mouse.click(24, 24, {button: 'right'});
+      const focus = key => page.locator(`[data-focus="${key}"]`);
+      if (width === 1280) {
+        await load(town, '.scene-town-commands');
+        await page.locator('.scene-toolbar [data-panel="bag"]').click();
+        await focus('inventory:transfer:potion').click();
+        await focus('inventory:cancel').waitFor();
+        await cancel();
+        await focus('inventory:transfer:potion').waitFor();
+        await cancel();
+        assert.equal(await page.locator('.scene-window').count(), 0);
+        await page.getByRole('button', {name: '記録', exact: true}).click();
+        await page.getByRole('button', {name: '最初から始める', exact: true}).click();
+        await cancel();
+        assert.equal(await page.locator('#dialog-title').innerText(), '旅の記録');
+        await cancel();
+        assert.equal(await page.locator('#system-dialog[open]').count(), 0);
+        await cancel();
+        assert.ok(await readSave(page) === town, 'cancelling at the shop must preserve location and inventory');
+      }
+      await load(dungeon, '.movement-pad .forward');
+      const exploring = await frames(page, false);
+      if (width === 1280) {
+        await page.locator('.scene-toolbar [data-panel="map"]').click();
+        await page.locator('.map-dialog').waitFor();
+        await cancel();
+        assert.equal(await page.locator('.map-dialog').count(), 0);
+        await cancel();
+        assert.ok(await readSave(page) === dungeon, 'cancelling in exploration must not move the party');
+      }
+      // In the mixed-rank encounter the first monster is out of reach for Nio.
+      const mixedRange = height === 390;
+      const firstReachable = mixedRange ? 1 : 0;
+      const battle = mixedRange ? mixedRangeBattle : oilBattle;
+      await load(battle, '.frontline-stage[data-ready="true"]');
+      const base = await frames(page, true);
+      matchFrames(base, exploring, `${width}×${height} exploration to battle`);
+      const attack = focus('skill:attack');
+      if (width === 1280) {
+        await focus('battle-menu:items').click();
+        await focus('battle-item:potion').click();
+        await focus('battle:back').waitFor();
+        await cancel();
+        await focus('battle-item:potion').waitFor();
+        await cancel();
+        await attack.waitFor();
+        await cancel();
+        assert.ok(await readSave(page) === battle, 'cancelling through item targeting must not spend an item or a turn');
+      }
+      const button = await attack.boundingBox();
+      const x = button.x + button.width / 2, y = button.y + button.height / 2;
+      await page.mouse.click(x, y);
+      const first = page.locator('.frontline-targets .battle-target:enabled').first();
+      assert.equal(await first.getAttribute('data-focus'), 'front:choice:enemy:enemy_' + firstReachable);
+      matchFrames(await frames(page, true), base, `${width}×${height} target selection`);
+      const targetBox = await first.boundingBox();
+      assert.ok(Math.abs(targetBox.x - button.x) < 1 && Math.abs(targetBox.y - button.y) < 1,
+        `${width}×${height} target must start on the same line as Attack`);
+      const targetAtEveryPoint = await first.evaluate((target, box) => {
+        const offsets = [3, box.width - 3].flatMap(dx => [3, box.height - 3].map(dy => [dx, dy]));
+        return offsets.every(([dx, dy]) => target.contains(document.elementFromPoint(box.x + dx, box.y + dy)));
+      }, button);
+      assert.ok(targetAtEveryPoint, `${width}×${height} first target must cover the Attack hit area`);
+      assert.ok(await readSave(page) === battle, 'opening targets must not issue an attack');
+      await page.mouse.click(x, y, {button: 'right'});
+      await attack.waitFor();
+      assert.ok(await readSave(page) === battle, 'right click on an enemy must cancel without attacking');
+      await page.mouse.click(x, y);
+      await page.mouse.click(x, y);
+      const after = JSON.parse(await readSave(page)).state.battle;
+      const before = JSON.parse(battle).state.battle;
+      for (const [i, enemy] of before.enemies.entries()) {
+        if (i === firstReachable) assert.ok(after.enemies[i].hp < enemy.hp, 'second click at the same point must hit the first reachable enemy');
+        else assert.equal(after.enemies[i].hp, enemy.hp, 'only the selected monster should take damage');
+      }
+    } finally {
+      await context.close();
+    }
+  }
+  checks.push('production entry: exploration and battle share both frames, all Attack hit-area corners reach the first enemy, two same-position clicks damage it; right-click unwinds battle, inventory, map and system menus without changing saves');
+}

@@ -20,7 +20,17 @@ export class SceneView extends GameView{
   canChoose(){return this.page===this.pages.length-1;}
   advanceText(){if(!this.canChoose())this.setPage(this.page+1);else if(this.messageNodes?.dialog.type!=='description')super.advanceText();}
   setPage(page){this.page=Math.max(0,Math.min(page,this.pages.length-1));this.refreshMessage();this.finishInput(captureFocus(this.root));}
-  cancel(){if(!this.blocksGameInput()&&this.model.dialog){if(this.model.dialog.cancelId||this.model.dialog.cancelAdvance){super.cancel();return;}if(this.page>0){this.setPage(this.page-1);return;}if(!this.canChoose())return;}super.cancel();}
+  cancel(options){
+    if(!this.blocksGameInput()){
+      if(this.windowsHidden){this.toggleDungeonWindows();return;}
+      const dialog=this.model.dialog;
+      if(dialog&&!dialog.cancelId&&!dialog.cancelAdvance){
+        if(this.page>0){this.setPage(this.page-1);return;}
+        if(!this.canChoose())return;
+      }
+    }
+    super.cancel(options);
+  }
   inputScope(){if(!this.blocksGameInput()&&!this.model.dialog&&this.model.town)return this.root.querySelector('.scene-dock')??super.inputScope();return super.inputScope();}
   openPanel(tab){this.inventoryAction=null;if(tab==='map'){this.openMap();return;}this.tab=tab;this.render(this.model);}
   closePanel(){this.inventoryAction=null;this.tab=this.model.mode==='town'?'location':'explore';this.render(this.model);}
@@ -29,8 +39,30 @@ export class SceneView extends GameView{
     if(!commands)return;
     const window=parent.lastElementChild,actions=window.querySelector('.explore-actions');
     window.classList.add('scene-dungeon-controls');
+    // The movement handler dispatches synchronously. Only an actual Forward click
+    // that opened a Frontline encounter can guard clicks in the new command pane.
+    window.querySelector('.movement-pad .forward')?.addEventListener('click',event=>{
+      if(event.detail && this.model.battle?.frontline)this.guardForwardRepeat(event);
+    });
     // Only actions scroll; the movement pad keeps its screen position.
     for(const extra of [...window.children].filter(e=>e!==actions&&!e.classList.contains('movement-pad')))actions.append(extra);
+  }
+  guardForwardRepeat({clientX,clientY,pointerId}){
+    const commands=this.root.querySelector('.battle-panel[data-mode="frontline"] .battle-commands');
+    if(!commands)return;
+    const guard=new AbortController(),options={signal:guard.signal,capture:true};
+    // Native click coordinates can be integers while pointermove keeps subpixels.
+    const x=Math.floor(clientX),y=Math.floor(clientY);
+    const moved=event=>Math.floor(event.clientX)!==x||Math.floor(event.clientY)!==y||event.pointerId!==pointerId;
+    let previousClick=performance.now();
+    commands.addEventListener('pointermove',event=>{if(moved(event))guard.abort();},options);
+    commands.addEventListener('keydown',()=>guard.abort(),options);
+    commands.addEventListener('contextmenu',()=>guard.abort(),options);
+    commands.addEventListener('click',event=>{
+      if(!event.detail||moved(event)||event.timeStamp-previousClick>400){guard.abort();return;}
+      previousClick=event.timeStamp;
+      event.preventDefault();event.stopPropagation();
+    },options);
   }
   handleKey(event){
     if(super.handleKey(event))return true;
@@ -104,6 +136,7 @@ export class SceneView extends GameView{
     this.renderedTab=this.tab;
     this.effects.capture();this.root.replaceChildren();this.messageNodes=null;
     const stage=make('main','scene-stage');stage.dataset.mode=model.mode;stage.dataset.state=model.battle?'battle':model.dialog?'dialog':'idle';stage.classList.toggle('scene-windows-hidden',Boolean(model.dungeon&&this.windowsHidden));stage.setAttribute('aria-label',model.title);this.root.append(stage);
+    if(model.battle||model.dungeon)stage.dataset.dockMode=model.battle?.mode??model.battleModePreference;
     const world=make('div','scene-world');world.dataset.fx='screen';stage.append(world);
     const hud=make('div','scene-hud'),dock=make('div','scene-dock');stage.append(hud,dock);
     const header=make('header','scene-header'),place=make('div','scene-place');
@@ -155,6 +188,18 @@ export class SceneView extends GameView{
     const measure=(refocus=true,force=false)=>{
       if(!stage.isConnected)return;
       const top=hud.getBoundingClientRect().height,bottom=dock.getBoundingClientRect().height,height=stage.getBoundingClientRect().height;
+      if(model.dialog && stage.dataset.dockMode==='frontline' && world.querySelector('.scene-actor img') && globalThis.getComputedStyle){
+        // Cast positions were composed above the story dock. Fit that visible span
+        // to the battle dock with the HUD as its fixed upper edge.
+        const css=getComputedStyle(stage),sceneHeight=stage.clientHeight;
+        const storyDock=Math.max(sceneHeight*Number(css.getPropertyValue('--story-dock-fraction')),parseFloat(css.getPropertyValue('--story-dock-min')));
+        const storySpan=sceneHeight-top-storyDock;
+        const gutter=parseFloat(getComputedStyle(dock).paddingTop);
+        const scale=bottom>storyDock&&storySpan>0?Math.max(0,(sceneHeight-top-bottom-gutter)/storySpan):1;
+        stage.style.setProperty('--cast-scale',String(scale));
+        stage.style.setProperty('--cast-top',top*(1-scale)+'px');
+        stage.style.setProperty('--cast-bottom',(sceneHeight-top)*(1-scale)+'px');
+      }
       if(model.dialog){
         const fuelRows=hud.querySelectorAll('.lamp-fuel');
         const fuelHeight=Math.max(0,...Array.from(fuelRows,row=>row.getBoundingClientRect().height));

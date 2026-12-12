@@ -20,15 +20,24 @@ export function renderGridControls(view,commands,m){
   if(!pending)return false;
   const moving=pending.intent.action==='move',entry=moving?null:(pending.intent.action==='item'?m.battle.items.find(i=>i.id===pending.intent.item):m.battle.skills.find(i=>i.id===pending.intent.skill));
   const choices=moving?grid.cells.map(c=>({id:c.id,name:`${['敵後衛','敵中衛','敵前衛','味方前衛','味方中衛','味方後衛'][c.y]} ${c.x+1}${c.name?' '+c.name:''}`,aim:{x:c.x,y:c.y},...c.move,targets:[],cells:[]})):entry?.choices??[];
-  commands.append(make('h3','battle-menu-title',moving?'移動先を選択':`${pending.name}の対象`));
   const selected=choices.find(c=>c.id===view.gridChoice),targets=make('div','battle-targets grid-targets');targets.setAttribute('aria-label',moving?'移動先':`${pending.name}の対象`);
+  const attack=pending.intent.skill==='attack';
+  const execute=choice=>{
+    if(!choice?.enabled||view.pendingBattleAction!==pending)return;
+    view.pendingBattleAction=null;view.gridChoice=null;view.battleMenu=null;
+    view.act({...pending.intent,...(moving?{to:choice.aim}:{target:choice.id})});
+  };
   for(const choice of choices.filter(c=>!moving||c.aim.y>=3)){
-    const where=choice.aim?` (${choice.aim.x+1},${choice.aim.y+1})`:'',b=button(`${choice.name}${where}${choice.enabled?'':' ×'}`,`grid:choice:${choice.id}`,()=>{view.gridChoice=choice.id;view.render(m);refocus(view,`grid:choice:${choice.id}`);},false);
+    const where=choice.aim?` (${choice.aim.x+1},${choice.aim.y+1})`:'',b=button(`${choice.name}${where}${choice.enabled?'':' ×'}`,`grid:choice:${choice.id}`,()=>{
+      if(attack){execute(choice);return;}
+      view.gridChoice=choice.id;view.render(m);refocus(view,`grid:choice:${choice.id}`);
+    },attack&&!choice.enabled);
     b.className='battle-target'+(!choice.enabled?' unavailable':'');b.title=choice.reason;b.setAttribute('aria-pressed',String(selected?.id===choice.id));targets.append(b);
   }
+  if(attack&&!selected){targets.append(button('戻る','battle:back',()=>view.cancel()));commands.append(targets);return true;}
   const hint=selected?(selected.enabled?moving?'この場所へ移動して手番を終えます。':`${entry?.selection==='random_distinct'?'抽選候補':'効果対象'}：${selected.targetNames?.join('・')||'なし'}`:selected.reason):'対象を選択すると範囲と効果対象を確認できます。';
   targets.append(make('p','grid-selection-info',hint));
-  const confirm=button(moving?'移動を確定':'実行', 'grid:confirm',()=>{const intent={...pending.intent,...(moving?{to:selected.aim}:{target:selected.id})};view.pendingBattleAction=null;view.gridChoice=null;view.act(intent);},!selected?.enabled);confirm.className='primary';targets.append(confirm,button('戻る','battle:back',()=>view.cancel()));commands.append(targets);return true;
+  const confirm=button(moving?'移動を確定':'実行', 'grid:confirm',()=>execute(selected),!selected?.enabled);confirm.className='primary';targets.append(confirm,button('戻る','battle:back',()=>view.cancel()));commands.append(targets);return true;
 }
 export function gridScene(view,scene,m){
   const grid=m.battle.grid,board=make('div','battle-grid-board'),pending=view.pendingBattleAction,moving=pending?.intent.action==='move';

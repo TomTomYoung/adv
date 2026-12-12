@@ -11,7 +11,7 @@ import {appendDungeonArt} from './dungeon-art.js';
 import {buffLabels} from './jobs.js';
 import {EffectsRenderer} from './effects.js';
 import {paintDungeon} from './dungeon.js';
-import {buttons,captureFocus,prepareControls,restoreFocus,closeDetails,focusButton} from './focus.js';
+import {bindContextCancel,buttons,captureFocus,prepareControls,restoreFocus,closeDetails,closePicker,focusButton} from './focus.js';
 import {inputHint} from './key-bindings.js';
 const node=(tag,className,text)=>{const e=document.createElement(tag);if(className)e.className=className;if(text!==undefined)e.textContent=text;return e;};
 const button=(text,callback,className='',disabled=false)=>{const b=node('button',className,text);b.type='button';b.disabled=disabled;b.addEventListener('click',callback);return b;};
@@ -27,8 +27,12 @@ function battleCommandGroups(battle){
   return [...groups.values()].sort((a,b)=>a.order-b.order);
 }
 export class GameView {
-  constructor(root,dispatch,ui){this.bagActor=null;this.root=root;this.effects=new EffectsRenderer(root);this.playback=new BattlePlayback(this);this.castRenderer=new SceneCastRenderer();this.dispatch=dispatch;this.ui=ui;this.tab='location';this.dungeonFilter='all';this.query='';this.filter='open';this.selectedTarget=null;this.selectedAlly=null;}
-  destroy(){this.playback.cancel();this.closeMap({restore:false});this.effects.destroy();this.castRenderer.destroy();}
+  constructor(root,dispatch,ui){this.bagActor=null;this.root=root;this.effects=new EffectsRenderer(root);this.playback=new BattlePlayback(this);this.castRenderer=new SceneCastRenderer();this.dispatch=dispatch;this.ui=ui;this.tab='location';this.dungeonFilter='all';this.query='';this.filter='open';this.selectedTarget=null;this.selectedAlly=null;
+    this.unbindContextCancel=bindContextCancel(root,()=>{
+      if(!this.ui.modalOpen?.())this.cancelInput({allowTravel:false});
+    });
+  }
+  destroy(){this.unbindContextCancel();this.playback.cancel();this.closeMap({restore:false});this.effects.destroy();this.castRenderer.destroy();}
   advanceText(){this.act({type:'advance'});}
   blocksGameInput(){return Boolean(this.playback.active||this.mapOverlay);}
   openMap(){
@@ -81,12 +85,17 @@ export class GameView {
     if(this.ui.modalOpen?.())return;
     if(this.resumeExploration())return;
     const scope=this.inputScope(),selected=this.pendingBattleAction?.target==='enemy'?this.selectedTarget:this.selectedAlly;
-    const preferred=(this.inventoryAction?.kind==='buy'?scope.querySelector('.shop-recipients button:not(:disabled)')??scope.querySelector('.shop-product[aria-pressed="true"]'):null)??scope.querySelector('.choices button:not(:disabled), .continue')??(this.pendingBattleAction?buttons(scope).find(b=>b.dataset.focus===`target:${selected}`):null);
+    const targetFocus=this.pendingBattleAction?.intent.skill==='attack'?scope.querySelector('.battle-target:not(:disabled)'):this.pendingBattleAction?buttons(scope).find(b=>b.dataset.focus===`target:${selected}`):null;
+    const preferred=(this.inventoryAction?.kind==='buy'?scope.querySelector('.shop-recipients button:not(:disabled)')??scope.querySelector('.shop-product[aria-pressed="true"]'):null)??scope.querySelector('.choices button:not(:disabled), .continue')??targetFocus;
     restoreFocus(scope,same?snapshot:null,preferred??(same?null:buttons(scope.querySelector('.scene-window-body')??(!['location','explore'].includes(this.tab)?scope.querySelector('.panel-content'):null)??scope)[0]));
   }
   openCharacter(id){this.profileActor=id;this.profilePage='overview';this.inventoryAction=null;this.tab='profile';this.render(this.model);}
   closePanel(){this.inventoryAction=null;this.tab=this.model.mode==='town'?'location':'explore';this.render(this.model);}
-  cancel(){
+  cancelInput(options){
+    this.tabNavigation=false;
+    if(!closePicker(this.mapOverlay??this.root))this.cancel(options);
+  }
+  cancel({allowTravel=true}={}){
     if(this.playback.active){this.playback.skip();return;}
     if(this.mapOverlay){this.closeMap();return;}
     if(this.tab==='party'&&this.frontlineFormationOpen){this.frontlineFormationOpen=false;this.render(this.model);return;}
@@ -103,8 +112,8 @@ export class GameView {
     const d=this.model.dialog;
     if(d?.cancelAdvance){this.act({type:'advance'});return;}
     if(d?.cancelId&&d.options?.some(o=>o.id===d.cancelId&&o.enabled)){this.act({type:'choose',id:d.cancelId});return;}
-    if(!this.model.busy&&this.model.town?.parent)this.act({type:'location.move',id:this.model.town.parent.id});
-    else if(!this.model.busy&&this.model.town?.exit)this.act(this.model.town.exit.intent);
+    if(allowTravel&&!this.model.busy&&this.model.town?.parent)this.act({type:'location.move',id:this.model.town.parent.id});
+    else if(allowTravel&&!this.model.busy&&this.model.town?.exit)this.act(this.model.town.exit.intent);
     else if(!this.resumeExploration())focusButton(buttons(this.inputScope())[0]);
   }
   act(intent){if(this.playback.active){this.playback.skip();return;}const accepted=this.dispatch(intent);if(accepted===false)this.ui.status(this.model?.notice||'現在はその操作を行えません。条件や隊の状態を確認してください。');}
@@ -337,7 +346,19 @@ export class GameView {
     }
     const heading=m.battle.frontline?node('div','battle-command-heading'):commands;
     if(heading!==commands)commands.append(heading);
-    heading.append(node('h2','battle-actor',`${m.battle.actorName} の行動`));section.append(commands);
+    const pending=this.pendingBattleAction,menu=groups.find(group=>group.id===this.battleMenu);
+    const menuName=menu?.name??(this.battleMenu==='items'?'アイテム':'行動');
+    let prompt=this.battleMenu?menuName:'行動？';
+    if(pending){
+      if(pending.target==='lamp')prompt=pending.name+'を使う灯具';
+      else if(pending.target==='trap')prompt='誘発する罠';
+      else if(pending.intent.action==='move')prompt=m.battle.frontline?'移動する段':'移動先を選択';
+      else prompt=pending.name+'の対象';
+    }
+    const choosing=m.battle.frontline&&(pending||this.battleMenu);
+    const actorHeading=node('h2','battle-actor',choosing?`${m.battle.actorName}　${prompt}`:`${m.battle.actorName} の行動`);
+    actorHeading.title=actorHeading.textContent;
+    heading.append(actorHeading);section.append(commands);
     if(m.battle.preemptive)heading.append(node('p','battle-preemptive',`${m.battle.preemptive.side==='allies'?'味方':'敵'}の先制　残り${m.battle.preemptive.remaining}回`));
     else if(m.battle.round===1 && m.battle.openingSide)heading.append(node('p','battle-preemptive',m.battle.openingSide==='allies'?'味方が先制しました。':'敵が先制しました。'));
     const chooseAction=(action,id,target,name,focus)=>{
@@ -346,13 +367,13 @@ export class GameView {
       if(!['enemy','ally'].includes(target)){this.act({...intent,target:m.battle.actorId});return;}
       this.pendingBattleAction={intent,target,name,focus};this.render(m);
     };
-    const pending=this.pendingBattleAction;
+    if(!m.battle.frontline&&!m.battle.stunned&&!m.battle.control)commands.append(node('h3','battle-menu-title',prompt));
     if(m.battle.stunned){commands.append(node('p','requirement','スタンで今回の行動はできません。'),button('行動を進める',()=>this.act({type:'battle',action:'wait'})));}
     else if(m.battle.control){commands.append(node('p','requirement',m.battle.control.reason),button('行動を進める',()=>this.act({type:'battle',action:'wait'})));}
     else if(pending?.target==='lamp'){
       const entry=(pending.intent.action==='item'?m.battle.items:m.battle.skills).find(e=>e.id===(pending.intent.item??pending.intent.skill));
-      commands.append(node('h3','battle-menu-title',pending.name+'を使う灯具'));
       const targets=node('div','battle-targets');
+      targets.setAttribute('aria-label',prompt);
       for(const lamp of entry?.lamps??[]){
         const b=button(lamp.label,()=>{this.pendingBattleAction=null;this.battleMenu=null;this.act({...pending.intent,lamp:lamp.id});},'battle-target',Boolean(lamp.reason));
         b.title=lamp.reason;b.dataset.focus='target:lamp:'+lamp.id;targets.append(b);
@@ -361,7 +382,7 @@ export class GameView {
     }
     else if(pending?.target==='trap'){
       const targets=node('div','battle-targets');
-      commands.append(node('h3','battle-menu-title','誘発する罠'),targets);
+      targets.setAttribute('aria-label',prompt);commands.append(targets);
       for(const trap of m.battle.skills.find(s=>s.id===pending.intent.skill)?.trapChoices??[]){
         const b=button(trap.label,()=>{this.pendingBattleAction=null;this.battleMenu=null;this.act({...pending.intent,target:trap.id});},'battle-target');
         b.dataset.focus='target:'+trap.id;targets.append(b);
@@ -371,20 +392,20 @@ export class GameView {
     else if(pending&&m.battle.frontline){renderFrontlineControls(this,commands,m);}
     else if(pending&&m.battle.grid){renderGridControls(this,commands,m);}
     else if(pending){
-      commands.append(node('h3','battle-menu-title',`${pending.name}の対象`));const targets=node('div','battle-targets');targets.setAttribute('aria-label',`${pending.name}の対象`);
+      const targets=node('div','battle-targets');targets.setAttribute('aria-label',prompt);
       const skill=pending.intent.action==='skill'?m.battle.skills.find(s=>s.id===pending.intent.skill):null;
       for(const target of (pending.target==='enemy'?m.battle.enemies:m.party).filter(canSelectCombatant)){
         const available=skill?.availability?.[target.id]??{enabled:true};
         const b=button(`${target.name}　${target.feign??('HP '+target.hp+'/'+target.maxHp)}`,()=>{
+          if(this.pendingBattleAction!==pending)return;
           if(pending.target==='enemy')this.selectedTarget=target.id;else this.selectedAlly=target.id;
           this.pendingBattleAction=null;this.battleMenu=null;this.act({...pending.intent,target:target.id});
         },'battle-target',!available.enabled);b.dataset.focus=`target:${target.id}`;b.title=available.reason??'';targets.append(b);
       }
       const back=button('戻る',()=>this.cancel());back.dataset.focus='battle:back';targets.append(back);commands.append(targets);
     }else{
-      const actions=node('div','battle-actions'),basic=new Set(['attack','guard']),menu=groups.find(group=>group.id===this.battleMenu);
-      const label=menu?.name??(this.battleMenu==='items'?'アイテム':'行動');actions.setAttribute('aria-label',label);if(menu)actions.dataset.commandGroup=menu.id;
-      if(this.battleMenu||!m.battle.frontline)commands.append(node('h3','battle-menu-title',this.battleMenu?label:'行動？'));
+      const actions=node('div','battle-actions'),basic=new Set(['attack','guard']);
+      actions.setAttribute('aria-label',menuName);if(menu)actions.dataset.commandGroup=menu.id;
       const appendSkill=s=>{const focus=`skill:${s.id}`,b=button(`${s.name}${s.skillLevel>1?` Lv${s.skillLevel}`:''}${s.cost?' '+s.cost:s.mp?' MP'+s.mp:''}`,()=>chooseAction('skill',s.id,s.trapChoices?'trap':s.target,s.name,focus),'',!s.enabled);b.dataset.focus=focus;b.title=s.reason||s.description||s.name;actions.append(b);if(!s.enabled&&s.reason){const reason=node('small','battle-skill-reason requirement',s.reason);reason.id=`battle-skill-reason-${s.id}`;b.setAttribute('aria-describedby',reason.id);actions.append(reason);}};
       if(menu)for(const id of menu.skills){const skill=m.battle.skills.find(skill=>skill.id===id);if(skill)appendSkill(skill);}
       else if(this.battleMenu==='items')for(const item of m.battle.items){const focus=`battle-item:${item.id}`,b=button(`${item.name} ×${item.count}`,()=>chooseAction('item',item.id,item.target??'ally',item.name,focus),'',item.enabled===false);b.dataset.focus=focus;b.title=item.reason??'';actions.append(b);}
@@ -397,6 +418,10 @@ export class GameView {
         const escape=button('逃走',()=>this.act({type:'battle',action:'escape'}),'',!m.battle.canEscape);escape.dataset.focus='battle:escape';actions.append(escape);
       }
       if(this.battleMenu){const back=button('戻る',()=>this.cancel());back.dataset.focus='battle:back';actions.append(back);}commands.append(actions);
+    }
+    if(pending?.intent.skill==='attack'){
+      const targets=commands.querySelector('.battle-targets'),first=targets?.querySelector('.battle-target:not(:disabled)');
+      if(first&&first!==targets.firstElementChild)targets.insertBefore(first,targets.firstElementChild);
     }
     const log=node('section','battle-log');log.setAttribute('aria-label','戦闘メッセージ');log.setAttribute('role','log');log.setAttribute('aria-live','polite');
     if(m.battle.traps?.length)log.append(node('p','', '設置中の罠　'+m.battle.traps.join(' ／ ')));
