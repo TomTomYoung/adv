@@ -17,7 +17,7 @@ const server=http.createServer(async(req,res)=>{try{
 await new Promise(r=>server.listen(0,'127.0.0.1',r));let browser;const errors=[],checks=[];
 try{
   browser=await chromium.launch({executablePath:process.env.ADV_BROWSER_EXECUTABLE,headless:true,args:['--no-sandbox','--disable-gpu']});
-  for(const [width,height,coarse] of [[1280,856,false],[900,700,false],[390,844,true],[320,568,true],[844,390,true]]){
+  for(const [width,height,coarse] of [[1280,856,false],[900,700,false],[390,844,true],[320,568,true],[1440,390,false],[844,390,true],[720,400,true]]){
     const context=await browser.newContext({viewport:{width,height},hasTouch:coarse,isMobile:coarse});
     const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
     page.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('favicon.ico'))errors.push(`${r.status()} ${r.url()}`);});
@@ -46,6 +46,11 @@ try{
     await page.mouse.click(point.x,point.y);await settle();
     assert.equal(await page.evaluate(()=>g.state.stories.q001.scene),'entry');
     assert.equal(await pad.locator('button:disabled').count(),4);await samePad();
+    const readable=await page.locator('.scene-text-viewport').evaluate(viewport=>{
+      const text=viewport.querySelector('.story-text');
+      return viewport.clientHeight>=Math.floor(parseFloat(getComputedStyle(text).lineHeight))&&text.scrollHeight<=viewport.clientHeight;
+    });
+    assert.ok(readable,`${width}x${height}: the event window must show at least one complete text line`);
     const saved=await page.evaluate(()=>g.save());
     for(let i=0;i<12;i++)await page.mouse.click(point.x,point.y);
     assert.equal(await page.evaluate(()=>g.save()),saved);

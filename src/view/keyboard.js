@@ -1,4 +1,4 @@
-import {buttons,closePicker,focusButton,isEditing,moveFocus,visible} from './focus.js';
+import {buttons,focusButton,isEditing,moveFocus,visible} from './focus.js';
 import {DEFAULT_BINDINGS,NAVIGATION_KEYS,eventCode,keyAction} from './key-bindings.js';
 
 // Idle dungeons use direct movement/inspection; windows use button navigation.
@@ -14,7 +14,7 @@ export function handleGameKey(event,{view,model,dispatch,bindings=DEFAULT_BINDIN
     return;
   }
   const scope=view.inputScope?.()??view.root;
-  const cancel=()=>{event.preventDefault();view.tabNavigation=false;if(!closePicker(view.root))view.cancel?.();};
+  const cancel=()=>{event.preventDefault();view.cancelInput();};
   if(eventCode(event)==='Escape'){cancel();return;}
   if(isEditing(activeElement))return;
   const exploring=view.explorationInput();

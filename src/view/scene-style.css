@@ -149,73 +149,151 @@
 .world-travel-status{font-size:12px;line-height:1.5;overflow-wrap:anywhere}
 
 
-.scene-stage:has(.battle-panel[data-mode="frontline"]) {
+.scene-stage[data-dock-mode="frontline"] {
   --frontline-dock-size: clamp(185px, 31%, 310px);
 }
 /* Rank and party insets must resize in the same frame as the command dock. */
-.scene-stage:has(.battle-panel[data-mode="frontline"]) > .scene-world {
+.scene-stage[data-dock-mode="frontline"]:not(.scene-windows-hidden) > .scene-world {
   --scene-dock-height: var(--frontline-dock-size);
 }
-.scene-dock:has(> .battle-panel[data-mode="frontline"]) {
+.scene-stage[data-dock-mode="frontline"] > .scene-dock {
   flex-basis: var(--frontline-dock-size);
   height: var(--frontline-dock-size);
   grid-template-rows: minmax(0, 1fr);
 }
+/* Exploration has two direct windows. Event dialogue wraps the same windows in one section. */
+.scene-stage[data-dock-mode="frontline"] .scene-dock:has(> .scene-description),
+.scene-stage[data-dock-mode="frontline"] .scene-dock > .scene-message {
+  grid-template: var(--frontline-dock-grid);
+}
+.scene-stage[data-dock-mode="frontline"] :is(.scene-description, .scene-message > .scene-message-body) { grid-area: log; }
+.scene-stage[data-dock-mode="frontline"] :is(.scene-dungeon-controls, .scene-message > .scene-message-actions) { grid-area: commands; }
+
 @media (max-width: 760px) and (orientation: portrait) {
+  /* Keep the text and its page buttons alongside each other in the short log strip. */
+  .scene-stage[data-dock-mode="frontline"] .scene-message-body {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) 112px;
+    grid-auto-rows: max-content;
+    align-content: start;
+    gap: 0 4px;
+    padding: 1px 4px;
+    overflow-y: auto;
+  }
+  .scene-stage[data-dock-mode="frontline"] .scene-message > .scene-message-body {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) 76px;
+  }
+  .scene-stage[data-dock-mode="frontline"] .scene-message-body:has(> :is(.story-place, .eyebrow)) { --message-heading: 12px; }
+  .scene-stage[data-dock-mode="frontline"] .scene-message-body > :is(.story-place, .eyebrow) {
+    grid-area: 1 / 1 / 2 / 3; margin: 0; font-size: 11px; line-height: 12px; white-space: nowrap; overflow-x: auto; scrollbar-width: none;
+  }
+  .scene-stage[data-dock-mode="frontline"] .story-place:has(+ .eyebrow) { grid-column: 1; }
+  .scene-stage[data-dock-mode="frontline"] .story-place + .eyebrow { grid-column: 2; }
+  .scene-stage[data-dock-mode="frontline"] .scene-text-viewport {
+    grid-area: 2 / 1 / 3 / 3;
+    height: calc(var(--frontline-log-height, 4rem) - 4px - var(--message-heading, 0px));
+  }
+  .scene-stage[data-dock-mode="frontline"] .scene-text-viewport .story-text { line-height: 1.15; }
+  .scene-stage[data-dock-mode="frontline"] .scene-paging {
+    grid-area: 1 / 3 / 3 / 4; flex-wrap: nowrap; gap: 1px; justify-content: end; align-self: center; min-height: 0; margin: 0;
+  }
+  .scene-stage[data-dock-mode="frontline"] .scene-paging button { font-size: 0; width: 44px; min-width: 0; padding: 0; min-height: 44px; }
+  .scene-stage[data-dock-mode="frontline"] .scene-paging button::before { content: '‹'; font-size: 20px; }
+  .scene-stage[data-dock-mode="frontline"] .scene-paging button.continue::before { content: '›'; }
+  .scene-stage[data-dock-mode="frontline"] .scene-page-count { font-size: 11px; }
+  .scene-stage[data-dock-mode="frontline"] .scene-dungeon-controls { padding: 6px; gap: 4px; }
   .scene-stage[data-state="dialog"] .scene-cast:has(.scene-actor img){top:var(--scene-lamp-height,0px);bottom:var(--scene-lamp-height,0px)}
-  .scene-stage:has(.battle-panel[data-mode="frontline"]) {
+  .scene-stage[data-dock-mode="frontline"] {
     --frontline-dock-size: clamp(275px, 36%, 340px);
   }
 }
 /* Keep the battlefield visible above the party even when the toolbar is narrow. */
 @media (max-height: 640px) {
-  #app[data-view="scene"]:has(.battle-panel[data-mode="frontline"]) { padding-block: 4px; }
-  .scene-stage:has(.battle-panel[data-mode="frontline"]) {
+  #app[data-view="scene"]:has(.scene-stage[data-dock-mode="frontline"]) { padding-block: 4px; }
+  .scene-stage[data-dock-mode="frontline"] {
     --frontline-dock-size: clamp(185px, 31dvh, 310px);
     height: calc(100dvh - 8px);
     /* 90px for three compact enemy ranks, plus field insets and stage borders. */
     min-height: calc(var(--scene-hud-height) + var(--party-band) + var(--frontline-dock-size) + 112px);
   }
-  .scene-stage:has(.battle-panel[data-mode="frontline"]) .scene-hud { padding: 4px 8px; }
-  .scene-stage:has(.battle-panel[data-mode="frontline"]) .scene-place {
+  /* Stable HUD tracks keep notices and exploration party details from shifting the dock. */
+  .scene-stage[data-dock-mode="frontline"] .scene-hud {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: 44px 30px;
+    gap: 2px 4px;
+    padding: 4px 8px;
+  }
+  .scene-stage[data-dock-mode="frontline"] .scene-header {
+    grid-column: 1 / -1; flex-direction: row; align-items: center; min-width: 0;
+  }
+  .scene-stage[data-dock-mode="frontline"] .scene-status {
+    align-self: center; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; white-space: nowrap; margin: 0;
+  }
+  .scene-stage[data-dock-mode="frontline"] .scene-status > * { flex: none; }
+  .scene-stage[data-dock-mode="frontline"] .scene-party { position: absolute; top: 100%; left: 8px; right: 8px; }
+
+  .scene-stage[data-dock-mode="frontline"] .scene-place {
     display: flex;
     align-items: baseline;
     gap: 6px;
-    max-width: 100%;
+    max-width: 45%;
     overflow-x: auto;
     white-space: nowrap;
     scrollbar-width: thin;
     pointer-events: auto;
   }
-  .scene-stage:has(.battle-panel[data-mode="frontline"]) .scene-place .eyebrow { display: none; }
-  .scene-stage:has(.battle-panel[data-mode="frontline"]) .scene-toolbar {
+  .scene-stage[data-dock-mode="frontline"] .scene-place .eyebrow { display: none; }
+  .scene-stage[data-dock-mode="frontline"] .scene-toolbar {
     justify-content: start;
     flex-wrap: nowrap;
     max-width: 100%;
     overflow-x: auto;
     scrollbar-width: thin;
   }
-  .scene-stage:has(.battle-panel[data-mode="frontline"]) .scene-toolbar button { flex: none; }
-  .scene-stage:has(.battle-panel[data-mode="frontline"]) .scene-notice {
+  .scene-stage[data-dock-mode="frontline"] .scene-toolbar button { flex: none; }
+  .scene-stage[data-dock-mode="frontline"] .scene-notice {
     position: static;
+    align-self: center;
     width: fit-content;
-    max-width: 100%;
-    margin-top: 3px;
-    padding: 2px 6px;
+    max-width: min(36vw, 40rem);
+    max-height: 100%;
+    margin: 0;
+    padding: 1px 4px;
+    white-space: nowrap;
   }
 }
+@media (max-height: 550px) {
+  .scene-stage[data-dock-mode="frontline"] .scene-hud {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 2fr);
+    grid-template-rows: 44px;
+    align-items: center;
+    padding-block: 0;
+  }
+  .scene-stage[data-dock-mode="frontline"] .scene-header { display: contents; }
+  .scene-stage[data-dock-mode="frontline"] .scene-place { grid-area: 1 / 1; max-width: 100%; justify-self: start; }
+  .scene-stage[data-dock-mode="frontline"] .scene-notice { grid-area: 1 / 2; max-width: 24vw; }
+  .scene-stage[data-dock-mode="frontline"] .scene-toolbar { grid-area: 1 / 3; justify-self: end; }
+}
 @media (max-width: 760px) and (max-height: 640px) and (orientation: portrait) {
-  .scene-stage:has(.battle-panel[data-mode="frontline"]) {
+  .scene-stage[data-dock-mode="frontline"] {
     --frontline-dock-size: 230px;
   }
 }
 @media (max-height: 550px) and (orientation: landscape) {
-  .scene-stage:has(.battle-panel[data-mode="frontline"]) {
+  .scene-stage[data-dock-mode="frontline"] .scene-message-body { padding: 4px 8px; }
+  .scene-stage[data-dock-mode="frontline"] .scene-message-body > :is(.eyebrow, .story-place) { margin: 0; line-height: 1.2; }
+  .scene-stage[data-dock-mode="frontline"] .scene-text-viewport .story-text { line-height: 1.35; }
+  .scene-stage[data-dock-mode="frontline"] .movement-pad {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .scene-stage[data-dock-mode="frontline"] .movement-pad button { grid-column: auto; }
+  .scene-stage[data-dock-mode="frontline"] {
     --frontline-dock-size: clamp(151px, 38dvh, 180px);
   }
 }
 @media (max-width: 760px) and (max-height: 550px) and (orientation: landscape) {
-  .scene-stage:has(.battle-panel[data-mode="frontline"]) {
+  .scene-stage[data-dock-mode="frontline"] {
     /* Narrow buttons can wrap 移動（専用） onto three lines. */
     --frontline-dock-size: clamp(166px, 38dvh, 180px);
   }

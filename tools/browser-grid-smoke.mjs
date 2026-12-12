@@ -35,7 +35,29 @@ try{
   if(layout==='scene'){const bounds=await page.evaluate(()=>{const r=e=>{const b=document.querySelector(e).getBoundingClientRect();return {top:b.top,bottom:b.bottom};};return {board:r('.battle-grid-board'),hud:r('.scene-hud'),dock:r('.scene-dock')};});assert.ok(bounds.board.top>=bounds.hud.bottom&&bounds.board.bottom<=bounds.dock.top,JSON.stringify(bounds));}
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,`${layout} ${width} overflow`);
   const scales=await page.locator('.grid-enemy-sprite').evaluateAll(images=>images.map(i=>{const r=i.getBoundingClientRect();return {width:r.width,height:r.height,nw:i.naturalWidth,nh:i.naturalHeight,left:r.left,right:r.right};}));assert.ok(scales.every(s=>s.nw>0&&s.width>0&&s.left>=-1&&s.right<=width+1));
-  await page.evaluate(()=>{const s=g.save();g.load(s);if(g.save()!==s)throw Error('Grid load changed state');});await page.close();
+  await page.evaluate(()=>{const s=g.save();g.load(s);if(g.save()!==s)throw Error('Grid load changed state');});
+  // Put the first encounter slot outside Ada's range and the last front enemy beside her.
+  const firstLegal=await page.evaluate(()=>{
+   const battle=g.state.battle,positions=battle.grid.positions,origin=positions['actor:ada'];
+   const occupied=Object.keys(positions).find(id=>positions[id].x===4&&positions[id].y===3);
+   if(occupied)positions[occupied]=origin;
+   positions['actor:ada']={x:4,y:3};
+   battle.turnIndex=battle.turnQueue.indexOf('actor:ada');
+   view.render(projectGame(g));
+   const choices=view.model.battle.skills.find(skill=>skill.id==='attack').choices;
+   return {blocked:!choices[0].enabled,id:choices.find(choice=>choice.enabled)?.id};
+  });
+  assert.ok(firstLegal.blocked&&firstLegal.id,`${layout} ${width}: unreachable enemy precedes a legal target`);
+  await settle();const attack=await button('skill:attack').boundingBox();
+  const point={x:attack.x+attack.width/2,y:attack.y+attack.height/2},beforeAttack=await page.evaluate(()=>g.save());
+  await page.mouse.click(point.x,point.y);
+  assert.equal(await page.evaluate(()=>g.save()),beforeAttack);
+  const hit=await page.evaluate(({x,y})=>document.elementFromPoint(x,y)?.closest('button')?.dataset.focus,point);
+  assert.equal(hit,'grid:choice:'+firstLegal.id,`${layout} ${width}: Attack and first legal enemy share the click point`);
+  await page.mouse.click(point.x,point.y);
+  assert.notEqual(await page.evaluate(()=>g.save()),beforeAttack);
+  assert.equal(await page.evaluate(()=>view.pendingBattleAction),null);
+  await page.close();
  }
  assert.deepEqual(errors,[]);console.log('BROWSER GRID VALID: both layouts × 3 widths, formation, keyboard cancellation, previews, movement, sprites and save/load');
 }finally{await browser?.close();await new Promise(r=>server.close(r));}

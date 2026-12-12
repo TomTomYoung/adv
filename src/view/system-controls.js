@@ -1,10 +1,11 @@
-import {buttons,captureFocus,closePicker,focusButton,isEditing,moveFocus,prepareControls,restoreFocus} from './focus.js';
+import {bindContextCancel,buttons,captureFocus,closePicker,focusButton,isEditing,moveFocus,prepareControls,restoreFocus} from './focus.js';
 import {DEFAULT_BINDINGS,NAVIGATION_KEYS,eventCode,keyAction} from './key-bindings.js';
 
 export class SystemControls{
   constructor(dialog,fallback=()=>null,getBindings=()=>DEFAULT_BINDINGS){
     this.dialog=dialog;this.getBindings=getBindings;
-    dialog.addEventListener('cancel',event=>{event.preventDefault();this.back();});
+    dialog.addEventListener('cancel',event=>{event.preventDefault();this.cancel();});
+    bindContextCancel(dialog,()=>this.cancel());
     dialog.addEventListener('close',()=>{if(this.opener?.isConnected)focusButton(this.opener);else{const scope=fallback();if(scope)focusButton(buttons(scope)[0]);}this.title=null;});
   }
   open(title,parent=null){
@@ -12,11 +13,14 @@ export class SystemControls{
     this.snapshot=d.open&&this.title===title?captureFocus(d):null;
     if(parent&&this.title!==title)this.parentSnapshot=captureFocus(d);
     if(!d.open)this.opener=document.activeElement;
-    this.parent=parent;this.title=title;this.keyHandler=null;d.replaceChildren();
+    this.parent=parent;this.title=title;this.keyHandler=null;this.cancelCapture=null;d.replaceChildren();
     const heading=document.createElement('h2');heading.id='dialog-title';heading.textContent=title;d.append(heading);
     if(!d.open)d.showModal();
   }
   finish(){prepareControls(this.dialog);restoreFocus(this.dialog,this.snapshot,this.parent?this.dialog.querySelector('.modal-close'):null);}
+  cancel(){
+    if(this.cancelCapture)this.cancelCapture();else this.back();
+  }
   back(){
     if(closePicker(this.dialog))return;
     if(this.parent){const parent=this.parent,snapshot=this.parentSnapshot;this.parent=null;parent();restoreFocus(this.dialog,snapshot);}
@@ -25,7 +29,7 @@ export class SystemControls{
   handleKey(event){
     if(!this.dialog.open||event.defaultPrevented||event.ctrlKey||event.metaKey||event.altKey||event.isComposing)return false;
     if(this.keyHandler?.(event))return true;
-    if(eventCode(event)==='Escape'){event.preventDefault();this.back();return true;}
+    if(eventCode(event)==='Escape'){event.preventDefault();this.cancel();return true;}
     if(isEditing(document.activeElement))return true;
     const action=keyAction(event,this.getBindings());
     if(action==='cancel'){event.preventDefault();this.back();return true;}

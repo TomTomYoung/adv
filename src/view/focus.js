@@ -30,6 +30,17 @@ export function moveFocus(root,event){
   const candidates=nodes.filter(e=>e!==current).map(e=>{const b=e.getBoundingClientRect(),dx=b.left+b.width/2-x,dy=b.top+b.height/2-y;return {e,along:(horizontal?dx:dy)*delta,across:Math.abs(horizontal?dy:dx)};}).filter(c=>c.along>1).sort((a,b)=>(a.along+a.across*3)-(b.along+b.across*3));
   focusButton(candidates[0]?.e??nodes[(index+delta+nodes.length)%nodes.length]);return true;
 }
+export function bindContextCancel(root,cancel){
+  // Right mouse down otherwise focuses the pointed control before contextmenu.
+  const keepFocus=event=>{if(event.button===2)event.preventDefault();};
+  const onMenu=event=>{if(!event.defaultPrevented){event.preventDefault();cancel();}};
+  root.addEventListener('mousedown',keepFocus);
+  root.addEventListener('contextmenu',onMenu);
+  return ()=>{
+    root.removeEventListener('mousedown',keepFocus);
+    root.removeEventListener('contextmenu',onMenu);
+  };
+}
 export function closePicker(root){
   const picker=root.querySelector('.button-picker');if(!picker)return false;
   picker._close();return true;

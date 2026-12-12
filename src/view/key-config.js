@@ -27,12 +27,13 @@ export function openKeyConfig({dialog,controls,config,onApply,parent}){
       button('適用して戻る','keys:apply',()=>{const error=validateBindings(draft);if(error){message=error;render();return;}if(onApply({version:1,bindings:copyBindings(draft)})===false){message='キー設定を保存できなかった。現在の設定を維持する。';render();return;}controls.back();}));
     const back=button('変更を破棄して戻る','keys:discard',()=>controls.back());back.className='modal-close';actions.append(back);dialog.append(actions);controls.finish();
     if(first){focusButton(content.querySelector('button'));first=false;}
+    if(capture)controls.cancelCapture=()=>{capture=null;message='キー入力を取り消した。';render();};
     controls.keyHandler=event=>{
       if(!capture)return false;
       if(event.isComposing||event.key==='Process'||event.key==='Dead'||event.ctrlKey||event.metaKey||event.altKey)return true;
-      if(event.key==='Tab'){capture=null;message='キー入力を取り消した。';render();return false;}
+      if(event.key==='Tab'){controls.cancelCapture();return false;}
       event.preventDefault();if(event.repeat)return true;
-      if(eventCode(event)==='Escape'){capture=null;message='キー入力を取り消した。';render();return true;}
+      if(eventCode(event)==='Escape'){controls.cancelCapture();return true;}
       if(event.shiftKey){message='修飾キーとの組み合わせは割り当てできない。';render();return true;}
       const result=changeBinding(draft,capture.id,capture.slot,eventCode(event));
       if(result.ok){draft=result.bindings;capture=null;message='割り当てを変更した。適用するまで現在の設定は変わらない。';}else message=result.error;

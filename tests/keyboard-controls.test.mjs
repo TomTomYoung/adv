@@ -9,6 +9,7 @@ import {handleGameKey} from '../src/view/keyboard.js';
 import {buttons,moveFocus} from '../src/view/focus.js';
 import {SystemControls} from '../src/view/system-controls.js';
 const named=(root,text)=>[...root.querySelectorAll('button')].find(b=>b.textContent===text);
+function rightClick(target){assert.equal(target.dispatchEvent(new Event('contextmenu',{bubbles:true,cancelable:true})),false);}
 function setup(layout,g=newGame()){
   const dom=installDOM(),intents=[];let view;
   const dispatch=intent=>{intents.push(intent);const changed=g.dispatch(intent);view.render(projectGame(g));return changed;};
@@ -233,4 +234,55 @@ test('unavailable battle targets are skipped and cancellation never escapes an e
 test('safe cancellation can close a long command confirmation before its final display page',()=>{
   const g=newGame();g.dispatch({type:'travel',dungeon:'kagaribi'});g.dispatch({type:'player.command',id:'retreat'});const c=setup('scene',g);
   try{const m=structuredClone(c.view.model);m.dialog.text='帰還費用を確認する。'.repeat(80);c.view.render(m);assert.equal(c.view.canChoose(),false);const gold=g.state.gold;c.key('Escape');assert.equal(g.state.waiting,null);assert.equal(g.state.mode,'dungeon');assert.equal(g.state.gold,gold);}finally{c.cleanup();}
+});
+
+
+for(const layout of ['classic','scene']){
+  test(`${layout}: right-click unwinds the inventory and stays at the current town facility`,()=>{
+    const g=newGame();g.dispatch({type:'location.move',id:'hikarigaeri_medical'});const c=setup(layout,g);
+    try{
+      const save=g.save();c.panel('bag');c.root.querySelector('[data-focus="inventory:use:potion"]').click();
+      rightClick(c.root.querySelector('.inventory-choice button'));
+      assert.equal(c.root.querySelector('.inventory-choice'),null);assert.equal(c.view.tab,'bag');
+      rightClick(c.root);assert.equal(c.view.tab,'location');
+      for(let i=0;i<4;i++)rightClick(c.root);
+      assert.equal(g.save(),save);assert.equal(c.intents.length,0);
+      c.key('Escape');assert.equal(g.state.townLocation,'hikarigaeri_square');
+    }finally{c.cleanup();}
+  });
+  test(`${layout}: right-click on a battle item recipient returns to items, then to commands, without spending a turn`,()=>{
+    const c=setup(layout,battle());
+    try{
+      const save=c.g.save();c.root.querySelector('[data-focus="battle-menu:items"]').click();
+      c.root.querySelector('[data-focus="battle-item:potion"]').click();
+      rightClick(c.root.querySelector('.battle-targets button'));
+      assert.equal(c.view.battleMenu,'items');assert.equal(c.view.pendingBattleAction,null);
+      rightClick(c.root);assert.equal(c.view.battleMenu,null);
+      for(let i=0;i<4;i++)rightClick(c.root);
+      assert.equal(c.g.save(),save);assert.equal(c.intents.length,0);
+    }finally{c.cleanup();}
+  });
+}
+
+test('right-click restores the dungeon window after the map, cancels retreat, and never moves or charges the party',()=>{
+  const g=newGame();g.dispatch({type:'travel',dungeon:'kagaribi'});const c=setup('scene',g);
+  try{
+    const place=structuredClone(g.state.location),gold=g.state.gold,steps=g.state.steps;
+    c.view.toggleDungeonWindows();c.view.openMap();rightClick(c.root.querySelector('.map-dialog'));
+    assert.equal(c.view.mapOverlay,null);assert.equal(c.view.windowsHidden,true);
+    rightClick(c.root);assert.equal(c.view.windowsHidden,false);
+    c.root.querySelector('[data-focus="command:retreat"]').click();assert.equal(c.view.model.dialog.cancelId,'cancel');
+    rightClick(c.root.querySelector('.choices button'));assert.equal(c.view.model.dialog,null);
+    const save=g.save();for(let i=0;i<4;i++)rightClick(c.root);
+    assert.deepEqual(g.state.location,place);assert.equal(g.state.steps,steps);assert.equal(g.state.gold,gold);
+    assert.equal(g.save(),save);assert.equal(c.document.activeElement.dataset.focus,'command:interact');
+  }finally{c.cleanup();}
+});
+
+test('right-click preserves a mandatory story decision',()=>{
+  const g=story([{op:'choice',options:[{id:'take',text:'受け取る',commands:[{op:'gold.change',amount:100}]}]}]);
+  const c=setup('scene',g);try{
+    const save=g.save();for(let i=0;i<4;i++)rightClick(c.root.querySelector('.choices button'));
+    assert.equal(g.save(),save);assert.equal(c.intents.length,0);
+  }finally{c.cleanup();}
 });
