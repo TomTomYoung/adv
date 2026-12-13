@@ -65,6 +65,8 @@
 
 2026-12-13に初版と第2版で、篝火広場、帰り火亭、道具屋、武器・防具屋、灯番組合、スキル屋、医学校、標本室、保険審査所を[専用の9枚](../../assets/source/world-locations/hikarigaeri-2026-12-13.json)に変更した。差し替え前の共用背景7枚と測量図の記号18枚は[レガシーの対応記録](../../assets/legacy/2026-12-13/manifest.json)からたどれる。
 
+同日、[地下関所・灯番詰所などの7枚](../../assets/source/world-locations/watchposts-2026-12-13.json)を追加した。関所受付・留置室前・篝火の迷宮の交差路を描き分け、地上の通行資格審査所にも専用背景を割り当てた。前日に制作した灯番組合奥の詰所、汚水槽、待避場も描き直した。初版の全16か所はそれぞれ違う背景になり、第2版でも同じ16か所に適用される。
+
 - 行政都市の外観と庁舎：`e2_admin`。現状は広場背景。
 - 地下街の辻・荷揚げ場・赤壺市場・排水回廊：`e2_underground`、`e2_docks`、`e2_market`、`e2_culvert`。現状はすべて広場。地下の生活圏、巻上機、店、配管を分ける。
 - 乗合停留所、開拓地の集会所、旧堤：`e2_road`、`e2_settlement`、`e2_levee`。乗降、共同生活、堤防工事の用途を分ける。
@@ -73,7 +75,6 @@
 - 救助隊詰所と避難訓練場：`e2_rescue`、`e2_watch`。現状は広場。担架と出動準備、避難訓練の柵を分ける。
 - 灯帰りの舞踊家の家と花の静養室：`library_dancer`、`library_flower_rest`。現状は組合背景。サロメの施設と誤認させない。
 - 2026-12-12に初版と第2版で[宿屋裏の汚水槽](../../assets/images/locations/tavern_cistern.webp)、[地下水道上層の待避場](../../assets/images/locations/waterwatch.webp)、[灯番詰所](../../assets/images/locations/lamplighter_post.webp)を専用背景に変更した。[生成原稿と配布画像](../../assets/source/world-locations/hikarigaeri-2026-12-12.json)
-- `kagaribi_post` と関所の留置室は引き続き関所背景を共用している。
 
 ### 国境・巡礼台地
 

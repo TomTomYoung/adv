@@ -26,7 +26,8 @@ export const needs=[
   ['場面・操作','足音の遠近・井戸・鏡・扉・葬列・舞台の場面音','実装済み','物語の該当場面で一度鳴る効果音。近くと遠くの足音は同じ靴の二歩を聴き比べられます。',['se_scene_step_near','se_scene_step_far','se_scene_well','se_scene_mirror','se_scene_door','se_scene_procession','se_scene_stage'],{label:'場面音7種を試聴',url:'sound-library.html?kind=se&search=se_scene_#catalog'}],
   ['人物・背景','仲間の肖像・NPCの立ち絵・魔物の姿','実装済み','戦闘、会話、図鑑で使う画像。関連素材から代表例を開けます。',['portrait_ada','npc_rine','sprite_rine','monster_skeleton_feigned']],
   ['人物・背景','灯帰りの広場と施設','実装済み','初版・第2版共通。篝火広場、道具屋、武器・防具屋、スキル屋、帰り火亭、灯番組合、医学校、標本室、保険審査所の旧版と新版を見比べられます。',['location_hikarigaeri_square','location_hikarigaeri_shop','location_hikarigaeri_equipment_shop','location_hikarigaeri_skill_shop','location_hikarigaeri_tavern','location_hikarigaeri_guild','location_hikarigaeri_medical','location_hikarigaeri_medical_specimens','location_hikarigaeri_insurance']],
-  ['人物・背景','汚水槽・待避場・灯番詰所の専用背景','実装済み','初版・第2版とも、宿屋裏には放流用の手回し車、待避場には下層へ続く階段と水位標、灯番詰所には帰還簿と巡灯用のランタンが見えます。',['location_tavern_cistern','location_waterwatch','location_lamplighter_post']],
-  ['人物・背景','修理・稼働・封鎖の小物差分','新規候補','水門の修理前後、工房の作業台、関所の検査器具・登録札。操作前後で変わった箇所を見せます。',['location_checkpoint']],
+  ['人物・背景','汚水槽・待避場・灯番詰所の専用背景','実装済み','初版・第2版とも、宿屋裏には放流用の手回し車、待避場には下層へ続く階段と水位標、灯番詰所には帰還簿と巡灯用のランタンが見えます。',['location_hikarigaeri_tavern_cistern','location_hikarigaeri_waterwatch','location_hikarigaeri_lamplighter_post']],
+  ['人物・背景','地下関所と通行資格審査所、交差路の灯番詰所','実装済み','地下関所の受付には二冊の帳簿、留置室前には面会窓と鉄格子。地上の通行資格審査所には封蝋の通行証、篝火の迷宮の詰所には油樽と巡回図があります。',['location_waterway_checkpoint','location_waterway_checkpoint_holding','location_hikarigaeri_pass_registry','location_kagaribi_post']],
+  ['人物・背景','修理・稼働・封鎖の小物差分','新規候補','水門の修理前後、工房の作業台、関所の検査器具・登録札。操作前後で変わった箇所を見せます。',['location_waterway_checkpoint']],
   ['人物・背景','ミニマップの地形・扉・罠・灯火','実装済み','地形と現在位置、扉の開閉、松明の点灯・消灯を示します。',['assets/images/map/player.svg','assets/images/map/door-open.svg','assets/images/map/trap.svg','assets/images/map/torch-lit.svg']]
 ];

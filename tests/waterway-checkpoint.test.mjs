@@ -49,7 +49,7 @@ test('checkpoint requires its exact cell and an explicit entry choice, then retu
   const before={run:h.state.dungeons.active.run,steps:h.state.steps,light:h.state.light,water:structuredClone(h.state.dungeons.persistent.region_1.systems.water)};
   assert.ok(h.dispatch({type:'interact'}));assert.equal(h.state.mode,'dungeon');
   const option=projectGame(h).dialog.options.find(o=>o.text==='詰所に入る');assert.ok(option);choose(h,option.id);
-  const m=projectGame(h);assert.equal(m.town.id,'waterway_checkpoint');assert.match(m.town.background,/checkpoint.webp$/);assert.equal(m.dungeon,null);assert.equal(m.town.interior,true);
+  const m=projectGame(h);assert.equal(m.town.id,'waterway_checkpoint');assert.equal(m.town.background,'assets/images/locations/waterway_checkpoint.webp');assert.equal(m.dungeon,null);assert.equal(m.town.interior,true);
   assert.equal(m.tavern.editable,false);assert.ok(m.roster.every(c=>!c.canJoin&&!c.canLeave));
   assert.ok(m.roster.filter(c=>!c.active).every(c=>!c.canMoveUp&&!c.canMoveDown));
   const [first,second]=h.state.members;
@@ -110,9 +110,13 @@ for(const View of [GameView,SceneView])test(`${View.name}: location background, 
   try{
     const root=dom.document.createElement('main');dom.document.body.append(root);
     const view=new View(root,intent=>{const changed=g.dispatch(intent);view.render(projectGame(g));return changed;},{status(){},menu(){},help(){},sound(){},soundEnabled:()=>false,effectsMode:()=> 'off'});view.render(projectGame(g));
-    assert.equal(root.querySelector('.town-background').src,'assets/images/locations/checkpoint.webp');
+    assert.equal(root.querySelector('.town-background').src,'assets/images/locations/waterway_checkpoint.webp');
     assert.ok([...root.querySelectorAll('button')].some(b=>b.textContent==='詰所を出る'));
-    g.dispatch({type:'location.move',id:'waterway_checkpoint_holding'});view.render(projectGame(g));view.cancel();assert.equal(g.state.townLocation,'waterway_checkpoint');
+    assert.ok(g.dispatch({type:'location.move',id:'waterway_checkpoint_holding'}));
+    view.render(projectGame(g));
+    assert.equal(root.querySelector('.town-background').src,'assets/images/locations/waterway_checkpoint_holding.webp');
+    view.cancel();assert.equal(g.state.townLocation,'waterway_checkpoint');
+    assert.equal(root.querySelector('.town-background').src,'assets/images/locations/waterway_checkpoint.webp');
     view.cancel();assert.equal(g.state.mode,'dungeon');assert.deepEqual([g.state.location.x,g.state.location.y],[13,3]);
   }finally{dom.restore();}
 });

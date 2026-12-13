@@ -15,7 +15,7 @@ for(const content of [data,second]){
   for(const [site,former] of Object.entries(sites)){
     test(content.scenarioEdition+' '+site+' displays its own background on arrival, old save and reentry',()=>{
       const game=newGame(81,content),id='hikarigaeri_'+site;
-      const expected='assets/images/locations/'+site+'.webp';
+      const expected='assets/images/locations/'+id+'.webp';
       goTownLocation(game,id);
       assert.equal(projectGame(game).town.background,expected);
       const parent=content.locations[id].parent;
@@ -37,11 +37,14 @@ for(const content of [data,second]){
   }
 }
 
-test('Hikarigaeri originals and distributed images match the artwork record',async()=>{
+test('the first dedicated Hikarigaeri images match their source records and legacy copies',async()=>{
   const {entries}=await read('assets/source/world-locations/hikarigaeri-2026-12-12.json');
   assert.deepEqual(entries.map(e=>e.id).sort(),Object.keys(sites).map(id=>'hikarigaeri_'+id).sort());
+  const archive=await read('assets/legacy/2026-12-13/manifest.json');
   for(const e of entries){
-    assert.equal(data.locations[e.id].background,e.asset);
+    const old=archive.entries.find(entry=>entry.original===e.file);
+    assert.equal(old.sha256,e.sha256);
+    assert.deepEqual(old.current,[{file:data.assets.images[data.locations[e.id].background],location:e.id,formerAsset:e.asset}]);
     assert.equal(data.assets.images[e.asset],e.file);
     assert.ok(e.promptEnglish && e.promptJapanese);
     for(const [path,digest] of [[e.source,e.sourceSha256],[e.file,e.sha256]]){

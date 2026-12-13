@@ -110,7 +110,7 @@
 
 機能: 古い帰還記録を照合する。
 
-背景: [location_lamplighter_post](../../assets/images/locations/lamplighter_post.webp)。
+背景: [location_hikarigaeri_lamplighter_post](../../assets/images/locations/hikarigaeri_lamplighter_post.webp)。
 
 参照場面: q001「帰らない灯番」 / post。
 
@@ -122,7 +122,7 @@
 
 機能: 会話・調査。
 
-背景: [location_waterwatch](../../assets/images/locations/waterwatch.webp)。
+背景: [location_hikarigaeri_waterwatch](../../assets/images/locations/hikarigaeri_waterwatch.webp)。
 
 参照場面: q003「逆流する鐘」 / relay。
 
@@ -136,7 +136,7 @@
 
 機能: 会話・調査。
 
-背景: [location_tavern_cistern](../../assets/images/locations/tavern_cistern.webp)。
+背景: [location_hikarigaeri_tavern_cistern](../../assets/images/locations/hikarigaeri_tavern_cistern.webp)。
 
 参照場面: q003「逆流する鐘」 / reservoir。
 
@@ -148,7 +148,7 @@
 
 機能: 会話・調査。
 
-背景: [location_checkpoint](../../assets/images/locations/checkpoint.webp)。
+背景: [location_waterway_checkpoint](../../assets/images/locations/waterway_checkpoint.webp)。
 
 入退室地点: 灯守の地下水道 (`region_1`) / 灯守の地下水道・3F 荷揚げ場・B3 (`region_1_landing`) / (13, 3)。[ダンジョン定義](../../data/dungeons.json)。入室・退出は明示的な選択肢で行う。
 
@@ -172,7 +172,7 @@
 
 機能: 会話・調査。
 
-背景: [location_checkpoint](../../assets/images/locations/checkpoint.webp)。
+背景: [location_waterway_checkpoint_holding](../../assets/images/locations/waterway_checkpoint_holding.webp)。
 
 参照場面: q004「二枚目の通行証」 / force_entry。
 
@@ -186,7 +186,7 @@
 
 機能: 会話・調査。
 
-背景: [location_insurance](../../assets/images/locations/insurance.webp)。
+背景: [location_hikarigaeri_pass_registry](../../assets/images/locations/hikarigaeri_pass_registry.webp)。
 
 参照場面: q004「二枚目の通行証」 / registry。
 
@@ -202,6 +202,6 @@
 
 機能: 当直と交代を確認する / 燃料の補給窓口 / 巡回記録を読む。
 
-背景: [location_checkpoint](../../assets/images/locations/checkpoint.webp)。
+背景: [location_kagaribi_post](../../assets/images/locations/kagaribi_post.webp)。
 
 入退室地点: 篝火の迷宮 (`kagaribi`) / 篝火の迷宮・4F 交差路の詰所前・B4 (`kagaribi_crossroads`) / (8, 1)。[ダンジョン定義](../../data/dungeons.json)。入室・退出は明示的な選択肢で行う。

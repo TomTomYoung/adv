@@ -33,8 +33,8 @@ for(const [i,shot] of shots.entries()){
   const model=projectGame(g);paintDungeon(canvas,model.dungeon,null);await Promise.all(pending);paintDungeon(canvas,model.dungeon,null);
   const x=i%2*800,y=Math.floor(i/2)*440;ctx.fillStyle='#e2e7e8';ctx.font='22px sans-serif';ctx.fillText(shot.label,x+14,y+29);ctx.drawImage(canvas,x,y+40);
 }
-const interior=new Image();interior.src=await fs.readFile(path.join(root,data.assets.images.location_checkpoint));await interior.decode();
-ctx.fillStyle='#e2e7e8';ctx.fillText('Checkpoint / shared location background',814,469);
+const interior=new Image();interior.src=await fs.readFile(path.join(root,data.assets.images[data.locations.waterway_checkpoint.background]));await interior.decode();
+ctx.fillStyle='#e2e7e8';ctx.fillText('Checkpoint / reception',814,469);
 ctx.drawImage(interior,0,0,interior.width,interior.width/2,800,480,800,400);
 await fs.mkdir(path.dirname(output),{recursive:true});await fs.writeFile(output,await contact.encode('webp',88));
 console.log(`SOFTWARE CANVAS: 3 authored waterway views and checkpoint background: ${output}`);
