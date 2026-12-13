@@ -4,7 +4,7 @@
 
 作品版 1.34.0。配布JSONから生成した作者向けページ。真相と結末を含む。本編14場面・3結末。
 
-<!-- quest-page-source:2b98f366eece2bcbbe619b11e273db99f7a8be597129a6d9d666fa0c1f319121 -->
+<!-- quest-page-source:0316a8932503007e94656cd87b2a92686acb2c8cf0706c1cae5b129cee5b7e84 -->
 
 ## 依頼の焦点と分岐の意味
 
@@ -1537,7 +1537,7 @@ AI向け注釈: 以下の事実はq004を成立させる世界設定上の制約
     "name": "地下関所の詰所",
     "parent": null,
     "description": "水路に面した石造りの詰所。受付には入退場記録と勤務簿が置かれ、奥の面会窓は留置室につながっている。",
-    "background": "location_checkpoint",
+    "background": "location_waterway_checkpoint",
     "links": [],
     "dungeonEntrance": {
       "dungeon": "region_1",
@@ -1554,7 +1554,7 @@ AI向け注釈: 以下の事実はq004を成立させる世界設定上の制約
     "name": "詰所・留置室前",
     "parent": "waterway_checkpoint",
     "description": "受付の奥にある留置室。鉄格子と錠が通路を隔て、面会窓から受付の声が届く。",
-    "background": "location_checkpoint",
+    "background": "location_waterway_checkpoint_holding",
     "links": []
   },
   "hikarigaeri_pass_registry": {
@@ -1562,7 +1562,7 @@ AI向け注釈: 以下の事実はq004を成立させる世界設定上の制約
     "name": "通行資格審査所",
     "parent": "hikarigaeri_square",
     "description": "地上で住民登録と通行資格を管理する審査窓口。地下関所の勤務簿とは別に、名義人の記録を照合する。",
-    "background": "location_insurance",
+    "background": "location_hikarigaeri_pass_registry",
     "links": []
   },
   "hikarigaeri_square": {

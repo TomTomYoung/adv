@@ -49128,7 +49128,7 @@ export const referenceData={
         "background"
       ],
       "kind": "images",
-      "id": "location_lamplighter_post"
+      "id": "location_hikarigaeri_lamplighter_post"
     },
     {
       "file": "locations.json",
@@ -49146,7 +49146,7 @@ export const referenceData={
         "background"
       ],
       "kind": "images",
-      "id": "location_waterwatch"
+      "id": "location_hikarigaeri_waterwatch"
     },
     {
       "file": "locations.json",
@@ -49164,7 +49164,7 @@ export const referenceData={
         "background"
       ],
       "kind": "images",
-      "id": "location_tavern_cistern"
+      "id": "location_hikarigaeri_tavern_cistern"
     },
     {
       "file": "locations.json",
@@ -49173,7 +49173,7 @@ export const referenceData={
         "background"
       ],
       "kind": "images",
-      "id": "location_checkpoint"
+      "id": "location_waterway_checkpoint"
     },
     {
       "file": "locations.json",
@@ -49211,7 +49211,7 @@ export const referenceData={
         "background"
       ],
       "kind": "images",
-      "id": "location_checkpoint"
+      "id": "location_waterway_checkpoint_holding"
     },
     {
       "file": "locations.json",
@@ -49229,7 +49229,7 @@ export const referenceData={
         "background"
       ],
       "kind": "images",
-      "id": "location_insurance"
+      "id": "location_hikarigaeri_pass_registry"
     },
     {
       "file": "locations.json",
@@ -49238,7 +49238,7 @@ export const referenceData={
         "background"
       ],
       "kind": "images",
-      "id": "location_checkpoint"
+      "id": "location_kagaribi_post"
     },
     {
       "file": "locations.json",
@@ -111522,7 +111522,14 @@ export const referenceData={
       "location_hikarigaeri_guild": "assets/images/locations/hikarigaeri_guild.webp",
       "location_hikarigaeri_medical": "assets/images/locations/hikarigaeri_medical.webp",
       "location_hikarigaeri_medical_specimens": "assets/images/locations/hikarigaeri_medical_specimens.webp",
-      "location_hikarigaeri_insurance": "assets/images/locations/hikarigaeri_insurance.webp"
+      "location_hikarigaeri_insurance": "assets/images/locations/hikarigaeri_insurance.webp",
+      "location_waterway_checkpoint": "assets/images/locations/waterway_checkpoint.webp",
+      "location_waterway_checkpoint_holding": "assets/images/locations/waterway_checkpoint_holding.webp",
+      "location_kagaribi_post": "assets/images/locations/kagaribi_post.webp",
+      "location_hikarigaeri_lamplighter_post": "assets/images/locations/hikarigaeri_lamplighter_post.webp",
+      "location_hikarigaeri_waterwatch": "assets/images/locations/hikarigaeri_waterwatch.webp",
+      "location_hikarigaeri_tavern_cistern": "assets/images/locations/hikarigaeri_tavern_cistern.webp",
+      "location_hikarigaeri_pass_registry": "assets/images/locations/hikarigaeri_pass_registry.webp"
     },
     "audio": {
       "exploration": "assets/audio/exploration-v2.ogg",

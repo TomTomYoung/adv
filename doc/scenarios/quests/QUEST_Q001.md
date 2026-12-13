@@ -4,7 +4,7 @@
 
 作品版 1.34.0。配布JSONから生成した作者向けページ。真相と結末を含む。
 
-<!-- quest-page-source:2b98f366eece2bcbbe619b11e273db99f7a8be597129a6d9d666fa0c1f319121 -->
+<!-- quest-page-source:0316a8932503007e94656cd87b2a92686acb2c8cf0706c1cae5b129cee5b7e84 -->
 
 本編は8場面、2結末。ダンジョン内の必須経路は`kagaribi_f1`の1フロアで、町の篝火広場・灯番組合を経て灯番詰所へ帰還する。町はセルマップではなく、親子関係を持つロケーション間の選択移動で表現する。
 
@@ -1234,7 +1234,7 @@ AI向け注釈: 火と恐怖と所在を一貫して扱うための作者向け�
     "name": "灯番詰所",
     "parent": "hikarigaeri_guild",
     "description": "灯番組合の奥にある詰所。リネが巡灯の記録と帰還者の名前を確かめる。",
-    "background": "location_lamplighter_post",
+    "background": "location_hikarigaeri_lamplighter_post",
     "links": [],
     "services": [
       "kagaribi_memorial"
