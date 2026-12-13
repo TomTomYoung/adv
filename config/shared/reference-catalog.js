@@ -48792,7 +48792,7 @@ export const referenceData={
         "background"
       ],
       "kind": "images",
-      "id": "location_square"
+      "id": "location_hikarigaeri_square"
     },
     {
       "file": "locations.json",
@@ -48940,7 +48940,7 @@ export const referenceData={
         "background"
       ],
       "kind": "images",
-      "id": "location_shop"
+      "id": "location_hikarigaeri_shop"
     },
     {
       "file": "locations.json",
@@ -48958,7 +48958,7 @@ export const referenceData={
         "background"
       ],
       "kind": "images",
-      "id": "location_shop"
+      "id": "location_hikarigaeri_equipment_shop"
     },
     {
       "file": "locations.json",
@@ -48976,7 +48976,7 @@ export const referenceData={
         "background"
       ],
       "kind": "images",
-      "id": "location_guild"
+      "id": "location_hikarigaeri_skill_shop"
     },
     {
       "file": "locations.json",
@@ -48994,7 +48994,7 @@ export const referenceData={
         "background"
       ],
       "kind": "images",
-      "id": "location_tavern"
+      "id": "location_hikarigaeri_tavern"
     },
     {
       "file": "locations.json",
@@ -49012,7 +49012,7 @@ export const referenceData={
         "background"
       ],
       "kind": "images",
-      "id": "location_guild"
+      "id": "location_hikarigaeri_guild"
     },
     {
       "file": "locations.json",
@@ -49030,7 +49030,7 @@ export const referenceData={
         "background"
       ],
       "kind": "images",
-      "id": "location_medical"
+      "id": "location_hikarigaeri_medical"
     },
     {
       "file": "locations.json",
@@ -49048,7 +49048,7 @@ export const referenceData={
         "background"
       ],
       "kind": "images",
-      "id": "location_specimens"
+      "id": "location_hikarigaeri_medical_specimens"
     },
     {
       "file": "locations.json",
@@ -49088,7 +49088,7 @@ export const referenceData={
         "background"
       ],
       "kind": "images",
-      "id": "location_insurance"
+      "id": "location_hikarigaeri_insurance"
     },
     {
       "file": "locations.json",
@@ -111513,7 +111513,16 @@ export const referenceData={
       "monster_scabbard_hermit": "assets/images/monsters/scabbard_hermit.webp",
       "location_tavern_cistern": "assets/images/locations/tavern_cistern.webp",
       "location_waterwatch": "assets/images/locations/waterwatch.webp",
-      "location_lamplighter_post": "assets/images/locations/lamplighter_post.webp"
+      "location_lamplighter_post": "assets/images/locations/lamplighter_post.webp",
+      "location_hikarigaeri_square": "assets/images/locations/hikarigaeri_square.webp",
+      "location_hikarigaeri_shop": "assets/images/locations/hikarigaeri_shop.webp",
+      "location_hikarigaeri_equipment_shop": "assets/images/locations/hikarigaeri_equipment_shop.webp",
+      "location_hikarigaeri_skill_shop": "assets/images/locations/hikarigaeri_skill_shop.webp",
+      "location_hikarigaeri_tavern": "assets/images/locations/hikarigaeri_tavern.webp",
+      "location_hikarigaeri_guild": "assets/images/locations/hikarigaeri_guild.webp",
+      "location_hikarigaeri_medical": "assets/images/locations/hikarigaeri_medical.webp",
+      "location_hikarigaeri_medical_specimens": "assets/images/locations/hikarigaeri_medical_specimens.webp",
+      "location_hikarigaeri_insurance": "assets/images/locations/hikarigaeri_insurance.webp"
     },
     "audio": {
       "exploration": "assets/audio/exploration-v2.ogg",

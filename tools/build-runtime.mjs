@@ -3,6 +3,7 @@ import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
 import {buildBattleGuide} from './build-battle-guide.mjs';
+import {MAP_ASSETS,mapAssetPath} from '../src/view/minimap.js';
 
 const root=path.resolve(import.meta.dirname,'..');
 const digest=bytes=>'sha256-'+createHash('sha256').update(bytes).digest('base64');
@@ -18,7 +19,7 @@ export async function runtimeManifest(base=root){
   const sources=(await filesIn(path.join(base,'src'))).filter(file=>/\.(js|css)$/.test(file));
   const data=(await filesIn(path.join(base,'data'))).filter(file=>file.endsWith('.json'));
   const assets=JSON.parse(await fs.readFile(path.join(base,'data/assets.json'),'utf8'));
-  const paths=[...new Set(['index.html',...sources.concat(data).map(file=>path.relative(base,file).split(path.sep).join('/')),...Object.values(assets).flatMap(group=>Object.values(group))])].sort();
+  const paths=[...new Set(['index.html',...sources.concat(data).map(file=>path.relative(base,file).split(path.sep).join('/')),...Object.values(assets).flatMap(group=>Object.values(group)),...MAP_ASSETS.map(mapAssetPath)])].sort();
   const files={};
   for(const file of paths)files[file]=digest(await fs.readFile(path.join(base,file)));
   const revision=createHash('sha256').update(JSON.stringify(files)).digest('hex');

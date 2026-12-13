@@ -4,7 +4,7 @@
 
 作品版 1.34.0。配布JSONから生成した作者向けページ。真相と結末を含む。
 
-<!-- quest-page-source:788ea242d816eb6a17d36da53bf320cfe14f00b97fa0688976c7562e1669df47 -->
+<!-- quest-page-source:2b98f366eece2bcbbe619b11e273db99f7a8be597129a6d9d666fa0c1f319121 -->
 
 本編は8場面、2結末。ダンジョン内の必須経路は`kagaribi_f1`の1フロアで、町の篝火広場・灯番組合を経て灯番詰所へ帰還する。町はセルマップではなく、親子関係を持つロケーション間の選択移動で表現する。
 
@@ -1202,7 +1202,7 @@ AI向け注釈: 火と恐怖と所在を一貫して扱うための作者向け�
     "name": "灯帰り・篝火広場",
     "parent": null,
     "description": "迷宮から帰った人々が灯を囲む広場。施設の戸口と、迷宮へ下りる道が見える。",
-    "background": "location_square",
+    "background": "location_hikarigaeri_square",
     "links": [],
     "dungeons": [
       "kagaribi",
@@ -1225,7 +1225,7 @@ AI向け注釈: 火と恐怖と所在を一貫して扱うための作者向け�
     "name": "灯番組合",
     "parent": "hikarigaeri_square",
     "description": "掲示板には迷宮で待つ人々からの依頼が並ぶ。",
-    "background": "location_guild",
+    "background": "location_hikarigaeri_guild",
     "links": [],
     "quests": true
   },

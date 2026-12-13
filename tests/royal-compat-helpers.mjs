@@ -1,9 +1,9 @@
-import {useQuestsBeforeGeographyExpansion} from './historical-geography-helpers.mjs';
+import {readBeforeSquareRemake,useQuestsBeforeGeographyExpansion} from './historical-geography-helpers.mjs';
 import {loadContent} from '../src/core/loader.js';
 import {read} from '../tools/audit-regional-relocation.mjs';
 export const previous=await loadContent(async file=>{
  if(file==='data/scenario-editions/e2/geography.json')return read('tests/fixtures/e2-geography-before-royal-ruins.json');
- const value=await read(file);
+ const value=await readBeforeSquareRemake(read,file);
  if(file==='data/scenario-editions.json'){
    useQuestsBeforeGeographyExpansion(value.editions.e2);
    delete value.editions.e2.questOverrides.q012;

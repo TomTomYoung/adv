@@ -1,4 +1,4 @@
-import {useQuestsBeforeGeographyExpansion} from './historical-geography-helpers.mjs';
+import {readBeforeSquareRemake,useQuestsBeforeGeographyExpansion} from './historical-geography-helpers.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {GameEngine} from '../src/core/engine.js';
@@ -9,7 +9,7 @@ import {data,ready,go,checkpoint,drain} from './royal-helpers.mjs';
 const numbers=[...Array.from({length:10},(_,i)=>81+i),...Array.from({length:10},(_,i)=>181+i)];
 const previous=await loadContent(async file=>{
  if(file==='data/scenario-editions/e2/geography.json')return read('tests/fixtures/e2-geography-before-observatory.json');
- const value=await read(file);
+ const value=await readBeforeSquareRemake(read,file);
  if(file==='data/scenario-editions.json')useQuestsBeforeGeographyExpansion(value.editions.e2);
  if(file==='data/scenario-editions.json'){for(let n=41;n<=50;n++)delete value.editions.e2.questOverrides['q0'+n];for(let n=141;n<=150;n++)delete value.editions.e2.questOverrides['q'+n];for(const n of [71,171].flatMap(s=>Array.from({length:10},(_,i)=>s+i)))delete value.editions.e2.questOverrides['q'+String(n).padStart(3,'0')];}if(file==='data/scenario-editions.json')for(const n of numbers)delete value.editions.e2.questOverrides['q'+String(n).padStart(3,'0')];return value;
 },{edition:'e2'});

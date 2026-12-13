@@ -12,7 +12,7 @@
 
 機能: 会話・調査。
 
-背景: [location_square](../../assets/images/locations/square.webp)。
+背景: [location_hikarigaeri_square](../../assets/images/locations/hikarigaeri_square.webp)。
 
 接続ダンジョン: 篝火の迷宮 (kagaribi) / 巨獣上の移動集落 (moving_village) / 祈りの届かない谷 (prayerless_valley) / 灯守の地下水道 (region_1) / 帰還者の深淵 (region_10) / 塩哭きの廃坑 (region_2) / 根喰みの地下庭園 (region_3) / 鏡沈みの礼拝堂 (region_4) / 灰時計の書庫 (region_5) / 眠れる地下市場 (region_6) / 黒潮の沈没城 (region_7) / 鉄胎の機関廟 (region_8) / 星欠けの地下観測所 (region_9)。
 
@@ -24,7 +24,7 @@
 
 機能: 道具販売 / 補給・容器改修。
 
-背景: [location_shop](../../assets/images/locations/shop.webp)。
+背景: [location_hikarigaeri_shop](../../assets/images/locations/hikarigaeri_shop.webp)。
 
 ## 武器・防具屋 (hikarigaeri_equipment_shop)
 
@@ -34,7 +34,7 @@
 
 機能: 装備販売 / 武器再製作 / 第2段階の武器を引き換える。
 
-背景: [location_shop](../../assets/images/locations/shop.webp)。
+背景: [location_hikarigaeri_equipment_shop](../../assets/images/locations/hikarigaeri_equipment_shop.webp)。
 
 ## スキル屋 (hikarigaeri_skill_shop)
 
@@ -44,7 +44,7 @@
 
 機能: 技能教習。
 
-背景: [location_guild](../../assets/images/locations/guild.webp)。
+背景: [location_hikarigaeri_skill_shop](../../assets/images/locations/hikarigaeri_skill_shop.webp)。
 
 ## 帰り火亭 (hikarigaeri_tavern)
 
@@ -54,7 +54,7 @@
 
 機能: 編成 / 宿屋で全回復 / 守衛ベルグを訪ねる。
 
-背景: [location_tavern](../../assets/images/locations/tavern.webp)。
+背景: [location_hikarigaeri_tavern](../../assets/images/locations/hikarigaeri_tavern.webp)。
 
 ## 灯番組合 (hikarigaeri_guild)
 
@@ -64,7 +64,7 @@
 
 機能: 依頼掲示板。
 
-背景: [location_guild](../../assets/images/locations/guild.webp)。
+背景: [location_hikarigaeri_guild](../../assets/images/locations/hikarigaeri_guild.webp)。
 
 ## 医学校 (hikarigaeri_medical)
 
@@ -74,7 +74,7 @@
 
 機能: 施療所で応急手当。
 
-背景: [location_medical](../../assets/images/locations/medical.webp)。
+背景: [location_hikarigaeri_medical](../../assets/images/locations/hikarigaeri_medical.webp)。
 
 ## 医学校・標本室 (hikarigaeri_medical_specimens)
 
@@ -84,7 +84,7 @@
 
 機能: 会話・調査。
 
-背景: [location_specimens](../../assets/images/locations/specimens.webp)。
+背景: [location_hikarigaeri_medical_specimens](../../assets/images/locations/hikarigaeri_medical_specimens.webp)。
 
 参照場面: q002「骨の荷札」 / school。
 
@@ -98,7 +98,7 @@
 
 機能: 会話・調査。
 
-背景: [location_insurance](../../assets/images/locations/insurance.webp)。
+背景: [location_hikarigaeri_insurance](../../assets/images/locations/hikarigaeri_insurance.webp)。
 
 参照場面: q002「骨の荷札」 / hearing。
 
