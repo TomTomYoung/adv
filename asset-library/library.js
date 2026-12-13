@@ -72,8 +72,9 @@ function showInspection(row){
   }
 }
 function showArt(host,row) {
-  const art=item=>{
+  const art=(item,lazy=false)=>{
     const img=element('img',undefined,'art');
+    if(lazy)img.loading='lazy';
     img.src=item.path;img.alt=item.name;
     if(item.path.endsWith('.svg'))img.classList.add('map-art');
     return img;
@@ -88,7 +89,7 @@ function showArt(host,row) {
     else caption.append(link(label,keyHash(item)));
     const full=link('',item.path);
     full.setAttribute('aria-label',item.name+'の原寸画像を開く');
-    full.append(art(item));card.append(full,caption);group.append(card);
+    full.append(art(item,keys.length>4&&item!==row));card.append(full,caption);group.append(card);
   }
   host.append(group);
 }
@@ -220,9 +221,14 @@ try{
   }
   const [catalog,changes]=await Promise.all([loadIndex('catalog'),loadIndex('sound-history').catch(()=>null)]);
   ({items,labels}=catalog);
+  const collections=new Map();
+  for(const [category,title,state,,assets] of needs){
+    if(category!=='人物・背景'||state!=='実装済み')continue;
+    for(const id of assets)collections.set(id,[...(collections.get(id)??[]),title]);
+  }
   for(const r of items){
     byKey.set(r.key,r);for(const id of r.ids)if(!byId.has(id))byId.set(id,r);
-    searchable.set(r,normalize([r.name,r.kind,r.key,r.path?.startsWith('assets/audio/battle-phrases/')?'戦闘フレーズ集':'',...r.ids,...r.refs.map(refLabel)].join(' ')));
+    searchable.set(r,normalize([r.name,r.kind,r.key,r.path?.startsWith('assets/audio/battle-phrases/')?'戦闘フレーズ集':'',...r.ids,...r.ids.flatMap(id=>collections.get(id)??[]),...r.refs.map(refLabel)].join(' ')));
   }
   revisions=soundHistory(changes??[],byKey,refLabel,keyHash);
   if(!changes)$('history-entries').textContent='改造履歴を取得できませんでした。ページを再読み込みしてください。';

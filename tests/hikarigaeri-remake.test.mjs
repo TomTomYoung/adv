@@ -13,7 +13,8 @@ const read=async file=>JSON.parse(await bytes(file));
 const digest=async file=>createHash('sha256').update(await bytes(file)).digest('hex');
 const {entries:town}=await read('assets/source/world-locations/hikarigaeri-2026-12-13.json');
 const {entries:posts}=await read('assets/source/world-locations/watchposts-2026-12-13.json');
-const art=[...town,...posts];
+const {entries:districts}=await read('assets/source/world-locations/canals-2026-12-13.json');
+const art=[...town,...posts,...districts];
 const {entries:archive}=await read('assets/legacy/2026-12-13/manifest.json');
 const locations=await read('config/locations.json');
 const second=await loadContent(read,{edition:'e2'});
@@ -29,9 +30,19 @@ const former={
   hikarigaeri_tavern_cistern:'tavern_cistern',hikarigaeri_waterwatch:'waterwatch'
 };
 
+const districtFormer={
+  e2_sakashita:'square',e2_wharf:'square',e2_road:'square',e2_canal_quarter:'square',
+  e2_rat_lane:'square',e2_cart_surface:'checkpoint',e2_ferry_landing:'square',
+  library_dancer:'guild',library_flower_rest:'guild',
+  e2_canal_locksmith:'shop',e2_canal_bell_square:'square',e2_canal_kitchens:'tavern',
+  e2_canal_fountain_square:'square',e2_canal_bridgehead:'square',e2_canal_night_market:'square',
+  e2_canal_mora_inn:'tavern',e2_canal_cat_market:'shop',e2_canal_forge:'shop',e2_canal_festival:'square'
+};
+
 for(const content of [data,second]){
-  test(content.scenarioEdition+' shows all sixteen dedicated backgrounds on arrival and when resuming a pre-remake save',()=>{
-    for(const [id,old] of Object.entries(former)){
+  const expectedArt=content===data?former:{...former,...districtFormer};
+  test(content.scenarioEdition+' shows all '+Object.keys(expectedArt).length+' dedicated backgrounds on arrival and when resuming a pre-remake save',()=>{
+    for(const [id,old] of Object.entries(expectedArt)){
       const game=newGame(81,content),expected='assets/images/locations/'+id+'.webp';
       goWorldLocation(game,id);
       assert.equal(projectGame(game).town.background,expected);
@@ -47,12 +58,17 @@ for(const content of [data,second]){
 }
 
 test('town artwork matches its source, authoring data and deployed files',async()=>{
-  assert.deepEqual(art.map(e=>e.id).sort(),Object.keys(former).sort());
+  assert.deepEqual([...town,...posts].map(e=>e.id).sort(),Object.keys(former).sort());
+  assert.deepEqual(districts.map(e=>e.id).sort(),Object.keys(districtFormer).sort());
   assert.equal(new Set(art.map(e=>e.sha256)).size,art.length);
   for(const entry of art){
     assert.equal(entry.asset,'location_'+entry.id);
     assert.deepEqual([entry.width,entry.height],[1536,1024]);
-    assert.equal(locations[entry.id].background,entry.asset);
+    if(districts.includes(entry)){
+      assert.equal(data.locations[entry.id],undefined);
+      assert.equal(second.locations[entry.id].background,entry.asset);
+      assert.equal(second.locations[entry.id].name,entry.name);
+    }else assert.equal(locations[entry.id].background,entry.asset);
     assert.equal(data.assets.images[entry.asset],entry.file);
     assert.ok(entry.promptEnglish && entry.promptJapanese);
     assert.equal(await digest(entry.source),entry.sourceSha256,entry.source);
@@ -80,9 +96,10 @@ test('legacy originals are intact, excluded from gameplay and linked to all repl
       assert.notEqual(hash,old.sha256,item.file);
       assert.equal(hash,shipped.get(item.file),item.file);
       if(item.location){
-        assert.equal(item.formerAsset,'location_'+former[item.location]);
+        const district=item.edition==='e2',content=district?second:data;
+        assert.equal(item.formerAsset,'location_'+(district?districtFormer:former)[item.location]);
         assert.equal(data.assets.images[item.formerAsset],old.original);
-        assert.equal(data.assets.images[data.locations[item.location].background],item.file);
+        assert.equal(content.assets.images[content.locations[item.location].background],item.file);
       }else assert.equal(item.file,old.original);
     }
   }

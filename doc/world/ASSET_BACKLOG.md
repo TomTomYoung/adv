@@ -67,13 +67,14 @@
 
 同日、[地下関所・灯番詰所などの7枚](../../assets/source/world-locations/watchposts-2026-12-13.json)を追加した。関所受付・留置室前・篝火の迷宮の交差路を描き分け、地上の通行資格審査所にも専用背景を割り当てた。前日に制作した灯番組合奥の詰所、汚水槽、待避場も描き直した。初版の全16か所はそれぞれ違う背景になり、第2版でも同じ16か所に適用される。
 
+第2版ではさらに[坂下町・荷揚げ河岸・運河通りの19か所](../../assets/source/world-locations/canals-2026-12-13.json)を描き分けた。坂下町の乗合馬車の停留所、舞踊家の家、花の静養室、河岸の倉庫通り、廃坑搬出口、川渡し場、運河通り沿いの鍵屋から運河祭の会場までの10か所を含む。各店舗の奥や個々の依頼現場は今後の対象。
+
 - 行政都市の外観と庁舎：`e2_admin`。現状は広場背景。
 - 地下街の辻・荷揚げ場・赤壺市場・排水回廊：`e2_underground`、`e2_docks`、`e2_market`、`e2_culvert`。現状はすべて広場。地下の生活圏、巻上機、店、配管を分ける。
-- 乗合停留所、開拓地の集会所、旧堤：`e2_road`、`e2_settlement`、`e2_levee`。乗降、共同生活、堤防工事の用途を分ける。
+- 開拓地の集会所、旧堤：`e2_settlement`、`e2_levee`。共同生活、堤防工事の用途を分ける。
 - 街道施療院、裏の林と祠：`e2_chapel`、`e2_grove`。施療・礼拝と林の屋外を分ける。
 - 薬草路の休息所と奥の花畑：`e2_herbs`、`e2_garden`。入口の休息地、採集路、地熱のある花畑を分ける。
 - 救助隊詰所と避難訓練場：`e2_rescue`、`e2_watch`。現状は広場。担架と出動準備、避難訓練の柵を分ける。
-- 灯帰りの舞踊家の家と花の静養室：`library_dancer`、`library_flower_rest`。現状は組合背景。サロメの施設と誤認させない。
 - 2026-12-12に初版と第2版で[宿屋裏の汚水槽](../../assets/images/locations/tavern_cistern.webp)、[地下水道上層の待避場](../../assets/images/locations/waterwatch.webp)、[灯番詰所](../../assets/images/locations/lamplighter_post.webp)を専用背景に変更した。[生成原稿と配布画像](../../assets/source/world-locations/hikarigaeri-2026-12-12.json)
 
 ### 国境・巡礼台地
