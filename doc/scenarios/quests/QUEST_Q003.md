@@ -4,7 +4,7 @@
 
 作品版 1.34.0。配布JSONから生成した作者向けページ。真相と結末を含む。本編9場面・3結末。
 
-<!-- quest-page-source:2b98f366eece2bcbbe619b11e273db99f7a8be597129a6d9d666fa0c1f319121 -->
+<!-- quest-page-source:0316a8932503007e94656cd87b2a92686acb2c8cf0706c1cae5b129cee5b7e84 -->
 
 ## 依頼の焦点と分岐の意味
 
@@ -1506,7 +1506,7 @@ agreementとtestedを混同しない。鐘と浮子の故障を原因として�
     "name": "地下水道上層・待避場",
     "parent": "hikarigaeri_square",
     "description": "低い通路から上がった者が身を寄せる、町側の待避場。見張りが下り口と水位の報告を受け持つ。",
-    "background": "location_waterwatch",
+    "background": "location_hikarigaeri_waterwatch",
     "links": []
   },
   "hikarigaeri_tavern_cistern": {
@@ -1514,7 +1514,7 @@ agreementとtestedを混同しない。鐘と浮子の故障を原因として�
     "name": "宿屋裏の汚水槽",
     "parent": "hikarigaeri_tavern",
     "description": "宿の裏手にある排水設備。使用済みの水を溜め、決めた時刻に共同排水路へ流している。",
-    "background": "location_tavern_cistern",
+    "background": "location_hikarigaeri_tavern_cistern",
     "links": []
   },
   "hikarigaeri_square": {
