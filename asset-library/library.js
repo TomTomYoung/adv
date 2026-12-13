@@ -16,7 +16,7 @@ function link(text,url) {
 const pageSize=24, usageBatch=30;
 let inventoryKinds,neededKinds,revisions,inspection,items=[],labels=[],filtered=[],selected,page=0,shown=0,media,player,version=0;
 const byKey=new Map(),byId=new Map(),searchable=new Map();
-const states=['本編に割当','登録・用途未特定','試聴・比較用','制作原稿','登録外'];
+const states=['本編に割当','登録・用途未特定','試聴・比較用','制作原稿','レガシー','登録外'];
 const normalize=value=>value.normalize('NFKC').toLowerCase();
 const refLabel=n=>labels[Math.floor(n/4)];
 const edition=['','初版','第2版','両版'];
@@ -71,6 +71,27 @@ function showInspection(row){
     box.textContent='点検結果　'+({image:'画像を展開済み（'+r.width+' × '+r.height+'）。',json:'JSONを読み取り済み。',html:'ページを読み取り済み。',zip:'全ファイルのCRCを照合済み。',visual:'素材リストのプレビューで演出を再生済み。'}[r.check]);
   }
 }
+function showArt(host,row) {
+  const art=item=>{
+    const img=element('img',undefined,'art');
+    img.src=item.path;img.alt=item.name;
+    if(item.path.endsWith('.svg'))img.classList.add('map-art');
+    return img;
+  };
+  if(!row.previous&&!row.successors){host.append(art(row));return;}
+  const group=element('div',undefined,'art-comparison');
+  const keys=row.previous?[row.previous,row.key]:[row.key,...row.successors];
+  for(const key of keys){
+    const item=byKey.get(key),card=element('figure'),caption=element('figcaption');
+    const label=item.successors?'旧版':item.name;
+    if(item===row)caption.textContent=label;
+    else caption.append(link(label,keyHash(item)));
+    const full=link('',item.path);
+    full.setAttribute('aria-label',item.name+'の原寸画像を開く');
+    full.append(art(item));card.append(full,caption);group.append(card);
+  }
+  host.append(group);
+}
 function showItem(row) {
   stop();selected=row;shown=0;
   for(const id of ['preview','uses','source']) $(id).replaceChildren();
@@ -89,7 +110,7 @@ function showItem(row) {
   if(!row.path) $('source').append('　',link('演出の定義を開く',row.key.startsWith('effects/')?'data/effects.json':'config/battle-presentation.json'));
   if(row.path) $('source').append('　',link('元ファイルを開く',row.path),element('code',row.path));
   $('usage-note').textContent=row.refs.length?'確認できた割り当て '+row.refs.length+'件。表示形式・戦闘結果に応じて使われる素材も含みます。':
-    ({'試聴・比較用':'聞き比べ・演出確認用です。','制作原稿':'制作に使う原稿・元データです。','登録外':'本編の素材登録・使用先は未確認です。'}[row.state]??'素材の定義があります。現在の使用先は特定できていません。');
+    ({'レガシー':'差し替え前の画像です。新版の名前を選ぶと現在の使用先を確認できます。','試聴・比較用':'聞き比べ・演出確認用です。','制作原稿':'制作に使う原稿・元データです。','登録外':'本編の素材登録・使用先は未確認です。'}[row.state]??'素材の定義があります。現在の使用先は特定できていません。');
   showUses();
   const host=$('preview');
   const visualOnly=['画面効果','粒子','軌道'].includes(row.kind);
@@ -122,7 +143,7 @@ function showItem(row) {
     m.addEventListener('error',()=>{if(media===m)status('ファイルを再生できませんでした。');});
     media=m;host.append(m);
   } else if(/\.(png|webp|svg)$/i.test(row.path)){
-    const img=element('img',undefined,'art');img.src=row.path;img.alt=row.name;host.append(img);
+    showArt(host,row);
   } else host.append(link('制作データを開く',row.path));
 }
 function drawList(){

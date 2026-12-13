@@ -1,7 +1,12 @@
 // Render only projected discoveries, illumination and object states.
 export const MAP_ASSETS=['unknown','floor','wall','water','pit','player','stairs','exit','chest','door-closed','door-open','clue','decision','trap','torch-lit','torch-unlit','control','marker'];
 const make=(tag,className,text)=>{const e=document.createElement(tag);e.className=className;if(text!==undefined)e.textContent=text;return e;};
-const image=(id,className)=>{const e=make('img',className);e.src=`assets/images/map/${id}.svg`;e.alt='';e.width=24;e.height=24;e.draggable=false;e.setAttribute('aria-hidden','true');return e;};
+export const mapAssetPath=id=>`assets/images/map/${id}.svg`;
+const image=(id,className)=>{
+  const e=make('img',className),revision=globalThis.advRuntime?.manifest.revision;
+  e.src=mapAssetPath(id)+(revision?'?v='+revision:'');
+  e.alt='';e.width=24;e.height=24;e.draggable=false;e.setAttribute('aria-hidden','true');return e;
+};
 const facing={north:0,east:90,south:180,west:270};
 export function markerAsset(object){
   if(object.kind==='map_connection')return object.glyph==='⇵'?'stairs':object.closed?'door-closed':'door-open';

@@ -12,7 +12,7 @@
 
 作品版1.34.0（現行説明の照合日: 2026-10-25）。町12か所・ダンジョン室内3か所・13ダンジョン・56件の2Dマップを接続しています。篝火の迷宮は既存9区画のIDと依頼位置を維持して3F配油分岐室を追加し、1〜10Fへ接続しました。4・7・10Fの中継出発、10Fの主、武器18種を追加しています。地下水道も既存10区画を1〜10Fへ接続し、4/7/10F設備と10F水門獣に加え、6〜9Fの術役・低位混成5種/4編成と9Fの修理材を接続しました。[水道の現行台帳](doc/dungeons/WATERWAY_TEN_FLOORS.md)。廃坑も既存1/2Fを残して3〜10F、洗浄点、4/7/10F設備、10F殻砕き獣、2本の帰路、6〜9Fの低位5種/4編成と9F修理材を追加しました。[廃坑の現行台帳](doc/dungeons/MINE_TEN_FLOORS.md)。庭園には3〜10F地形・8植床・4/7F設備・固定帰路を追加しました。10Fの大剪定虫・有限増援・種床設備・根留めも接続しました。[庭園の現行台帳](doc/dungeons/GARDEN_SHALLOW_ROUTES.md)。[ダンジョンカタログと専用ページ](doc/dungeons/DUNGEON_CATALOG.md) ／ [篝火の迷宮の拡張](doc/dungeons/KAGARIBI_EXPANSION.md) ／ [現状](doc/CURRENT_STATUS.md) ／ [シナリオ・クエスト文書](doc/scenarios/README.md)。
 
-[素材リスト・使用先](asset-library.html) ／ [必要素材・制作候補](asset-library.html#needs)。素材または割り当てを変更した際は `npm run build:assets` で台帳を更新できます。
+[素材リスト・使用先](asset-library.html) ／ [画像の新旧比較](asset-library.html#inventory&kind=画像&q=レガシー) ／ [必要素材・制作候補](asset-library.html#needs)。素材または割り当てを変更した際は `npm run build:assets` で台帳を更新できます。
 
 ## 遊ぶ
 

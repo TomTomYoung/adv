@@ -7,7 +7,7 @@ import {fieldAmbiences} from '../src/core/field-ambiences.js';
 import {regionalTracks,fieldMusic,fieldAmbience} from '../src/core/regional-music.js';
 import {needs} from '../asset-library/needs.js';
 import {habitActiveAtLevel} from '../src/core/monster-habits.js';
-import {MAP_ASSETS} from '../src/view/minimap.js';
+import {MAP_ASSETS,mapAssetPath} from '../src/view/minimap.js';
 import {FEIGNED_BONE_IMAGE} from '../src/core/feigned-death.js';
 
 process.chdir(fileURLToPath(new URL('..', import.meta.url)));
@@ -245,14 +245,29 @@ for (const [index,edition] of ['e1','e2'].entries()) {
     }
   }
 }
-for (const id of MAP_ASSETS) use(rows.get('assets/images/map/'+id+'.svg'),'探索・ミニマップ（'+id+'）',3);
+for (const id of MAP_ASSETS) use(rows.get(mapAssetPath(id)),'探索・ミニマップ（'+id+'）',3);
+// A shared background can have several successors, each in a different room.
+const archive=await read('assets/legacy/2026-12-13/manifest.json');
+for(const entry of archive.entries){
+  await verifyHistoryFile(entry.file,entry.sha256);
+  const old=rows.get(entry.file);
+  old.name='レガシー・'+entry.name;
+  old.successors=entry.current.map(({file})=>{
+    const active=rows.get(file);
+    if(!active?.use.size || active.previous) throw Error('Invalid replacement: '+file);
+    if(active.name===basename(file)) active.name=entry.name;
+    active.previous=entry.file;
+    return file;
+  });
+}
 const ordered=[...rows.values()].sort((a,b)=>sort(a.key,b.key));
 const items=ordered.map(r=>{
   const refs=[...r.use].sort(([a],[b])=>sort(a,b)).map(([name,mask])=>{
     if(!labels.has(name)) labels.set(name,labels.size);
     return labels.get(name)*4+mask;
   });
-  return {key:r.key,kind:r.kind,name:r.name,...(r.path?{path:r.path}:{}),...(r.workshop?{workshop:r.workshop}:{}),ids:[...r.ids].sort(),state:refs.length?'本編に割当':r.registered?'登録・用途未特定':r.kind==='制作原稿'?'制作原稿':r.key.includes('/auditions/')?'試聴・比較用':'登録外',refs};
+  const state=r.successors?'レガシー':refs.length?'本編に割当':r.registered?'登録・用途未特定':r.kind==='制作原稿'?'制作原稿':r.key.includes('/auditions/')?'試聴・比較用':'登録外';
+  return {key:r.key,kind:r.kind,name:r.name,...(r.path?{path:r.path}:{}),...(r.workshop?{workshop:r.workshop}:{}),previous:r.previous,successors:r.successors,ids:[...r.ids].sort(),state,refs};
 });
 const relatedIds=new Set(items.flatMap(r=>[r.key,...r.ids]));
 for(const [,name,,,related] of needs) {

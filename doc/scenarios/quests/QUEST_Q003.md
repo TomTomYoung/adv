@@ -4,7 +4,7 @@
 
 作品版 1.34.0。配布JSONから生成した作者向けページ。真相と結末を含む。本編9場面・3結末。
 
-<!-- quest-page-source:788ea242d816eb6a17d36da53bf320cfe14f00b97fa0688976c7562e1669df47 -->
+<!-- quest-page-source:2b98f366eece2bcbbe619b11e273db99f7a8be597129a6d9d666fa0c1f319121 -->
 
 ## 依頼の焦点と分岐の意味
 
@@ -1522,7 +1522,7 @@ agreementとtestedを混同しない。鐘と浮子の故障を原因として�
     "name": "灯帰り・篝火広場",
     "parent": null,
     "description": "迷宮から帰った人々が灯を囲む広場。施設の戸口と、迷宮へ下りる道が見える。",
-    "background": "location_square",
+    "background": "location_hikarigaeri_square",
     "links": [],
     "dungeons": [
       "kagaribi",
@@ -1545,7 +1545,7 @@ agreementとtestedを混同しない。鐘と浮子の故障を原因として�
     "name": "帰り火亭",
     "parent": "hikarigaeri_square",
     "description": "食卓の灯が揺れる。仲間を探し、宿で身体を休められる。",
-    "background": "location_tavern",
+    "background": "location_hikarigaeri_tavern",
     "links": [],
     "party": true,
     "services": [

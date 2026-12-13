@@ -4,7 +4,7 @@
 
 作品版 1.34.0。配布JSONから生成した作者向けページ。真相と結末を含む。
 
-<!-- quest-page-source:788ea242d816eb6a17d36da53bf320cfe14f00b97fa0688976c7562e1669df47 -->
+<!-- quest-page-source:2b98f366eece2bcbbe619b11e273db99f7a8be597129a6d9d666fa0c1f319121 -->
 
 本編は8場面・3結末、物語状態の改訂2。地下水道の荷揚げ場、医学校の標本室、保険審査所を往復する。6本の移動行為は出発後に実際の場所へ到着して確定する。
 
@@ -876,7 +876,7 @@ flowchart TD
     "name": "灯番組合",
     "parent": "hikarigaeri_square",
     "description": "掲示板には迷宮で待つ人々からの依頼が並ぶ。",
-    "background": "location_guild",
+    "background": "location_hikarigaeri_guild",
     "links": [],
     "quests": true
   },
@@ -885,7 +885,7 @@ flowchart TD
     "name": "医学校・標本室",
     "parent": "hikarigaeri_medical",
     "description": "標本の管理番号と貸出台帳を照合する部屋。窓辺には作業用の長机がある。",
-    "background": "location_specimens",
+    "background": "location_hikarigaeri_medical_specimens",
     "links": [],
     "cast": [
       {
@@ -900,7 +900,7 @@ flowchart TD
     "name": "保険審査所",
     "parent": "hikarigaeri_square",
     "description": "届出と請求書が保管される窓口。証言と書類を照合し、記録を残す。",
-    "background": "location_insurance",
+    "background": "location_hikarigaeri_insurance",
     "links": [],
     "cast": [
       {
@@ -915,7 +915,7 @@ flowchart TD
     "name": "灯帰り・篝火広場",
     "parent": null,
     "description": "迷宮から帰った人々が灯を囲む広場。施設の戸口と、迷宮へ下りる道が見える。",
-    "background": "location_square",
+    "background": "location_hikarigaeri_square",
     "links": [],
     "dungeons": [
       "kagaribi",
@@ -938,7 +938,7 @@ flowchart TD
     "name": "医学校",
     "parent": "hikarigaeri_square",
     "description": "石造りの廊下が施療の受付と標本室へ続く。",
-    "background": "location_medical",
+    "background": "location_hikarigaeri_medical",
     "links": [],
     "services": [
       "clinic"

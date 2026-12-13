@@ -7,3 +7,18 @@ export function useQuestsBeforeGeographyExpansion(edition) {
     delete edition.questOverrides[id];
   }
 }
+
+// Archived geography patches include the old square background in their input
+// hash. Use the matching town data when constructing a pre-remake save, keeping
+// the original fingerprints and the production loader's checks intact.
+export async function readBeforeSquareRemake(read,file) {
+  const value=await read(file);
+  if(file==='data/locations.json') value.hikarigaeri_square.background='location_square';
+  if(file==='data/scenario-editions/e2/geography.json'){
+    // Older Salome upgrades start after this exact first-stage square patch.
+    const before=await read('tests/fixtures/e2-geography-before-observatory.json');
+    const square=p=>p.group==='locations'&&p.id==='hikarigaeri_square';
+    value.patches=value.patches.map(p=>square(p)?before.patches.find(square):p);
+  }
+  return value;
+}
