@@ -321,3 +321,51 @@
     --frontline-dock-size: clamp(166px, 38dvh, 180px);
   }
 }
+/* At the watch desk and the checkpoint the group can grow to four.
+   Divide the visible stage between those present. The voice through
+   the visiting window stays above them until the sister joins them. */
+.scene-stage[data-state="dialog"] .scene-world:has(.town-background:is([data-location="waterway_checkpoint"],[data-location="hikarigaeri_lamplighter_post"])) .scene-cast:has(> .scene-actor:nth-child(3)):not(:has(.name-only)) {
+  top: var(--scene-hud-height);
+  bottom: var(--scene-dock-height);
+  display: flex;
+  align-items: end;
+  container-type: size;
+  & > .scene-actor:not(.remote) {
+    /* Override the renderer's absolute placement for this group. */
+    position: static !important;
+    transform: none !important;
+    display: flex;
+    justify-content: center;
+    flex: 1 1 0;
+    min-width: 0;
+    height: 94%;
+    aspect-ratio: auto;
+  }
+  & > .scene-actor:not(.remote) img { flex: none; width: 180%; max-width: none; object-position: center bottom; }
+  &:has(> .remote) > .scene-actor:not(.remote) { height: 73%; }
+  & > .remote:where(:not([aria-hidden])) {
+    left: 50% !important;
+    top: 2%;
+    bottom: auto !important;
+    height: 23%;
+    width: max-content;
+    max-width: 96%;
+    aspect-ratio: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 3px 12px 3px 3px;
+    background: var(--surface);
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+    opacity: 1 !important;
+    z-index: 110 !important;
+  }
+  & > .remote img { width: auto; aspect-ratio: 1; object-fit: cover; object-position: center top; }
+  & > .remote figcaption { position: static; width: auto; height: auto; clip-path: none; font-size: 14px; }
+  @container (height < 125px) {
+    & > .remote { height: 21px; top: 0; padding: 0 6px; }
+    & > .remote figcaption { font-size: 12px; }
+    &:has(> .remote) > .scene-actor:not(.remote) { height: calc(100% - 21px); }
+  }
+}
