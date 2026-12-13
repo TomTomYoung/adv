@@ -28,6 +28,12 @@ export const needs=[
   ['人物・背景','灯帰りの広場と施設','実装済み','初版・第2版共通。篝火広場、道具屋、武器・防具屋、スキル屋、帰り火亭、灯番組合、医学校、標本室、保険審査所の旧版と新版を見比べられます。',['location_hikarigaeri_square','location_hikarigaeri_shop','location_hikarigaeri_equipment_shop','location_hikarigaeri_skill_shop','location_hikarigaeri_tavern','location_hikarigaeri_guild','location_hikarigaeri_medical','location_hikarigaeri_medical_specimens','location_hikarigaeri_insurance']],
   ['人物・背景','汚水槽・待避場・灯番詰所の専用背景','実装済み','初版・第2版とも、宿屋裏には放流用の手回し車、待避場には下層へ続く階段と水位標、灯番詰所には帰還簿と巡灯用のランタンが見えます。',['location_hikarigaeri_tavern_cistern','location_hikarigaeri_waterwatch','location_hikarigaeri_lamplighter_post']],
   ['人物・背景','地下関所と通行資格審査所、交差路の灯番詰所','実装済み','地下関所の受付には二冊の帳簿、留置室前には面会窓と鉄格子。地上の通行資格審査所には封蝋の通行証、篝火の迷宮の詰所には油樽と巡回図があります。',['location_waterway_checkpoint','location_waterway_checkpoint_holding','location_hikarigaeri_pass_registry','location_kagaribi_post']],
+  ['人物・背景','坂下町と河岸','実装済み','第2版の坂下町、荷揚げ河岸と運河通りの19景。新しい背景の下にある「旧版」から、以前同じ絵を使っていた場所を見比べられます。',[
+    'location_e2_sakashita','location_e2_wharf','location_e2_road','location_e2_canal_quarter',
+    'location_e2_rat_lane','location_e2_cart_surface','location_e2_ferry_landing','location_library_dancer',
+    'location_library_flower_rest','location_e2_canal_locksmith','location_e2_canal_bell_square','location_e2_canal_kitchens',
+    'location_e2_canal_fountain_square','location_e2_canal_bridgehead','location_e2_canal_night_market','location_e2_canal_mora_inn',
+    'location_e2_canal_cat_market','location_e2_canal_forge','location_e2_canal_festival']],
   ['人物・背景','修理・稼働・封鎖の小物差分','新規候補','水門の修理前後、工房の作業台、関所の検査器具・登録札。操作前後で変わった箇所を見せます。',['location_waterway_checkpoint']],
   ['人物・背景','ミニマップの地形・扉・罠・灯火','実装済み','地形と現在位置、扉の開閉、松明の点灯・消灯を示します。',['assets/images/map/player.svg','assets/images/map/door-open.svg','assets/images/map/trap.svg','assets/images/map/torch-lit.svg']]
 ];
