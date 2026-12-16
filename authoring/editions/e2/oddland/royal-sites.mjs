@@ -2,12 +2,22 @@
 // bridge is fixed terrain; the island can only be reached by the lake boat.
 export function extendRoyalSites(bundle){
  const {locations,maps,dungeons}=bundle.additions,t=bundle.travel;
- for(const [id,name,parent] of [
-  ['royal_lender','エルドの家'],['royal_hall','村の集会所'],['royal_shipyard','村の船大工の工房'],
-  ['royal_lockshop','修理を依頼した店'],['royal_vault','店の立会い金庫室','royal_lockshop'],
-  ['royal_lamp','船大工の魔力灯','royal_shipyard'],['royal_other_lamp','別棟の故障灯','royal_shipyard'],
-  ['royal_sender','マオの家'],['royal_recipient','かつての旅仲間の家']
- ])locations[id]={id,name,parent:parent??'oddland_village',description:name+'。用件の相手と作業の結果を確かめる。',background:'location_guild',links:[]};
+ for(const [id,name,description,parent] of [
+  ['royal_lender','エルドの家','壁の赤い織物には、代々の盾の形が丸く残っている。長椅子には成人式の帯が畳んである。'],
+  ['royal_hall','村の集会所','低い壇を囲んで長椅子が並ぶ。いちばん端の席からでも、壇に立つ人の小さな声がよく通る。'],
+  ['royal_shipyard','村の船大工の工房','組みかけの舟の骨が、竜骨から左右に伸びている。奥は魔力灯の作業場。中庭を渡れば別棟へ出る。'],
+  ['royal_lockshop','修理を依頼した店','店の勘定台に色違いの帳簿が二冊。奥の扉の先に、立会人と入る金庫室がある。'],
+  ['royal_vault','店の立会い金庫室','石壁に囲まれた小部屋。金庫のそばに、立ち会った者が署名を残す机がある。','royal_lockshop'],
+  ['royal_lamp','船大工の魔力灯','真鍮の枠に雫形の結晶が収まっている。窓から差す光だけが、結晶の縁を細く照らす。','royal_shipyard'],
+  ['royal_other_lamp','別棟の故障灯','中庭を挟んだ別棟。赤い布を結んだ銅の灯が、取り外した蓋と並べてある。','royal_shipyard'],
+  ['royal_sender','マオの家','机の上に広げた地図には、昔たどった道が引いてある。端を押さえているのは小さな指輪の箱だ。'],
+  ['royal_recipient','かつての旅仲間の家','花の鉢をよけて、閉じた扉の前に立つ。手紙を差し入れる口が、真鍮の縁取りに光っている。']
+ ])locations[id]={id,name,parent:parent??'oddland_village',description,background:'location_'+id,links:[]};
+ // The lamp stays dark during diagnosis and while the twins are reunited.
+ locations.royal_lamp.storyBackdrop={
+  quest:'q168',flag:'repaired',asset:'location_royal_lamp_lit',label:'点灯試験後',
+  description:'雫形の結晶に青白い光がともった。真鍮の枠を伝う光が、敷布の上に水色の輪をつくっている。'
+ };
  const specs=[['bridge','荷車が倒れた橋'],['trial','石喰い獣の試験場'],['fort','落ちた橋と尾根の砦'],['lakeshore','湖の渡し場'],['island','湖の島の野営地']];
  for(const [key,name] of specs){
   const id='e2_royal_'+key,tiles=['###############','#.............#','#.###.###.###.#','#.............#','#.###.###.###.#','#.............#','#.###.###.###.#','#.............#','###############'];

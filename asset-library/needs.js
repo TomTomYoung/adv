@@ -66,6 +66,17 @@ export const needs=[
     'location_oddland_market_inn','location_oddland_market_clinic','location_oddland_market_supply','location_oddland_market_equipment_shop',
     'location_oddland_market_skills','location_oddland_village_inn','location_oddland_village_clinic','location_oddland_village_supply',
     'location_oddland_village_equipment_shop','location_oddland_village_skills']],
+  ['人物・背景','旧王領の港と交易市','実装済み','港と避難先の高台、船大工の工房、交易市の記録室など。船大工の魔力灯は点灯試験の前後を見比べられます。',[
+    'location_royal_board','location_royal_harbor','location_royal_rescue','location_royal_exhibit',
+    'location_royal_witness','location_royal_archive','location_royal_bay','location_royal_fishers',
+    'location_royal_refuge','location_royal_lender','location_royal_hall','location_royal_shipyard',
+    'location_royal_lockshop','location_royal_vault','location_royal_lamp','location_royal_lamp_lit',
+    'location_royal_other_lamp','location_royal_sender','location_royal_recipient','location_library_other_record']],
+  ['人物・背景','観測台と帰還を待つ家','実装済み','村の地上観測台、星瓶の店、帰還の受付、家族と個別に話す部屋など、観測所に関わる15地点です。',[
+    'location_observatory_notice','location_observatory_platform','location_observatory_vendor','location_observatory_calendar',
+    'location_observatory_archive','location_observatory_workshop','location_observatory_haku','location_observatory_family',
+    'location_observatory_families','location_observatory_relief','location_observatory_muster','location_observatory_home',
+    'location_observatory_room','location_observatory_backroom','location_observatory_lodging']],
   ['人物・背景','修理・稼働・封鎖の小物差分','新規候補','水門の修理前後、工房の作業台、関所の検査器具・登録札。操作前後で変わった箇所を見せます。',['location_waterway_checkpoint']],
   ['人物・背景','ミニマップの地形・扉・罠・灯火','実装済み','地形と現在位置、扉の開閉、松明の点灯・消灯を示します。',['assets/images/map/player.svg','assets/images/map/door-open.svg','assets/images/map/trap.svg','assets/images/map/torch-lit.svg']]
 ];

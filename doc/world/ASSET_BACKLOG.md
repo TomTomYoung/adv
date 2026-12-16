@@ -6,7 +6,11 @@
 
 2026-11-12：q188の帰還兵ラフ・妻・弟を全10場面へ呼称表示で接続した。3人の専用画、家・別室・奥の部屋・別居先、棚と席と机の状態差分は未制作。人物同席は実際の同行に従い、妻を弟の聞き取りへ、妻と弟を別居先へ表示しない。q188までを含む最新の出演集計は[出演監査台帳](../scenarios/RELOCATED_CAST_AUDIT.md)を参照する。
 
-## 照合結果
+## 2026-12-16の第2版の通常背景
+
+[港と観測台の更新](../../assets/source/world-locations/royal-harbor-2026-12-16.json)後、432地点のうち172地点が固有の背景を使う。残る260地点の内訳は広場209、組合35、店7、酒場4、施療所3、関所2。各地点の `background` をファイル名に解決してから数えた。物語の途中で切り替える背景は別に管理する。q188の自宅、妻の部屋、弟の部屋、別居先にはそれぞれ専用背景を追加済み。人物の専用画と家具の変化は引き続き別項目。
+
+## 2026-11-10の照合結果
 
 - [素材登録](../../data/assets.json)は画像217、音声30（探索・戦闘BGM各1、SE28）。登録先247ファイルに欠落は0。到着背景と屋外描画の目視・ブラウザー検査の実施範囲は[検証履歴](../development/PROGRESS.md)に記録する。既存全素材の品質・音声を再評価した結果ではない。
 - 第2版のロケーションは151。初版15＋仲間連作20＋オッドランド地理66＋国境新作7＋サロメ地理43。町、施設、迷宮内の室内を含む数で、151都市ではない。
@@ -85,12 +89,11 @@
 
 ### 旧王領の村・湖・地下観測所
 
-- 港・入り江・高台：`royal_harbor`、`royal_bay`、`royal_refuge`。現状は広場。乗船口、漁場、退避先を分ける。
-- 村の室内：救難隊、展示、証言、航路記録、漁師小屋、集会所、船大工、修理店と金庫室、エルド・マオ・旅仲間の家。すべて組合背景を仮用。用途別の共通背景と人物・小物の差分を作る。
-- `royal_lamp`／`royal_other_lamp`：魔力灯の修理前後と別棟を区別する装置差分。
+- 港・入り江・高台は専用背景に変更。港の橙色の救助船と青屋根の塔は高台からも見える。入り江の岩の間に魚が通る浅瀬を描いた。
+- 依頼所、救難隊詰所、展示室、証言室、航路記録室、漁師小屋、集会所、造船工房、店と金庫室、エルド・マオ・旅仲間の家に個別の絵を登録した。
+- 船大工の魔力灯は点灯試験を終えたときにだけ明るくなる。別棟の故障灯には同じ変化を適用しない。
 - 橋・試験場・砦・湖岸・島：`e2_royal_bridge`、`e2_royal_trial`、`e2_royal_fort`、`e2_royal_lakeshore`、`e2_royal_island`。5区画の屋外描画は接続済み。崩れた橋・水辺・野営の遠景を持つが、現場の荷車、乗船・下船、人物や作業状態の個別差分は残る。
-- 観測所の地上窓口：`observatory_notice`、`observatory_platform`、`observatory_vendor`、`observatory_calendar`、`observatory_archive`、`observatory_workshop`。星と天気の掲示、観測台、星瓶、暦、資料、観測器の違いが必要。
-- 観測所関連の住居・受付：`observatory_haku`、`observatory_family`、`observatory_families`、`observatory_relief`、`observatory_muster`、`observatory_home`、`observatory_room`、`observatory_backroom`、`observatory_lodging`。家族の部屋と個別面談、給付・帰還手続きの差分。
+- 観測所の告知所、地上観測台、星瓶の店、暦の窓口、資料室、工房と住居・受付の計15地点に専用背景を登録した。帰還兵の家からは赤茶の布をくぐると妻の部屋、青い布の先は弟の部屋。
 - 観測所の出張先8区画：`e2_observatory_front`、`e2_observatory_artillery`、`e2_observatory_camp`、`e2_observatory_bridge`、`e2_observatory_fort`、`e2_observatory_village`、`e2_observatory_supply`、`e2_observatory_rescue`。地上7区画は土塁・砲台・洗濯物と厨房・木橋・砦・家並み・倉庫の描画へ分離済み。上層救助水路も石積み・配管・救助標の模様と水深連動の水中表示へ分離済み。個別聴取、救助待機、作業状態の差分は残る。旧本文の戦争を最終盤のオッドランド侵攻として描かない。
 
 ### サロメの地上施設・書庫
@@ -98,7 +101,7 @@
 - 2026-12-16に専用背景を追加した5か所：書庫受付 `e2_archive`、踏査回廊 `e2_stacks`、遺物管理室 `e2_workshop`、隔離試験槽 `e2_relic`、収蔵庫 `e2_storage`。書庫は受付の砂時計と回廊の梯子、遺物管理室は作業台、試験槽、封印した箱で区別する。
 - 下宿・施療・補給・教習・依頼所：`salome_inn`、`salome_clinic`、`salome_supply`、`salome_skills`、`salome_board`。共通サービス背景にサロメ固有の入口・設備を追加する。
 - 書庫の窓口と部屋：`library_registry`、`library_review`、`library_council`、`library_deposit`、`library_copy_room`、`library_warehouse`、`library_joint`。契約・審査・協議・保管・写本の差分。
-- 二国の記録室：`library_home_record` と `library_other_record`。後者はオッドランド交易市。書類が同じでも国と所在が分かる入口・室内差分が必要。
+- 二国の記録室のうち交易市の `library_other_record` は専用背景に更新した。依頼国の `library_home_record` は組合の背景を仮用しており、国外の照会先との描き分けが残る。
 - 外時計・生活市・共同洗濯場・祭の舞台・庭と畑：`library_clock`、`library_market`、`library_laundry`、`library_stage`、`library_garden`。洗濯場は現在組合、他は広場。
 - 買主の面会室、染物工房、精霊紹介所、稽古場、母の家、配送受付、競売所：`library_buyer`、`library_tailor`、`library_spirits`、`library_rehearsal`、`library_garden_home`、`library_post`、`library_auction`。すべて組合背景の仮用。
 - 書庫迷宮の住人の区画、雨・川・渡し、眠る校正者の朝、原本保管の場面は、既存書庫artを基礎に局所・状態差分を検討する。

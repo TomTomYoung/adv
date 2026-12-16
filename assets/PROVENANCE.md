@@ -189,3 +189,9 @@ All five images were visually inspected and registered in `assets/manifest.json`
 第2版の国境宿場13地点、石橋の交易市と旧王領の村の各5施設、共同倉庫の別棟の準備後の差分1枚を OpenAI の画像生成で制作しました。別棟の差分は空室の原稿をもとに、左右の寝具と干し縄の毛布を追加しています。いずれも1536×1024のPNG原本を保管し、同じ寸法のWebPにImageMagickで変換しました（品質90、method 6）。
 
 [制作記録](source/world-locations/oddland-stops-2026-12-16.json)に英語と日本語の指示、PNGとWebPのパス、SHA-256、差分の参照先を収録しています。広場、酒場、組合、店、医学校の旧背景は[レガシー](legacy/2026-12-13/manifest.json)と現在も使う共用ファイルの両方を残しました。
+
+## 旧王領の港、地上観測台と交易市の記録室
+
+2026-12-16に OpenAI の画像生成で、第2版の旧王領の村の33地点と石橋の交易市の記録室、船大工の魔力灯の点灯後を制作しました。高台は港の景色を参照し、点灯後の背景には消灯中の絵を使いました。海図の文字欄と展示室の看板は絵記号に描き直しました。
+
+[制作記録](source/world-locations/royal-harbor-2026-12-16.json)に指示の英語と日本語、原寸PNGと配布WebPのパス、SHA-256を収録しました。広場と組合の共用背景は[旧版の台帳](legacy/2026-12-13/manifest.json)から比較できます。
