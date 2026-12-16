@@ -1,3 +1,6 @@
+import * as granary from './q009-helpers.mjs';
+import * as wagon from './q111-world-helpers.mjs';
+import {choose as chooseOnRoad,depart as departOnRoad} from './world-route-helpers.mjs';
 import {storyBackdrops} from '../src/core/world.js';
 import {ready as salomeGame,go as visitSalome} from './library-helpers.mjs';
 import test from 'node:test';
@@ -25,7 +28,8 @@ const {entries:plateauSites}=await read('assets/source/world-locations/pilgrim-p
 const {entries:oddlandSites,variants:oddlandVariants}=await read('assets/source/world-locations/oddland-stops-2026-12-16.json');
 const {entries:royalSites,variants:royalVariants}=await read('assets/source/world-locations/royal-harbor-2026-12-16.json');
 const {entries:salomeSites,variants:salomeVariants}=await read('assets/source/world-locations/salome-2026-12-17.json');
-const art=[...town,...posts,...districts,...canalSites,...variants,...companionSites,...plateauSites,...oddlandSites,...oddlandVariants,...royalSites,...royalVariants,...salomeSites,...salomeVariants];
+const {entries:passSites}=await read('assets/source/world-locations/mine-and-passes-2026-12-17.json');
+const art=[...town,...posts,...districts,...canalSites,...variants,...companionSites,...plateauSites,...oddlandSites,...oddlandVariants,...royalSites,...royalVariants,...salomeSites,...salomeVariants,...passSites];
 const {entries:archive}=await read('assets/legacy/2026-12-13/manifest.json');
 const locations=await read('config/locations.json');
 const second=await loadContent(read,{edition:'e2'});
@@ -110,7 +114,18 @@ const salomeFormer={
   machine_hut:'guild',machine_mirror:'guild',machine_family:'guild',machine_morning:'guild',
   machine_scripts:'guild'
 };
-const secondOnly={...districtFormer,...canalFormer,...companionFormer,...plateauFormer,...oddlandFormer,...royalFormer,...salomeFormer};
+const passFormer={
+  e2_voice_port:'tavern',e2_voice_booth:'checkpoint',e2_rat_granary:'shop',e2_rat_store:'shop',
+  e2_cart_clinic:'medical',e2_cart_home:'square',e2_pillar_archive:'medical',e2_pillar_records:'checkpoint',
+  e2_pillar_families:'square',e2_pillar_display:'square',e2_two_graves_cemetery:'square',e2_q115_district:'square',
+  e2_q115_gate:'square',e2_q115_alley:'square',e2_q115_market:'square',e2_q115_kitchen:'tavern',
+  e2_q115_port:'square',e2_q111_depot:'shop',e2_q111_road:'square',e2_q111_ferry:'square',
+  e2_q111_gate:'square',e2_q111_workshop:'shop',e2_q111_village:'square',e2_q113_inn:'tavern',
+  e2_q113_lookout:'square',e2_q113_post:'square',e2_q113_pass:'square',e2_q113_freight:'shop',
+  e2_q113_bed:'square',e2_q113_home:'square',e2_crown_registry:'guild',e2_crown_archive:'guild',
+  e2_wagon_pass:'square',e2_snow_road:'square'
+};
+const secondOnly={...districtFormer,...canalFormer,...companionFormer,...plateauFormer,...oddlandFormer,...royalFormer,...salomeFormer,...passFormer};
 
 test('the plateau and its 17 facilities have distinct views and each town has its own five service backgrounds',()=>{
   const sites=Object.values(second.locations).filter(l=>l.parent==='oddland_plateau');
@@ -172,6 +187,7 @@ test('town artwork matches its source, authoring data and deployed files',async(
   assert.deepEqual(oddlandVariants.map(e=>e.id),['oddland_annex_ready']);
   assert.deepEqual(royalSites.map(e=>e.id).sort(),Object.keys(royalFormer).sort());
   assert.deepEqual(royalVariants.map(e=>e.id),['royal_lamp_lit']);
+  assert.deepEqual(passSites.map(e=>e.id).sort(),Object.keys(passFormer).sort());
   assert.deepEqual(salomeSites.map(e=>e.id).sort(),Object.keys(salomeFormer).sort());
   assert.deepEqual(salomeVariants.map(e=>e.id),['library_garden_half','library_garden_open','machine_morning_empty','machine_morning_letter']);
   assert.equal(new Set(art.map(e=>e.sha256)).size,art.length);
@@ -230,4 +246,31 @@ test('legacy originals are intact, excluded from gameplay and linked to all repl
     }
   }
   assert.equal(current.size,0);
+});
+
+test('a battle resumed in the granary or on the pass uses the current town art without rewriting the save',()=>{
+  const rats=granary.ready();
+  granary.choose(rats,'hunt');granary.depart(rats,'hunt');
+  const cart=wagon.ready('q111');
+  chooseOnRoad(cart,'q111','flag');departOnRoad(cart,'fight');
+  for(const [game,id,former] of [[rats,'e2_rat_granary','location_shop'],[cart,'e2_q111_road','location_square']]){
+    const old=JSON.parse(game.save());
+    old.state.presentation.background=former;
+    const {engine,restarted}=restoreGame(game.data,JSON.stringify(old));
+    assert.equal(restarted,false);
+    const projected=projectGame(engine);
+    assert.equal(projected.town.id,id);
+    assert.equal(projected.battle.background,'assets/images/locations/'+id+'.webp');
+    assert.equal(projected.battle.background,projected.town.background);
+    assert.deepEqual(JSON.parse(engine.save()),old);
+  }
+});
+
+test('a pre-relocation battle in the mine keeps the dungeon artwork',()=>{
+  const game=wagon.ready('q111',{old:true});
+  departOnRoad(game,'flag');
+  const loaded=wagon.migrated(game),model=projectGame(loaded);
+  assert.equal(model.town,null);
+  assert.ok(model.dungeon);
+  assert.equal(model.battle.background,loaded.data.assets.images[loaded.state.presentation.background]);
 });

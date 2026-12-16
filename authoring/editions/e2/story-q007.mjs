@@ -3,9 +3,9 @@ import {story,O,give,set,see,and} from '../../story-kit.mjs';
 import {connectWorld} from '../../world-story-kit.mjs';
 
 export const voiceWallLocations={
-  e2_voice_port:{id:'e2_voice_port',name:'帰り火亭・地下室の伝声口',parent:'hikarigaeri_tavern',description:'酒場の地下室。壁の伝声口の横に、廃番所へ続く保守通路の戸がある。',background:'location_tavern',links:[]},
+  e2_voice_port:{id:'e2_voice_port',name:'帰り火亭・地下室の伝声口',parent:'hikarigaeri_tavern',description:'酒場の地下室。壁の伝声口の横に、廃番所へ続く保守通路の戸がある。',background:'location_e2_voice_port',links:[]},
   e2_voice_corridor:{id:'e2_voice_corridor',name:'廃番所への保守通路',parent:'e2_voice_port',description:'酒場の地下室と廃番所を結ぶ、人の通る保守通路。壁に沿う細い伝声管は音だけを運ぶ。',background:'corridor',links:[]},
-  e2_voice_booth:{id:'e2_voice_booth',name:'廃番所の伝声室',parent:'e2_voice_corridor',description:'使われなくなった地下警備の番所。伝声管の口と古い机があり、保守通路から酒場の地下室へ戻れる。',background:'location_checkpoint',links:[]}
+  e2_voice_booth:{id:'e2_voice_booth',name:'廃番所の伝声室',parent:'e2_voice_corridor',description:'使われなくなった地下警備の番所。伝声管の口と古い机があり、保守通路から酒場の地下室へ戻れる。',background:'location_e2_voice_booth',links:[]}
 };
 export function voiceWallSource(){
   const old=rows.find(s=>s.id==='q007'),s=story(7,{port:'地下室の伝声口',corridor:'保守通路',booth:'廃番所の伝声室'},[['port','corridor'],['corridor','booth']]);

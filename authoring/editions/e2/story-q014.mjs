@@ -6,8 +6,8 @@ const point=(key,x,y)=>({kind:'dungeon',dungeon:'region_2',map:'region_2_f1',x,y
 export const returnCartWorld={cargo:point('cargo',17,3),cage:point('cage',17,2),surface:{kind:'town',location:'e2_cart_surface'},clinic:{kind:'town',location:'e2_cart_clinic'},home:{kind:'town',location:'e2_cart_home'}};
 export const returnCartLocations={
  e2_cart_surface:{id:'e2_cart_surface',name:'廃坑・地上の搬出口',parent:'hikarigaeri_square',description:'廃坑の昇降場から運ばれた荷を受ける場所。人員便と貨物便は分かれている。広場脇から治療所と坑夫の家へ道が続く。',background:'location_checkpoint',links:[]},
- e2_cart_clinic:{id:'e2_cart_clinic',name:'廃坑側の治療所',parent:'e2_cart_surface',description:'廃坑の負傷者を受け入れる治療所。受診と処置の記録、鉱山への事故申請は別に扱う。',background:'location_medical',links:[]},
- e2_cart_home:{id:'e2_cart_home',name:'坑夫の家の戸口',parent:'e2_cart_surface',description:'搬出口から続く道沿いの家。帰宅した坑夫を仲間が家の中へ引き継ぐ。',background:'location_square',links:[]}
+ e2_cart_clinic:{id:'e2_cart_clinic',name:'廃坑側の治療所',parent:'e2_cart_surface',description:'廃坑の負傷者を受け入れる治療所。受診と処置の記録、鉱山への事故申請は別に扱う。',background:'location_e2_cart_clinic',links:[]},
+ e2_cart_home:{id:'e2_cart_home',name:'坑夫の家の戸口',parent:'e2_cart_surface',description:'搬出口から続く道沿いの家。帰宅した坑夫を仲間が家の中へ引き継ぐ。',background:'location_e2_cart_home',links:[]}
 };
 export function extendReturnCartGeography(bundle){
  Object.assign(bundle.additions.locations,structuredClone(returnCartLocations));

@@ -5,11 +5,11 @@ export const weepingPillarPlaces={pillar:'泣く塩柱の前',underPillar:'台�
 const point=(key,x,y)=>({kind:'dungeon',dungeon:'region_2',map:'region_2_f1',x,y,event:'q015_weeping_pillar_'+key});
 export const weepingPillarWorld={pillar:point('pillar',9,11),underPillar:point('storage',9,10),crack:point('crack',9,9),dryRoom:{kind:'town',location:'e2_pillar_archive'},records:{kind:'town',location:'e2_pillar_records'},families:{kind:'town',location:'e2_pillar_families'},display:{kind:'town',location:'e2_pillar_display'}};
 export const weepingPillarLocations=Object.fromEntries([
- ['archive','灯帰りの礼拝堂・保管室','e2_cart_surface','廃坑の搬出口から続く礼拝堂の乾いた保管室。湿った原本と写しを別々に受け入れる。','location_medical'],
- ['records','礼拝堂・坑務記録窓口','e2_pillar_archive','坑務記録の控えを照会する窓口。記録の回答と遺族の確認は別に扱う。','location_checkpoint'],
- ['families','礼拝堂・遺族の照会室','e2_pillar_archive','遺族が名簿の照合に立ち会う部屋。推測で名前を補うことはしない。','location_square'],
- ['display','礼拝堂・名簿の公開室','e2_pillar_archive','保存した原本の状態と、写しの確認範囲を添えて公開する部屋。','location_square']
-].map(([key,name,parent,description,background])=>['e2_pillar_'+key,{id:'e2_pillar_'+key,name,parent,description,background,links:[]}]));
+ ['archive','灯帰りの礼拝堂・保管室','e2_cart_surface','廃坑の搬出口から続く礼拝堂の乾いた保管室。湿った原本と写しを別々に受け入れる。'],
+ ['records','礼拝堂・坑務記録窓口','e2_pillar_archive','坑務記録の控えを照会する窓口。記録の回答と遺族の確認は別に扱う。'],
+ ['families','礼拝堂・遺族の照会室','e2_pillar_archive','遺族が名簿の照合に立ち会う部屋。推測で名前を補うことはしない。'],
+ ['display','礼拝堂・名簿の公開室','e2_pillar_archive','保存した原本の状態と、写しの確認範囲を添えて公開する部屋。']
+].map(([key,name,parent,description])=>['e2_pillar_'+key,{id:'e2_pillar_'+key,name,parent,description,background:'location_e2_pillar_'+key,links:[]}]));
 export function extendWeepingPillarGeography(bundle){Object.assign(bundle.additions.locations,structuredClone(weepingPillarLocations));}
 export function weepingPillarSource(){
  const s=story(15,weepingPillarPlaces,[['pillar','underPillar'],['pillar','crack'],['underPillar','dryRoom'],['dryRoom','records'],['records','families'],['families','dryRoom'],['dryRoom','crack'],['dryRoom','display']]);

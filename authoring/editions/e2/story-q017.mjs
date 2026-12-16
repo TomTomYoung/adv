@@ -14,7 +14,7 @@ const world = {
 export function extendTwoGravesGeography(bundle) {
   const id=world.surfaceTomb.location;
   bundle.additions.locations[id]={id,name:'灯帰りの礼拝堂・裏の墓地',parent:'e2_pillar_archive',links:[],
-    background:'location_square',description:'礼拝堂の裏庭に墓石が並ぶ。門の内側の記帳所で墓番が埋葬簿を保管している。'};
+    background:'location_'+id,description:'礼拝堂の裏庭に墓石が並ぶ。門の内側の記帳所で墓番が埋葬簿を保管している。'};
 }
 const roles = {
   keeper:['地下墓の墓守','墓の中身を見届け、建立者が待った場所を伝える'],

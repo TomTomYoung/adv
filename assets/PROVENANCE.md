@@ -201,3 +201,7 @@ All five images were visually inspected and registered in `assets/manifest.json`
 2026-12-17に OpenAI の画像生成で第2版のサロメに41地点の通常背景と4枚の物語差分を制作した。外縁の庭と翌朝の部屋は各地点の新しい原画から同じ構図のまま2枚ずつ描き分けた。道具屋の樽の看板は油滴の絵記号に調整した。
 
 [制作記録](source/world-locations/salome-2026-12-17.json)に英語の制作指示、日本語訳、1536×1024の原寸PNGと同解像度のWebPのパス、SHA-256を収録した。WebPは ImageMagick で品質90、method 6に変換した。[レガシーの対応表](legacy/2026-12-13/manifest.json)で旧版の広場、組合、酒場、施療所、店から個々の新しい配布画像をたどれる。
+
+## 灯帰りの廃坑、峠道、宮廷裏門の港
+
+2026-12-17に OpenAI の画像生成で、伝声口、穀倉、廃坑と礼拝堂など13地点、二つの峠の15地点、宮廷の裏門から桟橋までの6地点を制作した。[制作記録](source/world-locations/mine-and-passes-2026-12-17.json)に制作指示の英語と日本語訳、原寸PNGと配布WebPのパスとSHA-256を記した。1536×1024のまま ImageMagick の品質90、method 6で変換した。[旧版の対応表](legacy/2026-12-13/manifest.json)から従来の6種の共用背景に戻れる。
