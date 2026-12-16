@@ -183,3 +183,9 @@ All five images were visually inspected and registered in `assets/manifest.json`
 第2版の巡礼台地で訪れる12地点と旅支度の5施設を、所在地の説明と各依頼の本文に沿って OpenAI の画像生成で制作しました。[制作記録](source/world-locations/pilgrim-plateau-2026-12-16.json)に英語の指示、日本語訳、PNG原本と配布用WebPの場所、SHA-256を収録しています。PNG原本は1536×1024のまま保管し、同じ寸法のWebPへImageMagickで変換しました（品質90、method 6）。
 
 9地点で使っていた組合、5地点で使っていた酒場、2地点で使っていた店、1地点で使っていた医学校の絵は他の施設で引き続き使用します。[レガシーの保存版](legacy/2026-12-13/manifest.json)と各地点の新しい絵を対応付けました。
+
+## 国境宿場、石橋の交易市と旧王領の村
+
+第2版の国境宿場13地点、石橋の交易市と旧王領の村の各5施設、共同倉庫の別棟の準備後の差分1枚を OpenAI の画像生成で制作しました。別棟の差分は空室の原稿をもとに、左右の寝具と干し縄の毛布を追加しています。いずれも1536×1024のPNG原本を保管し、同じ寸法のWebPにImageMagickで変換しました（品質90、method 6）。
+
+[制作記録](source/world-locations/oddland-stops-2026-12-16.json)に英語と日本語の指示、PNGとWebPのパス、SHA-256、差分の参照先を収録しています。広場、酒場、組合、店、医学校の旧背景は[レガシー](legacy/2026-12-13/manifest.json)と現在も使う共用ファイルの両方を残しました。
