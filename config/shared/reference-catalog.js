@@ -111548,7 +111548,21 @@ export const referenceData={
       "location_e2_canal_mora_inn": "assets/images/locations/e2_canal_mora_inn.webp",
       "location_e2_canal_cat_market": "assets/images/locations/e2_canal_cat_market.webp",
       "location_e2_canal_forge": "assets/images/locations/e2_canal_forge.webp",
-      "location_e2_canal_festival": "assets/images/locations/e2_canal_festival.webp"
+      "location_e2_canal_festival": "assets/images/locations/e2_canal_festival.webp",
+      "location_e2_q101_counter": "assets/images/locations/e2_q101_counter.webp",
+      "location_e2_q101_door": "assets/images/locations/e2_q101_door.webp",
+      "location_e2_q101_bench": "assets/images/locations/e2_q101_bench.webp",
+      "location_e2_q102_tower": "assets/images/locations/e2_q102_tower.webp",
+      "location_e2_q102_parlor": "assets/images/locations/e2_q102_parlor.webp",
+      "location_e2_q102_inn": "assets/images/locations/e2_q102_inn.webp",
+      "location_e2_q102_board": "assets/images/locations/e2_q102_board.webp",
+      "location_e2_q102_lane": "assets/images/locations/e2_q102_lane.webp",
+      "location_e2_q103_pot": "assets/images/locations/e2_q103_pot.webp",
+      "location_e2_q103_inn": "assets/images/locations/e2_q103_inn.webp",
+      "location_e2_q103_bench": "assets/images/locations/e2_q103_bench.webp",
+      "location_e2_q103_kitchen": "assets/images/locations/e2_q103_kitchen.webp",
+      "location_e2_q102_board_posted": "assets/images/locations/e2_q102_board_posted.webp",
+      "location_e2_q102_lane_posted": "assets/images/locations/e2_q102_lane_posted.webp"
     },
     "audio": {
       "exploration": "assets/audio/exploration-v2.ogg",

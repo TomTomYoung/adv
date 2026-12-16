@@ -34,6 +34,10 @@ export const needs=[
     'location_library_flower_rest','location_e2_canal_locksmith','location_e2_canal_bell_square','location_e2_canal_kitchens',
     'location_e2_canal_fountain_square','location_e2_canal_bridgehead','location_e2_canal_night_market','location_e2_canal_mora_inn',
     'location_e2_canal_cat_market','location_e2_canal_forge','location_e2_canal_festival']],
+  ['人物・背景','運河通りの依頼','実装済み','第2版の「三度目の戸締まり」「弔鐘は誰のために」「一枚多い食券」の12か所。帳場から夜の裏口へ、鐘楼から葬列の道へ、配膳口から仕込み場へと、移動に合わせて背景が切り替わります。弔鐘の時刻を掲示すると告知板と葬列の道に札が掛かります。',[
+    'location_e2_q101_counter','location_e2_q101_door','location_e2_q101_bench',
+    'location_e2_q102_tower','location_e2_q102_parlor','location_e2_q102_inn','location_e2_q102_board','location_e2_q102_board_posted','location_e2_q102_lane','location_e2_q102_lane_posted',
+    'location_e2_q103_pot','location_e2_q103_inn','location_e2_q103_bench','location_e2_q103_kitchen']],
   ['人物・背景','修理・稼働・封鎖の小物差分','新規候補','水門の修理前後、工房の作業台、関所の検査器具・登録札。操作前後で変わった箇所を見せます。',['location_waterway_checkpoint']],
   ['人物・背景','ミニマップの地形・扉・罠・灯火','実装済み','地形と現在位置、扉の開閉、松明の点灯・消灯を示します。',['assets/images/map/player.svg','assets/images/map/door-open.svg','assets/images/map/trap.svg','assets/images/map/torch-lit.svg']]
 ];

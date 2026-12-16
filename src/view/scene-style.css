@@ -25,6 +25,19 @@
 .scene-world .town-background[data-location="e2_canal_bridgehead"]{object-position:59% 50%}
 .scene-world .town-background[data-location="e2_canal_night_market"]{object-position:39% 50%}
 .scene-world .town-background[data-location="e2_canal_forge"]{object-position:45% 50%}
+.scene-world .town-background[data-location="e2_q101_counter"]{object-position:61% 50%}
+.scene-world .town-background[data-location="e2_q101_door"]{object-position:55% 50%}
+.scene-world .town-background[data-location="e2_q101_bench"]{object-position:43% 50%}
+.scene-world .town-background[data-location="e2_q102_tower"]{object-position:60% 42%}
+.scene-world .town-background[data-location="e2_q102_lane"]{object-position:55% 44%}
+.scene-world .town-background[data-location="e2_q103_pot"]{object-position:56% 50%}
+.scene-world .town-background[data-location="e2_q103_inn"]{object-position:54% 50%}
+/* In portrait, a wrapped toolbar can cover the notice. The top edges of the
+   posted signs are 30% and 34% down the two paintings. Frame both states alike. */
+@media (orientation:portrait){
+  .scene-world .town-background[data-location="e2_q102_lane"]{min-height:calc(var(--scene-hud-height) / .30);object-position:58% 44%}
+  .scene-world .town-background[data-location="e2_q102_board"]{min-height:calc((var(--scene-hud-height) + 30px) / .34);object-position:48% 50%}
+}
 .scene-world .town-caption,.scene-world .scene-location{display:none}
 .scene-world .compass{top:var(--scene-hud-height);right:18px}
 @media(min-width:761px) and (min-height:551px){.scene-stage[data-mode="dungeon"] .compass{transform:translateY(-100%)}.scene-stage[data-mode="dungeon"] .scene-party{max-width:min(700px,calc(100% - 72px))}}
@@ -131,6 +144,20 @@
   .scene-dock .movement-pad .left::before{content:'←'}
   .scene-dock .movement-pad .back::before{content:'↓'}
   .scene-dock .movement-pad .right::before{content:'→'}
+}
+/* Keep the town controls on one row and leave room for the cast on small phones. */
+@media(max-width:374px){
+  .scene-stage[data-mode="town"] .scene-toolbar{gap:3px}
+  .scene-stage[data-mode="town"] .scene-toolbar button{padding-inline:3px}
+  .scene-stage[data-mode="town"] .scene-member{line-height:1.2}
+}
+@media(max-width:374px) and (max-height:666px){
+  .scene-stage[data-mode="town"] .scene-hud{padding-block:3px}
+  .scene-stage[data-mode="town"] .scene-header{gap:3px}
+  .scene-stage[data-mode="town"] .scene-party{margin-top:2px}
+  .scene-stage[data-mode="town"] .scene-status{flex-wrap:nowrap;gap:3px;margin-top:2px}
+  .scene-stage[data-mode="town"] .scene-status>span{flex:none;padding-inline:3px}
+  .scene-stage[data-mode="town"] .scene-objective{min-width:0}
 }
 @media(max-height:550px){.scene-party,.scene-objective,.scene-minimap{display:none}.scene-hud{padding:6px 9px}.scene-title{font-size:16px}.scene-stage{--story-dock-fraction:.48;--story-dock-min:0px}.scene-dock{padding:6px 9px}.scene-status{display:none}.scene-header{flex-direction:row}.scene-toolbar button{padding:4px 7px}.scene-place .eyebrow{display:none}}
 @media(max-height:550px){.scene-stage[data-mode="dungeon"]{--story-dock-min:220px}}
