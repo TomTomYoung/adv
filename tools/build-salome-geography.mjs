@@ -15,13 +15,13 @@ export async function buildSalomeGeography(previous,{check=false}={}){
  const patch=async(id,changes)=>patches.push({group:'locations',id,sha256:await geographyFingerprint(previousLocations[id]),value:{...structuredClone(previousLocations[id]),...changes}});
  await patch('e2_academy',{parent:null,name:'サロメ・学門前',background:'location_salome_gate',description:'高台街道を上がると、神学校と魔術協会、機械学会の屋根が見える。書庫の受付と遺物管理室へは広場から進める。坂を下れば灯帰りへ戻れる。'});
  await patch('e2_road',{description:'灯帰りの乗合馬車停留所。行政都市、開拓地、街道の施療院へ向かう人が待っている。サロメへの高台街道と乗合便は、灯帰りの広場から出る。'});
- const add=(id,name,description,background,extra={})=>locations[id]={id,name,parent:'e2_academy',description,background,links:[],...extra};
- add('salome_inn','サロメの下宿屋','空いた寝床で休息し、同行する仲間を相談できる。','location_tavern',{party:true,services:['inn']});
- add('salome_clinic','サロメの施療所','旅人と住民のための施療所。所持金がなくても応急手当を受けられる。','location_medical',{services:['clinic']});
- add('salome_supply','サロメの道具屋','縄や薬を買い、公開給油所で携行油を補充できる。預けた油はこの町で保管される。','location_shop',{shop:true,shopKind:'goods'});
- add('salome_equipment_shop','サロメの武器・防具屋','武器、防具、装飾品を扱う店。記録した武器の製法から再製作もできる。','location_shop',{shop:true,shopKind:'equipment'});
- add('salome_skills','サロメの教習所','技能宝石を使って仲間ごとに技能を習う。','location_guild');
- add('salome_board','サロメの共同依頼所','書庫と遺物管理室から届く仲間との相談が掲示されている。本人と相談してから、それぞれの受付へ向かう。','location_guild',{quests:true});
+ const add=(id,name,description,extra={})=>locations[id]={id,name,parent:'e2_academy',description,background:'location_'+id,links:[],...extra};
+ add('salome_inn','サロメの下宿屋','空いた寝床で休息し、同行する仲間を相談できる。',{party:true,services:['inn']});
+ add('salome_clinic','サロメの施療所','旅人と住民のための施療所。所持金がなくても応急手当を受けられる。',{services:['clinic']});
+ add('salome_supply','サロメの道具屋','縄や薬を買い、公開給油所で携行油を補充できる。預けた油はこの町で保管される。',{shop:true,shopKind:'goods'});
+ add('salome_equipment_shop','サロメの武器・防具屋','武器、防具、装飾品を扱う店。記録した武器の製法から再製作もできる。',{shop:true,shopKind:'equipment'});
+ add('salome_skills','サロメの教習所','技能宝石を使って仲間ごとに技能を習う。');
+ add('salome_board','サロメの共同依頼所','書庫と遺物管理室から届く仲間との相談が掲示されている。本人と相談してから、それぞれの受付へ向かう。',{quests:true});
  travel.settlements.salome={name:'学術都市サロメ',root:'e2_academy',country:'tornea',shopLocation:'salome_supply',equipmentShopLocation:'salome_equipment_shop',skillShopLocation:'salome_skills',publicSupply:'salome_supply'};
  for(const n of [...Array.from({length:10},(_,i)=>241+i),...Array.from({length:10},(_,i)=>281+i)])travel.questSettlements['q'+n]='salome';
  const specs=[

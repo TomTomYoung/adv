@@ -14,9 +14,15 @@ export function extendMachineGeography(bundle){
   ['machine_hut','道化師の小屋','e2_academy','舞台の道具とは別に、役柄を離れた本人の手紙が残る。'],
   ['machine_mirror','遠方の像を映す鏡の店','library_market','像の場所と時刻を調べる間、鏡と取引記録を保管する。'],
   ['machine_family','扉のある宿の家族室','salome_inn','親子が今夜の出発について話す部屋。'],
-  ['machine_morning','扉の先の翌朝の部屋','salome_inn','通過後の物語では夜の判断へ戻れない。手紙を宿主へ渡す机がある。'],
+  ['machine_morning','扉の先の翌朝の部屋','salome_inn','朝日が窓辺の机に差し込んでいる。赤い髪紐がひとつ、輪を描いている。'],
   ['machine_scripts','怪談の台本保管庫','e2_archive','散った後半と、未完のまま封じた台本を保管する。']
- ])locations[id]={id,name,parent,description,background:'location_guild',links:[]};
+ ])locations[id]={id,name,parent,description,background:'location_'+id,links:[]};
+ locations.machine_morning.storyBackdrop=[
+  {quest:'q178',flag:'ribbonAt',anyOf:['daughterPerson'],asset:'location_machine_morning_empty',label:'髪紐を返した後',
+   description:'髪紐を娘に返した。何も置かれていない机の上を、カーテンの影が行ったり来たりしている。'},
+  {quest:'q178',duringScene:'morning',flag:'letterSheetAt',anyOf:['morning_place'],asset:'location_machine_morning_letter',label:'娘の手紙',
+   description:'赤い髪紐の隣に、娘が宿主に宛てた手紙が置いてある。'}
+ ];
  const tiles=['#################','#...............#','#.#####.#######.#','#...............#','#######.#######.#','#...............#','#.#####.#######.#','#...............#','#################'];
  for(const [suffix,name] of [['outskirts','サロメ外縁の生活道'],['cemetery','サロメ外縁の墓地道'],['valley','サロメ外縁の谷道']]){
   const id='e2_salome_'+suffix;maps[id]={id,name,region:11,dungeon:'salome_road',floor:1,background:'corridor',music:'exploration',encounter:'roaming_8',encounterRate:0,tiles:[...tiles],entrance:{x:1,y:1,facing:'east'},objects:[],cells:{legend:{W:'stone_wall',F:'stone_floor'},rows:tiles.map(r=>r.replaceAll('#','W').replaceAll('.','F')),overrides:{}}};

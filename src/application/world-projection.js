@@ -1,5 +1,5 @@
 import {clone} from '../core/expression.js';
-import {atWorldPlace,worldPlaceName,localPlaceName,townLocation,dungeonInterior,resolveStoryWorldPlace,storyJourneyPlaces} from '../core/world.js';
+import {atWorldPlace,worldPlaceName,localPlaceName,townLocation,storyBackdrops,dungeonInterior,resolveStoryWorldPlace,storyJourneyPlaces} from '../core/world.js';
 import {storyPlace} from '../core/story.js';
 import {shopLabel} from '../core/shops.js';
 export function projectWorld(engine,dialog){
@@ -40,13 +40,14 @@ export function projectWorld(engine,dialog){
       return first?.op==='rest'&&first.cost>0?{...service,label:`${service.label}（${first.cost}G）`}:service;
     });
   // Re-evaluate on restore and while a departure is pending at the same location.
-  const variant=location.storyBackdrop;
-  const story=variant&&s.stories[variant.quest];
-  const value=story?.values?.[variant?.flag];
-  const changed=variant?.afterAnyAction
-    ?variant.afterAnyAction.some(action=>story?.events?.includes(action))
-    :variant?.anyOf?variant.anyOf.includes(value):value===true;
-  const background=changed?variant.asset:location.background;
-  const description=changed&&variant.description?variant.description:location.description;
+  const variant=storyBackdrops(location).find(candidate=>{
+    const story=s.stories[candidate.quest];
+    if(!story||(candidate.duringScene!==undefined&&candidate.duringScene!==story.scene))return false;
+    if(candidate.afterAnyAction)return candidate.afterAnyAction.some(action=>story.events?.includes(action));
+    const value=story.values?.[candidate.flag];
+    return candidate.anyOf?candidate.anyOf.includes(value):value===true;
+  });
+  const background=variant?.asset??location.background;
+  const description=variant?.description??location.description;
   return {journey,town:{id:location.id,name:name(location),headingPath,homeDistricts:local,prioritizeDestinations:Boolean(location.choiceOrder),description,background:d.assets.images[background],parent:location.parent?{id:location.parent,name:name(d.locations[location.parent])}:null,interior:Boolean(interior),exit:interior&&!location.parent?{label:location.exitLabel??`${location.name}を出る`,intent:{type:'location.exit'}}:null,breadcrumbs,links,cast,stories,shop:Boolean(location.shop),shopKind:location.shopKind??null,shopLabel:shopLabel(location),party:Boolean(location.party),quests:Boolean(location.quests),dungeons:(location.dungeons??[]).map(id=>({id,name:d.dungeons[id].name})),services,busy}};
 }
