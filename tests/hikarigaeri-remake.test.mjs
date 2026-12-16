@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
 import {data,newGame,goWorldLocation} from './helpers.mjs';
-import {go as visitWorldPlace} from './oddland-helpers.mjs';
+import {border,go as visitWorldPlace} from './oddland-helpers.mjs';
 import {loadContent} from '../src/core/loader.js';
 import {projectGame} from '../src/application/projection.js';
 import {restoreGame} from '../src/application/restore.js';
@@ -19,7 +19,8 @@ const {entries:firstSites,variants:firstVariants}=await read('assets/source/worl
 const {entries:lastSites,variants:lastVariants}=await read('assets/source/world-locations/canal-quarters-2026-12-16.json');
 const canalSites=[...firstSites,...lastSites],variants=[...firstVariants,...lastVariants];
 const {entries:companionSites}=await read('assets/source/world-locations/companion-scenes-2026-12-16.json');
-const art=[...town,...posts,...districts,...canalSites,...variants,...companionSites];
+const {entries:plateauSites}=await read('assets/source/world-locations/pilgrim-plateau-2026-12-16.json');
+const art=[...town,...posts,...districts,...canalSites,...variants,...companionSites,...plateauSites];
 const {entries:archive}=await read('assets/legacy/2026-12-13/manifest.json');
 const locations=await read('config/locations.json');
 const second=await loadContent(read,{edition:'e2'});
@@ -63,7 +64,29 @@ const companionFormer={
   e2_rescue:'square',e2_watch:'square',e2_herbs:'square',e2_garden:'square',
   e2_archive:'specimens',e2_stacks:'specimens',e2_workshop:'specimens',e2_relic:'specimens',e2_storage:'square'
 };
-const secondOnly={...districtFormer,...canalFormer,...companionFormer};
+const plateauFormer={
+  pilgrim_board:'guild',pilgrim_guesthouse:'tavern',pilgrim_meeting:'guild',
+  pilgrim_first:'tavern',pilgrim_second:'tavern',pilgrim_third:'tavern',
+  pilgrim_union:'guild',pilgrim_master:'guild',pilgrim_parcel_owner:'guild',
+  pilgrim_workshop:'guild',pilgrim_archive:'guild',pilgrim_rescue:'guild',
+  oddland_plateau_inn:'tavern',oddland_plateau_clinic:'medical',oddland_plateau_supply:'shop',
+  oddland_plateau_equipment_shop:'shop',oddland_plateau_skills:'guild'
+};
+const secondOnly={...districtFormer,...canalFormer,...companionFormer,...plateauFormer};
+
+test('the plateau and its 17 facilities have distinct views while neighbouring settlements keep their service art',()=>{
+  const sites=Object.values(second.locations).filter(l=>l.parent==='oddland_plateau');
+  assert.deepEqual(sites.map(l=>l.id).sort(),Object.keys(plateauFormer).sort());
+  const paths=[second.locations.oddland_plateau,...sites].map(l=>second.assets.images[l.background]);
+  assert.ok(paths.every(Boolean));
+  assert.equal(new Set(paths).size,paths.length);
+  for(const site of sites.filter(l=>l.id.startsWith('oddland_plateau_'))){
+    for(const town of ['oddland_market','oddland_village']){
+      const neighbour=second.locations[site.id.replace('oddland_plateau',town)];
+      assert.equal(neighbour.background,'location_'+plateauFormer[site.id]);
+    }
+  }
+});
 
 test('all companion locations have distinct final artwork including the existing stagecoach stop and Salome gate',async()=>{
   const {locations}=await read('data/scenario-editions/e2/companions.json');
@@ -80,9 +103,10 @@ for(const content of [data,second]){
   const expectedArt=content===data?former:{...former,...secondOnly};
   test(content.scenarioEdition+' shows all '+Object.keys(expectedArt).length+' dedicated backgrounds on arrival and when resuming a pre-remake save',()=>{
     for(const [id,old] of Object.entries(expectedArt)){
-      const game=newGame(81,content),expected='assets/images/locations/'+id+'.webp';
-      // Salome is a separate settlement, reached by crossing the high road.
-      if(Object.hasOwn(companionFormer,id))visitWorldPlace(game,{kind:'town',location:id});
+      const onPlateau=Object.hasOwn(plateauFormer,id);
+      const game=onPlateau?border():newGame(81,content),expected='assets/images/locations/'+id+'.webp';
+      // The plateau road starts beyond the border, reached through the first dungeon.
+      if(onPlateau||Object.hasOwn(companionFormer,id))visitWorldPlace(game,{kind:'town',location:id});
       else goWorldLocation(game,id);
       assert.equal(projectGame(game).town.background,expected);
       const save=JSON.parse(game.save());
@@ -101,6 +125,7 @@ test('town artwork matches its source, authoring data and deployed files',async(
   assert.deepEqual(districts.map(e=>e.id).sort(),Object.keys(districtFormer).sort());
   assert.deepEqual(canalSites.map(e=>e.id).sort(),Object.keys(canalFormer).sort());
   assert.deepEqual(companionSites.map(e=>e.id).sort(),Object.keys(companionFormer).sort());
+  assert.deepEqual(plateauSites.map(e=>e.id).sort(),Object.keys(plateauFormer).sort());
   assert.equal(new Set(art.map(e=>e.sha256)).size,art.length);
   for(const entry of art){
     assert.equal(entry.asset,'location_'+entry.id);
