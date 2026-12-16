@@ -18,7 +18,7 @@ export async function extendRoyalGeography(bundle,read){
   ['royal_bay','村の入り江','海獣が入れない湾を見渡せる岸。魚群が逃げ込む先を確かめる。'],
   ['royal_fishers','村の漁師小屋','警報の時刻と漁の支度を相談する。'],
   ['royal_refuge','港を見下ろす高台','港から人が退避し、係留索の作業が終わるのを待つ。']
- ])locations[id]={id,name,parent:village.id,description,background:id==='royal_harbor'||id==='royal_bay'||id==='royal_refuge'?'location_square':'location_guild',links:[],...(id==='royal_board'?{quests:true}:{})};
+ ])locations[id]={id,name,parent:village.id,description,background:'location_'+id,links:[],...(id==='royal_board'?{quests:true}:{})};
  for(const [id,route,start] of [['region_7','sunken_surface',61],['region_9','observatory_surface',81]]){
   t.dungeonSettlements[id]=village.id;
   for(const map of dungeons[id].maps){t.mapCountries[map]='oddland';t.mapRegistrations[map]='oddland_entry';}

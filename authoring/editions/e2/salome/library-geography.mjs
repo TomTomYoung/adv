@@ -25,6 +25,6 @@ export async function extendLibraryGeography(bundle,previous,dungeons){
   ['library_home_record','依頼国の出張記録室','e2_academy','戦史の編纂に来た依頼国の記録係。史書の国名と現在の所在国は同じとは限らない。'],
   ['library_other_record','相手国の交易市記録室','oddland_market','照会を待つ相手国の記録係。サロメから高台街道と地下水道の関所を通って訪ねる。'],
   ['library_joint','戦史原本の共同保管庫','e2_archive','二国の受領人が原本と同じ内容の写しを確認する。']
- ])locations[id]={id,name,parent,description,background:id==='library_clock'||id==='library_market'?'location_square':'location_guild',links:[]};
+ ])locations[id]={id,name,parent,description,background:id==='library_other_record'?'location_'+id:id==='library_clock'||id==='library_market'?'location_square':'location_guild',links:[]};
  return bundle;
 }

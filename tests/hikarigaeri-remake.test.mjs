@@ -21,7 +21,8 @@ const canalSites=[...firstSites,...lastSites],variants=[...firstVariants,...last
 const {entries:companionSites}=await read('assets/source/world-locations/companion-scenes-2026-12-16.json');
 const {entries:plateauSites}=await read('assets/source/world-locations/pilgrim-plateau-2026-12-16.json');
 const {entries:oddlandSites,variants:oddlandVariants}=await read('assets/source/world-locations/oddland-stops-2026-12-16.json');
-const art=[...town,...posts,...districts,...canalSites,...variants,...companionSites,...plateauSites,...oddlandSites,...oddlandVariants];
+const {entries:royalSites,variants:royalVariants}=await read('assets/source/world-locations/royal-harbor-2026-12-16.json');
+const art=[...town,...posts,...districts,...canalSites,...variants,...companionSites,...plateauSites,...oddlandSites,...oddlandVariants,...royalSites,...royalVariants];
 const {entries:archive}=await read('assets/legacy/2026-12-13/manifest.json');
 const locations=await read('config/locations.json');
 const second=await loadContent(read,{edition:'e2'});
@@ -82,7 +83,18 @@ const oddlandFormer={
   oddland_village_inn:'tavern',oddland_village_clinic:'medical',oddland_village_supply:'shop',
   oddland_village_equipment_shop:'shop',oddland_village_skills:'guild'
 };
-const secondOnly={...districtFormer,...canalFormer,...companionFormer,...plateauFormer,...oddlandFormer};
+const royalFormer={
+  royal_board:'guild',royal_harbor:'square',royal_rescue:'guild',royal_exhibit:'guild',
+  royal_witness:'guild',royal_archive:'guild',royal_bay:'square',royal_fishers:'guild',
+  royal_refuge:'square',royal_lender:'guild',royal_hall:'guild',royal_shipyard:'guild',
+  royal_lockshop:'guild',royal_vault:'guild',royal_lamp:'guild',royal_other_lamp:'guild',
+  royal_sender:'guild',royal_recipient:'guild',observatory_notice:'guild',observatory_platform:'square',
+  observatory_vendor:'guild',observatory_calendar:'guild',observatory_archive:'guild',observatory_workshop:'guild',
+  observatory_haku:'guild',observatory_family:'guild',observatory_families:'guild',observatory_relief:'guild',
+  observatory_muster:'guild',observatory_home:'guild',observatory_room:'guild',observatory_backroom:'guild',
+  observatory_lodging:'guild',library_other_record:'guild'
+};
+const secondOnly={...districtFormer,...canalFormer,...companionFormer,...plateauFormer,...oddlandFormer,...royalFormer};
 
 test('the plateau and its 17 facilities have distinct views and each town has its own five service backgrounds',()=>{
   const sites=Object.values(second.locations).filter(l=>l.parent==='oddland_plateau');
@@ -115,7 +127,7 @@ for(const content of [data,second]){
   const expectedArt=content===data?former:{...former,...secondOnly};
   test(content.scenarioEdition+' shows all '+Object.keys(expectedArt).length+' dedicated backgrounds on arrival and when resuming a pre-remake save',()=>{
     for(const [id,old] of Object.entries(expectedArt)){
-      const inOddland=Object.hasOwn(plateauFormer,id)||Object.hasOwn(oddlandFormer,id);
+      const inOddland=Object.hasOwn(plateauFormer,id)||Object.hasOwn(oddlandFormer,id)||Object.hasOwn(royalFormer,id);
       const game=inOddland?border():newGame(81,content),expected='assets/images/locations/'+id+'.webp';
       // The Oddland road starts beyond the border, reached through the first dungeon.
       if(inOddland||Object.hasOwn(companionFormer,id))visitWorldPlace(game,{kind:'town',location:id});
@@ -140,6 +152,8 @@ test('town artwork matches its source, authoring data and deployed files',async(
   assert.deepEqual(plateauSites.map(e=>e.id).sort(),Object.keys(plateauFormer).sort());
   assert.deepEqual(oddlandSites.map(e=>e.id).sort(),Object.keys(oddlandFormer).sort());
   assert.deepEqual(oddlandVariants.map(e=>e.id),['oddland_annex_ready']);
+  assert.deepEqual(royalSites.map(e=>e.id).sort(),Object.keys(royalFormer).sort());
+  assert.deepEqual(royalVariants.map(e=>e.id),['royal_lamp_lit']);
   assert.equal(new Set(art.map(e=>e.sha256)).size,art.length);
   for(const entry of art){
     assert.equal(entry.asset,'location_'+entry.id);
