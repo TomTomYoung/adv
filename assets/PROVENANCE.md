@@ -177,3 +177,9 @@ All five images were visually inspected and registered in `assets/manifest.json`
 第2版の仲間8人の連作に登場する18地点を、各地点の説明と依頼本文に沿って OpenAI の画像生成で制作しました。[制作記録](source/world-locations/companion-scenes-2026-12-16.json)に英語の指示と日本語訳、PNG原本と配布画像のパス、SHA-256を収録しました。原寸の1536×1024を保ち、ImageMagickでWebP（品質90、method 6）に変換しました。
 
 これまで14地点で使用した広場と4地点で使用した標本室は、共用ファイルと[レガシーの保存版](legacy/2026-12-13/manifest.json)を保持しています。
+
+## 巡礼台地の17景
+
+第2版の巡礼台地で訪れる12地点と旅支度の5施設を、所在地の説明と各依頼の本文に沿って OpenAI の画像生成で制作しました。[制作記録](source/world-locations/pilgrim-plateau-2026-12-16.json)に英語の指示、日本語訳、PNG原本と配布用WebPの場所、SHA-256を収録しています。PNG原本は1536×1024のまま保管し、同じ寸法のWebPへImageMagickで変換しました（品質90、method 6）。
+
+9地点で使っていた組合、5地点で使っていた酒場、2地点で使っていた店、1地点で使っていた医学校の絵は他の施設で引き続き使用します。[レガシーの保存版](legacy/2026-12-13/manifest.json)と各地点の新しい絵を対応付けました。

@@ -45,6 +45,46 @@
 .scene-world .town-background[data-location="e2_q108_feeder"]{object-position:43% 74%}
 .scene-world .town-background[data-location="e2_q109_forge"]{object-position:49% 64%}
 .scene-world .town-background[data-location="e2_q110_fitting"]{object-position:41% 52%}
+/* The three door numbers in q037 identify the recipients. Leave the ticket
+   visible alongside its owner, including in the shallow 1440 x 390 view. */
+.scene-world .town-background[data-location="pilgrim_board"]{object-position:35% 49%}
+.scene-world .town-background[data-location="pilgrim_guesthouse"]{object-position:36% 68%}
+.scene-world .town-background[data-location="pilgrim_meeting"]{object-position:75% 60%}
+.scene-world .town-background[data-location="pilgrim_archive"]{object-position:55% 57%}
+.scene-world .town-background[data-location="pilgrim_rescue"]{object-position:43% 57%}
+.scene-world .town-background[data-location="pilgrim_workshop"]{object-position:67% 52%}
+.scene-world .town-background[data-location="pilgrim_first"]{--ticket-y:.425}
+.scene-world .town-background[data-location="pilgrim_second"]{--ticket-y:.45}
+.scene-world .town-background[data-location="pilgrim_third"]{--ticket-y:.49}
+.scene-stage:has(.town-background:is([data-location="pilgrim_first"],[data-location="pilgrim_second"],[data-location="pilgrim_third"])){
+  & .scene-actor{left:72%!important}
+  & .town-background{object-position:42% calc(var(--ticket-y) * 100%)}
+  @media (orientation:portrait) {
+    & .scene-actor{left:27%!important}
+    /* In a tight portrait crop, slide the centre of the ticket below the party. */
+    & .town-background{min-height:calc((var(--scene-hud-height) + .50 * var(--scene-play-height)) / var(--ticket-y))}
+  }
+  @media (orientation:landscape) and (max-height:650px){
+    & .scene-party{max-width:none}
+    & .scene-member:nth-child(3){margin-left:34%}
+    & .scene-actor{left:61%!important}
+  }
+  @media (min-aspect-ratio:2/1) and (max-height:550px){
+    & .town-background{object-position-y:calc(var(--ticket-y) * 100% - 15dvh)}
+  }
+  @media (orientation:landscape) and (max-height:650px) and (max-width:1100px){
+    & .scene-member{grid-template-columns:minmax(0,1fr);padding:3px}
+    & .scene-member-portrait{display:none}
+  }
+}
+@media (orientation:portrait) and (max-height:700px){
+  .scene-stage[data-state="dialog"] .scene-world:has(.town-background[data-location^="pilgrim_"]) .scene-cast:has(.scene-actor img){
+    top:var(--scene-hud-height);
+    bottom:0;
+    & > .scene-actor:not(.name-only){height:96%}
+    & > .name-only{bottom:calc(var(--scene-dock-height) + 8px)!important}
+  }
+}
 /* Keep the landmarks of the companion routes clear of the speakers. */
 .scene-world .town-background[data-location="e2_chapel"]{object-position:63% 50%}
 .scene-world .town-background[data-location="e2_culvert"]{object-position:31% 53%}
@@ -62,7 +102,7 @@
     [data-location="e2_q104_stall"],[data-location="e2_q105_bridge"],[data-location="e2_q105_shop"],
     [data-location="e2_q105_bank"],[data-location="e2_q106_alley"],[data-location="e2_q108_feeder"],
     [data-location="e2_q108_stall"],[data-location="e2_q109_forge"],
-    [data-location="e2_rescue"],[data-location="e2_settlement"],[data-location="e2_storage"]
+    [data-location="pilgrim_guesthouse"],[data-location="e2_rescue"],[data-location="e2_settlement"],[data-location="e2_storage"]
   ){
     height:calc(100% - var(--scene-dock-height) * .75);
     mask-image:linear-gradient(black calc(100% - var(--scene-dock-height) * .25),transparent);

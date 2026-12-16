@@ -79,8 +79,7 @@
 
 - 交易回廊・退避所・出入窓口：`e2_trade_corridor`、`e2_trade_refuge`、`e2_border_customs`。乾いた石床と荷箱、腰掛けのある退避壁、木の窓口と格子へ分離済み。炊事・洗い場・当直席・登録札などの個別差分は残る。
 - 国境宿場：荷車溜まり、食堂、靴直し場、登録相談室、共同倉庫と別棟、油検査場、旅籠・施療所・補給店。14背景＋案内図1という第一群の初期制作案は[詳細台帳](ODDLAND_ASSETS.md)に保持する。
-- 巡礼宿の客室・面会室・三軒の家：`pilgrim_guesthouse`、`pilgrim_meeting`、`pilgrim_first`／`pilgrim_second`／`pilgrim_third`。客室と家は酒場、面会室は組合の仮用。家は共通背景＋戸口や持物の差分から着手する。
-- 巡礼台地の仕事場：`pilgrim_union`、`pilgrim_master`、`pilgrim_parcel_owner`、`pilgrim_workshop`、`pilgrim_archive`、`pilgrim_rescue`。組合、住居、人形工房、資料受入、救助の違いが必要。
+- 2026-12-16に[巡礼台地の17施設](../../assets/source/world-locations/pilgrim-plateau-2026-12-16.json)を専用背景に変更した。依頼所、鏡のない客室、面会室、受付札の家三軒、探索組合、剣の師の家、預かり物の持主宅、人形工房、資料受入室、救助詰所と、宿、施療所、道具屋、武器・防具屋、教習所が対象。既存の入口を含めて地上18地点を描き分けた。三軒の家は扉の色と受付札の番号で配達先を照合できる。
 - 礼拝堂内の独房・修復台・検査台・記録机・閉鎖区画：既存迷宮描画へ局所差分を追加する候補。
 - 調査地5区画：`e2_sand_gallery` の砂と休息所、`e2_burnt_library` の焼けた棚と読書机、`e2_rescue_tunnel` の崩落・排水口・送気口、`e2_chapel_works` の整備と事故現場、`e2_sunken_inn` の潜水口・水底の食堂。砂・焦げた本棚・支保材と送気格子・部材棚と配管・水中の木壁と板床へ基本描画を分離済み。読書対象、排水・送気設備、事故や救助の状態差分は残る。
 

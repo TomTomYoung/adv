@@ -51,6 +51,12 @@ export const needs=[
     'location_e2_settlement','location_e2_levee','location_e2_chapel','location_e2_grove',
     'location_e2_rescue','location_e2_watch','location_e2_herbs','location_e2_garden',
     'location_e2_archive','location_e2_stacks','location_e2_workshop','location_e2_relic','location_e2_storage']],
+  ['人物・背景','巡礼台地の暮らし','実装済み','礼拝堂の依頼で訪れる12地点と旅の支度をする5施設。受付札の家は一番が青、二番が朱、三番が若草色の扉。各画像から旧版を比較できます。',[
+    'location_pilgrim_board','location_pilgrim_guesthouse','location_pilgrim_meeting','location_pilgrim_first',
+    'location_pilgrim_second','location_pilgrim_third','location_pilgrim_union','location_pilgrim_master',
+    'location_pilgrim_parcel_owner','location_pilgrim_workshop','location_pilgrim_archive','location_pilgrim_rescue',
+    'location_oddland_plateau_inn','location_oddland_plateau_clinic','location_oddland_plateau_supply','location_oddland_plateau_equipment_shop',
+    'location_oddland_plateau_skills']],
   ['人物・背景','修理・稼働・封鎖の小物差分','新規候補','水門の修理前後、工房の作業台、関所の検査器具・登録札。操作前後で変わった箇所を見せます。',['location_waterway_checkpoint']],
   ['人物・背景','ミニマップの地形・扉・罠・灯火','実装済み','地形と現在位置、扉の開閉、松明の点灯・消灯を示します。',['assets/images/map/player.svg','assets/images/map/door-open.svg','assets/images/map/trap.svg','assets/images/map/torch-lit.svg']]
 ];

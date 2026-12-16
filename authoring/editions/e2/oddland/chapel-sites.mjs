@@ -9,7 +9,7 @@ export function extendChapelSites(bundle){
   ['pilgrim_workshop','巡礼台地の人形工房','水底から運び出した人形を乾かし、次の仕事を教える。'],
   ['pilgrim_archive','巡礼台地の資料受入室','火の収まった本を預かり、次の救出のための情報を残す。'],
   ['pilgrim_rescue','巡礼台地の救助詰所','救助の応援と負傷者の引継ぎを行う。']
- ])locations[id]={id,name,parent:'oddland_plateau',description,background:'location_guild',links:[]};
+ ])locations[id]={id,name,parent:'oddland_plateau',description,background:'location_'+id,links:[]};
  const specs=[
   ['e2_sand_gallery','砂の回廊と休息所','pilgrim_sites'],
   ['e2_burnt_library','燃え残る図書館','pilgrim_sites'],
