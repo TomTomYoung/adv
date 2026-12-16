@@ -2,10 +2,10 @@ import {O, and, give, not, or, ref, set, when} from '../../story-kit.mjs';
 import {canalQuest} from './canal-quarter.mjs';
 
 export default canalQuest(109, {
-  yard: ['鍛冶場の搬入口', '河岸から届いた炉材が、壁に沿って積んである。'],
-  forge: ['エンの炉場', '冷えた炉の縁に、打ちかけの小さな留め金が並んでいる。', 'location_shop'],
-  bench: ['セドの作業台', '炉場と戸一枚隔てた作業台。弟子が一人で鏨を研いでいる。', 'location_shop'],
-  counter: ['鍛冶場の店先', '見本の剣を掛けた壁の下に、注文帳と受取台がある。', 'location_shop']
+  yard: ['鍛冶場の搬入口', '河岸から届いた炉材が、壁に沿って積んである。', 'location_e2_q109_yard'],
+  forge: ['エンの炉場', '冷えた炉の縁に、打ちかけの小さな留め金が並んでいる。', 'location_e2_q109_forge'],
+  bench: ['セドの作業台', '炉場と戸一枚隔てた作業台。弟子が一人で鏨を研いでいる。', 'location_e2_q109_bench'],
+  counter: ['鍛冶場の店先', '見本の剣を掛けた壁の下に、注文帳と受取台がある。', 'location_e2_q109_counter']
 }, {
   en: ['老鍛冶師エン', 'yard', '今の手で続けられる仕事を、自分で選びたい'],
   sedo: ['弟子セド', 'bench', '主作業を習い、いつか独立して自分の銘を打ちたい'],

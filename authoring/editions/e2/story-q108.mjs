@@ -2,9 +2,9 @@ import {O, and, move, not, or, set, when} from '../../story-kit.mjs';
 import {canalQuest} from './canal-quarter.mjs';
 
 const bounty = canalQuest(108, {
-  stall: ['魚屋の売り台', '魚を並べる低い棚が、隣の鳥屋の軒まで続く。', 'location_shop'],
-  feeder: ['鳥屋の餌場', '鳥籠の下に餌がこぼれ、鼠の足跡が残っている。', 'location_shop'],
-  warehouse: ['魚屋の遠い倉庫', '魚屋が市場を離れたところに借りている倉庫。']
+  stall: ['魚屋の売り台', '魚を並べる低い棚が、隣の鳥屋の軒まで続く。', 'location_e2_q108_stall'],
+  feeder: ['鳥屋の餌場', '鳥籠の下に餌がこぼれ、鼠の足跡が残っている。', 'location_e2_q108_feeder'],
+  warehouse: ['魚屋の遠い倉庫', '魚屋が市場を離れたところに借りている倉庫。', 'location_e2_q108_warehouse']
 }, {
   seller: ['魚屋', 'stall', '魚を盗まれずに商売したい'],
   keeper: ['鳥屋', 'stall', '鼠を追う猫を手元で守りたい'],
@@ -88,4 +88,13 @@ const bounty = canalQuest(108, {
 
 // GQ008 also allows walking away from the bounty. The existing three awards stay on their original routes.
 bounty.additionalOutcomes = {decline: {label:'懸賞を辞退する', text:'どちらにも猫を引き渡さず、隊は懸賞を辞退した。', gold:0, xp:0}};
+
+bounty.locations.e2_q108_stall.storyBackdrop = {
+  quest: bounty.id, flag: 'shelfRaised', asset: 'location_e2_q108_stall_raised',
+  label: '棚を上げた後', description: '魚の籠が高い棚に移り、鳥屋の軒から続いていた足場が途切れた。'
+};
+bounty.locations.e2_q108_feeder.storyBackdrop = {
+  quest: bounty.id, flag: 'paid', asset: 'location_e2_q108_feeder_repaired',
+  label: '餌場の改修後', description: '餌入れがしっかり据え直され、棚の下は猫が通れるように空いている。'
+};
 export default bounty;

@@ -1,11 +1,11 @@
 import {O, and, move, not, set, when} from '../../story-kit.mjs';
 import {canalQuest} from './canal-quarter.mjs';
 
-export default canalQuest(106, {
-  bakery: ['夜市のパン屋', '通りに面した売り台に焼きたてのパンが並ぶ。', 'location_shop'],
-  alley: ['夜市の抜け道', '店の裏で道が狭まり、戸口の下に小さな隙間が開いている。'],
-  door: ['荷運びの男の戸口', '夜勤を終えた荷運びの男の家。奥から食器の音が聞こえる。'],
-  table: ['荷運びの家の食卓', '家族が夕食を取る卓に、パンを分ける皿がある。', 'location_tavern']
+const quest = canalQuest(106, {
+  bakery: ['夜市のパン屋', '通りに面した売り台に焼きたてのパンが並ぶ。', 'location_e2_q106_bakery'],
+  alley: ['夜市の抜け道', '店の裏で道が狭まり、戸口の下に小さな隙間が開いている。', 'location_e2_q106_alley'],
+  door: ['荷運びの男の戸口', '夜勤を終えた荷運びの男の家。奥から食器の音が聞こえる。', 'location_e2_q106_door'],
+  table: ['荷運びの家の食卓', '家族が夕食を取る卓に、パンを分ける皿がある。', 'location_e2_q106_table']
 }, {
   baker: ['パン屋の店主', 'bakery', '夜市のパンを守りたい'],
   shadow: ['影', 'bakery', '主人が口にできない空腹を満たしたい'],
@@ -86,3 +86,9 @@ export default canalQuest(106, {
     meal: and(mealReady, s.is('shared'), s.is('shadowState', 'rejoined'))
   };
 });
+
+quest.locations.e2_q106_table.storyBackdrop = {
+  quest: quest.id, flag: 'shared', asset: 'location_e2_q106_table_shared',
+  label: '糧食を分けた後', description: '家族の食卓に、隊の糧食を分けた皿がある。'
+};
+export default quest;

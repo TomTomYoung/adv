@@ -2,10 +2,10 @@ import {O, and, give, move, not, or, set} from '../../story-kit.mjs';
 import {canalQuest} from './canal-quarter.mjs';
 
 export default canalQuest(107, {
-  desk: ['宿主モラの帳場', '食堂からの注文をモラが帳面につける。', 'location_tavern'],
-  dining: ['六人分の食卓', '五人の客が囲む卓に、もう一脚の椅子がある。', 'location_tavern'],
-  door: ['宿の配達口', '食堂から通りに出る戸口。夜の配達人がここに寄る。'],
-  room: ['モラの宿の客室', '食堂の上にある、配達を待って泊まれる部屋。', 'location_tavern']
+  desk: ['宿主モラの帳場', '食堂からの注文をモラが帳面につける。', 'location_e2_q107_desk'],
+  dining: ['六人分の食卓', '五人の客が囲む卓に、もう一脚の椅子がある。', 'location_e2_q107_dining'],
+  door: ['宿の配達口', '食堂から通りに出る戸口。夜の配達人がここに寄る。', 'location_e2_q107_door'],
+  room: ['モラの宿の客室', '食堂の上にある、配達を待って泊まれる部屋。', 'location_e2_q107_room']
 }, {
   mora: ['宿主モラ', 'desk', '六人分の食事を用意し続けてよいか確かめたい'],
   guests: ['元運送隊の五人', 'dining', '帰らない仲間を待ちながら、これからの旅を決めたい'],

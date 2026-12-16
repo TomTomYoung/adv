@@ -32,6 +32,40 @@
 .scene-world .town-background[data-location="e2_q102_lane"]{object-position:55% 44%}
 .scene-world .town-background[data-location="e2_q103_pot"]{object-position:56% 50%}
 .scene-world .town-background[data-location="e2_q103_inn"]{object-position:54% 50%}
+/* Keep the clues above the dialogue. Both versions of a location share a crop. */
+.scene-world .town-background[data-location="e2_q104_stall"]{object-position:43% 61%}
+.scene-world .town-background[data-location="e2_q104_window"]{object-position:56% 50%}
+.scene-world .town-background[data-location="e2_q105_bridge"]{object-position:53% 74%}
+.scene-world .town-background[data-location="e2_q105_shop"]{object-position:52% 69%}
+.scene-world .town-background[data-location="e2_q105_bank"]{object-position:49% 86%}
+.scene-world .town-background[data-location="e2_q105_cart"]{object-position:45% 56%}
+.scene-world .town-background[data-location="e2_q106_alley"]{object-position:50% 89%}
+.scene-world .town-background[data-location="e2_q107_door"]{object-position:61% 54%}
+.scene-world .town-background[data-location="e2_q108_stall"]{object-position:51% 69%}
+.scene-world .town-background[data-location="e2_q108_feeder"]{object-position:43% 74%}
+.scene-world .town-background[data-location="e2_q109_forge"]{object-position:49% 64%}
+.scene-world .town-background[data-location="e2_q110_fitting"]{object-position:41% 52%}
+@media (orientation:portrait){
+  /* The bottom part of the painting normally sits behind the dock. Use that
+     space to lift low objects, fading out only behind the translucent panel. */
+  .scene-stage:not(.scene-windows-hidden) .scene-world .town-background:is(
+    [data-location="e2_q104_stall"],[data-location="e2_q105_bridge"],[data-location="e2_q105_shop"],
+    [data-location="e2_q105_bank"],[data-location="e2_q106_alley"],[data-location="e2_q108_feeder"],
+    [data-location="e2_q108_stall"],[data-location="e2_q109_forge"]
+  ){
+    height:calc(100% - var(--scene-dock-height) * .75);
+    mask-image:linear-gradient(black calc(100% - var(--scene-dock-height) * .25),transparent);
+  }
+}
+@media (orientation:landscape) and (max-width:1000px) and (max-height:550px){
+  .scene-stage:not(.scene-windows-hidden) .scene-world .town-background:is(
+    [data-location="e2_q105_bridge"],[data-location="e2_q105_shop"],[data-location="e2_q105_bank"],
+    [data-location="e2_q106_alley"],[data-location="e2_q108_feeder"],[data-location="e2_q108_stall"]
+  ){
+    height:calc(100% - var(--scene-dock-height) * .40);
+    mask-image:linear-gradient(black calc(100% - var(--scene-dock-height) * .60),transparent);
+  }
+}
 /* In portrait, a wrapped toolbar can cover the notice. The top edges of the
    posted signs are 30% and 34% down the two paintings. Frame both states alike. */
 @media (orientation:portrait){

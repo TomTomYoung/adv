@@ -14,7 +14,9 @@ const digest=async file=>createHash('sha256').update(await bytes(file)).digest('
 const {entries:town}=await read('assets/source/world-locations/hikarigaeri-2026-12-13.json');
 const {entries:posts}=await read('assets/source/world-locations/watchposts-2026-12-13.json');
 const {entries:districts}=await read('assets/source/world-locations/canals-2026-12-13.json');
-const {entries:canalSites,variants}=await read('assets/source/world-locations/canal-interiors-2026-12-16.json');
+const {entries:firstSites,variants:firstVariants}=await read('assets/source/world-locations/canal-interiors-2026-12-16.json');
+const {entries:lastSites,variants:lastVariants}=await read('assets/source/world-locations/canal-quarters-2026-12-16.json');
+const canalSites=[...firstSites,...lastSites],variants=[...firstVariants,...lastVariants];
 const art=[...town,...posts,...districts,...canalSites,...variants];
 const {entries:archive}=await read('assets/legacy/2026-12-13/manifest.json');
 const locations=await read('config/locations.json');
@@ -43,7 +45,14 @@ const districtFormer={
 const canalFormer={
   e2_q101_counter:'shop',e2_q101_door:'square',e2_q101_bench:'shop',
   e2_q102_tower:'square',e2_q102_parlor:'square',e2_q102_inn:'tavern',e2_q102_board:'square',e2_q102_lane:'square',
-  e2_q103_pot:'tavern',e2_q103_inn:'tavern',e2_q103_bench:'square',e2_q103_kitchen:'tavern'
+  e2_q103_pot:'tavern',e2_q103_inn:'tavern',e2_q103_bench:'square',e2_q103_kitchen:'tavern',
+  e2_q104_stall:'shop',e2_q104_fountain:'square',e2_q104_window:'square',
+  e2_q105_hall:'tavern',e2_q105_bridge:'square',e2_q105_shop:'shop',e2_q105_bank:'square',e2_q105_cart:'square',
+  e2_q106_bakery:'shop',e2_q106_alley:'square',e2_q106_door:'square',e2_q106_table:'tavern',
+  e2_q107_desk:'tavern',e2_q107_dining:'tavern',e2_q107_door:'square',e2_q107_room:'tavern',
+  e2_q108_stall:'shop',e2_q108_feeder:'shop',e2_q108_warehouse:'square',
+  e2_q109_yard:'square',e2_q109_forge:'shop',e2_q109_bench:'shop',e2_q109_counter:'shop',
+  e2_q110_fitting:'tavern',e2_q110_desk:'shop',e2_q110_lane:'square',e2_q110_square:'square'
 };
 
 const secondOnly={...districtFormer,...canalFormer};

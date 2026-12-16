@@ -2,10 +2,10 @@ import {O, and, move, not, or, ref, set, when} from '../../story-kit.mjs';
 import {canalQuest} from './canal-quarter.mjs';
 
 export default canalQuest(110, {
-  fitting: ['祭の衣装部屋', '鏡の前に、英雄の肩掛けが一着用意されている。', 'location_tavern'],
-  desk: ['祭係の詰所', '演説の下書きと、行列に並ぶ人の名簿がある。', 'location_shop'],
-  lane: ['行列の集合路', '往来を空けた運河沿いの道で、帰還した戦友たちが待っている。'],
-  square: ['祭の広場', '行列の先に、小さな演壇と子どもたちの遊び場がある。']
+  fitting: ['祭の衣装部屋', '鏡の前に、英雄の肩掛けが一着用意されている。', 'location_e2_q110_fitting'],
+  desk: ['祭係の詰所', '演説の下書きと、行列に並ぶ人の名簿がある。', 'location_e2_q110_desk'],
+  lane: ['行列の集合路', '往来を空けた運河沿いの道で、帰還した戦友たちが待っている。', 'location_e2_q110_lane'],
+  square: ['祭の広場', '行列の先に、小さな演壇と子どもたちの遊び場がある。', 'location_e2_q110_square']
 }, {
   iro: ['退役兵イーロ', 'fitting', '一日を戦友と歩き、自分が誇る決断を自分の言葉で扱いたい'],
   steward: ['祭係', 'desk', '町の子どもたちに、勇気が伝わる祭を開きたい'],
