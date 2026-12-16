@@ -45,6 +45,51 @@
 .scene-world .town-background[data-location="e2_q108_feeder"]{object-position:43% 74%}
 .scene-world .town-background[data-location="e2_q109_forge"]{object-position:49% 64%}
 .scene-world .town-background[data-location="e2_q110_fitting"]{object-position:41% 52%}
+/* Keep the speaking horns, document trays and route markers in frame. */
+.scene-world .town-background[data-location="e2_voice_port"]{object-position:46% 42%}
+.scene-world .town-background[data-location="e2_voice_booth"]{object-position:49% 42%}
+.scene-world .town-background[data-location="e2_rat_granary"]{object-position:71% 72%}
+.scene-world .town-background[data-location="e2_rat_store"]{object-position:56% 55%}
+.scene-world .town-background[data-location="e2_cart_clinic"]{object-position:39% 57%}
+.scene-world .town-background[data-location="e2_cart_home"]{object-position:74% 68%}
+.scene-world .town-background[data-location="e2_pillar_archive"]{object-position:51% 57%}
+.scene-world .town-background[data-location="e2_pillar_records"]{object-position:50% 68%}
+.scene-world .town-background[data-location="e2_pillar_families"]{object-position:49% 62%}
+.scene-world .town-background[data-location="e2_pillar_display"]{object-position:50% 55%}
+.scene-world .town-background[data-location="e2_two_graves_cemetery"]{object-position:65% 64%}
+.scene-world .town-background[data-location="e2_crown_registry"]{object-position:54% 52%}
+.scene-world .town-background[data-location="e2_crown_archive"]{object-position:42% 50%}
+.scene-world .town-background[data-location="e2_wagon_pass"]{object-position:36% 57%}
+.scene-world .town-background[data-location="e2_q111_depot"]{object-position:53% 51%}
+.scene-world .town-background[data-location="e2_q111_road"]{object-position:50% 67%}
+.scene-world .town-background[data-location="e2_q111_ferry"]{object-position:48% 58%}
+.scene-world .town-background[data-location="e2_q111_gate"]{object-position:48% 75%}
+.scene-world .town-background[data-location="e2_q111_workshop"]{object-position:48% 72%}
+.scene-world .town-background[data-location="e2_q111_village"]{object-position:50% 57%}
+.scene-world .town-background[data-location="e2_snow_road"]{object-position:45% 50%}
+.scene-world .town-background[data-location="e2_q113_inn"]{object-position:61% 61%}
+.scene-world .town-background[data-location="e2_q113_lookout"]{object-position:45% 45%}
+.scene-world .town-background[data-location="e2_q113_post"]{object-position:40% 70%}
+.scene-world .town-background[data-location="e2_q113_pass"]{object-position:50% 34%}
+.scene-world .town-background[data-location="e2_q113_freight"]{object-position:25% 59%}
+.scene-world .town-background[data-location="e2_q113_bed"]{object-position:47% 66%}
+.scene-world .town-background[data-location="e2_q113_home"]{object-position:66% 69%}
+.scene-world .town-background[data-location="e2_q115_district"]{object-position:53% 56%}
+.scene-world .town-background[data-location="e2_q115_gate"]{object-position:71% 52%}
+.scene-world .town-background[data-location="e2_q115_alley"]{object-position:50% 52%}
+.scene-world .town-background[data-location="e2_q115_market"]{object-position:26% 63%}
+.scene-world .town-background[data-location="e2_q115_kitchen"]{object-position:57% 55%}
+.scene-world .town-background[data-location="e2_q115_port"]{object-position:83% 55%}
+@media (orientation:portrait){
+  .scene-stage:not(.scene-windows-hidden) .scene-world .town-background[data-location="e2_q113_pass"]{
+    min-height:calc((var(--scene-hud-height) + .33 * var(--scene-play-height)) / .34);
+  }
+}
+@media (orientation:landscape) and (max-height:650px){
+  .scene-stage:not(.scene-windows-hidden) .scene-world .town-background[data-location="e2_q115_port"]{
+    object-position:50% calc(21% + 14dvh);
+  }
+}
 /* Salome: keep the two flower beds and the items on the morning desk in view. */
 .scene-world .town-background[data-location="salome_inn"]{object-position:34% 65%}
 .scene-world .town-background[data-location="salome_clinic"]{object-position:80% 56%}
@@ -82,10 +127,19 @@
 .scene-world .town-background[data-location="machine_mirror"]{object-position:50% 44%}
 .scene-world .town-background[data-location="machine_morning"]{object-position:46% 75%}
 .scene-world .town-background[data-location="machine_scripts"]{object-position:54% 65%}
-/* The desk is low in the painting. On short screens end the crop just
-   inside the dock; put the speaker on the right, opposite the letter. */
+@media (orientation:portrait) and (max-height:700px){
+  .scene-stage:not(.scene-windows-hidden) .scene-world .town-background[data-location="e2_q111_gate"]{
+    max-height:calc((var(--scene-hud-height) + .20 * var(--scene-play-height)) / .75);
+  }
+  .scene-world:has(.town-background[data-location="e2_q111_gate"]) .scene-cast > .scene-actor.name-only{
+    bottom:calc(var(--scene-dock-height) + 4px)!important;
+    & figcaption{padding:4px 6px}
+  }
+}
+/* The desk and the checkpoint register are low in the paintings.
+   End the crop just inside the dock. */
 @media (orientation:landscape){
-  .scene-stage:not(.scene-windows-hidden) .scene-world .town-background[data-location="machine_morning"]{
+  .scene-stage:not(.scene-windows-hidden) .scene-world .town-background:is([data-location="machine_morning"],[data-location="e2_q111_gate"]){
     height:calc(100% - var(--scene-dock-height) * .90);
     mask-image:linear-gradient(black calc(100% - var(--scene-dock-height) * .10),transparent);
   }
@@ -128,7 +182,8 @@
   & .scene-cast > .scene-actor.name-only:only-child{left:80%!important}
 }
 @media (orientation:landscape) and (max-height:550px){
-  .scene-world:has(.town-background:is([data-location^="royal_"],[data-location^="observatory_"],[data-location^="salome_"],[data-location^="library_"],[data-location^="machine_"])) .scene-cast > .scene-actor.name-only{
+  .scene-world:has(.town-background:is([data-location^="royal_"],[data-location^="observatory_"],[data-location^="salome_"],[data-location^="library_"],[data-location^="machine_"],
+    [data-location="e2_q113_pass"],[data-location="e2_q111_gate"],[data-location="e2_q115_port"])) .scene-cast > .scene-actor.name-only{
     bottom:calc(var(--scene-dock-height) + 5px)!important;
     & figcaption{padding:4px 8px}
   }
@@ -171,7 +226,7 @@
    and star bottle. The party still occupies its normal row on either side. */
 .scene-stage:has(.town-background:is([data-location="pilgrim_first"],[data-location="pilgrim_second"],[data-location="pilgrim_third"],
   [data-location="royal_lamp"],[data-location="royal_other_lamp"],[data-location="royal_sender"],[data-location="observatory_vendor"],
-  [data-location="library_garden"],[data-location="machine_morning"])){
+  [data-location="library_garden"],[data-location="machine_morning"],[data-location="e2_q113_pass"],[data-location="e2_q111_gate"],[data-location="e2_q115_port"])){
   @media (orientation:landscape) and (max-height:650px){
     & .scene-party{max-width:none}
     & .scene-member:nth-child(3){margin-left:34%}
@@ -182,7 +237,7 @@
   }
 }
 @media (orientation:landscape) and (min-width:800px) and (max-height:650px){
-  .scene-stage:has(.town-background[data-location="machine_morning"]) .scene-member:nth-child(3){margin-left:48%}
+  .scene-stage:has(.town-background:is([data-location="machine_morning"],[data-location="e2_q115_port"])) .scene-member:nth-child(3){margin-left:48%}
 }
 @media (orientation:portrait) and (max-height:700px){
   .scene-world:has(.town-background[data-location="library_garden"]) .scene-cast > .scene-actor.name-only:only-child{
@@ -215,6 +270,9 @@
     [data-location="e2_q104_stall"],[data-location="e2_q105_bridge"],[data-location="e2_q105_shop"],
     [data-location="e2_q105_bank"],[data-location="e2_q106_alley"],[data-location="e2_q108_feeder"],
     [data-location="e2_q108_stall"],[data-location="e2_q109_forge"],
+    [data-location="e2_rat_granary"],[data-location="e2_cart_home"],[data-location="e2_pillar_records"],[data-location="e2_pillar_families"],
+    [data-location="e2_two_graves_cemetery"],[data-location="e2_q111_road"],[data-location="e2_q111_gate"],[data-location="e2_q111_workshop"],
+    [data-location="e2_q113_post"],[data-location="e2_q113_bed"],[data-location="e2_q113_home"],[data-location="e2_q115_market"],
     [data-location="salome_inn"],[data-location="library_registry"],[data-location="library_review"],[data-location="library_council"],
     [data-location="library_copy_room"],[data-location="library_home_record"],[data-location="library_buyer"],[data-location="library_garden_home"],
     [data-location="library_garden"],[data-location="library_auction"],[data-location="machine_parts"],[data-location="machine_clinic"],

@@ -2,18 +2,18 @@ import {O, and, give, not, or, set, when} from '../../story-kit.mjs';
 import {facilityQuest} from './facility-quest.mjs';
 
 export const snowRoad={
-  id:'e2_snow_road',parent:'e2_cart_surface',name:'雪解けを待つ山道',background:'location_square',links:[],
+  id:'e2_snow_road',parent:'e2_cart_surface',name:'雪解けを待つ山道',background:'location_e2_snow_road',links:[],
   description:'廃坑搬出口の先で宿と苗床が道を挟む。旧道と町への迂回路は峠の道標で分かれる。'
 };
 
 export default facilityQuest(113,snowRoad.id,{
-  inn:['峠下の宿','長い荷を寝かせられる土間から、谷と峠の分岐が見える。','location_tavern'],
-  lookout:['旧道の見張り場','案内人が積雪の深さと雪庇の割れを記録している。'],
-  post:['麓の郵便所','町から届いた手紙が、山を上がる人の到着を待つ。'],
-  pass:['峠の道標','第一の登りが終わる。尾根へ出る旧道と、町へ下る迂回路が分かれる。'],
-  freight:['雪解け便の荷預所','春に庭へ向かう便が苗の冬越しも引き受ける。','location_shop'],
-  bed:['谷の苗床','北風を避ける垣の内に仮植えの場所がある。'],
-  home:['娘の家','迂回路が町に下りきった先に、小さな庭と空けてある部屋がある。']
+  inn:['峠下の宿','長い荷を寝かせられる土間から、谷と峠の分岐が見える。','location_e2_q113_inn'],
+  lookout:['旧道の見張り場','案内人が積雪の深さと雪庇の割れを記録している。','location_e2_q113_lookout'],
+  post:['麓の郵便所','町から届いた手紙が、山を上がる人の到着を待つ。','location_e2_q113_post'],
+  pass:['峠の道標','第一の登りが終わる。尾根へ出る旧道と、町へ下る迂回路が分かれる。','location_e2_q113_pass'],
+  freight:['雪解け便の荷預所','春に庭へ向かう便が苗の冬越しも引き受ける。','location_e2_q113_freight'],
+  bed:['谷の苗床','北風を避ける垣の内に仮植えの場所がある。','location_e2_q113_bed'],
+  home:['娘の家','迂回路が町に下りきった先に、小さな庭と空けてある部屋がある。','location_e2_q113_home']
 },{
   odo:['庭師オド','inn','妻が予約した苗を運びたい'],
   guide:['山の案内人','lookout','雪庇の割れと通れる道を伝える'],

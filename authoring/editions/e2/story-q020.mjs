@@ -37,7 +37,7 @@ export function extendCrownGeography(bundle){
     }
   };
   for(const [id,location] of Object.entries(locations))
-    bundle.additions.locations[id]={id,...location,background:'location_guild',links:[]};
+    bundle.additions.locations[id]={id,...location,background:'location_'+id,links:[]};
 }
 const roles={
   keeper:['廃坑の王と呼ばれる責任者','引継ぎの成立まで防柵と崩落監視を守る'],

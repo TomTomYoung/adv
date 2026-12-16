@@ -2,9 +2,9 @@ import {O,and,not,or,set,give,when} from '../../../story-kit.mjs';
 import {facilityQuest} from '../facility-quest.mjs';
 
 export const escortDistricts=[];
-function route(number,parent,name,sites,people,author){
+function route(number,parent,name,sites,people,author,district={}){
   const id='e2_q'+number+'_district';
-  escortDistricts.push({id,parent,name,description:Object.values(sites)[0][1],background:'location_square',links:[]});
+  escortDistricts.push({id,parent,name,description:district.description??Object.values(sites)[0][1],background:district.background??'location_square',links:[]});
   return facilityQuest(number,id,sites,people,(s,scene)=>{
     const endings=author(s,scene);
     s.enum('resolution','open',['open',...Object.keys(endings)],'現場で確定した結末');
@@ -17,11 +17,11 @@ const travel=(...companions)=>({once:false,companions});
 const gate=condition=>({when:condition,visibleWhen:condition});
 
 const cook=route(115,'e2_ferry_landing','宮廷裏門と船出の港',{
-  gate:['宮廷の裏門','料理人が旅装に着替え、行き先を伏せて待っている。'],
-  alley:['裏通り','港へ下る静かな路地で、足音が追いつく。'],
-  market:['朝の市場','仕込みの買物を終えた助手が包みを持って走ってくる。'],
-  kitchen:['宮廷の厨房','助手の献立で、いつもの昼食の支度が進んでいる。','location_tavern'],
-  port:['出港桟橋','船名と出港時刻を掲げた乗り口がある。']
+  gate:['宮廷の裏門','料理人が旅装に着替え、行き先を伏せて待っている。','location_e2_q115_gate'],
+  alley:['裏通り','港へ下る静かな路地で、足音が追いつく。','location_e2_q115_alley'],
+  market:['朝の市場','仕込みの買物を終えた助手が包みを持って走ってくる。','location_e2_q115_market'],
+  kitchen:['宮廷の厨房','助手の献立で、いつもの昼食の支度が進んでいる。','location_e2_q115_kitchen'],
+  port:['出港桟橋','船名と出港時刻を掲げた乗り口がある。','location_e2_q115_port']
 },{
   sabi:['料理人サビ','gate','行き先を伏せて港へ向かう'],
   helper:['厨房の助手','kitchen','研いだ包丁を本人に返す'],
@@ -54,7 +54,7 @@ const cook=route(115,'e2_ferry_landing','宮廷裏門と船出の港',{
     O('wave','船を見送る','@farewell',[],gate(s.is('farewell')))
   ]);
   return {secret:s.is('sabiAt','port'),farewell:and(s.is('sabiAt','port'),s.is('farewell'),s.is('timetable')),stay:and(s.is('sabiAt','kitchen'),s.is('stay'))};
-});
+},{background:'location_e2_q115_district',description:'宮廷の裏門から石段を下りると、朝市の先に白帆の船が並ぶ桟橋が見える。'});
 
 const map=route(116,'e2_snow_road','渡り鳥の民の帰り道',{
   town:['地図師の机','町から外へ伸びる道が描かれた原図を広げる。'],

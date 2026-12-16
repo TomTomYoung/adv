@@ -2,17 +2,17 @@ import {O, and, give, not, or, set, when} from '../../story-kit.mjs';
 import {facilityQuest} from './facility-quest.mjs';
 
 export const pass = {
-  id:'e2_wagon_pass', parent:'e2_cart_surface', name:'農具返却の峠道', background:'location_square', links:[],
+  id:'e2_wagon_pass', parent:'e2_cart_surface', name:'農具返却の峠道', background:'location_e2_wagon_pass', links:[],
   description:'廃坑の搬出口で荷車が出発を待つ。本道と川の渡しは、峠の検問で合流する。'
 };
 
 const wagonQuest = facilityQuest(111, pass.id, {
-  depot:['荷馬車の荷倉','峠へ向け、持ち主に返す農具を荷造りしている。','location_shop'],
-  road:['峠の本道','車輪の跡が峠へ続く。道の脇から渡しへ下りられる。'],
-  ferry:['迂回の渡し','荷馬車ごと川を渡せる平底の舟が着く。'],
-  gate:['峠の検問','農具の刻印を載せた台帳が、番兵の机に開いている。'],
-  workshop:['峠の職人小屋','職人が道具を作った時の刻印の控えを取っている。','location_shop'],
-  village:['返却先の村','農具を待つ人が、荷を下ろせるよう庭を空けている。']
+  depot:['荷馬車の荷倉','峠へ向け、持ち主に返す農具を荷造りしている。','location_e2_q111_depot'],
+  road:['峠の本道','車輪の跡が峠へ続く。道の脇から渡しへ下りられる。','location_e2_q111_road'],
+  ferry:['迂回の渡し','荷馬車ごと川を渡せる平底の舟が着く。','location_e2_q111_ferry'],
+  gate:['峠の検問','農具の刻印を載せた台帳が、番兵の机に開いている。','location_e2_q111_gate'],
+  workshop:['峠の職人小屋','職人が道具を作った時の刻印の控えを取っている。','location_e2_q111_workshop'],
+  village:['返却先の村','農具を待つ人が、荷を下ろせるよう庭を空けている。','location_e2_q111_village']
 }, {
   hanna:['御者ハンナ','depot','荷をそろえて持ち主へ返したい'],
   gus:['元兵士グス','depot','自分のしたことに、どんな形で責任を持つか決めたい'],

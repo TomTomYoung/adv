@@ -93,6 +93,19 @@ export const needs=[
     'location_machine_mother','location_machine_tera','location_machine_hut','location_machine_mirror',
     'location_machine_family','location_machine_morning','location_machine_morning_empty','location_machine_morning_letter',
     'location_machine_scripts']],
+  ['人物・背景','伝声口から廃坑の礼拝堂へ','実装済み','帰り火亭の地下と廃番所の伝声口、穀倉と共同倉庫、治療所、坑夫の家、礼拝堂と組合の記録室。',[
+    'location_e2_voice_port','location_e2_voice_booth','location_e2_rat_granary','location_e2_rat_store',
+    'location_e2_cart_clinic','location_e2_cart_home','location_e2_pillar_archive','location_e2_pillar_records',
+    'location_e2_pillar_families','location_e2_pillar_display','location_e2_two_graves_cemetery','location_e2_crown_registry',
+    'location_e2_crown_archive']],
+  ['人物・背景','荷馬車の峠と雪の谷','実装済み','農具を返す秋の峠は本道と渡し、雪の峠は見張り場や苗床、娘の家までを収録。',[
+    'location_e2_wagon_pass','location_e2_q111_depot','location_e2_q111_road','location_e2_q111_ferry',
+    'location_e2_q111_gate','location_e2_q111_workshop','location_e2_q111_village','location_e2_snow_road',
+    'location_e2_q113_inn','location_e2_q113_lookout','location_e2_q113_post','location_e2_q113_pass',
+    'location_e2_q113_freight','location_e2_q113_bed','location_e2_q113_home']],
+  ['人物・背景','宮廷裏門から出港桟橋へ','実装済み','裏門と港を見渡す高台、宮廷の通用口、路地、市場、厨房、乗船口。',[
+    'location_e2_q115_district','location_e2_q115_gate','location_e2_q115_alley','location_e2_q115_market',
+    'location_e2_q115_kitchen','location_e2_q115_port']],
   ['人物・背景','修理・稼働・封鎖の小物差分','新規候補','水門の修理前後、工房の作業台、関所の検査器具・登録札。操作前後で変わった箇所を見せます。',['location_waterway_checkpoint']],
   ['人物・背景','ミニマップの地形・扉・罠・灯火','実装済み','地形と現在位置、扉の開閉、松明の点灯・消灯を示します。',['assets/images/map/player.svg','assets/images/map/door-open.svg','assets/images/map/trap.svg','assets/images/map/torch-lit.svg']]
 ];
