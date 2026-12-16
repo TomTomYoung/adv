@@ -4,6 +4,11 @@ import {isRecord} from './expression.js';
 
 export const townRoot=data=>data.game.world?.townRoot;
 export const townLocation=(data,state)=>data.locations?.[state.townLocation];
+// Single variants are used by older locations. Ordered lists use the first match.
+export function storyBackdrops(location){
+  const value=location.storyBackdrop;
+  return value===undefined?[]:Array.isArray(value)?value:[value];
+}
 export function locationRoot(data,id){
   const seen=new Set();let location=data.locations?.[id];
   while(location?.parent&&!seen.has(location.id)){seen.add(location.id);location=data.locations[location.parent];}
@@ -160,8 +165,10 @@ export function validateWorld(data){
   for(const m of Object.values(data.maps))if(!owners.has(m.id)||m.dungeon!==owners.get(m.id))fail(m.id,'マップの所属ダンジョンが一致しません');
   for(const [id,l] of Object.entries(locations)){
     if(l.id!==id||!l.name||!l.description||!data.assets.images[l.background])fail(id,'ロケーション名・本文・背景が不正です');
-    if(l.storyBackdrop!==undefined){
-      const variant=l.storyBackdrop,quest=data.quests[variant?.quest];
+    const variants=storyBackdrops(l),assets=new Set([l.background]),labels=new Set();
+    if(l.storyBackdrop!==undefined&&!variants.length)fail(id,'物語の背景差分が不正です');
+    for(const variant of variants){
+      const quest=data.quests[variant?.quest];
       const field=quest?.story?.registry?.[variant?.flag],allowed=variant?.anyOf;
       const actions=variant?.afterAnyAction;
       const condition=actions!==undefined
@@ -170,9 +177,13 @@ export function validateWorld(data){
         :allowed===undefined?field?.type==='boolean':
           field?.type==='enum'&&Array.isArray(allowed)&&allowed.length>0&&allowed.every(value=>field.values?.includes(value));
       // A legacy edition can still have the original quest without its world story.
-      if(!isRecord(variant)||!quest||!variant.label||!data.assets.images[variant.asset]||
+      const scene=variant?.duringScene;
+      if(!isRecord(variant)||!quest||typeof variant.label!=='string'||!variant.label.trim()||labels.has(variant.label)||
+        !Object.hasOwn(data.assets.images,variant.asset)||assets.has(variant.asset)||
         (variant.description!==undefined&&(typeof variant.description!=='string'||!variant.description.trim()))||
-        (quest.story?.worldPlaces&&!condition))fail(id,'物語の背景差分が不正です');
+        (quest.story?.worldPlaces&&(!condition||(scene!==undefined&&
+          (typeof scene!=='string'||!Object.hasOwn(quest.story.scenes??{},scene))))))fail(id,'物語の背景差分が不正です');
+      assets.add(variant?.asset);labels.add(variant?.label);
     }
     if(l.shopKind!==undefined&&(!l.shop||!['goods','equipment'].includes(l.shopKind)))fail(id,'店舗の商品区分が不正です');
     if(id!==root&&!locations[l.parent]&&!l.dungeonEntrance&&!Object.values(data.worldTravel?.settlements??{}).some(s=>s.root===id))fail(id,'親ロケーションまたはダンジョン入口がありません');

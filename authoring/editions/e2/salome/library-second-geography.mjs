@@ -13,7 +13,13 @@ export function extendLibrarySecondGeography(bundle){
   ['library_auction','サロメの道具競売所','e2_academy','品物の性質を説明してから試持ちと購入の意思を確かめる。'],
   ['library_dancer','灯帰りの引退した舞踊家の家','hikarigaeri_square','高台街道の坂下に暮らす舞踊家。夜咲きの花は開くところから見たい。'],
   ['library_flower_rest','灯帰りの花の静養室','hikarigaeri_square','振動を避けて鉢を休め、翌晩の再配達を待つ部屋。']
- ])locations[id]={id,name,parent,description,background:['library_stage','library_garden'].includes(id)?'location_square':'location_guild',links:[]};
+ ])locations[id]={id,name,parent,description,background:'location_'+id,links:[]};
+ locations.library_garden.storyBackdrop=[
+  {quest:'q145',afterAnyAction:['mother_half','letter_half'],asset:'location_library_garden_half',label:'一部開花',
+   description:'小道の左に、桃色の花が咲いた。右の花壇には母が残した白い覆いが並ぶ。隣の畑まで甘い匂いが届く。'},
+  {quest:'q145',afterAnyAction:['mother_now','letter_open'],asset:'location_library_garden_open',label:'満開',
+   description:'小道の両側で桃色の花が開き、アーチの下まで続いている。隣の畑には陽を浴びた野菜が並ぶ。'}
+ ];
  const id='e2_salome_canal',tiles=['#################','#...............#','###############.#','#...............#','#.###############','#...............#','#################'];
  maps[id]={id,name:'サロメの水路沿い',region:11,dungeon:'salome_road',floor:1,background:'corridor',music:'exploration',encounter:'roaming_5',encounterRate:0,tiles,entrance:{x:1,y:1,facing:'east'},objects:[],cells:{legend:{W:'stone_wall',F:'stone_floor'},rows:tiles.map(r=>r.replaceAll('#','W').replaceAll('.','F')),overrides:{}}};
  for(let y=0;y<tiles.length;y++)for(let x=0;x<tiles[y].length;x++)if(tiles[y][x]==='.')maps[id].cells.overrides[`${x},${y}`]={parameters:{safe:true,illumination:8}};

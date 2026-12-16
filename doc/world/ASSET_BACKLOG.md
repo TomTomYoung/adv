@@ -6,9 +6,9 @@
 
 2026-11-12：q188の帰還兵ラフ・妻・弟を全10場面へ呼称表示で接続した。3人の専用画、家・別室・奥の部屋・別居先、棚と席と机の状態差分は未制作。人物同席は実際の同行に従い、妻を弟の聞き取りへ、妻と弟を別居先へ表示しない。q188までを含む最新の出演集計は[出演監査台帳](../scenarios/RELOCATED_CAST_AUDIT.md)を参照する。
 
-## 2026-12-16の第2版の通常背景
+## 2026-12-17の第2版の通常背景
 
-[港と観測台の更新](../../assets/source/world-locations/royal-harbor-2026-12-16.json)後、432地点のうち172地点が固有の背景を使う。残る260地点の内訳は広場209、組合35、店7、酒場4、施療所3、関所2。各地点の `background` をファイル名に解決してから数えた。物語の途中で切り替える背景は別に管理する。q188の自宅、妻の部屋、弟の部屋、別居先にはそれぞれ専用背景を追加済み。人物の専用画と家具の変化は引き続き別項目。
+[サロメの更新](../../assets/source/world-locations/salome-2026-12-17.json)後、432地点のうち213地点が固有の背景を使う。残る219地点の内訳は広場205、組合2、店5、酒場3、施療所2、関所2。各地点の `background` をファイル名に解決してから数えた。物語の途中で切り替える背景は別に管理する。q188の自宅、妻の部屋、弟の部屋、別居先にはそれぞれ専用背景を追加済み。人物の専用画と家具の変化は引き続き別項目。
 
 ## 2026-11-10の照合結果
 
@@ -99,22 +99,14 @@
 ### サロメの地上施設・書庫
 
 - 2026-12-16に専用背景を追加した5か所：書庫受付 `e2_archive`、踏査回廊 `e2_stacks`、遺物管理室 `e2_workshop`、隔離試験槽 `e2_relic`、収蔵庫 `e2_storage`。書庫は受付の砂時計と回廊の梯子、遺物管理室は作業台、試験槽、封印した箱で区別する。
-- 下宿・施療・補給・教習・依頼所：`salome_inn`、`salome_clinic`、`salome_supply`、`salome_skills`、`salome_board`。共通サービス背景にサロメ固有の入口・設備を追加する。
-- 書庫の窓口と部屋：`library_registry`、`library_review`、`library_council`、`library_deposit`、`library_copy_room`、`library_warehouse`、`library_joint`。契約・審査・協議・保管・写本の差分。
-- 二国の記録室のうち交易市の `library_other_record` は専用背景に更新した。依頼国の `library_home_record` は組合の背景を仮用しており、国外の照会先との描き分けが残る。
-- 外時計・生活市・共同洗濯場・祭の舞台・庭と畑：`library_clock`、`library_market`、`library_laundry`、`library_stage`、`library_garden`。洗濯場は現在組合、他は広場。
-- 買主の面会室、染物工房、精霊紹介所、稽古場、母の家、配送受付、競売所：`library_buyer`、`library_tailor`、`library_spirits`、`library_rehearsal`、`library_garden_home`、`library_post`、`library_auction`。すべて組合背景の仮用。
+2026-12-17に学門前の下宿、施療所、道具屋、武器・防具屋、教習所、共同依頼所と、書庫・祭の20地点を更新した。q047の依頼国の出張記録室と共同保管庫は、交易市の相手国の記録室と別々の絵を持つ。外縁の庭と畑はq145で母と庭へ着くまで蕾に覆いがあり、選択に合わせて一部または全部が咲く。q149で同じ庭を訪ねてもq145での選択が残る。
+
 - 書庫迷宮の住人の区画、雨・川・渡し、眠る校正者の朝、原本保管の場面は、既存書庫artを基礎に局所・状態差分を検討する。
 
 ### サロメの機関廟関連15施設
 
-全15施設が `location_guild`。以下を用途別にまとめて制作する。
+2026-12-17に点検窓口と部品庫、薬品庫、義肢の二つの作業台、靴店、鏡店、刺繍工房、台本庫、民家と小屋、宿の二部屋の全15地点に専用背景を割り当てた。q178の翌朝の机は髪紐のみ、髪紐と手紙、返却後の空の机の3通り。新作45枚の[原本・配布画像と対応地点](../../assets/source/world-locations/salome-2026-12-17.json)と[旧画像の対応表](../../assets/legacy/2026-12-13/manifest.json)を参照。
 
-- 点検窓口・部品庫・薬品庫・台本庫：`machine_registry`、`machine_parts`、`machine_clinic`、`machine_scripts`。
-- 槌・針の義肢作業台、刺繍工房：`machine_hammer`、`machine_needle`、`machine_lui`。
-- 靴店と鏡店：`machine_shoes`、`machine_mirror`。靴の足音と鏡の映像の状態は共通店背景に載せる候補。
-- ダイの戸口、ルイの母の家、テラの家、道化師の小屋：`machine_home`、`machine_mother`、`machine_tera`、`machine_hut`。
-- 宿の家族室と扉の先の翌朝：`machine_family`、`machine_morning`。室内の基本構図を共有し、通過前後の違いを示す。
 - 機関廟内の門番の作業員室、低温室、炉・冷却・迂回配線、冷蔵設備、維持・利用・守護の話合いは、既存機関廟artに装置・室内差分を足す候補。
 
 ## 人物素材と出演の不足

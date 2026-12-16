@@ -1,3 +1,4 @@
+import {storyBackdrops} from '../src/core/world.js';
 import {readFile, writeFile, readdir} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {basename} from 'node:path';
@@ -195,8 +196,7 @@ for (const [index,edition] of ['e1','e2'].entries()) {
   for (const [id,s] of entries(data.locations)) {
     const label='施設・'+title(s.name,id);
     image(s.background,label,s.name+'・背景');
-    if(s.storyBackdrop){
-      const {asset,label:state}=s.storyBackdrop;
+    for(const {asset,label:state} of storyBackdrops(s)){
       image(asset,label+'／'+state,s.name+'・'+state);
     }
     const state={mode:'town',townLocation:id};

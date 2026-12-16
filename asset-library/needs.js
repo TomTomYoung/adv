@@ -77,6 +77,22 @@ export const needs=[
     'location_observatory_archive','location_observatory_workshop','location_observatory_haku','location_observatory_family',
     'location_observatory_families','location_observatory_relief','location_observatory_muster','location_observatory_home',
     'location_observatory_room','location_observatory_backroom','location_observatory_lodging']],
+  ['人物・背景','サロメの学門前','実装済み','学門前の下宿屋、施療所、道具屋、装備店、教習所、共同依頼所の内外です。',[
+    'location_salome_inn','location_salome_clinic','location_salome_supply','location_salome_equipment_shop',
+    'location_salome_skills','location_salome_board']],
+  ['人物・背景','灰時計の書庫と祭','実装済み','書庫の各窓口と生活市、祭の舞台と稽古場など。外縁の庭は覆いを残した蕾、一部開花、満開を見比べられます。',[
+    'location_library_registry','location_library_clock','location_library_market','location_library_review',
+    'location_library_council','location_library_deposit','location_library_copy_room','location_library_warehouse',
+    'location_library_home_record','location_library_joint','location_library_laundry','location_library_stage',
+    'location_library_buyer','location_library_tailor','location_library_spirits','location_library_rehearsal',
+    'location_library_garden_home','location_library_garden','location_library_garden_half','location_library_garden_open',
+    'location_library_post','location_library_auction']],
+  ['人物・背景','機関廟と朝の扉','実装済み','機関廟の部品庫や義肢の作業台、周囲の民家と宿。翌朝の部屋は髪紐や手紙の行方によって机の上が変わります。',[
+    'location_machine_registry','location_machine_parts','location_machine_clinic','location_machine_hammer',
+    'location_machine_needle','location_machine_shoes','location_machine_home','location_machine_lui',
+    'location_machine_mother','location_machine_tera','location_machine_hut','location_machine_mirror',
+    'location_machine_family','location_machine_morning','location_machine_morning_empty','location_machine_morning_letter',
+    'location_machine_scripts']],
   ['人物・背景','修理・稼働・封鎖の小物差分','新規候補','水門の修理前後、工房の作業台、関所の検査器具・登録札。操作前後で変わった箇所を見せます。',['location_waterway_checkpoint']],
   ['人物・背景','ミニマップの地形・扉・罠・灯火','実装済み','地形と現在位置、扉の開閉、松明の点灯・消灯を示します。',['assets/images/map/player.svg','assets/images/map/door-open.svg','assets/images/map/trap.svg','assets/images/map/torch-lit.svg']]
 ];

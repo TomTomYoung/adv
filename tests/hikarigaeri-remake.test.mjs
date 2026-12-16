@@ -1,3 +1,5 @@
+import {storyBackdrops} from '../src/core/world.js';
+import {ready as salomeGame,go as visitSalome} from './library-helpers.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
@@ -22,7 +24,8 @@ const {entries:companionSites}=await read('assets/source/world-locations/compani
 const {entries:plateauSites}=await read('assets/source/world-locations/pilgrim-plateau-2026-12-16.json');
 const {entries:oddlandSites,variants:oddlandVariants}=await read('assets/source/world-locations/oddland-stops-2026-12-16.json');
 const {entries:royalSites,variants:royalVariants}=await read('assets/source/world-locations/royal-harbor-2026-12-16.json');
-const art=[...town,...posts,...districts,...canalSites,...variants,...companionSites,...plateauSites,...oddlandSites,...oddlandVariants,...royalSites,...royalVariants];
+const {entries:salomeSites,variants:salomeVariants}=await read('assets/source/world-locations/salome-2026-12-17.json');
+const art=[...town,...posts,...districts,...canalSites,...variants,...companionSites,...plateauSites,...oddlandSites,...oddlandVariants,...royalSites,...royalVariants,...salomeSites,...salomeVariants];
 const {entries:archive}=await read('assets/legacy/2026-12-13/manifest.json');
 const locations=await read('config/locations.json');
 const second=await loadContent(read,{edition:'e2'});
@@ -94,7 +97,20 @@ const royalFormer={
   observatory_muster:'guild',observatory_home:'guild',observatory_room:'guild',observatory_backroom:'guild',
   observatory_lodging:'guild',library_other_record:'guild'
 };
-const secondOnly={...districtFormer,...canalFormer,...companionFormer,...plateauFormer,...oddlandFormer,...royalFormer};
+const salomeFormer={
+  salome_inn:'tavern',salome_clinic:'medical',salome_supply:'shop',salome_equipment_shop:'shop',
+  salome_skills:'guild',salome_board:'guild',library_registry:'guild',library_clock:'square',
+  library_market:'square',library_review:'guild',library_council:'guild',library_deposit:'guild',
+  library_copy_room:'guild',library_warehouse:'guild',library_home_record:'guild',library_joint:'guild',
+  library_laundry:'guild',library_stage:'square',library_buyer:'guild',library_tailor:'guild',
+  library_spirits:'guild',library_rehearsal:'guild',library_garden_home:'guild',library_garden:'square',
+  library_post:'guild',library_auction:'guild',machine_registry:'guild',machine_parts:'guild',
+  machine_clinic:'guild',machine_hammer:'guild',machine_needle:'guild',machine_shoes:'guild',
+  machine_home:'guild',machine_lui:'guild',machine_mother:'guild',machine_tera:'guild',
+  machine_hut:'guild',machine_mirror:'guild',machine_family:'guild',machine_morning:'guild',
+  machine_scripts:'guild'
+};
+const secondOnly={...districtFormer,...canalFormer,...companionFormer,...plateauFormer,...oddlandFormer,...royalFormer,...salomeFormer};
 
 test('the plateau and its 17 facilities have distinct views and each town has its own five service backgrounds',()=>{
   const sites=Object.values(second.locations).filter(l=>l.parent==='oddland_plateau');
@@ -128,9 +144,11 @@ for(const content of [data,second]){
   test(content.scenarioEdition+' shows all '+Object.keys(expectedArt).length+' dedicated backgrounds on arrival and when resuming a pre-remake save',()=>{
     for(const [id,old] of Object.entries(expectedArt)){
       const inOddland=Object.hasOwn(plateauFormer,id)||Object.hasOwn(oddlandFormer,id)||Object.hasOwn(royalFormer,id);
-      const game=inOddland?border():newGame(81,content),expected='assets/images/locations/'+id+'.webp';
+      const inSalome=Object.hasOwn(salomeFormer,id);
+      const game=inSalome?salomeGame():inOddland?border():newGame(81,content),expected='assets/images/locations/'+id+'.webp';
       // The Oddland road starts beyond the border, reached through the first dungeon.
-      if(inOddland||Object.hasOwn(companionFormer,id))visitWorldPlace(game,{kind:'town',location:id});
+      if(inSalome)visitSalome(game,{kind:'town',location:id});
+      else if(inOddland||Object.hasOwn(companionFormer,id))visitWorldPlace(game,{kind:'town',location:id});
       else goWorldLocation(game,id);
       assert.equal(projectGame(game).town.background,expected);
       const save=JSON.parse(game.save());
@@ -154,13 +172,15 @@ test('town artwork matches its source, authoring data and deployed files',async(
   assert.deepEqual(oddlandVariants.map(e=>e.id),['oddland_annex_ready']);
   assert.deepEqual(royalSites.map(e=>e.id).sort(),Object.keys(royalFormer).sort());
   assert.deepEqual(royalVariants.map(e=>e.id),['royal_lamp_lit']);
+  assert.deepEqual(salomeSites.map(e=>e.id).sort(),Object.keys(salomeFormer).sort());
+  assert.deepEqual(salomeVariants.map(e=>e.id),['library_garden_half','library_garden_open','machine_morning_empty','machine_morning_letter']);
   assert.equal(new Set(art.map(e=>e.sha256)).size,art.length);
   for(const entry of art){
     assert.equal(entry.asset,'location_'+entry.id);
     assert.deepEqual([entry.width,entry.height],[1536,1024]);
     if(entry.location){
       const site=second.locations[entry.location];
-      assert.equal(site.storyBackdrop.asset,entry.asset);
+      assert.ok(storyBackdrops(site).some(v=>v.asset===entry.asset),entry.id);
       assert.equal(data.assets.images[site.background],entry.reference);
       assert.equal(data.locations[entry.location],undefined);
     }else if(Object.hasOwn(secondOnly,entry.id)){
@@ -199,9 +219,12 @@ test('legacy originals are intact, excluded from gameplay and linked to all repl
         assert.equal(item.formerAsset,'location_'+(district?secondOnly:former)[item.location]);
         assert.equal(data.assets.images[item.formerAsset],old.original);
         const site=content.locations[item.location];
-        if(item.storyFlag)assert.equal(site.storyBackdrop.flag,item.storyFlag);
-        if(item.afterAnyAction)assert.deepEqual(site.storyBackdrop.afterAnyAction,item.afterAnyAction);
-        const replacement=item.storyFlag||item.afterAnyAction?site.storyBackdrop.asset:site.background;
+        const variant=storyBackdrops(site).find(v=>content.assets.images[v.asset]===item.file);
+        if(item.storyFlag)assert.equal(variant.flag,item.storyFlag);
+        if(item.afterAnyAction)assert.deepEqual(variant.afterAnyAction,item.afterAnyAction);
+        if(item.duringScene)assert.equal(variant.duringScene,item.duringScene);
+        if(item.anyOf)assert.deepEqual(variant.anyOf,item.anyOf);
+        const replacement=item.storyFlag||item.afterAnyAction?variant.asset:site.background;
         assert.equal(content.assets.images[replacement],item.file);
       }else assert.equal(item.file,old.original);
     }
