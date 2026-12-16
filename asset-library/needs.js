@@ -57,6 +57,15 @@ export const needs=[
     'location_pilgrim_parcel_owner','location_pilgrim_workshop','location_pilgrim_archive','location_pilgrim_rescue',
     'location_oddland_plateau_inn','location_oddland_plateau_clinic','location_oddland_plateau_supply','location_oddland_plateau_equipment_shop',
     'location_oddland_plateau_skills']],
+  ['人物・背景','宿場の灯と暮らし','実装済み','国境宿場の13地点と別棟の寝床。毛布の準備が終わると、中央の通路を空けて寝具が並びます。',[
+    'location_oddland_inn','location_oddland_clinic','location_oddland_supply','location_oddland_equipment_shop',
+    'location_oddland_skill_shop','location_oddland_board','location_oddland_cart_yard','location_oddland_canteen',
+    'location_oddland_cobbler','location_oddland_registry','location_oddland_warehouse','location_oddland_annex',
+    'location_oddland_oil_yard','location_oddland_annex_ready']],
+  ['人物・背景','石橋と湖畔の旅支度','実装済み','石橋の交易市と旧王領の村の宿、施療所、道具屋、武器・防具屋、教習所。同じ種類の店を町ごとに比較できます。',[
+    'location_oddland_market_inn','location_oddland_market_clinic','location_oddland_market_supply','location_oddland_market_equipment_shop',
+    'location_oddland_market_skills','location_oddland_village_inn','location_oddland_village_clinic','location_oddland_village_supply',
+    'location_oddland_village_equipment_shop','location_oddland_village_skills']],
   ['人物・背景','修理・稼働・封鎖の小物差分','新規候補','水門の修理前後、工房の作業台、関所の検査器具・登録札。操作前後で変わった箇所を見せます。',['location_waterway_checkpoint']],
   ['人物・背景','ミニマップの地形・扉・罠・灯火','実装済み','地形と現在位置、扉の開閉、松明の点灯・消灯を示します。',['assets/images/map/player.svg','assets/images/map/door-open.svg','assets/images/map/trap.svg','assets/images/map/torch-lit.svg']]
 ];

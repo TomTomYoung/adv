@@ -41,8 +41,11 @@ export function projectWorld(engine,dialog){
     });
   // Re-evaluate on restore and while a departure is pending at the same location.
   const variant=location.storyBackdrop;
-  const value=variant&&s.stories[variant.quest]?.values?.[variant.flag];
-  const changed=variant&&(variant.anyOf?variant.anyOf.includes(value):value===true);
+  const story=variant&&s.stories[variant.quest];
+  const value=story?.values?.[variant?.flag];
+  const changed=variant?.afterAnyAction
+    ?variant.afterAnyAction.some(action=>story?.events?.includes(action))
+    :variant?.anyOf?variant.anyOf.includes(value):value===true;
   const background=changed?variant.asset:location.background;
   const description=changed&&variant.description?variant.description:location.description;
   return {journey,town:{id:location.id,name:name(location),headingPath,homeDistricts:local,prioritizeDestinations:Boolean(location.choiceOrder),description,background:d.assets.images[background],parent:location.parent?{id:location.parent,name:name(d.locations[location.parent])}:null,interior:Boolean(interior),exit:interior&&!location.parent?{label:location.exitLabel??`${location.name}を出る`,intent:{type:'location.exit'}}:null,breadcrumbs,links,cast,stories,shop:Boolean(location.shop),shopKind:location.shopKind??null,shopLabel:shopLabel(location),party:Boolean(location.party),quests:Boolean(location.quests),dungeons:(location.dungeons??[]).map(id=>({id,name:d.dungeons[id].name})),services,busy}};

@@ -163,8 +163,12 @@ export function validateWorld(data){
     if(l.storyBackdrop!==undefined){
       const variant=l.storyBackdrop,quest=data.quests[variant?.quest];
       const field=quest?.story?.registry?.[variant?.flag],allowed=variant?.anyOf;
-      const condition=allowed===undefined?field?.type==='boolean':
-        field?.type==='enum'&&Array.isArray(allowed)&&allowed.length>0&&allowed.every(value=>field.values?.includes(value));
+      const actions=variant?.afterAnyAction;
+      const condition=actions!==undefined
+        ?variant.flag===undefined&&allowed===undefined&&Array.isArray(actions)&&actions.length>0&&
+          actions.every(id=>typeof id==='string'&&Object.hasOwn(quest?.story?.actions??{},id))
+        :allowed===undefined?field?.type==='boolean':
+          field?.type==='enum'&&Array.isArray(allowed)&&allowed.length>0&&allowed.every(value=>field.values?.includes(value));
       // A legacy edition can still have the original quest without its world story.
       if(!isRecord(variant)||!quest||!variant.label||!data.assets.images[variant.asset]||
         (variant.description!==undefined&&(typeof variant.description!=='string'||!variant.description.trim()))||

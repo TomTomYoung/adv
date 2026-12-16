@@ -20,7 +20,8 @@ const {entries:lastSites,variants:lastVariants}=await read('assets/source/world-
 const canalSites=[...firstSites,...lastSites],variants=[...firstVariants,...lastVariants];
 const {entries:companionSites}=await read('assets/source/world-locations/companion-scenes-2026-12-16.json');
 const {entries:plateauSites}=await read('assets/source/world-locations/pilgrim-plateau-2026-12-16.json');
-const art=[...town,...posts,...districts,...canalSites,...variants,...companionSites,...plateauSites];
+const {entries:oddlandSites,variants:oddlandVariants}=await read('assets/source/world-locations/oddland-stops-2026-12-16.json');
+const art=[...town,...posts,...districts,...canalSites,...variants,...companionSites,...plateauSites,...oddlandSites,...oddlandVariants];
 const {entries:archive}=await read('assets/legacy/2026-12-13/manifest.json');
 const locations=await read('config/locations.json');
 const second=await loadContent(read,{edition:'e2'});
@@ -72,20 +73,31 @@ const plateauFormer={
   oddland_plateau_inn:'tavern',oddland_plateau_clinic:'medical',oddland_plateau_supply:'shop',
   oddland_plateau_equipment_shop:'shop',oddland_plateau_skills:'guild'
 };
-const secondOnly={...districtFormer,...canalFormer,...companionFormer,...plateauFormer};
+const oddlandFormer={
+  oddland_inn:'tavern',oddland_clinic:'medical',oddland_supply:'shop',oddland_equipment_shop:'shop',
+  oddland_skill_shop:'guild',oddland_board:'guild',oddland_cart_yard:'square',oddland_canteen:'tavern',
+  oddland_cobbler:'shop',oddland_registry:'guild',oddland_warehouse:'shop',oddland_annex:'tavern',oddland_oil_yard:'shop',
+  oddland_market_inn:'tavern',oddland_market_clinic:'medical',oddland_market_supply:'shop',
+  oddland_market_equipment_shop:'shop',oddland_market_skills:'guild',
+  oddland_village_inn:'tavern',oddland_village_clinic:'medical',oddland_village_supply:'shop',
+  oddland_village_equipment_shop:'shop',oddland_village_skills:'guild'
+};
+const secondOnly={...districtFormer,...canalFormer,...companionFormer,...plateauFormer,...oddlandFormer};
 
-test('the plateau and its 17 facilities have distinct views while neighbouring settlements keep their service art',()=>{
+test('the plateau and its 17 facilities have distinct views and each town has its own five service backgrounds',()=>{
   const sites=Object.values(second.locations).filter(l=>l.parent==='oddland_plateau');
   assert.deepEqual(sites.map(l=>l.id).sort(),Object.keys(plateauFormer).sort());
   const paths=[second.locations.oddland_plateau,...sites].map(l=>second.assets.images[l.background]);
   assert.ok(paths.every(Boolean));
   assert.equal(new Set(paths).size,paths.length);
-  for(const site of sites.filter(l=>l.id.startsWith('oddland_plateau_'))){
-    for(const town of ['oddland_market','oddland_village']){
-      const neighbour=second.locations[site.id.replace('oddland_plateau',town)];
-      assert.equal(neighbour.background,'location_'+plateauFormer[site.id]);
-    }
+  const services=Object.values(second.worldTravel.settlements).filter(s=>s.country==='oddland');
+  for(const field of ['shopLocation','equipmentShopLocation','skillShopLocation']){
+    const ids=services.map(s=>s[field]);
+    assert.ok(ids.length>=4);
+    assert.equal(new Set(ids.map(id=>second.locations[id].background)).size,ids.length);
   }
+  const all=['oddland_border','oddland_market','oddland_plateau','oddland_village',...Object.keys(plateauFormer),...Object.keys(oddlandFormer)];
+  assert.equal(new Set(all.map(id=>second.assets.images[second.locations[id].background])).size,44);
 });
 
 test('all companion locations have distinct final artwork including the existing stagecoach stop and Salome gate',async()=>{
@@ -103,10 +115,10 @@ for(const content of [data,second]){
   const expectedArt=content===data?former:{...former,...secondOnly};
   test(content.scenarioEdition+' shows all '+Object.keys(expectedArt).length+' dedicated backgrounds on arrival and when resuming a pre-remake save',()=>{
     for(const [id,old] of Object.entries(expectedArt)){
-      const onPlateau=Object.hasOwn(plateauFormer,id);
-      const game=onPlateau?border():newGame(81,content),expected='assets/images/locations/'+id+'.webp';
-      // The plateau road starts beyond the border, reached through the first dungeon.
-      if(onPlateau||Object.hasOwn(companionFormer,id))visitWorldPlace(game,{kind:'town',location:id});
+      const inOddland=Object.hasOwn(plateauFormer,id)||Object.hasOwn(oddlandFormer,id);
+      const game=inOddland?border():newGame(81,content),expected='assets/images/locations/'+id+'.webp';
+      // The Oddland road starts beyond the border, reached through the first dungeon.
+      if(inOddland||Object.hasOwn(companionFormer,id))visitWorldPlace(game,{kind:'town',location:id});
       else goWorldLocation(game,id);
       assert.equal(projectGame(game).town.background,expected);
       const save=JSON.parse(game.save());
@@ -126,6 +138,8 @@ test('town artwork matches its source, authoring data and deployed files',async(
   assert.deepEqual(canalSites.map(e=>e.id).sort(),Object.keys(canalFormer).sort());
   assert.deepEqual(companionSites.map(e=>e.id).sort(),Object.keys(companionFormer).sort());
   assert.deepEqual(plateauSites.map(e=>e.id).sort(),Object.keys(plateauFormer).sort());
+  assert.deepEqual(oddlandSites.map(e=>e.id).sort(),Object.keys(oddlandFormer).sort());
+  assert.deepEqual(oddlandVariants.map(e=>e.id),['oddland_annex_ready']);
   assert.equal(new Set(art.map(e=>e.sha256)).size,art.length);
   for(const entry of art){
     assert.equal(entry.asset,'location_'+entry.id);
@@ -172,7 +186,9 @@ test('legacy originals are intact, excluded from gameplay and linked to all repl
         assert.equal(data.assets.images[item.formerAsset],old.original);
         const site=content.locations[item.location];
         if(item.storyFlag)assert.equal(site.storyBackdrop.flag,item.storyFlag);
-        assert.equal(content.assets.images[item.storyFlag?site.storyBackdrop.asset:site.background],item.file);
+        if(item.afterAnyAction)assert.deepEqual(site.storyBackdrop.afterAnyAction,item.afterAnyAction);
+        const replacement=item.storyFlag||item.afterAnyAction?site.storyBackdrop.asset:site.background;
+        assert.equal(content.assets.images[replacement],item.file);
       }else assert.equal(item.file,old.original);
     }
   }

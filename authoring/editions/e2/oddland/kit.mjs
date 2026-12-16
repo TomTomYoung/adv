@@ -12,15 +12,24 @@ export const places={
  refuge:cell('e2_trade_refuge',3,3,'交易回廊の退避所・腰掛け'),kitchen:cell('e2_trade_corridor',3,1,'交易回廊のトルネア側炊事場'),salt:cell('e2_trade_corridor',5,3,'交易回廊の濡れた石床'),wash:cell('e2_trade_corridor',7,3,'交易回廊の洗い場'),signals:cell('e2_trade_refuge',7,1,'退避所の荷下ろし壁'),customs:cell('e2_border_customs',7,1,'外国側窓口の当直席')
 };
 const specs=[
- ['cart_yard','国境宿場の荷車溜まり','oddland_border','荷車は入口を空けて二列に並んでいる。御者は帰りの客を待ち、荷役が車輪の留め木を確かめている。','location_square'],
- ['canteen','国境宿場の食堂','oddland_border','通路側の窓から、煮込みの湯気が流れる。大鍋の脇に、交代で食べる荷役の椀が重ねてある。','location_tavern'],
- ['cobbler','宿場の靴直し場','oddland_border','修繕台には、同じ側の底ばかり傷んだ靴が並ぶ。職人は持ち主が歩いて来る音に耳を澄ませている。','location_shop'],
- ['registry','宿場の登録相談室','oddland_border','出入窓口で確かめきれなかった名前や住所を相談する小部屋。長椅子と、昔の名簿を置く棚がある。','location_guild'],
- ['warehouse','宿場の共同倉庫','oddland_border','食料と油の置き場を通路で分けた共同倉庫。荷を動かす前に、担当者へ声を掛けられる。','location_shop'],
- ['annex','共同倉庫の空き別棟','oddland_warehouse','倉庫の中庭を挟んだ別棟。荷はなく、床の掃除と寝具の用意をすれば人が休める。','location_tavern'],
- ['oil_yard','補給店裏の油検査場','oddland_supply','店の裏庭に、蓋のできる試験灯と返却用の容器が置かれている。地下へ持ち込む油は、ここで売り手と確かめる。','location_shop']
+ ['cart_yard','国境宿場の荷車溜まり','oddland_border','荷車は入口を空けて二列に並んでいる。御者は帰りの客を待ち、荷役が車輪の留め木を確かめている。'],
+ ['canteen','国境宿場の食堂','oddland_border','通路側の窓から、煮込みの湯気が流れる。大鍋の脇に、交代で食べる荷役の椀が重ねてある。'],
+ ['cobbler','宿場の靴直し場','oddland_border','修繕台には、同じ側の底ばかり傷んだ靴が並ぶ。職人は持ち主が歩いて来る音に耳を澄ませている。'],
+ ['registry','宿場の登録相談室','oddland_border','出入窓口で確かめきれなかった名前や住所を相談する小部屋。長椅子と、昔の名簿を置く棚がある。'],
+ ['warehouse','宿場の共同倉庫','oddland_border','食料と油の置き場を通路で分けた共同倉庫。荷を動かす前に、担当者へ声を掛けられる。'],
+ ['annex','共同倉庫の空き別棟','oddland_warehouse','倉庫の中庭を挟んだ別棟。荷はなく、床の掃除と寝具の用意をすれば人が休める。'],
+ ['oil_yard','補給店裏の油検査場','oddland_supply','店の裏庭に、蓋のできる試験灯と返却用の容器が置かれている。地下へ持ち込む油は、ここで売り手と確かめる。']
 ];
-export const locations=Object.fromEntries(specs.map(([id,name,parent,description,background])=>['oddland_'+id,{id:'oddland_'+id,name,parent,description,background,links:[]} ]));
+export const locations=Object.fromEntries(specs.map(([key,name,parent,description])=>{
+ const id='oddland_'+key;
+ return [id,{id,name,parent,description,background:'location_'+id,links:[]}];
+}));
+// Paying for bedding and bringing it by hand both finish on arrival, after
+// the empty-room inspection. Selecting a route alone does not make a bed.
+locations.oddland_annex.storyBackdrop={
+ quest:'q299',afterAnyAction:['paid_go','bedding_carry'],asset:'location_oddland_annex_ready',label:'寝床の準備後',
+ description:'板の間の両側に毛布と枕が並んでいる。中央の通路を抜けると中庭へ出られる。'
+};
 export const characters={};
 export const person=(key,name,place,goal)=>{characters['od_'+key]={id:'od_'+key,name,goal,role:'国境宿場の住民',detail:'オッドランド第一群の人物。外見・肖像は未制作。',...oddlandCharacterArt('od_'+key)};return {key,name,place,goal};};
 export const A=(id,label,to,extra={})=>({id,label,to,...extra});
