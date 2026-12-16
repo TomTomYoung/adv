@@ -162,9 +162,13 @@ export function validateWorld(data){
     if(l.id!==id||!l.name||!l.description||!data.assets.images[l.background])fail(id,'ロケーション名・本文・背景が不正です');
     if(l.storyBackdrop!==undefined){
       const variant=l.storyBackdrop,quest=data.quests[variant?.quest];
+      const field=quest?.story?.registry?.[variant?.flag],allowed=variant?.anyOf;
+      const condition=allowed===undefined?field?.type==='boolean':
+        field?.type==='enum'&&Array.isArray(allowed)&&allowed.length>0&&allowed.every(value=>field.values?.includes(value));
       // A legacy edition can still have the original quest without its world story.
       if(!isRecord(variant)||!quest||!variant.label||!data.assets.images[variant.asset]||
-        (quest.story?.worldPlaces&&quest.story.registry?.[variant.flag]?.type!=='boolean'))fail(id,'物語の背景差分が不正です');
+        (variant.description!==undefined&&(typeof variant.description!=='string'||!variant.description.trim()))||
+        (quest.story?.worldPlaces&&!condition))fail(id,'物語の背景差分が不正です');
     }
     if(l.shopKind!==undefined&&(!l.shop||!['goods','equipment'].includes(l.shopKind)))fail(id,'店舗の商品区分が不正です');
     if(id!==root&&!locations[l.parent]&&!l.dungeonEntrance&&!Object.values(data.worldTravel?.settlements??{}).some(s=>s.root===id))fail(id,'親ロケーションまたはダンジョン入口がありません');

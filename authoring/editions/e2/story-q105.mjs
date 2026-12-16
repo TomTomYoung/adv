@@ -1,12 +1,12 @@
 import {O,set,give,and,not,when} from '../../story-kit.mjs';
 import {canalQuest} from './canal-quarter.mjs';
 
-export default canalQuest(105,{
-  hall:['婚礼の会場','席と料理を用意してダンが待っている。','location_tavern'],
-  bridge:['婚礼の日の運河橋','婚礼の列が待つ橋。水際に靴が一つ浮いている。'],
-  shop:['木屑の残る工房','作業場の戸から新しい木屑が続く。','location_shop'],
-  bank:['運河の泥道','荷車の轍と片足だけの靴跡が並ぶ。'],
-  cart:['荷車の停まる船着場','降ろし切れない荷が車に残る。']
+const quest = canalQuest(105,{
+  hall:['婚礼の会場','席と料理を用意してダンが待っている。','location_e2_q105_hall'],
+  bridge:['婚礼の日の運河橋','婚礼の列が待つ橋。水際に靴が一つ浮いている。','location_e2_q105_bridge'],
+  shop:['木屑の残る工房','作業場の戸から新しい木屑が続く。','location_e2_q105_shop'],
+  bank:['運河の泥道','荷車の轍と片足だけの靴跡が並ぶ。','location_e2_q105_bank'],
+  cart:['荷車の停まる船着場','降ろし切れない荷が車に残る。','location_e2_q105_cart']
 },{dan:['婚約者ダン','hall','リセの無事を確かめ、婚礼後の予定も一緒に決める'],lise:['花嫁リセ','cart','姉に婚礼へ来てほしいが、家業をどう分けるかまだ話せていない'],sister:['荷を運ぶ姉','cart','家業を一人で背負わずに済む分担を決めたい']},(s,scene)=>{
   const again={once:false};s.entity('shoe','bridge');s.bool('reported').bool('work').bool('postponed').bool('returned');
   s.enum('trail','none',['none','shop','canal'],'姉妹を見つけた手がかり');
@@ -29,3 +29,13 @@ export default canalQuest(105,{
   scene('week','cart',['lise','sister'],'荷車の上に来週の紙を広げた。式の日を急いで決める前に、姉妹で最初の仕事を書く。',[O('plan','来週の仕事を書く','@delay',[give('shoe','party','lise')])]);
   return {return:and(s.is('returned'),s.is('liseAt','hall')),roles:and(s.is('work'),s.is('reported'),s.is('shoeAt','sister')),delay:and(s.is('postponed'),s.is('liseAt','cart'))};
 });
+
+quest.locations.e2_q105_bridge.storyBackdrop = {
+  quest: quest.id, flag: 'shoeAt', anyOf: ['party', 'dan', 'lise', 'sister'], asset: 'location_e2_q105_bridge_retrieved',
+  label: '片靴の回収後', description: '片方の靴を引き上げた水際に、橋の花飾りが映っている。'
+};
+quest.locations.e2_q105_cart.storyBackdrop = {
+  quest: quest.id, flag: 'shoeAt', anyOf: ['sister'], asset: 'location_e2_q105_cart_unloaded',
+  label: '荷降ろし後', description: '荷を降ろした空の荷車が船着場に停まっている。'
+};
+export default quest;

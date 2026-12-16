@@ -1,10 +1,10 @@
 import {O,set,give,and,when} from '../../story-kit.mjs';
 import {canalQuest} from './canal-quarter.mjs';
 
-export default canalQuest(104,{
-  stall:['花売りの少年の露店','瓶が並び、一つ分だけ丸い跡が残っている。','location_shop'],
-  fountain:['噴水のある辻','噴水の飛沫に桶と屋根の槌の音が混じる。'],
-  window:['楽師の窓辺','内側から、短い雨の音が繰り返し聞こえる。']
+const quest = canalQuest(104,{
+  stall:['花売りの少年の露店','瓶が並び、一つ分だけ丸い跡が残っている。','location_e2_q104_stall'],
+  fountain:['噴水のある辻','噴水の飛沫に桶と屋根の槌の音が混じる。','location_e2_q104_fountain'],
+  window:['楽師の窓辺','内側から、短い雨の音が繰り返し聞こえる。','location_e2_q104_window']
 },{boy:['花売りの少年','stall','雨音の瓶を商品として扱い、値段と貸し方を自分で決める'],vero:['老楽師ベロ','window','故郷の雨音を夜に聞きたい']},(s,scene)=>{
   const together={companions:['boy']};s.entity('bottle','vero');s.bool('rule').bool('paid').bool('lease');
   s.enum('owner','boy',['boy','vero'],'瓶の所有者');s.enum('use','unsettled',['unsettled','returned','gift','overnight']);
@@ -22,3 +22,9 @@ export default canalQuest(104,{
   scene('terms','window',['boy','vero'],'夜の借り手、朝の返し先、曲を録る瓶。それぞれを少年とベロが確かめる。少年は自分の値札を外さなかった。',[O('record','貸し方を記す','@lease',[set('use','overnight')])]);
   return {return:and(s.is('use','returned'),s.is('bottleAt','stall')),buy:and(s.is('paid'),s.is('owner','vero'),s.is('use','gift')),lease:and(s.is('lease'),s.is('owner','boy'),s.is('use','overnight'))};
 });
+
+quest.locations.e2_q104_stall.storyBackdrop = {
+  quest: quest.id, flag: 'bottleAt', anyOf: ['boy', 'stall'], asset: 'location_e2_q104_stall_returned',
+  label: '瓶の返却後', description: '棚の丸い跡に瓶が戻り、隣の瓶と並んでいる。'
+};
+export default quest;

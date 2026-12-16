@@ -38,6 +38,14 @@ export const needs=[
     'location_e2_q101_counter','location_e2_q101_door','location_e2_q101_bench',
     'location_e2_q102_tower','location_e2_q102_parlor','location_e2_q102_inn','location_e2_q102_board','location_e2_q102_board_posted','location_e2_q102_lane','location_e2_q102_lane_posted',
     'location_e2_q103_pot','location_e2_q103_inn','location_e2_q103_bench','location_e2_q103_kitchen']],
+  ['人物・背景','噴水広場から運河祭まで','実装済み','第2版の運河通りで、花売りの露店から婚礼の橋、夜市、モラの宿、魚屋と鳥屋、鍛冶場を経て祭の広場までを描いた27か所。瓶を返す、靴を拾う、荷を降ろす、糧食を分ける、魚屋の棚を上げる、鳥屋の餌場を直すと、それぞれの場所の絵が変わります。',[
+    'location_e2_q104_stall','location_e2_q104_fountain','location_e2_q104_window','location_e2_q104_stall_returned',
+    'location_e2_q105_hall','location_e2_q105_bridge','location_e2_q105_shop','location_e2_q105_bank','location_e2_q105_cart','location_e2_q105_bridge_retrieved','location_e2_q105_cart_unloaded',
+    'location_e2_q106_bakery','location_e2_q106_alley','location_e2_q106_door','location_e2_q106_table','location_e2_q106_table_shared',
+    'location_e2_q107_desk','location_e2_q107_dining','location_e2_q107_door','location_e2_q107_room',
+    'location_e2_q108_stall','location_e2_q108_feeder','location_e2_q108_warehouse','location_e2_q108_stall_raised','location_e2_q108_feeder_repaired',
+    'location_e2_q109_yard','location_e2_q109_forge','location_e2_q109_bench','location_e2_q109_counter',
+    'location_e2_q110_fitting','location_e2_q110_desk','location_e2_q110_lane','location_e2_q110_square']],
   ['人物・背景','修理・稼働・封鎖の小物差分','新規候補','水門の修理前後、工房の作業台、関所の検査器具・登録札。操作前後で変わった箇所を見せます。',['location_waterway_checkpoint']],
   ['人物・背景','ミニマップの地形・扉・罠・灯火','実装済み','地形と現在位置、扉の開閉、松明の点灯・消灯を示します。',['assets/images/map/player.svg','assets/images/map/door-open.svg','assets/images/map/trap.svg','assets/images/map/torch-lit.svg']]
 ];
