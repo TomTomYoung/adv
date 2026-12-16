@@ -71,14 +71,8 @@
 
 2026-12-16に運河通りの依頼現場39か所のうち[12か所と掲示後の差分2枚](../../assets/source/world-locations/canal-interiors-2026-12-16.json)を追加した。鍵屋の帳場、裏口、作業台、鐘楼、遺族の控え所、宿、告知板、葬列の道、配膳口、食堂、運河沿いの腰掛け、仕込み場が対象。同日、噴水広場、運河橋のたもと、夜市、モラの宿、魚屋と鳥屋、エンの鍛冶場、運河祭の[残る27か所と差分6枚](../../assets/source/world-locations/canal-quarters-2026-12-16.json)も追加した。これで全39か所と進行差分8枚が揃った。
 
-次に専用背景を用意する候補は以下のとおり。
+2026-12-16に[仲間連作の18地点](../../assets/source/world-locations/companion-scenes-2026-12-16.json)を更新した。水門警備隊庁舎、地下街の辻・荷揚げ場・赤壺の市場・排水回廊、開拓地の仮設集会所・旧堤、街道の共同施療院・裏の林と祠、薬草探索路の休息所・奥の花畑、救助隊詰所・避難訓練場の13地点と、下記のサロメの5地点が対象。乗合馬車の停留所と学門前は従来の専用背景を維持し、全20地点を描き分けた。
 
-- 行政都市の外観と庁舎：`e2_admin`。現状は広場背景。
-- 地下街の辻・荷揚げ場・赤壺市場・排水回廊：`e2_underground`、`e2_docks`、`e2_market`、`e2_culvert`。現状はすべて広場。地下の生活圏、巻上機、店、配管を分ける。
-- 開拓地の集会所、旧堤：`e2_settlement`、`e2_levee`。共同生活、堤防工事の用途を分ける。
-- 街道施療院、裏の林と祠：`e2_chapel`、`e2_grove`。施療・礼拝と林の屋外を分ける。
-- 薬草路の休息所と奥の花畑：`e2_herbs`、`e2_garden`。入口の休息地、採集路、地熱のある花畑を分ける。
-- 救助隊詰所と避難訓練場：`e2_rescue`、`e2_watch`。現状は広場。担架と出動準備、避難訓練の柵を分ける。
 - 2026-12-12に初版と第2版で[宿屋裏の汚水槽](../../assets/images/locations/tavern_cistern.webp)、[地下水道上層の待避場](../../assets/images/locations/waterwatch.webp)、[灯番詰所](../../assets/images/locations/lamplighter_post.webp)を専用背景に変更した。[生成原稿と配布画像](../../assets/source/world-locations/hikarigaeri-2026-12-12.json)
 
 ### 国境・巡礼台地
@@ -102,7 +96,7 @@
 
 ### サロメの地上施設・書庫
 
-- 既存学術施設の残り5か所：書庫受付 `e2_archive`、踏査回廊 `e2_stacks`、遺物管理室 `e2_workshop`、隔離試験槽 `e2_relic`、収蔵庫 `e2_storage`。現在は広場または標本室。特に書庫と機械の試験室を分ける。
+- 2026-12-16に専用背景を追加した5か所：書庫受付 `e2_archive`、踏査回廊 `e2_stacks`、遺物管理室 `e2_workshop`、隔離試験槽 `e2_relic`、収蔵庫 `e2_storage`。書庫は受付の砂時計と回廊の梯子、遺物管理室は作業台、試験槽、封印した箱で区別する。
 - 下宿・施療・補給・教習・依頼所：`salome_inn`、`salome_clinic`、`salome_supply`、`salome_skills`、`salome_board`。共通サービス背景にサロメ固有の入口・設備を追加する。
 - 書庫の窓口と部屋：`library_registry`、`library_review`、`library_council`、`library_deposit`、`library_copy_room`、`library_warehouse`、`library_joint`。契約・審査・協議・保管・写本の差分。
 - 二国の記録室：`library_home_record` と `library_other_record`。後者はオッドランド交易市。書類が同じでも国と所在が分かる入口・室内差分が必要。

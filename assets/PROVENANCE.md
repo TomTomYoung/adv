@@ -171,3 +171,9 @@ All five images were visually inspected and registered in `assets/manifest.json`
 第2版の依頼 q104〜q110 の27か所と、瓶、片靴、荷車、大皿、魚の棚、餌場の変化を示す6枚を、各依頼の本文に沿って OpenAI の画像生成で制作しました。差分はそれぞれの通常背景を参照しています。[制作記録](source/world-locations/canal-quarters-2026-12-16.json)に英語の指定、日本語訳、各PNG原本と配布画像のSHA-256、差分の参照元を収録しました。全33枚を1536×1024のままImageMagickでWebPに変換しました。品質は90、methodは6です。
 
 旧背景の店、広場、酒場は他の現場でも使用します。元ファイルと[レガシーの保存版](legacy/2026-12-13/manifest.json)の両方を残し、各現場と差分から旧版をたどれるようにしました。
+
+## 仲間連作の旅先
+
+第2版の仲間8人の連作に登場する18地点を、各地点の説明と依頼本文に沿って OpenAI の画像生成で制作しました。[制作記録](source/world-locations/companion-scenes-2026-12-16.json)に英語の指示と日本語訳、PNG原本と配布画像のパス、SHA-256を収録しました。原寸の1536×1024を保ち、ImageMagickでWebP（品質90、method 6）に変換しました。
+
+これまで14地点で使用した広場と4地点で使用した標本室は、共用ファイルと[レガシーの保存版](legacy/2026-12-13/manifest.json)を保持しています。
