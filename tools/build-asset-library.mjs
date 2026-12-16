@@ -195,7 +195,11 @@ for (const [index,edition] of ['e1','e2'].entries()) {
   for (const [id,c] of entries(data.characters)) character(c,'登場人物・'+title(c.name,id));
   for (const [id,s] of entries(data.locations)) {
     const label='施設・'+title(s.name,id);
-    image(s.background,label,s.name+'・背景');
+    // A district and one of its stops can share a story name (q125).
+    const sameAsParent=s.name===data.locations[s.parent]?.name;
+    const sameAsChild=id.endsWith('_district')&&Object.values(data.locations).some(child=>child.parent===id&&child.name===s.name);
+    const view=sameAsParent?'・現場':sameAsChild?'・入口':'';
+    image(s.background,label,s.name+view+'・背景');
     for(const {asset,label:state} of storyBackdrops(s)){
       image(asset,label+'／'+state,s.name+'・'+state);
     }

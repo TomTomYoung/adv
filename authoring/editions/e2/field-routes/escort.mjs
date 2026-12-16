@@ -2,9 +2,9 @@ import {O,and,not,or,set,give,when} from '../../../story-kit.mjs';
 import {facilityQuest} from '../facility-quest.mjs';
 
 export const escortDistricts=[];
-function route(number,parent,name,sites,people,author,district={}){
+function route(number,parent,name,description,sites,people,author){
   const id='e2_q'+number+'_district';
-  escortDistricts.push({id,parent,name,description:district.description??Object.values(sites)[0][1],background:district.background??'location_square',links:[]});
+  escortDistricts.push({id,parent,name,description,background:'location_'+id,links:[]});
   return facilityQuest(number,id,sites,people,(s,scene)=>{
     const endings=author(s,scene);
     s.enum('resolution','open',['open',...Object.keys(endings)],'現場で確定した結末');
@@ -16,7 +16,7 @@ const repeat={once:false};
 const travel=(...companions)=>({once:false,companions});
 const gate=condition=>({when:condition,visibleWhen:condition});
 
-const cook=route(115,'e2_ferry_landing','宮廷裏門と船出の港',{
+const cook=route(115,'e2_ferry_landing','宮廷裏門と船出の港','宮廷の裏門から石段を下りると、朝市の先に白帆の船が並ぶ桟橋が見える。',{
   gate:['宮廷の裏門','料理人が旅装に着替え、行き先を伏せて待っている。','location_e2_q115_gate'],
   alley:['裏通り','港へ下る静かな路地で、足音が追いつく。','location_e2_q115_alley'],
   market:['朝の市場','仕込みの買物を終えた助手が包みを持って走ってくる。','location_e2_q115_market'],
@@ -54,9 +54,9 @@ const cook=route(115,'e2_ferry_landing','宮廷裏門と船出の港',{
     O('wave','船を見送る','@farewell',[],gate(s.is('farewell')))
   ]);
   return {secret:s.is('sabiAt','port'),farewell:and(s.is('sabiAt','port'),s.is('farewell'),s.is('timetable')),stay:and(s.is('sabiAt','kitchen'),s.is('stay'))};
-},{background:'location_e2_q115_district',description:'宮廷の裏門から石段を下りると、朝市の先に白帆の船が並ぶ桟橋が見える。'});
+});
 
-const map=route(116,'e2_snow_road','渡り鳥の民の帰り道',{
+const map=route(116,'e2_snow_road','渡り鳥の民の帰り道','雪の尾根を下ると、地図師の窓の下から青い鳥旗をたどって草原へ出られる。',{
   town:['地図師の机','町から外へ伸びる道が描かれた原図を広げる。'],
   camp:['空の野営地','消えた火の跡に、行き先を結んだ移転標が残る。'],
   home:['今季の営地','風を避ける炊事場から煙が上がる。']
@@ -85,7 +85,7 @@ const map=route(116,'e2_snow_road','渡り鳥の民の帰り道',{
   const done=and(s.is('followed'),s.is('consent'),s.is('fenAt','town'));return {fixed:done,moving:done,return:and(done,s.is('mapAt','elder'))};
 });
 
-const coffin=route(117,'e2_cart_surface','老騎士の家と墓地',{
+const coffin=route(117,'e2_cart_surface','老騎士の家と墓地','馬車の庭を抜けると、老騎士の家の門が見える。塀に沿う小道の先が墓地だ。',{
   yard:['護送馬車の庭','封をした棺を荷車へ載せる。'],gate:['老騎士の家の門','息子が家の鍵を手に待つ。'],
   grave:['家の墓地','称号を刻む石のそばで墓守が待っている。']
 },{val:['老騎士ヴァル','yard','鎧を納めて退役したい'],son:['騎士の息子','gate','生きた父との関係を残したい'],keeper:['墓守','grave','本人が選んだものを納める']},(s,scene)=>{
@@ -106,7 +106,7 @@ const coffin=route(117,'e2_cart_surface','老騎士の家と墓地',{
   return {bury:s.is('armourAt','grave'),return:and(s.is('accepted'),s.is('armourAt','son')),oath:s.is('weaponAt','grave')};
 });
 
-const whistle=route(118,'e2_ferry_landing','測量隊の川筋',{
+const whistle=route(118,'e2_ferry_landing','測量隊の川筋','川の監視所から、綱を張る杭と下流の曲がり角が見える。高岸へは脇道を登る。',{
   watch:['川の監視所','川筋を示した図の前で二人の救助員が待つ。'],line:['救助綱の杭','曲がり角からも見える杭が立つ。'],
   ridge:['川の高岸','高みから二つの川筋と旗の向きが見える。'],bank:['下流の曲がり角','測量隊が水面から出た枝の下で待つ。']
 },{sora:['元救助員ソラ','watch','足場と旗から川を読む'],rookie:['新人救助員','watch','音と手信号で位置を伝える']},(s,scene)=>{
@@ -125,7 +125,7 @@ const whistle=route(118,'e2_ferry_landing','測量隊の川筋',{
   return {rescue:and(s.is('route'),s.is('line'),s.is('signals')),help:s.is('route'),notes:s.is('route')};
 });
 
-const guard=route(119,'e2_cart_surface','商隊の夜営路',{
+const guard=route(119,'e2_cart_surface','商隊の夜営路','荷馬車の明かりを囲んで丘と峠が連なる。丘の先の道標までは開けた道だ。',{
   camp:['商隊の夜営地','警戒の交代を告げる鐘が鳴る。'],hill:['見張りの丘','丘の向こうに、食事を待つ男たちが見える。'],
   guard:['荷馬車の守り場','荷馬車の間で商隊長が報告を待つ。'],parley:['会談の道標','双方の見張りが見える空き地。'],detour:['迂回路の峠','商隊が遅れを引き受けて選んだ道。']
 },{rana:['見張り番ラナ','camp','弟を野盗から離したい'],deku:['商隊長デク','guard','商隊を無事に通す'],brother:['ラナの弟','parley','姉に身元を引き受けてもらいたい']},(s,scene)=>{
@@ -145,7 +145,7 @@ const guard=route(119,'e2_cart_surface','商隊の夜営路',{
   return {guard:s.is('warned'),parley:and(s.is('warned'),s.is('agreement')),detour:s.is('dekuAt','detour')};
 });
 
-const flag=route(120,'e2_snow_road','聖門への巡礼路',{
+const flag=route(120,'e2_snow_road','聖門への巡礼路','集会所の先で巡礼の道が山へ向きを変える。休み石を経て聖門まで坂が続く。',{
   head:['巡礼団の集会所','出発前の列が写真の下に集まる。'],rear:['最後尾の道標','老婆が繕った旗を持って待っている。'],rest:['一里の休み石','腰を下ろせる平らな石がある。'],rise:['門前の坂','遠くに聖門の鐘が見える。'],gate:['山の聖門','門番が到着の刻を確かめる。']
 },{elder:['最後尾の老婆','rear','今年も最後の一人を見届けたい'],young:['若い旗持ち','head','旗を誰のために持つかを選ぶ']},(s,scene)=>{
   s.int('leg',0,0,3).int('time',0,0,6);for(const k of ['history','rearFlag','shared','split','cartConsent'])s.bool(k);

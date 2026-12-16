@@ -205,3 +205,7 @@ All five images were visually inspected and registered in `assets/manifest.json`
 ## 灯帰りの廃坑、峠道、宮廷裏門の港
 
 2026-12-17に OpenAI の画像生成で、伝声口、穀倉、廃坑と礼拝堂など13地点、二つの峠の15地点、宮廷の裏門から桟橋までの6地点を制作した。[制作記録](source/world-locations/mine-and-passes-2026-12-17.json)に制作指示の英語と日本語訳、原寸PNGと配布WebPのパスとSHA-256を記した。1536×1024のまま ImageMagick の品質90、method 6で変換した。[旧版の対応表](legacy/2026-12-13/manifest.json)から従来の6種の共用背景に戻れる。
+
+## 渡し場、雪の帰り道、牧場、領都、帰還の街道
+
+2026-12-17に OpenAI の画像生成で第2版の185地点にそれぞれ異なる背景を制作しました。原画は1536×1024のPNGで保存し、同じ寸法のまま ImageMagick で WebP（品質90、方式6）に変換しました。[原画と配信用画像の台帳](source/world-locations/return-roads-2026-12-17.json)に地点名、英語の制作指示と日本語訳、両ファイルのパスと SHA-256 を記載しています。旧版は[レガシー台帳](legacy/2026-12-13/manifest.json)の広場から参照できます。

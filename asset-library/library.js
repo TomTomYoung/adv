@@ -91,6 +91,25 @@ function showArt(host,row) {
     full.setAttribute('aria-label',item.name+'の原寸画像を開く');
     full.append(art(item,keys.length>4&&item!==row));card.append(full,caption);group.append(card);
   }
+  if(row.successors?.length>pageSize){
+    const label=element('label','比較する画像を絞り込む','comparison-search');
+    const input=element('input'),count=element('span');
+    input.type='search';input.placeholder='地名や素材のグループ名';
+    count.setAttribute('role','status');
+    const cards=Array.from(group.children).slice(1);
+    const update=()=>{
+      const words=normalize(input.value).trim().split(/\s+/u);
+      let matches=0;
+      for(const [index,card] of cards.entries()){
+        const text=searchable.get(byKey.get(row.successors[index]));
+        card.hidden=!words.every(word=>text.includes(word));
+        if(!card.hidden)matches++;
+      }
+      count.textContent=matches+'件 / '+cards.length+'件';
+    };
+    input.addEventListener('input',update);
+    label.append(input);host.append(label,count);update();
+  }
   host.append(group);
 }
 function showItem(row) {
