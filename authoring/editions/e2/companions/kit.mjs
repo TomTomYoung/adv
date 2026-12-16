@@ -30,7 +30,12 @@ const locationsSpec=[
  ['herbs','薬草探索路・迷宮の休息所','chapel','施療院から荷車道を進み、薬草が見つかる迷宮の入口へ下りる。地元の採集者が休息所に道標を残している。'],
  ['garden','薬草探索路・奥の花畑','herbs','休息所から道標をたどった先に、地熱のある花畑が広がる。入口側の乾いた蔓が、採集路の天井を覆っている。']
 ];
-export const locations=Object.fromEntries(locationsSpec.map(([id,name,parent,description])=>['e2_'+id,{id:'e2_'+id,name,parent:locationsSpec.some(l=>l[0]===parent)?'e2_'+parent:parent,description,background:['archive','stacks','workshop','relic'].includes(id)?'location_specimens':'location_square',links:[]} ]));
+// The district and Salome overlays provide the final stop and city gate artwork.
+export const locations=Object.fromEntries(locationsSpec.map(([id,name,parent,description])=>{
+ const location='e2_'+id;
+ const background=['road','academy'].includes(id)?'location_square':'location_'+location;
+ return [location,{id:location,name,parent:locationsSpec.some(l=>l[0]===parent)?'e2_'+parent:parent,description,background,links:[]}];
+}));
 const loc=key=>locations['e2_'+key]?{kind:'town',location:'e2_'+key}:{kind:'town',location:key};
 const placeName=key=>locations['e2_'+key]?.name??key;
 const render=text=>typeof text==='string'?[{op:'narrate',text}]:text;

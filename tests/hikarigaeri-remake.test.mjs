@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
 import {data,newGame,goWorldLocation} from './helpers.mjs';
+import {go as visitWorldPlace} from './oddland-helpers.mjs';
 import {loadContent} from '../src/core/loader.js';
 import {projectGame} from '../src/application/projection.js';
 import {restoreGame} from '../src/application/restore.js';
@@ -17,7 +18,8 @@ const {entries:districts}=await read('assets/source/world-locations/canals-2026-
 const {entries:firstSites,variants:firstVariants}=await read('assets/source/world-locations/canal-interiors-2026-12-16.json');
 const {entries:lastSites,variants:lastVariants}=await read('assets/source/world-locations/canal-quarters-2026-12-16.json');
 const canalSites=[...firstSites,...lastSites],variants=[...firstVariants,...lastVariants];
-const art=[...town,...posts,...districts,...canalSites,...variants];
+const {entries:companionSites}=await read('assets/source/world-locations/companion-scenes-2026-12-16.json');
+const art=[...town,...posts,...districts,...canalSites,...variants,...companionSites];
 const {entries:archive}=await read('assets/legacy/2026-12-13/manifest.json');
 const locations=await read('config/locations.json');
 const second=await loadContent(read,{edition:'e2'});
@@ -55,14 +57,33 @@ const canalFormer={
   e2_q110_fitting:'tavern',e2_q110_desk:'shop',e2_q110_lane:'square',e2_q110_square:'square'
 };
 
-const secondOnly={...districtFormer,...canalFormer};
+const companionFormer={
+  e2_admin:'square',e2_underground:'square',e2_docks:'square',e2_market:'square',e2_culvert:'square',
+  e2_settlement:'square',e2_levee:'square',e2_chapel:'square',e2_grove:'square',
+  e2_rescue:'square',e2_watch:'square',e2_herbs:'square',e2_garden:'square',
+  e2_archive:'specimens',e2_stacks:'specimens',e2_workshop:'specimens',e2_relic:'specimens',e2_storage:'square'
+};
+const secondOnly={...districtFormer,...canalFormer,...companionFormer};
+
+test('all companion locations have distinct final artwork including the existing stagecoach stop and Salome gate',async()=>{
+  const {locations}=await read('data/scenario-editions/e2/companions.json');
+  const ids=Object.keys(locations);
+  assert.deepEqual(ids.sort(),[...Object.keys(companionFormer),'e2_road','e2_academy'].sort());
+  assert.equal(second.locations.e2_road.background,'location_e2_road');
+  assert.equal(second.locations.e2_academy.background,'location_salome_gate');
+  const paths=ids.map(id=>second.assets.images[second.locations[id].background]);
+  assert.ok(paths.every(Boolean));
+  assert.equal(new Set(paths).size,ids.length);
+});
 
 for(const content of [data,second]){
   const expectedArt=content===data?former:{...former,...secondOnly};
   test(content.scenarioEdition+' shows all '+Object.keys(expectedArt).length+' dedicated backgrounds on arrival and when resuming a pre-remake save',()=>{
     for(const [id,old] of Object.entries(expectedArt)){
       const game=newGame(81,content),expected='assets/images/locations/'+id+'.webp';
-      goWorldLocation(game,id);
+      // Salome is a separate settlement, reached by crossing the high road.
+      if(Object.hasOwn(companionFormer,id))visitWorldPlace(game,{kind:'town',location:id});
+      else goWorldLocation(game,id);
       assert.equal(projectGame(game).town.background,expected);
       const save=JSON.parse(game.save());
       save.state.presentation.background='location_'+old;
@@ -79,6 +100,7 @@ test('town artwork matches its source, authoring data and deployed files',async(
   assert.deepEqual([...town,...posts].map(e=>e.id).sort(),Object.keys(former).sort());
   assert.deepEqual(districts.map(e=>e.id).sort(),Object.keys(districtFormer).sort());
   assert.deepEqual(canalSites.map(e=>e.id).sort(),Object.keys(canalFormer).sort());
+  assert.deepEqual(companionSites.map(e=>e.id).sort(),Object.keys(companionFormer).sort());
   assert.equal(new Set(art.map(e=>e.sha256)).size,art.length);
   for(const entry of art){
     assert.equal(entry.asset,'location_'+entry.id);

@@ -46,6 +46,11 @@ export const needs=[
     'location_e2_q108_stall','location_e2_q108_feeder','location_e2_q108_warehouse','location_e2_q108_stall_raised','location_e2_q108_feeder_repaired',
     'location_e2_q109_yard','location_e2_q109_forge','location_e2_q109_bench','location_e2_q109_counter',
     'location_e2_q110_fitting','location_e2_q110_desk','location_e2_q110_lane','location_e2_q110_square']],
+  ['人物・背景','仲間連作の旅先','実装済み','行政都市の巡回地図、地下街の配達窓口と巻上機、赤壺の市場、排水回廊をはじめ、開拓地、施療院、救助隊、薬草の採集路、サロメの書庫と遺物管理室を描いた18景。各画像から旧版の広場または標本室と比較できます。',[
+    'location_e2_admin','location_e2_underground','location_e2_docks','location_e2_market','location_e2_culvert',
+    'location_e2_settlement','location_e2_levee','location_e2_chapel','location_e2_grove',
+    'location_e2_rescue','location_e2_watch','location_e2_herbs','location_e2_garden',
+    'location_e2_archive','location_e2_stacks','location_e2_workshop','location_e2_relic','location_e2_storage']],
   ['人物・背景','修理・稼働・封鎖の小物差分','新規候補','水門の修理前後、工房の作業台、関所の検査器具・登録札。操作前後で変わった箇所を見せます。',['location_waterway_checkpoint']],
   ['人物・背景','ミニマップの地形・扉・罠・灯火','実装済み','地形と現在位置、扉の開閉、松明の点灯・消灯を示します。',['assets/images/map/player.svg','assets/images/map/door-open.svg','assets/images/map/trap.svg','assets/images/map/torch-lit.svg']]
 ];
