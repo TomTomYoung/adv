@@ -2,10 +2,10 @@ import {O,set,give,and} from '../../story-kit.mjs';
 import {canalQuest} from './canal-quarter.mjs';
 
 export default canalQuest(103,{
-  pot:['炊き出しの配膳口','鍋の横で券を集める。','location_tavern'],
-  inn:['隣の食堂','仕込みの台に昨日の献立が残っている。','location_tavern'],
-  bench:['運河沿いの腰掛け','配膳を待つ人が腰を下ろす場所。'],
-  kitchen:['炊き出しの仕込み場','二店で鍋と食材を持ち寄れる調理場。','location_tavern']
+  pot:['炊き出しの配膳口','鍋の横で券を集める。','location_e2_q103_pot'],
+  inn:['隣の食堂','仕込みの台に昨日の献立が残っている。','location_e2_q103_inn'],
+  bench:['運河沿いの腰掛け','配膳を待つ人が腰を下ろす場所。','location_e2_q103_bench'],
+  kitchen:['炊き出しの仕込み場','二店で鍋と食材を持ち寄れる調理場。','location_e2_q103_kitchen']
 },{nil:['見習いニル','pot','券と皿を数えて配膳する'],toma:['料理人トマ','pot','受け取る人の希望と明日の材料を確かめる'],host:['隣の食堂の女将','inn','店の仕事を保ちながら老人に食事を届けたい'],elder:['申請を待つ老人','bench','自分が頼んだ欄だけ代筆してもらいたい']},(s,scene)=>{
   const again={once:false};s.entity('form','elder');s.bool('asked').bool('paid').bool('stopped').bool('filed').bool('shared');
   scene('entry','pot',['nil','toma'],'ニルが一枚ずつ食券を光にかざした。最後の一枚だけ、裏から隣の食堂の献立が読める。トマは鍋を見た。「仕込みを分けるなら、調理場はうちが出すよ。でも、材料はどこかで帳尻を合わせないとね」',[O('source','隣の食堂を訪ねる','inn'),O('stop','券を照合する','stop')]);

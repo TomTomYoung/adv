@@ -1,12 +1,12 @@
 import {O,set,and,not,when} from '../../story-kit.mjs';
 import {canalQuest} from './canal-quarter.mjs';
 
-export default canalQuest(102,{
-  tower:['運河の鐘楼','吊った大鐘の下に手鈴と三つの準備札がある。'],
-  parlor:['遺族の控え所','列に添える果物を籠に詰めている。'],
-  inn:['鐘楼脇の宿','鐘の合図がよく聞こえる宿。','location_tavern'],
-  board:['運河の告知板','葬列の時刻を書き込める板。'],
-  lane:['葬列の並ぶ道','列の先から鐘楼の綱が見える。']
+const quest=canalQuest(102,{
+  tower:['運河の鐘楼','吊った大鐘の下に手鈴と三つの準備札がある。','location_e2_q102_tower'],
+  parlor:['遺族の控え所','列に添える果物を籠に詰めている。','location_e2_q102_parlor'],
+  inn:['鐘楼脇の宿','鐘の合図がよく聞こえる宿。','location_e2_q102_inn'],
+  board:['運河の告知板','葬列の時刻を書き込める板。','location_e2_q102_board'],
+  lane:['葬列の並ぶ道','列の先から鐘楼の綱が見える。','location_e2_q102_lane']
 },{rou:['鐘番ロウ','tower','行商人の家族が望む音で見送りたい'],family:['行商人の遺族','parlor','亡くした人を本人のために送りたい'],eda:['宿主エダ','inn','兵を呼んだ三打の記憶から自分で距離を取る']},(s,scene)=>{
   s.int('time',0,0,3,'準備に使った手数');s.bool('family').bool('inn').bool('notice');s.enum('sound','pending',['pending','bell','hand','silent']);
   const free={op:'lt',left:s.v('time'),right:3},tick=()=>set('time',{op:'add',args:[s.v('time'),1]});
@@ -25,3 +25,9 @@ export default canalQuest(102,{
   scene('farewell','lane',['rou','family'],'遺族が籠から果物を差し出した。ロウはそれを一つ受け取って、列に並んだ。',[O('walk','ともに見送る','@bell')]);
   return {bell:and(s.is('family'),s.is('sound','bell')),hand:s.is('sound','hand'),silent:s.is('sound','silent')};
 });
+
+for(const place of ['board','lane']){
+  const location=quest.locations['e2_q102_'+place];
+  location.storyBackdrop={quest:quest.id,flag:'notice',asset:location.background+'_posted',label:'掲示後'};
+}
+export default quest;

@@ -2,9 +2,9 @@ import {O,set,give,see,and,when} from '../../story-kit.mjs';
 import {canalQuest} from './canal-quarter.mjs';
 
 export default canalQuest(101,{
-  counter:['鍵屋の帳場','戸に下げた鈴と、夜番のための腰掛けがある。','location_shop'],
-  door:['鍵屋の裏口','通りから、閉店後の掛け金を見張れる。'],
-  bench:['鍵屋の作業台','引き出しの上に鍵やすりが並ぶ。','location_shop']
+  counter:['鍵屋の帳場','戸に下げた鈴と、夜番のための腰掛けがある。','location_e2_q101_counter'],
+  door:['鍵屋の裏口','通りから、閉店後の掛け金を見張れる。','location_e2_q101_door'],
+  bench:['鍵屋の作業台','引き出しの上に鍵やすりが並ぶ。','location_e2_q101_bench']
 },{
   mina:['鍵屋の娘ミナ','counter','自分の店を持ち、父が一人になることも気にかける'],
   garo:['鍵屋の父ガロ','door','娘を送り出す鍵を作りながら、店にいてほしいと願う']

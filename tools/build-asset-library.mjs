@@ -195,6 +195,10 @@ for (const [index,edition] of ['e1','e2'].entries()) {
   for (const [id,s] of entries(data.locations)) {
     const label='施設・'+title(s.name,id);
     image(s.background,label,s.name+'・背景');
+    if(s.storyBackdrop){
+      const {asset,label:state}=s.storyBackdrop;
+      image(asset,label+'／'+state,s.name+'・'+state);
+    }
     const state={mode:'town',townLocation:id};
     sound(fieldAmbience(data,state),label);
     const music=fieldMusic(data,state,'exploration');
