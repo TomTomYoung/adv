@@ -200,10 +200,11 @@ export class SceneView extends GameView{
         stage.style.setProperty('--cast-top',top*(1-scale)+'px');
         stage.style.setProperty('--cast-bottom',(sceneHeight-top)*(1-scale)+'px');
       }
-      if(model.dialog?.scene?.backdrop){
+      if(model.dialog?.scene?.backdrop||model.dungeon?.machine){
         // On short screens the party cards can sit just outside the HUD.
         const cards=hud.querySelector('.scene-party')?.getBoundingClientRect();
-        const overlap=Math.max(0,(cards?.bottom??0)-hud.getBoundingClientRect().bottom);
+        const notice=model.dungeon?.machine&&stage.clientWidth<761?hud.querySelector('.scene-notice')?.getBoundingClientRect():null;
+        const overlap=Math.max(0,Math.max(cards?.bottom??0,notice?.bottom??0)-hud.getBoundingClientRect().bottom);
         stage.style.setProperty('--field-party-overlap',overlap+'px');
       }
       if(model.dialog){

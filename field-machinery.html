@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>鉄胎の機関廟 ｜ 装置の見分け方</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--paper:#efe3c9;--gold:#edb765;--mint:#8be7d4;--line:#34444a}
+body{margin:0;background:#080e14;color:var(--paper);font:16px/1.8 system-ui,"Yu Gothic",sans-serif}
+main{max-width:1010px;margin:auto;padding:clamp(14px,4vw,52px) clamp(14px,4vw,36px)}
+header,footer,nav,#choices{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,footer{justify-content:space-between;font-size:14px}
+header{letter-spacing:.1em;color:var(--gold)}
+h1{font:600 clamp(23px,5vw,38px)/1.5 Georgia,"Yu Mincho",serif;margin:.65em 0 .6em;letter-spacing:.05em}
+a{color:var(--mint);text-underline-offset:4px}
+button{background:#131e26;color:#ddd9cb;border:1px solid var(--line);font:inherit;cursor:pointer;padding:7px 15px;border-radius:5px;min-height:44px}
+button:focus-visible,a:focus-visible{outline:3px solid white;outline-offset:2px}
+button:hover{border-color:var(--gold)}
+button[aria-pressed=true]{background:#efba74;color:#191916;border-color:var(--gold);font-weight:700}
+nav{margin:0 0 20px}
+nav button{flex:auto}
+#choices button[aria-pressed=true]{background:#133734;border-color:#61cec0;color:var(--mint)}
+#compare{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:9px;overflow:hidden}
+figure{margin:0;display:flex;flex-direction:column;align-items:center;padding:clamp(8px,2vw,18px) 3px 14px;background:radial-gradient(ellipse at center,#223745,#0e1923 75%)}
+canvas{display:block;width:min(100%,355px);height:auto;image-rendering:pixelated;filter:drop-shadow(0 9px 5px #0006)}
+figcaption{font-weight:650;font-size:clamp(13px,2.5vw,19px);color:var(--gold)}
+figure+figure figcaption{color:var(--mint)}
+#choices{margin-top:18px}
+#explain{min-height:3.6em;margin:14px 0 24px}
+footer{border-top:1px solid var(--line);padding-top:13px;color:#9cabb4}
+@media(max-width:540px){nav{display:grid;grid-template-columns:repeat(3,1fr)}button{padding:6px 8px;font-size:14px}header,footer{font-size:12px}nav,#choices{gap:6px}#explain{font-size:15px}}
+</style>
+<main>
+  <header><span>灯帰りの迷宮　／　鉄胎の機関廟</span><a href="index.html">本編へ</a></header>
+  <h1>装置の見分け方</h1>
+  <nav aria-label="装置を選ぶ"></nav>
+  <section id="compare" aria-label="最初の状態と選択した状態">
+    <figure><canvas width="160" height="120" aria-hidden="true"></canvas><figcaption></figcaption></figure>
+    <figure><canvas width="160" height="120" aria-hidden="true"></canvas><figcaption></figcaption></figure>
+  </section>
+  <div id="choices" role="group" aria-label="右の状態を選ぶ"></div>
+  <p id="explain" aria-live="polite"></p>
+  <footer><span>本編と同じ描画で比較します。セーブには影響しません。</span><a href="https://tomtomyoung.github.io/adv/doc/world/FIELD_MACHINERY.html">現場と操作手順</a></footer>
+</main>
+<script type="module">
+import {drawMachine} from './src/view/field-machinery.js';
+const detached=['detached','配線切断','台座の端子が離れています。配電盤を入れても、この装置には電気が届きません。部品を戻すと再接続できます。'];
+const catalog={
+  wiring:['放電壁',
+    ['fault','漏電中'],
+    ['fixed','絶縁済み・通電','第2版「聖痕の配線」で、仮灯を届けてから壁へ戻り、絶縁と通電試験を終えた状態です。二本の配線の傷を緑色の絶縁材が覆います。'],
+    ['outage','停電中','供給を止めると放電が消えます。釘と傷は残り、仮灯を診療室に届けて戻った段階でも修理は終わっていません。'],
+    ['fenced','柵で隔離・通電','巡礼者を迂回させた後の壁です。柵の向こうにはまだ放電が見えます。'],
+    ['scraped','表面のみ処置','焦げ跡だけを削った壁です。釘が絶縁を傷つけたままなので放電が続きます。']],
+  switchboard:['配電盤',
+    ['idle','停止'],
+    ['running','通電','レバーが上がり、左右の計器の針が振れます。門扉系統を入れると、接続中の門番も起動します。']],
+  door:['動力扉',
+    ['idle','閉鎖中'],
+    ['running','開放中','横木が外れ、左右の扉が開きます。配電盤の系統を切ると扉が閉じます。'],detached],
+  guardian:['門番機械',
+    ['idle','停止中'],
+    ['running','稼働中','頭が上がり、両目が点灯します。起動時や接近時には戦闘が始まります。戦闘中は戦闘画面を優先します。'],
+    ['defeated','撃破済み','面に亀裂が入り、頭が落ちます。撃破後も通電していれば動力を消費します。'],detached],
+  elevator:['昇降機',
+    ['idle','停止中'],
+    ['running','稼働中','かごの扉が開き、矢印が点灯します。必要動力は2です。乗るともう一方の層へ移動します。'],detached],
+  repair:['修復装置',
+    ['idle','停止中','',{remaining:3}],
+    ['running','稼働中・残り3回','十字が点灯します。両側の薬液の高さが、隊を回復できる残り回数を示します。',{remaining:3}],
+    ['running','残り2回','1回使用した状態です。別の層の修復装置にも同じ残り回数が表示されます。',{remaining:2}],
+    ['running','残り1回','もう1回使うと、今回の探索では両方の層で使い切ります。',{remaining:1}],
+    ['spent','使用済み・残り0回','管が空になり十字に斜線が付きます。下の通電灯は点いたままです。',{remaining:0}],
+    [...detached,{remaining:3}]]
+};
+const nav=document.querySelector('nav'),row=document.querySelector('#choices');
+const figures=document.querySelectorAll('figure');
+function show(figure,kind,[mode,label,,extra]){
+  const live=!['outage','idle','detached'].includes(mode);
+  drawMachine(figure.querySelector('canvas').getContext('2d'),{kind,mode,live,defeated:mode==='defeated',limit:3,...extra});
+  figure.querySelector('figcaption').textContent=label;
+}
+function option(parent,label,activate){
+  const b=document.createElement('button');b.type='button';b.textContent=label;
+  b.onclick=()=>{for(const el of parent.children)el.setAttribute('aria-pressed',String(el===b));activate();};
+  parent.append(b);return b;
+}
+for(const [kind,[name,original,...states]] of Object.entries(catalog)){
+  option(nav,name,()=>{
+    show(figures[0],kind,original);row.replaceChildren();
+    for(const state of states)option(row,state[1],()=>{
+      show(figures[1],kind,state);
+      document.querySelector('#explain').textContent=state[2];
+    });
+    row.firstElementChild.click();
+  });
+}
+nav.firstElementChild.click();
+</script>
+</html>

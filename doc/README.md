@@ -1,5 +1,7 @@
 # adv ドキュメント
 
+[機関廟の装置と放電壁の見分け方](world/FIELD_MACHINERY.md) ／ [停止・稼働・修理前後を見比べる](https://tomtomyoung.github.io/adv/field-machinery.html)
+
 [デザイン資料](design/README.md)
 
 2026年12月17日更新。作品版1.34.0。[PR #492](https://github.com/TomTomYoung/adv/pull/492)を[masterのc93525f](https://github.com/TomTomYoung/adv/commit/c93525f3c21ef54cc6b09e53c46fa34a61615579)に統合し、[公開版](https://tomtomyoung.github.io/adv/)に反映しました。
