@@ -2,21 +2,25 @@
 
 [デザイン資料](design/README.md)
 
-現行説明の照合日: 2026-11-05。作品版1.34.0。[現在の状態](CURRENT_STATUS.md)、[現行仕様](SPEC.md)、[採用仕様と次工程](HANDOFF.md)、[浅層工房と封蝋](dungeons/SHALLOW_WORKSHOP.md)から確認してください。実施時点の履歴は[検証記録](development/PROGRESS.md)、整理前の本文は[保存原文](legacy/2026-10-20/README.md)に分けます。
+2026年12月17日更新。作品版1.34.0。[PR #492](https://github.com/TomTomYoung/adv/pull/492)を[masterのc93525f](https://github.com/TomTomYoung/adv/commit/c93525f3c21ef54cc6b09e53c46fa34a61615579)に統合し、[公開版](https://tomtomyoung.github.io/adv/)に反映しました。
 
-[旧100件の人物・出演監査](scenarios/RELOCATED_CAST_AUDIT.md)：753場面の自動集計と、q031〜q040・q131〜q140・q061〜q070・q161〜q166の36件・227場面の精読を記録しています。出演根拠あり145場面・特定人物の同席根拠なし82場面、未精読526場面です。接続済み65役は専用画44役（給仕人形1役を含む）、既存肖像の再利用2役、集団と人数未確定の呼称19役です。
+第2版は6拠点・432地点・94マップ・20迷宮定義・300依頼です。初版は16地点・56マップ・13迷宮・210依頼を保持します。[全432地点の背景と進行差分](world/TOWN_BACKGROUNDS.md)から各画像と用途を開けます。[公開時の検証記録](development/PROGRESS.md)に旧セーブと配布画像の照合結果があります。
 
-q165では商人リナの専用画を全7場面、魔術師イルの既存肖像を同席する4場面へ接続しました。非公開の相談と補給店にはリナだけが同行し、物語上の同行と出撃隊への参加を分けます。q166の全6場面も精読済みで、未接続候補はルウ・師・試験官・荷担ぎの4役です。次はこの4役の表示とq167の出演監査です。[人物画と旧セーブ対応](scenarios/RELOCATED_CHARACTER_ART.md)、[採用仕様と次工程](HANDOFF.md)を参照してください。
+[現在の状態](CURRENT_STATUS.md)、[現行仕様](SPEC.md)、[採用仕様と次工程](HANDOFF.md)、[浅層工房と封蝋](dungeons/SHALLOW_WORKSHOP.md)から確認してください。実施時点の履歴は[検証記録](development/PROGRESS.md)、整理前の本文は[保存原文](legacy/2026-10-20/README.md)に分けます。
+
+[旧100件の人物・出演監査](scenarios/RELOCATED_CAST_AUDIT.md)を更新しました。旧100依頼の753場面はすべて精読済みです。出演根拠のある512場面に212役を接続しました。残る241場面は特定人物の同席を裏付ける記述がなく、出演欄を空にしています。役数には集団の呼称や既存肖像の再利用を含みます。
+
+[人物画と旧セーブ対応](scenarios/RELOCATED_CHARACTER_ART.md)では、呼称だけを表示する役、専用画のある役、既存の肖像を使う役の違いを確認できます。制作の引き継ぎは[採用仕様と次工程](HANDOFF.md)を参照してください。
 
 ## 現在の実装と続く設計
 
-[シナリオの版切替](scenarios/SCENARIO_EDITIONS.md)を実装しました。新規開始の初期設定は最新版（第2版）、旧セーブは初版として再開します。版ごとに自動保存・手動3枠・進行全体を分離し、q001をGAMEBOOKのv1.2bで改稿しました。礼拝堂・沈没城・観測所・書庫・機関廟の旧100件は本文を保って現場接続を改訂し、残る109件は初版を継承し、[仲間連作80件](scenarios/editions/e2/COMPANION_QUESTS.md)を追加しました。[国境宿場の新作10件](scenarios/editions/e2/ODDLAND_FIRST_TEN.md)も実装し、第2版は合計300件です。
+[シナリオの版切替](scenarios/SCENARIO_EDITIONS.md)を実装しました。新規開始の初期設定は最新版（第2版）、旧セーブは初版として再開します。版ごとに自動保存・手動3枠・進行全体を分離し、q001をGAMEBOOKのv1.2bで改稿しました。初版の210依頼に[仲間連作80件](scenarios/editions/e2/COMPANION_QUESTS.md)と[国境宿場の新作10件](scenarios/editions/e2/ODDLAND_FIRST_TEN.md)が加わります。第2版は全300依頼に現場への移動を接続しました。初版で実移動に対応するのはq001〜q004とq201〜q210です。[最後の36依頼の接続](development/REMAINING_FIELD_ROUTES.md)も参照してください。
 
-[オッドランドの越境](world/ODDLAND_ACCESS_DESIGN.md)と[学術都市サロメ](world/SALOME_DESIGN.md)を設計し、国境・三街道・高台街道・各地の施設と現場を第2版へ実装しました。[越境実装](world/ODDLAND_ACCESS_IMPLEMENTATION.md)、[サロメ実装](world/SALOME_ACCESS_IMPLEMENTATION.md)、[旧100件の個別現場・帰路](dungeons/REGIONAL_RELOCATION_WORK.md)を参照してください。PR #143までの現行第2版は86マップ・20迷宮定義・300件、6独立拠点・151ロケーションです。初版は56マップ・13迷宮・210件を保持します。旧100件は礼拝堂・沈没城・観測所・書庫・機関廟各20件で、旧改訂2の受注済み・完了済み経路を保持し、新規受注分へ現場接続を適用します。
+[オッドランドの越境](world/ODDLAND_ACCESS_DESIGN.md)と[学術都市サロメ](world/SALOME_DESIGN.md)を設計し、国境・三街道・高台街道・各地の施設と現場を第2版へ実装しました。[越境実装](world/ODDLAND_ACCESS_IMPLEMENTATION.md)、[サロメ実装](world/SALOME_ACCESS_IMPLEMENTATION.md)、[旧100件の個別現場・帰路](dungeons/REGIONAL_RELOCATION_WORK.md)を参照してください。旧100件は礼拝堂・沈没城・観測所・書庫・機関廟の各20件です。改訂前に受注した依頼と完了済みの依頼の経路を保ち、新規受注分に現場接続を適用します。
 
-[サロメ新規100企画](scenarios/SALOME_100_QUEST_DESIGN.md)、[オッドランド100企画](scenarios/ODDLAND_100_QUEST_DESIGN.md)、[三地域の条件付き配分](scenarios/REGIONAL_QUEST_ALLOCATION.md)、[移設調査](dungeons/ODDLAND_RELOCATION_AUDIT.md)、[移設前の基準検証](dungeons/REGIONAL_RELOCATION_CHECK.md)、[2職・2人の候補](battle/SALOME_CLASSES_AND_CHARACTERS_DESIGN.md)は設計・検証資料です。次は旧100件の移設採否と配分を確定し、残る地域新作へ進みます。PR #135で実施した一度限りの旧e2互換切断を繰り返さず、現在の保存改訂2・地理版2と初版を維持します。
+[サロメ新規100企画](scenarios/SALOME_100_QUEST_DESIGN.md)、[オッドランド100企画](scenarios/ODDLAND_100_QUEST_DESIGN.md)、[三地域の条件付き配分](scenarios/REGIONAL_QUEST_ALLOCATION.md)、[移設調査](dungeons/ODDLAND_RELOCATION_AUDIT.md)、[移設前の基準検証](dungeons/REGIONAL_RELOCATION_CHECK.md)、[2職・2人の候補](battle/SALOME_CLASSES_AND_CHARACTERS_DESIGN.md)は設計・検証資料です。旧100件の現場接続は完了し、地域別の新作企画は実装数に含めていません。PR #135で実施した一度限りの旧e2互換切断を繰り返さず、現在の保存改訂2・地理版2と初版を維持します。
 
-[不足素材台帳](world/ASSET_BACKLOG.md)と[町・シーンの切替候補](world/SCENE_SWITCH_PLAN.md)を現行データから整理しました。5拠点の専用到着背景を接続し、151ロケーションの背景は13種になりました。[屋外21区画の描画](world/OUTDOOR_APPEARANCE.md)も分離しました。[室内・水中9区画](world/INDOOR_APPEARANCE.md)も専用描画へ分離し、追加30マップの基本描画が揃いました。残る施設背景の共用、個別現場差分、個人NPCの人物画完備と集団名だけの表示、旧100件753場面中614場面のcast空を区別しています。[国境第一群の素材詳細](world/ODDLAND_ASSETS.md)も更新しました。[国境全22人の専用画](scenarios/ODDLAND_CHARACTER_ART.md)を接続済みです。q300も既存画を共用し、第一群10件の全88場面・21結末を表示検査に含めました。次は旧100件の人物と出演、施設背景、探索中の個別装置や作業状態の差分です。新しい独立拠点や局所シーンの追加は提案段階です。
+[不足素材台帳](world/ASSET_BACKLOG.md)と[町・シーンの切替候補](world/SCENE_SWITCH_PLAN.md)では、施設の通常背景、選択後の変化、地図上の探索景観を分けて扱います。通常背景は432地点に各1枚です。選択や作業の結果で絵が変わる12地点には、別に14枚の差分があります。[屋外21区画](world/OUTDOOR_APPEARANCE.md)と[室内・水中9区画](world/INDOOR_APPEARANCE.md)は探索景観の制作記録です。[国境第一群の素材詳細](world/ODDLAND_ASSETS.md)と[国境全22人の専用画](scenarios/ODDLAND_CHARACTER_ART.md)も参照できます。
 
 [ショップ・スキル屋と旅支度](ui/SHOP_AND_PREPARATIONS.md)では、商品購入・独立施設のスキル屋・旅道具店の補給工房を分離しました。商品一覧と技能一覧はそれぞれ固定領域内をスクロールします。
 
@@ -32,7 +36,7 @@ q165では商人リナの専用画を全7場面、魔術師イルの既存肖像
 
 [ランダム生成器](dungeons/DUNGEON_GENERATION.md)は地形・セルの生成と[実ゲーム試遊](../dungeon-generation-preview.html)に対応します。階層別環境、仕掛け生成と成立検査、候補の保管・比較・採用、原稿一式出力は未完了です。
 
-原稿の編集は[統合マップ編集](../config/map.html)と[編集仕様・正本の案内](authoring/README.md)へ進みます。設定JSONは237件で、ゲーム用JSONと文書は正本から生成します。
+原稿の編集は[統合マップ編集](../config/map.html)と[編集仕様・正本の案内](authoring/README.md)へ進みます。設定JSONは239件で、ゲーム用JSONと文書は正本から生成します。
 
 ## 分野別の入口
 

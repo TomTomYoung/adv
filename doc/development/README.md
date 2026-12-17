@@ -1,5 +1,7 @@
 # 保守・検証記録
 
+[第2版の全432地点の背景](../world/TOWN_BACKGROUNDS.md) ／ [公開結果](PROGRESS.md) ／ [旧セーブ782件・画面3,414条件・公開ファイル195件の検査方法](TEST_OVERVIEW.md)
+
 [残り36件の現場・費用・戦闘・旧受注](REMAINING_FIELD_ROUTES.md)
 
 [川渡し場 q114「二人分の通行料」の実演・料金・渡河中の分身](Q114_WORLD_ROUTE.md)
