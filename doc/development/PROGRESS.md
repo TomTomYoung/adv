@@ -1,5 +1,15 @@
 # 検証結果と残作業
 
+## 2026年12月17日　通常背景432地点の公開確認
+
+[PR #492](https://github.com/TomTomYoung/adv/pull/492)を[masterのc93525f](https://github.com/TomTomYoung/adv/commit/c93525f3c21ef54cc6b09e53c46fa34a61615579)に統合し、[公開版](https://tomtomyoung.github.io/adv/)に反映しました。最後に広場を共用していた37依頼の185地点を更新し、専用背景のある地点が247から432になりました。通常背景は432地点に各1枚です。選択や作業の結果で絵が変わる12地点には、別に14枚の差分があります。
+
+[PRの最終検査](https://github.com/TomTomYoung/adv/pull/492/checks)は74件すべて成功しました。q188・q190で時間切れが起きたため、オッドランドの該当ジョブの制限を15分から25分に延ばしました。試験項目は削除していません。統合後の[本編](https://github.com/TomTomYoung/adv/actions/runs/49940248986)・[現場](https://github.com/TomTomYoung/adv/actions/runs/49940248814)・[Pages配信](https://github.com/TomTomYoung/adv/actions/runs/49940245261)も成功しました。
+
+公開時の `npm run check` は6,996件成功、失敗・取消・スキップは各0件です。旧セーブ782件はすべて再保存時の文字列が一致し、両表示で3,414画面条件を検査しました。公開ファイル195件はすべて指紋が一致しました。[検査方法と再試行の記録](TEST_OVERVIEW.md)と[全地点の背景](../world/TOWN_BACKGROUNDS.md)を参照してください。
+
+今後の候補は修理・稼働・封鎖で変わる装置の表示と、地図上の同じ道から訪ねる家の戸口の描き分けです。
+
 ## 運河通り q101〜q105
 
 5件の15結末を51場面・49旅程で接続しました。122経路を3編成・2レベル・2開始地点で試遊しました。[分岐と旧受注](Q101_Q105_WORLD_ROUTES.md)

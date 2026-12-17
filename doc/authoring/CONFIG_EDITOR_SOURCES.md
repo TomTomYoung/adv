@@ -1,8 +1,10 @@
 # 編集対象JSONと正本の対応
 
-更新日: 2026-10-20。設定編集UIの対象は `config/` 配下の237原稿JSONです。[使い方と仕様](CONFIG_EDITORS.md)、[全237件のPages URL](CONFIG_EDITOR_URLS.md)、[文書索引](../README.md)。
+更新日: 2026-12-17。設定編集UIの対象は `config/` 配下の239原稿JSONです。[使い方と仕様](CONFIG_EDITORS.md)、[全239件のPages URL](CONFIG_EDITOR_URLS.md)、[文書索引](../README.md)。
 
 魔物別宝箱の正本は [battle-rewards.json](../../config/battle-rewards.json)、編集画面は [battle-rewards.html](../../config/battle-rewards.html) です。各魔物の品と0〜1の確率を編集し、build:dungeonsでdata/enemies.jsonへ反映します。
+
+[音・戦闘演出](../../config/battle-presentation.html)は[battle-presentation.json](../../config/battle-presentation.json)、[魔物の習性](../../config/monster-habits.html)は[monster-habits.json](../../config/monster-habits.json)を編集します。直下16件・迷宮13件・依頼配置210件で計239件です。
 
 ## 統合マップ画面の出力先
 
