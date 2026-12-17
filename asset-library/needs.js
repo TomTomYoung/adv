@@ -106,6 +106,67 @@ export const needs=[
   ['人物・背景','宮廷裏門から出港桟橋へ','実装済み','裏門と港を見渡す高台、宮廷の通用口、路地、市場、厨房、乗船口。',[
     'location_e2_q115_district','location_e2_q115_gate','location_e2_q115_alley','location_e2_q115_market',
     'location_e2_q115_kitchen','location_e2_q115_port']],
+  ['人物・背景','雪の帰り道と老騎士の家','実装済み','雪山から鳥旗をたどる帰路と、馬車の庭から家の墓地へ続く道。',[
+    'location_e2_q116_district','location_e2_q116_town','location_e2_q116_camp','location_e2_q116_home',
+    'location_e2_q117_district','location_e2_q117_yard','location_e2_q117_gate','location_e2_q117_grave']],
+  ['人物・背景','測量隊と商隊と巡礼団','実装済み','救助綱の杭と川の高岸、夜番の丘と迂回路、巡礼の休み石と山の聖門。',[
+    'location_e2_q118_district','location_e2_q118_watch','location_e2_q118_line','location_e2_q118_ridge',
+    'location_e2_q118_bank','location_e2_q119_district','location_e2_q119_camp','location_e2_q119_hill',
+    'location_e2_q119_guard','location_e2_q119_parley','location_e2_q119_detour','location_e2_q120_district',
+    'location_e2_q120_head','location_e2_q120_rear','location_e2_q120_rest','location_e2_q120_rise',
+    'location_e2_q120_gate']],
+  ['人物・背景','二つの渡しと白い板','実装済み','舟腹の白線や足跡を数える桟橋から下の渡しまで。廃坑の川辺では返済窓口や質屋をたどれます。',[
+    'location_e2_q114_pier','location_e2_q114_scale','location_e2_q114_ward','location_e2_q114_boat',
+    'location_e2_q114_far','location_e2_q114_lower','location_e2_white_debt_bank','location_e2_white_debt_desk',
+    'location_e2_white_debt_pawn','location_e2_white_debt_door']],
+  ['人物・背景','牧場から飛竜の谷へ','実装済み','羊と鹿の道標から牧場の母屋と狼の通り道へ。飛竜の谷では野営地から巣と退路を見比べられます。',[
+    'location_e2_field_road_3','location_e2_q121_district','location_e2_q121_entry','location_e2_q121_talk',
+    'location_e2_q121_fence','location_e2_q121_hunt','location_e2_q121_report','location_e2_q122_district',
+    'location_e2_q122_entry','location_e2_q122_route','location_e2_q122_lure','location_e2_q122_nest',
+    'location_e2_q122_escape']],
+  ['人物・背景','避難橋と双子猪の村と角獣の斜面','実装済み','雨の城門と橋、二人の猟師の作業台、角獣の抜け道と畑の見張り台。',[
+    'location_e2_q123_district','location_e2_q123_entry','location_e2_q123_gate','location_e2_q123_bridge',
+    'location_e2_q123_chase','location_e2_q124_district','location_e2_q124_entry','location_e2_q124_left',
+    'location_e2_q124_right','location_e2_q124_owner','location_e2_q124_report','location_e2_q125_district',
+    'location_e2_q125_entry','location_e2_q125_after','location_e2_q125_village','location_e2_q125_crossing',
+    'location_e2_q125_field']],
+  ['人物・背景','狩猟祭と封印場と苔冠の洞道','実装済み','木彫りの獲物が並ぶ祭、傭兵組合と封印場、鎧商の倉、前哨地、苔むした坑道。',[
+    'location_e2_q126_district','location_e2_q126_entry','location_e2_q126_food','location_e2_q126_rules',
+    'location_e2_q126_last','location_e2_q126_hunt','location_e2_q126_show','location_e2_q127_district',
+    'location_e2_q127_entry','location_e2_q127_terms','location_e2_q127_seal','location_e2_q128_district',
+    'location_e2_q128_entry','location_e2_q128_test','location_e2_q128_heirloom','location_e2_q128_swarm',
+    'location_e2_q129_district','location_e2_q129_entry','location_e2_q129_plan','location_e2_q129_front',
+    'location_e2_q130_district','location_e2_q130_entry','location_e2_q130_crown','location_e2_q130_holes']],
+  ['人物・背景','領都の式典と密書の道','実装済み','商館通りから領主館の舞台裏、使者の発着所、伯爵家の披露宴、保管庫と反乱軍の連絡所へ。',[
+    'location_e2_field_road_6','location_e2_q151_district','location_e2_q151_entry','location_e2_q151_stage',
+    'location_e2_q151_danger','location_e2_q151_hall','location_e2_q152_district','location_e2_q152_entry',
+    'location_e2_q152_plan','location_e2_q152_decoy','location_e2_q152_delivery','location_e2_q153_district',
+    'location_e2_q153_entry','location_e2_q153_daughter','location_e2_q153_hall','location_e2_q153_exit',
+    'location_e2_q154_district','location_e2_q154_entry','location_e2_q154_keeper','location_e2_q154_vault',
+    'location_e2_q155_district','location_e2_q155_entry','location_e2_q155_judge','location_e2_q155_rescue']],
+  ['人物・背景','使節の港と影武者の回廊','実装済み','使節の退避所と桟橋、王宮の支度部屋、商会の引き継ぎ、二隊の調査地、密偵長の執務棟。',[
+    'location_e2_q156_district','location_e2_q156_entry','location_e2_q156_terms','location_e2_q156_boat',
+    'location_e2_q157_district','location_e2_q157_entry','location_e2_q157_form','location_e2_q157_court',
+    'location_e2_q158_district','location_e2_q158_entry','location_e2_q158_handoff','location_e2_q158_exit',
+    'location_e2_q159_district','location_e2_q159_entry','location_e2_q159_left','location_e2_q159_right',
+    'location_e2_q159_solo','location_e2_q160_district','location_e2_q160_entry','location_e2_q160_cell',
+    'location_e2_q160_safe','location_e2_q160_exit']],
+  ['人物・背景','勇者の関所と祈りの谷','実装済み','帰還の街道から関所、依頼板が空いた町、護符の明かりが変わる谷へ。',[
+    'location_e2_field_road_10','location_e2_q191_district','location_e2_q191_entry','location_e2_q191_purpose',
+    'location_e2_q191_pass','location_e2_q192_district','location_e2_q192_entry','location_e2_q192_shop',
+    'location_e2_q192_bridge','location_e2_q192_kitchen','location_e2_q192_roles','location_e2_q193_district',
+    'location_e2_q193_entry','location_e2_q193_consent','location_e2_q193_clinic','location_e2_q193_home']],
+  ['人物・背景','巨獣の背と魔灰の農村','実装済み','動く町と塩場、灰の中の菌の畑と配給所、広場の英雄像と救助者たちの集会所。',[
+    'location_e2_q194_district','location_e2_q194_entry','location_e2_q194_talk','location_e2_q194_salt',
+    'location_e2_q194_landing','location_e2_q195_district','location_e2_q195_entry','location_e2_q195_fuel',
+    'location_e2_q195_deliver','location_e2_q195_store','location_e2_q196_district','location_e2_q196_entry',
+    'location_e2_q196_names','location_e2_q196_fund']],
+  ['人物・背景','封印石と時計塔と帰還の灯','実装済み','名を刻まない封印、三つ辻、時計師の町を経て、帰還印の灯が結ぶ二軒へ。',[
+    'location_e2_q197_district','location_e2_q197_entry','location_e2_q197_consent','location_e2_q197_stone',
+    'location_e2_q198_district','location_e2_q198_entry','location_e2_q198_ridge','location_e2_q198_well',
+    'location_e2_q198_carve','location_e2_q199_district','location_e2_q199_entry','location_e2_q199_future',
+    'location_e2_q199_council','location_e2_q199_tower','location_e2_q200_district','location_e2_q200_entry',
+    'location_e2_q200_lighthouse','location_e2_q200_river','location_e2_q200_household','location_e2_q200_reply']],
   ['人物・背景','修理・稼働・封鎖の小物差分','新規候補','水門の修理前後、工房の作業台、関所の検査器具・登録札。操作前後で変わった箇所を見せます。',['location_waterway_checkpoint']],
   ['人物・背景','ミニマップの地形・扉・罠・灯火','実装済み','地形と現在位置、扉の開閉、松明の点灯・消灯を示します。',['assets/images/map/player.svg','assets/images/map/door-open.svg','assets/images/map/trap.svg','assets/images/map/torch-lit.svg']]
 ];

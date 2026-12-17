@@ -29,7 +29,8 @@ const {entries:oddlandSites,variants:oddlandVariants}=await read('assets/source/
 const {entries:royalSites,variants:royalVariants}=await read('assets/source/world-locations/royal-harbor-2026-12-16.json');
 const {entries:salomeSites,variants:salomeVariants}=await read('assets/source/world-locations/salome-2026-12-17.json');
 const {entries:passSites}=await read('assets/source/world-locations/mine-and-passes-2026-12-17.json');
-const art=[...town,...posts,...districts,...canalSites,...variants,...companionSites,...plateauSites,...oddlandSites,...oddlandVariants,...royalSites,...royalVariants,...salomeSites,...salomeVariants,...passSites];
+const {entries:returnSites}=await read('assets/source/world-locations/return-roads-2026-12-17.json');
+const art=[...town,...posts,...districts,...canalSites,...variants,...companionSites,...plateauSites,...oddlandSites,...oddlandVariants,...royalSites,...royalVariants,...salomeSites,...salomeVariants,...passSites,...returnSites];
 const {entries:archive}=await read('assets/legacy/2026-12-13/manifest.json');
 const locations=await read('config/locations.json');
 const second=await loadContent(read,{edition:'e2'});
@@ -125,7 +126,31 @@ const passFormer={
   e2_q113_bed:'square',e2_q113_home:'square',e2_crown_registry:'guild',e2_crown_archive:'guild',
   e2_wagon_pass:'square',e2_snow_road:'square'
 };
-const secondOnly={...districtFormer,...canalFormer,...companionFormer,...plateauFormer,...oddlandFormer,...royalFormer,...salomeFormer,...passFormer};
+const returnFormer=Object.fromEntries(returnSites.map(site=>[site.id,'square']));
+const secondOnly={...districtFormer,...canalFormer,...companionFormer,...plateauFormer,...oddlandFormer,...royalFormer,...salomeFormer,...passFormer,...returnFormer};
+
+test('all second-edition town backgrounds are unique and district introductions differ from their stops',async()=>{
+  const {files:shippedBackgrounds}=await read('assets/manifest.json');
+  const locations=Object.values(second.locations);
+  const files=locations.map(site=>second.assets.images[site.background]);
+  assert.equal(returnSites.length,185);
+  assert.equal(locations.length,432);
+  assert.ok(files.every(Boolean));
+  assert.equal(new Set(files).size,locations.length);
+  const images=new Map(shippedBackgrounds.map(entry=>[entry.file,entry.sha256]));
+  const hashes=files.map(path=>images.get(path));
+  assert.ok(hashes.every(Boolean));
+  assert.equal(new Set(hashes).size,locations.length);
+  for(const {id} of returnSites){
+    const site=second.locations[id];
+    assert.ok(site.description?.trim(),id);
+    if(id.endsWith('_district')){
+      const stops=locations.filter(stop=>stop.parent===id);
+      assert.ok(stops.length,id);
+      for(const stop of stops)assert.notEqual(site.description,stop.description,id);
+    }
+  }
+});
 
 test('the plateau and its 17 facilities have distinct views and each town has its own five service backgrounds',()=>{
   const sites=Object.values(second.locations).filter(l=>l.parent==='oddland_plateau');
@@ -214,6 +239,8 @@ test('town artwork matches its source, authoring data and deployed files',async(
 test('legacy originals are intact, excluded from gameplay and linked to all replacements in both directions',async()=>{
   const runtime=await read('runtime.json');
   const catalog=new Map((await read('asset-library/catalog.json')).items.map(row=>[row.path,row]));
+  assert.equal(catalog.get('assets/images/locations/e2_q125_district.webp').name,'角獣の斜面・入口・背景');
+  assert.equal(catalog.get('assets/images/locations/e2_q125_after.webp').name,'角獣の斜面・現場・背景');
   const current=new Set([...art.map(e=>e.file),...MAP_ASSETS.map(mapAssetPath)]);
   const shipped=new Map((await read('assets/manifest.json')).files.map(entry=>[entry.file,entry.sha256]));
   assert.equal(archive.length,29);

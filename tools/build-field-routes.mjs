@@ -6,9 +6,9 @@ import {fieldDistricts,regionRoads} from '../authoring/editions/e2/field-routes/
 import {buildPreservedWorldFile,compilePreservedWorldQuest} from './preserved-world-quest.mjs';
 
 const ns='field';
-const district=(id,parent,name,description)=>({id,parent,name,description,links:[],background:'location_square'});
+const district=(id,parent,name,description)=>({id,parent,name,description,links:[],background:'location_'+id});
 const regionId=region=>'e2_field_road_'+region;
-const regions=Object.entries(regionRoads).map(([region,[parent,name]])=>district(regionId(region),parent,name,name+'の各地区へ向かう。'));
+const regions=Object.entries(regionRoads).map(([region,[parent,name,description]])=>district(regionId(region),parent,name,description));
 const districts=[...escortDistricts,...regions];
 function adapt(original,plan){
   const {id,region,model,outcomes}=original,{name,sites,guides,work}=plan;
@@ -27,7 +27,7 @@ function adapt(original,plan){
     locals.terms=['civilians'];locals.boat=['civilians'];escort.push('termsResident');
   }
   if(id==='q158'){locals.entry=[];escort.push('entryResident');}
-  districts.push(district(parent,regionId(region),name,sites.entry[1]));
+  districts.push(district(parent,regionId(region),name,plan.description));
   const stops=Object.fromEntries(Object.entries(sites).map(([key,[label,description]])=>[key,[label,description]]));
   return facilityQuest(plan.number,parent,stops,people,(s,scene)=>{
     if(id==='q156')s.story.entities.civilians.kind='group';

@@ -13,7 +13,7 @@ const world = Object.fromEntries(Object.keys(sites).map(key=>[key,{kind:'town',l
 export function extendWhiteDebtGeography(bundle) {
   for(const [key,[name,parent,description]] of Object.entries(sites)){
     const location=id(key);
-    bundle.additions.locations[location]={id:location,name,parent,links:[],background:'location_square',description};
+    bundle.additions.locations[location]={id:location,name,parent,links:[],background:'location_'+location,description};
   }
 }
 

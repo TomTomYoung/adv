@@ -3,9 +3,9 @@ import {connectWorld} from '../../world-story-kit.mjs';
 
 export function facilityQuest(number,parent,sites,people,author){
   const id='q'+number,locations={},characters={},world={},places={};
-  for(const [key,[name,description,background='location_square']] of Object.entries(sites)){
+  for(const [key,[name,description,background]] of Object.entries(sites)){
     const location='e2_'+id+'_'+key;
-    locations[location]={id:location,parent,name,description,background,links:[]};
+    locations[location]={id:location,parent,name,description,background:background??'location_'+location,links:[]};
     places[key]=name;world[key]={kind:'town',location};
   }
   for(const [who,[name,place,goal]] of Object.entries(people)){
