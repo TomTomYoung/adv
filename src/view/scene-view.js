@@ -152,7 +152,10 @@ export class SceneView extends GameView{
       toggle.dataset.focus='dungeon-window-toggle';toggle.setAttribute('aria-pressed',String(this.windowsHidden));toolbar.append(toggle);
     }
     header.append(place,toolbar);hud.append(header);
-    const status=make('div','scene-status');status.append(make('span','',`${model.gold} G`));if(model.expedition)status.append(make('span','',`技能宝石 ${model.expedition.gems}`));
+    const status=make('div','scene-status');
+    // Air must remain readable without adding a page to the exploration commands.
+    if(model.dungeon?.airStatus&&!model.battle)status.append(make('span','scene-air',model.dungeon.airStatus));
+    status.append(make('span','',`${model.gold} G`));if(model.expedition)status.append(make('span','',`技能宝石 ${model.expedition.gems}`));
     if(model.tracked){const q=button(`${model.tracked.title}：${model.tracked.destination?.label??''}`,()=>this.openPanel('journal'),'scene-objective');status.append(q);}hud.append(status);
     if(model.battle){
       const holder=make('div');super.battle(holder,model);
@@ -165,9 +168,7 @@ export class SceneView extends GameView{
         this.dialog(dock,{type:'description',text:content.querySelector('.location-description').textContent});
         const commands=content.querySelector('.location-choices');commands.classList.add('scene-town-commands');dock.append(commands);
       }else{
-        const here=model.dungeon.here.map(o=>o.name).join(' / '),notice=model.dungeon.surfaceNotice?.text;
-        const lines=model.dungeon.systems?.some(s=>s.kind==='air_supply')?[notice,here]:[here||'灯の届く通路が続いている。',notice];
-        const text=lines.filter(Boolean).join('\n');
+        const text=[model.dungeon.here.map(o=>o.name).join(' / ')||'灯の届く通路が続いている。',model.dungeon.surfaceNotice?.text].filter(Boolean).join('\n');
         this.dialog(dock,{type:'description',text});this.commandWindow(dock,model.commands);
       }
     }

@@ -287,7 +287,8 @@ export class GameView {
   explore(parent,m){
     this.scene(parent,m);const section=node('div','panel-content exploration-content');
     section.append(node('p','location-text',m.dungeon.here.length?m.dungeon.here.map(o=>o.name).join(' / '):'灯の届く通路が続いている。足元と正面に注意して進む。'));
-    if(m.dungeon.surfaceNotice){const info=node('div','surface-notice');info.append(node('p','',m.dungeon.surfaceNotice.text));section.append(info);}
+    const notice=[m.dungeon.airStatus,m.dungeon.surfaceNotice?.text].filter(Boolean).join(' ／ ');
+    if(notice){const info=node('div','surface-notice');info.append(node('p','',notice));section.append(info);}
     this.commandWindow(section,m.commands);
     if(m.dungeon.currentCube){const c=m.dungeon.currentCube;section.append(node('p','voxel-current',`高さ ${m.dungeon.z} ／ ${c.waterLabel}`));section.append(node('p','muted',c.neighbors.map(n=>`${{north:'北',east:'東',south:'南',west:'西',up:'上',down:'下'}[n.side]}：${n.kind}${!n.passage?'・境界壁':''}${n.support?'・支持面':''}`).join(' ／ ')));}
     const log=node('div','travel-log');log.append(node('span','eyebrow','直近の記録'));for(const line of m.log.slice(-3))log.append(node('p','',line));section.append(log);parent.append(section);

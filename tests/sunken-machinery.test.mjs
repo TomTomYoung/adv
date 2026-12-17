@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {newGame} from './helpers.mjs';
 import {ready,go,start,choose,drain,walk} from './royal-helpers.mjs';
 import {installDOM} from './view-dom.mjs';
+import {replaceView} from '../src/view/view-layout.js';
 import {mapSection} from '../src/view/minimap.js';
 import {projectGame} from '../src/application/projection.js';
 
@@ -48,10 +49,10 @@ test('each of the four air stations opens only its own passage and survives relo
 
 test('air count distinguishes a refill point, the newly opened passage and underwater travel',()=>{
   const g=ready();go(g,site(1,2));
-  assert.match(projectGame(g).dungeon.surfaceNotice.text,/空気 35\/36　水中/);
+  assert.match(projectGame(g).dungeon.airStatus,/空気 35\/36　水中/);
   assert.equal(g.dispatch(raise('float_1_1')),false);
   assert.ok(g.dispatch(raise('float_1_0')));drain(g);
-  assert.match(projectGame(g).dungeon.surfaceNotice.text,/空気 36\/36　補給地点/);
+  assert.match(projectGame(g).dungeon.airStatus,/空気 36\/36　補給地点/);
   assert.ok(air(g).actions[0].enabled);
   walk(g,2,2);assert.equal(machine(g),undefined);
   assert.match(air(g).airStatus,/36\/36　水上/);assert.equal(air(g).actions[0].enabled,false);
@@ -115,4 +116,23 @@ test('q070 displays the crate at the store only until it leaves for the harbor',
 test('q070 never paints valves over the battle started at the control desk',()=>{
   const g=quest();choose(g,'q070','all',{combat:'pending'});
   assert.equal(g.state.battle.encounter,'boss_7');assert.equal(machine(g),undefined);
+});
+
+test('the air counter stays out of the staircase command text and the manual action remains available',()=>{
+  const g=ready();go(g,site(1,1));
+  const dom=installDOM();let view;
+  try{
+    const ui={status(){},menu(){},help(){},soundEnabled:()=>false,effectsMode:()=> 'off'};
+    for(const layout of ['scene','classic']){
+      view=replaceView(view,layout,dom.root,()=>{},ui);
+      view.render(projectGame(g));
+      const counter=dom.root.querySelector(layout==='scene'?'.scene-air':'.surface-notice');
+      assert.match(counter.textContent,/空気 36\/36　補給地点/);
+      if(layout==='scene'){
+        assert.doesNotMatch(view.pages.join(''),/空気 36\/36/);
+        assert.match(view.pages.join(''),/地上への階段/);
+      }
+      assert.ok(Array.from(dom.root.querySelectorAll('button')).some(b=>b.textContent==='任意調べる'&&!b.disabled));
+    }
+  }finally{view?.destroy();dom.restore();}
 });

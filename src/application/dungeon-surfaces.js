@@ -44,7 +44,7 @@ export function projectDungeonSurfaces(engine,systems){
   }else if(here?.waterDepth)text=`足元：${here.waterLabel}。`;
   const wait=waterMarker?.waitable?waterSystem.actions.find(a=>a.intent.action==='wait'):null;
   const air=systems.find(s=>s.kind==='air_supply');
-  if(air)text=[air.airStatus,text].filter(Boolean).join(' ／ ');
+  if(air)terrain.airStatus=air.airStatus;
   terrain.surfaceNotice=text?{text,action:ahead?.blocked&&ahead.waterDepth&&!ahead.opaque&&!closedFace&&wait?structuredClone({...wait,label:'ここで水位を待つ'}):null}:null;
   if(map.outdoor)terrain.outdoor=map.outdoor;
   if(map.indoor)terrain.indoor=map.indoor;
