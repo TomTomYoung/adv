@@ -200,6 +200,12 @@ export class SceneView extends GameView{
         stage.style.setProperty('--cast-top',top*(1-scale)+'px');
         stage.style.setProperty('--cast-bottom',(sceneHeight-top)*(1-scale)+'px');
       }
+      if(model.dialog?.scene?.backdrop){
+        // On short screens the party cards can sit just outside the HUD.
+        const cards=hud.querySelector('.scene-party')?.getBoundingClientRect();
+        const overlap=Math.max(0,(cards?.bottom??0)-hud.getBoundingClientRect().bottom);
+        stage.style.setProperty('--field-party-overlap',overlap+'px');
+      }
       if(model.dialog){
         const fuelRows=hud.querySelectorAll('.lamp-fuel');
         const fuelHeight=Math.max(0,...Array.from(fuelRows,row=>row.getBoundingClientRect().height));

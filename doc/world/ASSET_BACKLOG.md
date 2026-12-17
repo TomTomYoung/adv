@@ -1,8 +1,12 @@
 # 不足素材と表示接続の台帳
 
-2026年12月17日更新。作品版1.34.0。[全地点の背景と進行差分](TOWN_BACKGROUNDS.md)と[町・シーンの切替候補](SCENE_SWITCH_PLAN.md)を併用してください。[素材登録](../../data/assets.json)には画像970件、音声131件（BGM5曲・環境音7種・SE119種）があります。公開の[素材一覧](https://tomtomyoung.github.io/adv/asset-library.html#inventory)は演出や地図なども対象とし、2,277件を収録しています。
+2026年12月17日更新。作品版1.34.0。[全地点の背景と進行差分](TOWN_BACKGROUNDS.md)と[町・シーンの切替候補](SCENE_SWITCH_PLAN.md)を併用してください。[素材登録](../../data/assets.json)には画像973件、音声131件（BGM5曲・環境音7種・SE119種）があります。公開の[素材一覧](https://tomtomyoung.github.io/adv/asset-library.html#inventory)は演出や地図なども対象とし、2,284件を収録しています。
 
 旧100依頼の753場面はすべて精読済みです。出演根拠のある512場面に212役を接続しました。残る241場面は特定人物の同席を裏付ける記述がなく、出演欄を空にしています。役数には集団の呼称や既存肖像の再利用を含みます。[出演監査](../scenarios/RELOCATED_CAST_AUDIT.md)が最新の判定です。
+
+## 生活道の三軒
+
+[墓を増やす庭の三軒](https://tomtomyoung.github.io/adv/asset-library.html#inventory&kind=画像&q=墓を増やす庭の三軒)は、探索マップの戸口で会話するときだけ使う背景3枚です。第2版の通常背景432枚・進行差分14枚とは別に数えます。各家の返答前、返答後、根の切断の計9場面で使います。[表示条件と三軒の見分け方](SALOME_ACCESS_IMPLEMENTATION.md#墓を増やす庭の三軒)
 
 ## 11月の制作記録
 

@@ -1,3 +1,4 @@
+import {fieldBackdrops} from '../src/application/field-backdrops.js';
 import {compileServiceLocations} from '../src/core/dungeon-packages.js';
 import fs from 'node:fs/promises';
 import {buildNarration} from './build-narration.mjs';
@@ -11,6 +12,7 @@ export async function buildWorld(root){
   await write('data/scripts/service-packages.json',{scripts:generated.scripts});game.files.scripts=[...new Set([...game.files.scripts,'data/scripts/service-packages.json'])];
   for(const id of ['slime','skeleton','construct','wraith','dragon'])assets.images[id]=`assets/images/monsters/${id}.webp`;
   const owners={};for(const d of Object.values(dungeons))for(const map of d.maps){if(owners[map])throw Error(`Duplicate dungeon owner: ${map}`);owners[map]=d.id;}
+  for(const {asset} of fieldBackdrops)assets.images[asset]=`assets/images/field/${asset}.webp`;
   for(const l of Object.values(locations))assets.images[l.background]=`assets/images/locations/${l.background.slice(9)}.webp`;
   for(const id of ['oddland_border','oddland_market','oddland_plateau','oddland_village','salome_gate'])assets.images[`location_${id}`]=`assets/images/locations/${id}.webp`;
   for(const id of ['curator','porter','examiner','elder','rookie','rine','accused','bearers','belt','brother','cleaners','clerks','deeppeople','eda','family','garo','gatekeeper','ina','innkeeper','inspector','mire','nearpeople','passers','passkeeper','pumpcrew','recipient','rescuers','reviewer','seller','sister','sora','storekeeper','toto','waterwatch','workers','yoru'])assets.images[`sprite_${id}`]=`assets/images/characters/sprites/${id}.webp`;

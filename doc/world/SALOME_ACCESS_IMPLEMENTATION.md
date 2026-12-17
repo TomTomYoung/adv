@@ -1,5 +1,13 @@
 # サロメ街道・既存施設の統合
 
+## 墓を増やす庭の三軒
+
+第2版のq179では、墓守とサロメ外縁の生活道を歩き、墓標を受け取った三軒を訪ねます。第1家（3,7）は[朱塗りの戸と干し唐辛子](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/field/field_q179_house1.webp)、第2家（9,7）は[藍の戸と陶器の魚](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/field/field_q179_house2.webp)、第3家（13,7）は[緑の戸と葡萄棚](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/field/field_q179_house3.webp)が目印です。
+
+本人に意思を聞くときと返事を記録した直後、別の経路で根を切るときに、その家の戸口が見えます。訪問順にかかわらず、同じ家には同じ絵を使います。歩いて通り過ぎるときや分かれ道では通常の探索画面です。家の絵に住人や墓標を固定せず、誰がその場にいるか、誰が墓標を持っているかは物語の状態から判定します。
+
+[三軒を並べて見る](https://tomtomyoung.github.io/adv/asset-library.html#inventory&kind=画像&q=墓を増やす庭の三軒) ／ [原画・配布画像・英日プロンプト](../../assets/source/world-locations/q179-2026-12-17.json) ／ [検査方法](../development/TEST_OVERVIEW.md#三軒の戸口と旧セーブ)
+
 2026年12月17日更新。2026年10月26日の初回実装は[設計](SALOME_DESIGN.md)に基づき、観測所PR #139の先端 `beebd8a7eb6bb963d0aac6bf9b2a1434ce480a82` を基点とした。[引き継ぎ](../HANDOFF.md)。
 
 ## 移動と施設
