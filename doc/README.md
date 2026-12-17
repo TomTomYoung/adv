@@ -1,5 +1,7 @@
 # adv ドキュメント
 
+[沈没城で息を継ぐ](world/SUNKEN_MACHINERY.md) ／ [浮上装置の作動前後](https://tomtomyoung.github.io/adv/field-machinery.html#float) ／ [区画弁の進み方](https://tomtomyoung.github.io/adv/field-machinery.html#valves)
+
 [機関廟の装置と放電壁の見分け方](world/FIELD_MACHINERY.md) ／ [停止・稼働・修理前後を見比べる](https://tomtomyoung.github.io/adv/field-machinery.html)
 
 [デザイン資料](design/README.md)

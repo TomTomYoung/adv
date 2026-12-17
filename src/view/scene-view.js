@@ -165,7 +165,9 @@ export class SceneView extends GameView{
         this.dialog(dock,{type:'description',text:content.querySelector('.location-description').textContent});
         const commands=content.querySelector('.location-choices');commands.classList.add('scene-town-commands');dock.append(commands);
       }else{
-        const text=[model.dungeon.here.map(o=>o.name).join(' / ')||'灯の届く通路が続いている。',model.dungeon.surfaceNotice?.text].filter(Boolean).join('\n');
+        const here=model.dungeon.here.map(o=>o.name).join(' / '),notice=model.dungeon.surfaceNotice?.text;
+        const lines=model.dungeon.systems?.some(s=>s.kind==='air_supply')?[notice,here]:[here||'灯の届く通路が続いている。',notice];
+        const text=lines.filter(Boolean).join('\n');
         this.dialog(dock,{type:'description',text});this.commandWindow(dock,model.commands);
       }
     }

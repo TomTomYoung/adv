@@ -43,6 +43,8 @@ export function projectDungeonSurfaces(engine,systems){
     if(ahead.blocked)text+=map.voxels?'排水するか、別の足場を探してください。':waterMarker?.waitable?'水位が下がるのを待つか、水門で排水してください。':waterMarker?.controlName?`${waterMarker.controlName}で水を止めてください。待つだけでは水は引きません。`:'水を抜くか、別の経路を探してください。';
   }else if(here?.waterDepth)text=`足元：${here.waterLabel}。`;
   const wait=waterMarker?.waitable?waterSystem.actions.find(a=>a.intent.action==='wait'):null;
+  const air=systems.find(s=>s.kind==='air_supply');
+  if(air)text=[air.airStatus,text].filter(Boolean).join(' ／ ');
   terrain.surfaceNotice=text?{text,action:ahead?.blocked&&ahead.waterDepth&&!ahead.opaque&&!closedFace&&wait?structuredClone({...wait,label:'ここで水位を待つ'}):null}:null;
   if(map.outdoor)terrain.outdoor=map.outdoor;
   if(map.indoor)terrain.indoor=map.indoor;
