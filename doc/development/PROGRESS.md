@@ -4,6 +4,8 @@
 
 [第2版q179](../world/SALOME_ACCESS_IMPLEMENTATION.md#墓を増やす庭の三軒)の戸口を3枚追加しました。通常背景の地点数は432のままです。[専用試験と確認範囲](TEST_OVERVIEW.md#三軒の戸口と旧セーブ)に旧記録、三家の回答、移動中の表示を記載しています。
 
+[PR #495](https://github.com/TomTomYoung/adv/pull/495)の実装で `npm run check` の6,998件がすべて通りました。別途、39保存点を両レイアウト・2幅で確認した156条件、三軒を6寸法で表示した108条件、読込失敗2条件、受注から結末までの通し操作4条件を確認しました。[三軒の試遊手順](../world/SALOME_ACCESS_IMPLEMENTATION.md#ゲーム内で藍の戸を探す)
+
 ## 2026年12月17日　通常背景432地点の公開確認
 
 [PR #492](https://github.com/TomTomYoung/adv/pull/492)を[masterのc93525f](https://github.com/TomTomYoung/adv/commit/c93525f3c21ef54cc6b09e53c46fa34a61615579)に統合し、[公開版](https://tomtomyoung.github.io/adv/)に反映しました。最後に広場を共用していた37依頼の185地点を更新し、専用背景のある地点が247から432になりました。通常背景は432地点に各1枚です。選択や作業の結果で絵が変わる12地点には、別に14枚の差分があります。
