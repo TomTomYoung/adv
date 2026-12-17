@@ -23,9 +23,34 @@ function wiring(engine,dialog){
   return {kind:'wiring',name:'放電壁',mode,label,live:!v.outage};
 }
 
+// The quest valves track districts independently of the four air stations.
+function districtValves(engine){
+  const {state}=engine;
+  if(state.scenarioEdition!=='e2'||state.journey||state.flags.legacyStoryRoutes?.q070)return;
+  const {quest,scene}=storyCast(engine);
+  if(quest?.id!=='q070'||!scene)return;
+  const story=state.stories.q070,place=resolveStoryWorldPlace(quest.story,story,scene.place);
+  if(place?.kind!=='dungeon'||!atWorldPlace(state,place))return;
+  const v=story.values;
+  const names={entry:'制御台',outer:'外郭',store:'倉',core:'中枢'};
+  const name=names[scene.place];
+  if(!name)return;
+  const valves=[v.outer,v.store,v.core],count=valves.filter(Boolean).length;
+  const salvage=story.scene==='salvage'&&v.relicAt==='store';
+  const label=salvage?'遺物・回収前':`${name}・${count}/3`;
+  return {kind:'valves',name:'沈没城の区画弁',label,mode:salvage?'salvage':scene.place,valves,evacuated:v.evacuated};
+}
+
 export function projectFieldMachinery(engine,systems,dialog){
   const {state}=engine;
   if(state.mode!=='dungeon'||state.battle||state.battleResult||dialog?.scene?.backdrop)return;
+  const air=systems.find(s=>s.kind==='air_supply');
+  if(air){
+    const valves=districtValves(engine);
+    if(valves)return valves;
+    if(dialog?.scene||dialog?.fieldScene)return;
+    return air.cards.find(c=>c.machine)?.machine;
+  }
   const grid=systems.find(s=>s.kind==='power_grid');
   if(!grid)return;
   const wall=wiring(engine,dialog);

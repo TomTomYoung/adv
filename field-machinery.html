@@ -2,7 +2,7 @@
 <html lang="ja">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>鉄胎の機関廟 ｜ 装置の見分け方</title>
+<title>鉄胎の機関廟と黒潮の沈没城 ｜ 装置の見分け方</title>
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:dark;--paper:#efe3c9;--gold:#edb765;--mint:#8be7d4;--line:#34444a}
@@ -17,7 +17,7 @@ button{background:#131e26;color:#ddd9cb;border:1px solid var(--line);font:inheri
 button:focus-visible,a:focus-visible{outline:3px solid white;outline-offset:2px}
 button:hover{border-color:var(--gold)}
 button[aria-pressed=true]{background:#efba74;color:#191916;border-color:var(--gold);font-weight:700}
-nav{margin:0 0 20px}
+nav{margin:0 0 20px;display:grid;grid-template-columns:repeat(4,1fr)}
 nav button{flex:auto}
 #choices button[aria-pressed=true]{background:#133734;border-color:#61cec0;color:var(--mint)}
 #compare{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:9px;overflow:hidden}
@@ -28,10 +28,10 @@ figure+figure figcaption{color:var(--mint)}
 #choices{margin-top:18px}
 #explain{min-height:3.6em;margin:14px 0 24px}
 footer{border-top:1px solid var(--line);padding-top:13px;color:#9cabb4}
-@media(max-width:540px){nav{display:grid;grid-template-columns:repeat(3,1fr)}button{padding:6px 8px;font-size:14px}header,footer{font-size:12px}nav,#choices{gap:6px}#explain{font-size:15px}}
+@media(max-width:540px){nav{display:grid;grid-template-columns:repeat(2,1fr)}button{padding:6px 8px;font-size:14px}header,footer{font-size:12px}nav,#choices{gap:6px}#explain{font-size:15px}}
 </style>
 <main>
-  <header><span>灯帰りの迷宮　／　鉄胎の機関廟</span><a href="index.html">本編へ</a></header>
+  <header><span>灯帰りの迷宮　／　<span id="area">鉄胎の機関廟</span></span><a href="index.html">本編へ</a></header>
   <h1>装置の見分け方</h1>
   <nav aria-label="装置を選ぶ"></nav>
   <section id="compare" aria-label="最初の状態と選択した状態">
@@ -71,7 +71,16 @@ const catalog={
     ['running','残り2回','1回使用した状態です。別の層の修復装置にも同じ残り回数が表示されます。',{remaining:2}],
     ['running','残り1回','もう1回使うと、今回の探索では両方の層で使い切ります。',{remaining:1}],
     ['spent','使用済み・残り0回','管が空になり十字に斜線が付きます。下の通電灯は点いたままです。',{remaining:0}],
-    [...detached,{remaining:3}]]
+    [...detached,{remaining:3}]],
+  float:['浮上装置',
+    ['submerged','未作動・水中'],
+    ['raised','浮上済み・補給可','各層の (1,2) で作動させると、その場で空気が満タンになり、東の (2,2) が通路になります。(1,3) の装置は (2,3) を開きます。どちらも別の層には影響しません。']],
+  valves:['区画弁',
+    ['entry','制御台・0/3'],
+    ['outer','外郭・1/3','第2版「沈没城の浮上」で港の人を高台まで送り、外郭の弁を開いたところです。上の灯は避難済み、左の針と上がった柄は外郭の浮上を示します。',{valves:[true,false,false],evacuated:true}],
+    ['store','倉・2/3','制御台へ戻り、倉の弁を操作すると中央の柄も上がります。制御台に戻ったときも、操作済みの二つを見分けられます。',{valves:[true,true,false],evacuated:true}],
+    ['core','中枢・3/3','中枢の弁が最後です。三つの柄が上がっても、探索で使う浮上装置4基と補給地点には影響しません。',{valves:[true,true,true],evacuated:true}],
+    ['salvage','遺物・回収前','遺物を運び出す道を選ぶと、倉で搬出前の箱が見えます。港へ運んだ後にこの箱は出ません。']]
 };
 const nav=document.querySelector('nav'),row=document.querySelector('#choices');
 const figures=document.querySelectorAll('figure');
@@ -86,7 +95,10 @@ function option(parent,label,activate){
   parent.append(b);return b;
 }
 for(const [kind,[name,original,...states]] of Object.entries(catalog)){
-  option(nav,name,()=>{
+  const button=option(nav,name,()=>{
+    const sunken=kind==='float'||kind==='valves';
+    document.querySelector('#area').textContent=sunken?'黒潮の沈没城':'鉄胎の機関廟';
+    document.querySelector('footer a').href='https://tomtomyoung.github.io/adv/doc/world/'+(sunken?'SUNKEN':'FIELD')+'_MACHINERY.html';
     show(figures[0],kind,original);row.replaceChildren();
     for(const state of states)option(row,state[1],()=>{
       show(figures[1],kind,state);
@@ -94,7 +106,13 @@ for(const [kind,[name,original,...states]] of Object.entries(catalog)){
     });
     row.firstElementChild.click();
   });
+  button.dataset.kind=kind;
 }
-nav.firstElementChild.click();
+function selectFromLink(){
+  const target=[...nav.children].find(b=>b.dataset.kind===location.hash.slice(1));
+  (target??nav.firstElementChild).click();
+}
+window.addEventListener('hashchange',selectFromLink);
+selectFromLink();
 </script>
 </html>

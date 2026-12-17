@@ -1,5 +1,9 @@
 # 検証結果と残作業
 
+## 2026年12月17日　黒潮の沈没城
+
+[浮上装置・地図・区画弁](../world/SUNKEN_MACHINERY.md)の専用7件を含む関連試験106件に合格。装置全体で両表示・5寸法の330条件、[比較ページ](https://tomtomyoung.github.io/adv/field-machinery.html#float)で8種類の22通りを3幅で確認。浮上装置の操作は両版4基・両表示・3幅の48条件で確認しました。救難図を持って階段へ戻るときに追加のページ送りが発生する問題を修正し、Scene版の空気表示を画面上部へ移しました。港と高台の風景差分は未着手です。
+
 ## 2026年12月17日　機関廟の装置
 
 [装置と放電壁](../world/FIELD_MACHINERY.md)の専用試験6件を含む関連試験84件、Scene版・Classic版のブラウザー210条件、[比較ページ](https://tomtomyoung.github.io/adv/field-machinery.html)の51条件が成功しました。[試験条件と判定方法](TEST_OVERVIEW.md#機関廟の装置と放電壁)

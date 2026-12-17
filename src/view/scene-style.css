@@ -458,6 +458,7 @@
 .scene-toolbar button{padding:6px 10px;font-size:13px;min-height:36px}
 .scene-status{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:7px;font-size:12px;color:var(--ink)}
 .scene-status>span{background:var(--surface);padding:2px 7px}
+.scene-status .scene-air{color:var(--accent);white-space:nowrap}
 .scene-objective{max-width:100%;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:2px 8px;font-size:12px;min-height:28px}
 .scene-party{display:flex;gap:5px;margin-top:8px;max-width:700px}
 .scene-member{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:6px;align-items:center;text-align:left;min-width:0;flex:1;padding:5px 7px;font-size:12px;background:var(--surface)}
@@ -799,10 +800,18 @@
   .scene-stage:has(.field-machine) .scene-notice{max-width:calc(100% - 78px)}
 }
 @media(max-width:400px) and (max-height:680px){
-  .scene-stage:has(.field-machine) .scene-header{gap:3px}
-  .scene-stage:has(.field-machine) .scene-toolbar{max-width:100%;gap:3px;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:thin}
-  .scene-stage:has(.field-machine) .scene-toolbar button{flex:none;padding-inline:4px}
-  .scene-stage:has(.field-machine) .scene-member{line-height:1.2}
+  .scene-stage:has(.field-machine,.scene-air) .scene-header{gap:3px}
+  .scene-stage:has(.field-machine,.scene-air) .scene-toolbar{max-width:100%;gap:3px;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:thin}
+  .scene-stage:has(.field-machine,.scene-air) .scene-toolbar button{flex:none;padding-inline:4px}
+  .scene-stage:has(.field-machine,.scene-air) .scene-member{line-height:1.2}
+  .scene-stage:has(.field-machine,.scene-air) .scene-status{flex-wrap:nowrap;gap:4px}
+  .scene-stage:has(.field-machine,.scene-air) .scene-status>span{flex:none;padding-inline:4px}
+  .scene-stage:has(.field-machine,.scene-air) .scene-objective{min-width:0;flex:1}
+  .scene-stage:has(.field-machine,.scene-air) .scene-place{padding-block:1px;line-height:1.25}
+  .scene-stage:has(.field-machine,.scene-air) .scene-title{font-size:15px}
+  .scene-stage:has(.field-machine,.scene-air) .scene-hud{padding-block:4px}
+  .scene-stage:has(.field-machine,.scene-air) .scene-party{gap:3px}
+  .scene-stage:has(.field-machine,.scene-air) .scene-member{padding-inline:1px}
 }
 @media(min-width:761px){
   .scene-stage:has(.field-machine) .scene-notice{max-width:calc(50% - min(22%,230px))}
