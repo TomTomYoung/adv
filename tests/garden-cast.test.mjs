@@ -58,3 +58,45 @@ test('q179 rejects invalid person positions and new marker owners atomically and
 test('q179 accepted old routes retain three endings and one reward without relocated scenes',()=>{
  for(const route of q179AcceptedRoutes){const g=upgradeQ179(q179AcceptedEngine().save()),gold=g.state.gold;let rewards=0;const award=g.award.bind(g);g.award=(...args)=>{rewards++;return award(...args);};for(const id of route.path){assert.ok(g.dispatch({type:'choose',id}));drain(g);assert.equal(g.state.journey,null);assert.equal(g.state.stories.q179,undefined);assert.equal(projectGame(g).dialog?.scene,undefined);checkpoint(g);}assert.equal(g.state.quests.q179.outcome,route.outcome);assert.equal(g.state.gold,gold+141);assert.equal(rewards,1);}
 });
+
+test('q179 shows each doorway only in the correct on-site dialogue, including older saves and root cutting',async()=>{
+ const {fixtures}=await gardenArtFixtures();
+ const doors=new Map();
+ for(const fixture of fixtures){
+  const engine=upgradeQ179(fixture.save),raw=engine.save();
+  const view=projectGame(engine),backdrop=view.dialog?.scene?.backdrop;
+  assert.equal(backdrop?.url??null,fixture.backdrop??null,fixture.scene+'/'+fixture.variant);
+  assert.equal(engine.save(),raw);
+  if(!backdrop)continue;
+  const {map,x,y}=view.dungeon.location;
+  assert.equal(map,'e2_salome_outskirts');
+  assert.equal(y,7);
+  const house=new Map([[3,1],[9,2],[13,3]]).get(x);
+  assert.equal(backdrop.url,`assets/images/field/field_q179_house${house}.webp`);
+  assert.ok(backdrop.label.startsWith('第'+house+'家'));
+  assert.ok(data.assets.images['field_q179_house'+house]);
+  doors.set(fixture.scene,(doors.get(fixture.scene)??0)+1);
+ }
+ assert.equal(doors.size,9);
+ assert.deepEqual([...doors.values()],Array(9).fill(2));
+});
+
+test('q179 leaves the road visible in transit, away from the house and outside the active visit',()=>{
+ const g=q179Engine();
+ for(const id of ['visit','begin'])choose(g,'q179',id);
+ assert.equal(projectGame(g).dialog.scene.backdrop,undefined);
+ assert.ok(g.dispatch({type:'choose',id:'house2'}));
+ drain(g);
+ assert.ok(g.state.journey);
+ assert.equal(projectGame(g).dialog?.scene?.backdrop,undefined);
+ go(g,data.quests.q179.story.worldPlaces.house2);drain(g);
+ assert.ok(projectGame(g).dialog.scene.backdrop);
+ const raw=g.save();
+ g.state.location.x=3;
+ assert.equal(projectGame(g).dialog.scene.backdrop,undefined);
+ g.load(raw);
+ choose(g,'q179','reject');
+ assert.equal(projectGame(g).dialog.scene.backdrop.url,'assets/images/field/field_q179_house2.webp');
+ choose(g,'q179','return');
+ assert.equal(projectGame(g).dialog.scene.backdrop,undefined);
+});

@@ -93,6 +93,8 @@ export const needs=[
     'location_machine_mother','location_machine_tera','location_machine_hut','location_machine_mirror',
     'location_machine_family','location_machine_morning','location_machine_morning_empty','location_machine_morning_letter',
     'location_machine_scripts']],
+  ['人物・背景','墓を増やす庭の三軒','実装済み','サロメ外縁の生活道で、干し唐辛子、陶器の魚、葡萄棚を目印に三軒を訪ねます。本人の返事を聞いた後も、根を切りに戻ったときも同じ戸口です。',[
+    'field_q179_house1','field_q179_house2','field_q179_house3']],
   ['人物・背景','伝声口から廃坑の礼拝堂へ','実装済み','帰り火亭の地下と廃番所の伝声口、穀倉と共同倉庫、治療所、坑夫の家、礼拝堂と組合の記録室。',[
     'location_e2_voice_port','location_e2_voice_booth','location_e2_rat_granary','location_e2_rat_store',
     'location_e2_cart_clinic','location_e2_cart_home','location_e2_pillar_archive','location_e2_pillar_records',

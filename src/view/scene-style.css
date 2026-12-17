@@ -4,6 +4,19 @@
 .scene-world{position:absolute;inset:0;z-index:0;overflow:hidden;--dungeon-marker-y:.49}
 .scene-world>.town-scene,.scene-world>.dungeon-scene{position:absolute;inset:0;height:100%;max-height:none;aspect-ratio:auto}
 .scene-world .town-background{object-fit:cover}
+.scene-world .field-backdrop{height:calc(100% - var(--scene-dock-height));object-position:52% 36%}
+@media(max-width:760px){
+  .scene-world .field-backdrop{
+    top:calc(var(--scene-hud-height) + var(--field-party-overlap,0px));
+    height:calc(var(--scene-play-height) - var(--field-party-overlap,0px));
+    object-position:55% 40%;
+  }
+}
+@media(min-aspect-ratio:5/2){
+  .scene-world .field-backdrop[src*="field_q179_house1"]{object-position:50% 21%}
+  .scene-world .field-backdrop[src*="field_q179_house3"]{object-position:50% 18%}
+}
+
 /* Center the brazier on narrow screens. Keep exhibits beyond the actors at 35%. */
 .scene-world .town-background[data-location="hikarigaeri_square"]{object-position:38% 50%}
 .scene-world .town-background[data-location="hikarigaeri_medical_specimens"]{object-position:64% 50%}

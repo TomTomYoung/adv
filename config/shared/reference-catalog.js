@@ -111953,7 +111953,10 @@ export const referenceData={
       "location_e2_q200_lighthouse": "assets/images/locations/e2_q200_lighthouse.webp",
       "location_e2_q200_river": "assets/images/locations/e2_q200_river.webp",
       "location_e2_q200_household": "assets/images/locations/e2_q200_household.webp",
-      "location_e2_q200_reply": "assets/images/locations/e2_q200_reply.webp"
+      "location_e2_q200_reply": "assets/images/locations/e2_q200_reply.webp",
+      "field_q179_house1": "assets/images/field/field_q179_house1.webp",
+      "field_q179_house2": "assets/images/field/field_q179_house2.webp",
+      "field_q179_house3": "assets/images/field/field_q179_house3.webp"
     },
     "audio": {
       "exploration": "assets/audio/exploration-v2.ogg",

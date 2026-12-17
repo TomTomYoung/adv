@@ -1,3 +1,4 @@
+import {fieldBackdrops} from '../src/application/field-backdrops.js';
 import {storyBackdrops} from '../src/core/world.js';
 import {readFile, writeFile, readdir} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
@@ -207,6 +208,14 @@ for (const [index,edition] of ['e1','e2'].entries()) {
     sound(fieldAmbience(data,state),label);
     const music=fieldMusic(data,state,'exploration');
     if(music!=='exploration')sound(music,label);
+  }
+  for(const entry of fieldBackdrops){
+    if(entry.edition!==edition)continue;
+    const q=data.quests[entry.quest],place=q.story.worldPlaces[entry.place];
+    if(place?.kind!=='dungeon'||!lookup.images[entry.asset])throw Error('現場背景の場所または画像がありません '+entry.asset);
+    for(const [id,scene] of entries(q.story.scenes)){
+      if(scene.place===entry.place)image(entry.asset,'依頼・'+title(q.title,q.id)+'／'+title(scene.title,id),entry.label);
+    }
   }
   for (const [id,dungeon] of entries(data.dungeons)) {
     for (const [part,art] of entries(dungeon.art??{})) {

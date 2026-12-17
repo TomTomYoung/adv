@@ -39,6 +39,18 @@ try{
       assert.ok(portraitOnlyCast.every(id=>f.cast.includes(id)&&!textOnlyCast.includes(id)),'portrait-only roles must have a scene image');
       await page.evaluate(({index,layout})=>h.start(index,layout),{index,layout});
       const before=await page.evaluate(()=>h.g.save());await page.evaluate(()=>h.resume());assert.equal(await page.evaluate(()=>h.g.save()),before);
+      if(f.backdrop!==undefined){
+        const image=page.locator('.dungeon-scene .field-backdrop');
+        assert.equal(await image.count(),f.backdrop?1:0,`${f.quest}/${f.scene}/${f.variant}: field backdrop`);
+        if(f.backdrop){
+          await image.waitFor({state:'visible'});
+          const details=await image.evaluate(async img=>{
+            await img.decode();
+            return [img.getAttribute('src'),img.naturalWidth,img.naturalHeight];
+          });
+          assert.deepEqual(details,[f.backdrop,1536,1024]);
+        }
+      }
       if(f.absentStoryScene){assert.deepEqual(f.cast,[]);assert.equal(await page.evaluate(()=>h.view.model.dialog.scene??null),null);}
       else assert.deepEqual(await page.evaluate(()=>h.view.model.dialog.scene.cast.map(c=>c.id)),f.cast);
       assert.equal(await page.locator('[data-character]').count(),f.cast.length,'only the scene cast is displayed');
