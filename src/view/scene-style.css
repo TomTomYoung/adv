@@ -789,3 +789,21 @@
     &:has(> .remote) > .scene-actor:not(.remote) { height: calc(100% - 21px); }
   }
 }
+.scene-world .field-machine{
+  top:calc(var(--scene-hud-height) + var(--field-party-overlap,0px));
+  bottom:var(--scene-dock-height);
+}
+/* The only person beside the discharge wall has a text nameplate. */
+.scene-world:has(.field-machine.beside-cast) .scene-actor.name-only:only-child{margin-left:17%}
+@media(max-width:760px){
+  .scene-stage:has(.field-machine) .scene-notice{max-width:calc(100% - 78px)}
+}
+@media(max-width:400px) and (max-height:680px){
+  .scene-stage:has(.field-machine) .scene-header{gap:3px}
+  .scene-stage:has(.field-machine) .scene-toolbar{max-width:100%;gap:3px;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:thin}
+  .scene-stage:has(.field-machine) .scene-toolbar button{flex:none;padding-inline:4px}
+  .scene-stage:has(.field-machine) .scene-member{line-height:1.2}
+}
+@media(min-width:761px){
+  .scene-stage:has(.field-machine) .scene-notice{max-width:calc(50% - min(22%,230px))}
+}

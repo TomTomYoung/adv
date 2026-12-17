@@ -26,6 +26,19 @@ function plan(ctx,intent){
   return {ok:false,reason:'この装置ではその操作ができません。修復装置の使用回数も確認してください。'};
 }
 function fight(ctx,device){ctx.run.fighting=device.id;ctx.engine.startBattle(ctx.spec.guardEncounter,{win:[],escape:[],lose:[]});}
+// Keep supply distinct from availability. A defeated guardian and a spent
+// repair station can still draw power until the circuit or cable is cut.
+function describeDevice(ctx,d){
+  const live=powered(ctx,d),remaining=ctx.spec.repairsPerRun-ctx.run.repairs;
+  const defeated=d.kind==='guardian'&&ctx.run.fought.includes(d.id);
+  let mode=live?'running':'idle',label=live?'稼働中':'停止中';
+  if(!connected(ctx,d)){mode='detached';label=defeated?'撃破済み・配線切断':'配線切断';}
+  else if(defeated){mode='defeated';label='撃破済み';}
+  else if(d.kind==='door')label=live?'開放中':'閉鎖中';
+  else if(d.kind==='repair'&&live&&!remaining){mode='spent';label='使用済み';}
+  if(d.kind==='repair')label+='・残り'+remaining+'回';
+  return {kind:d.kind,name:d.name,mode,label,live,defeated,...(d.kind==='repair'?{remaining,limit:ctx.spec.repairsPerRun}:{})};
+}
 export const powerGrid={createPersistent:()=>({circuits:[],disconnected:[]}),createRun:()=>({fought:[],fighting:null,repairs:0}),plan,
   act(ctx,intent,p){
     if(p.control){ctx.persistent.circuits=p.circuits;ctx.engine.reveal();ctx.engine.notify(`${p.control.name}を切り替えました。動力 ${load(ctx)}/${ctx.spec.capacity}。`);const guard=ctx.spec.devices.find(d=>d.kind==='guardian'&&d.circuit===p.control.id&&powered(ctx,d)&&!ctx.run.fought.includes(d.id));if(guard)fight(ctx,guard);return;}
@@ -42,8 +55,22 @@ export const powerGrid={createPersistent:()=>({circuits:[],disconnected:[]}),cre
   tile:(ctx,map,x,y)=>patchTile(ctx.spec.devices.filter(d=>d.kind==='door'&&powered(ctx,d)).flatMap(d=>d.tiles),map,x,y),
   cell:(ctx,map,x,y)=>patchCell(ctx.spec.devices.filter(d=>d.kind==='door'&&powered(ctx,d)).flatMap(d=>d.tiles),map,x,y),
   project(ctx){
-    const cards=ctx.spec.controls.filter(c=>closeTo(ctx.state,c)).map(c=>({name:c.name,text:`${ctx.persistent.circuits.includes(c.id)?'通電':'停止'}。接続先：${ctx.spec.devices.filter(d=>d.circuit===c.id).map(d=>`${d.name}（${d.power}）`).join('・')}`,actions:[action(ctx,plan,'系統の動力を切り替える',{action:'toggle',target:c.id})]}));
-    for(const d of ctx.spec.devices.filter(d=>closeTo(ctx.state,d))){const actions=[action(ctx,plan,connected(ctx,d)?'部品を外して切り離す':'部品を戻して接続する',{action:connected(ctx,d)?'disconnect':'reconnect',target:d.id})];if(d.kind==='repair')actions.push(action(ctx,plan,'隊を修復する',{action:'repair',target:d.id}));if(d.kind==='elevator')actions.push(action(ctx,plan,'昇降機に乗る',{action:'ride',target:d.id}));cards.push({name:d.name,text:`${connected(ctx,d)?powered(ctx,d)?'稼働中':'停止中':'配線切断'} ／ 動力 ${d.power}`,actions});}
+    const cards=ctx.spec.controls.filter(c=>closeTo(ctx.state,c)).map(c=>{
+      const live=ctx.persistent.circuits.includes(c.id);
+      const devices=ctx.spec.devices.filter(d=>d.circuit===c.id);
+      const machine={kind:'switchboard',name:c.name,mode:live?'running':'idle',label:live?'通電':'停止',live};
+      const outputs=devices.map(d=>d.name+'（'+describeDevice(ctx,d).label+'／'+(connected(ctx,d)?d.power:0)+'）').join('・');
+      return {name:c.name,machine,text:machine.label+'。使用動力 '+load(ctx)+'/'+ctx.spec.capacity+' ／ 接続先：'+outputs,
+        actions:[action(ctx,plan,'系統の動力を切り替える',{action:'toggle',target:c.id})]};
+    });
+    for(const d of ctx.spec.devices.filter(d=>closeTo(ctx.state,d))){
+      const machine=describeDevice(ctx,d);
+      const actions=[action(ctx,plan,connected(ctx,d)?'部品を外して切り離す':'部品を戻して接続する',{action:connected(ctx,d)?'disconnect':'reconnect',target:d.id})];
+      if(d.kind==='repair')actions.push(action(ctx,plan,'隊を修復する',{action:'repair',target:d.id}));
+      if(d.kind==='elevator')actions.push(action(ctx,plan,'昇降機に乗る',{action:'ride',target:d.id}));
+      const supply=machine.live?'通電':'無給電';
+      cards.push({name:d.name,machine,text:machine.label+' ／ '+supply+' ／ 必要動力 '+d.power,actions});
+    }
     return panel(ctx,'機関廟の動力配分',`使用動力 ${load(ctx)}/${ctx.spec.capacity} ／ 修復 ${ctx.run.repairs}/${ctx.spec.repairsPerRun}回。同じ系統の門番も起動します。不要な部品を外すと動力を節約できます。`,cards,{markers:markers(ctx,[...ctx.spec.controls,...ctx.spec.devices],'機')});
   },
   validate(data,d,s){return !integer(s.capacity,1,100)||!integer(s.repairsPerRun,1,100)||!pointsValid(data,d,s.controls)||!pointsValid(data,d,s.devices)||!data.encounters[s.guardEncounter]||s.devices.some(v=>!s.controls.some(c=>c.id===v.circuit)||!integer(v.power,1,s.capacity)||!materialsValid(data,v.salvage)||!['door','elevator','repair','guardian'].includes(v.kind)||v.kind==='door'&&(!patchValid(data,d,v.tiles)||v.tiles.some(p=>p.tile!=='.'))||v.kind==='elevator'&&!floorValid(data,d,v.destination))?['配電盤・装置・容量が不正です']:[];},

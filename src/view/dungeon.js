@@ -129,7 +129,7 @@ export function paintDungeon(canvas,dungeon,battle){
     if(indoor)paintIndoorWater(ctx,dungeon.cells[y]?.[x]?.waterDepth,dungeon.location,WIDTH,HEIGHT);
     if(!battle){
       const ahead=visibleDungeonObjects(dungeon).filter(o=>o.unread!==false);
-      const object=ahead.find(o=>!o.edge&&o.art)??ahead.find(o=>!o.edge);if(object){const sprite=object.art?texture(object.art.url,draw):null;
+      const object=ahead.find(o=>!o.edge&&o.art)??ahead.find(o=>!o.edge);if(object&&!dungeon.machine){const sprite=object.art?texture(object.art.url,draw):null;
         if(drawable(sprite))ctx.drawImage(sprite,...artRect(sprite,object.art),WIDTH/2-55,HEIGHT*.47,110,110);
         else{const markerY=Number(globalThis.getComputedStyle?.(canvas).getPropertyValue('--dungeon-marker-y'))||.61;ctx.textAlign='center';ctx.font='bold 38px serif';ctx.fillStyle='#edc989';ctx.fillText(object.glyph??'·',WIDTH/2,HEIGHT*markerY);}}
       const edge=ahead.find(o=>o.edge);if(edge){ctx.textAlign='center';ctx.font='bold 30px serif';ctx.fillStyle='#edc989';ctx.fillText(edge.glyph??'·',WIDTH*.67,HEIGHT*.43);}

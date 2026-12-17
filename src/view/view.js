@@ -1,3 +1,4 @@
+import {machineFigure} from './field-machinery.js';
 import {battleMarker} from './battle-marker.js';
 import {BattlePlayback,battleVitals} from './battle-playback.js';
 import {renderSkillShop,renderSupplyShop} from './expedition-view.js';
@@ -241,6 +242,7 @@ export class GameView {
   scene(parent,m){
     const scene=node('div','dungeon-scene'),canvas=node(m.dungeon?'canvas':'img','dungeon-canvas');if(m.dungeon)canvas.setAttribute('aria-label',`${m.dungeon.name}、${{north:'北',east:'東',south:'南',west:'西'}[m.dungeon.location.facing]}向きの通路`);else{canvas.src=m.battle.background;canvas.alt='戦場';}scene.dataset.fx='scene';scene.append(canvas);
     if(m.dungeon?.outdoor)scene.classList.add('outdoor-scene');
+    if(m.dungeon?.machine)scene.append(machineFigure(m.dungeon.machine,m.dialog?.scene?.cast.length));
     const backdrop=m.dialog?.scene?.backdrop;
     if(backdrop){
       // Keep the actual route visible until the local image has loaded.
