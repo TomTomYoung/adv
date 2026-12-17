@@ -1,5 +1,7 @@
 # サロメ街道・既存施設の統合
 
+2026年12月17日更新。2026年10月26日の初回実装は[設計](SALOME_DESIGN.md)に基づき、観測所PR #139の先端 `beebd8a7eb6bb963d0aac6bf9b2a1434ce480a82` を基点とした。[引き継ぎ](../HANDOFF.md)。
+
 ## 墓を増やす庭の三軒
 
 第2版のq179では、墓守とサロメ外縁の生活道を歩き、墓標を受け取った三軒を訪ねます。第1家（3,7）は[朱塗りの戸と干し唐辛子](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/field/field_q179_house1.webp)、第2家（9,7）は[藍の戸と陶器の魚](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/field/field_q179_house2.webp)、第3家（13,7）は[緑の戸と葡萄棚](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/field/field_q179_house3.webp)が目印です。
@@ -8,7 +10,13 @@
 
 [三軒を並べて見る](https://tomtomyoung.github.io/adv/asset-library.html#inventory&kind=画像&q=墓を増やす庭の三軒) ／ [原画・配布画像・英日プロンプト](../../assets/source/world-locations/q179-2026-12-17.json) ／ [検査方法](../development/TEST_OVERVIEW.md#三軒の戸口と旧セーブ)
 
-2026年12月17日更新。2026年10月26日の初回実装は[設計](SALOME_DESIGN.md)に基づき、観測所PR #139の先端 `beebd8a7eb6bb963d0aac6bf9b2a1434ce480a82` を基点とした。[引き継ぎ](../HANDOFF.md)。
+### ゲーム内で藍の戸を探す
+
+サロメの共同依頼所で「依頼掲示板を見る」を選び、墓守の依頼「墓を増やす庭」を受けます。鉄胎の機関廟・地下2層の (6,1) で「依頼人のいる現場へ向かう」を選びます。サロメへ戻り、「サロメから外縁の生活道へ」で町を出ます。生活道の (15,7) から墓地道へ渡り、(11,5) の庭で「墓守と三軒を訪ねる」を選びます。
+
+墓地道の (1,1) から生活道へ戻ると、(7,3) が分かれ道です。「第2家で本人の意思を聞く」を選んで (9,7) へ歩きます。到着前は木柵の続く土道が見えます。会話が始まると、藍の戸に陶器の魚が掛かっています。
+
+「標を受け入れないという宣言を確認する」を選んでも、返事を読んでいる間は藍の戸が残ります。「墓守と分かれ道へ戻る」を選ぶと道の絵に戻ります。分かれ道から第1家へ向かうと朱塗りの戸と干し唐辛子、第3家なら緑の戸と葡萄棚が目印です。
 
 ## 移動と施設
 
