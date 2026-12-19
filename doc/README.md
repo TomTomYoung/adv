@@ -6,9 +6,11 @@
 
 [灯帰りの四組織](world/README.md#灯帰りで働く四組織) ／ [赤綱救助隊と無人の救難鐘](world/AKATSUNA_RESCUE.md) ／ [第2版の全300依頼と支払元案](world/QUEST_PAYERS.md)（2026年12月20日更新）
 
-2026年12月17日更新。作品版1.34.0。[PR #492](https://github.com/TomTomYoung/adv/pull/492)を[masterのc93525f](https://github.com/TomTomYoung/adv/commit/c93525f3c21ef54cc6b09e53c46fa34a61615579)に統合し、[公開版](https://tomtomyoung.github.io/adv/)に反映しました。
+2026年12月20日更新。作品版1.34.0。[地下街と水礼大聖堂](world/UNDERGROUND_CITY.md#水礼大聖堂から地下街へ)の追加で、灯帰りの地下街が独立した出発・帰還拠点になりました。
 
-第2版は6拠点・432地点・94マップ・20迷宮定義・300依頼です。初版は16地点・56マップ・13迷宮・210依頼を保持します。[全432地点の背景と進行差分](world/TOWN_BACKGROUNDS.md)から各画像と用途を開けます。サロメ外縁の[「墓を増やす庭」の三軒](world/SALOME_ACCESS_IMPLEMENTATION.md#墓を増やす庭の三軒)は、探索中の会話専用の背景です。[公開時の検証記録](development/PROGRESS.md)に旧セーブと配布画像の照合結果があります。
+2026年12月17日、[PR #492](https://github.com/TomTomYoung/adv/pull/492)を[masterのc93525f](https://github.com/TomTomYoung/adv/commit/c93525f3c21ef54cc6b09e53c46fa34a61615579)に統合し、[公開版](https://tomtomyoung.github.io/adv/)に反映しました。
+
+第2版は7拠点・432地点・102マップ・21迷宮定義・300依頼です。初版は16地点・56マップ・13迷宮・210依頼を保持します。[全432地点の背景と進行差分](world/TOWN_BACKGROUNDS.md)から各画像と用途を開けます。サロメ外縁の[「墓を増やす庭」の三軒](world/SALOME_ACCESS_IMPLEMENTATION.md#墓を増やす庭の三軒)は、探索中の会話専用の背景です。[公開時の検証記録](development/PROGRESS.md)に旧セーブと配布画像の照合結果があります。
 
 [現在の状態](CURRENT_STATUS.md)、[現行仕様](SPEC.md)、[採用仕様と次工程](HANDOFF.md)、[浅層工房と封蝋](dungeons/SHALLOW_WORKSHOP.md)から確認してください。実施時点の履歴は[検証記録](development/PROGRESS.md)、整理前の本文は[保存原文](legacy/2026-10-20/README.md)に分けます。
 
