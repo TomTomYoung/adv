@@ -37,7 +37,7 @@ function inward(g){
 }
 
 test('first-edition geography stays byte-derived and only the second edition has the border',async()=>{
-  assert.equal(Object.keys(first.maps).length,56);assert.equal(Object.keys(data.maps).length,94);
+  assert.equal(Object.keys(first.maps).length,56);assert.equal(Object.keys(data.maps).length,102);
   assert.equal(first.worldTravel,undefined);assert.equal(first.locations.oddland_border,undefined);
   assert.deepEqual(first.maps.region_1_landing.tiles,(await read('data/maps/region_1_landing.json')).tiles);
   assert.equal(data.maps.region_1_landing.objects.filter(o=>o.id==='oddland_route_sign').length,1);
@@ -46,7 +46,7 @@ test('first-edition geography stays byte-derived and only the second edition has
     assert.deepEqual(current,original);
     if(parent!==oldParent)assert.ok(['e2_sakashita','e2_wharf'].includes(parent)&&oldParent==='hikarigaeri_square');
   }
-  assert.deepEqual(data.locations.hikarigaeri_square.dungeons,first.locations.hikarigaeri_square.dungeons.filter(id=>!['region_4','region_5','region_7','region_8','region_9'].includes(id)));
+  assert.deepEqual(data.locations.hikarigaeri_square.dungeons,['kagaribi','region_1','region_2','water_cathedral']);
   assert.deepEqual(data.quests.q004,first.quests.q004);assert.equal(Object.keys(data.quests).length,300);
   const g=new GameEngine(first);drain(g);assert.equal(g.dispatch({type:'world.cross',route:'oddland_checkpoint'}),false);
 });

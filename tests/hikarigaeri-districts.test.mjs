@@ -8,7 +8,7 @@ test('town districts expose all destinations, with all canal sites reachable aft
   const g=fresh(),model=()=>projectGame(g);
   const links=()=>model().town.links.map(link=>link.name);
   assert.deepEqual(links(),['帰り火亭','道具屋','武器・防具屋','灯番組合','坂下町','荷揚げ河岸']);
-  assert.deepEqual(model().worldTravel.actions,[]);
+  assert.deepEqual(model().worldTravel.actions.map(a=>a.intent.route),['cathedral_square']);
   assert.ok(g.dispatch({type:'location.move',id:'e2_wharf'}));checkpoint(g);
   assert.deepEqual(links(),['倉庫通り','運河通り','水道待避場','廃坑搬出口','川渡し場']);
   assert.deepEqual(model().worldTravel.actions.map(a=>a.label),['地下水道へ下りる','水門救助口へ']);

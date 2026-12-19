@@ -28,7 +28,7 @@ function oldReady(q){
 }
 
 test('Salome reuses the six existing facilities, preserves twenty stories and all old dungeon geography',async()=>{
- assert.equal(Object.keys(data.maps).length,94);assert.equal(Object.keys(data.dungeons).length,20);assert.equal(Object.keys(data.quests).length,300);
+ assert.equal(Object.keys(data.maps).length,102);assert.equal(Object.keys(data.dungeons).length,21);assert.equal(Object.keys(data.quests).length,300);
  assert.equal(data.scenarioEditions.editions.e2.saveRevision,2);assert.equal(data.worldTravel.version,2);
  assert.ok(city.every(id=>locationRoot(data,id).id==='e2_academy'));assert.equal(personal.length,20);
  for(const q of personal){assert.deepEqual(q,previous.quests[q.id]);assert.equal(data.worldTravel.questSettlements[q.id],'salome');}
@@ -94,6 +94,8 @@ for(const q of personal)test(`${q.id}: every pre-Salome save phase preserves VM,
  choose(g,Object.keys(q.outcomes)[0]);snapshots.push(g.save());choose(g,'return');snapshots.push(g.save());arrive(g);snapshots.push(g.save());choose(g,'finish');snapshots.push(g.save());go(g,place('hikarigaeri_square'));snapshots.push(g.save());
  for(const [i,raw] of snapshots.entries()){
   const now=fresh(),expected=JSON.parse(raw);expected.state.worldTravel.version=2;expected.state.worldTravel.visited.salome=true;
+  // Mika's visit to the market is evidence of a second, separate settlement.
+  if(q.number>286||q.number===286&&i>=2)expected.state.worldTravel.visited.undercity=true;
   now.load(raw);assert.deepEqual(JSON.parse(now.save()),expected,q.id+'/'+i);checkpoint(now);
   // Continue the *saved* VM or journey, not a recreated starting state.
   for(let step=0;step<10&&now.state.quests[q.id].stage!=='completed';step++){

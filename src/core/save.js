@@ -345,7 +345,18 @@ function migrateScenarioSave(original,data){
   if(scenarioRevisionError(original,data))return original;
   // Revision 2 is a new save lineage. Do not reinterpret missing cohorts or
   // world state as the pre-cut e2 format. Later migrations must be explicit.
-  if(scenarioSaveRevision(data)>1)return preserveAcceptedQuestRoutes(migrateSettlementGeography(original,data),data);
+  if(scenarioSaveRevision(data)>1){
+    const saved=preserveAcceptedQuestRoutes(migrateSettlementGeography(original,data),data);
+    // In pre-cathedral v2 saves these streets belonged to Hikarigaeri.
+    // Being there already proves a visit. Keep every other travel flag intact.
+    const s=saved.state,root=data.worldTravel?.settlements.undercity?.root;
+    if(root&&s.mode==='town'&&s.worldTravel?.version===data.worldTravel.version&&
+       isRecord(s.worldTravel.visited)&&!Object.hasOwn(s.worldTravel.visited,'undercity')&&
+       locationRoot(data,s.townLocation)?.id===root){
+      const upgraded=clone(saved);upgraded.state.worldTravel.visited.undercity=true;return upgraded;
+    }
+    return saved;
+  }
   if(data.regionalLegacy&&isRecord(original.state.quests)&&data.regionalQuestIds.every(id=>!Object.hasOwn(original.state.quests,id)&&!Object.hasOwn(original.state.stories??{},id))){
     const legacy=data.regionalLegacy,previous=migrateSave(original,legacy);
     if(validateSave(previous,legacy).length)return original;

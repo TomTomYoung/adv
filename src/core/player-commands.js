@@ -1,5 +1,5 @@
 import {partyLamps,lampName,lampLine,lampJobs,lampActionReason,actOnLamp,hasFlint} from './personal-lights.js';
-import {worldTravelView,crossWorldRoute} from './world-travel.js';
+import {fieldObjectName,worldTravelView,crossWorldRoute} from './world-travel.js';
 import {expeditionView,expeditionAction} from './expedition.js';
 import {treasurePlan} from './treasures.js';
 import {dungeonViews,dungeonAction,dungeonCell} from './dungeons.js';
@@ -67,7 +67,7 @@ export function commandTargets(engine,command='interact'){
     const reason=object.kind==='exit'?dungeonRestrictionReason(state,'return'):treasure.ok||treasure.exhausted?'':treasure.reason;
     const done=object.once&&state.events[`${state.location.map}/${object.id}`],enabled=!reason&&!done&&(object.condition===undefined||engine.value(object.condition));
     const args={object:object.id,map:state.location.map},info=inspectScript(engine,object.script,args);
-    add(`object:${object.id}`,object.name,reason||(treasure.exhausted?treasure.reason:done?'調査済み。':''),[{label:'調べる',enabled,reason:reason||(done?'この対象の処理は完了している。':enabled?'':'今は実行条件を満たしていない。'),consumes:info.consumes,meaningful:info.effect,intent:{type:'field.object',id:object.id}}],{signature:info.signature,information:info.information,completed:Boolean(done||treasure.exhausted),status:inspectionSignature([enabled,done,reason]),script:done?null:object.script,args});
+    add(`object:${object.id}`,fieldObjectName(data,state,object),reason||(treasure.exhausted?treasure.reason:done?'調査済み。':''),[{label:'調べる',enabled,reason:reason||(done?'この対象の処理は完了している。':enabled?'':'今は実行条件を満たしていない。'),consumes:info.consumes,meaningful:info.effect,intent:{type:'field.object',id:object.id}}],{signature:info.signature,information:info.information,completed:Boolean(done||treasure.exhausted),status:inspectionSignature([enabled,done,reason]),script:done?null:object.script,args});
   }
   if(manual){
     const l=state.location,[dx,dy]=faces[l.facing];

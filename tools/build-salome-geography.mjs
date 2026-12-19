@@ -1,3 +1,4 @@
+import {extendUndercity} from './build-undercity-geography.mjs';
 import {finishHomeDistricts} from '../authoring/editions/e2/hikarigaeri-districts.mjs';
 import {extendMachineGeography} from '../authoring/editions/e2/salome/machine-geography.mjs';
 import {applyOutdoorAppearance} from '../authoring/editions/e2/outdoor-appearance.mjs';
@@ -47,6 +48,7 @@ export async function buildSalomeGeography(previous,{check=false}={}){
  extendLibrarySecondGeography(bundle);
  extendMachineGeography(bundle);
  await finishHomeDistricts(bundle,JSON.parse(await fs.readFile(path.join(root,'data/locations.json'),'utf8')));
+ await extendUndercity(bundle,previous,oldDungeons);
  applyOutdoorAppearance(bundle);
  const output=JSON.stringify(bundle,null,2)+'\n',file=path.join(root,'data/scenario-editions/e2/salome-geography.json');
  if(check){if(await fs.readFile(file,'utf8').catch(()=>null)!==output)throw Error('サロメ地理が古くなっています。npm run build:editions を実行してください。');}
