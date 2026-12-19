@@ -18,9 +18,12 @@ export function departureSettlementReason(data,state,dungeon){
 export function questReceptionReason(data,state,quest){
   if(!data.worldTravel)return '';
   const owner=data.worldTravel.questSettlements[quest]??data.worldTravel.home;
-  if(townSettlement(data,state)!==owner)return `受付は${data.worldTravel.settlements[owner].name}です。`;
+  // Companion stories offered in town can also start at their underground home.
+  const here=townSettlement(data,state);
+  if(here==='undercity'&&owner===data.worldTravel.home&&data.quests[quest]?.story?.worldPlaces?.base?.location===state.townLocation)return '';
+  if(here!==owner)return `受付は${data.worldTravel.settlements[owner].name}です。`;
   const desks=data.quests[quest]?.receptionLocations;
-  return desks&&!desks.includes(state.townLocation)?`受付は${desks.map(id=>data.locations[id].name).join('・')}です。`:'';
+  return desks&&!desks.includes(state.townLocation)?`受付は${desks.map(id=>data.locations[id].localName??data.locations[id].name).join('・')}です。`:'';
 }
 export function expeditionFacility(data,state,kind){
   const settlement=data.worldTravel?.settlements[townSettlement(data,state)];
@@ -29,7 +32,24 @@ export function expeditionFacility(data,state,kind){
 export function rememberDeparture(data,state){
   const id=townSettlement(data,state);if(id&&state.worldTravel)state.worldTravel.returnAnchor=id;
 }
-export function returnLocation(data,state){return data.worldTravel?.settlements[state.worldTravel?.returnAnchor]?.root??townRoot(data);}
+export function returnLocation(data,state){
+  const anchor=state.worldTravel?.returnAnchor,travel=data.worldTravel,dungeon=state.dungeons?.active?.id;
+  const root=travel?.settlements[anchor]?.root??townRoot(data);
+  if(anchor==='undercity'){
+    const gates=travel.routes.filter(r=>r.a.dungeon===dungeon&&r.b.kind==='town'&&locationRoot(data,r.b.location)?.id===root);
+    if(gates.length===1)return gates[0].b.location;
+  }
+  if(travel?.previousDungeonSettlements?.[dungeon]&&travel.dungeonSettlements[dungeon]===anchor){
+    const gate=Object.values(data.locations).find(l=>l.dungeons?.includes(dungeon)&&locationRoot(data,l.id)?.id===root);
+    if(gate)return gate.id;
+  }
+  return root;
+}
+export function fieldObjectName(data,state,object){
+  if(object.kind!=='exit'||state.worldTravel?.returnAnchor!=='undercity'||!data.worldTravel?.previousDungeonSettlements?.[state.dungeons?.active?.id])return object.name;
+  const gate=data.locations[returnLocation(data,state)];
+  return (gate.localName??gate.name)+'への帰路';
+}
 
 // The departure anchor is already saved for the whole expedition. An expedition
 // that began before a relocation keeps its original country and surface exit.
@@ -56,7 +76,7 @@ export function worldCrossPlan(engine,id){
   if(state.waiting||state.battle||state.battleResult||state.vm.length)return {ok:false,reason:'会話・戦闘を終えてから通過してください。'};
   const reason=dungeonRestrictionReason(state,'return');if(reason)return {ok:false,reason};
   if(side.from.kind==='town'&&!state.worldTravel.visited[townSettlement(data,state)])return {ok:false,reason:'まだ訪れていない町からは出発できません。'};
-  if(side.to.kind==='dungeon'&&!engine.walkable(data.maps[side.to.map],side.to.x,side.to.y))return {ok:false,reason:'接続先の足場が塞がれています。'};
+  if(side.to.kind==='dungeon'&&!engine.walkable(data.maps[side.to.map],side.to.x,side.to.y))return {ok:false,reason:route.blockedReason??'接続先の足場が塞がれています。'};
   return {ok:true,route,...side};
 }
 export function crossWorldRoute(engine,id){
@@ -71,7 +91,7 @@ export function crossWorldRoute(engine,id){
     engine.teleport(p.to.map,p.to.x,p.to.y,p.to.facing??'east');
     engine.finishMove({x:p.to.x,y:p.to.y});
   }
-  engine.notify(registeredNow?'探索隊の名を記帳した。乾いた交易回廊を抜け、退避所と外国側の窓口を通れば国境宿場へ出る。戻る時もこの道をたどれる。':p.to.kind==='town'?`${data.locations[p.to.location].name}に着いた。`:`${data.maps[p.to.map].name}へ進んだ。`);
+  engine.notify(registeredNow?'探索隊の名を記帳した。乾いた交易回廊を抜け、退避所と外国側の窓口を通れば国境宿場へ出る。戻る時もこの道をたどれる。':p.to.kind==='town'?`${data.locations[p.to.location].localName??data.locations[p.to.location].name}に着いた。`:`${data.maps[p.to.map].name}へ進んだ。`);
   return true;
 }
 export function publicSupply(engine){

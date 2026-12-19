@@ -26,14 +26,19 @@ export function nextQuestPlace(data,state,id){
   return places.find(place=>atWorldPlace(state,place))??places[0]??null;
 }
 
-// Walk the existing parent/child streets from the home square to a tracked town scene.
+// Follow only the streets beneath the current square or the accepting board.
+// A quest shortcut cannot cross a settlement boundary or skip a dungeon.
 export function trackedTownPath(data,state,id,place=nextQuestPlace(data,state,id)){
-  const root=data.game.world?.townRoot;
-  if(!root||!data.locations[root]?.localName||state.mode!=='town'||state.townLocation!==root||
-    state.trackedQuest!==id||state.quests[id]?.stage!=='active'||place?.kind!=='town')return [];
+  const start=state.townLocation,home=data.game.world?.townRoot;
+  if(!start||state.mode!=='town'||state.trackedQuest!==id||
+     state.quests[id]?.stage!=='active'||place?.kind!=='town')return [];
+  const atSquare=start===home&&data.locations[home]?.localName;
+  if(!atSquare&&start!==data.worldTravel?.questDesks?.[id])return [];
   const path=[];let location=data.locations[place.location];
-  while(location?.parent){path.unshift(location.id);location=data.locations[location.parent];}
-  return location?.id===root?path:[];
+  while(location?.parent&&location.id!==start){
+    path.unshift(location.id);location=data.locations[location.parent];
+  }
+  return location?.id===start?path:[];
 }
 
 function townDepartureReason(data,state,id){
@@ -47,7 +52,7 @@ export function dungeonEntryReason(data,state,id){
   const reason=townDepartureReason(data,state,id);if(reason)return reason;
   if(data.game.world&&!townLocation(data,state)?.dungeons?.includes(id)){
     const gates=Object.values(data.locations).filter(l=>l.dungeons?.includes(id));
-    return gates.length?`${gates.map(l=>l.name).join('・')}から出発できる。`:'この場所からは出発できない。';
+    return gates.length?`${gates.map(l=>l.localName??l.name).join('・')}から出発できる。`:'この場所からは出発できない。';
   }
   return '';
 }
@@ -61,6 +66,7 @@ export function questEntryPlan(data,state,id){
   else if(place.kind==='town')reason=`次のイベントは${data.locations[place.location]?.name??place.location}にある。`;
   // The quest shortcut includes the trip to the entrance from any town facility.
   else if(data.worldTravel?.mapRegistrations[place.map]&&!data.worldTravel.dungeonSettlements[place.dungeon])reason='地下関所または街道の出入口から、目的地まで歩いてください。';
+  else if(data.worldTravel?.questDesks?.[id])reason=dungeonEntryReason(data,state,place.dungeon);
   else reason=townDepartureReason(data,state,place.dungeon);
   return {ok:!reason,reason,place};
 }

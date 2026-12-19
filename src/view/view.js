@@ -230,7 +230,8 @@ export class GameView {
   }
   regions(parent,m){
     const section=node('div','panel-content');section.append(heading('DESCENT / DUNGEONS','潜る場所を選ぶ'));
-    const list=node('div','region-list'),destinations=m.dungeons??m.regions;
+    const list=node('div','region-list');
+    const destinations=m.town&&m.dungeons?m.dungeons.filter(d=>m.town.dungeons.some(g=>g.id===d.id)):m.dungeons??m.regions;
     destinations.forEach((r,index)=>{
       const item=node('article','region-card');item.dataset.controlGroup=`region:${r.id}`;item.style.setProperty('--region-color',r.color);appendDungeonArt(item,r.art,r.name,'dungeon-art destination-art');
       const detail=m.dungeons?`${r.mapCount}マップ`: `${m.quests.filter(q=>q.region===r.id&&q.stage==='completed').length}件完了`;

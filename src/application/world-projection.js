@@ -11,7 +11,7 @@ export function projectWorld(engine,dialog){
   const ancestors=[];for(let l=location;l;l=d.locations[l.parent])ancestors.unshift(l);
   const home=d.worldTravel?.settlements[d.worldTravel.home];
   const local=home?.root===ancestors[0].id&&Boolean(ancestors[0].localName);
-  const name=l=>local?localPlaceName(l):l.name;
+  const name=l=>local?localPlaceName(l):l.localName??l.name;
   const links=Object.values(d.locations).filter(l=>l.parent===location.id||(location.links??[]).includes(l.id)).map(l=>({id:l.id,name:name(l)}));
   if(location.choiceOrder){
     const order=new Map(location.choiceOrder.map((id,i)=>[id,i]));
