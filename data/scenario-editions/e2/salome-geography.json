@@ -4251,11 +4251,13 @@
         "id": "e2_market",
         "name": "地下街・赤壺の市場",
         "parent": "e2_underground",
-        "description": "大聖堂の水鉢の広間へ通じる市場。油を補給する冒険者の横で、眠れる地下市場と巨獣上の移動集落の依頼を受け付けている。排水回廊へはここから下りる。",
+        "description": "大聖堂の水鉢の広間へ通じる市場。道具屋と給油所が並び、荷揚げ場では武器と防具が買える。眠れる地下市場と巨獣上の移動集落の依頼はここで受ける。排水回廊へはここから下りる。",
         "background": "location_e2_market",
         "links": [
           "e2_docks"
         ],
+        "shop": true,
+        "shopKind": "goods",
         "localName": "地下街3F・赤壺の市場",
         "quests": true,
         "dungeons": [
@@ -4272,12 +4274,14 @@
         "id": "e2_docks",
         "name": "地下街・荷揚げ場",
         "parent": "e2_underground",
-        "description": "荷揚げ場は配達屋の辻から低い通路を抜けた先にある。鉄鉤組の荷役が交代で巻上機を回している。",
+        "description": "配達屋の辻から低い通路を抜けた先で、鉄鉤組の荷役が交代で巻上機を回している。武具屋の店先には、短剣をぎっしり立てた古い石の水鉢がある。",
         "background": "location_e2_docks",
         "links": [
           "e2_market"
         ],
-        "localName": "地下街3F・荷揚げ場"
+        "localName": "地下街3F・荷揚げ場",
+        "shop": true,
+        "shopKind": "equipment"
       }
     },
     {
@@ -4398,7 +4402,9 @@
         "name": "灯帰り・地下街",
         "country": "tornea",
         "root": "e2_underground",
-        "publicSupply": "e2_market"
+        "publicSupply": "e2_market",
+        "shopLocation": "e2_market",
+        "equipmentShopLocation": "e2_docks"
       }
     },
     "mapRegistrations": {
@@ -5610,6 +5616,27 @@
         }
       },
       {
+        "id": "kagaribi_surface",
+        "name": "篝火広場へ戻る",
+        "departureLabel": "篝火の迷宮 1Fへ",
+        "a": {
+          "kind": "dungeon",
+          "dungeon": "kagaribi",
+          "map": "kagaribi_f1",
+          "x": 1,
+          "y": 1,
+          "facing": "east"
+        },
+        "b": {
+          "kind": "town",
+          "location": "hikarigaeri_square"
+        },
+        "exitObject": {
+          "map": "kagaribi_f1",
+          "id": "exit"
+        }
+      },
+      {
         "id": "undercity_fire",
         "name": "地下街4F・排水回廊へ",
         "departureLabel": "篝火の迷宮 4F・交差路へ",
@@ -5628,6 +5655,7 @@
       },
       {
         "id": "undercity_water",
+        "blockedReason": "地下水道4Fは水没している。地下水道3Fか5Fの操作盤で排水すると通れる。",
         "name": "地下街4F・排水回廊へ",
         "departureLabel": "灯守の地下水道 4F・排水支路へ",
         "a": {

@@ -60,6 +60,18 @@ test('both fourth floors join the drainage corridor, and a flooded branch blocks
   cross(g,'undercity_water');assert.equal(g.state.townLocation,lower);
 });
 
+test('the fire labyrinth surface stair and a return mark have different destinations',()=>{
+  const g=fresh();visit(g,lower);cross(g,'undercity_fire');
+  assert.ok(g.dispatch({type:'retreat'}));drain(g);
+  assert.equal(g.state.townLocation,lower);
+  cross(g,'undercity_fire');
+  // Isolate the exit from the cargo gate puzzle between the fourth and first floor.
+  g.teleport('kagaribi_f1',1,1,'east');checkpoint(g);
+  assert.ok(g.trigger('interact','exit'));drain(g);
+  assert.equal(g.state.townLocation,'hikarigaeri_square');checkpoint(g);
+  cross(g,'kagaribi_surface');assert.equal(g.state.location.map,'kagaribi_f1');
+});
+
 const desks=[
   [upper,'region_3','q021'],[upper,'prayerless_valley','q193'],
   [middle,'region_6','q051'],[middle,'moving_village','q194'],

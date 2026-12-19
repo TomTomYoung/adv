@@ -1,4 +1,3 @@
-import {compartmentBlocked} from './systems/compartment-water.js';
 import {isRecord} from './expression.js';
 import {locationRoot,townRoot,dungeonInterior,atWorldPlace,worldPlaceErrors} from './world.js';
 import {dungeonRestrictionReason} from './dungeon-restrictions.js';
@@ -36,6 +35,10 @@ export function rememberDeparture(data,state){
 export function returnLocation(data,state){
   const anchor=state.worldTravel?.returnAnchor,travel=data.worldTravel,dungeon=state.dungeons?.active?.id;
   const root=travel?.settlements[anchor]?.root??townRoot(data);
+  if(anchor==='undercity'){
+    const gates=travel.routes.filter(r=>r.a.dungeon===dungeon&&r.b.kind==='town'&&locationRoot(data,r.b.location)?.id===root);
+    if(gates.length===1)return gates[0].b.location;
+  }
   if(travel?.previousDungeonSettlements?.[dungeon]&&travel.dungeonSettlements[dungeon]===anchor){
     const gate=Object.values(data.locations).find(l=>l.dungeons?.includes(dungeon)&&locationRoot(data,l.id)?.id===root);
     if(gate)return gate.id;
@@ -73,11 +76,7 @@ export function worldCrossPlan(engine,id){
   if(state.waiting||state.battle||state.battleResult||state.vm.length)return {ok:false,reason:'会話・戦闘を終えてから通過してください。'};
   const reason=dungeonRestrictionReason(state,'return');if(reason)return {ok:false,reason};
   if(side.from.kind==='town'&&!state.worldTravel.visited[townSettlement(data,state)])return {ok:false,reason:'まだ訪れていない町からは出発できません。'};
-  if(side.to.kind==='dungeon'){
-    const blocked=compartmentBlocked(data,state,side.to.map);
-    if(blocked)return {ok:false,reason:blocked};
-  }
-  if(side.to.kind==='dungeon'&&!engine.walkable(data.maps[side.to.map],side.to.x,side.to.y))return {ok:false,reason:'接続先の足場が塞がれています。'};
+  if(side.to.kind==='dungeon'&&!engine.walkable(data.maps[side.to.map],side.to.x,side.to.y))return {ok:false,reason:route.blockedReason??'接続先の足場が塞がれています。'};
   return {ok:true,route,...side};
 }
 export function crossWorldRoute(engine,id){

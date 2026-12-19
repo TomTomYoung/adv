@@ -106,7 +106,8 @@ export async function extendUndercity(bundle,previous,baseDungeons){
     [market,['region_6','moving_village'],[...decade(51),194]],
     [drain,['region_10'],decade(91)]
   ];
-  travel.settlements.undercity={name:'灯帰り・地下街',country:'tornea',root,publicSupply:market};
+  travel.settlements.undercity={name:'灯帰り・地下街',country:'tornea',root,publicSupply:market,
+    shopLocation:market,equipmentShopLocation:'e2_docks'};
   const square=patches.find(p=>p.group==='locations'&&p.id==='hikarigaeri_square').value;
   travel.questDesks={};
   for(const [location,dungeons,numbers] of gates){
@@ -125,9 +126,10 @@ export async function extendUndercity(bundle,previous,baseDungeons){
   square.description+=' 地下街へは水礼大聖堂の地下2Fか地下3Fから入れる。';
   await edit(root,{parent:null,localName:'地下街2F・配達屋の辻',quests:true,dungeons:gates[0][1],
     description:'大聖堂の参道を荷車が行き交う。地下庭園と祈りの届かない谷の依頼はこの辻で受ける。下の市場からは地下市場と移動集落へ、さらに下の排水回廊からは深淵へ出発できる。'});
-  await edit(market,{localName:'地下街3F・赤壺の市場',links:['e2_docks'],quests:true,dungeons:gates[1][1],
-    description:'大聖堂の水鉢の広間へ通じる市場。油を補給する冒険者の横で、眠れる地下市場と巨獣上の移動集落の依頼を受け付けている。排水回廊へはここから下りる。'});
-  await edit('e2_docks',{localName:'地下街3F・荷揚げ場',links:[market]});
+  await edit(market,{shop:true,shopKind:'goods',localName:'地下街3F・赤壺の市場',links:['e2_docks'],quests:true,dungeons:gates[1][1],
+    description:'大聖堂の水鉢の広間へ通じる市場。道具屋と給油所が並び、荷揚げ場では武器と防具が買える。眠れる地下市場と巨獣上の移動集落の依頼はここで受ける。排水回廊へはここから下りる。'});
+  await edit('e2_docks',{localName:'地下街3F・荷揚げ場',links:[market],shop:true,shopKind:'equipment',
+    description:'配達屋の辻から低い通路を抜けた先で、鉄鉤組の荷役が交代で巻上機を回している。武具屋の店先には、短剣をぎっしり立てた古い石の水鉢がある。'});
   await edit(drain,{localName:'地下街4F・排水回廊',parent:market,quests:true,dungeons:gates[2][1],
     description:'帰還者の深淵の依頼をここで受ける。篝火迷宮4Fと地下水道4Fに通じる。水道側の水密扉は地下水道3Fか5Fで排水すると開く。'});
   // The two field stories have their own walkable districts, separate from free exploration.
@@ -138,7 +140,8 @@ export async function extendUndercity(bundle,previous,baseDungeons){
     {id:'cathedral_square',name:'篝火広場へ戻る',departureLabel:'水礼大聖堂へ（地下街方面）',a:town(square.id),b:cathedralPoint(1,1,1,'east')},
     {id:'cathedral_crossing',name:'地下街2F・配達屋の辻へ',departureLabel:'水礼大聖堂 地下2Fへ',a:cathedralPoint(2,1,3,'east'),b:town(root)},
     {id:'cathedral_market',name:'地下街3F・赤壺の市場へ',departureLabel:'水礼大聖堂 地下3Fへ',a:cathedralPoint(3,3,3,'east'),b:town(market)},
+    {id:'kagaribi_surface',name:'篝火広場へ戻る',departureLabel:'篝火の迷宮 1Fへ',a:point('kagaribi','kagaribi_f1',1,1,'east'),b:town(square.id),exitObject:{map:'kagaribi_f1',id:'exit'}},
     {id:'undercity_fire',name:'地下街4F・排水回廊へ',departureLabel:'篝火の迷宮 4F・交差路へ',a:point('kagaribi','kagaribi_crossroads',15,5,'west'),b:town(drain)},
-    {id:'undercity_water',name:'地下街4F・排水回廊へ',departureLabel:'灯守の地下水道 4F・排水支路へ',a:point('region_1','region_1_canal_b',9,5,'west'),b:town(drain)}
+    {id:'undercity_water',blockedReason:'地下水道4Fは水没している。地下水道3Fか5Fの操作盤で排水すると通れる。',name:'地下街4F・排水回廊へ',departureLabel:'灯守の地下水道 4F・排水支路へ',a:point('region_1','region_1_canal_b',9,5,'west'),b:town(drain)}
   );
 }
