@@ -10,7 +10,7 @@ import {slimeSprite} from '../core/slime-actions.js';
 import {FEIGNED_BONE_IMAGE,feigning,feignLabel} from '../core/feigned-death.js';
 import {familyBattleLabels} from '../core/monster-family-field.js';
 import {fieldAmbience,fieldMusic} from '../core/regional-music.js';
-import {worldTravelView,questReceptionReason} from '../core/world-travel.js';
+import {fieldObjectName,worldTravelView,questReceptionReason} from '../core/world-travel.js';
 import {expeditionView,projectExpedition} from '../core/expedition.js';
 import {orderedQuests} from '../core/quest-order.js';
 import {frontlineState} from '../core/frontline-lifecycle.js';
@@ -97,7 +97,7 @@ export function projectGame(engine){
   }
   if(battle)battleLampCommands(engine,battle);
   if(battle)battle.commandGroups=skillCommandGroups(d,s,battle.actorId,battle.skills);
-  const objects=map?.objects.filter(o=>(o.z??0)===(s.location?.z??0)&&objectMarkerVisible(d,s,map,o)).map(o=>({id:o.id,name:o.name,x:o.x,y:o.y,kind:o.kind,inInteractionRange:canInteractAt(d,s,{map:map.id,...o}),...(o.edge?{edge:o.edge}:{}),...(o.kind==='clue'?{unread:objectHasUnreadInformation(d,s,map,o)}:{}),glyph:glyphs[o.kind]??'·',quest:o.quest,open:engine.objectState(o)==='open'}))??[];
+  const objects=map?.objects.filter(o=>(o.z??0)===(s.location?.z??0)&&objectMarkerVisible(d,s,map,o)).map(o=>({id:o.id,name:fieldObjectName(d,s,o),x:o.x,y:o.y,kind:o.kind,inInteractionRange:canInteractAt(d,s,{map:map.id,...o}),...(o.edge?{edge:o.edge}:{}),...(o.kind==='clue'?{unread:objectHasUnreadInformation(d,s,map,o)}:{}),glyph:glyphs[o.kind]??'·',quest:o.quest,open:engine.objectState(o)==='open'}))??[];
   const routePanel=travel&&map?{kind:'world_routes',id:'world_routes',title:'国境への道',summary:`${travel.country} ／ 帰還先：${travel.returnAnchor}`,actions:[],cards:travel.actions.length?[{name:'この場所の通過口',text:'通過口から先も徒歩で進みます。帰還印は出発した拠点へ戻ります。',actions:travel.actions}]:[],markers:travel.markers}:null;
   const {systems,wall,floorArt,scenes}=projectDungeonEvents(engine,[...dungeonViews(d,s),expeditionView(d,s),routePanel].filter(Boolean).filter(v=>!map?.voxels||v.kind!=='waterworks'));objects.push(...systems.flatMap(system=>system.markers??[]),...trapMarkers(d,s));
   if(map)for(const location of Object.values(d.locations??{})){const entrance=location.dungeonEntrance;if(entrance?.map===map.id)objects.push({id:`interior:${location.id}`,name:location.name,x:entrance.x,y:entrance.y,kind:'door',glyph:glyphs.door,inInteractionRange:canInteractAt(d,s,entrance),open:false});}

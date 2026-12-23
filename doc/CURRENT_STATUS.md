@@ -4,9 +4,11 @@
 
 [鉄胎の機関廟](world/FIELD_MACHINERY.md)では、配電盤4か所と装置8基を接続・給電・使用状況で描き分けます。第2版「聖痕の配線」は隔離、表面処置、絶縁修理の違いが壁に残ります。
 
-## 公開中の第2版（2026年12月17日）
+## 公開中の第2版（2026年12月20日）
 
-第2版は6拠点・432地点・94マップ・20迷宮定義・300依頼です。初版は16地点・56マップ・13迷宮・210依頼を保持します。第2版は全300依頼に現場への移動を接続しました。初版で実移動に対応するのはq001〜q004とq201〜q210です。
+第2版は7拠点・432地点・102マップ・21迷宮定義・300依頼です。初版は16地点・56マップ・13迷宮・210依頼を保持します。第2版は全300依頼に現場への移動を接続しました。初版で実移動に対応するのはq001〜q004とq201〜q210です。
+
+[PR #499](https://github.com/TomTomYoung/adv/pull/499)で[水礼大聖堂と地下街の三つの受付](world/UNDERGROUND_CITY.md#水礼大聖堂から地下街へ)が加わりました。地下街から五つの迷宮へ出発でき、対象の32件は受付が移りました。[PR #500](https://github.com/TomTomYoung/adv/pull/500)に収録した[赤綱救助隊の通信と救助](world/AKATSUNA_RESCUE.md)、[各依頼の支払元案](world/QUEST_PAYERS.md)は作者向けの資料です。
 
 [PR #492](https://github.com/TomTomYoung/adv/pull/492)を[masterのc93525f](https://github.com/TomTomYoung/adv/commit/c93525f3c21ef54cc6b09e53c46fa34a61615579)に統合し、[公開版](https://tomtomyoung.github.io/adv/)に反映しました。通常背景は432地点に各1枚です。選択や作業の結果で絵が変わる12地点には、別に14枚の差分があります。[全432地点の背景と進行差分](world/TOWN_BACKGROUNDS.md)と[検証結果](development/PROGRESS.md)を参照してください。
 

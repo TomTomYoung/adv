@@ -113,7 +113,11 @@ export function maintainParty(g){
 export function exploreSpot(engine,spot,options={}){
   leaveInterior(engine);
   const dungeon=Object.values(data.dungeons).find(d=>d.maps.includes(spot.map));
-  if(engine.state.mode==='town'){goTownLocation(engine,data.game.world.townRoot);assert.ok(engine.dispatch({type:'travel',dungeon:dungeon.id}));}
+  if(engine.state.mode==='town'){
+    const gate=Object.values(engine.data.locations).find(l=>l.dungeons?.includes(dungeon.id));
+    goTownLocation(engine,gate?.id??data.game.world.townRoot);
+    assert.ok(engine.dispatch({type:'travel',dungeon:dungeon.id}));
+  }
   if(dungeon.systems.connections?.use==='map_connections'){
     navigateMaps(engine,spot.map,options);
     walk(engine,spot.x,spot.y,options);if(options.interact!==false&&!engine.state.waiting&&!engine.state.battle)inspect(engine);drain(engine);return;
@@ -130,6 +134,18 @@ export function exploreSpot(engine,spot,options={}){
 export function goTownLocation(g,destination){
   assert.equal(g.state.mode,'town');
   while(g.data.locations[g.state.townLocation].parent)assert.ok(g.dispatch({type:'location.move',id:g.data.locations[g.state.townLocation].parent}));
+  const under=g.data.worldTravel?.settlements.undercity?.root;
+  const target=locationRoot(g.data,destination).id;
+  if(under&&target!==g.state.townLocation&&[target,g.state.townLocation].includes(under)){
+    const cross=route=>{assert.ok(g.dispatch({type:'world.cross',route}),g.state.notice);drain(g);};
+    if(target===under){
+      cross('cathedral_square');walk(g,11,5);cross('water_cathedral_b2_stairs');
+      walk(g,1,3);cross('cathedral_crossing');
+    }else{
+      cross('cathedral_crossing');walk(g,1,1);cross('water_cathedral_b2_stairs');
+      walk(g,1,1);cross('cathedral_square');
+    }
+  }
   const route=[];let id=destination;
   while(g.data.locations[id].parent){route.unshift(id);id=g.data.locations[id].parent;}
   for(const next of route)assert.ok(g.dispatch({type:'location.move',id:next}));

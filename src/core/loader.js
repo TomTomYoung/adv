@@ -112,6 +112,12 @@ export async function loadContent(read = readContentJson, {edition='e1'}={}) {
     for(const [id,quest] of Object.entries(previous.quests))if(data.previousQuestRoutes?.[id]&&quest.events.some(event=>event.points?.some(point=>!previous.maps[point.map])))previous.quests[id]=data.previousQuestRoutes[id];
     projectQuestObjects(previous);
     await applyEditionGeography(data,await read(upgrade));
+    // The local board is part of the geography. Keep the shipped quest and its
+    // event scripts unchanged in the previous catalog for in-flight saves.
+    for(const [id,desk] of Object.entries(data.worldTravel.questDesks??{})){
+      if(!Object.hasOwn(data.quests,id))throw Error('受付に対応する依頼がありません: '+id);
+      data.quests[id]={...data.quests[id],receptionLocations:[desk]};
+    }
     for(const id of data.regionalQuestIds??[])data.worldTravel.questSettlements[id]=data.quests[id].settlement;
     if(previous.worldTravel?.version!==1||data.worldTravel?.version!==2)throw Error('未対応の地理更新です。');
     data.settlementMigration={previous,settlements:Object.entries(data.worldTravel.settlements).filter(([id,s])=>!previous.worldTravel.settlements[id]&&previous.locations[s.root]).map(([id])=>id)};
