@@ -6,6 +6,7 @@ import http from 'node:http';
 import {createRequire} from 'node:module';
 import {newGame,fight,drain} from '../tests/helpers.mjs';
 import {q077Engine,chooseQ077} from './stigmata-wiring-art-fixtures.mjs';
+import {ready,go as royalGo,start,choose} from '../tests/royal-helpers.mjs';
 import {go} from '../tests/machine-helpers.mjs';
 
 const root=path.resolve(import.meta.dirname,'..');
@@ -43,6 +44,24 @@ for(const [id,key,mode] of [['cutpower','dark','outage'],['lamps','clinic'],['re
 const fenced=q077Engine();chooseQ077(fenced,'fence');chooseQ077(fenced,'finish');
 go(fenced,fenced.data.quests.q077.story.worldPlaces.entry);add(fenced,'fenced','wiring','fenced');
 const scraped=q077Engine();chooseQ077(scraped,'scrape');add(scraped,'scraped','wiring','scraped');
+
+const sea=ready();
+royalGo(sea,{kind:'dungeon',dungeon:'region_7',map:'region_7_f1',x:1,y:2});
+add(sea,'sunken','float','submerged');
+assert.ok(sea.dispatch({type:'dungeon.action',system:'air',action:'raise',target:'float_1_0'}));drain(sea);
+add(sea,'raised','float','raised');
+royalGo(sea,{kind:'dungeon',dungeon:'region_7',map:'region_7_f1',x:2,y:2});
+add(sea,'opened');
+const quest=()=>{const h=ready();h.state.vars.region_7=3;start(h,'q070');return h;};
+const valves=quest();let returns=0;
+add(valves,'control','valves','entry');
+for(const id of ['divide','evacuate','escort','back','outer','back','store','back','core']){
+  choose(valves,'q070',id);
+  if(id==='evacuate')add(valves,'harbor');
+  if(['outer','store','core'].includes(id))add(valves,id,'valves',id);
+  if(id==='back')add(valves,'return-'+returns++,'valves','entry');
+}
+const relic=quest();choose(relic,'q070','salvage');add(relic,'relic','valves','salvage');
 
 const shell='<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="src/view/style.css"><link rel="stylesheet" href="src/view/scene-style.css"><div id="app"></div></html>';
 const types={'.js':'text/javascript','.css':'text/css','.json':'application/json','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml'};
@@ -84,7 +103,7 @@ try{
     const hashes=new Map();
     for(const [i,f] of fixtures.entries()){
       await page.evaluate(p=>window.show(p),{i,layout});
-      if(layout==='classic')await page.locator('.dungeon-scene').evaluate(el=>el.scrollIntoView({block:'center'}));
+      if(layout==='classic'&&f.kind)await page.locator('.dungeon-scene').evaluate(el=>el.scrollIntoView({block:'center'}));
       const result=await page.evaluate(async()=>{
         await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
         const el=document.querySelector('.field-machine'),width=document.documentElement.scrollWidth;

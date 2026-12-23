@@ -14,6 +14,12 @@ export function markerAsset(object){
   if(object.kind==='door')return object.open?'door-open':'door-closed';
   return ({exit:'exit',stairs:'stairs',voxel_link:'stairs',chest:'chest',clue:'clue',event:'clue',decision:'decision',trap:'trap',water:'water',fountain:'water',water_control:'control',voxel_device:'control'})[object.kind]??'marker';
 }
+const airLegend={station:'浮上装置',pocket:'補給地点',raised:'浮上済みの補給地点'};
+function airIcon(type,small=false){
+  const icon=make('span','map-air'+(small?' map-air-small':''));
+  icon.dataset.air=type;icon.setAttribute('aria-label',airLegend[type]);icon.setAttribute('role','img');
+  return icon;
+}
 export function mapSection(model,{onExpand}={}){
   const d=model.dungeon,section=make('section','side-section map-section');
   const header=make('div','map-heading');header.append(make('span','eyebrow','測量図'));
@@ -39,7 +45,12 @@ export function mapSection(model,{onExpand}={}){
         const key=`${cell.x},${cell.y}/${side}`,closed=d.doors?.[key]?.closed??Boolean(cell.edges?.[side]||d.boundaries?.[key]);
         if(closed)square.append(make('span',`map-boundary ${side}`));
       }
-      if(!here&&object){const icon=image(markerAsset(object),'map-object');if(object.disabled)icon.style.opacity='.35';square.append(icon);}
+      const air=objects.filter(o=>o.kind==='air_supply');
+      if(air.length){
+        const device=air.some(o=>o.glyph==='浮'),pocket=air.some(o=>o.glyph==='息');
+        square.append(airIcon(device?(pocket?'raised':'station'):'pocket',here||object?.kind!=='air_supply'));
+      }
+      if(!here&&object&&object.kind!=='air_supply'){const icon=image(markerAsset(object),'map-object');if(object.disabled)icon.style.opacity='.35';square.append(icon);}
       square.title=`${cell.x},${cell.y}${cell.relief?' '+cell.cellName+' / '+(cell.blocked?'通行不可':'通行可'):''}${d.voxel?', 高さ '+d.z+' / '+cell.waterLabel:''}${objects.length?' '+objects.map(o=>o.name).join('・'):''} / 明るさ ${light}/8`;
       for(const marker of objects.filter(o=>o.edge)){
         const edge=make('span',`map-edge-marker ${marker.edge}`);if(marker.disabled)edge.style.opacity='.35';edge.title=marker.name;edge.setAttribute('aria-label',`${marker.name} (${marker.edge})`);edge.append(image(markerAsset(marker),'map-edge-image'));square.append(edge);
@@ -50,6 +61,12 @@ export function mapSection(model,{onExpand}={}){
   }
   viewport.append(grid);section.append(viewport);
   const legend=make('div','map-legend');
+  if(d.systems?.some(s=>s.kind==='air_supply')){
+    for(const [type,label] of Object.entries(airLegend)){
+      const item=make('span','map-legend-item'),sample=make('span','map-legend-icon map-air-sample');
+      sample.append(airIcon(type));item.append(sample,make('span','',label));legend.append(item);
+    }
+  }
   for(const [id,label,edge] of [['player','現在地'],['floor','踏査済み'],['wall','壁'],['stairs','階段'],['exit','出口'],['clue','手掛かり'],['clue','壁面の手掛かり','east'],['decision','次のイベント'],['chest','宝箱'],['trap','発見した罠（薄い印は解除済み）'],['door-closed','通行不可'],['door-open','扉通行可'],['water','水没'],['torch-lit','点灯'],['torch-unlit','消灯'],['control','仕掛け']]){
     const item=make('span','map-legend-item');let icon;
     if(edge){

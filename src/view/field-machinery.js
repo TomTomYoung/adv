@@ -178,10 +178,96 @@ function wiring(p,m){
   }
 }
 
+// The bell travels on fixed guides. Its waterline and open hatch are visible
+// even when the two status lamps are too small to distinguish.
+function floatStation(p,raised){
+  const {box,line,path,disk,plate,rivet,bulb,glow}=p;
+  const sea='#175975',foam='#83f2ee',deep='#092942';
+  const y=raised?51:78;
+  plate(14,100,132,12);plate(9,108,142,6,true);
+  for(const x of [26,134]){
+    plate(x-6,18,12,84);
+    box(x-2,22,4,78,ink);
+    for(let i=27;i<96;i+=9)box(x-4,i,8,3,rim);
+    plate(x-9,15,18,8,true);plate(x-9,95,18,8,true);
+    plate(x-10,y-6,20,15,true);rivet(x,y+1);
+    box(x<80?x+10:x-25,y-4,15,9,bronze);
+    box(x<80?x+10:x-25,y-4,15,2,gold);
+  }
+  // Crown, domed copper shell and diving bell skirt.
+  plate(69,y-44,22,13,true);
+  for(const [r,c] of [[36,ink],[34,bronze],[32,copper],[29,gold],[27,copper]])disk(80,y-4,r,c);
+  box(44,y-4,73,34,ink);box(46,y-5,69,33,bronze);box(48,y-6,62,33,copper);
+  for(const x of [49,106]){
+    box(x,y-10,6,38,bronze);box(x,y-10,3,35,gold);
+    for(const dy of [-6,19])rivet(x+2,y+dy);
+  }
+  for(const [r,c] of [[26,ink],[24,bronze],[22,gold],[20,ink],[18,deep]])disk(80,y,r,c);
+  if(raised){
+    box(61,y,39,28,ink);box(63,y,35,26,deep);
+    for(let i=0;i<4;i++){
+      const w=9+3*i;box(80-w,y+7+i*5,w*2,3,sea);box(80-w,y+7+i*5,w*2,1,foam);
+    }
+    glow(80,y-3,18,'#22cfcc');
+    path([[71,y],[79,y-8],[87,y]],ivory,3);box(79,y-6,3,12,ivory);
+  }else{
+    for(let i=-1;i<=1;i++)box(66,y+8*i,29,2,steel);
+    disk(80,y,14,ink);disk(80,y,12,copper);disk(80,y,10,dark);
+    for(const [dx,dy] of [[9,9],[-9,9]])line(79-dx,y-1-dy,79+dx,y-1+dy,gold,3);
+    rivet(80,y);
+  }
+  plate(39,y+25,82,6,true);bulb(80,y-30,raised);
+  const level=raised?94:48;
+  box(10,level,140,106-level,'#0472a667');
+  for(let i=0;i<10;i++){
+    const x=10+i*14,h=level+(i%2)*3;
+    box(x,h,14,2,i%3===1?foam:'#40b5ce');box(x+4,h+6,8,1,sea);
+  }
+  for(const [x,h,r] of [[14,25,3],[42,19,2],[122,30,4],[147,41,2],[139,8,2]]){
+    const v=raised?h+45:h;
+    disk(x,v,r,foam);disk(x,v,r-1,sea);box(x-1,v-1,2,1,ivory);
+  }
+}
+
+function valvePanel(p,m){
+  const {box,line,path,disk,plate,rivet,bulb,glow}=p;
+  const valves=m.valves??[false,false,false];
+  for(const x of [22,138]){
+    plate(x-6,10,12,100,true);
+    for(const y of [13,91])plate(x-9,y,18,7);
+  }
+  plate(9,25,142,77,true);plate(14,29,132,67);
+  plate(54,11,52,18,true);
+  // The evacuation lamp is separate from the three district indicators.
+  bulb(80,19,m.evacuated);
+  for(const [i,on] of valves.entries()){
+    const x=37+43*i;
+    for(const [r,c] of [[20,ink],[18,bronze],[16,gold],[14,ink],[12,on?'#115655':dark]])disk(x,52,r,c);
+    for(let n=-1;n<=1;n++)box(x+8*n-1,41+Math.abs(n)*4,2,3,ivory);
+    line(x-1,52,x+(on?7:-9),45,on?light:red,3);rivet(x,52);
+    const active=m.mode===['outer','store','core'][i];
+    if(active)glow(x,76,19,'#ffb745');
+    box(x-4,71,9,23,ink);
+    const y=on?74:89;
+    box(x-1,75,3,15,rim);plate(x-11,y-3,22,7,true);
+    box(x-8,y-1,16,2,on?light:bronze);
+    if(active)path([[x-6,101],[x-1,96],[x+4,101]],ivory,3);
+    else rivet(x,99);
+  }
+  plate(6,105,148,8,true);
+  if(m.mode==='salvage'){
+    plate(49,67,62,41,true);plate(46,62,68,18,true);
+    for(const x of [53,98]){plate(x,64,9,43);rivet(x+4,72);rivet(x+4,99);}
+    plate(72,75,16,17,true);disk(80,82,4,ink);box(78,82,5,7,ink);
+  }
+}
+
 export function drawMachine(ctx,m){
   const p=painter(ctx),{box,plate,coil,bulb,line,rivet,glow}=p;
   ctx.clearRect(0,0,160,120);
   for(let i=0;i<4;i++)box(7+i*3,110+i*2,146-i*6,2,'#08061288');
+  if(m.kind==='float'){floatStation(p,m.mode==='raised');return;}
+  if(m.kind==='valves'){valvePanel(p,m);return;}
   if(m.kind==='wiring'){wiring(p,m);return;}
   const on=m.mode==='running';
   for(const x of [25,133]){
