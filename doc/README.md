@@ -6,7 +6,7 @@
 
 [灯帰りの四組織](world/README.md#灯帰りで働く四組織) ／ [赤綱救助隊と無人の救難鐘](world/AKATSUNA_RESCUE.md) ／ [第2版の全300依頼と支払元案](world/QUEST_PAYERS.md)（2026年12月20日更新）
 
-2026年12月20日更新。作品版1.34.0。[地下街と水礼大聖堂](world/UNDERGROUND_CITY.md#水礼大聖堂から地下街へ)の追加で、灯帰りの地下街が独立した出発・帰還拠点になりました。
+2026年12月23日更新。作品版1.34.0。[地下街と水礼大聖堂](world/UNDERGROUND_CITY.md#水礼大聖堂から地下街へ)の追加で、灯帰りの地下街が独立した出発・帰還拠点になりました。地上側は290地点、地下街は14地点です。地下街へ移った32件のうち、[谷と移動集落の依頼](development/REMAINING_FIELD_ROUTES.md)は自由探索と行き先が異なります。
 
 2026年12月17日、[PR #492](https://github.com/TomTomYoung/adv/pull/492)を[masterのc93525f](https://github.com/TomTomYoung/adv/commit/c93525f3c21ef54cc6b09e53c46fa34a61615579)に統合し、[公開版](https://tomtomyoung.github.io/adv/)に反映しました。
 

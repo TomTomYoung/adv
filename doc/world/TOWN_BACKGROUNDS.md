@@ -1,10 +1,10 @@
 # 第2版の通常背景と進行差分
 
-2026年12月17日、作品版1.34.0。[公開版](https://tomtomyoung.github.io/adv/)で使う通常背景は432地点に各1枚です。地名を選ぶと[素材一覧](https://tomtomyoung.github.io/adv/asset-library.html#inventory)でその絵と用途を確認できます。最後の節には依頼の結果で絵が変わる12地点をまとめました。[生活道の三軒](SALOME_ACCESS_IMPLEMENTATION.md#墓を増やす庭の三軒)は探索中の会話専用の背景なので、町と室内の地点数には含めません。
+2026年12月23日、作品版1.34.0。[公開版](https://tomtomyoung.github.io/adv/)で使う通常背景は432地点に各1枚です。地名を選ぶと[素材一覧](https://tomtomyoung.github.io/adv/asset-library.html#inventory)でその絵と用途を確認できます。最後の節には依頼の結果で絵が変わる12地点をまとめました。[生活道の三軒](SALOME_ACCESS_IMPLEMENTATION.md#墓を増やす庭の三軒)は探索中の会話専用の背景なので、町と室内の地点数には含めません。
 
-六つの拠点と迷宮内の室内を分け、各項目では親となる場所を太字、その直下の場所をリンクで示します。所属を示す一覧です。実際に通れる道や出発条件は物語の進行によって変わります。「角獣の斜面」は同名の入口と現場を区別しました。
+七つの拠点と迷宮内の室内を分け、各項目では親となる場所を太字、その直下の場所をリンクで示します。所属を示す一覧です。実際に通れる道や出発条件は物語の進行によって変わります。「角獣の斜面」は同名の入口と現場を区別しました。
 
-## 灯帰り・篝火広場（304地点）
+## 灯帰り・篝火広場（290地点）
 
 起点　[灯帰り・篝火広場](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/hikarigaeri_square.webp)
 
@@ -80,17 +80,13 @@
 
 **密偵の尋問所**　[密偵長の机](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_q160_entry.webp) ／ [面会の房](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_q160_cell.webp) ／ [証人の待機所](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_q160_safe.webp) ／ [拘置所の外門](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_q160_exit.webp)
 
-**帰還の街道**　[勇者の関所](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_q191_district.webp) ／ [住民の連絡網](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_q192_district.webp) ／ [祈りの届かない谷](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_q193_district.webp) ／ [巨獣の背の集落](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_q194_district.webp) ／ [魔灰の農村](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_q195_district.webp) ／ [英雄像の広場](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_q196_district.webp)
+**帰還の街道**　[勇者の関所](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_q191_district.webp) ／ [住民の連絡網](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_q192_district.webp) ／ [魔灰の農村](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_q195_district.webp) ／ [英雄像の広場](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_q196_district.webp)
 
 **帰還の街道（続き）**　[名を刻まない封印](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_q197_district.webp) ／ [三つ辻の道標](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_q198_district.webp) ／ [時計師の町](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_q199_district.webp) ／ [帰還印が結ぶ灯](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_q200_district.webp)
 
 **勇者の関所**　[関所の外門](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_q191_entry.webp) ／ [用件札の受付](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_q191_purpose.webp) ／ [通過審査の門](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_q191_pass.webp)
 
 **住民の連絡網**　[空いた依頼板](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_q192_entry.webp) ／ [荷を預かる店](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_q192_shop.webp) ／ [橋の当番小屋](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_q192_bridge.webp) ／ [共同炊事場](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_q192_kitchen.webp) ／ [住民の寄合所](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_q192_roles.webp)
-
-**祈りの届かない谷**　[谷の境界](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_q193_entry.webp) ／ [谷の集会所](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_q193_consent.webp) ／ [巡回診療の山道](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_q193_clinic.webp) ／ [移住先の受付](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_q193_home.webp)
-
-**巨獣の背の集落**　[動く家並み](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_q194_entry.webp) ／ [商会の契約所](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_q194_talk.webp) ／ [巡回路の塩場](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_q194_salt.webp) ／ [移住者の降り場](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_q194_landing.webp)
 
 **魔灰の農村**　[食用菌の畑](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_q195_entry.webp) ／ [停止した炉](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_q195_fuel.webp) ／ [村の配給所](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_q195_deliver.webp) ／ [支援物資の荷倉](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_q195_store.webp)
 
@@ -106,9 +102,7 @@
 
 **荷揚げ河岸**　[地下水道上層・待避場](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/hikarigaeri_waterwatch.webp) ／ [灯帰り・倉庫通り](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_rat_lane.webp) ／ [廃坑・地上の搬出口](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_cart_surface.webp) ／ [地下水道沿いの運河通り](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_canal_quarter.webp) ／ [川渡し場](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_ferry_landing.webp)
 
-**地下水道上層・待避場**　[地下街・配達屋の辻](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_underground.webp) ／ [灯帰り外縁・避難訓練場](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_watch.webp)
-
-**地下街・配達屋の辻**　[地下街・荷揚げ場](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_docks.webp) ／ [地下街・赤壺の市場](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_market.webp) ／ [地下街外縁・排水回廊](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_culvert.webp)
+**地下水道上層・待避場**　[灯帰り外縁・避難訓練場](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_watch.webp)
 
 **灯帰り・倉庫通り**　[灯帰り・地上穀倉の外室](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_rat_granary.webp) ／ [灯帰り・共同倉庫](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_rat_store.webp) ／ [オウの質屋](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_white_debt_pawn.webp) ／ [借り手の家の戸口](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_white_debt_door.webp)
 
@@ -167,6 +161,18 @@
 **宮廷裏門と船出の港**　[宮廷の裏門](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_q115_gate.webp) ／ [裏通り](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_q115_alley.webp) ／ [朝の市場](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_q115_market.webp) ／ [宮廷の厨房](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_q115_kitchen.webp) ／ [出港桟橋](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_q115_port.webp)
 
 **測量隊の川筋**　[川の監視所](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_q118_watch.webp) ／ [救助綱の杭](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_q118_line.webp) ／ [川の高岸](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_q118_ridge.webp) ／ [下流の曲がり角](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_q118_bank.webp)
+
+## 灯帰り・地下街（14地点）
+
+起点　[地下街2F・配達屋の辻](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_underground.webp)
+
+**地下街2F・配達屋の辻**　[地下街3F・荷揚げ場](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_docks.webp) ／ [地下街3F・赤壺の市場](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_market.webp) ／ [祈りの届かない谷・依頼先](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_q193_district.webp)
+
+**地下街3F・赤壺の市場**　[地下街4F・排水回廊](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_culvert.webp) ／ [巨獣上の移動集落・依頼先](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_q194_district.webp)
+
+**祈りの届かない谷・依頼先**　[谷の境界](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_q193_entry.webp) ／ [谷の集会所](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_q193_consent.webp) ／ [巡回診療の山道](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_q193_clinic.webp) ／ [移住先の受付](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_q193_home.webp)
+
+**巨獣上の移動集落・依頼先**　[動く家並み](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_q194_entry.webp) ／ [商会の契約所](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_q194_talk.webp) ／ [巡回路の塩場](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_q194_salt.webp) ／ [移住者の降り場](https://tomtomyoung.github.io/adv/asset-library.html#asset=assets/images/locations/e2_q194_landing.webp)
 
 ## オッドランド・国境宿場（14地点）
 
