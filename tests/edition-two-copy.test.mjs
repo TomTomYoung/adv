@@ -109,3 +109,15 @@ test('q201 identifies the request, testimony and motive in order and supports al
     assert.equal(g.state.quests.q201.outcome,ending);
   }
 });
+
+test('departure choices distinguish the party, purpose or plan before travelling',()=>{
+  for(const scene of ['q121.field.talk','q127.field.terms','q129.field.plan',
+                      'q196.field.names','q196.field.fund','q197.field.consent']){
+    const options = game.scripts[scene].commands.find(c=>c.op==='choice').options;
+    assert.equal(new Set(options.map(o=>o.text)).size,options.length,scene);
+    const [id,,node] = scene.split('.');
+    const graph = game.quests[id].model.graph.find(n=>n.id===node);
+    for(const option of graph.options)
+      assert.equal(options.find(o=>o.id===option.id).text,option.text,scene);
+  }
+});
