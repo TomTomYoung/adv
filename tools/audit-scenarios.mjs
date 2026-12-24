@@ -5,6 +5,7 @@ import {readFile} from 'node:fs/promises';
 import {loadStoryContent} from '../src/core/loader.js';
 import {orderedQuests} from '../src/core/quest-order.js';
 import {storyPlace} from '../src/core/story.js';
+import {storyOpposition} from '../src/core/story-opposition.js';
 import {evaluate} from '../src/core/expression.js';
 
 const data=await loadStoryContent(async file=>JSON.parse(await readFile(new URL('../'+file,import.meta.url),'utf8')),{edition:'e2'});
@@ -47,7 +48,7 @@ function audit(q,index) {
       if(c.op==='choice')for(const o of c.options)prompts.push([script,o.id,o.text]);
       if(c.op==='battle.start'){
         const enc=data.encounters[c.encounter];
-        encounters.push({script,id:c.encounter,foes:enc.enemies.map(k=>data.enemies[k].name)});
+        encounters.push({script,id:c.encounter,foes:storyOpposition(data,script,c.encounter)?.foes.map(f=>f.name) ?? enc.enemies.map(k=>data.enemies[k].name)});
       }
       if(c.op==='jump')scan(c.script);
     }

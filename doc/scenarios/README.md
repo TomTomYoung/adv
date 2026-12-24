@@ -1,6 +1,6 @@
 # シナリオ・クエスト文書
 
-[シナリオの記述式・記述手順・判定式](SCENARIO_CAUSALITY.md) ／ [第2版の全300依頼の判定](SCENARIO_AUDIT.md) ／ [再確認したい44依頼と修正案](SCENARIO_FINDINGS.md)
+[シナリオの記述式・記述手順・判定式](SCENARIO_CAUSALITY.md) ／ [第2版の全300依頼の判定](SCENARIO_AUDIT.md) ／ [初回の45依頼と追加1件の改稿記録](SCENARIO_FINDINGS.md)
 
 2026-09-26: [q004の実移動](Q004_WORLD_ROUTE.md)を実装済み。
 

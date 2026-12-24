@@ -33,6 +33,23 @@ test('all 300 quests show revised scripts in both the game and the quest preview
         assert.deepEqual(source.scripts[key],script,key);
     }
     const normalized = structuredClone(edited.scripts);
+    // Only these exact narration slots may depend on progress. Branches
+    // cannot contain actions, rewards, choices or jumps, even in nested paths.
+    const progress={
+      q118:['entry'],q120:['entry','leg0','leg1','leg2'],q123:['gate'],q137:['read'],
+      q151:['danger'],q160:['cell'],q186:['gather','exchange'],q191:['purpose'],q195:['deliver']
+    };
+    function prose(cmd){
+      if(cmd.op==='narrate'){assert.ok(cmd.text.length>0);return;}
+      assert.equal(cmd.op,'if');
+      for(const children of [cmd.then,cmd.else]){assert.equal(children.length,1);prose(children[0]);}
+    }
+    for(const scene of progress[id]??[]){
+      const script=edited.model.narrative.units.find(u=>u.id===scene).script;
+      const current=normalized[script].commands,original=source.scripts[script].commands[1];
+      prose(original);prose(current[1]);assert.equal(current[1].op,'if');
+      current[1]=original;
+    }
     if(id==='q201') {
       for(const scene of ['entry','witness','reason']) {
         const cmds=normalized['q201.v11.'+scene].commands;

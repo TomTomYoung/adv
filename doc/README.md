@@ -1,6 +1,6 @@
 # adv ドキュメント
 
-[シナリオの記述式・記述手順・判定式](scenarios/SCENARIO_CAUSALITY.md) ／ [第2版の全300依頼の判定](scenarios/SCENARIO_AUDIT.md) ／ [再確認したい44依頼と修正案](scenarios/SCENARIO_FINDINGS.md)
+[シナリオの記述式・記述手順・判定式](scenarios/SCENARIO_CAUSALITY.md) ／ [第2版の全300依頼の判定](scenarios/SCENARIO_AUDIT.md) ／ [初回の45依頼と追加1件の改稿記録](scenarios/SCENARIO_FINDINGS.md)
 
 [沈没城で息を継ぐ](world/SUNKEN_MACHINERY.md) ／ [浮上装置の作動前後](https://tomtomyoung.github.io/adv/field-machinery.html#float) ／ [区画弁の進み方](https://tomtomyoung.github.io/adv/field-machinery.html#valves)
 

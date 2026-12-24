@@ -25,7 +25,7 @@ export function slimeSprite(data,u){
   const t=u.tactics??{};
   const alternate = isOil(u)&&u.statuses.includes('ablaze')?'oil_lit':
     kind(u)==='bottle'&&t.open?'bottle_open':kind(u)==='twins'&&t.half?'twin_half':null;
-  return data.assets.images[alternate?'monster_slime_'+alternate:data.enemies[u.id].sprite];
+  return data.assets.images[alternate?'monster_slime_'+alternate:(u.sprite??data.enemies[u.id].sprite)];
 }
 
 const partyRowName=(frontline,row)=>(frontline?['前','後']:['前','中','後'])[row];

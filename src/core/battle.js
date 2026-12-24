@@ -1,3 +1,4 @@
+import {storyOpposition} from './story-opposition.js';
 import {updateBattleLight,enemyLampAction} from './battle-light.js';
 import {partyLamps,lampActionReason,actOnLamp,waterOnLamps} from './personal-lights.js';
 import {breakLogDam,counterplayHit,counterplayRoundEnd,eraseScent,imprintHit,printAction} from './monster-counterplay.js';
@@ -54,7 +55,10 @@ import {consumeFieldBattleSignals} from './field-signals.js';
 import {describeTarget,emitFeedback,playBattleCue} from './feedback.js';
 export function startBattle(engine,id,continuations,options={}){
   if(engine.state.battle||engine.state.battleResult)throw new Error('戦闘は重複して開始できません');
-  const encounter=engine.data.encounters[id];if(!encounter)throw new Error(`不明な戦闘: ${id}`);
+  const roles=storyOpposition(engine.data,continuations?.frame?.script,id);
+  const base=engine.data.encounters[id];
+  const encounter=base && roles ? {...base,text:roles.text} : base;
+  if(!encounter)throw new Error(`不明な戦闘: ${id}`);
   let enemyScale=options.enemyScale??1;
   if(encounter.progression){
     const {actors,members}=engine.state;
@@ -71,7 +75,7 @@ export function startBattle(engine,id,continuations,options={}){
   consumeFieldBattleSignals(engine.data,engine.state);
   dungeonBattleStart(engine);
   engine.state.records.battles++;
-  engine.state.battle={...layout,recordedKills:[],encounter:id,round:1,enemies:encounter.enemies.map((id,i)=>scaledEnemy(engine.data.enemies[id],i,enemyScale)),acted:[],turnQueue:null,turnIndex:0,guards:[],buffs:[],covers:[],analyzed:[],continuations:clone(continuations),log:[encounter.text],musicBefore:engine.state.presentation.music};
+  engine.state.battle={...layout,recordedKills:[],encounter:id,round:1,enemies:encounter.enemies.map((id,i)=>Object.assign(scaledEnemy(engine.data.enemies[id],i,enemyScale),roles?.foes[i])),acted:[],turnQueue:null,turnIndex:0,guards:[],buffs:[],covers:[],analyzed:[],continuations:clone(continuations),log:[encounter.text],musicBefore:engine.state.presentation.music};
   if(isFrontline(engine.state))for(const key of encounter.frontlineDown??[]){const u=frontlineUnits(engine.state).find(u=>unitKey(u)===key);u.hp=0;}
   engine.state.battle.classParticipants=captureClassParticipants(engine.data,engine.state);
   if(enemyScale!==1)engine.state.battle.enemyScale=enemyScale;
@@ -579,6 +583,9 @@ function trapStrike(engine,owner,victim,id,power,element='physical') {
   finishHitEffects(engine,action);
 }
 function useSkill(engine,source,targets,skill,skillId,enemySource=false,itemId=null,reaction=false,selectedTrap=null){
+  const fight=engine.state.battle;
+  if(enemySource && skillId==='poison_bite' && storyOpposition(engine.data,fight?.continuations?.frame?.script,fight?.encounter))
+    skill={...skill,name:'毒の一撃'};
   const physicalPower=actionPower(engine.data,dungeonBuffs(engine.data,engine.state),unitKey(source));
   const origin=describeTarget(engine,unitKey(source)),sourceName=source.name??engine.data.actors[source.id]?.name??'対象';
   if(skillId==='stone_beetle_throw' || skillId==='family_goblin_5_slinger' && source.classSkill===skillId){

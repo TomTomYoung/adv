@@ -1,3 +1,4 @@
+import {applyStoryProgress} from './edition-two-progress.js';
 import {revisions, departures} from './edition-two-lines.js';
 
 // The same line can appear in a briefing, a script, a recap and the story
@@ -20,6 +21,7 @@ export function applyEditionTwoCopy(quest, matched) {
     }
   }
   visit(quest);
+  applyStoryProgress(quest);
   if (quest.id === "q201") presentRestMark(quest);
   return quest;
 }
