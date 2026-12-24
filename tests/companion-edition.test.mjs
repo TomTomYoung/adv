@@ -148,3 +148,53 @@ test('a journey does not progress at the wrong facility and arrivals do not dupl
  arrive(g);assert.deepEqual(g.state.stories.q221.knowledge.party,['finding']);checkpoint(g);
  assert.equal(g.state.stories.q221.events.filter(e=>e==='entry_go').length,1);
 });
+
+test('q254: the child returns lamp seven once before either decision, and only the party buys oil',()=>{
+ const q=data.quests.q254,g=ready('berg');
+ prepareEarlier(g,q);
+ const transcript=[],dispatch=g.dispatch.bind(g);
+ g.dispatch=intent=>{
+  if(intent.type==='advance' && g.state.waiting?.type==='text')transcript.push(g.state.waiting.text);
+  return dispatch(intent);
+ };
+ start(g,q);
+ const post=transcript.splice(0).join('\n');
+ assert.match(post,/刻印を紙に写して.*店であの子が抱えて/);
+ assert.doesNotMatch(post,/灯を預かった|弟が|10G/);
+ choose(g,'go');checkpoint(g);arrive(g);
+ const market=transcript.splice(0).join('\n');
+ assert.match(market,/子供が七番の灯をベルグに手渡した.*家の油.*一晩分で10G.*三人泊まれる/s);
+ assert.equal(g.state.stories.q254.values.resolution,'pending');
+ g.state.gold=9;
+ assert.equal(g.dispatch({type:'choose',id:'oil'}),false);
+ assert.equal(g.state.gold,9);
+ assert.equal(g.state.stories.q254.values.resolution,'pending');
+ checkpoint(g);
+ const waiting=g.save();
+ for(const route of ['room','oil']){
+  g.load(waiting);
+  if(route==='oil')g.state.gold=10;
+  const after=route==='room'?9:0;
+  choose(g,route);checkpoint(g);
+  assert.equal(g.state.gold,after);
+  const atShop=transcript.splice(0).join('\n');
+  if(route==='oil'){
+   assert.match(atShop,/探索隊が油屋に10Gを払い.*母親が油の小瓶を受け取った/s);
+   assert.doesNotMatch(atShop,/寝床|お世話になります/);
+  }else{
+   assert.match(atShop,/今夜はお世話になります.*ぼくから謝りたい/s);
+   assert.doesNotMatch(atShop,/小瓶|10Gを払/);
+  }
+  choose(g,'return');checkpoint(g);arrive(g);checkpoint(g);
+  const home=transcript.splice(0).join('\n');
+  assert.doesNotMatch(atShop+home,/子供が七番の灯をベルグに手渡した|子供が自分から返しに来た/);
+  assert.match(home,/ベルグは避難所の係に七番の灯を渡し/);
+  assert.match(home,route==='room'?/三人の寝床/:/一晩分なら、うちでも貸せる/);
+  assert.equal(g.state.gold,after);
+  choose(g,'finish');checkpoint(g);
+  assert.equal(g.state.gold,after+10);
+  assert.equal(g.state.quests.q254.outcome,route);
+  assert.ok(g.unlocked(data.quests.q255));
+  transcript.length=0;
+ }
+});
