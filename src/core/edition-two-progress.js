@@ -1,6 +1,12 @@
 // A shared line in two scenes can have a different meaning after the action.
 // Use the existing quest flags and counters. No new progress or command slots.
 const afterAction = {
+  q197: {
+    consent_agree_site: "式場で、先ほどためらっていた人が、ひびの真下の家を指した。「あそこに家族がいるんです。次に石が割れるかもしれない夜を、もう過ごさせたくない。私の名は忘れてもらって構いません」。エルが一人ずつ尋ね、最後の勝者も自分の言葉で承諾した。"
+  },
+  q158: {
+    entry_now_site: "外門で兄が待っていた。「手、どうしたんだ」。トルが壁の印を写そうとして墨をこぼした。二晩眠れず、さっきも薬を三つと四つで読み違えかけたという。兄が支えなければ立っていられない。"
+  },
   q121: {
     entry_fence_done: "傾いた杭を起こし、持ってきた縄で横木を縛り直した。体重をかけて押しても、もう柵はぐらつかない。",
     talk_hunt_done: "バスクが指した草むらから狼が飛び出した。仕留めた狼の前で、バスクは弓を背負い直した。「お前さんたちがやったんだ。娘には俺から話すよ」",
@@ -60,6 +66,9 @@ const byProgress = {
   q160: {
     cell: ["safe", "セルに橋の見取り図と避難先からの返事を見せた。「ここまで家族を連れ出せれば、あとは案内してくれるんだな。なら、向こうに交換を持ちかけてみる」"]
   },
+  q168: {
+    tested: ["brotherAt", "魔力灯はもうちらつかない。兄が診断の欄に、弟が調整の欄に、それぞれの仕事を書いた。「これなら店主に、二人分の代金を説明できます」。弟が兄にペンを渡した。", null, "lamp"]
+  },
   q186: {
     gather: ["limited", "陣地に戻り、負傷者を担架に乗せた。薬の箱は陣地に残す。今夜の代理状で認められたのは負傷者の交換だけだ。", "日が沈む前に間に合うよう、陣地で負傷者を担架に乗せた。運び込む薬の箱も用意した。"],
     exchange: ["limited", "灯りを掲げた砦の兵が、負傷者を連れてきた。合意書に従って双方の負傷者を交換し、こちらの仲間を担架に移した。", "まだ日が残っている。砦の衛生兵に薬を渡したあと、双方の負傷者を交換した。仲間を担架に移して陣地へ戻ろう。"]
@@ -74,13 +83,13 @@ const byProgress = {
 
 // Compile a single slot of prose. These branches have no action or side effect.
 // The outer choice and the indices used by journey and save continuations stay put.
-function passage(id, original, [key, cases, otherwise]) {
+function passage(id, original, [key, cases, otherwise, expected = true]) {
   const say = text => ({op:'narrate',text});
   const choose = (field,value,yes,no) => ({
     op:'if', condition:{op:'eq',left:{ref:'stories.'+id+'.values.'+field},right:value},
     then:[yes],else:[no]
   });
-  if (typeof cases === 'string') return choose(key,true,say(cases),otherwise ? say(otherwise) : original);
+  if (typeof cases === 'string') return choose(key,expected,say(cases),otherwise ? say(otherwise) : original);
   function numbered(field,lines) {
     return Object.entries(lines).reduce((prev,[i,t])=>choose(field,Number(i),say(t),prev),original);
   }

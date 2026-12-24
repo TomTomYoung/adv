@@ -37,7 +37,7 @@ test('all 300 quests show revised scripts in both the game and the quest preview
     // cannot contain actions, rewards, choices or jumps, even in nested paths.
     const progress={
       q118:['entry'],q120:['entry','leg0','leg1','leg2'],q123:['gate'],q137:['read'],
-      q151:['danger'],q160:['cell'],q186:['gather','exchange'],q191:['purpose'],q195:['deliver']
+      q151:['danger'],q160:['cell'],q168:['tested'],q186:['gather','exchange'],q191:['purpose'],q195:['deliver']
     };
     function prose(cmd){
       if(cmd.op==='narrate'){assert.ok(cmd.text.length>0);return;}
@@ -49,6 +49,12 @@ test('all 300 quests show revised scripts in both the game and the quest preview
       const current=normalized[script].commands,original=source.scripts[script].commands[1];
       prose(original);prose(current[1]);assert.equal(current[1].op,'if');
       current[1]=original;
+    }
+    if(id==='q168') {
+      const page = normalized['q168.royal.tested'].commands.find(c=>c.op==='choice');
+      const invoice = page.options.find(o=>o.id==='invoice');
+      assert.deepEqual(invoice.visibleWhen,{op:'eq',left:{ref:'stories.q168.values.brotherAt'},right:'lamp'});
+      delete invoice.visibleWhen;
     }
     if(id==='q201') {
       for(const scene of ['entry','witness','reason']) {

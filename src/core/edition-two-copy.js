@@ -22,6 +22,13 @@ export function applyEditionTwoCopy(quest, matched) {
   }
   visit(quest);
   applyStoryProgress(quest);
+  // Departure already checks the travelling party. The branching reader
+  // also needs to know that the brother must be back at the lamp.
+  if (quest.id === 'q168') {
+    const tested = quest.scripts['q168.royal.tested'].commands.find(c => c.op === 'choice');
+    const invoice = tested.options.find(o => o.id === 'invoice');
+    invoice.visibleWhen = structuredClone(quest.story.actions.gather_test.requires);
+  }
   if (quest.id === "q201") presentRestMark(quest);
   return quest;
 }
