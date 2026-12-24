@@ -1,3 +1,4 @@
+import {applyEditionTwoCopy} from './edition-two-copy.js';
 import {floorEncounterGroups} from './encounter-groups.js';
 import {shiftingDungeonData} from './shifting-dungeon.js';
 import {applyEditionGeography} from './edition-geography.js';
@@ -129,7 +130,21 @@ export async function loadContent(read = readContentJson, {edition='e1'}={}) {
   return data;
 }
 
+// Preserve the archived source catalogs used by save migrations and authoring
+// tools. Both game entry points use the same corrected edition-two manuscript.
+export async function loadStoryContent(read, options) {
+  const data = await loadContent(read, options);
+  if (data.scenarioEdition === 'e2') {
+    for (const [id, original] of Object.entries(data.quests)) {
+      const quest = applyEditionTwoCopy(structuredClone(original));
+      data.quests[id] = quest;
+      Object.assign(data.scripts, quest.scripts);
+    }
+  }
+  return data;
+}
+
 // The shipped game includes procedural destinations in addition to authored maps.
 export async function loadPlayableContent(read, options) {
-  return shiftingDungeonData(await loadContent(read, options));
+  return shiftingDungeonData(await loadStoryContent(read, options));
 }

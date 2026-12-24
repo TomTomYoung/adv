@@ -1,5 +1,5 @@
 import {battleModes,playableBattleMode} from './core/battle-modes.js';
-import {loadContent} from './core/loader.js';
+import {loadStoryContent} from './core/loader.js';
 import {readContentJson} from './core/read-content-json.js';
 import {projectGame} from './application/projection.js';
 import {questPartyErrors,createQuestTrial,dispatchQuestTrial,questTrialReport} from './application/quest-playtest.js';
@@ -56,7 +56,7 @@ async function selectEdition(edition,preferred,options={}){
     catalog=await catalogRequest;
     if(version!==loadVersion)return false;
     if(!cache.has(edition)){
-      cache.set(edition,loadContent(undefined,{edition}).catch(error=>{
+      cache.set(edition,loadStoryContent(undefined,{edition}).catch(error=>{
         cache.delete(edition);
         throw error;
       }));
