@@ -507,7 +507,7 @@ export function validateSave(save,data){
   if(!integer(s.nextScope,1,1e9))fail('スクリプトスコープ不正');
   for(const frame of s.vm){try{if(!isRecord(frame)||!Array.isArray(frame.path)||!isRecord(frame.local)||!integer(frame.scope,1,s.nextScope-1)||typeof frame.branch!=='boolean'||frame.path.some(p=>typeof p!=='string'&&!Number.isInteger(p))||frame.path.some(p=>['__proto__','constructor','prototype'].includes(p)))throw Error();const commands=commandsAt(data,frame);if(!integer(frame.index,0,commands.length))throw Error();}catch{fail('スクリプト位置不正');}}
   if(s.waiting!==null){
-    if(!isRecord(s.waiting)||!['text','choice','battle','command','battle_result','presentation'].includes(s.waiting.type))fail('待機状態不正');
+    if(!isRecord(s.waiting)||!['text','choice','battle','command','battle_result','presentation','incident'].includes(s.waiting.type))fail('待機状態不正');
     else if(s.waiting.type==='text'&&(!s.vm.length||typeof s.waiting.text!=='string'||typeof s.waiting.speaker!=='string'))fail('会話不正');
     else if(s.waiting.type==='presentation'){
       try{

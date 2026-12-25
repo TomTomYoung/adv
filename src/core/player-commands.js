@@ -1,3 +1,4 @@
+import {nearbyDetails} from './inspection-details.js';
 import {partyLamps,lampName,lampLine,lampJobs,lampActionReason,actOnLamp,hasFlint} from './personal-lights.js';
 import {fieldObjectName,worldTravelView,crossWorldRoute} from './world-travel.js';
 import {expeditionView,expeditionAction} from './expedition.js';
@@ -17,7 +18,7 @@ const idleState=state=>({...state,waiting:null});
 const flameText=t=>`${t.effect}。${t.lit?(t.fuel===null?'火は消耗しない。':`燃料は残り${t.fuel}歩。`):'火は消えている。'}`;
 const receiptKey=(state,id)=>`${state.location.map}/${id}`;
 
-export function commandTargets(engine,command='interact'){
+export function commandTargets(engine,command='interact',details=command==='inspect'?nearbyDetails(engine):null){
   const {data}=engine,state=idleState(engine.state),targets=[],manual=command==='inspect',inspection=manual||command==='interact';
   const add=(id,name,text,actions,extra={})=>{
     const signature=extra.signature??inspectionSignature([name,text,actions.map(a=>[a.label,a.enabled,a.reason])]);
@@ -71,14 +72,23 @@ export function commandTargets(engine,command='interact'){
   }
   if(manual){
     const l=state.location,[dx,dy]=faces[l.facing];
+    const surface=(id,name,text)=>{
+      const note=details?.targets[id];
+      if (!note) return add(id,name,text,[]);
+      // The same receipt follows a find from the facing cell to underfoot
+      // and across visits. Opening the list alone does not read anything.
+      const {title,body,record,signature,read}=note;
+      const label=(read?'':'✦ ')+name+'・'+title;
+      add(id,label,body+'\n\n'+text,[],{record,signature,unreadDetail:!read});
+    };
     for(const [id,name,x,y] of [['here','足元のセル',l.x,l.y],['ahead','正面のセル',l.x+dx,l.y+dy]]){
       const cell=dungeonCell(data,state,engine.map(),x,y);if(!cell)continue;
-      add(`cell:${id}`,name,`${engine.walkable(engine.map(),x,y)?'通行できる。':'通行できない。'}${cell.visual.floor?'床がある。':'床はない。'}`,[]);
+      surface(`cell:${id}`,name,`${engine.walkable(engine.map(),x,y)?'通行できる。':'通行できない。'}${cell.visual.floor?'床がある。':'床はない。'}`);
     }
     const door=connectionSurfaces(data,state).doors[`${l.x},${l.y}/${l.facing}`];
     const names={north:'北',east:'東',south:'南',west:'西'};
-    add('edge:front','正面のエッジ',`${names[l.facing]}側の境界。${door?`${door.name}。${door.closed?'閉鎖中。':'通行可能。'}`:'この面にある対象は一覧から選べる。'}`,[]);
-    return targets;
+    surface('edge:front','正面のエッジ',`${names[l.facing]}側の境界。${door?`${door.name}。${door.closed?'閉鎖中。':'通行可能。'}`:'この面にある対象は一覧から選べる。'}`);
+    return details?.unread ? targets.filter(t=>t.unreadDetail).concat(targets.filter(t=>!t.unreadDetail)) : targets;
   }
   // Keep a selected target available while its detail/consumption choices are open.
   return targets.filter(t=>!t.completed&&(engine.state.waiting?.target===t.id||t.actions.some(a=>a.enabled&&a.meaningful!==false)||state.inspections?.[t.record]!==t.signature||t.status&&state.inspections?.[`${t.record}/status`]!==t.status));
@@ -88,7 +98,9 @@ export function playerCommands(engine){
   if(engine.state.mode!=='dungeon')return null;
   const enabled=!engine.state.waiting&&!engine.state.battle&&!engine.state.vm.length;
   const reason=dungeonRestrictionReason(engine.state,'return_mark');
-  const command=(id,label)=>({id,label:id==='retreat'&&reason?'帰還印封印中':label,enabled:enabled&&!(id==='retreat'&&reason),reason:id==='retreat'?reason:'',intent:{type:'player.command',id}});
+  const details=enabled?nearbyDetails(engine):null;
+  const hint=details?.unread?'未読の小ネタがあります。':details?.turn;
+  const command=(id,label)=>({id,...(id==='inspect'&&hint?{hint}:{}),label:id==='retreat'&&reason?'帰還印封印中':label,enabled:enabled&&!(id==='retreat'&&reason),reason:id==='retreat'?reason:'',intent:{type:'player.command',id}});
   return {title:'プレイヤーコマンド',restrictions:[...new Set(dungeonRestrictions(engine.state).map(r=>r.reason))],movement:[['前へ','forward'],['左を向く','left'],['後ろへ','back'],['右を向く','right']].map(([label,direction])=>({label,direction,enabled,intent:{type:'move',direction}})),actions:[command('interact','便利調べる'),command('inspect','任意調べる'),...(commandTargets(engine,'portable').length?[command('portable','灯具を点灯・管理')]:[]),...(commandTargets(engine,'environment').length?[command('environment','待機・周囲への行動')]:[]),command('retreat','帰還印で町へ戻る')]};
 }
 
@@ -98,8 +110,11 @@ export function commandDialog(engine){
   if(wait.command==='result')return {type:'text',text:wait.text,speaker:''};
   const cancel={id:'cancel',text:wait.command==='retreat'?'やめる':wait.command==='inspect'&&wait.target?'対象一覧へ戻る':'離れる',enabled:true};
   if(wait.command==='retreat'){const reason=dungeonRestrictionReason(engine.state,'return_mark');return {type:'choice',text:reason||`帰還印で${engine.data.worldTravel?.settlements[engine.state.worldTravel?.returnAnchor]?.name??'町'}へ戻る。救援費は${Math.ceil(engine.state.gold*engine.data.system.retreatGoldRate*engine.partyEffect('retreatCost'))}G。受注中の依頼と手掛かりは残る。`,options:[{id:'confirm',text:'帰還する',enabled:!reason,requirement:reason},cancel]};}
-  const targets=wait.origin!==inspectionOrigin(engine.state)?[]:commandTargets(engine,wait.command),target=targets.find(t=>t.id===wait.target);
-  if(!target)return {type:'choice',text:targets.length?'何を調べる？':'今は調べられるものがない。',options:[...targets.map(t=>({id:key(['target',t.id]),text:t.name,enabled:true,target:t.id})),cancel]};
+  const origin=wait.origin===inspectionOrigin(engine.state);
+  const details=origin&&wait.command==='inspect'?nearbyDetails(engine):null;
+  const targets=origin?commandTargets(engine,wait.command,details):[],target=targets.find(t=>t.id===wait.target);
+  const progress=details?'　この階の小ネタ '+details.read+'/'+details.total+(details.turn?'\n'+details.turn:''):'';
+  if(!target)return {type:'choice',text:targets.length?'何を調べる？'+progress:'今は調べられるものがない。',options:[...targets.map(t=>({id:key(['target',t.id]),text:t.name,enabled:true,target:t.id})),cancel]};
   return {type:'choice',text:target.text?`${target.name}\n\n${target.text}`:target.name,options:[...target.actions.map(a=>({id:key(['action',target.id,a.intent]),text:a.label,enabled:a.enabled,requirement:a.reason??'',intent:a.intent})),cancel]};
 }
 function remember(engine,target){

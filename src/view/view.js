@@ -288,7 +288,7 @@ export class GameView {
   }
   explore(parent,m){
     this.scene(parent,m);
-    if(m.dungeon.incidents?.message) parent.lastElementChild.append(incidentNotice(m,'notice'));
+    if(m.dungeon.incidents?.message||m.dungeon.incidents?.objective) parent.lastElementChild.append(incidentNotice(m,'notice'));
     const section=node('div','panel-content exploration-content');
     section.append(node('p','location-text',m.dungeon.here.length?m.dungeon.here.map(o=>o.name).join(' / '):'灯の届く通路が続いている。足元と正面に注意して進む。'));
     const notice=[m.dungeon.airStatus,m.dungeon.surfaceNotice?.text].filter(Boolean).join(' ／ ');
@@ -302,7 +302,17 @@ export class GameView {
     const window=node('section','command-window explore-controls');window.setAttribute('aria-label',commands.title);
     const movement=this.movementPad(commands);
     const actions=node('div','explore-actions');
-    for(const c of commands.actions){const b=button(c.label,()=>this.act(c.intent),c.id==='interact'?'primary':'',!c.enabled);b.dataset.focus=`command:${c.id}`;if(c.reason)b.title=c.reason;actions.append(b);}
+    for(const c of commands.actions){
+      const b=button(c.label,()=>this.act(c.intent),c.id==='interact'?'primary':'',!c.enabled);
+      b.dataset.focus=`command:${c.id}`;
+      if(c.reason)b.title=c.reason;
+      if(c.hint){
+        b.classList.add('detail-ready');
+        b.title=c.hint;
+        b.setAttribute('aria-label',c.label+'　'+c.hint);
+      }
+      actions.append(b);
+    }
     window.append(movement,actions);
     for(const reason of commands.restrictions??[])window.append(node('p','muted dungeon-restriction',reason));
     if(this.explorationInput())window.append(node('p','muted exploration-hint',this.keyHint()));

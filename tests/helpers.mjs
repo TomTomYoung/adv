@@ -88,6 +88,13 @@ export function walk(engine,x,y,{heal=false,maintain=false,settleDestination=tru
     if(heal)engine.healAll();
     drain(engine);
     if(engine.state.battle&&(settleDestination||nx!==x||ny!==y))settleEncounter(engine);
+    // A playable route can stop for an incidental choice, including after
+    // a rescue. Take the noncombat option or decline an expedition job.
+    if(engine.state.waiting?.type==='incident'&&(settleDestination||nx!==x||ny!==y)){
+      const event=engine.data.incidents.catalog.find(e=>e.id===engine.state.waiting.id);
+      assert.ok(engine.dispatch({type:'choose',id:event.branch.goal?'leave':'other'}));
+      drain(engine);
+    }
     if(stopOnRescue&&engine.state.mode==='town'&&engine.state.records.losses>initialLosses)return;
     assert.equal(engine.state.mode,'dungeon','party survived route');
   }
