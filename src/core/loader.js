@@ -1,3 +1,4 @@
+import {applyQuestReception} from './quest-reception.js';
 import {buildInspectionDetails} from './inspection-details.js';
 import {buildIncidents} from './incidents.js';
 import {applyEditionTwoCopy} from './edition-two-copy.js';
@@ -151,6 +152,7 @@ export async function loadPlayableContent(read = readContentJson, options) {
   const [data,rows,details] = await Promise.all([
     loadStoryContent(read,options),read('data/incidents.json'),read('data/inspection-details.json')
   ]);
+  applyQuestReception(data);
   const incidents=buildIncidents(data,rows);
   return shiftingDungeonData({...data,incidents,inspectionDetails:buildInspectionDetails(data,incidents.sites,details)});
 }

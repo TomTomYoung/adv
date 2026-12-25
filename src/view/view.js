@@ -209,11 +209,23 @@ export class GameView {
   quests(parent,m){
     const section=node('div','panel-content');section.append(heading('GUILD / REQUESTS','今日も、帰るために潜る。'));
     const controls=node('div','board-controls'),search=node('input','search');search.placeholder='依頼名・依頼人で探す';search.setAttribute('aria-label','依頼を検索');search.value=this.query;search.dataset.focus='quest-search';search.addEventListener('input',()=>{this.query=search.value;this.render(m);});
-    const select=node('select');select.setAttribute('aria-label','依頼先の迷宮');select.append(new Option('すべての迷宮','all'));for(const d of m.dungeons??[])select.append(new Option(d.name,d.id));select.value=this.dungeonFilter;select.addEventListener('change',()=>{this.dungeonFilter=select.value;this.render(m);});
+    const board=m.quests.filter(q=>!m.town?.quests||q.receptionHere!==false);
+    const destinations=q=>q.boardDungeon?[q.boardDungeon]:q.dungeonIds??[];
+    const available=new Set(board.flatMap(destinations));
+    if(!available.has(this.dungeonFilter))this.dungeonFilter='all';
+    const select=node('select');select.setAttribute('aria-label','依頼先の迷宮');select.append(new Option('すべての迷宮','all'));
+    for(const d of m.dungeons??[])if(available.has(d.id))select.append(new Option(d.name,d.id));
+    select.value=this.dungeonFilter;select.addEventListener('change',()=>{this.dungeonFilter=select.value;this.render(m);});
     const filter=node('select');filter.setAttribute('aria-label','依頼の状態');for(const [v,t] of [['open','未完了'],['active','受注中'],['completed','完了'],['all','すべて']])filter.append(new Option(t,v));filter.value=this.filter;filter.addEventListener('change',()=>{this.filter=filter.value;this.render(m);});controls.append(search,select,filter);section.append(controls);
-    const list=node('div','quest-list');const qs=m.quests.filter(q=>(!m.town?.quests||q.receptionHere!==false)&&(this.dungeonFilter==='all'||q.dungeonIds?.includes(this.dungeonFilter))&&(!this.query||`${q.title}${q.client}${q.brief}`.includes(this.query))&&(this.filter==='all'||this.filter==='open'&&q.stage!=='completed'||q.stage===this.filter));
+    const list=node('div','quest-list');const qs=board.filter(q=>(this.dungeonFilter==='all'||destinations(q).includes(this.dungeonFilter))&&(!this.query||`${q.title}${q.client}${q.brief}`.includes(this.query))&&(this.filter==='all'||this.filter==='open'&&q.stage!=='completed'||q.stage===this.filter));
+    // Keep the first requests together without changing their journal numbers.
+    if(this.filter==='open'&&board.some(q=>q.firstFor)){
+      const priority=q=>q.firstFor?0:q.unlocked?1:2;
+      qs.sort((a,b)=>priority(a)-priority(b));
+    }
     if(!qs.length)list.append(node('p','empty',m.worldTravel&&m.town?.quests&&!m.quests.some(q=>q.receptionHere)?'この窓口で受け付けている依頼はありません。受注済みの依頼は手帳で確認できます。':'条件に合う依頼はない。迷宮や状態を変更できる。'));
     for(const q of qs){const card=node('article',`quest-card ${q.tracked?'tracked':''}`);card.dataset.controlGroup=`quest:${q.id}`;const num=node('span','quest-number',String(q.number).padStart(3,'0')),body=node('div','quest-body');
+      if(q.firstFor&&q.stage==='available')body.append(node('p','eyebrow',q.firstFor+'の最初の依頼'));
       const title=node('div','quest-title');title.append(node('h3','',q.title),node('span','badge',q.stage==='completed'?'完了':q.stage==='active'?'受注中':q.unlocked?`推奨 Lv.${q.recommendedLevel}`:'解放待ち'));body.append(title,node('p','quest-client',q.client),node('p','quest-brief',q.brief));
       this.questDestination(body,q);
       if(q.stage==='completed')body.append(node('p','muted',`関連する迷宮：${(q.dungeonNames??[]).join('・')}`));

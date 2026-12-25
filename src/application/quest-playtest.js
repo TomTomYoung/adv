@@ -82,6 +82,8 @@ function preparePrerequisites(engine,id){
     }
     throw Error(`未対応の受注前提です: ${x?.op??'不明'}`);
   };
+  const first=data.questReception?.[id]?.first;
+  if(first&&first!==id)complete(first);
   satisfy(data.quests[id].requires);engine.data=acceptedStoryRouteData(data,state);return [...prepared];
 }
 
@@ -112,7 +114,7 @@ export function createQuestTrial(data,catalog,options){
   }
   syncSkillGrowth(engine);
   const prerequisites=preparePrerequisites(engine,quest),owner=data.worldTravel?.questSettlements[quest]??data.worldTravel?.home,settlement=data.worldTravel?.settlements[owner];
-  s.townLocation=data.quests[quest].receptionLocations?.[0]??settlement?.root??data.game.world.townRoot;
+  s.townLocation=data.worldTravel?.questDesks?.[quest]??data.quests[quest].receptionLocations?.[0]??settlement?.root??data.game.world.townRoot;
   const setupActions=[];
   const register=(settlementId,map)=>{
     if(!s.worldTravel)return;

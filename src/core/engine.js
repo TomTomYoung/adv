@@ -1,3 +1,4 @@
+import {questLockReason} from './quest-reception.js';
 import {tryIncident,newIncidents,chooseIncident} from './incidents.js';
 import {initLamps,publishLamps,settleLampStock,burnLamps,addLampCopies,actOnLamp} from './personal-lights.js';
 import {recoverMonsterLoot} from './monster-equipment.js';
@@ -112,7 +113,7 @@ export class GameEngine {
     for(const row of levels)this.log(`${this.data.actors[row.actor].name}はレベル${row.level}になった。`);
     return levels;
   }
-  unlocked(quest){return !quest.requires || Boolean(this.value(quest.requires));}
+  unlocked(quest){return !questLockReason(this,quest);}
   give(item,count){
     if(!this.data.items[item]) throw new Error(`不明な道具: ${item}`);
     const next=(this.state.inventory[item]??0)+count;
@@ -124,9 +125,10 @@ export class GameEngine {
     if(!this.dispatching)settleHoldings(this.data,this.state);
   }
   accept(id){
-    const q=this.data.quests[id];if(!q||!this.unlocked(q))return false;
+    const q=this.data.quests[id];if(!Object.hasOwn(this.data.quests,id))return false;
     const qs=this.state.quests[id];if(qs.stage==='completed')return false;
     const reception=qs.stage==='available'&&questReceptionReason(this.data,this.state,id);if(reception){this.notify(reception);return false;}
+    const lock=questLockReason(this,q);if(lock){this.notify(lock);return false;}
     if(qs.stage==='available'){this.state.records.baselines[id]=snapshotRecords(this.state.records);if(q.model?.preserveAcceptedRoute)(this.state.flags.currentStoryRoutes??={})[id]=true;}
     qs.stage='active';this.state.trackedQuest=id;
     this.notify(`依頼「${q.title}」を手帳に記しました。`);return true;

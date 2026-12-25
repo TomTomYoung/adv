@@ -22,7 +22,8 @@ export function questReceptionReason(data,state,quest){
   const here=townSettlement(data,state);
   if(here==='undercity'&&owner===data.worldTravel.home&&data.quests[quest]?.story?.worldPlaces?.base?.location===state.townLocation)return '';
   if(here!==owner)return `受付は${data.worldTravel.settlements[owner].name}です。`;
-  const desks=data.quests[quest]?.receptionLocations;
+  const desk=data.worldTravel.questDesks?.[quest];
+  const desks=desk?[desk]:data.quests[quest]?.receptionLocations;
   return desks&&!desks.includes(state.townLocation)?`受付は${desks.map(id=>data.locations[id].localName??data.locations[id].name).join('・')}です。`:'';
 }
 export function expeditionFacility(data,state,kind){
