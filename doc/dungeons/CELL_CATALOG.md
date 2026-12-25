@@ -245,7 +245,7 @@ npm run check:docs
 
 作品版1.34.0。以下の件数と配置例は npm run build:docs で更新します。配置定義を数えるため、条件不成立・過去経路のオブジェクトも含みます。通行可・不可の件数は元の通行投影、足場と水深は初期地形状態です。探索後の地形や同時に有効なイベント数ではありません。
 
-2D 56マップ、3D 0マップ、計56マップ。2Dの通行可は4337セル、通行不可は5229セルです。
+2D 56マップ、3D 0マップ、計56マップ。2Dの通行可は6110セル、通行不可は7476セルです。
 
 ### セル種プリセット
 
@@ -353,9 +353,9 @@ npm run check:docs
 
 [kagaribi_f1](../../data/maps/kagaribi_f1.json) 篝火の迷宮・1F 灯番の巡回路：2D、通行可60・通行不可75。
 
-[kagaribi_f2](../../data/maps/kagaribi_f2.json) 篝火の迷宮・5F 煤けた回廊：2D、通行可57・通行不可78。
+[kagaribi_f2](../../data/maps/kagaribi_f2.json) 篝火の迷宮・5F 煤けた回廊：2D、通行可228・通行不可312。
 
-[kagaribi_f3](../../data/maps/kagaribi_f3.json) 篝火の迷宮・10F 深火の祭壇：2D、通行可57・通行不可78。
+[kagaribi_f3](../../data/maps/kagaribi_f3.json) 篝火の迷宮・10F 深火の祭壇：2D、通行可228・通行不可312。
 
 [prayerless_valley_f1](../../data/maps/prayerless_valley_f1.json) 祈りの届かない谷：2D、通行可54・通行不可63。
 
@@ -379,17 +379,17 @@ npm run check:docs
 
 [kagaribi_oilstore](../../data/maps/kagaribi_oilstore.json) 篝火の迷宮・2F 油蔵：2D、通行可105・通行不可82。
 
-[kagaribi_crossroads](../../data/maps/kagaribi_crossroads.json) 篝火の迷宮・4F 交差路の詰所前：2D、通行可99・通行不可88。
+[kagaribi_crossroads](../../data/maps/kagaribi_crossroads.json) 篝火の迷宮・4F 交差路の詰所前：2D、通行可396・通行不可352。
 
-[kagaribi_kilns](../../data/maps/kagaribi_kilns.json) 篝火の迷宮・6F 旧炭焼き場：2D、通行可84・通行不可103。
+[kagaribi_kilns](../../data/maps/kagaribi_kilns.json) 篝火の迷宮・6F 旧炭焼き場：2D、通行可336・通行不可412。
 
-[kagaribi_relay](../../data/maps/kagaribi_relay.json) 篝火の迷宮・7F 中継篝火の広間：2D、通行可87・通行不可100。
+[kagaribi_relay](../../data/maps/kagaribi_relay.json) 篝火の迷宮・7F 中継篝火の広間：2D、通行可348・通行不可400。
 
-[kagaribi_last_patrol](../../data/maps/kagaribi_last_patrol.json) 篝火の迷宮・8F 最後の巡回路：2D、通行可61・通行不可126。
+[kagaribi_last_patrol](../../data/maps/kagaribi_last_patrol.json) 篝火の迷宮・8F 最後の巡回路：2D、通行可244・通行不可504。
 
-[kagaribi_ossuary](../../data/maps/kagaribi_ossuary.json) 篝火の迷宮・9F 帰らずの納骨堂：2D、通行可85・通行不可102。
+[kagaribi_ossuary](../../data/maps/kagaribi_ossuary.json) 篝火の迷宮・9F 帰らずの納骨堂：2D、通行可340・通行不可408。
 
-[kagaribi_manifold](../../data/maps/kagaribi_manifold.json) 篝火の迷宮・3F 配油分岐室：2D、通行可61・通行不可74。
+[kagaribi_manifold](../../data/maps/kagaribi_manifold.json) 篝火の迷宮・3F 配油分岐室：2D、通行可244・通行不可296。
 
 [region_2_f3](../../data/maps/region_2_f3.json) 塩哭きの廃坑・3F 砕石場：2D、通行可43・通行不可56。
 
