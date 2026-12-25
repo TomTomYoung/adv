@@ -75338,8 +75338,8 @@ export const referenceData={
     "kagaribi_f2": {
       "id": "kagaribi_f2",
       "name": "篝火の迷宮・5F 煤けた回廊",
-      "width": 15,
-      "height": 9,
+      "width": 30,
+      "height": 18,
       "dungeon": "kagaribi",
       "file": "data/maps/kagaribi_f2.json",
       "owner": {
@@ -75353,8 +75353,8 @@ export const referenceData={
     "kagaribi_f3": {
       "id": "kagaribi_f3",
       "name": "篝火の迷宮・10F 深火の祭壇",
-      "width": 15,
-      "height": 9,
+      "width": 30,
+      "height": 18,
       "dungeon": "kagaribi",
       "file": "data/maps/kagaribi_f3.json",
       "owner": {
@@ -75533,8 +75533,8 @@ export const referenceData={
     "kagaribi_crossroads": {
       "id": "kagaribi_crossroads",
       "name": "篝火の迷宮・4F 交差路の詰所前",
-      "width": 17,
-      "height": 11,
+      "width": 34,
+      "height": 22,
       "dungeon": "kagaribi",
       "file": "data/maps/kagaribi_crossroads.json",
       "owner": {
@@ -75548,8 +75548,8 @@ export const referenceData={
     "kagaribi_kilns": {
       "id": "kagaribi_kilns",
       "name": "篝火の迷宮・6F 旧炭焼き場",
-      "width": 17,
-      "height": 11,
+      "width": 34,
+      "height": 22,
       "dungeon": "kagaribi",
       "file": "data/maps/kagaribi_kilns.json",
       "owner": {
@@ -75563,8 +75563,8 @@ export const referenceData={
     "kagaribi_relay": {
       "id": "kagaribi_relay",
       "name": "篝火の迷宮・7F 中継篝火の広間",
-      "width": 17,
-      "height": 11,
+      "width": 34,
+      "height": 22,
       "dungeon": "kagaribi",
       "file": "data/maps/kagaribi_relay.json",
       "owner": {
@@ -75578,8 +75578,8 @@ export const referenceData={
     "kagaribi_last_patrol": {
       "id": "kagaribi_last_patrol",
       "name": "篝火の迷宮・8F 最後の巡回路",
-      "width": 17,
-      "height": 11,
+      "width": 34,
+      "height": 22,
       "dungeon": "kagaribi",
       "file": "data/maps/kagaribi_last_patrol.json",
       "owner": {
@@ -75593,8 +75593,8 @@ export const referenceData={
     "kagaribi_ossuary": {
       "id": "kagaribi_ossuary",
       "name": "篝火の迷宮・9F 帰らずの納骨堂",
-      "width": 17,
-      "height": 11,
+      "width": 34,
+      "height": 22,
       "dungeon": "kagaribi",
       "file": "data/maps/kagaribi_ossuary.json",
       "owner": {
@@ -75608,8 +75608,8 @@ export const referenceData={
     "kagaribi_manifold": {
       "id": "kagaribi_manifold",
       "name": "篝火の迷宮・3F 配油分岐室",
-      "width": 15,
-      "height": 9,
+      "width": 30,
+      "height": 18,
       "dungeon": "kagaribi",
       "file": "data/maps/kagaribi_manifold.json",
       "owner": {

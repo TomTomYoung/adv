@@ -1,3 +1,4 @@
+import {buildIncidents} from './incidents.js';
 import {applyEditionTwoCopy} from './edition-two-copy.js';
 import {floorEncounterGroups} from './encounter-groups.js';
 import {shiftingDungeonData} from './shifting-dungeon.js';
@@ -145,6 +146,7 @@ export async function loadStoryContent(read, options) {
 }
 
 // The shipped game includes procedural destinations in addition to authored maps.
-export async function loadPlayableContent(read, options) {
-  return shiftingDungeonData(await loadStoryContent(read, options));
+export async function loadPlayableContent(read = readContentJson, options) {
+  const [data,rows] = await Promise.all([loadStoryContent(read, options),read('data/incidents.json')]);
+  return shiftingDungeonData({...data,incidents:buildIncidents(data,rows)});
 }

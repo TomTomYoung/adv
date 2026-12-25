@@ -1,8 +1,8 @@
 # シナリオ一覧
 
-全 210 本・659 結末。作品版 1.34.0。更新日: 2026-12-13。
+全 210 本・659 結末。作品版 1.34.0。更新日: 2026-12-25。
 
-<!-- quest-catalog-source:0316a8932503007e94656cd87b2a92686acb2c8cf0706c1cae5b129cee5b7e84 -->
+<!-- quest-catalog-source:e9af16c2c41ceee28e0858be72023c9bd82afa1e88ae54a57e7cd2804aa4933c -->
 
 表示順の正本は [quest-order.json](../../authoring/quest-order.json) です。掲載順と表示番号はこの一覧から決まり、見出し・リンク・進行状態の内部IDは固定です。
 

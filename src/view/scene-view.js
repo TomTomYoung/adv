@@ -1,3 +1,4 @@
+import {incidentNotice} from './incident-notice.js';
 import {battleVitals} from './battle-playback.js';
 import {mapSection} from './minimap.js';
 import {GameView} from './view.js';
@@ -177,7 +178,8 @@ export class SceneView extends GameView{
     if(!model.battle?.frontline)this.compactParty(hud,model);
     if(model.dungeon&&!model.battle){const map=make('div','scene-minimap');this.mapPanel(map,model);hud.append(map);}
     const displayedMessage=this.messageNodes?.dialog.text??model.dialog?.text;
-    if(model.notice&&model.notice!==displayedMessage){const notice=make('div','scene-notice',model.notice);notice.setAttribute('role','status');hud.append(notice);}
+    if(model.dungeon?.incidents?.message) hud.append(incidentNotice(model,'scene-notice'));
+    else if(model.notice&&model.notice!==displayedMessage){const notice=make('div','scene-notice',model.notice);notice.setAttribute('role','status');hud.append(notice);}
     if(panelNames[this.tab]){
       world.inert=true;hud.inert=true;dock.inert=true;
       const overlay=make('div','scene-overlay'),panel=make('section','scene-window');panel.dataset.panel=this.tab;panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');panel.setAttribute('aria-labelledby','scene-window-title');

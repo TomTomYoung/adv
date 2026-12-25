@@ -1,3 +1,4 @@
+import {incidentNotice} from './incident-notice.js';
 import {machineFigure} from './field-machinery.js';
 import {battleMarker} from './battle-marker.js';
 import {BattlePlayback,battleVitals} from './battle-playback.js';
@@ -151,7 +152,7 @@ export class GameView {
     else this.journal(main,model);
     if(!model.dialog?.scene)this.castRenderer.reset();
     this.sidebar(side,model);
-    if(model.notice&&model.notice!==model.dialog?.text){const notice=node('div','notice',model.notice);notice.setAttribute('role','status');this.root.append(notice);}
+    if(model.notice&&model.notice!==model.dialog?.text&&model.notice!==model.dungeon?.incidents?.message){const notice=node('div','notice',model.notice);notice.setAttribute('role','status');this.root.append(notice);}
     const footer=node('footer','footer');footer.append(node('span','',model.mode==='dungeon'?this.keyHint():'依頼を受ける → 迷宮へ向かう → 足元と正面を調べる → 帰還する'),button('遊び方',()=>this.ui.help()));this.root.append(footer);
     this.effects.present(model,this.ui.effectsMode?.()??'full');
     this.finishInput(snapshot);
@@ -286,7 +287,9 @@ export class GameView {
     parent.append(scene);if(m.dungeon)requestAnimationFrame(()=>paintDungeon(canvas,m.dungeon,m.battle));
   }
   explore(parent,m){
-    this.scene(parent,m);const section=node('div','panel-content exploration-content');
+    this.scene(parent,m);
+    if(m.dungeon.incidents?.message) parent.lastElementChild.append(incidentNotice(m,'notice'));
+    const section=node('div','panel-content exploration-content');
     section.append(node('p','location-text',m.dungeon.here.length?m.dungeon.here.map(o=>o.name).join(' / '):'灯の届く通路が続いている。足元と正面に注意して進む。'));
     const notice=[m.dungeon.airStatus,m.dungeon.surfaceNotice?.text].filter(Boolean).join(' ／ ');
     if(notice){const info=node('div','surface-notice');info.append(node('p','',notice));section.append(info);}

@@ -1,3 +1,4 @@
+import {tryIncident,newIncidents} from './incidents.js';
 import {initLamps,publishLamps,settleLampStock,burnLamps,addLampCopies,actOnLamp} from './personal-lights.js';
 import {recoverMonsterLoot} from './monster-equipment.js';
 import {SHIFTING_DUNGEON,shiftingDungeonData,savedShiftingSeed} from './shifting-dungeon.js';
@@ -185,6 +186,7 @@ export class GameEngine {
       for(const id of destination.dungeons[SHIFTING_DUNGEON].maps)delete this.state.discovered[id];
     }
     this.state.mode='dungeon';this.state.townLocation=null;this.state.location={map:mapId,x,y,facing,...(map.voxels?{z}: {})};enterDungeon(this,mapId);
+    if (this.data.incidents?.sites[mapId]) this.state.dungeons.incidents??=newIncidents();
     if(freshLayout)this.state.dungeons.persistent[SHIFTING_DUNGEON].layoutSeed=destination.shiftingLayoutSeed;
     restoreOil(this.data,this.state);publishLamps(this.data,this.state);enterVoxelMap(this.data,this.state,map);this.reveal();syncWorldStories(this);
     this.state.presentation.background=map.background;this.state.presentation.music=map.music;
@@ -202,6 +204,7 @@ export class GameEngine {
     clearScoutingTrip(this);clearExpeditionTrip(this.state);
     collapseAfterLeaving(this,this.state.location,null);
     rememberOil(this.data,this.state);leaveDungeon(this);
+    if (this.state.dungeons) delete this.state.dungeons.incidents;
     if(!quiet)this.eventCue('return');
     if(emergency){const cost=Math.ceil(this.state.gold*this.data.system.retreatGoldRate*this.partyEffect('retreatCost'));this.state.gold-=cost;this.notify(`帰還印で脱出した。救援費 ${cost}G。依頼と手掛かりは維持される。`);}
     this.state.mode='town';this.state.townLocation=location??null;this.state.location=null;this.state.battle=null;this.state.presentation.music='exploration';this.state.presentation.background=townLocation(this.data,this.state)?.background??'corridor';syncWorldStories(this);
@@ -265,6 +268,8 @@ export class GameEngine {
       if(pool?.length){let roll=this.random()*pool.reduce((sum,e)=>sum+e.weight,0);encounter=pool.at(-1).encounter;for(const entry of pool){roll-=entry.weight;if(roll<0){encounter=entry.encounter;break;}}}
       encounter=environment.encounter??encounter;
       if(!encounterStoryJourney(this,encounter))this.startBattle(encounter,{win:[],escape:[],lose:[]},{enemyScale:environment.enemyScale});
+    } else if (this.data.incidents) {
+      tryIncident(this,dungeonCell(this.data,this.state,map,x,y));
     }
     return true;
     }finally{expireScoutingEffects(this,effects);expireOilSaving(this.state,oilSaving);}

@@ -1,3 +1,4 @@
+import {validIncidents} from './incidents.js';
 import {scaleForDarkness} from './battle-light.js';
 import {personalLightErrors} from './personal-lights.js';
 import {validBestiaryState} from './bestiary-combat.js';
@@ -595,6 +596,7 @@ export function validateSave(save,data){
       if(scene&&(scene.op==='story.scene'?s.stories[id]?.scene!==scene.scene:evaluate({ref:scene.target},s)!==scene.value))fail('依頼の再開場面が一致しません');
     }
   }
+  if (!validIncidents(data,s)) fail('突発イベントの探索記録が不正です');
   errors.push(...expeditionSaveErrors(data,s),...validateDungeonState(data,s),...validateDungeonRestrictions(data,s),...validateEventCheckpoints(data,s));
   return [...new Set(errors)];
 }

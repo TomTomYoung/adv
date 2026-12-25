@@ -28,6 +28,7 @@ export function mapSection(model,{onExpand}={}){
   if(model.scouting?.recon)section.append(make('p','map-note',`${model.scouting.recon.name}は偵察中（あと${model.scouting.recon.remaining}歩）。`));
   const effects=model.scouting?.effects??{};
   for(const [id,label] of [['ambush','奇襲'],['patrol','哨戒'],['camouflage','迷彩']])if(effects[id])section.append(make('p','map-note',`${label}：残り${effects[id].remaining}歩${id==='ambush'?`・先制${effects[id].actions}回`:''}`));
+  const glints=new Set(d.incidents?.glints);
   const viewport=make('div','map-viewport'),grid=make('div','minimap');grid.style.setProperty('--map-width',d.width);grid.setAttribute('aria-label','探索済みの地図');
   for(const row of d.cells)for(const cell of row){
     const here=cell.x===d.location.x&&cell.y===d.location.y,known=cell.known||here;
@@ -52,6 +53,10 @@ export function mapSection(model,{onExpand}={}){
       }
       if(!here&&object&&object.kind!=='air_supply'){const icon=image(markerAsset(object),'map-object');if(object.disabled)icon.style.opacity='.35';square.append(icon);}
       square.title=`${cell.x},${cell.y}${cell.relief?' '+cell.cellName+' / '+(cell.blocked?'通行不可':'通行可'):''}${d.voxel?', 高さ '+d.z+' / '+cell.waterLabel:''}${objects.length?' '+objects.map(o=>o.name).join('・'):''} / 明るさ ${light}/8`;
+      if (!here && !objects.length && terrain==='floor' && glints.has(cell.y*d.width+cell.x)) {
+        square.append(make('span','incident-glint'));
+        square.title+=' ／ 光るしるし（通ると何か起きるかも）';
+      }
       for(const marker of objects.filter(o=>o.edge)){
         const edge=make('span',`map-edge-marker ${marker.edge}`);if(marker.disabled)edge.style.opacity='.35';edge.title=marker.name;edge.setAttribute('aria-label',`${marker.name} (${marker.edge})`);edge.append(image(markerAsset(marker),'map-edge-image'));square.append(edge);
       }
@@ -61,6 +66,11 @@ export function mapSection(model,{onExpand}={}){
   }
   viewport.append(grid);section.append(viewport);
   const legend=make('div','map-legend');
+  if (d.incidents) {
+    const item=make('span','map-legend-item');
+    item.append(make('span','incident-glint'),make('span','','光るしるし（通ると高確率で追加報酬）'));
+    legend.append(item);
+  }
   if(d.systems?.some(s=>s.kind==='air_supply')){
     for(const [type,label] of Object.entries(airLegend)){
       const item=make('span','map-legend-item'),sample=make('span','map-legend-icon map-air-sample');
