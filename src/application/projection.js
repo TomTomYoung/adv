@@ -1,3 +1,4 @@
+import {questLockReason} from '../core/quest-reception.js';
 import {incidentView,incidentDialog} from '../core/incidents.js';
 import {projectFieldMachinery} from './field-machinery.js';
 import {battleLampCommands} from './lamp-commands.js';
@@ -74,7 +75,17 @@ export function projectGame(engine){
   const canEnter=id=>!dungeonEntryReason(d,s,id);
 
   const travel=worldTravelView(engine);
-  const quests=orderedQuests(d).map((q,index)=>({id:q.id,...projectQuestNavigation(d,s,q),fieldNotes:fieldNotes.filter(n=>n.quest===q.id),fieldLinks:projectQuestLinks(d,s,q.id),number:index+1,title:q.title,client:q.client,brief:q.brief,region:q.region,regionName:d.regions.find(r=>r.id===q.region).name,recommendedLevel:q.recommendedLevel,stage:s.quests[q.id].stage,evidenceCount:s.quests[q.id].evidence.length,evidenceTotal:routeLocations(q).filter(l=>l.role!=='decision').length,receptionHere:!questReceptionReason(d,s,q.id),unlocked:engine.unlocked(q)&&!questReceptionReason(d,s,q.id),unlockHint:questReceptionReason(d,s,q.id)||q.unlockHint,tracked:s.trackedQuest===q.id,locations:clone(routeLocations(q)),outcome:s.quests[q.id].outcome?clone((s.flags.legacyStoryRoutes?.[q.id]?q.legacyOutcomes??q.outcomes:q.outcomes)[s.quests[q.id].outcome]):null}));
+  const quests=orderedQuests(d).map((q,index)=>{
+    const reception=questReceptionReason(d,s,q.id),lock=reception||questLockReason(engine,q);
+    const rule=d.questReception?.[q.id];
+    return {id:q.id,...projectQuestNavigation(d,s,q),
+      boardDungeon:rule?.dungeon,firstFor:rule?.first===q.id?d.dungeons[rule.dungeon].name:null,
+      receptionHere:!reception,unlocked:!lock,unlockHint:lock||(rule?.replacesCompletion?'':q.unlockHint),
+      fieldNotes:fieldNotes.filter(n=>n.quest===q.id),fieldLinks:projectQuestLinks(d,s,q.id),
+      number:index+1,title:q.title,client:q.client,brief:q.brief,region:q.region,regionName:d.regions.find(r=>r.id===q.region).name,recommendedLevel:q.recommendedLevel,
+      stage:s.quests[q.id].stage,evidenceCount:s.quests[q.id].evidence.length,evidenceTotal:routeLocations(q).filter(l=>l.role!=='decision').length,tracked:s.trackedQuest===q.id,locations:clone(routeLocations(q)),
+      outcome:s.quests[q.id].outcome?clone((s.flags.legacyStoryRoutes?.[q.id]?q.legacyOutcomes??q.outcomes:q.outcomes)[s.quests[q.id].outcome]):null};
+  });
   let dialog=s.waiting?.type==='incident'?incidentDialog(d,s):null;
   if(s.waiting?.type==='presentation')dialog={...clone(s.presentation.message??{text:'',speaker:''}),type:'presentation'};
   if(['text','battle_result'].includes(s.waiting?.type))dialog={type:'text',text:s.waiting.text,speaker:s.waiting.speaker,...(s.waiting.speakerId?{speakerId:s.waiting.speakerId}:{})};
