@@ -288,7 +288,7 @@ export class GameView {
   }
   explore(parent,m){
     this.scene(parent,m);
-    if(m.dungeon.incidents?.message) parent.lastElementChild.append(incidentNotice(m,'notice'));
+    if(m.dungeon.incidents?.message||m.dungeon.incidents?.objective) parent.lastElementChild.append(incidentNotice(m,'notice'));
     const section=node('div','panel-content exploration-content');
     section.append(node('p','location-text',m.dungeon.here.length?m.dungeon.here.map(o=>o.name).join(' / '):'灯の届く通路が続いている。足元と正面に注意して進む。'));
     const notice=[m.dungeon.airStatus,m.dungeon.surfaceNotice?.text].filter(Boolean).join(' ／ ');

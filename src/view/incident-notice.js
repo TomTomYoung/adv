@@ -7,6 +7,12 @@ export function incidentNotice(model, className) {
   card.setAttribute('role','status');
   const description=document.createElement('span');
   description.textContent=body??'';
-  card.append(head,description);
+  if (title) card.append(head,description);
+  const objective=model.dungeon.incidents.objective;
+  if (objective) {
+    const progress=document.createElement('div');
+    progress.textContent=objective;
+    card.append(progress);
+  }
   return card;
 }

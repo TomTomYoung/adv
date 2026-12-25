@@ -39,6 +39,7 @@ import {learnAfterAction} from './skill-learning.js';
 import {resolvePreemptive,applyStun,consumeStun,applyGuard,clearGuard,forgetTrapGuard,stunned,guardLevel,guardDamageRate} from './battle-turns.js';
 import {medicineOnMagic,applyStatus,removeStatus,statusStats,tickStatuses,applyStatusClock,recoverStatuses,statusAbilityReason,statusActionReason,rollActionStatus,statusAccuracy,statusEffectAtLevel,activeStatuses,statusControl,clearBattleStatuses,wakeOnDamage,criticalChance,CRITICAL_DAMAGE_MULTIPLIER} from './status-effects.js';
 import {ignitionReason} from './fire-hazards.js';
+import {finishIncidentBattle} from './incidents.js';
 import {beginBattleResult} from './battle-results.js';
 import {wetResistance,wetAfterSkill,wetSkillBlocked} from './wet.js';
 import {canRepel,kindlePortable} from './systems/fire-network.js';
@@ -59,6 +60,7 @@ export function startBattle(engine,id,continuations,options={}){
   const base=engine.data.encounters[id];
   const encounter=base && roles ? {...base,text:roles.text} : base;
   if(!encounter)throw new Error(`不明な戦闘: ${id}`);
+  const opening=options.intro??encounter.text;
   let enemyScale=options.enemyScale??1;
   if(encounter.progression){
     const {actors,members}=engine.state;
@@ -75,7 +77,7 @@ export function startBattle(engine,id,continuations,options={}){
   consumeFieldBattleSignals(engine.data,engine.state);
   dungeonBattleStart(engine);
   engine.state.records.battles++;
-  engine.state.battle={...layout,recordedKills:[],encounter:id,round:1,enemies:encounter.enemies.map((id,i)=>Object.assign(scaledEnemy(engine.data.enemies[id],i,enemyScale),roles?.foes[i])),acted:[],turnQueue:null,turnIndex:0,guards:[],buffs:[],covers:[],analyzed:[],continuations:clone(continuations),log:[encounter.text],musicBefore:engine.state.presentation.music};
+  engine.state.battle={...layout,recordedKills:[],encounter:id,round:1,enemies:encounter.enemies.map((id,i)=>Object.assign(scaledEnemy(engine.data.enemies[id],i,enemyScale),roles?.foes[i])),acted:[],turnQueue:null,turnIndex:0,guards:[],buffs:[],covers:[],analyzed:[],continuations:clone(continuations),log:[opening],musicBefore:engine.state.presentation.music};
   if(isFrontline(engine.state))for(const key of encounter.frontlineDown??[]){const u=frontlineUnits(engine.state).find(u=>unitKey(u)===key);u.hp=0;}
   engine.state.battle.classParticipants=captureClassParticipants(engine.data,engine.state);
   if(enemyScale!==1)engine.state.battle.enemyScale=enemyScale;
@@ -93,7 +95,7 @@ export function startBattle(engine,id,continuations,options={}){
   resolvePreemptive(engine,encounter,options);
   if(engine.state.battle.preemptive?.side==='enemies')prepareAmbushTraps(engine);
   prepareFrontlineRound(engine,(u,on,attacker)=>frontlineReact(engine,u,on,attacker));
-  engine.state.waiting={type:'battle'};engine.state.presentation.music='battle';engine.log(encounter.text);engine.eventCue('encounter');
+  engine.state.waiting={type:'battle'};engine.state.presentation.music='battle';engine.log(opening);engine.eventCue('encounter');
   if(engine.state.members.every(id=>!battleAlive(engine.state,engine.state.actors[id])))endBattle(engine,'lose');
   else if(!triggerBattleEvent(engine,'start'))continuePreemptive(engine);
 }
@@ -119,6 +121,7 @@ export function endBattle(engine,result,skipEvents=false){
   dungeonBattleEnd(engine,b,result);
   for(const actor of Object.values(s.actors))clearBattleStatuses(engine.data,actor);
   s.presentation.music=b.musicBefore;s.battle=null;s.waiting=null;
+  if(result!=='win')finishIncidentBattle(engine,false);
   if(result==='lose'){
     const rolledBack=engine.defeat();
     if(continuation.frame&&!rolledBack){pushBranch(engine,continuation.frame,continuation.index,[continuation.lose]);pump(engine);}

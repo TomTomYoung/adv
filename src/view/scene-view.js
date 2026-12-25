@@ -178,7 +178,7 @@ export class SceneView extends GameView{
     if(!model.battle?.frontline)this.compactParty(hud,model);
     if(model.dungeon&&!model.battle){const map=make('div','scene-minimap');this.mapPanel(map,model);hud.append(map);}
     const displayedMessage=this.messageNodes?.dialog.text??model.dialog?.text;
-    if(model.dungeon?.incidents?.message) hud.append(incidentNotice(model,'scene-notice'));
+    if(model.dungeon?.incidents?.message||model.dungeon?.incidents?.objective) hud.append(incidentNotice(model,'scene-notice'));
     else if(model.notice&&model.notice!==displayedMessage){const notice=make('div','scene-notice',model.notice);notice.setAttribute('role','status');hud.append(notice);}
     if(panelNames[this.tab]){
       world.inert=true;hud.inert=true;dock.inert=true;

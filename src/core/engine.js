@@ -1,4 +1,4 @@
-import {tryIncident,newIncidents} from './incidents.js';
+import {tryIncident,newIncidents,chooseIncident} from './incidents.js';
 import {initLamps,publishLamps,settleLampStock,burnLamps,addLampCopies,actOnLamp} from './personal-lights.js';
 import {recoverMonsterLoot} from './monster-equipment.js';
 import {SHIFTING_DUNGEON,shiftingDungeonData,savedShiftingSeed} from './shifting-dungeon.js';
@@ -328,6 +328,7 @@ export class GameEngine {
   perform(intent){
     const type=intent?.type;if(typeof type!=='string')return false;
     this.state.notice='';
+    if(this.state.waiting?.type==='incident')return type==='choose'&&chooseIncident(this,intent.id);
     if(type==='presentation.complete')return finishPresentation(this,intent);
     if(type==='advance')return this.state.waiting?.type==='battle_result'?advanceBattleResult(this):this.state.waiting?.type==='command'?advanceCommand(this):advanceScript(this);
     if(type==='choose')return this.state.waiting?.type==='command'?chooseCommand(this,intent.id):chooseOption(this,intent.id);

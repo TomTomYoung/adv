@@ -1,3 +1,4 @@
+import {finishIncidentBattle} from './incidents.js';
 import {formationExperience} from './progression.js';
 import {reinforcementRoster} from './battle-reinforcements.js';
 import {battleGems,addGems} from './expedition.js';
@@ -75,6 +76,7 @@ function finish(engine){
   const c=engine.state.battleResult.continuation;
   engine.state.battleResult=null;engine.state.waiting=null;
   if(c.frame)pushBranch(engine,c.frame,c.index,[c.win]);
+  else finishIncidentBattle(engine,true);
   pump(engine);return true;
 }
 export function advanceBattleResult(engine){
