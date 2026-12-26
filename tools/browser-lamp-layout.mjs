@@ -19,8 +19,8 @@ function save(count){
 }
 const browser=await chromium.launch({executablePath:process.env.ADV_BROWSER_EXECUTABLE,headless:true,ignoreDefaultArgs:['--hide-scrollbars']});
 try{
-  for(const [layout,width,height,count] of [['scene',1366,768,3],['classic',1280,800,1],['scene',390,844,3],['scene',320,568,8],['scene',720,360,1]]){
-    const page=await browser.newPage({viewport:{width,height}}),errors=[];
+  for(const [layout,width,height,count] of [['scene',320,568,8],['scene',720,360,1],['scene',1366,768,3],['scene',1920,1080,1],['scene',1024,768,3],['classic',1280,800,1],['scene',390,844,3]]){
+    const page=await browser.newPage({viewport:{width,height},hasTouch:width===390}),errors=[];
     page.on('pageerror',error=>errors.push(error.message));
     await page.route(base+'**',route=>{
       const file=new URL(route.request().url()).pathname.slice(1)||'index.html';
@@ -33,7 +33,33 @@ try{
     await page.goto(base);
     const key=id=>page.locator('[data-focus="lamp:'+id+'"]');
     const mobile=width<=760;
-    if(mobile)await page.locator('[data-focus="map:toolbar"]').click();
+    // Use the actual party frame as the reference, including the close button.
+    const frame=async panel=>page.locator(panel).evaluate(el=>{
+      const box=e=>{const {x,y,width,height}=e.getBoundingClientRect();return [x,y,width,height];};
+      return [box(el),box(el.querySelector('.scene-window-close,.map-dialog-close'))];
+    });
+    let reference;
+    if(layout==='scene'){
+      for(const tab of ['party','bag','journal']){
+        await page.locator('.scene-toolbar [data-panel="'+tab+'"]').click();
+        const measured=await frame('.scene-window');
+        reference??=measured;
+        assert.deepEqual(measured,reference,tab+' window at '+width);
+        if(tab==='party'){
+          const formation=page.locator('[data-focus="front-formation:open"]');
+          if(await formation.count()){
+            await formation.click();
+            assert.deepEqual(await frame('.scene-window'),reference,'formation at '+width);
+          }
+        }
+        await page.locator('.scene-window-close').click();
+      }
+      if(width===1366)assert.deepEqual(reference[0],[123,31,1120,706]);
+    }
+    if(mobile){
+      await page.locator('[data-focus="map:toolbar"]').click();
+      assert.deepEqual((await frame('.map-dialog'))[0],reference[0],'expanded map at '+width);
+    }
     const opener=page.locator('.map-lamps:visible').first();
     await opener.click();
     await key('close').waitFor();
@@ -43,13 +69,14 @@ try{
       return {
         controls:[...document.querySelectorAll('.lamp-dialog,.lamp-dialog .map-dialog-header,.lamp-stock,.lamp-body,.lamp-row,.lamp-dialog .lamp-actions button,.lamp-result,[data-focus="lamp:close"]')].map(box),
         scroll:document.querySelector('.lamp-body').scrollTop,
-        overflow:[...document.querySelectorAll('.lamp-dialog,.lamp-body,.lamp-row,.lamp-actions button,.lamp-options button')].filter(e=>e.scrollWidth>e.clientWidth||e.tagName==='BUTTON'&&e.scrollHeight>e.clientHeight).map(e=>e.className||e.textContent)
+        overflow:[...document.querySelectorAll('.lamp-dialog,.lamp-body,.lamp-row,.lamp-actions button,.lamp-options button,.lamp-stock,.lamp-heading h3,.lamp-footer')].filter(e=>e.scrollWidth>e.clientWidth||e.tagName==='BUTTON'&&e.scrollHeight>e.clientHeight).map(e=>e.className||e.textContent)
       };
     });
     const picture=async name=>{
       if(process.env.ADV_BROWSER_OUTPUT)await page.screenshot({path:path.join(process.env.ADV_BROWSER_OUTPUT,'lamps-'+width+'-'+name+'.png')});
     };
     await picture('list');
+    if(reference)assert.deepEqual(await frame('.lamp-dialog'),reference,'lamp frame and close button at '+width);
     const first=await measure();
     assert.deepEqual(first.overflow,[]);
     assert.equal(first.controls.length,6+count*6);

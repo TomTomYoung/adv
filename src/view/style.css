@@ -122,13 +122,39 @@ summary:has(button){list-style:none}summary>button{width:100%;text-align:left}
 .map-legend-item{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}.map-legend-icon{width:20px;height:20px;object-fit:contain;background:#20383d}
 .map-legend-edge{position:relative;display:inline-block;flex-shrink:0}
 .map-note{font-size:12px;color:var(--muted);margin:9px 0 0}
-.map-overlay{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px;background:#061011dd}
-.map-dialog{display:flex;flex-direction:column;width:min(1120px,100%);max-height:calc(100dvh - 32px);min-width:0;min-height:0;background:var(--surface);border:1px solid var(--accent);border-radius:var(--radius);overflow:hidden}
-.map-dialog-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;border-bottom:1px solid var(--border);flex-shrink:0}
-.map-dialog-header h2{margin:0;font-size:20px;line-height:1.4;overflow-wrap:anywhere}.map-dialog-close{align-self:flex-end;flex:none;margin:4px 12px}
-.map-dialog-body{min-height:0;overflow:auto;overscroll-behavior:contain}.map-dialog .map-section{margin:0;border:0;padding:12px}
+/* The party panel sets the shared frame for in-game management windows.
+   Keep geometry independent of both the selected tab and the item count. */
+.scene-overlay,.map-overlay{
+  --window-edge:31px;
+  position:fixed;inset:0;z-index:100;display:grid;place-items:center;
+  grid-template:minmax(0,1fr)/minmax(0,1fr);background:#06101188;
+  padding:var(--window-edge);
+  padding-bottom:calc(var(--window-edge) + max(0px,100dvh - 1024px));
+}
+.map-overlay{background:#061011dd}
+.scene-window,.map-dialog{
+  display:flex;flex-direction:column;width:min(1120px,100%);height:min(906px,100%);
+  min-width:0;min-height:0;overflow:hidden;
+  background:var(--surface);border:1px solid var(--accent);border-radius:var(--radius);
+}
+.scene-window-header,.map-dialog-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 18px;border-bottom:1px solid var(--border);flex:none}
+.scene-window-header h2,.map-dialog-header h2{margin:0;font-size:22px;overflow-wrap:anywhere}
+.scene-window-close,.map-dialog-close{align-self:flex-end;flex:none;margin:4px 12px;padding:6px 14px}
+.scene-window-body,.map-dialog-body{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+.map-dialog .map-section{margin:0;border:0;padding:12px}
 .map-dialog .map-viewport{max-height:65dvh}.map-dialog .minimap{width:min(100%,var(--map-expanded-width));min-width:calc(var(--map-width)*24px + 10px)}
-@media(max-width:420px){.map-overlay{padding:8px}.map-dialog{max-height:calc(100dvh - 16px)}.map-dialog-header{padding:8px}.map-dialog-header h2{font-size:16px}.map-dialog-header button{padding:8px}}
+@media(pointer:coarse){.map-dialog-close,.scene-window-close{min-height:44px}}
+@media(max-width:760px){
+  .scene-overlay,.map-overlay{--window-edge:22px}
+  .scene-window-header,.map-dialog-header{padding:8px 12px}
+}
+@media(max-height:640px){
+  .scene-overlay,.map-overlay{padding-block:clamp(10px,3dvh,23px)}
+}
+@media(max-height:420px){
+  .scene-window-header,.map-dialog-header{padding-block:4px}
+  .scene-window-header h2,.map-dialog-header h2{font-size:18px}
+}
 /* Shop and preparations share item descriptions, but have separate actions. */
 .shop-heading{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--surface);border-bottom:1px solid var(--accent);padding:8px 0;margin-bottom:16px}
 .shop-heading h2{margin:0}.shop-gold{margin:0;padding:7px 12px;background:var(--raised);border:1px solid var(--accent);color:var(--accent);font-size:21px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -401,22 +427,26 @@ button.party-row{width:100%;text-align:left}
 .map-lamps{flex:none;padding:2px 9px;min-height:28px;font-size:12px;color:var(--accent);border-color:var(--accent)}
 .map-fuel-warning{color:var(--danger);margin-inline-start:.6em}
 .side-panel:has(.map-lamps) .lamp-fuel,.scene-hud:has(.map-lamps) .lamp-fuel{height:2.5em;line-height:1.25;overflow:auto}
-.lamp-overlay{grid-template-columns:minmax(0,1fr);justify-items:end;padding-right:max(16px,calc((100vw - 1400px)/2))}
-.lamp-dialog{width:min(510px,100%);box-shadow:0 10px 40px #0005}
-.lamp-dialog .map-dialog-header{padding:10px 14px;gap:10px}
-.lamp-dialog h2{color:var(--accent)}
-.lamp-brightness{font-size:14px;font-variant-numeric:tabular-nums;margin-right:auto}
-.lamp-dialog button{font-size:14px;min-height:38px;padding:6px 12px;line-height:1.35}
-.lamp-stock,.lamp-result{flex:none;padding:8px 14px;background:var(--raised);font-size:14px;line-height:20px}
-.lamp-stock{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));font-variant-numeric:tabular-nums}
+.lamp-brightness{font-size:14px;font-variant-numeric:tabular-nums;color:var(--accent)}
+.lamp-content{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,34%) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:14px;padding:18px}
+.lamp-summary,.lamp-stage{min-width:0;min-height:0;border:1px solid var(--border);border-radius:var(--radius);background:var(--background)}
+.lamp-summary{display:flex;flex-direction:column}
+.lamp-stock{flex:none;padding:10px 12px;background:var(--raised);font-size:14px;line-height:20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));font-variant-numeric:tabular-nums}
 .lamp-stock>span:nth-child(2){text-align:center}
 .lamp-stock>span:nth-child(3){text-align:right}
 .lamp-ember{grid-column:1/-1;color:var(--muted);font-size:13px}
-.lamp-result{height:57px;border-top:1px solid var(--border);overflow:auto;overflow-wrap:anywhere}
-.lamp-stage{position:relative;display:flex;flex-direction:column;min-height:0}
-.lamp-body{overscroll-behavior:contain;scrollbar-gutter:stable}
+.lamp-roster{overflow:auto;overscroll-behavior:contain;padding:0 12px}
+.lamp-holder{display:grid;grid-template-columns:48px minmax(0,1fr);grid-template-rows:24px 36px;align-items:center;column-gap:12px;padding:12px 0;font-size:14px}
+.lamp-holder+.lamp-holder{border-top:1px solid var(--border)}
+.lamp-holder .lamp-portrait{width:48px;height:56px;object-fit:cover;object-position:top;grid-row:span 2}
+.lamp-holder small{color:var(--muted);font-size:13px;line-height:18px;max-height:36px;overflow:auto;overflow-wrap:anywhere}
+.lamp-holder[data-lit=true] small{color:var(--accent)}
+.lamp-footer{display:flex;align-items:center;justify-content:space-between;gap:6px;border-top:1px solid var(--border);background:var(--raised)}
+.lamp-result{flex:1;min-width:0;height:40px;padding-left:14px;font-size:14px;line-height:20px;overflow:auto;overflow-wrap:anywhere}
+.lamp-stage{position:relative;display:flex;flex-direction:column}
+.lamp-stage button{font-size:14px;min-height:38px;padding:6px 12px;line-height:1.35}
 /* Slots are sized independently of the label, protection, effects and errors. */
-.lamp-row{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:24px 22px 36px 50px;gap:3px;padding:10px 14px 12px;border-bottom:1px solid var(--border)}
+.lamp-row{background:var(--surface);display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:24px 22px 36px 50px;gap:3px;padding:10px 14px 12px;border-bottom:1px solid var(--border)}
 .lamp-heading,.lamp-gauge,.lamp-picker-header{display:flex;align-items:center;gap:10px}
 .lamp-heading h3,.lamp-picker-header h3{font-size:16px;line-height:1.4;margin:0;color:var(--ink);min-width:0;overflow:auto;white-space:nowrap}
 .lamp-state,.lamp-protection,.lamp-info{font-size:13px;color:var(--muted)}
@@ -442,18 +472,31 @@ button.party-row{width:100%;text-align:left}
 .lamp-picker-header button{flex:none}
 .lamp-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:44px;gap:6px;overflow:auto;overscroll-behavior:contain}
 .lamp-options button{padding:2px 4px;font-size:13px;line-height:18px;text-align:center;overflow:auto;overflow-wrap:anywhere}
+@media(max-width:1000px){
+  .lamp-content{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:0;padding:0}
+  .lamp-summary,.lamp-stage{border:0}
+  .lamp-roster{display:none}
+  .lamp-stock{padding:8px 12px}
+}
 @media(max-width:620px){
-  .lamp-overlay{padding:8px;justify-items:center}
-  .lamp-dialog .map-dialog-header{padding:8px;gap:6px}
-  .lamp-stock,.lamp-result,.lamp-row,.lamp-picker.button-picker{padding-inline:9px}
-  .lamp-stock,.lamp-brightness{font-size:13px}
-  .lamp-dialog .map-dialog-header h2{font-size:16px}
-  .lamp-dialog button{min-height:42px}
+  .lamp-stock,.lamp-row,.lamp-picker.button-picker{padding-inline:8px}
+  .lamp-stock,.lamp-brightness,.lamp-result{font-size:13px}
+  .lamp-result{padding-left:8px}
+  .lamp-stage button{min-height:42px}
   .lamp-heading,.lamp-actions{gap:4px}
   .lamp-heading h3,.lamp-picker-header h3{font-size:14px}
   .lamp-protection{font-size:12px}
 }
+@media(max-width:370px){
+  .lamp-dialog .map-dialog-header{gap:4px;padding-inline:8px}
+  .lamp-dialog .map-dialog-header h2{font-size:18px}
+  .lamp-actions button{font-size:13px;padding-inline:0}
+  .lamp-options{grid-template-columns:minmax(0,1fr)}
+  .lamp-result{font-size:12px}
+  .lamp-stock,.lamp-brightness,.lamp-protection{font-size:12px}
+  .lamp-heading h3{font-size:13px}
+}
 @media(max-height:420px){
-  .lamp-dialog .map-dialog-header,.lamp-stock,.lamp-result,.lamp-picker.button-picker{padding-block:3px}
-  .lamp-result{height:47px}
+  .lamp-stock,.lamp-picker.button-picker{padding-block:3px}
+  .lamp-row{grid-template-rows:22px 20px 36px 46px;padding-block:4px}
 }
