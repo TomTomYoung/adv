@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {loadContent, loadStoryContent, loadPlayableContent} from '../src/core/loader.js';
+import {expandDungeonFloors} from '../src/core/floor-expansion.js';
 import {applyEditionTwoCopy} from '../src/core/edition-two-copy.js';
 import {revisions} from '../src/core/edition-two-lines.js';
 import {validateContent} from '../src/core/validation.js';
@@ -11,6 +12,7 @@ import {drain,exploreSpot,goWorldLocation} from './helpers.mjs';
 const read = file => readFile(new URL('../' + file, import.meta.url),'utf8').then(JSON.parse);
 const raw = await loadContent(read,{edition:'e2'});
 const preview = await loadStoryContent(read,{edition:'e2'});
+const expanded = expandDungeonFloors(preview);
 const game = await loadPlayableContent(read,{edition:'e2'});
 
 test('all 300 quests show revised scripts in both the game and the quest preview',()=>{
@@ -26,7 +28,7 @@ test('all 300 quests show revised scripts in both the game and the quest preview
     applyEditionTwoCopy(structuredClone(source),seen);
     assert.deepEqual([...seen].sort(),Object.keys(revisions[id]).sort(),id+' has stale replacements');
     assert.notDeepEqual(source.scripts,edited.scripts,id);
-    assert.deepEqual(edited,game.quests[id],id);
+    assert.deepEqual(expanded.quests[id],game.quests[id],id);
     for (const [key,script] of Object.entries(edited.scripts)) {
       assert.deepEqual(game.scripts[key],script,key);
       if(source.model?.preserveAcceptedStory && !key.startsWith(source.model.currentStoryScriptPrefix))

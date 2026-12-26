@@ -50,7 +50,7 @@ import {freshRecords,snapshotRecords} from './records.js';
 import {clone,evaluate,getPath,setPath,random} from './expression.js';
 import {startBattle,endBattle,battleAction,continuePreemptive} from './battle.js';
 import {runScript,advanceScript,chooseOption,pump,finishPresentation} from './script.js';
-import {validateSave,migrateSave} from './save.js';
+import {validateSave,migrateSave,floorsForSave} from './save.js';
 import {freshFeedback,beginFeedback,playCue} from './feedback.js';
 import {actorStats,initializeJob,knownSkills,changeJob,fieldAction,partyEffect,purchasePrice} from './jobs.js';
 import {awardExperience} from './progression.js';
@@ -207,6 +207,11 @@ export class GameEngine {
     collapseAfterLeaving(this,this.state.location,null);
     rememberOil(this.data,this.state);leaveDungeon(this);
     if (this.state.dungeons) delete this.state.dungeons.incidents;
+    if (this.nextFloors && !locationRoot(this.nextFloors,location)?.dungeonEntrance) {
+      const current=shiftingDungeonData(this.nextFloors,savedShiftingSeed(this.state));
+      this.data=acceptedStoryRouteData(current,this.state);
+      this.nextFloors=null;
+    }
     if(!quiet)this.eventCue('return');
     if(emergency){const cost=Math.ceil(this.state.gold*this.data.system.retreatGoldRate*this.partyEffect('retreatCost'));this.state.gold-=cost;this.notify(`帰還印で脱出した。救援費 ${cost}G。依頼と手掛かりは維持される。`);}
     this.state.mode='town';this.state.townLocation=location??null;this.state.location=null;this.state.battle=null;this.state.presentation.music='exploration';this.state.presentation.background=townLocation(this.data,this.state)?.background??'corridor';syncWorldStories(this);
@@ -406,8 +411,8 @@ export class GameEngine {
       this.notify(`${this.data.items[intent.item].name}を購入し、${holderName(this.data,actor)}へ渡した。`);return true;
     }
     if(type==='inventory.transfer'){
-      const count=intent.count??1,plan=transferPlan(this,intent.item,intent.from,intent.to,count);if(!plan.ok){this.state.notice=plan.reason;return false;}
-      moveHolding(this.data,this.state,intent.item,intent.from,intent.to,count);
+      const count=intent.count??1,plan=transferPlan(this,intent.item,intent.from,intent.to,count,intent.lamp);if(!plan.ok){this.state.notice=plan.reason;return false;}
+      moveHolding(this.data,this.state,intent.item,intent.from,intent.to,count,intent.lamp);
       this.notify(`${this.data.items[intent.item].name}を${count}個、${holderName(this.data,intent.from)}から${holderName(this.data,intent.to)}へ渡した。`);return true;
     }
     if(type==='equip')return this.equip(intent.actor,intent.item,intent.source);
@@ -483,11 +488,14 @@ export class GameEngine {
     return true;
   }
   setPortableFire(command){setPortableFire(this.data,this.state,command,this);if(this.state.battle)updateBattleLight(this);}
-  save(){const snapshot=clone(this.state);settleLampStock(this.data,snapshot);return JSON.stringify({saveVersion:1,...(Object.values(this.state.actors).some(a=>a.level>=30)?{levelCap:this.data.system.maxLevel}:{}),gameId:this.data.game.id,contentVersion:this.data.game.version,scenarioEdition:this.state.scenarioEdition,...(this.state.scenarioRevision?{scenarioRevision:this.state.scenarioRevision}:{}),state:snapshot});}
+  save(){const snapshot=clone(this.state);settleLampStock(this.data,snapshot);return JSON.stringify({saveVersion:1,...(this.data.floorPlan?{floorPlan:this.data.floorPlan}:{}),...(Object.values(this.state.actors).some(a=>a.level>=30)?{levelCap:this.data.system.maxLevel}:{}),gameId:this.data.game.id,contentVersion:this.data.game.version,scenarioEdition:this.state.scenarioEdition,...(this.state.scenarioRevision?{scenarioRevision:this.state.scenarioRevision}:{}),state:snapshot});}
   load(text){
     if(typeof text!=='string'||text.length>this.data.system.maxSaveBytes)throw new Error('セーブのサイズが不正です');
-    const source=acceptedRouteSource(this.data),save=migrateSave(JSON.parse(text),source),errors=validateSave(save,source);
+    const current=this.nextFloors??acceptedRouteSource(this.data);
+    const save=migrateSave(JSON.parse(text),current),errors=validateSave(save,current);
     if(errors.length)throw new Error(`セーブを読み込めません：${errors.join(' / ')}`);
+    const source=floorsForSave(current,save);
+    this.nextFloors=source===current?null:current;
     const seed=savedShiftingSeed(save.state);
     const catalog=seed || source.shiftingLayoutSeed!==undefined ? shiftingDungeonData(source,seed) : source;
     this.data=acceptedStoryRouteData(catalog,save.state);

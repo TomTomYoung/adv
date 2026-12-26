@@ -20,17 +20,35 @@ function airIcon(type,small=false){
   icon.dataset.air=type;icon.setAttribute('aria-label',airLegend[type]);icon.setAttribute('role','img');
   return icon;
 }
-export function mapSection(model,{onExpand}={}){
+export function mapSection(model,{onExpand,onLamps,compact=false}={}){
   const d=model.dungeon,section=make('section','side-section map-section');
-  const header=make('div','map-heading');header.append(make('span','eyebrow','測量図'));
+  // Limit only the in-scene inset. The map tab and expanded map keep the
+  // entire floor. All object and incident lookups use absolute coordinates.
+  const local=compact&&(d.width>19||d.cells.length>15);
+  const width=local?Math.min(15,d.width):d.width,height=local?Math.min(11,d.cells.length):d.cells.length;
+  const left=Math.max(0,Math.min(d.location.x-Math.floor(width/2),d.width-width));
+  const top=Math.max(0,Math.min(d.location.y-Math.floor(height/2),d.cells.length-height));
+  const header=make('div','map-heading');header.append(make('span','eyebrow',local?'周辺図':'測量図'));
   if(onExpand){const expand=make('button','map-expand','拡大');expand.type='button';expand.dataset.focus='map:expand';expand.setAttribute('aria-label','地図を拡大');expand.setAttribute('aria-haspopup','dialog');expand.addEventListener('click',onExpand);header.append(expand);}
-  section.append(header,make('p','muted',`現在地の光量 ${d.lighting?.current??0}/8${d.lowFuel?'　燃料わずか':''}`),make('p','muted map-position',`現在地 (${d.location.x}, ${d.location.y})`));
+  const light=make('div','map-light-row');
+  light.append(make('span','muted',`現在地の光量 ${d.lighting?.current??0}/8`));
+  if(onLamps&&model.lampPanel){
+    const lamps=make('button','map-lamps','灯具');
+    lamps.type='button';lamps.dataset.focus='map:lamps';
+    lamps.setAttribute('aria-label','灯具の管理');lamps.setAttribute('aria-haspopup','dialog');
+    lamps.disabled=!!(model.busy||model.dialog||model.battle);
+    if(lamps.disabled)lamps.title='会話や戦闘が終わってから管理できます。';
+    lamps.addEventListener('click',onLamps);light.append(lamps);
+  }
+  const position=make('p','muted map-position',`現在地 (${d.location.x}, ${d.location.y})`);
+  if(d.lowFuel)position.append(make('span','map-fuel-warning','燃料わずか'));
+  section.append(header,light,position);
   if(model.scouting?.recon)section.append(make('p','map-note',`${model.scouting.recon.name}は偵察中（あと${model.scouting.recon.remaining}歩）。`));
   const effects=model.scouting?.effects??{};
   for(const [id,label] of [['ambush','奇襲'],['patrol','哨戒'],['camouflage','迷彩']])if(effects[id])section.append(make('p','map-note',`${label}：残り${effects[id].remaining}歩${id==='ambush'?`・先制${effects[id].actions}回`:''}`));
   const glints=new Set(d.incidents?.glints);
-  const viewport=make('div','map-viewport'),grid=make('div','minimap');grid.style.setProperty('--map-width',d.width);grid.setAttribute('aria-label','探索済みの地図');
-  for(const row of d.cells)for(const cell of row){
+  const viewport=make('div','map-viewport'),grid=make('div','minimap');grid.style.setProperty('--map-width',width);grid.setAttribute('aria-label','探索済みの地図');
+  for(const row of d.cells.slice(top,top+height))for(const cell of row.slice(left,left+width)){
     const here=cell.x===d.location.x&&cell.y===d.location.y,known=cell.known||here;
     const objects=known?d.objects.filter(o=>o.x===cell.x&&o.y===cell.y&&o.unread!==false):[],object=objects.find(o=>!o.edge);
     const terrain=!known?'unknown':cell.wall?'wall':cell.water?'water':cell.floor===false||cell.relief?'pit':'floor';

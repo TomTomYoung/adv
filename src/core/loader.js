@@ -1,3 +1,4 @@
+import {expandDungeonFloors} from './floor-expansion.js';
 import {applyQuestReception} from './quest-reception.js';
 import {buildInspectionDetails} from './inspection-details.js';
 import {buildIncidents} from './incidents.js';
@@ -153,6 +154,11 @@ export async function loadPlayableContent(read = readContentJson, options) {
     loadStoryContent(read,options),read('data/incidents.json'),read('data/inspection-details.json')
   ]);
   applyQuestReception(data);
-  const incidents=buildIncidents(data,rows);
-  return shiftingDungeonData({...data,incidents,inspectionDetails:buildInspectionDetails(data,incidents.sites,details)});
+  function withDiscoveries(floors) {
+    const incidents=buildIncidents(floors,rows);
+    return {...floors,incidents,inspectionDetails:buildInspectionDetails(floors,incidents.sites,details)};
+  }
+  // A pre-expansion expedition has width-indexed incident rolls, and may be
+  // suspended in a conversation or a generated floor. Finish it on its map.
+  return shiftingDungeonData({...withDiscoveries(expandDungeonFloors(data)),previousFloors:withDiscoveries(data)});
 }

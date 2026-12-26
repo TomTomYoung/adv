@@ -1,4 +1,5 @@
 import {battleModes,playableBattleMode} from './core/battle-modes.js';
+import {expandDungeonFloors} from './core/floor-expansion.js';
 import {loadStoryContent} from './core/loader.js';
 import {readContentJson} from './core/read-content-json.js';
 import {projectGame} from './application/projection.js';
@@ -56,7 +57,7 @@ async function selectEdition(edition,preferred,options={}){
     catalog=await catalogRequest;
     if(version!==loadVersion)return false;
     if(!cache.has(edition)){
-      cache.set(edition,loadStoryContent(undefined,{edition}).catch(error=>{
+      cache.set(edition,loadStoryContent(undefined,{edition}).then(expandDungeonFloors).catch(error=>{
         cache.delete(edition);
         throw error;
       }));
