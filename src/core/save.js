@@ -319,7 +319,16 @@ function migrateSkillProgression(save,data){
   const upgraded=clone(save);
   return migrateLegacyClassSkills(data,upgraded.state)?upgraded:save;
 }
+export function floorsForSave(data,save) {
+  const s=save?.state;
+  if(data.previousFloors && save?.floorPlan===undefined &&
+     (s?.mode==='dungeon'||s?.mode==='town'&&locationRoot(data,s.townLocation)?.dungeonEntrance))
+    return data.previousFloors;
+  return data;
+}
+
 export function migrateSave(original,data){
+  data=floorsForSave(data,original);
   original = migrateMonsterActions(migrateTwoHeadedOgres(original,data),data);
   // The old cap allowed excess XP. Validate the previous state before applying
   // the outstanding growth, preserving current HP, MP and in-flight battles.
@@ -397,6 +406,8 @@ function migrateScenarioSave(original,data){
   return save;
 }
 export function validateSave(save,data){
+  if(save?.floorPlan!==undefined&&save.floorPlan!==data.floorPlan)return ['未対応の迷宮配置です'];
+  data=floorsForSave(data,save);
   const errors=[],fail=s=>errors.push(s),integer=(v,min,max)=>Number.isInteger(v)&&v>=min&&v<=max;
   if(!isRecord(save)||save.saveVersion!==1||save.gameId!==data.game.id||save.contentVersion!==data.game.version)return ['作品またはセーブ形式のバージョンが一致しません'];
   const s=save.state;if(!isRecord(s))return ['状態がありません'];

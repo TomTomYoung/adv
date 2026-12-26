@@ -48,6 +48,13 @@ export class GameView {
     const body=node('div','map-dialog-body'),section=mapSection(this.model);section.style.setProperty('--map-expanded-width',`${this.model.dungeon.width*36+10}px`);body.append(section);
     close.className='map-dialog-close';panel.append(header,body,close);overlay.append(panel);this.root.append(overlay);this.mapOverlay=overlay;
     prepareControls(panel);focusButton(close);
+    // Center within the scrollable map, without scrolling the surrounding HUD.
+    const viewport=section.querySelector('.map-viewport'),player=section.querySelector('.map-player');
+    if(viewport&&player){
+      const area=viewport.getBoundingClientRect(),pin=player.getBoundingClientRect();
+      viewport.scrollLeft=pin.left-area.left+(pin.width-viewport.clientWidth)/2;
+      viewport.scrollTop=pin.top-area.top+(pin.height-viewport.clientHeight)/2;
+    }
   }
   closeMap({restore=true}={}){
     if(!this.mapOverlay)return;

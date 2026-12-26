@@ -54,3 +54,17 @@ for(const layout of ['scene','classic'])test(`${layout}: enlarge and restore map
     dom.root.querySelector('.map-expand').click();view.destroy();assert.equal(dom.root.querySelector('.map-dialog'),null);assert.equal(dom.root.children.some(e=>e.inert),false);
   }finally{view?.destroy();dom.restore();}
 });
+
+test('the large-floor inset follows the party without changing absolute marker coordinates',()=>{
+  const dom=installDOM();
+  try{
+    const g=newGame();g.teleport('kagaribi_manifold',27,15);
+    const model=projectGame(g),m=model.dungeon;
+    dom.root.append(mapSection(model,{compact:true}));
+    assert.equal(dom.root.querySelectorAll('.map-cell').length,15*11);
+    const here=dom.root.querySelector('.map-player').closest(".map-cell");
+    assert.equal(here.dataset.x,'27');assert.equal(here.dataset.y,'15');
+    dom.root.replaceChildren(mapSection(model));
+    assert.equal(dom.root.querySelectorAll('.map-cell').length,m.width*m.height);
+  }finally{dom.restore();}
+});

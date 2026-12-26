@@ -7,17 +7,44 @@ const floorId = floor => `${SHIFTING_DUNGEON}_f${floor}`;
 const exitScript = `${SHIFTING_DUNGEON}.exit`;
 
 // Both endpoints are odd lattice cells visited by the maze generator on every seed.
-const sizeFor = floor => 11 + 2 * Math.min(3, Math.floor((floor - 1) / 25));
+function dimensions(data, floor, seed) {
+  const legacy = 11 + 2 * Math.min(3, Math.floor((floor - 1) / 25));
+  const parity = 2 * (seed % 2);
+  if (!data.floorPlan) return {width: legacy + parity, height: legacy, extraLoops: 2};
+  // Alternate axes every five floors, opening another loop between increases.
+  const height = 13 + 2 * Math.floor((floor - 1) / 10);
+  return {height, width: height + parity + ((floor - 1) % 10 >= 5 ? 2 : 0),
+    extraLoops: 2 + (floor - 1) % 5 + Math.floor((floor - 1) / 10)};
+}
 const entrance = {x: 1, y: 1};
-const widthFor = (floor, seed) => sizeFor(floor) + 2 * (seed % 2);
-const farCorner = (floor, seed) => ({x: widthFor(floor, seed) - 2, y: sizeFor(floor) - 2});
+function farCorner(data, floor, seed) {
+  const {width,height}=dimensions(data,floor,seed);
+  return {x:width-2,y:height-2};
+}
+
+function generateFloor(data, floor, seed) {
+  const layout=dimensions(data,floor,seed);
+  if (!data.floorPlan) return generateDungeonCandidate({seed,candidateIndex:floor,layout}).tiles;
+  // The generic generator may reject a sampled loop. Start with a spanning
+  // tree and choose only walls separating two permanent odd lattice cells.
+  // Opening each one increases traversable area by exactly one, on any seed.
+  const rows=generateDungeonCandidate({seed,candidateIndex:floor,layout:{...layout,extraLoops:0}}).tiles;
+  const walls=[];
+  for(let y=1;y<layout.height-1;y++) for(let x=1;x<layout.width-1;x++)
+    if((x+y)%2===1 && rows[y][x]==='#') walls.push({x,y});
+  let random=seed^floor;
+  for(let n=0;n<layout.extraLoops;n++){
+    random=(Math.imul(random,1664525)+1013904223)>>>0;
+    const [{x,y}]=walls.splice(random%walls.length,1);
+    rows[y]=rows[y].slice(0,x)+'.'+rows[y].slice(x+1);
+  }
+  return rows;
+}
 
 function floorMap(data, floor, seed, previous) {
   const id = floorId(floor);
   let tiles, cells;
-  const layout = () => tiles ??= generateDungeonCandidate({
-    seed, candidateIndex: floor, layout: {width: widthFor(floor, seed), height: sizeFor(floor), extraLoops: 2}
-  }).tiles;
+  const layout = () => tiles ??= generateFloor(data, floor, seed);
   const legacy = `${id}_encounter`;
   const encounters = previous ? {encounter: previous.encounter, encounterPool: previous.encounterPool, frontlineEncounterPool: previous.frontlineEncounterPool}
     : floorEncounterGroups(data, {id, dungeon: SHIFTING_DUNGEON, floor, recommendedLevel: floor})
@@ -25,7 +52,7 @@ function floorMap(data, floor, seed, previous) {
   const objects = [];
   if (floor === 1 || floor === data.system.shiftingDungeonFloors) {
     objects.push({id: 'exit', kind: 'exit', name: '地上への帰路', trigger: 'interact',
-      interactionRange: 'here', safe: true, script: exitScript, ...(floor === 1 ? entrance : farCorner(floor, seed))});
+      interactionRange: 'here', safe: true, script: exitScript, ...(floor === 1 ? entrance : farCorner(data, floor, seed))});
   }
   return {
     id, dungeon: SHIFTING_DUNGEON, region: 1, floor, recommendedLevel: floor,
@@ -34,7 +61,7 @@ function floorMap(data, floor, seed, previous) {
     get cells() {
       if (!cells) {
         const rows = layout().map(row => row.replaceAll('#', 'W').replaceAll('.', 'F'));
-        for (const {x, y} of [entrance, farCorner(floor, seed)]) rows[y] = rows[y].slice(0, x) + 'S' + rows[y].slice(x + 1);
+        for (const {x, y} of [entrance, farCorner(data, floor, seed)]) rows[y] = rows[y].slice(0, x) + 'S' + rows[y].slice(x + 1);
         cells = {rows, legend: {W: 'stone_wall', F: 'stone_floor', S: 'safe_floor'}, overrides: {}};
       }
       return cells;
@@ -82,7 +109,7 @@ export function shiftingDungeonData(source, seed = 0) {
   const dungeon = data.dungeons[SHIFTING_DUNGEON];
   const links = dungeon.maps.slice(1).map((map, i) => ({
     id: `stairs_${i + 1}`, kind: 'stairs', name: `地下${i + 1}階と地下${i + 2}階の階段`,
-    a: {map: dungeon.maps[i], ...farCorner(i + 1, seed)}, b: {map, ...entrance}
+    a: {map: dungeon.maps[i], ...farCorner(data, i + 1, seed)}, b: {map, ...entrance}
   }));
   const systems = {stairs: {use: 'map_connections', links}};
   return {...data, maps, dungeons: {...data.dungeons, [SHIFTING_DUNGEON]: {...dungeon, systems}}, shiftingLayoutSeed: seed};

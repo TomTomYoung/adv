@@ -1,13 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
-import {loadContent} from '../src/core/loader.js';
+import {loadStoryContent} from '../src/core/loader.js';
+import {expandDungeonFloors} from '../src/core/floor-expansion.js';
 import {validateSave} from '../src/core/save.js';
 import {questPartyErrors,createQuestTrial,questTrialReport,dispatchQuestTrial} from '../src/application/quest-playtest.js';
 import {drain,fight} from './helpers.mjs';
 import {finishJourney} from './structure-routes.mjs';
 const root=new URL('../',import.meta.url),catalog=JSON.parse(await fs.readFile(new URL('playtests/quest-parties.json',root),'utf8'));
-const editions=Object.fromEntries(await Promise.all(['e1','e2'].map(async edition=>[edition,await loadContent(f=>fs.readFile(new URL(f,root),'utf8').then(JSON.parse),{edition})])));
+const editions=Object.fromEntries(await Promise.all(['e1','e2'].map(async edition=>[edition,expandDungeonFloors(await loadStoryContent(f=>fs.readFile(new URL(f,root),'utf8').then(JSON.parse),{edition}))])));
 const options={quest:'q001',party:'balanced',level:1,seed:1907};
 test('試遊用の装備指定で本編の初期装備が袋に増えない',()=>{
  const custom={...catalog,loadouts:{...catalog.loadouts,ada:{job:'warrior',equipment:['hand_axe']}}};

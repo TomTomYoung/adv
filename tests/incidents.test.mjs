@@ -24,11 +24,11 @@ function game(seed=1234567) {
   return g;
 }
 
-test('3–10F quadruple both rectangle and accessible floor area and connect all extensions',async()=>{
+test('the saved pre-expansion 3–10F patrol routes retain their quadrupled accessible area',async()=>{
   const counts=[60,105,61,99,57,84,87,61,85,57];
   const content=await read('config/kagaribi-content.json'),layers=await read('config/cell-layers.json');
   for (const id of data.dungeons.kagaribi.maps) {
-    const map=data.maps[id],f=map.floor,mult=f<3?1:2;
+    const map=data.previousFloors.maps[id],f=map.floor,mult=f<3?1:2;
     assert.deepEqual(map.tiles,content.maps[id].tiles);
     assert.deepEqual(map.cells,layers.maps[id]);
     const w=[1,3,5,10].includes(f)?15:17;
@@ -42,6 +42,11 @@ test('3–10F quadruple both rectangle and accessible floor area and connect all
     }
     assert.equal(points.size,counts[f-1]*mult*mult);
     assert.equal(points.size,map.tiles.join('').split('.').length-1);
+    assert.ok(data.maps[id].tiles.join('').split('.').length-1>points.size);
+    for(const cell of points) {
+      const [x,y]=cell.split(',').map(Number);
+      assert.equal(data.maps[id].tiles[y][x],'.');
+    }
   }
 });
 

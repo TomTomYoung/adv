@@ -176,7 +176,7 @@ export class SceneView extends GameView{
     if(!this.messageNodes){this.messageKey=null;this.page=0;this.pages=[''];}
     this.castRenderer.render(world,model.dialog?.scene??(model.town?{mode:'stage',cast:model.town.cast.map(c=>({...c,display:{x:c.x,...c.display}}))}:null),model.castCue,this.ui.effectsMode?.()??'full',model.feedback?.session);
     if(!model.battle?.frontline)this.compactParty(hud,model);
-    if(model.dungeon&&!model.battle){const map=make('div','scene-minimap');this.mapPanel(map,model);hud.append(map);}
+    if(model.dungeon&&!model.battle){const map=make('div','scene-minimap');this.mapPanel(map,model,true);hud.append(map);}
     const displayedMessage=this.messageNodes?.dialog.text??model.dialog?.text;
     if(model.dungeon?.incidents?.message||model.dungeon?.incidents?.objective) hud.append(incidentNotice(model,'scene-notice'));
     else if(model.notice&&model.notice!==displayedMessage){const notice=make('div','scene-notice',model.notice);notice.setAttribute('role','status');hud.append(notice);}
@@ -235,7 +235,7 @@ export class SceneView extends GameView{
       if(a.statuses.length)b.append(make('span','scene-member-status',a.statuses.join('・')));party.append(b);
     }parent.append(party);
   }
-  mapPanel(parent,m){
-    parent.append(mapSection(m,{onExpand:()=>this.openMap()}));
+  mapPanel(parent,m,compact=false){
+    parent.append(mapSection(m,{compact,onExpand:()=>this.openMap()}));
   }
 }
