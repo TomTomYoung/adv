@@ -1,6 +1,6 @@
 import {questLockReason} from './quest-reception.js';
 import {tryIncident,newIncidents,chooseIncident} from './incidents.js';
-import {initLamps,publishLamps,settleLampStock,burnLamps,addLampCopies,actOnLamp} from './personal-lights.js';
+import {initLamps,publishLamps,settleLampStock,burnLamps,addLampCopies,actOnLamp,lampItemName} from './personal-lights.js';
 import {recoverMonsterLoot} from './monster-equipment.js';
 import {SHIFTING_DUNGEON,shiftingDungeonData,savedShiftingSeed} from './shifting-dungeon.js';
 import {freshWorldTravel,rememberDeparture,returnLocation,crossWorldRoute,publicSupply,rideShuttle,questReceptionReason,departureSettlementReason} from './world-travel.js';
@@ -426,7 +426,7 @@ export class GameEngine {
         const user=fieldItemUser(this.data,this.state,intent.source);if(!user.ok){this.notify(user.reason);return false;}
         if(!dungeonEffectActive(this.data,this.state,'item','torch'))return false;
         this.give('torch',-1);l.fuel=l.capacity;publishLamps(this.data,this.state);this.reveal(3);
-        signalFieldChange(this.data,this.state,'light');this.notify(`${this.data.actors[l.owner].name}の灯具を満タンにしました。`);return true;
+        signalFieldChange(this.data,this.state,'light');this.notify(`${lampItemName(this.state,l)}を満タンにしました。`);return true;
       }
       return this.useItem(intent.item,intent.actor,intent.source);
     }

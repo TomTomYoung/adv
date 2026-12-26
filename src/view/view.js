@@ -53,28 +53,31 @@ export class GameView {
     }
     this.beginMapOverlay(previous?.focus);
     const origin=this.lampOrigin=previous??{focus:this.mapReturnFocus};
+    origin.selection??={owner:this.tab==='party'?this.partySelection?.party:null};
     const run=(intent,control)=>{
       if(this.mapOverlay!==overlay)return;
-      const top=body.scrollTop,rosterTop=overlay.querySelector('.lamp-roster').scrollTop;
+      const positions=['.lamp-roster','.lamp-body','.lamp-actions'].map(selector=>{
+        const area=overlay.querySelector(selector);
+        return {selector,top:area.scrollTop,left:area.scrollLeft};
+      });
       this.act(intent);
-      // A successful dispatch replaces the view synchronously. Leave field
-      // events in front if the action started a scene or an encounter.
+      // Dispatch replaces the screen synchronously. Never cover a new event.
       if(this.mapOverlay||this.model.mode!==m.mode)return;
       this.openLamps(origin);
       if(!this.lampOrigin)return;
-      const next=this.mapOverlay.querySelector('.lamp-body');
-      next.scrollTop=top;
-      this.mapOverlay.querySelector('.lamp-roster').scrollTop=rosterTop;
-      const available=buttons(next);
-      const same=available.find(b=>b.dataset.focus===control);
-      // A full tank or an active guard disables its button. Keep keyboard
-      // focus on this lamp without scrolling the list to a different row.
-      const fallback=available.find(b=>b.dataset.focus==='lamp:'+intent.lamp+':transfer');
-      (same??fallback)?.focus({preventScroll:true});
+      for(const {selector,top,left} of positions){
+        const area=this.mapOverlay.querySelector(selector);
+        area.scrollTop=top;area.scrollLeft=left;
+      }
+      const available=buttons(this.mapOverlay);
+      const selected=available.find(b=>b.dataset.focus===control)??available.find(b=>b.dataset.focus==='lamp:select:'+intent.lamp);
+      focusButton(selected);
+      this.mapOverlay.querySelector('.lamp-holder[aria-pressed="true"]')?.scrollIntoView?.({block:'nearest',inline:'nearest'});
     };
-    const {overlay,body,close}=lampWindow(m,run,()=>this.closeMap(),previous?.feedback,a=>this.portrait(a,'lamp-portrait'));
-    this.mapOverlay=overlay;this.root.append(overlay);
+    const {overlay,close,cancel}=lampWindow(m,run,()=>this.closeMap(),origin.selection,previous?.feedback,a=>this.portrait(a,'lamp-portrait'));
+    this.mapOverlay=overlay;this.cancelLampChoice=cancel;this.root.append(overlay);
     prepareControls(overlay);focusButton(close);
+    overlay.querySelector('.lamp-holder[aria-pressed="true"]')?.scrollIntoView?.({block:'nearest',inline:'nearest'});
     origin.feedback=true;
   }
   openMap(previous=null){
@@ -101,7 +104,7 @@ export class GameView {
   closeMap({restore=true}={}){
     if(!this.mapOverlay)return;
     this.mapOverlay.remove();this.mapOverlay=null;
-    const origin=this.lampOrigin;this.lampOrigin=null;
+    const origin=this.lampOrigin;this.lampOrigin=null;this.cancelLampChoice=null;
     for(const [e,inert] of this.mapInert??[])e.inert=inert;this.mapInert=null;
     if(restore&&origin?.expanded){this.openMap(origin);return;}
     if(restore){restoreFocus(this.root,this.mapReturnFocus);this.tabNavigation=true;}
@@ -174,6 +177,7 @@ export class GameView {
   }
   cancel({allowTravel=true}={}){
     if(this.playback.active){this.playback.skip();return;}
+    if(this.cancelLampChoice?.())return;
     if(this.mapOverlay){this.closeMap();return;}
     if(this.tab==='party'&&this.frontlineFormationOpen){this.frontlineFormationOpen=false;this.render(this.model);return;}
     if(this.tab==='party'&&this.formationOpen){if(this.formationActor)this.formationActor=null;else this.formationOpen=false;this.render(this.model);return;}

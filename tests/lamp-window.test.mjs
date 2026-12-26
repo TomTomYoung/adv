@@ -38,9 +38,12 @@ for(const layout of ['scene','classic'])test(layout+': open next to light, opera
     for(const k of ['ArrowUp','w','1','Tab'])key(k);
     assert.deepEqual(intents,[]);assert.equal(g.save(),before);
     assert.match(get('.lamp-row').textContent,/燃料 8 \/ 90/);
-    control('1:fuel').click();assert.equal(s.inventory.torch,stock-1);assert.equal(l.fuel,l.capacity);
+    assert.equal(get('.lamp-row strong').textContent,'松明');
+    control('1:fuel').click();assert.deepEqual(intents,[]);assert.equal(s.inventory.torch,stock);
+    control('1:oil:shared').click();assert.equal(s.inventory.torch,stock-1);assert.equal(l.fuel,l.capacity);
     assert.equal(control('1:fuel').disabled,true);
-    control('1:guard').click();assert.equal(l.guard,1);
+    control('1:skill:guard:nio').click();assert.ok(!l.guard);assert.equal(intents.length,1);
+    control('execute').click();assert.equal(l.guard,1);assert.doesNotMatch(get('.lamp-dialog').textContent,/アダの松明/);
     control('1:switch').click();assert.equal(l.lit,false);assert.equal(l.guard,undefined);
     assert.equal(document.activeElement,control('1:switch'));
     control('1:switch').click();assert.equal(l.lit,true);assert.equal(s.inventory.flint,1);
@@ -62,6 +65,8 @@ for(const layout of ['scene','classic']){
       assert.deepEqual([...controls.children].map(b=>b.textContent),['灯具管理','アイテム管理']);
       button('roster:party:nio').click();button('profile:party:items').click();
       button('party:lamps').focus();button('party:lamps').click();
+      assert.equal(control('owner:nio').getAttribute('aria-pressed'),'true');
+      assert.match(get('.lamp-body').textContent,/灯具なし/);control('owner:ada').click();
       control('1:transfer').click();control('1:to:nio').click();key('Escape');
       assert.equal(g.state.personalLights[0].owner,'nio');
       assert.equal(document.activeElement,button('party:lamps'));
@@ -97,8 +102,9 @@ for(const layout of ['scene','classic']){
       view.tab='party';render();
       assert.equal(root.querySelectorAll('.party-management').length,1);
       get('[data-focus="party:lamps"]').click();
-      for(const action of ['switch','guard','special'])assert.equal(control('1:'+action).disabled,true);
-      control('1:fuel').click();assert.equal(lamp.fuel,lamp.capacity);
+      assert.equal(control('1:switch').disabled,true);
+      assert.equal(root.querySelector('.lamp-actions h3'),null);
+      control('1:fuel').click();assert.equal(lamp.fuel,8);control('1:oil:shared').click();assert.equal(lamp.fuel,lamp.capacity);
       control('1:transfer').click();control('1:to:nio').click();
       assert.equal(lamp.owner,'nio');control('close').click();assert.equal(view.tab,'party');
       view.render({...projectGame(g),busy:true});
@@ -127,13 +133,13 @@ test('duplicate torches keep their identity through transfer, refuel and save',(
   const [a,b]=s.personalLights;a.fuel=17;b.fuel=25;
   publishLamps(g.data,s);
   screen(g,'scene',({get,control,intents})=>{
-    get('.map-lamps').click();control('2:transfer').click();control('2:to:ada').click();
-    assert.equal(b.owner,'ada');control('2:fuel').click();assert.deepEqual([a.fuel,b.fuel],[17,90]);
+    get('.map-lamps').click();control('owner:shared').click();control('2:transfer').click();control('2:to:ada').click();
+    assert.equal(b.owner,'ada');control('2:fuel').click();control('2:oil:shared').click();assert.deepEqual([a.fuel,b.fuel],[17,90]);
     control('2:transfer').click();control('2:to:nio').click();
     assert.deepEqual([a.owner,b.owner],['ada','nio']);
     assert.equal(g.dispatch(intents.at(-1)),false);
     assert.equal(a.owner,'ada');
-    control('2:switch').click();control('2:guard').click();control('2:transfer').click();control('2:to:shared').click();
+    control('2:switch').click();control('2:skill:guard:nio').click();control('execute').click();control('2:transfer').click();control('2:to:shared').click();
     assert.deepEqual([b.lit,b.guard,b.owner],[false,undefined,'shared']);
   });
   g.load(g.save());assert.deepEqual(g.state.personalLights.map(l=>[l.owner,l.fuel]),[['ada',17],['shared',90]]);
@@ -143,10 +149,11 @@ for(const map of ['region_2_f1','kagaribi_f2'])test(map+': use only available re
   const g=field(map),s=g.state,l=s.personalLights[0],stock=1;
   s.inventory.torch=stock;l.fuel=40;publishLamps(g.data,s);Object.assign(s.expedition,{managed:true,reserve:6});
   screen(g,'scene',({get,control})=>{
-    get('.map-lamps').click();assert.match(control('1:fuel').textContent,/予備油/);
-    control('1:fuel').click();
+    get('.map-lamps').click();control('1:fuel').click();
+    assert.match(control('1:oil:reserve').textContent,/予備油/);assert.equal(l.fuel,40);
+    control('1:oil:reserve').click();
     assert.deepEqual([l.fuel,s.expedition.reserve,s.inventory.torch],[46,0,stock]);
-    assert.match(control('1:fuel').textContent,/1瓶/);
+    control('1:fuel').click();assert.match(control('1:oil:shared').textContent,/1瓶/);
   });
 });
 
@@ -170,54 +177,102 @@ test('collect a ward ember before putting out a flame and transfer it to a secon
   g.dispatch({type:'inventory.transfer',item:'hand_lantern',from:'shared',to:'nio'});
   screen(g,'scene',({get,control})=>{
     get('.map-lamps').click();
-    assert.match(get('.lamp-result').textContent,/普通の火/);
-    control('1:special').click();
-    assert.match(control('1:special-0').textContent,/種火を採る/);
-    control('1:special-0').click();
+    assert.match(get('.lamp-info').textContent,/普通の火/);
+    assert.match(control('1:collect').textContent,/種火を採る/);
+    control('1:collect').click();control('execute').click();
     assert.match(get('.lamp-ember').textContent,/くらがり除けの火/);
     control('1:switch').click();
-    control('2:special').click();
-    assert.match(control('2:special-0').textContent,/種火を移す/);
-    control('2:special-0').click();
+    control('owner:nio').click();assert.match(control('2:transplant').textContent,/種火を移す/);
+    control('2:transplant').click();control('execute').click();
     assert.deepEqual(s.personalLights.map(l=>l.lit),[false,true]);
     assert.equal(s.personalLights[1].effect,'ward');
     assert.match(get('.lamp-ember').textContent,/種火　なし/);
   });
 });
 
-test('a missing flint uses a scout and consuming a carried oil bottle updates its actual holder',()=>{
+test('a missing flint requires an explicit scout skill and consuming a carried oil bottle updates its actual holder',()=>{
   const g=field(),s=g.state,l=s.personalLights[0];
   s.inventory.flint=0;l.fuel=33;l.lit=false;publishLamps(g.data,s);
   assert.ok(g.dispatch({type:'inventory.transfer',item:'torch',from:'shared',to:'nio',count:s.inventory.torch}));
   const bottles=s.carried.nio.torch;
   screen(g,'scene',({get,control,intents})=>{
-    get('.map-lamps').click();assert.match(control('1:switch').textContent,/斥候/);
-    control('1:switch').click();assert.ok(l.lit);
-    control('1:fuel').click();assert.equal(intents.at(-1).source,'nio');
+    get('.map-lamps').click();assert.ok(control('1:switch').disabled);
+    control('1:skill:kindle:nio').click();assert.ok(!l.lit);assert.deepEqual(intents,[]);
+    control('execute').click();assert.ok(l.lit);
+    control('1:fuel').click();control('1:oil:nio').click();assert.equal(intents.at(-1).source,'nio');
     assert.equal(s.carried.nio.torch,bottles-1);
   });
 });
 
-test('command slots keep their order when unavailable and cancel restores the same row',()=>{
-  const g=field();g.give('hand_light',1);
-  screen(g,'scene',({get,control,key,document,intents})=>{
+test('キャラクターと灯具は別々に選択。選び直したら未実行の操作を捨てる',()=>{
+  const g=field();g.give('hand_torch',1);
+  g.dispatch({type:'inventory.transfer',item:'hand_torch',from:'shared',to:'ada',lamp:2});
+  const [a,b]=g.state.personalLights;a.fuel=8;b.fuel=12;publishLamps(g.data,g.state);
+  screen(g,'scene',({get,root,control,key,document,intents})=>{
     get('.map-lamps').click();
-    const body=get('.lamp-body');
-    const slots=()=>get('.lamp-body').querySelectorAll('.lamp-actions').map(a=>a.children.map(b=>b.dataset.lampAction));
-    const order=['switch','guard','fuel','special','transfer'];
-    assert.deepEqual(slots(),[order,order]);
-    assert.ok(control('2:switch').disabled);
-    for(const action of ['1:special','2:transfer']){
-      body.scrollTop=41;
-      control(action).click();assert.ok(body.inert);
-      assert.equal(get('.lamp-picker').parentElement,body.parentElement);
-      key('Escape');assert.ok(!body.inert);assert.equal(body.scrollTop,41);
-      assert.equal(document.activeElement,control(action));
-    }
+    const panel=get('.lamp-dialog');
+    assert.doesNotMatch(panel.textContent,/アダの松明/);
+    assert.equal(root.querySelectorAll('.lamp-row').length,2);
+    assert.equal(root.querySelector('.lamp-actions button'),null);
+    assert.match(control('select:1').textContent,/松明 #1/);
+    assert.match(control('select:2').textContent,/松明 #2/);
+    control('select:1').click();control('1:skill:guard:nio').click();
+    assert.match(get('.lamp-detail').textContent,/消火を1回/);
+    control('select:2').click();assert.equal(root.querySelector('[data-focus="lamp:execute"]'),null);
+    control('2:fuel').click();control('owner:nio').click();
+    assert.equal(root.querySelector('.lamp-options'),null);assert.equal(root.querySelector('.lamp-row'),null);
+    assert.equal(root.querySelector('.lamp-actions button'),null);
     assert.deepEqual(intents,[]);
-    control('1:guard').click();assert.ok(control('1:guard').disabled);assert.deepEqual(slots(),[order,order]);
-    control('1:switch').click();assert.ok(control('1:guard').disabled);assert.deepEqual(slots(),[order,order]);
-    control('2:transfer').click();control('2:to:ada').click();
-    assert.ok(!control('2:switch').disabled);assert.deepEqual(slots(),[order,order]);
+    control('owner:ada').click();control('select:2').click();get('.lamp-body').scrollTop=41;
+    control('2:fuel').click();key('Escape');assert.equal(get('.lamp-body').scrollTop,41);
+    assert.equal(document.activeElement,control('2:fuel'));assert.deepEqual(intents,[]);
+    control('2:fuel').click();control('2:oil:shared').click();
+    assert.deepEqual([a.fuel,b.fuel],[8,b.capacity]);assert.equal(intents.at(-1).lamp,2);
+    assert.equal(control('select:2').getAttribute('aria-pressed'),'true');
+    control('2:transfer').click();control('2:to:shared').click();
+    assert.equal(control('owner:shared').getAttribute('aria-pressed'),'true');
+    assert.ok(control('2:switch').disabled);assert.ok(control('2:fuel').disabled);
+    assert.doesNotMatch(control('select:2').textContent,/#/);
+    control('2:transfer').click();control('2:to:nio').click();
+    assert.equal(b.owner,'nio');assert.ok(!control('2:switch').disabled);
+  });
+});
+
+test('予備油と複数の瓶があっても、選んだ持ち主の油だけを消費する',()=>{
+  const g=field(),s=g.state,l=s.personalLights[0];
+  assert.ok(g.dispatch({type:'inventory.transfer',item:'torch',from:'shared',to:'nio'}));
+  assert.ok(g.dispatch({type:'inventory.transfer',item:'torch',from:'shared',to:'ada'}));
+  l.fuel=12;publishLamps(g.data,s);Object.assign(s.expedition,{managed:true,reserve:6,capacity:360});
+  const stock=s.inventory.torch;
+  screen(g,'scene',({get,control,intents,key})=>{
+    get('.map-lamps').click();control('1:fuel').click();
+    for(const id of ['shared','nio','ada','reserve'])assert.ok(!control('1:oil:'+id).disabled);
+    key('Escape');assert.deepEqual(intents,[]);assert.equal(l.fuel,12);
+    control('1:fuel').click();control('1:oil:nio').click();
+    assert.equal(intents.length,1);assert.equal(intents[0].source,'nio');
+    assert.deepEqual([l.fuel,s.inventory.torch,s.expedition.reserve,s.carried.ada.torch,s.carried.nio?.torch??0],[90,stock-1,6,1,0]);
+    assert.doesNotMatch(get('.lamp-dialog').textContent,/アダの松明/);
+  });
+});
+
+test('灯番の効果、消費MP、使用者を確認してから実行する。無効時と取消時に消費しない',()=>{
+  const g=field(),s=g.state,l=s.personalLights[0];s.actors.nio.job='lantern_keeper';
+  const mp=s.actors.nio.mp;l.effect='ordinary';publishLamps(g.data,s);
+  screen(g,'scene',({get,control,intents,key,root})=>{
+    get('.map-lamps').click();
+    const before=g.save();
+    control('1:skill:kindle_calm:nio').click();
+    assert.match(get('.lamp-detail').textContent,/通常遭遇率を半分/);
+    assert.ok(control('execute').disabled);control('execute').click();key('Escape');
+    control('1:skill:kuragari_ward:nio').click();
+    assert.match(get('.lamp-detail').textContent,/ニオ　消費MP 3/);
+    assert.match(get('.lamp-detail').textContent,/くらがりを遠ざける/);
+    control('back').click();assert.equal(g.save(),before);assert.deepEqual(intents,[]);
+    control('1:skill:kuragari_ward:nio').click();assert.equal(g.save(),before);
+    assert.equal(control('execute').textContent,'実行');control('execute').click();
+    assert.equal(intents.length,1);assert.equal(intents[0].action,'skill');assert.equal(intents[0].actor,'nio');
+    assert.equal(s.actors.nio.mp,mp-3);assert.equal(l.effect,'ward');
+    assert.equal(root.querySelector('[data-focus="lamp:execute"]'),null);
+    assert.doesNotMatch(get('.lamp-dialog').textContent,/アダの松明/);
   });
 });

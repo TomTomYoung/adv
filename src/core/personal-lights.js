@@ -9,6 +9,11 @@ export const isLampItem=id=>Object.hasOwn(lampItems,id);
 export const partyLamps=state=>(state.personalLights??[]).filter(l=>state.members.includes(l.owner));
 export const burningLamps=state=>partyLamps(state).filter(l=>l.lit&&l.fuel>0);
 export const lowLamps=state=>burningLamps(state).length>0&&partyLamps(state).every(l=>l.fuel<10);
+// Inside lamp management the selected character already identifies the owner.
+export function lampItemName(state,lamp){
+  const duplicate=state.personalLights.some(other=>other.id!==lamp.id&&other.owner===lamp.owner&&other.item===lamp.item);
+  return lampItems[lamp.item]+(duplicate?' #'+lamp.id:'');
+}
 export const lampName=(data,l)=>`${data.actors[l.owner]?.name??'共通の袋'}の${lampItems[l.item]} #${l.id}`;
 export const lampLine=l=>`${lampItems[l.item]} #${l.id}　${l.lit?'点灯':'消灯'}　燃料 ${l.fuel}/${l.capacity}`;
 export function fireRun(data,state){
@@ -91,7 +96,7 @@ export function actOnLamp(engine,actor,id,method){
     if(!attemptIgnition(engine))return true;
     lamp.lit=true;lamp.effect='ordinary';engine.eventCue('light');text=`に${method==='flint'?'火打石':lampJobs[state.actors[actor].job]}で点灯しました。`;
   }
-  const msg=`${data.actors[actor].name}は${lampName(data,lamp)}${text}`;
+  const msg=`${data.actors[actor].name}は${state.battle?lampName(data,lamp):lampItemName(state,lamp)}${text}`;
   publishLamps(data,state);signalFieldChange(data,state,'light');engine.notify(msg);state.battle?.log.push(msg);return true;
 }
 export function douseLamp(engine,lamp){

@@ -1,5 +1,5 @@
-// Each lamp keeps a fixed set of command slots. A choice replaces the list
-// visually, leaving its geometry, position in the list and scroll intact.
+import {focusButton} from './focus.js';
+
 function make(tag,cls,text){
   const e=document.createElement(tag);e.className=cls;
   if(text!==undefined)e.textContent=text;
@@ -7,100 +7,161 @@ function make(tag,cls,text){
 }
 function button(label,key,click,disabled=false){
   const b=make('button','',label);
-  b.type='button';b.dataset.focus=key;b.disabled=disabled;
+  b.type='button';b.dataset.focus='lamp:'+key;b.disabled=disabled;
   b.addEventListener('click',event=>{
-    if(!b.disabled&&!(event.detail>1))click();
+    if(!b.disabled&&!(event.detail>1))click(b);
   });
   return b;
 }
 
-export function lampWindow(model,run,dismiss,feedback,portrait){
-  const {rows,reserve,bottles,burning,ember}=model.lampPanel;
+function lampCard(lamp,select){
+  const b=button('','select:'+lamp.id,select);
+  b.className='lamp-row';b.dataset.lamp=String(lamp.id);b.dataset.lit=String(lamp.lit);
+  const state=make('span','lamp-state',lamp.lit?'点灯':'消灯');
+  const line=make('span','lamp-gauge'),meter=make('span','lamp-track'),fill=make('span','lamp-fill');
+  meter.setAttribute('role','meter');meter.setAttribute('aria-label','燃料');
+  meter.setAttribute('aria-valuenow',String(lamp.fuel));meter.setAttribute('aria-valuemin','0');meter.setAttribute('aria-valuemax',String(lamp.capacity));
+  fill.style.width=100*lamp.fuel/lamp.capacity+'%';meter.append(fill);
+  if(lamp.fuel<10)line.classList.add('lamp-low');
+  line.append(meter,make('span','lamp-count','燃料 '+lamp.fuel+' / '+lamp.capacity));
+  b.append(make('strong','',lamp.name),state,line);
+  return b;
+}
+
+export function lampWindow(model,run,dismiss,selection,feedback,portrait){
+  const {rows,carriers,reserve,bottles,ember}=model.lampPanel;
   const overlay=make('div','map-overlay lamp-overlay'),panel=make('section','map-dialog lamp-dialog');
   panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');
   panel.setAttribute('aria-labelledby','lamp-heading');
   const header=make('header','map-dialog-header'),title=make('h2','','灯具の管理');
   title.id='lamp-heading';
-  const close=button('閉じる','lamp:close',dismiss);close.className='map-dialog-close';
+  const close=button('閉じる','close',dismiss);close.className='map-dialog-close';
   header.append(title,make('span','lamp-brightness',model.dungeon?'現在地の光量 '+(model.dungeon.lighting?.current??0)+'/8':'町での準備'));
-  const stock=make('div','lamp-stock');
-  stock.append(make('span','',burning+'本点灯'),make('span','','予備油 '+reserve),make('span','','予備灯油 '+bottles+'瓶'),
-    make('span','lamp-ember','種火　'+(ember??'なし')));
   const content=make('div','lamp-content'),summary=make('aside','lamp-summary'),roster=make('div','lamp-roster');
-  summary.setAttribute('aria-label','隊員ごとの灯具と燃料');
-  for(const actor of model.party){
-    const held=rows.filter(l=>l.owner===actor.id);
-    const row=make('div','lamp-holder');
-    row.dataset.lit=String(held.some(l=>l.lit));
-    const detail=held.map(l=>l.name+' #'+l.id+'　'+(l.lit?'点灯':'消灯')).join(' ／ ');
-    row.append(portrait(actor),make('strong','',actor.name),make('small','',detail||'灯具なし'));
-    roster.append(row);
-  }
-  summary.append(stock,roster);
-  const stage=make('div','lamp-stage'),body=make('div','map-dialog-body lamp-body');
-  stage.append(body);
-  if(!rows.length)body.append(make('p','muted','隊員と共通の袋に灯具がありません。'));
+  const stock=make('div','lamp-stock');
+  stock.append(make('span','','予備油 '+reserve),make('span','','予備灯油 '+bottles+'瓶'),make('span','lamp-ember','種火　'+(ember??'なし')));
+  roster.setAttribute('aria-label','持ち主を選ぶ');summary.append(roster,stock);
+  const stage=make('div','lamp-stage'),body=make('div','lamp-body'),actions=make('div','lamp-actions'),detail=make('section','lamp-detail');
+  body.setAttribute('aria-label','灯具を選ぶ');actions.setAttribute('aria-label','操作とスキル');
+  detail.setAttribute('aria-live','polite');
+  const work=make('div','lamp-work');work.append(actions,detail);stage.append(body,work);
+  const note=make('div','lamp-result');note.setAttribute('role','status');
+  const footer=make('footer','lamp-footer');footer.append(note,close);
+  content.append(summary,stage);panel.append(header,content,footer);overlay.append(panel);
 
-  function choose(trigger,caption,choices){
-    const picker=make('section','button-picker lamp-picker'),bar=make('div','lamp-picker-header');
-    const back=button('戻る','lamp:back',()=>picker._close());
-    bar.append(make('h3','',caption),back);
-    const options=make('div','lamp-options');options.append(...choices);
-    picker.append(bar,options);
-    trigger.setAttribute('aria-expanded','true');body.inert=true;
-    picker._close=()=>{
-      picker.remove();body.inert=false;trigger.setAttribute('aria-expanded','false');
-      trigger.focus({preventScroll:true});
-    };
-    stage.append(picker);choices[0].focus({preventScroll:true});
+  // Only the choice of owner and physical lamp survives a dispatch. A pending
+  // skill or bottle is never executed by rebuilding or leaving the panel.
+  let trigger=null;
+  function resetDetail(){
+    trigger=null;detail.replaceChildren();
+    for(const b of actions.querySelectorAll('button'))b.setAttribute('aria-pressed','false');
   }
-
-  for(const l of rows){
-    const key='lamp:'+l.id+':',card=make('section','lamp-row'),heading=make('div','lamp-heading');
-    card.dataset.lamp=String(l.id);card.dataset.lit=String(l.lit);
-    const label=l.holder+'の'+l.name+' #'+l.id;
-    card.setAttribute('aria-label',label);
-    const state=make('span','lamp-state',l.lit?'点灯':'消灯');
-    if(l.fuel<10)card.classList.add('lamp-low');
-    heading.append(state,make('h3','',label));
-    if(l.guard)heading.append(make('span','lamp-protection','消火防止 あと'+l.guard+'回'));
-    const line=make('div','lamp-gauge'),meter=make('span','lamp-track'),fill=make('span','lamp-fill');
-    meter.setAttribute('role','meter');meter.setAttribute('aria-label',label+'の燃料');
-    meter.setAttribute('aria-valuenow',String(l.fuel));meter.setAttribute('aria-valuemin','0');meter.setAttribute('aria-valuemax',String(l.capacity));
-    fill.style.width=100*l.fuel/l.capacity+'%';meter.append(fill);
-    line.append(meter,make('span','lamp-count','燃料 '+l.fuel+' / '+l.capacity));
-    const actions=make('div','lamp-actions'),reasons=new Set();
-    function slot(id,label,detail,click,disabled){
-      const b=button(label,key+id,click,disabled);
-      b.dataset.lampAction=id;
-      if(detail)b.append(make('small','',detail));
-      actions.append(b);
-      return b;
-    }
-    for(const [id,placeholder] of [['switch','点灯'],['guard',l.guard?'保護中':'護灯'],['fuel','給油']]){
-      const a=l.actions.find(a=>a.key===id);
-      const b=slot(id,a?.label??placeholder,a?.detail,()=>run(a.intent,key+id),!a?.intent||!!a.reason);
-      if(a?.reason){b.title=a.reason;reasons.add(a.reason);}
-    }
-    const special=slot('special','種火','技能',()=>choose(special,label+'　種火・技能',
-      l.special.map((a,i)=>button(a.label,key+'special-'+i,()=>run(a.intent,key+'special')))),!l.special.length);
-    const give=slot('transfer','渡す','',()=>choose(give,label+'　渡す先',
-      l.recipients.map(t=>button(t.label,key+'to:'+t.intent.to,()=>run(t.intent,key+'transfer')))),!l.recipients.length);
-    for(const b of [special,give])b.setAttribute('aria-expanded','false');
+  function overview(lamp){
+    resetDetail();
+    if(!lamp)return;
+    const info=make('div','lamp-info');
+    info.append(make('h3','',lamp.effect??'消灯中'));
+    if(lamp.description)info.append(make('p','',lamp.description));
+    if(lamp.guard)info.append(make('p','lamp-protection','消火防止　あと'+lamp.guard+'回'));
     const hints=[];
-    if(l.shared)hints.push('点灯するには隊員に渡してください。');
-    else if(l.effect)hints.push(l.effect);
-    if(reasons.size)hints.push(...reasons);
-    const info=make('div','lamp-info '+(reasons.size?'lamp-reasons':'muted'),hints.join('　'));
-    card.append(heading,line,info,actions);body.append(card);
+    if(lamp.shared)hints.push('「渡す」で使う隊員を選んでください。');
+    else{
+      if(!model.dungeon)hints.push('町では給油と受け渡しができます。');
+      if(!lamp.lit&&!lamp.fuel)hints.push('点灯するには給油してください。');
+      if(lamp.toggle?.reason)hints.push(lamp.toggle.reason);
+      if(lamp.fuel<lamp.capacity&&!lamp.oils.length)hints.push('予備灯油がありません。');
+      if(lamp.oils.length&&lamp.oils.every(o=>o.reason))hints.push(lamp.oils[0].reason);
+      if(lamp.lit&&lamp.effect!=='普通の火')hints.push('火打石で点け直すと普通の火になります。');
+    }
+    if(hints.length)info.append(make('p','lamp-reasons',hints.join('　')));
+    detail.append(info);
   }
-  const note=make('div','lamp-result');
-  note.setAttribute('role','status');
-  const hint=!model.dungeon?'町では給油と受け渡しができます。点灯・消灯は探索中に行えます。':!burning?'隊員の灯具はすべて消えています。':rows.some(l=>l.specialFlame)?
-    '火打石で点け直すと普通の火になります。':'消灯すると残りの燃料を温存できます。';
-  note.textContent=feedback&&model.notice?model.notice:hint;
-  const footer=make('footer','lamp-footer');
-  footer.append(note,close);content.append(summary,stage);
-  panel.append(header,content,footer);overlay.append(panel);
-  return {overlay,body,close};
+  function cancel(){
+    if(!trigger)return false;
+    const previous=trigger;
+    overview(rows.find(l=>l.id===selection.lamp));
+    focusButton(previous);return true;
+  }
+  function preview(b,heading){
+    resetDetail();trigger=b;b.setAttribute('aria-pressed','true');
+    const bar=make('div','lamp-detail-heading'),back=button('戻る','back',cancel);
+    bar.append(make('h3','',heading),back);
+    const list=make('div','lamp-options');detail.append(bar,list);
+    note.textContent='';
+    return list;
+  }
+  function showActions(lamp){
+    selection.lamp=lamp?.id;
+    for(const b of body.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.lamp===String(selection.lamp)));
+    actions.replaceChildren();actions.scrollTop=0;overview(lamp);
+    if(!lamp)return;
+    const prefix=lamp.id+':';
+    function command(key,label,choose,disabled=false){
+      const b=button(label,prefix+key,choose,disabled);
+      b.dataset.lampAction=key;actions.append(b);return b;
+    }
+    const toggle=command('switch',lamp.lit?'消灯':'点灯',b=>run(lamp.toggle.intent,b.dataset.focus),!lamp.toggle?.intent||!!lamp.toggle.reason);
+    if(!lamp.lit)toggle.append(make('small','','火打石'));
+    if(lamp.toggle?.reason)toggle.title=lamp.toggle.reason;
+    const fuel=command('fuel','給油',b=>{
+      const list=preview(b,'油を選択');
+      for(const oil of lamp.oils){
+        const source=button(oil.label,prefix+'oil:'+oil.key,()=>run(oil.intent,b.dataset.focus),!!oil.reason);
+        source.append(make('small','',oil.stock),make('small','lamp-amount',oil.reason||
+          (oil.key==='reserve'?oil.amount+'単位':'1瓶')+'で ＋'+oil.amount));
+        list.append(source);
+      }
+      focusButton(list.querySelector('button:not(:disabled)')??detail.querySelector('button'));
+    },lamp.shared||!lamp.oils.length);
+    if(!lamp.shared&&lamp.fuel===lamp.capacity)fuel.append(make('small','','満タン'));
+    command('transfer','渡す',b=>{
+      const list=preview(b,'渡す相手');
+      for(const dest of lamp.recipients)list.append(button(dest.label,prefix+'to:'+dest.intent.to,()=>run(dest.intent,b.dataset.focus)));
+      focusButton(list.querySelector('button'));
+    },!lamp.recipients.length);
+    for(const [caption,choices] of [['スキル',lamp.skills],['種火',lamp.embers]]){
+      if(!choices.length)continue;
+      actions.append(make('h3','',caption));
+      for(const choice of choices){
+        const entry=command(choice.key,choice.label,b=>{
+          const info=preview(b,choice.label);
+          if(choice.actor)info.append(make('p','lamp-user',choice.actor+'　消費MP '+choice.mp));
+          info.append(make('p','',choice.description));
+          if(choice.reason)info.append(make('p','lamp-reasons',choice.reason));
+          const execute=button('実行','execute',()=>run(choice.intent,b.dataset.focus),!!choice.reason);
+          execute.className='lamp-execute';detail.append(execute);
+          focusButton(execute.disabled?detail.querySelector('button'):execute);
+        });
+        if(choice.actor)entry.append(make('small','',choice.actor+'　MP '+choice.mp));
+      }
+    }
+    note.textContent=lamp.shared?'共通の袋の灯具は、隊員に渡して使います。':'';
+  }
+  function showOwner(id,lampId){
+    selection.owner=id;
+    for(const b of roster.children)b.setAttribute('aria-pressed',String(b.dataset.owner===id));
+    body.replaceChildren();body.scrollTop=0;
+    const held=rows.filter(l=>l.owner===id);
+    for(const l of held)body.append(lampCard(l,()=>showActions(l)));
+    const lamp=held.find(l=>l.id===lampId)??(held.length===1?held[0]:null);
+    showActions(lamp);
+    if(!held.length)body.append(make('p','muted','灯具なし'));
+    if(!lamp)note.textContent=held.length?'灯具を選んでください。':rows.length?'灯具を渡すには、現在の持ち主を選んでください。':'隊員と共通の袋に灯具がありません。';
+  }
+  for(const person of carriers){
+    const actor=model.party.find(a=>a.id===person.id);
+    const held=rows.filter(l=>l.owner===person.id);
+    const b=button('','owner:'+person.id,()=>showOwner(person.id));b.className='lamp-holder';b.dataset.owner=person.id;
+    const lit=held.filter(l=>l.lit).length;
+    b.dataset.lit=String(!!lit);
+    const icon=actor?portrait(actor,'lamp-portrait'):make('span','inventory-bag-mark','袋');
+    icon.setAttribute('aria-hidden','true');
+    b.append(icon,make('strong','',person.name),make('small','',held.length?held.length+'本'+(lit?'　点灯 '+lit:''):'灯具なし'));
+    roster.append(b);
+  }
+  const current=rows.find(l=>l.id===selection.lamp);
+  const owner=carriers.find(p=>p.id===selection.owner)??carriers.find(p=>rows.some(l=>l.owner===p.id))??carriers[0];
+  showOwner(current?.owner??owner.id,current?.id);
+  if(feedback&&model.notice)note.textContent=model.notice;
+  return {overlay,close,cancel};
 }

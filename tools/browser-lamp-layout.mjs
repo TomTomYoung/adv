@@ -19,7 +19,7 @@ function save(count){
 }
 const browser=await chromium.launch({executablePath:process.env.ADV_BROWSER_EXECUTABLE,headless:true,ignoreDefaultArgs:['--hide-scrollbars']});
 try{
-  for(const [layout,width,height,count] of [['scene',320,568,8],['scene',720,360,1],['scene',1366,768,3],['scene',1920,1080,1],['scene',1024,768,3],['classic',1280,800,1],['scene',390,844,3]]){
+  for(const [layout,width,height,count] of [['scene',320,568,8],['scene',600,360,1],['scene',720,360,1],['scene',1366,768,3],['scene',1920,1080,1],['scene',1024,768,3],['classic',1280,800,1],['scene',390,844,3]]){
     const page=await browser.newPage({viewport:{width,height},hasTouch:width===390}),errors=[];
     page.on('pageerror',error=>errors.push(error.message));
     await page.route(base+'**',route=>{
@@ -85,10 +85,13 @@ try{
     await page.evaluate(()=>document.fonts.ready);
     const measure=()=>page.evaluate(()=>{
       const box=e=>{const {x,y,width,height}=e.getBoundingClientRect();return [x,y,width,height];};
+      const panel=document.querySelector('.lamp-dialog');
+      const slots='.map-dialog-header,.lamp-stock,.lamp-roster,.lamp-body,.lamp-actions,.lamp-detail,.lamp-result,.map-dialog-close';
       return {
-        controls:[...document.querySelectorAll('.lamp-dialog,.lamp-dialog .map-dialog-header,.lamp-stock,.lamp-body,.lamp-row,.lamp-dialog .lamp-actions button,.lamp-result,[data-focus="lamp:close"]')].map(box),
-        scroll:document.querySelector('.lamp-body').scrollTop,
-        overflow:[...document.querySelectorAll('.lamp-dialog,.lamp-body,.lamp-row,.lamp-actions button,.lamp-options button,.lamp-stock,.lamp-heading h3,.lamp-footer')].filter(e=>e.scrollWidth>e.clientWidth||e.tagName==='BUTTON'&&e.scrollHeight>e.clientHeight).map(e=>e.className||e.textContent)
+        controls:[panel,...panel.querySelectorAll(slots)].map(box),
+        overflow:[...panel.querySelectorAll('button,.lamp-stage,.lamp-content,.lamp-detail,.lamp-work,.lamp-info,.lamp-options')]
+          .filter(e=>e.scrollWidth>e.clientWidth+1||e.tagName==='BUTTON'&&e.scrollHeight>e.clientHeight+1)
+          .map(e=>e.dataset.focus??e.className)
       };
     });
     const picture=async name=>{
@@ -98,21 +101,39 @@ try{
     if(reference)assert.deepEqual(await frame('.lamp-dialog'),reference,'lamp frame and close button at '+width);
     const first=await measure();
     assert.deepEqual(first.overflow,[]);
-    assert.equal(first.controls.length,6+count*6);
-    async function check(id,expected=first){
+    assert.equal(first.controls.length,9);
+    async function check(id){
       if(id==='Escape')await page.keyboard.press(id);
       else await key(id).click();
-      if(id==='1:transfer')await picture('recipients');
-      assert.deepEqual(await measure(),expected,layout+' '+width+' × '+height+' '+id);
+      assert.deepEqual(await measure(),first,layout+' '+width+' × '+height+' '+id);
     }
-    for(const id of ['1:special','Escape','1:special','1:special-0','1:guard','1:fuel','1:switch','1:special','1:special-0','1:switch','1:switch','1:transfer','back','1:transfer','1:to:nio'])await check(id);
+    await check('owner:nio');
+    assert.equal(await page.locator('.lamp-row').count(),0);
+    await check('owner:ada');await check('select:1');
+    assert.equal(await page.locator('.lamp-row strong').innerText(),'松明');
+    const commands=()=>page.locator('.lamp-actions button').evaluateAll(nodes=>nodes.map(e=>[e.offsetTop,e.offsetHeight,e.offsetWidth]));
+    const original=await commands();
+    await check('1:fuel');await picture('oil');
+    assert.match(await key('select:1').innerText(),/8 \/ 90/);
+    await check('Escape');await check('1:skill:guard:nio');await picture('skill');
+    assert.equal(await page.locator('.lamp-protection').count(),0);
+    await check('execute');await page.locator('.lamp-protection').waitFor();
+    await check('1:skill:guard:nio');assert.ok(await key('execute').isDisabled());
+    for(const id of ['back','1:fuel','1:oil:shared','1:collect','execute','1:switch','1:transplant','execute','1:switch','1:switch'])await check(id);
     assert.ok(await key('1:fuel').isDisabled());
+    assert.deepEqual(await commands(),original);
+    await check('1:transfer');await picture('recipients');await check('back');
+    await check('1:transfer');await check('1:to:nio');
+    assert.equal(await key('owner:nio').getAttribute('aria-pressed'),'true');
     if(count>1){
-      await page.locator('.lamp-body').evaluate(e=>{e.scrollTop=e.scrollHeight;});
-      const bottom=await measure();
-      if(count>3)assert.ok(bottom.scroll>0);
-      for(const id of ['transfer','to:nio','switch','transfer','to:shared'])await check(count+':'+id,bottom);
+      await check('owner:shared');
+      assert.equal(await page.locator('.lamp-row').count(),count-1);
+      await check('select:'+count);
+      assert.ok(await key(count+':switch').isDisabled());
+      for(const id of ['transfer','to:nio','switch','transfer','to:shared'])await check(count+':'+id);
+      assert.equal(await key('select:'+count).getAttribute('aria-pressed'),'true');
     }
+    assert.doesNotMatch(await page.locator('.lamp-dialog').innerText(),/アダの松明/);
     await key('close').click();
     await opener.waitFor();
     assert.deepEqual(errors,[]);

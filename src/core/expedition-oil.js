@@ -1,4 +1,4 @@
-import {partyLamps,publishLamps,refillLamps} from './personal-lights.js';
+import {partyLamps,publishLamps,refillLamps,lampItemName} from './personal-lights.js';
 // Oil in the lamp, the shared reserve and sealed bottles uses one party capacity.
 // Existing saves opt in at their first repaired supply point; overflow is kept
 // in the supply depot rather than silently deleted.
@@ -92,7 +92,7 @@ export function useReserve(engine,lampId){
     const lamp=partyLamps(state).find(l=>l.fuel<l.capacity&&(lampId===undefined||l.id===lampId));
     if(!lamp||!e.reserve)return false;
     const n=Math.min(e.reserve,lamp.capacity-lamp.fuel);e.reserve-=n;lamp.fuel+=n;publishLamps(data,state);
-    engine.notify(`${data.actors[lamp.owner].name}の灯具に燃料を${n}補充しました。`);return true;
+    engine.notify(`${lampItemName(state,lamp)}に燃料を${n}補充しました。`);return true;
   }
   if(!e.reserve||state.light>=data.system.lightCapacity)return false;
   const reason=ignitionReason(data,state);if(reason){engine.notify(reason);return false;}

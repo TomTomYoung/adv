@@ -1,4 +1,4 @@
-import {partyLamps,burningLamps,publishLamps,burnLamps,hasFlint,lampName} from '../personal-lights.js';
+import {partyLamps,burningLamps,publishLamps,burnLamps,hasFlint,lampName,lampItemName} from '../personal-lights.js';
 import {oilStepSaved} from '../expedition-field.js';
 import {managesOil,oilFuelPlan} from '../expedition-oil.js';
 import {ignitionReason,attemptIgnition,activeFireHazards} from '../fire-hazards.js';
@@ -109,7 +109,7 @@ function plan(ctx,intent){
   return {ok:true,fixture,flame,effect:intent.action==='refuel'?flame.effect:portable?spec.portable.baseEffect:fixture.effect,fuelCost:true};
 }
 function act(ctx,intent,p){
-  const {engine,spec,run}=ctx,portable=intent.target==='portable',lamp=portable&&ctx.state.personalLights?p.flame:null,name=lamp?lampName(ctx.data,lamp):portable?'携帯松明':p.fixture.name;
+  const {engine,spec,run}=ctx,portable=intent.target==='portable',lamp=portable&&ctx.state.personalLights?p.flame:null,name=lamp?lampItemName(ctx.state,lamp):portable?'携帯松明':p.fixture.name;
   if(intent.action==='collect'){run.ember={effect:p.flame.effect??p.fixture.effect};ctx.state.inventory[spec.emberItem]=1;engine.notify(`${name}から「${spec.effects[run.ember.effect].name}」の種火を採りました。`);return;}
   if(intent.action==='extinguish'){p.flame.lit=false;if(lamp){lamp.effect='ordinary';publishLamps(ctx.data,ctx.state);}else {p.flame.effect=null;p.flame.fuel=0;}engine.notify(`${name}の火を消しました。${lamp?'残燃料 '+lamp.fuel+'。':'移した火の効果も消えました。'}`);return;}
   if(p.ability)payCost(engine,intent.actor,p.ability);
