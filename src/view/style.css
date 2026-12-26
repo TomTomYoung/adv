@@ -453,75 +453,106 @@ button.party-row{width:100%;text-align:left}
 .map-fuel-warning{color:var(--danger);margin-inline-start:.6em}
 .side-panel:has(.map-lamps) .lamp-fuel,.scene-hud:has(.map-lamps) .lamp-fuel{height:2.5em;line-height:1.25;overflow:auto}
 .lamp-brightness{font-size:14px;font-variant-numeric:tabular-nums;color:var(--accent)}
-.lamp-content{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,34%) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:14px;padding:18px}
-.lamp-summary,.lamp-stage{min-width:0;min-height:0;border:1px solid var(--border);border-radius:var(--radius);background:var(--background)}
-.lamp-summary{display:flex;flex-direction:column}
-.lamp-stock{flex:none;padding:10px 12px;background:var(--raised);font-size:14px;line-height:20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));font-variant-numeric:tabular-nums}
-.lamp-stock>span:nth-child(2){text-align:center}
-.lamp-stock>span:nth-child(3){text-align:right}
-.lamp-ember{grid-column:1/-1;color:var(--muted);font-size:13px}
-.lamp-roster{overflow:auto;overscroll-behavior:contain;padding:0 12px}
-.lamp-holder{display:grid;grid-template-columns:48px minmax(0,1fr);grid-template-rows:24px 36px;align-items:center;column-gap:12px;padding:12px 0;font-size:14px}
-.lamp-holder+.lamp-holder{border-top:1px solid var(--border)}
-.lamp-holder .lamp-portrait{width:48px;height:56px;object-fit:cover;object-position:top;grid-row:span 2}
-.lamp-holder small{color:var(--muted);font-size:13px;line-height:18px;max-height:36px;overflow:auto;overflow-wrap:anywhere}
-.lamp-holder[data-lit=true] small{color:var(--accent)}
+.lamp-content{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,31%) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:14px;padding:18px}
+.lamp-content button{min-width:0;min-height:44px;padding:6px 10px;font-size:15px;line-height:1.4;overflow-wrap:anywhere}
+.lamp-content button[aria-pressed=true]{border-color:var(--accent);background:#242a29;color:var(--accent)}
+.lamp-content button small{display:block;color:var(--muted);font-size:13px}
+.lamp-summary,.lamp-body,.lamp-actions,.lamp-detail{min-height:0;min-width:0;border:1px solid var(--border);border-radius:var(--radius);background:var(--background)}
+.lamp-roster,.lamp-body,.lamp-actions,.lamp-options,.lamp-info{overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;min-height:0;min-width:0}
+.lamp-summary,.lamp-detail{display:flex;flex-direction:column}
+.lamp-roster,.lamp-body,.lamp-actions,.lamp-options{display:grid;align-content:start;grid-template-columns:minmax(0,1fr);padding:10px;gap:7px}
+.lamp-roster{flex:1;grid-auto-rows:80px}
+.lamp-holder{display:grid;grid-template-columns:48px minmax(0,1fr);grid-template-rows:1fr 1fr;column-gap:12px;text-align:left;align-items:center}
+.lamp-holder .lamp-portrait,.lamp-holder .inventory-bag-mark{width:48px;height:56px;object-fit:cover;object-position:top;grid-row:span 2}
+.lamp-holder[data-lit=true] small,.lamp-protection,.lamp-user,.lamp-options .lamp-amount{color:var(--accent)}
+.lamp-stock{flex:none;padding:10px 12px;display:grid;grid-template-columns:auto 1fr;grid-template-rows:20px 20px;column-gap:6px;background:var(--raised);font-size:14px;line-height:20px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lamp-stock>span:nth-child(2){text-align:right}
+.lamp-ember{color:var(--muted);grid-column:1/-1}
+.lamp-stage{min-height:0;display:grid;grid-template-rows:clamp(84px,27%,144px) minmax(0,1fr);gap:12px}
+.lamp-body{grid-auto-rows:56px}
+.lamp-row{display:grid;grid-template-columns:minmax(85px,1fr) 66px minmax(0,2fr);align-items:center;gap:10px;text-align:left}
+.lamp-body>p{margin:0;align-self:center}
+.lamp-state{color:var(--muted);font-size:14px}
+.lamp-state:before{content:"";display:inline-block;width:8px;height:8px;border:1px solid currentColor;border-radius:50%;margin-right:7px}
+.lamp-row[data-lit=true] .lamp-state{color:var(--accent)}
+.lamp-row[data-lit=true] .lamp-state:before{background:currentColor;box-shadow:0 0 9px currentColor}
+.lamp-gauge{display:flex;gap:12px;align-items:center;font-size:14px;font-variant-numeric:tabular-nums}
+.lamp-track{flex:1;height:8px;border-radius:2px;background:var(--border)}
+.lamp-fill{display:block;height:100%;background:var(--accent)}
+.lamp-count{min-width:13ch;text-align:right}
+.lamp-low,.lamp-reasons{color:var(--danger)}
+.lamp-low .lamp-fill{background:var(--danger)}
+.lamp-work{min-height:0;display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:12px}
+.lamp-actions h3,.lamp-info h3,.lamp-detail-heading h3{margin:0;line-height:1.4;font-size:17px}
+.lamp-actions h3{font-size:14px;color:var(--muted);height:24px;margin-top:6px}
+.lamp-actions{grid-auto-rows:auto}
+.lamp-actions button{height:54px;padding:2px 5px}
+.lamp-info,.lamp-options{flex:1;padding:14px;font-size:15px;overflow-wrap:anywhere}
+.lamp-info p,.lamp-options p{margin:0 0 8px}
+.lamp-info h3{margin-bottom:12px}
+.lamp-detail-heading{flex:none;padding:6px 12px;display:flex;align-items:center;justify-content:space-between;gap:4px;border-bottom:1px solid var(--border)}
+.lamp-detail-heading button{flex:none;font-size:14px}
+.lamp-options{grid-auto-rows:max-content}
+.lamp-options button{text-align:left;padding:10px}
+.lamp-options button small{margin-top:3px}
+.lamp-detail .lamp-execute{flex:none;margin:8px 14px;border-color:var(--accent);color:var(--accent)}
 .lamp-footer{display:flex;align-items:center;justify-content:space-between;gap:6px;border-top:1px solid var(--border);background:var(--raised)}
 .lamp-result{flex:1;min-width:0;height:40px;padding-left:14px;font-size:14px;line-height:20px;overflow:auto;overflow-wrap:anywhere}
-.lamp-stage{position:relative;display:flex;flex-direction:column}
-.lamp-stage button{font-size:14px;min-height:38px;padding:6px 12px;line-height:1.35}
-/* Slots are sized independently of the label, protection, effects and errors. */
-.lamp-row{background:var(--surface);display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:24px 22px 36px 50px;gap:3px;padding:10px 14px 12px;border-bottom:1px solid var(--border)}
-.lamp-heading,.lamp-gauge,.lamp-picker-header{display:flex;align-items:center;gap:10px}
-.lamp-heading h3,.lamp-picker-header h3{font-size:16px;line-height:1.4;margin:0;color:var(--ink);min-width:0;overflow:auto;white-space:nowrap}
-.lamp-state,.lamp-protection,.lamp-info{font-size:13px;color:var(--muted)}
-.lamp-state{display:flex;align-items:center;gap:6px;flex:none}
-.lamp-state:before{content:"";width:9px;height:9px;box-sizing:border-box;border:1px solid currentColor;border-radius:50%}
-.lamp-row[data-lit=true] .lamp-state,.lamp-protection{color:var(--accent)}
-.lamp-row[data-lit=true] .lamp-state:before{background:currentColor;box-shadow:0 0 9px currentColor}
-.lamp-protection{margin-left:auto;flex:none}
-.lamp-info{line-height:18px;overflow:auto;overflow-wrap:anywhere}
-.lamp-track{flex:1;height:8px;overflow:hidden;border-radius:2px;background:var(--border)}
-.lamp-fill{height:100%;display:block;background:var(--accent)}
-.lamp-count{font-size:14px;font-variant-numeric:tabular-nums;min-width:13ch;text-align:right}
-.lamp-low .lamp-count,.lamp-reasons{color:var(--danger)}
-.lamp-low .lamp-fill{background:var(--danger)}
-.lamp-actions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:100%;gap:6px}
-.lamp-actions button{padding:2px;min-width:0}
-.lamp-actions button small{display:block;font-size:12px;color:var(--muted)}
-.lamp-actions button[data-lamp-action=switch]:enabled{border-color:var(--accent);color:var(--accent)}
-.lamp-body>p{padding-inline:16px}
-/* Keep the list in flow while picking a recipient or a fire skill. */
-.lamp-picker.button-picker{position:absolute;inset:0;max-height:none;margin:0;padding:10px 14px;border:none;background:var(--surface);overflow:hidden}
-.lamp-picker-header{justify-content:space-between;flex:none}
-.lamp-picker-header button{flex:none}
-.lamp-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:44px;gap:6px;overflow:auto;overscroll-behavior:contain}
-.lamp-options button{padding:2px 4px;font-size:13px;line-height:18px;text-align:center;overflow:auto;overflow-wrap:anywhere}
-@media(max-width:1000px){
-  .lamp-content{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:0;padding:0}
-  .lamp-summary,.lamp-stage{border:0}
-  .lamp-roster{display:none}
-  .lamp-stock{padding:8px 12px}
+@media(max-width:900px){
+  .lamp-content{grid-template-columns:minmax(0,27%) minmax(0,1fr);gap:7px;padding:8px}
+  .lamp-work,.lamp-stage{gap:7px}
+  .lamp-stock{font-size:12px;padding:4px}
+  .lamp-holder{grid-template-columns:34px minmax(0,1fr);column-gap:5px}
+  .lamp-holder .lamp-portrait,.lamp-holder .inventory-bag-mark{width:34px;height:44px;font-size:16px}
+  .lamp-roster,.lamp-actions,.lamp-body{padding:5px;gap:5px}
+  .lamp-content button{padding-inline:4px;font-size:14px}
+  .lamp-content button small{font-size:12px}
+  .lamp-detail-heading,.lamp-options,.lamp-info{padding:7px}
+  .lamp-options,.lamp-info{font-size:14px}
+  .lamp-body{grid-auto-rows:52px}
 }
-@media(max-width:620px){
-  .lamp-stock,.lamp-row,.lamp-picker.button-picker{padding-inline:8px}
-  .lamp-stock,.lamp-brightness,.lamp-result{font-size:13px}
+@media(max-width:680px) and (min-height:521px){
+  .lamp-content{grid-template-columns:minmax(0,1fr);grid-template-rows:130px minmax(0,1fr);padding:6px}
+  .lamp-summary{border:0}
+  .lamp-roster{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:122px;grid-template-rows:60px;scrollbar-gutter:auto}
+  .lamp-stock{padding:2px 6px;font-size:12px;grid-template-rows:18px 18px;line-height:18px}
+  .lamp-stage{grid-template-rows:clamp(76px,22%,137px) minmax(0,1fr)}
+  .lamp-body{grid-auto-rows:61px}
+  .lamp-row{grid-template-columns:minmax(0,1fr) auto;gap:2px 8px}
+  .lamp-gauge{grid-column:1/-1;font-size:12px}
+  .lamp-actions button{height:60px;font-size:13px;padding:2px}
+  .lamp-actions button[data-lamp-action=transfer],.lamp-actions button[data-lamp-action=fuel],.lamp-actions button[data-lamp-action=switch]{height:45px}
+  .lamp-actions small{font-size:11px}
+  .lamp-detail-heading h3,.lamp-info h3{font-size:14px}
+  .lamp-detail-heading button{font-size:12px}
+  .lamp-detail .lamp-execute{margin:4px}
+  .lamp-result,.lamp-brightness{font-size:12px}
   .lamp-result{padding-left:8px}
-  .lamp-stage button{min-height:42px}
-  .lamp-heading,.lamp-actions{gap:4px}
-  .lamp-heading h3,.lamp-picker-header h3{font-size:14px}
-  .lamp-protection{font-size:12px}
-}
-@media(max-width:370px){
   .lamp-dialog .map-dialog-header{gap:4px;padding-inline:8px}
   .lamp-dialog .map-dialog-header h2{font-size:18px}
-  .lamp-actions button{font-size:13px;padding-inline:0}
-  .lamp-options{grid-template-columns:minmax(0,1fr)}
-  .lamp-result{font-size:12px}
-  .lamp-stock,.lamp-brightness,.lamp-protection{font-size:12px}
-  .lamp-heading h3{font-size:13px}
 }
-@media(max-height:420px){
-  .lamp-stock,.lamp-picker.button-picker{padding-block:3px}
-  .lamp-row{grid-template-rows:22px 20px 36px 46px;padding-block:4px}
+@media(max-height:520px){
+  .lamp-content{padding:4px;gap:4px}
+  .lamp-work,.lamp-stage{gap:4px}
+  .lamp-stage{grid-template-rows:60px minmax(0,1fr)}
+  .lamp-roster{grid-auto-rows:60px}
+  .lamp-stock{padding:2px 5px;font-size:12px}
+  .lamp-body{grid-auto-rows:48px}
+  .lamp-detail-heading,.lamp-options,.lamp-info{padding:3px 6px;font-size:13px}
+  .lamp-detail .lamp-execute{margin:2px 6px}
+  .lamp-detail-heading h3{font-size:14px}
+  .lamp-detail-heading button{min-height:36px;padding-block:3px}
+  .lamp-options button{padding-block:4px}
+  .lamp-stock{font-size:11px;line-height:16px;grid-template-rows:16px 16px}
+  .lamp-holder{grid-template-columns:1fr;text-align:center;gap:0}
+  .lamp-holder .lamp-portrait,.lamp-holder .inventory-bag-mark{display:none}
+  .lamp-actions button{font-size:13px}
+  .lamp-work{grid-template-columns:minmax(92px,38%) minmax(0,1fr)}
+  .lamp-row{grid-template-columns:minmax(72px,1fr) 50px minmax(0,2fr);gap:4px}
+  .lamp-gauge{font-size:12px;gap:4px}
+  .lamp-actions,.lamp-options,.lamp-body{scrollbar-gutter:auto}
+}
+@media(max-width:680px) and (max-height:520px){
+  .lamp-stock{grid-template-columns:minmax(0,1fr);grid-template-rows:16px 16px 32px;padding:2px 4px;white-space:normal;overflow:auto}
+  .lamp-stock>span:nth-child(2){text-align:left}
 }

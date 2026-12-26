@@ -2,7 +2,7 @@ import {SHARED_BAG,heldCount,holderName} from '../core/inventory.js';
 import {fieldItemUser} from '../core/status-effects.js';
 import {dungeonEffectActive} from '../core/dungeons.js';
 import {battleSkillPlan} from '../core/battle.js';
-import {lampItems,partyLamps,lampJobs,lampLine,lampActionReason,hasFlint} from '../core/personal-lights.js';
+import {fireRun,lampItemName,partyLamps,lampJobs,lampLine,lampActionReason,hasFlint} from '../core/personal-lights.js';
 
 export function battleLampCommands(engine,battle){
   const {data,state}=engine;
@@ -26,59 +26,84 @@ export function battleLampCommands(engine,battle){
   }
 }
 
-// Project a command for the particular lamp, including the actual owner of
-// supplies. Dispatch revalidates every action after the player chooses it.
+// Selecting an oil or confirming a skill must address the same physical lamp.
+// Keep every usable source and caster separate until that choice is made.
+function lampOils(lamp,target,reserve,bottles){
+  const missing=lamp.capacity-lamp.fuel;
+  if(!missing)return [];
+  const oils=[];
+  if(reserve){
+    const refuel=target?.actions.find(a=>a.intent.action==='refuel');
+    oils.push({key:'reserve',label:'予備油',stock:reserve+'単位',amount:Math.min(missing,reserve),
+      intent:refuel?.intent??{type:'expedition.action',action:'refill',lamp:lamp.id},
+      reason:refuel&&!refuel.enabled?refuel.reason||'この灯具には補給できません。':''});
+  }
+  for(const source of bottles){
+    oils.push({key:source.id,label:'予備灯油',stock:source.name+'　'+source.count+'瓶',amount:missing,reason:source.reason,
+      intent:{type:'item',item:'torch',source:source.id,actor:lamp.owner,lamp:lamp.id}});
+  }
+  return oils;
+}
+
+function fieldActions(data,s,lamp,target,effects,ember){
+  const plan=(actor,method)=>({intent:{type:'lamp',actor,lamp:lamp.id,method},reason:lampActionReason(data,s,actor,lamp,method)});
+  const agents=[lamp.owner,...s.members.filter(id=>id!==lamp.owner)];
+  const flints=agents.filter(id=>hasFlint(s,id)).map(id=>plan(id,'flint'));
+  const toggle=lamp.lit?plan(lamp.owner,'extinguish'):
+    flints.find(a=>!a.reason)??flints[0]??{reason:'火打石がありません。'};
+  const skills=[],embers=[];
+  function skill(actor,key,label,mp,description,action){
+    skills.push({key:'skill:'+key+':'+actor,label,actor:holderName(data,actor),mp,description,...action});
+  }
+  for(const id of agents){
+    const job=s.actors[id].job;
+    if(!lampJobs[job])continue;
+    const guards=job==='lantern_keeper'?2:1;
+    const guard=plan(id,'guard');
+    if(lamp.guard>=guards)guard.reason='すでに同じ回数以上の消火を防げます。';
+    skill(id,'guard',guards===2?'護灯':'火覆い',0,'点灯中の灯具を守り、消火を'+guards+'回防ぎます。燃料の消費は続きます。',guard);
+    skill(id,'kindle',lampJobs[job],0,'火打石を使わずに、普通の火を灯します。燃料は補充されません。',plan(id,'kindle'));
+  }
+  for(const action of target?.actions??[]){
+    const {intent,enabled,reason}=action;
+    if(intent.action==='skill'){
+      const ability=data.fieldAbilities[intent.ability];
+      const effect=effects?.[ability.effect];
+      skill(intent.actor,ability.id,ability.name,ability.mp,'この灯具に「'+(effect?.name??ability.name)+'」を灯します。'+(effect?.description??ability.description),
+        {intent,reason:enabled?'':reason||'今は使えません。'});
+    }else if(intent.action==='collect'||intent.action==='transplant'){
+      const description=intent.action==='collect'
+        ?'この火から種火を採ります。'+(ember?'今の種火「'+ember+'」は失われます。':'灯具の火は消えません。')
+        :ember?'種火「'+ember+'」を使って、この灯具に火を灯します。':'消灯した灯具に種火を移します。';
+      embers.push({key:intent.action,label:action.label,description,intent,reason:enabled?'':reason||'今は使えません。'});
+    }
+  }
+  return {toggle,skills,embers};
+}
+
 export function fieldLamps({data,state:s},fire){
   const exploring=s.mode==='dungeon';
   if(!s.personalLights||(!exploring&&s.mode!=='town'))return null;
-  const holders=[SHARED_BAG,...s.members];
-  const sources=holders.filter(id=>heldCount(data,s,'torch',id)>0);
-  const bottle=sources.find(id=>fieldItemUser(data,s,id).ok);
-  const bottleError=!sources.length?'予備灯油がありません。':!bottle?fieldItemUser(data,s,sources[0]).reason:
-    !dungeonEffectActive(data,s,'item','torch')?'ここでは予備灯油を使えません。':'';
-  const reserve=s.expedition?.managed?s.expedition.reserve:0;
-  const carriers=holders.map(id=>({id,name:holderName(data,id)}));
+  const carriers=[...s.members,SHARED_BAG].map(id=>({id,name:holderName(data,id)}));
+  const bottles=carriers.map(p=>({...p,count:heldCount(data,s,'torch',p.id)})).filter(p=>p.count>0);
+  for(const bottle of bottles){
+    const user=fieldItemUser(data,s,bottle.id);
+    bottle.reason=!user.ok?user.reason:!dungeonEffectActive(data,s,'item','torch')?'ここでは予備灯油を使えません。':'';
+  }
+  const reserve=exploring&&s.expedition?.managed?s.expedition.reserve:0;
   const available=fire?[fire.portable,...fire.fixtures].filter(t=>t.id==='portable'):[];
-  const rows=s.personalLights.filter(l=>holders.includes(l.owner)).map(l=>{
+  const effects=fireRun(data,s)?.spec.effects;
+  const rows=s.personalLights.filter(l=>carriers.some(p=>p.id===l.owner)).map(l=>{
     const shared=l.owner===SHARED_BAG;
     const target=available.find(t=>t.actions.some(a=>a.intent.lamp===l.id));
-    const row={id:l.id,item:l.item,name:lampItems[l.item],owner:l.owner,holder:holderName(data,l.owner),
-      shared,lit:l.lit,specialFlame:l.lit&&l.effect!=='ordinary',fuel:l.fuel,capacity:l.capacity,guard:l.guard??0,effect:l.lit?target?.effect:null,
-      actions:[],special:[],recipients:carriers.filter(p=>p.id!==l.owner).map(p=>({
+    return {id:l.id,name:lampItemName(s,l),owner:l.owner,shared,lit:l.lit,fuel:l.fuel,capacity:l.capacity,guard:l.guard??0,
+      effect:l.lit?target?.effect??'普通の火':null,description:l.lit?effects?.[l.effect]?.description:null,
+      oils:shared?[]:lampOils(l,target,reserve,bottles),
+      ...(!shared&&exploring?fieldActions(data,s,l,target,effects,fire?.ember):{skills:[],embers:[]}),
+      recipients:carriers.filter(p=>p.id!==l.owner).map(p=>({
         label:p.id===SHARED_BAG?'袋にしまう'+(l.lit?'（消灯）':''):p.name,
         intent:{type:'inventory.transfer',item:l.item,from:l.owner,to:p.id,lamp:l.id}
       }))};
-    if(shared)return row;
-    const add=(key,label,intent,reason='',detail='')=>row.actions.push({key,label,intent,reason,detail});
-    if(exploring){
-      const agents=[l.owner,...s.members.filter(id=>id!==l.owner)];
-      const plan=(actor,method)=>({intent:{type:'lamp',actor,lamp:l.id,method},reason:lampActionReason(data,s,actor,l,method)});
-      const experts=agents.filter(id=>lampJobs[s.actors[id].job]);
-      if(l.lit){
-        const off=plan(l.owner,'extinguish');
-        add('switch','消灯',off.intent,off.reason);
-        const guards=experts.map(id=>({...plan(id,'guard'),uses:s.actors[id].job==='lantern_keeper'?2:1})).sort((a,b)=>b.uses-a.uses);
-        const best=guards.find(a=>!a.reason)??guards[0];
-        if(best&&best.uses>row.guard)add('guard',best.uses===2?'護灯':'火覆い',best.intent,best.reason,best.uses+'回');
-      }else{
-        const options=[...agents.filter(a=>hasFlint(s,a)).map(a=>plan(a,'flint')),...experts.map(a=>plan(a,'kindle'))];
-        const ignite=options.find(a=>!a.reason)??options[0];
-        const how=ignite?.intent.method==='kindle'?(s.actors[ignite.intent.actor].job==='scout'?'斥候':'灯番'):ignite?'火打石':'';
-        add('switch','点灯',ignite?.intent,!l.fuel?'点灯するには給油してください。':(ignite?.reason??'火打石か、斥候・灯番が必要です。'),how);
-      }
-    }
-    const missing=l.capacity-l.fuel;
-    if(!missing)add('fuel','満タン',null);
-    else if(exploring&&reserve>0){
-      const refuel=target?.actions.find(a=>a.intent.action==='refuel');
-      add('fuel','予備油',refuel?.intent??{type:'expedition.action',action:'refill',lamp:l.id},
-        refuel&&!refuel.enabled?refuel.reason||'この灯具には補給できません。':'','＋'+Math.min(missing,reserve));
-    }else{
-      add('fuel','給油',{type:'item',item:'torch',source:bottle,actor:l.owner,lamp:l.id},bottleError,'1瓶');
-    }
-    row.special=(target?.actions??[]).filter(a=>a.enabled&&['collect','transplant','skill'].includes(a.intent.action));
-    return row;
   });
-  return {rows,reserve,bottles:sources.reduce((sum,key)=>sum+heldCount(data,s,'torch',key),0),ember:fire?.ember,
-    burning:rows.filter(l=>l.lit&&!l.shared).length};
+  return {rows,carriers,reserve,bottles:bottles.reduce((sum,p)=>sum+p.count,0),ember:fire?.ember};
 }
