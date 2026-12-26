@@ -114,15 +114,17 @@ test('collect a ward ember before putting out a flame and transfer it to a secon
   screen(g,'scene',({get,control})=>{
     get('.map-lamps').click();
     assert.match(get('.lamp-result').textContent,/普通の火/);
+    control('1:special').click();
     assert.match(control('1:special-0').textContent,/種火を採る/);
     control('1:special-0').click();
-    assert.match(get('.lamp-stock').textContent,/種火/);
+    assert.match(get('.lamp-ember').textContent,/くらがり除けの火/);
     control('1:switch').click();
+    control('2:special').click();
     assert.match(control('2:special-0').textContent,/種火を移す/);
     control('2:special-0').click();
     assert.deepEqual(s.personalLights.map(l=>l.lit),[false,true]);
     assert.equal(s.personalLights[1].effect,'ward');
-    assert.doesNotMatch(get('.lamp-stock').textContent,/種火/);
+    assert.match(get('.lamp-ember').textContent,/種火　なし/);
   });
 });
 
@@ -136,5 +138,29 @@ test('a missing flint uses a scout and consuming a carried oil bottle updates it
     control('1:switch').click();assert.ok(l.lit);
     control('1:fuel').click();assert.equal(intents.at(-1).source,'nio');
     assert.equal(s.carried.nio.torch,bottles-1);
+  });
+});
+
+test('command slots keep their order when unavailable and cancel restores the same row',()=>{
+  const g=field();g.give('hand_light',1);
+  screen(g,'scene',({get,control,key,document,intents})=>{
+    get('.map-lamps').click();
+    const body=get('.lamp-body');
+    const slots=()=>get('.lamp-body').querySelectorAll('.lamp-actions').map(a=>a.children.map(b=>b.dataset.lampAction));
+    const order=['switch','guard','fuel','special','transfer'];
+    assert.deepEqual(slots(),[order,order]);
+    assert.ok(control('2:switch').disabled);
+    for(const action of ['1:special','2:transfer']){
+      body.scrollTop=41;
+      control(action).click();assert.ok(body.inert);
+      assert.equal(get('.lamp-picker').parentElement,body.parentElement);
+      key('Escape');assert.ok(!body.inert);assert.equal(body.scrollTop,41);
+      assert.equal(document.activeElement,control(action));
+    }
+    assert.deepEqual(intents,[]);
+    control('1:guard').click();assert.ok(control('1:guard').disabled);assert.deepEqual(slots(),[order,order]);
+    control('1:switch').click();assert.ok(control('1:guard').disabled);assert.deepEqual(slots(),[order,order]);
+    control('2:transfer').click();control('2:to:ada').click();
+    assert.ok(!control('2:switch').disabled);assert.deepEqual(slots(),[order,order]);
   });
 });

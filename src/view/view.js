@@ -64,8 +64,12 @@ export class GameView {
       if(!this.lampOrigin)return;
       const next=this.mapOverlay.querySelector('.lamp-body');
       next.scrollTop=top;
-      const same=buttons(next).find(b=>b.dataset.focus===control);
-      if(same)focusButton(same);
+      const available=buttons(next);
+      const same=available.find(b=>b.dataset.focus===control);
+      // A full tank or an active guard disables its button. Keep keyboard
+      // focus on this lamp without scrolling the list to a different row.
+      const fallback=available.find(b=>b.dataset.focus==='lamp:'+intent.lamp+':transfer');
+      (same??fallback)?.focus({preventScroll:true});
     };
     const {overlay,body,close}=lampWindow(m,run,()=>this.closeMap(),previous?.feedback);
     this.mapOverlay=overlay;this.root.append(overlay);

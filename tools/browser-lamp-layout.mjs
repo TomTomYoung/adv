@@ -1,0 +1,76 @@
+// Optional Playwright check. Run with node tools/browser-lamp-layout.mjs.
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {createRequire} from 'node:module';
+import path from 'node:path';
+import {loadPlayableContent} from '../src/core/loader.js';
+import {GameEngine} from '../src/core/engine.js';
+
+const {chromium}=createRequire(import.meta.url)('playwright');
+const root=path.resolve(import.meta.dirname,'..'),base='http://127.0.0.1/';
+const data=await loadPlayableContent(p=>readFile(path.join(root,p),'utf8').then(JSON.parse),{edition:'e2'});
+function save(count){
+  const g=new GameEngine(data,4567);
+  while(g.state.waiting?.type==='text')g.dispatch({type:'advance'});
+  g.teleport('kagaribi_f3',45,33,'west');g.reveal(5);
+  g.state.personalLights[0].fuel=8;
+  if(count>1)g.give('hand_lantern',count-1);
+  return g.save();
+}
+const browser=await chromium.launch({executablePath:process.env.ADV_BROWSER_EXECUTABLE,headless:true,ignoreDefaultArgs:['--hide-scrollbars']});
+try{
+  for(const [layout,width,height,count] of [['scene',1366,768,3],['classic',1280,800,1],['scene',390,844,3],['scene',320,568,8],['scene',720,360,1]]){
+    const page=await browser.newPage({viewport:{width,height}}),errors=[];
+    page.on('pageerror',error=>errors.push(error.message));
+    await page.route(base+'**',route=>{
+      const file=new URL(route.request().url()).pathname.slice(1)||'index.html';
+      return route.fulfill({path:path.join(root,file)});
+    });
+    await page.addInitScript(({auto,viewLayout})=>{
+      localStorage.setItem('lantern-archive:v1:settings',JSON.stringify({viewLayout}));
+      localStorage.setItem('lantern-archive:v1:scenario:saves',JSON.stringify({schemaVersion:1,preference:'e2',active:'e2',editions:{e2:{auto}}}));
+    },{auto:save(count),viewLayout:layout});
+    await page.goto(base);
+    const key=id=>page.locator('[data-focus="lamp:'+id+'"]');
+    const mobile=width<=760;
+    if(mobile)await page.locator('[data-focus="map:toolbar"]').click();
+    const opener=page.locator('.map-lamps:visible').first();
+    await opener.click();
+    await key('close').waitFor();
+    await page.evaluate(()=>document.fonts.ready);
+    const measure=()=>page.evaluate(()=>{
+      const box=e=>{const {x,y,width,height}=e.getBoundingClientRect();return [x,y,width,height];};
+      return {
+        controls:[...document.querySelectorAll('.lamp-dialog,.lamp-dialog .map-dialog-header,.lamp-stock,.lamp-body,.lamp-row,.lamp-dialog .lamp-actions button,.lamp-result,[data-focus="lamp:close"]')].map(box),
+        scroll:document.querySelector('.lamp-body').scrollTop,
+        overflow:[...document.querySelectorAll('.lamp-dialog,.lamp-body,.lamp-row,.lamp-actions button,.lamp-options button')].filter(e=>e.scrollWidth>e.clientWidth||e.tagName==='BUTTON'&&e.scrollHeight>e.clientHeight).map(e=>e.className||e.textContent)
+      };
+    });
+    const picture=async name=>{
+      if(process.env.ADV_BROWSER_OUTPUT)await page.screenshot({path:path.join(process.env.ADV_BROWSER_OUTPUT,'lamps-'+width+'-'+name+'.png')});
+    };
+    await picture('list');
+    const first=await measure();
+    assert.deepEqual(first.overflow,[]);
+    assert.equal(first.controls.length,6+count*6);
+    async function check(id,expected=first){
+      if(id==='Escape')await page.keyboard.press(id);
+      else await key(id).click();
+      if(id==='1:transfer')await picture('recipients');
+      assert.deepEqual(await measure(),expected,layout+' '+width+' × '+height+' '+id);
+    }
+    for(const id of ['1:special','Escape','1:special','1:special-0','1:guard','1:fuel','1:switch','1:special','1:special-0','1:switch','1:switch','1:transfer','back','1:transfer','1:to:nio'])await check(id);
+    assert.ok(await key('1:fuel').isDisabled());
+    if(count>1){
+      await page.locator('.lamp-body').evaluate(e=>{e.scrollTop=e.scrollHeight;});
+      const bottom=await measure();
+      if(count>3)assert.ok(bottom.scroll>0);
+      for(const id of ['transfer','to:nio','switch','transfer','to:shared'])await check(count+':'+id,bottom);
+    }
+    await key('close').click();
+    await opener.waitFor();
+    assert.deepEqual(errors,[]);
+    console.log(layout,width,height,count,'stable');
+    await page.close();
+  }
+}finally{await browser.close();}
