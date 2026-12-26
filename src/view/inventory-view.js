@@ -21,6 +21,11 @@ function actorButton(view,actor,label,key,fn,{disabled=false,note=''}={}){
 function focusKey(view,key){focusButton([...view.root.querySelectorAll('[data-focus]')].find(e=>e.dataset.focus===key&&!e.disabled));}
 export function cancelInventoryAction(view){
   const action=view.inventoryAction;if(!action)return false;
+  if(action.kind==='buy'&&action.actor){
+    if(action.purchased){view.inventoryAction=null;return false;}
+    view.inventoryAction={kind:'buy',item:action.item,focus:action.focus};
+    view.render(view.model);focusKey(view,`inventory:target:${action.actor}`);return true;
+  }
   view.inventoryAction=null;view.render(view.model);focusKey(view,action.focus);return true;
 }
 function selectAction(view,action){view.inventoryAction=action;view.render(view.model);}
@@ -30,7 +35,7 @@ function commit(view,intent,action){
   if(!view.model.dialog&&!view.model.battle){focusKey(view,action.focus);view.tabNavigation=true;}
 }
 function choice(view,section,m,item,action){
-  const panel=make('section','inventory-choice');panel.setAttribute('aria-label',action.kind==='buy'?'購入先を選ぶ':action.kind==='transfer'?'渡す相手を選ぶ':action.kind==='equip'?'装備する仲間を選ぶ':'使う相手を選ぶ');
+  const panel=make('section','inventory-choice');panel.setAttribute('aria-label',action.kind==='transfer'?'渡す相手を選ぶ':action.kind==='equip'?'装備する仲間を選ぶ':'使う相手を選ぶ');
   panel.append(description(item));
   if(action.kind==='use'&&item.lamps){
     panel.append(make('h3','inventory-prompt','火打石を使う人と点灯する灯具'));
@@ -39,19 +44,14 @@ function choice(view,section,m,item,action){
     }
     panel.append(button('持ち物に戻る',()=>cancelInventoryAction(view),'inventory:cancel'));section.append(panel);return;
   }
-  const title=action.kind==='buy'?`誰に持たせる？　1個 ${item.price.toLocaleString('ja-JP')} G`:action.kind==='transfer'?'誰に渡す？':action.kind==='equip'?'誰が装備する？':'誰に使う？';
+  const title=action.kind==='transfer'?'誰に渡す？':action.kind==='equip'?'誰が装備する？':'誰に使う？';
   panel.append(make('h3','inventory-prompt',title));
-  if(action.kind==='buy')panel.append(make('p','muted',item.canBuy?`購入後の所持金 ${(m.gold-item.price).toLocaleString('ja-JP')} G` : item.reason));
-  if(action.kind==='buy'&&item.slot)panel.append(make('p','muted','装備不可の仲間も持ち運べます。装備は旅支度で変更できます。'));
   if(action.kind==='transfer')panel.append(make('p','muted',`${owner(m,action.source).name}の所持数 ${item.count}個`));
   const targets=make('div','inventory-people');
   const people=action.kind==='transfer'?[{id:'shared',name:'共通の袋',class:'隊で共有'},...m.party].filter(a=>a.id!==action.source):m.party;
   for(const actor of people){
     let label='',note='',disabled=m.busy,intent;
-    if(action.kind==='buy'){
-      const recipient=item.recipients.find(a=>a.actor===actor.id);label=item.slot?(recipient.equipAllowed?'装備可':'装備不可'):'持たせる';
-      disabled||=!item.canBuy;intent={type:'buy',item:item.id,actor:actor.id};
-    }else if(action.kind==='equip'){
+    if(action.kind==='equip'){
       const target=item.equipmentTargets.find(a=>a.actor===actor.id);label=target.allowed?'装備可':'装備不可';note=target.reason||`現在の${slots[item.slot]}：${target.current}`;
       disabled||=!target.enabled;intent={type:'equip',item:item.id,actor:actor.id,source:action.source};
     }else if(action.kind==='use'){
@@ -60,35 +60,9 @@ function choice(view,section,m,item,action){
     const target=actorButton(view,actor,label,`inventory:target:${actor.id}`,()=>commit(view,intent,action),{disabled,note});targets.append(target);
     if(action.kind==='transfer'&&item.count>1)targets.append(button(`${actor.name}へ全部渡す（${item.count}個）`,()=>commit(view,{...intent,count:item.count},action),`inventory:all:${actor.id}`,m.busy));
   }
-  panel.append(targets,button(action.kind==='buy'?'品物に戻る':'持ち物に戻る',()=>cancelInventoryAction(view),'inventory:cancel'));section.append(panel);
+  panel.append(targets,button('持ち物に戻る',()=>cancelInventoryAction(view),'inventory:cancel'));section.append(panel);
 }
-export function renderShop(view,parent,m){
-  const section=make('section','panel-content shop-panel'),head=make('div','shop-heading');
-  section.dataset.shopKind=m.town?.shopKind??'general';
-  head.append(make('h2','',m.town?.shopLabel??'ショップ'),make('p','shop-gold',`所持金 ${m.gold.toLocaleString('ja-JP')} G`));head.querySelector('.shop-gold').setAttribute('aria-live','polite');section.append(head);parent.append(section);
-  if(!m.town?.shop){section.append(make('p','','お店へ移動すると購入できます。'));return;}
-  const item=m.shop.find(i=>i.id===(view.inventoryAction?.item??view.shopItem))??m.shop[0];
-  if(!item){section.append(make('p','empty','品物はありません。'));return;}view.shopItem=item.id;
-  const contents=make('div','shop-contents'),list=make('nav','shop-products');list.dataset.scroll=`shop:products:${m.town?.id??'legacy'}`;list.setAttribute('aria-label','商品一覧');
-  for(const item of m.shop){
-    const key=`shop:item:${item.id}`;
-    const row=button('',()=>{view.shopItem=item.id;selectAction(view,{kind:'buy',item:item.id,focus:key});},key);row.className='shop-product';row.dataset.controlGroup=`shop:${item.id}`;row.setAttribute('aria-pressed',String(item.id===view.shopItem));
-    row.append(make('span','',item.name),make('span','shop-price',`${item.price.toLocaleString('ja-JP')} G`));list.append(row);
-  }
-  const details=make('section','shop-details');details.setAttribute('aria-label','選択中の品物');details.append(description(item),make('p','muted',`共通の袋：${item.sharedCount??0}個`));
-  if(item.craft){const c=item.craft;details.append(make('p','muted',`製法による再製作：${c.price}G ＋ ${c.materials.map(m=>`${m.name}${m.count}個（所持${m.held}）`).join('、')}。完成品は共通の袋へ。`),button(`${item.name}を1個製作`,()=>view.act({type:'weapon.craft',item:item.id}),`shop:craft:${item.id}`,!c.ok));if(!c.ok)details.append(make('p','requirement',c.reason));}
-  if(!item.canBuy)details.append(make('p','requirement',item.reason));
-  if(m.notice)details.append(make('p','inventory-notice',m.notice));contents.append(list,details);section.append(contents);
-  const targets=make('section','shop-recipients'+(view.inventoryAction?.kind==='buy'?' inventory-choice':''));targets.setAttribute('aria-label','購入先を選ぶ');
-  targets.append(make('h3','',`誰に持たせる？　${item.name}を1個購入`));
-  const people=make('div','shop-character-cards');people.dataset.scroll='shop:recipients';
-  for(const actor of m.party){
-    const recipient=item.recipients.find(a=>a.actor===actor.id),label=item.slot?(recipient.equipAllowed?'装備可':'装備不可'):'持ち運び可';
-    const action={kind:'buy',item:item.id,focus:`shop:item:${item.id}`};
-    people.append(actorButton(view,actor,label,`inventory:target:${actor.id}`,()=>commit(view,{type:'buy',item:item.id,actor:actor.id},action),{disabled:m.busy||!item.canBuy,note:`所持 ${recipient.count??0}個${item.slot?` / 装備中 ${recipient.equippedCount??0}個`:''}`}));
-  }
-  targets.append(people,make('p','muted',item.slot?'カードを決定すると購入して持たせます。装備不可の品も持ち運べます。':'カードを決定すると購入して持たせます。'));section.append(targets);
-}
+export {renderShop} from './shop-view.js';
 export function renderBag(view,parent,m){
   const section=make('section','panel-content inventory-panel');parent.append(section);
   if(!view.partyItemOrigin)section.append(make('h2','','旅支度'));

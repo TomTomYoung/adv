@@ -148,10 +148,11 @@ for(const layout of ['scene','classic']){
       goTownLocation(c.g,'hikarigaeri_equipment_shop');c.g.state.gold=1000;c.panel('shop');
       assert.equal(c.root.querySelectorAll('.shop-product').length,c.view.model.shop.length);assert.equal(c.root.querySelectorAll('.shop-character-cards button').length,c.view.model.party.length);
       c.click('shop:item:hand_axe');assert.match(c.root.querySelector('.shop-details').textContent,/力 \+5/);assert.equal(c.root.querySelectorAll('.shop-product').length,c.view.model.shop.length);
-      c.click('inventory:target:ada');assert.match(c.root.querySelector('[data-focus="inventory:target:ada"]').textContent,/所持 1個 \/ 装備中 0個/);
+      c.click('inventory:target:ada');assert.match(c.root.querySelector('.shop-match').textContent,/0個→　1個/);
+      c.click('shop:buy');assert.match(c.root.querySelector('[data-focus="inventory:target:ada"]').textContent,/所持 1個 \/ 装備中 0個/);
       assert.ok(c.g.dispatch({type:'equip',actor:'ada',item:'hand_axe',source:'ada'}));c.panel('shop');
       assert.match(c.root.querySelector('[data-focus="inventory:target:ada"]').textContent,/所持 0個 \/ 装備中 1個/);
-      goTownLocation(c.g,'hikarigaeri_shop');c.g.state.gold=0;c.panel('shop');c.click('shop:item:potion');assert.match(c.root.querySelector('.shop-details').textContent,/HPを45回復/);assert.ok(c.root.querySelector('[data-focus="inventory:target:ada"]').disabled);
+      goTownLocation(c.g,'hikarigaeri_shop');c.g.state.gold=0;c.panel('shop');c.click('shop:item:potion');assert.match(c.root.querySelector('.shop-details').textContent,/HPを45回復/);c.click('inventory:target:ada');assert.ok(c.root.querySelector('.shop-buy').disabled);
       assert.equal(c.root.querySelectorAll('.shop-character-cards button').length,4);
     }finally{c.close();}
   });

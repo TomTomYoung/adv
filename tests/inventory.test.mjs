@@ -153,8 +153,44 @@ for(const layout of ['scene','classic']){
       assert.equal(c.document.activeElement.dataset.focus,'inventory:target:ada');assert.ok(c.button('inventory:target:ada').querySelector('img'));
       assert.match(c.button('inventory:target:ada').textContent,/装備可/);assert.match(c.button('inventory:target:sera').textContent,/装備不可/);assert.ok(!c.button('inventory:target:sera').disabled);
       c.key('Escape');assert.equal(c.document.activeElement.dataset.focus,'shop:item:iron_sword');assert.equal(c.g.save(),saved);
-      c.click('shop:item:iron_sword');c.click('inventory:target:sera');assert.equal(c.intents.length,1);assert.equal(count(c.g,'iron_sword','sera'),1);assert.equal(c.g.state.actors.sera.equipment.weapon,'staff');
-      assert.match(c.root.querySelector('.shop-gold').textContent,/25 G/);c.click('shop:item:iron_sword');assert.match(c.root.querySelector('.shop-details').textContent,/足りません/);assert.ok(c.button('inventory:target:ada').disabled);
+      c.click('shop:item:iron_sword');
+      const description=c.root.querySelector('.shop-details').textContent;
+      assert.ok(c.button('shop:buy').disabled);
+      c.click('inventory:target:ada');
+      assert.equal(c.document.activeElement.dataset.focus,'shop:buy');
+      assert.equal(c.root.querySelector('.shop-details').textContent,description);
+      assert.match(c.root.querySelector('.shop-comparison').textContent,/上限Lv100/);
+      assert.equal(c.root.querySelectorAll('.shop-stats tr').length,7);
+      c.key('Escape');assert.equal(c.document.activeElement.dataset.focus,'inventory:target:ada');
+      assert.ok(c.button('shop:buy').disabled);
+      c.click('inventory:target:sera');
+      assert.match(c.root.querySelector('.shop-equipped').textContent,/装備不可/);
+      assert.equal(c.g.save(),saved);assert.equal(c.intents.length,0);
+      c.click('shop:buy');assert.equal(c.intents.length,1);assert.equal(count(c.g,'iron_sword','sera'),1);assert.equal(c.g.state.actors.sera.equipment.weapon,'staff');
+      assert.match(c.root.querySelector('.shop-gold').textContent,/25 G/);c.click('shop:item:iron_sword');assert.match(c.root.querySelector('.shop-details').textContent,/足りません/);assert.ok(!c.button('inventory:target:ada').disabled);c.click('inventory:target:ada');assert.ok(c.button('shop:buy').disabled);
+    }finally{c.close();}
+  });
+  test(`${layout}: selecting a recipient only inspects their own inventory until purchase`,()=>{
+    const c=screen(layout);try{
+      goTownLocation(c.g,'hikarigaeri_shop');
+      assert.ok(transfer(c.g,'potion','shared','ada',2));
+      assert.ok(transfer(c.g,'antidote','shared','ada'));
+      c.panel('location');c.panel('shop');
+      const saved=c.g.save();
+      c.click('shop:item:potion');const text=c.root.querySelector('.shop-details').textContent;
+      c.key('Enter');
+      assert.match(c.root.querySelector('.shop-pack').textContent,/傷薬2個→　3個.*解毒薬/);
+      const old=c.button('shop:buy');
+      c.click('inventory:target:nio');old.click();
+      assert.doesNotMatch(c.root.querySelector('.shop-pack').textContent,/解毒薬/);
+      assert.equal(c.root.querySelector('.shop-details').textContent,text);
+      assert.equal(c.g.save(),saved);
+      c.click('shop:item:antidote');assert.ok(c.button('shop:buy').disabled);
+      c.click('inventory:target:ada');c.key('Enter');
+      assert.deepEqual(c.intents,[{type:'buy',item:'antidote',actor:'ada'}]);
+      assert.equal(count(c.g,'antidote','ada'),2);
+      assert.equal(c.g.state.gold,112);
+      assert.match(c.root.querySelector('.shop-pack').textContent,/解毒薬2個/);
     }finally{c.close();}
   });
   test(`${layout}: preparations select the holder, transfer, use, equip and remove with reversible selection steps`,()=>{

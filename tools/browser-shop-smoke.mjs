@@ -94,31 +94,39 @@ try{
     return locator.evaluate((e,h)=>h?e.scrollLeft:e.scrollTop,horizontal);
   }
   const screenshot=async name=>{await settle();await page.screenshot({path:path.join(output,`${name}.png`)});};
+  const shopFrame=()=>page.evaluate(()=>['.shop-panel','.shop-products','.shop-details','.shop-recipients','.shop-pack','.shop-buy','.scene-window-close'].map(selector=>{
+    const rect=document.querySelector(selector)?.getBoundingClientRect();
+    return rect&&[rect.x,rect.y,rect.width,rect.height].map(Math.round);
+  }));
   for(const layout of ['scene','classic'])for(const [width,height] of [[1382,783],[1280,600],[844,390],[390,844]]){
     const name=`${layout}-${width}x${height}`;
     await page.setViewportSize({width,height});await page.evaluate(layout=>{h.start(layout);h.open('shop');},layout);await align('.shop-panel');
     assert.equal(await page.locator('.skill-shop,.supply-panel').count(),0,`${name}: normal shop contains another service`);
-    const initial=await geometry(`${name}/shop`);
+    const initial=await geometry(`${name}/shop`),frame=await shopFrame();
     if(layout==='scene')await pointer(page.getByRole('button',{name:'閉じる',exact:true}),`${name}/close`);
     await pointer(page.locator('.shop-character-cards button').first(),`${name}/first recipient`);
     const last=page.locator('.shop-products button').last(),scroll=await wheel('.shop-products');
     await pointer(last,`${name}/last item`,{click:true});
     const selectedScroll=await page.locator('.shop-products').evaluate(e=>e.scrollTop);
     assert.ok(Math.abs(selectedScroll-scroll)<=1,`${name}: selecting an item lost list position (${scroll} -> ${selectedScroll})`);
+    assert.deepEqual(await shopFrame(),frame,`${name}: choosing a product shifted controls`);
+    const text=await page.locator('.shop-details').innerText();
     const before=await page.evaluate(()=>h.selected());
     await pointer(page.locator('.shop-character-cards button').first(),`${name}/buy for first recipient`,{click:true});
+    assert.deepEqual(await page.evaluate(()=>h.selected()),before);
+    assert.equal(await page.locator('.shop-details').innerText(),text);
+    assert.deepEqual(await shopFrame(),frame,`${name}: inspecting a recipient shifted controls`);
+    await pointer(page.locator('.shop-buy'),`${name}/purchase`,{click:true});
     const after=await page.evaluate(()=>h.selected());
+    assert.deepEqual(await shopFrame(),frame,`${name}: buying shifted controls`);
     assert.equal(after.gold,before.gold-before.price,`${name}: purchase price`);
     assert.equal(after.recipients[0].count,before.recipients[0].count+1,`${name}: purchased item reached the chosen actor`);
     const purchasedScroll=await page.locator('.shop-products').evaluate(e=>e.scrollTop);
-    // Equipment notes wrap on phones and shrink the list compared with the
-    // initial consumable. Permit that geometry delta plus the 2px list pad,
-    // while requiring the selected final row to remain visible after buying.
-    const purchasedHeight=await page.locator('.shop-products').evaluate(e=>e.clientHeight);
-    assert.ok(Math.abs(purchasedScroll-scroll)<=Math.abs(purchasedHeight-initial.products.clientHeight)+3,`${name}: buying lost list position (${scroll} -> ${purchasedScroll})`);
+    assert.equal(await page.locator('.shop-products').evaluate(e=>e.clientHeight),initial.products.clientHeight);
+    assert.ok(Math.abs(purchasedScroll-scroll)<=3,`${name}: buying lost list position (${scroll} -> ${purchasedScroll})`);
     await pointer(page.locator('.shop-products button').last(),`${name}/purchased selection`);
     const cards=page.locator('.shop-character-cards');
-    if(await cards.evaluate(e=>e.scrollWidth-e.clientWidth>1))await wheel('.shop-character-cards',{horizontal:true});
+    if(await cards.evaluate(e=>e.scrollHeight-e.clientHeight>1))await wheel('.shop-character-cards');
     await pointer(cards.locator('button').last(),`${name}/last recipient`);
     const purchased=await geometry(`${name}/purchased`);await screenshot(`${name}-shop`);
     await page.keyboard.press('Escape');assert.equal(await page.evaluate(()=>h.view.tab),'location',`${name}: Escape closes shop`);
@@ -139,7 +147,9 @@ try{
   await page.setViewportSize({width:1382,height:783});await page.evaluate(()=>{h.start('scene',{unlocked:false});h.open('shop');});await align('.shop-panel');
   const lockedScroll=await wheel('.shop-products');
   await pointer(page.locator('.shop-products button').last(),'locked last item',{click:true});
-  assert.equal(await page.locator('.shop-character-cards button:not(:disabled)').count(),0);
+  await pointer(page.locator('.shop-character-cards button').first(),'inspect locked item',{click:true});
+  assert.ok(await page.locator('.shop-buy').isDisabled());
+  assert.equal(await page.locator('.shop-stats tr').count(),7);
   assert.ok(Math.abs(await page.locator('.shop-products').evaluate(e=>e.scrollTop)-lockedScroll)<=3,'Choosing an unavailable item lost list position');
   await pointer(page.locator('.shop-products button').last(),'locked selection remains visible');
   const locked=await geometry('locked item');await screenshot('scene-locked-item');
