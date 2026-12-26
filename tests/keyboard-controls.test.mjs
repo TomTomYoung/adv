@@ -73,7 +73,8 @@ for(const layout of ['scene','classic']){
   test(`${layout}: idle confirm always inspects despite stale command focus, and choices suspend movement`,()=>{
     const g=newGame();g.dispatch({type:'travel',dungeon:'kagaribi'});const c=setup(layout,g);
     try{
-      for(const selector of ['.back','[data-focus="command:retreat"]','[data-focus="command:portable"]']){
+      assert.equal(c.root.querySelector('[data-focus="command:portable"]'),null);
+      for(const selector of ['.back','[data-focus="command:retreat"]','[data-focus="command:inspect"]']){
         c.root.querySelector(selector).focus();const before=c.intents.length;c.key('Enter');assert.equal(c.intents.length,before+1);assert.deepEqual(c.intents.at(-1),{type:'player.command',id:'interact'});
         assert.equal(c.document.activeElement,c.root.querySelector('.choices button:not(:disabled)'));
         const save=g.save(),count=c.intents.length;c.key('Enter',{repeat:true});c.key('ArrowDown');c.key('w');assert.equal(c.intents.length,count);assert.equal(g.save(),save);

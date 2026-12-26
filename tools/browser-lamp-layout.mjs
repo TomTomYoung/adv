@@ -46,6 +46,25 @@ try{
         reference??=measured;
         assert.deepEqual(measured,reference,tab+' window at '+width);
         if(tab==='party'){
+          const shortcuts=page.locator('.party-management button');
+          const positions=()=>shortcuts.evaluateAll(buttons=>buttons.map(b=>{
+            const {x,y,width,height}=b.getBoundingClientRect();
+            return [x,y,width,height];
+          }));
+          const initial=await positions();
+          assert.equal(initial.length,2);
+          assert.ok(initial.every(([x,y,w,h])=>x>=0&&x+w<=width&&y>=0&&y+h<=height&&h>=44));
+          await shortcuts.first().click();
+          assert.deepEqual(await frame('.lamp-dialog'),reference,'party lamps at '+width);
+          await key('close').click();
+          await shortcuts.last().click();
+          assert.deepEqual(await frame('.scene-window'),reference,'party inventory at '+width);
+          await page.locator('[data-focus="inventory:holder:shared"]').click();
+          await page.locator('[data-focus="inventory:transfer:potion"]').click();
+          assert.deepEqual(await frame('.scene-window'),reference,'recipients at '+width);
+          await page.keyboard.press('Escape');
+          await page.locator('.scene-window-close').click();
+          assert.deepEqual(await positions(),initial,'party controls at '+width);
           const formation=page.locator('[data-focus="front-formation:open"]');
           if(await formation.count()){
             await formation.click();

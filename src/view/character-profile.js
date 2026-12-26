@@ -139,6 +139,15 @@ export function renderParty(view,parent,m){
     choices.append(make('h3','',`${title}　${actors.length}${group==='party'?` / ${m.tavern?.maxParty??5}`:''}人`));
     if(group==='party'&&m.frontlineFormation)choices.append(button('隊列変更','front-formation:open',()=>{view.frontlineFormationActor=selected?.id;view.frontlineFormationOpen=true;view.render(m);}));
     if(group==='party'&&m.formation)choices.append(button('戦闘陣形','formation:open',()=>{view.formationOpen=true;view.formationActor=null;view.render(m);}));
+    if(group==='party'){
+      const management=make('div','party-management');
+      const locked=!!(m.busy||m.dialog||m.battle);
+      management.append(
+        button('灯具管理','party:lamps',()=>view.openLamps(),locked||!m.lampPanel),
+        button('アイテム管理','party:items',()=>view.openPartyItems(),locked)
+      );
+      choices.append(management);
+    }
     const cards=make('div','party-card-list');cards.dataset.scroll=`roster:${group}`;
     for(const actor of actors){const key=`roster:${group}:${actor.id}`;cards.append(characterCard(view,actor,key,actor===selected,()=>{view.partySelection[group]=actor.id;view.partyPages[group]='overview';view.render(view.model);refocus(view,key);}));}choices.append(cards);
     if(!actors.length)cards.append(make('p','empty','酒場で待つ仲間はいません。'));

@@ -179,7 +179,7 @@ summary:has(button){list-style:none}summary>button{width:100%;text-align:left}
 .shop-details{padding:8px 12px;border:1px solid var(--border);background:var(--background)}
 .shop-recipients{flex-shrink:0;margin-top:12px;padding-top:10px;border-top:1px solid var(--accent)}.shop-recipients h3{font-size:16px;margin:0 0 8px}.shop-recipients>p{font-size:12px;margin:6px 0 0}
 .shop-character-cards{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(135px,1fr);gap:8px;overflow:auto;padding:2px;overscroll-behavior:contain}.shop-character-cards .inventory-person{padding:8px;gap:7px}.shop-character-cards .inventory-portrait{width:40px;height:56px}.shop-character-cards .inventory-person-name{font-size:15px}
-.party-board{height:min(800px,calc(100dvh - 135px));min-height:380px;display:grid;grid-template-columns:minmax(200px,34%) minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:14px}.party-board:not(:has(.tavern-picker)){grid-template-rows:minmax(0,1fr)}
+.party-board{height:min(800px,calc(100dvh - 135px));min-height:600px;display:grid;grid-template-columns:minmax(200px,34%) minmax(0,1fr);grid-template-rows:minmax(0,1.4fr) minmax(0,1fr);gap:14px}.party-board:not(:has(.tavern-picker)){grid-template-rows:minmax(0,1fr);min-height:330px}
 .party-picker,.party-detail{min-height:0;min-width:0;border:1px solid var(--border);border-radius:var(--radius);background:var(--background);overflow:hidden}
 .party-picker{display:flex;flex-direction:column;padding:10px;gap:8px}.party-picker h3{font-size:16px;margin:0;flex-shrink:0}.party-picker>button{flex-shrink:0}.party-card-list{display:flex;flex-direction:column;gap:7px;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding:2px}
 .character-card{display:flex;gap:10px;align-items:center;text-align:left;min-width:0;flex-shrink:0;padding:7px}.character-card[aria-pressed=true]{background:var(--raised);border-color:var(--accent)}.character-card-portrait{width:45px;height:58px;flex-shrink:0;object-fit:contain}.character-card-values{display:flex;flex-direction:column;min-width:0;font-size:12px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.character-card-name{font-size:16px;color:var(--accent)}
@@ -202,6 +202,31 @@ button.party-row{width:100%;text-align:left}
 .profile-field-target{min-width:0;max-width:100%}
 .profile-target-use{padding:6px 10px;min-height:44px;min-width:44px;max-width:100%;font-size:14px;white-space:normal;overflow-wrap:anywhere;border-color:transparent;background:transparent}
 
+.party-inventory .inventory-holders{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin:0 0 8px}
+.party-inventory .inventory-person{padding:6px;gap:6px}
+.party-inventory .inventory-notice{height:2.8em;line-height:1.4;font-size:14px;overflow:auto;margin:8px 0}
+.party-inventory>h3{margin:8px 0}
+@media(max-width:520px){
+  .party-inventory .inventory-holders{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .party-inventory .inventory-holders .inventory-person-name{font-size:14px}
+  .party-inventory .inventory-holders .inventory-person-text small{display:none}
+  .party-inventory .inventory-holders :is(.inventory-portrait,.inventory-bag-mark){width:28px;height:38px;font-size:16px}
+}
+.party-management{display:grid;grid-template-columns:minmax(64px,1fr) minmax(96px,1fr);gap:6px;flex:none}
+.party-management button{min-width:0;min-height:44px;padding:5px 2px;font-size:15px;line-height:1.4}
+.party-board>.requirement{grid-column:1/-1;margin:0}
+.party-board:has(>.requirement){grid-template-rows:auto minmax(0,1fr)}
+@media(max-width:600px){
+  .party-board:has(.party-management){grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(200px,1fr);min-height:488px}
+  .party-board:has(>.requirement){grid-template-rows:auto auto minmax(200px,1fr);min-height:525px}
+  .party-board:has(.tavern-picker){grid-template-rows:auto minmax(200px,1fr) auto minmax(200px,1fr);min-height:970px}
+  .party-picker{display:grid;grid-template-columns:1fr 1fr;align-items:center}
+  .party-picker>button{font-size:14px;padding:4px;min-height:44px}
+  .party-management,.party-list-actions,.party-card-list{grid-column:1/-1}
+  .party-card-list{flex-direction:row;height:132px;scrollbar-gutter:auto}
+  .party-card-list .character-card{width:148px;overflow:auto}
+  .party-card-list .character-card-values{font-size:11px}
+}
 .party-list-actions{display:grid;grid-template-columns:minmax(0,1fr) 36px 36px;gap:6px;flex-shrink:0}.party-list-actions button{min-width:0;padding:7px 2px;white-space:nowrap}
 @media(max-width:600px){.party-list-actions{grid-template-columns:minmax(0,1fr) 26px 26px;gap:4px}.party-list-actions button{font-size:13px;padding:7px 1px}}
 

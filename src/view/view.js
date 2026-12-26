@@ -44,7 +44,7 @@ export class GameView {
   }
   openLamps(previous=null){
     const m=this.model;
-    if(!m?.dungeon||!m.lampPanel||m.busy||m.dialog||m.battle||this.playback.active)return;
+    if(!m?.lampPanel||m.busy||m.dialog||m.battle||this.playback.active)return;
     if(this.mapOverlay){
       if(this.lampOrigin)return;
       const area=this.mapOverlay.querySelector('.map-viewport');
@@ -59,7 +59,7 @@ export class GameView {
       this.act(intent);
       // A successful dispatch replaces the view synchronously. Leave field
       // events in front if the action started a scene or an encounter.
-      if(this.mapOverlay||this.model.mode!=='dungeon')return;
+      if(this.mapOverlay||this.model.mode!==m.mode)return;
       this.openLamps(origin);
       if(!this.lampOrigin)return;
       const next=this.mapOverlay.querySelector('.lamp-body');
@@ -131,7 +131,7 @@ export class GameView {
     if(!this.model.battle){this.battleTurn=null;this.battleMenu=null;this.pendingBattleAction=null;}
     this.tabNavigation=false;
     prepareControls(this.root);
-    for(const scroll of snapshot.scrolls??[]){const e=[...this.root.querySelectorAll('[data-scroll]')].find(e=>e.dataset.scroll===scroll.key);if(e){e.scrollTop=scroll.top;e.scrollLeft=scroll.left;}}
+    this.restoreScrolls(snapshot);
     const m=this.model,key=JSON.stringify([m.mode,m.town?.id,this.tab,m.dialog?[m.feedback?.session,m.feedback?.revision,m.dialog,this.page]:null,m.battle?[m.battle.round,m.battle.actorId,m.battle.event,m.battle.preemptive,m.battle.stunned,m.battle.control,this.battleTurn]:null,this.battleMenu,this.pendingBattleAction,this.inventoryAction,this.bagActor]);
     const same=key===this.inputKey;this.inputKey=key;
     if(same)for(const d of this.root.querySelectorAll('details')){const toggle=d.querySelector('summary button');if(snapshot.details.includes(toggle?.dataset.focus)){d.open=true;toggle.setAttribute('aria-expanded','true');}}
@@ -143,7 +143,31 @@ export class GameView {
     restoreFocus(scope,same?snapshot:null,preferred??(same?null:buttons(scope.querySelector('.scene-window-body')??(!['location','explore'].includes(this.tab)?scope.querySelector('.panel-content'):null)??scope)[0]));
   }
   openCharacter(id){this.profileActor=id;this.profilePage='overview';this.inventoryAction=null;this.tab='profile';this.render(this.model);}
-  closePanel(){this.inventoryAction=null;this.tab=this.model.mode==='town'?'location':'explore';this.render(this.model);}
+  restoreScrolls(snapshot){
+    for(const scroll of snapshot.scrolls??[]){const e=[...this.root.querySelectorAll('[data-scroll]')].find(e=>e.dataset.scroll===scroll.key);if(e){e.scrollTop=scroll.top;e.scrollLeft=scroll.left;}}
+  }
+  openPartyItems(){
+    this.partyItemOrigin={focus:captureFocus(this.root),holder:this.bagActor};
+    this.bagActor=this.partySelection.party;
+    this.inventoryAction=null;
+    this.tab='bag';
+    this.render(this.model);
+    focusButton(this.root.querySelector('.inventory-holders [aria-pressed="true"]'));
+  }
+  syncInventory(model){
+    if(this.partyItemOrigin&&this.tab!=='bag'){
+      this.bagActor=this.partyItemOrigin.holder;
+      this.partyItemOrigin=null;
+    }
+    if(this.inventoryAction&&(this.inventoryAction.kind==='buy'?this.tab!=='shop'||!model.shop.some(item=>item.id===this.inventoryAction.item):this.tab!=='bag'))this.inventoryAction=null;
+  }
+  closePanel(){
+    const origin=this.partyItemOrigin;
+    this.inventoryAction=null;
+    this.tab=origin?'party':this.model.mode==='town'?'location':'explore';
+    this.render(this.model);
+    if(origin){this.restoreScrolls(origin.focus);restoreFocus(this.root,origin.focus);}
+  }
   cancelInput(options){
     this.tabNavigation=false;
     if(!closePicker(this.mapOverlay??this.root))this.cancel(options);
@@ -184,7 +208,7 @@ export class GameView {
     const allTabs=model.mode==='town'?[['location',model.town?.interior?'詰所':'町・施設'],...(model.town?.shop?[['shop',model.town.shopLabel??'ショップ']]:[]),...(model.expedition?.shop?[['supply','補給・容器改修']]:[]),...(model.expedition?.skillShop?[['skills','スキル屋']]:[]),...(model.town?.quests?[['quests','依頼掲示板']]:[]),...(model.town?.dungeons.length?[['regions','迷宮へ']]:[]),['party','隊の状態'],['bag','旅支度'],['journal','冒険手帳']]:[['explore','探索'],['bag','旅支度'],['party','隊の状態'],['journal','冒険手帳']];
     if(this.tab==='profile'&&model.mode==='town')allTabs.push(['profile','キャラクター']);
     if(!allTabs.some(([id])=>id===this.tab))this.tab=model.mode==='town'?'location':'explore';
-    if(this.inventoryAction&&(this.inventoryAction.kind==='buy'?this.tab!=='shop'||!model.shop.some(item=>item.id===this.inventoryAction.item):this.tab!=='bag'))this.inventoryAction=null;
+    this.syncInventory(model);
     for(const [id,label] of allTabs){const b=button(label,()=>{this.tab=id;this.render(model);},id===this.tab?'active':'');b.setAttribute('aria-current',id===this.tab?'page':'false');tabs.append(b);}main.append(tabs);
     if(model.town)this.townScene(main,model);
     // Party management can be opened without dismissing a pending field dialog.

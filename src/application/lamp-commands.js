@@ -29,7 +29,8 @@ export function battleLampCommands(engine,battle){
 // Project a command for the particular lamp, including the actual owner of
 // supplies. Dispatch revalidates every action after the player chooses it.
 export function fieldLamps({data,state:s},fire){
-  if(!s.personalLights||s.mode!=='dungeon')return null;
+  const exploring=s.mode==='dungeon';
+  if(!s.personalLights||(!exploring&&s.mode!=='town'))return null;
   const holders=[SHARED_BAG,...s.members];
   const sources=holders.filter(id=>heldCount(data,s,'torch',id)>0);
   const bottle=sources.find(id=>fieldItemUser(data,s,id).ok);
@@ -49,24 +50,26 @@ export function fieldLamps({data,state:s},fire){
       }))};
     if(shared)return row;
     const add=(key,label,intent,reason='',detail='')=>row.actions.push({key,label,intent,reason,detail});
-    const agents=[l.owner,...s.members.filter(id=>id!==l.owner)];
-    const plan=(actor,method)=>({intent:{type:'lamp',actor,lamp:l.id,method},reason:lampActionReason(data,s,actor,l,method)});
-    const experts=agents.filter(id=>lampJobs[s.actors[id].job]);
-    if(l.lit){
-      const off=plan(l.owner,'extinguish');
-      add('switch','消灯',off.intent,off.reason);
-      const guards=experts.map(id=>({...plan(id,'guard'),uses:s.actors[id].job==='lantern_keeper'?2:1})).sort((a,b)=>b.uses-a.uses);
-      const best=guards.find(a=>!a.reason)??guards[0];
-      if(best&&best.uses>row.guard)add('guard',best.uses===2?'護灯':'火覆い',best.intent,best.reason,best.uses+'回');
-    }else{
-      const options=[...agents.filter(a=>hasFlint(s,a)).map(a=>plan(a,'flint')),...experts.map(a=>plan(a,'kindle'))];
-      const ignite=options.find(a=>!a.reason)??options[0];
-      const how=ignite?.intent.method==='kindle'?(s.actors[ignite.intent.actor].job==='scout'?'斥候':'灯番'):ignite?'火打石':'';
-      add('switch','点灯',ignite?.intent,!l.fuel?'点灯するには給油してください。':(ignite?.reason??'火打石か、斥候・灯番が必要です。'),how);
+    if(exploring){
+      const agents=[l.owner,...s.members.filter(id=>id!==l.owner)];
+      const plan=(actor,method)=>({intent:{type:'lamp',actor,lamp:l.id,method},reason:lampActionReason(data,s,actor,l,method)});
+      const experts=agents.filter(id=>lampJobs[s.actors[id].job]);
+      if(l.lit){
+        const off=plan(l.owner,'extinguish');
+        add('switch','消灯',off.intent,off.reason);
+        const guards=experts.map(id=>({...plan(id,'guard'),uses:s.actors[id].job==='lantern_keeper'?2:1})).sort((a,b)=>b.uses-a.uses);
+        const best=guards.find(a=>!a.reason)??guards[0];
+        if(best&&best.uses>row.guard)add('guard',best.uses===2?'護灯':'火覆い',best.intent,best.reason,best.uses+'回');
+      }else{
+        const options=[...agents.filter(a=>hasFlint(s,a)).map(a=>plan(a,'flint')),...experts.map(a=>plan(a,'kindle'))];
+        const ignite=options.find(a=>!a.reason)??options[0];
+        const how=ignite?.intent.method==='kindle'?(s.actors[ignite.intent.actor].job==='scout'?'斥候':'灯番'):ignite?'火打石':'';
+        add('switch','点灯',ignite?.intent,!l.fuel?'点灯するには給油してください。':(ignite?.reason??'火打石か、斥候・灯番が必要です。'),how);
+      }
     }
     const missing=l.capacity-l.fuel;
     if(!missing)add('fuel','満タン',null);
-    else if(reserve>0){
+    else if(exploring&&reserve>0){
       const refuel=target?.actions.find(a=>a.intent.action==='refuel');
       add('fuel','予備油',refuel?.intent??{type:'expedition.action',action:'refill',lamp:l.id},
         refuel&&!refuel.enabled?refuel.reason||'この灯具には補給できません。':'','＋'+Math.min(missing,reserve));
