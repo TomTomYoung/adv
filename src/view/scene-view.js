@@ -184,6 +184,7 @@ export class SceneView extends GameView{
       const overlay=make('div','scene-overlay'),panel=make('section','scene-window');panel.dataset.panel=this.tab;panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');panel.setAttribute('aria-labelledby','scene-window-title');
       const head=make('header','scene-window-header'),title=make('h2','',this.partyItemOrigin?'アイテム管理':this.tab==='shop'?(model.town?.shopLabel??panelNames.shop):panelNames[this.tab]);title.id='scene-window-title';
       const close=button('閉じる',()=>this.closePanel());close.className='scene-window-close';head.append(title);
+      if(this.tab==='shop')head.classList.add('shop-heading');
       const body=make('div','scene-window-body');panel.append(head,body,close);overlay.append(panel);stage.append(overlay);
       if(this.tab==='map')this.mapPanel(body,model);else super[this.tab](body,model);
       if(hadPanel&&oldTab===this.tab)body.scrollTop=scrollTop;

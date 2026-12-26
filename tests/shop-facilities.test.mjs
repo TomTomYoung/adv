@@ -171,3 +171,31 @@ test('content validation rejects invalid store categories, mixed equipment facil
     d=>d.worldTravel.settlements.salome.equipmentShopLocation='hikarigaeri_equipment_shop'
   ]){const invalid=structuredClone(e2Data);mutate(invalid);assert.ok(validateContent(invalid).length);}
 });
+
+test('equipment shop previews actual replacement and level-cap growth without changing ownership',async()=>{
+  const {awardExperience,xpThreshold}=await import('../src/core/progression.js');
+  const g=newGame();
+  goTownLocation(g,data.expedition.equipmentShopLocation);
+  assert.ok(g.changeJob('ada','mage'));
+  awardExperience(g,xpThreshold(data,3),['ada']);
+  assert.ok(g.changeJob('ada','warrior'));
+  g.give('mail',1);
+  assert.ok(g.dispatch({type:'equip',actor:'ada',item:'mail'}));
+  const before=g.save(),model=projectGame(g);
+  const item=model.shop.find(i=>i.id==='leather');
+  const preview=item.recipients.find(r=>r.actor==='ada').preview;
+  assert.equal(preview.current,data.items.mail.name);
+  assert.equal(preview.after.vit,g.stats('ada').vit-1);
+  assert.equal(preview.after.agi,g.stats('ada').agi+1);
+  assert.equal(preview.maxLevel,data.system.maxLevel);
+  const blocked=model.shop.find(i=>i.id==='iron_sword').recipients.find(r=>r.actor==='sera');
+  assert.equal(blocked.preview.after,null);
+  assert.equal(g.save(),before);
+  assert.ok(g.dispatch({type:'buy',item:item.id,actor:'ada'}));
+  assert.equal(g.state.actors.ada.equipment.armor,'mail');
+  assert.ok(g.dispatch({type:'equip',actor:'ada',item:item.id,source:'ada'}));
+  assert.deepEqual(g.stats('ada'),preview.after);
+  awardExperience(g,1e9,['ada']);
+  assert.equal(g.state.actors.ada.level,preview.maxLevel);
+  assert.deepEqual(g.stats('ada'),preview.atCap);
+});

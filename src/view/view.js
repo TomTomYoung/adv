@@ -125,7 +125,7 @@ export class GameView {
   inputScope(){
     if(this.playback.active)return this.playback.active.bar;
     const expanded=this.mapOverlay?.querySelector('.map-dialog');if(expanded)return expanded;
-    const inventory=this.root.querySelector('.inventory-choice');if(inventory&&!inventory.classList.contains('shop-recipients'))return inventory;
+    const inventory=this.root.querySelector('.inventory-choice');if(inventory)return inventory;
     const panel=this.root.querySelector('.scene-window');
     if(panel)return panel.querySelector('.button-picker')??panel;
     return this.root.querySelector('.button-picker')??this.root.querySelector('.message-window')??this.root.querySelector('.battle-targets')??this.root.querySelector('.battle-actions')??(['location','explore'].includes(this.tab)?this.root.querySelector('.location-choices, .explore-controls'):null)??this.root.querySelector('.main-panel')??this.root;
@@ -142,7 +142,11 @@ export class GameView {
     if(this.resumeExploration())return;
     const scope=this.inputScope(),selected=this.pendingBattleAction?.target==='enemy'?this.selectedTarget:this.selectedAlly;
     const targetFocus=this.pendingBattleAction?.intent.skill==='attack'?scope.querySelector('.battle-target:not(:disabled)'):this.pendingBattleAction?buttons(scope).find(b=>b.dataset.focus===`target:${selected}`):null;
-    const preferred=(this.inventoryAction?.kind==='buy'?scope.querySelector('.shop-recipients button:not(:disabled)')??scope.querySelector('.shop-product[aria-pressed="true"]'):null)??scope.querySelector('.choices button:not(:disabled), .continue')??targetFocus;
+    const buying=this.inventoryAction?.kind==='buy'?this.inventoryAction:null;
+    const shopFocus=buying?.actor
+      ?(!buying.purchased?scope.querySelector('.shop-buy:not(:disabled)'):null)??scope.querySelector('.shop-character-cards [aria-pressed="true"]')
+      :buying?scope.querySelector('.shop-recipients button:not(:disabled)'):null;
+    const preferred=shopFocus??scope.querySelector('.choices button:not(:disabled), .continue')??targetFocus;
     restoreFocus(scope,same?snapshot:null,preferred??(same?null:buttons(scope.querySelector('.scene-window-body')??(!['location','explore'].includes(this.tab)?scope.querySelector('.panel-content'):null)??scope)[0]));
   }
   openCharacter(id){this.profileActor=id;this.profilePage='overview';this.inventoryAction=null;this.tab='profile';this.render(this.model);}
@@ -162,7 +166,11 @@ export class GameView {
       this.bagActor=this.partyItemOrigin.holder;
       this.partyItemOrigin=null;
     }
-    if(this.inventoryAction&&(this.inventoryAction.kind==='buy'?this.tab!=='shop'||!model.shop.some(item=>item.id===this.inventoryAction.item):this.tab!=='bag'))this.inventoryAction=null;
+    const action=this.inventoryAction;
+    if(action?.kind==='buy'){
+      if(this.tab!=='shop'||!model.shop.some(item=>item.id===action.item)||
+         (action.actor&&!model.party.some(actor=>actor.id===action.actor)))this.inventoryAction=null;
+    }else if(this.tab!=='bag')this.inventoryAction=null;
   }
   closePanel(){
     const origin=this.partyItemOrigin;
@@ -235,6 +243,7 @@ export class GameView {
     const footer=node('footer','footer');footer.append(node('span','',model.mode==='dungeon'?this.keyHint():'依頼を受ける → 迷宮へ向かう → 足元と正面を調べる → 帰還する'),button('遊び方',()=>this.ui.help()));this.root.append(footer);
     this.effects.present(model,this.ui.effectsMode?.()??'full');
     this.finishInput(snapshot);
+    if(this.tab==='shop')main.querySelector('.shop-panel')?.scrollIntoView?.({block:'start'});
   }
   townScene(parent,m){
     const t=m.town,scene=node('div','town-scene');scene.dataset.fx='scene';

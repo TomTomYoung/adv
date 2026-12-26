@@ -1,12 +1,30 @@
 import {partyLamps,lampActionReason,lampName,hasFlint} from '../core/personal-lights.js';
 import {weaponCraftPlan} from '../core/expedition-workshop.js';
 import {fieldItemUser} from '../core/status-effects.js';
-import {canEquip} from '../core/jobs.js';
+import {actorStats,canEquip} from '../core/jobs.js';
 import {dungeonAbilityReason,dungeonEffectActive} from '../core/dungeons.js';
 import {SHARED_BAG,heldCount,purchasePlan,equipmentPlan} from '../core/inventory.js';
 import {clone} from '../core/expression.js';
 import {townLocation} from '../core/world.js';
 import {shopGoods} from '../core/shops.js';
+
+// Shop previews use the normal stat rules, including previous jobs' fractional growth.
+// A new copy replaces only its own slot. Never mutate the actor or equip a real copy.
+function equipmentPreview(data,state,id,itemId,allowed){
+  const actor=state.actors[id],slot=data.items[itemId].slot;
+  const equipped=actor.equipment[slot];
+  const current=equipped?data.items[equipped].name:'なし';
+  const maxLevel=data.system.maxLevel;
+  const candidate=allowed?{...actor,equipment:{...actor.equipment,[slot]:itemId}}:actor;
+  const stats=next=>actorStats(data,{...state,actors:{...state.actors,[id]:next}},id,false);
+  const atCap={...candidate,level:maxLevel,statuses:[]};
+  if(data.jobs){
+    const history={...actor.growthHistory};
+    history[actor.job]=(history[actor.job]??0)+maxLevel-actor.level;
+    atCap.growthHistory=history;
+  }
+  return {current,after:allowed?stats(candidate):null,maxLevel,atCap:stats(atCap)};
+}
 
 export function projectInventory(engine){
   const d=engine.data,s=engine.state,busy=Boolean(s.waiting||s.battle);
@@ -30,7 +48,13 @@ export function projectInventory(engine){
   const shop=shopGoods(d,townLocation(d,s)).map(g=>{
     const item=details(g.item,s.inventory[g.item]??0),plan=purchasePlan(engine,g.item);
     const recipe=d.expedition?.workshop?.recipes[g.item],craft=recipe?{price:recipe.price,materials:Object.entries(recipe.materials).map(([id,count])=>({name:d.items[id].name,count,held:s.inventory[id]??0})),...weaponCraftPlan(d,s,g.item)}:null;
-    return {...item,craft,price:engine.price(g.price),basePrice:g.price,canBuy:plan.ok,reason:plan.reason??'',sharedCount:heldCount(d,s,g.item),recipients:s.members.map(actor=>({actor,equipAllowed:item.slot?canEquip(d,s,actor,g.item):null,count:heldCount(d,s,g.item,actor),equippedCount:Object.values(s.actors[actor].equipment).filter(id=>id===g.item).length}))};
+    const recipients=s.members.map(actor=>{
+      const equipAllowed=item.slot?canEquip(d,s,actor,g.item):null;
+      const equippedCount=Object.values(s.actors[actor].equipment).filter(id=>id===g.item).length;
+      const preview=item.slot&&s.mode==='town'&&townLocation(d,s)?.shop?equipmentPreview(d,s,actor,g.item,equipAllowed):null;
+      return {actor,equipAllowed,count:heldCount(d,s,g.item,actor),equippedCount,preview};
+    });
+    return {...item,craft,price:engine.price(g.price),basePrice:g.price,canBuy:plan.ok,reason:plan.reason??'',sharedCount:heldCount(d,s,g.item),recipients};
   });
   return {inventory,inventoryHolders,shop};
 }

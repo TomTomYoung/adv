@@ -103,6 +103,8 @@ try{
       await page.locator(`[data-focus="shop:item:${item}"]`).click();
       const before=await page.evaluate(item=>h.item(item),item);
       await page.locator('.shop-character-cards [data-focus="inventory:target:ada"]').click();
+      assert.deepEqual(await page.evaluate(item=>h.item(item),item),before);
+      await page.locator('.shop-buy').click();
       const after=await page.evaluate(item=>h.item(item),item);
       assert.equal(after.gold,before.gold-before.price);assert.equal(after.total,before.total+1);assert.equal(after.held,before.held+1);assert.equal(after.equipment,before.equipment,'buying should not replace equipped gear');
       const rejected=await page.evaluate(item=>{const before=h.assets(),accepted=h.g.dispatch({type:'buy',item,actor:'ada'});const unchanged=before===h.assets();h.render();return {accepted,unchanged};},other);
