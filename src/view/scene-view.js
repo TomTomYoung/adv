@@ -236,6 +236,6 @@ export class SceneView extends GameView{
     }parent.append(party);
   }
   mapPanel(parent,m,compact=false){
-    parent.append(mapSection(m,{compact,onExpand:()=>this.openMap()}));
+    parent.append(mapSection(m,{compact,onExpand:()=>this.openMap(),onLamps:()=>this.openLamps()}));
   }
 }

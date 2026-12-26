@@ -20,7 +20,7 @@ function airIcon(type,small=false){
   icon.dataset.air=type;icon.setAttribute('aria-label',airLegend[type]);icon.setAttribute('role','img');
   return icon;
 }
-export function mapSection(model,{onExpand,compact=false}={}){
+export function mapSection(model,{onExpand,onLamps,compact=false}={}){
   const d=model.dungeon,section=make('section','side-section map-section');
   // Limit only the in-scene inset. The map tab and expanded map keep the
   // entire floor. All object and incident lookups use absolute coordinates.
@@ -30,7 +30,19 @@ export function mapSection(model,{onExpand,compact=false}={}){
   const top=Math.max(0,Math.min(d.location.y-Math.floor(height/2),d.cells.length-height));
   const header=make('div','map-heading');header.append(make('span','eyebrow',local?'周辺図':'測量図'));
   if(onExpand){const expand=make('button','map-expand','拡大');expand.type='button';expand.dataset.focus='map:expand';expand.setAttribute('aria-label','地図を拡大');expand.setAttribute('aria-haspopup','dialog');expand.addEventListener('click',onExpand);header.append(expand);}
-  section.append(header,make('p','muted',`現在地の光量 ${d.lighting?.current??0}/8${d.lowFuel?'　燃料わずか':''}`),make('p','muted map-position',`現在地 (${d.location.x}, ${d.location.y})`));
+  const light=make('div','map-light-row');
+  light.append(make('span','muted',`現在地の光量 ${d.lighting?.current??0}/8`));
+  if(onLamps&&model.lampPanel){
+    const lamps=make('button','map-lamps','灯具');
+    lamps.type='button';lamps.dataset.focus='map:lamps';
+    lamps.setAttribute('aria-label','灯具の管理');lamps.setAttribute('aria-haspopup','dialog');
+    lamps.disabled=!!(model.busy||model.dialog||model.battle);
+    if(lamps.disabled)lamps.title='会話や戦闘が終わってから管理できます。';
+    lamps.addEventListener('click',onLamps);light.append(lamps);
+  }
+  const position=make('p','muted map-position',`現在地 (${d.location.x}, ${d.location.y})`);
+  if(d.lowFuel)position.append(make('span','map-fuel-warning','燃料わずか'));
+  section.append(header,light,position);
   if(model.scouting?.recon)section.append(make('p','map-note',`${model.scouting.recon.name}は偵察中（あと${model.scouting.recon.remaining}歩）。`));
   const effects=model.scouting?.effects??{};
   for(const [id,label] of [['ambush','奇襲'],['patrol','哨戒'],['camouflage','迷彩']])if(effects[id])section.append(make('p','map-note',`${label}：残り${effects[id].remaining}歩${id==='ambush'?`・先制${effects[id].actions}回`:''}`));

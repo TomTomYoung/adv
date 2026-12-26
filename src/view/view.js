@@ -9,6 +9,7 @@ import {SceneCastRenderer} from './scene-cast.js';
 import {renderCharacter,renderParty} from './character-profile.js';
 import {renderBag,renderShop,cancelInventoryAction} from './inventory-view.js';
 import {mapSection} from './minimap.js';
+import {lampWindow} from './lamp-window.js';
 import {appendDungeonArt} from './dungeon-art.js';
 import {buffLabels} from './jobs.js';
 import {EffectsRenderer} from './effects.js';
@@ -37,20 +38,56 @@ export class GameView {
   destroy(){this.unbindContextCancel();this.playback.cancel();this.closeMap({restore:false});this.effects.destroy();this.castRenderer.destroy();}
   advanceText(){this.act({type:'advance'});}
   blocksGameInput(){return Boolean(this.playback.active||this.mapOverlay);}
-  openMap(){
-    if(this.mapOverlay||!this.model?.dungeon)return;
-    this.mapReturnFocus=captureFocus(this.root);
+  beginMapOverlay(returnFocus){
+    this.mapReturnFocus=returnFocus??captureFocus(this.root);
     this.mapInert=[...this.root.children].map(e=>[e,e.inert]);for(const [e] of this.mapInert)e.inert=true;
+  }
+  openLamps(previous=null){
+    const m=this.model;
+    if(!m?.dungeon||!m.lampPanel||m.busy||m.dialog||m.battle||this.playback.active)return;
+    if(this.mapOverlay){
+      if(this.lampOrigin)return;
+      const area=this.mapOverlay.querySelector('.map-viewport');
+      previous={expanded:true,top:area.scrollTop,left:area.scrollLeft,focus:this.mapReturnFocus};
+      this.closeMap({restore:false});
+    }
+    this.beginMapOverlay(previous?.focus);
+    const origin=this.lampOrigin=previous??{focus:this.mapReturnFocus};
+    const run=(intent,control)=>{
+      if(this.mapOverlay!==overlay)return;
+      const top=body.scrollTop;
+      this.act(intent);
+      // A successful dispatch replaces the view synchronously. Leave field
+      // events in front if the action started a scene or an encounter.
+      if(this.mapOverlay||this.model.mode!=='dungeon')return;
+      this.openLamps(origin);
+      if(!this.lampOrigin)return;
+      const next=this.mapOverlay.querySelector('.lamp-body');
+      next.scrollTop=top;
+      const same=buttons(next).find(b=>b.dataset.focus===control);
+      if(same)focusButton(same);
+    };
+    const {overlay,body,close}=lampWindow(m,run,()=>this.closeMap(),previous?.feedback);
+    this.mapOverlay=overlay;this.root.append(overlay);
+    prepareControls(overlay);focusButton(close);
+    origin.feedback=true;
+  }
+  openMap(previous=null){
+    if(this.mapOverlay||!this.model?.dungeon)return;
+    this.beginMapOverlay(previous?.focus);
     const overlay=node('div','map-overlay'),panel=node('section','map-dialog');
     panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');panel.setAttribute('aria-labelledby','expanded-map-title');
     const header=node('header','map-dialog-header'),title=node('h2','',this.model.dungeon.name);title.id='expanded-map-title';
     const close=button('元に戻す',()=>this.closeMap());close.dataset.focus='map:close';header.append(title);
-    const body=node('div','map-dialog-body'),section=mapSection(this.model);section.style.setProperty('--map-expanded-width',`${this.model.dungeon.width*36+10}px`);body.append(section);
+    const body=node('div','map-dialog-body'),section=mapSection(this.model,{onLamps:()=>this.openLamps()});section.style.setProperty('--map-expanded-width',`${this.model.dungeon.width*36+10}px`);body.append(section);
     close.className='map-dialog-close';panel.append(header,body,close);overlay.append(panel);this.root.append(overlay);this.mapOverlay=overlay;
     prepareControls(panel);focusButton(close);
     // Center within the scrollable map, without scrolling the surrounding HUD.
     const viewport=section.querySelector('.map-viewport'),player=section.querySelector('.map-player');
-    if(viewport&&player){
+    if(previous&&viewport){
+      viewport.scrollTop=previous.top;viewport.scrollLeft=previous.left;
+      focusButton(section.querySelector('.map-lamps'));
+    }else if(viewport&&player){
       const area=viewport.getBoundingClientRect(),pin=player.getBoundingClientRect();
       viewport.scrollLeft=pin.left-area.left+(pin.width-viewport.clientWidth)/2;
       viewport.scrollTop=pin.top-area.top+(pin.height-viewport.clientHeight)/2;
@@ -59,7 +96,9 @@ export class GameView {
   closeMap({restore=true}={}){
     if(!this.mapOverlay)return;
     this.mapOverlay.remove();this.mapOverlay=null;
+    const origin=this.lampOrigin;this.lampOrigin=null;
     for(const [e,inert] of this.mapInert??[])e.inert=inert;this.mapInert=null;
+    if(restore&&origin?.expanded){this.openMap(origin);return;}
     if(restore){restoreFocus(this.root,this.mapReturnFocus);this.tabNavigation=true;}
   }
   handleKey(event){
@@ -500,7 +539,7 @@ export class GameView {
     if(!m.battle?.frontline){
       const party=node('section','side-section');party.append(node('span','eyebrow','冒険者の隊'));for(const a of m.party){const row=m.mode==='town'?button('',()=>this.openCharacter(a.id),`party-row ${a.hp<=0?'fallen':''}`):node('div',`party-row ${a.hp<=0?'fallen':''}`);row.dataset.focus=`character:${a.id}`;row.dataset.fxFallback=`actor:${a.id}`;const avatar=this.portrait(a,'actor-symbol actor-thumb');const body=node('div','party-body');body.append(node('div','party-name',`${a.name} Lv.${a.level}　${a.class}${a.statuses.length?' / '+a.statuses.join('・'):''}${buffLabels(a).length?' / '+buffLabels(a).join('・'):''}`),battleVitals(node('div','party-values',`HP ${a.hp}/${a.maxHp}　MP ${a.mp}/${a.maxMp}`),`actor:${a.id}`,a,'text',true),battleVitals(meter(a.hp,a.maxHp,'hp'),`actor:${a.id}`,a,'meter'),meter(a.mp,a.maxMp,'mp'),node('div','lamp-fuel',(a.lamps??[]).join(' ／ ')||'灯具なし'));row.append(avatar,body);party.append(row);}parent.append(party);
     }
-    if(m.dungeon)parent.append(mapSection(m,{onExpand:()=>this.openMap()}));
+    if(m.dungeon)parent.append(mapSection(m,{onExpand:()=>this.openMap(),onLamps:()=>this.openLamps()}));
     if(m.tracked){const tracked=node('section','side-section tracked-note');tracked.append(node('span','eyebrow','メインクエスト'),node('h3','',m.tracked.title),node('p','muted',m.tracked.brief));this.questDestination(tracked,m.tracked);parent.append(tracked);}
     else if(m.mode==='town'){const note=node('section','side-section');note.append(node('span','eyebrow','はじめの依頼'),node('h3','','帰らない灯番'),node('p','muted','組合で依頼を受け、篝火の迷宮へ向かってください。位置はメインクエスト欄に記されます。剣だけでなく、観察で選べる道が増えます。'));parent.append(note);}
   }

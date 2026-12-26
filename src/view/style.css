@@ -394,3 +394,45 @@ button.party-row{width:100%;text-align:left}
   color:#baf4f0;border-color:#77d6ca;background:#123439;
 }
 .explore-actions button.detail-ready::before {content:"✦ ";color:#89f4e0}
+
+/* Portable lights share the map's focus trap and backdrop. */
+.map-light-row{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-bottom:4px;font-size:13px}
+.map-light-row .muted{margin:0;white-space:nowrap}
+.map-lamps{flex:none;padding:2px 9px;min-height:28px;font-size:12px;color:var(--accent);border-color:var(--accent)}
+.map-fuel-warning{color:var(--danger);margin-inline-start:.6em}
+.lamp-overlay{justify-items:end;padding-right:max(16px,calc((100vw - 1400px)/2))}
+.lamp-dialog{width:min(510px,100%);box-shadow:0 10px 40px #0005}
+.lamp-dialog .map-dialog-header{padding:10px 14px;gap:10px}
+.lamp-dialog h2{color:var(--accent)}
+.lamp-brightness{font-size:14px;font-variant-numeric:tabular-nums;margin-right:auto}
+.lamp-stock,.lamp-heading,.lamp-actions,.lamp-targets,.lamp-gauge{display:flex;align-items:center;flex-wrap:wrap;gap:7px 12px}
+.lamp-stock,.lamp-result{flex:none;padding:9px 16px;background:var(--raised);font-size:14px;line-height:1.5}
+.lamp-stock{justify-content:space-between;font-variant-numeric:tabular-nums}
+.lamp-result{border-top:1px solid var(--border);overflow-wrap:anywhere}
+.lamp-body{overscroll-behavior:contain}
+.lamp-row{padding:15px 16px}
+.lamp-row+.lamp-row{border-top:1px solid var(--border)}
+.lamp-heading h3{font-size:16px;line-height:1.5;margin:0;color:var(--ink)}
+.lamp-state,.lamp-effect,.lamp-protection{font-size:13px;color:var(--muted)}
+.lamp-state{display:flex;gap:6px;align-items:center}
+.lamp-state:before{content:"";width:9px;height:9px;box-sizing:border-box;border:1px solid currentColor;border-radius:50%}
+.lamp-row[data-lit=true] .lamp-state,.lamp-protection{color:var(--accent)}
+.lamp-row[data-lit=true] .lamp-state:before{background:currentColor;box-shadow:0 0 9px currentColor}
+.lamp-effect{margin-left:auto}
+.lamp-gauge{flex-wrap:nowrap;margin:9px 0 12px}
+.lamp-track{flex:1;height:8px;overflow:hidden;border-radius:2px;background:var(--border)}
+.lamp-fill{height:100%;display:block;background:var(--accent)}
+.lamp-count{font-size:14px;font-variant-numeric:tabular-nums}
+.lamp-low .lamp-count,.lamp-reasons{color:var(--danger)}
+.lamp-low .lamp-fill{background:var(--danger)}
+.lamp-actions,.lamp-targets{gap:7px}
+.lamp-dialog button{font-size:14px;min-height:38px;padding:6px 12px;line-height:1.35}
+.lamp-actions button{flex:1 1 auto}
+.lamp-actions button[data-lamp-action=switch]:enabled{border-color:var(--accent);color:var(--accent)}
+.lamp-dialog .lamp-body p{margin:6px 0;font-size:13px}
+.lamp-body>p{padding-inline:16px}
+.lamp-targets,.lamp-special,.lamp-special .lamp-actions{margin-top:10px}
+.lamp-targets[hidden]{display:none}
+.lamp-special summary{list-style:none}
+.lamp-special summary button{font-size:13px;min-height:30px;padding:3px 8px}
+@media(max-width:620px){.lamp-overlay{padding:8px;justify-items:center}.lamp-dialog .map-dialog-header{padding:8px;gap:6px}.lamp-stock,.lamp-result,.lamp-row{padding:10px}.lamp-stock,.lamp-brightness{font-size:13px}.lamp-dialog .map-dialog-header h2{font-size:16px}.lamp-dialog button{padding:6px 9px;min-height:42px}}

@@ -411,8 +411,8 @@ export class GameEngine {
       this.notify(`${this.data.items[intent.item].name}を購入し、${holderName(this.data,actor)}へ渡した。`);return true;
     }
     if(type==='inventory.transfer'){
-      const count=intent.count??1,plan=transferPlan(this,intent.item,intent.from,intent.to,count);if(!plan.ok){this.state.notice=plan.reason;return false;}
-      moveHolding(this.data,this.state,intent.item,intent.from,intent.to,count);
+      const count=intent.count??1,plan=transferPlan(this,intent.item,intent.from,intent.to,count,intent.lamp);if(!plan.ok){this.state.notice=plan.reason;return false;}
+      moveHolding(this.data,this.state,intent.item,intent.from,intent.to,count,intent.lamp);
       this.notify(`${this.data.items[intent.item].name}を${count}個、${holderName(this.data,intent.from)}から${holderName(this.data,intent.to)}へ渡した。`);return true;
     }
     if(type==='equip')return this.equip(intent.actor,intent.item,intent.source);

@@ -24,9 +24,12 @@ function carry(state,holder,item,count){
   const next=(items[item]??0)+count;if(next>0)items[item]=next;else delete items[item];
   if(!Object.keys(items).length)delete state.carried[holder];
 }
-export function moveHolding(data,state,item,from,to,count=1){
+export function moveHolding(data,state,item,from,to,count=1,lampId){
   if(isLampItem(item)&&state.personalLights){
-    for(const l of state.personalLights.filter(l=>l.item===item&&l.owner===from).slice(0,count)){l.owner=to;if(to==='shared')l.lit=false;}
+    for(const l of state.personalLights.filter(l=>l.item===item&&l.owner===from&&(lampId===undefined||l.id===lampId)).slice(0,count)){
+      l.owner=to;
+      if(to===SHARED_BAG){l.lit=false;delete l.guard;}
+    }
     publishLamps(data,state);return;
   }
   if(data.items[item].slot){
@@ -84,11 +87,13 @@ export function purchasePlan(engine,item,actor=SHARED_BAG){
   if((s.inventory[item]??0)>=d.system.maxStack)return {ok:false,reason:'この品物は所持数の上限です。'};
   return {ok:true,price};
 }
-export function transferPlan(engine,item,from,to,count=1){
+export function transferPlan(engine,item,from,to,count=1,lampId){
   const s=engine.state,d=engine.data;
   if(s.waiting||s.battle)return {ok:false,reason:'会話・戦闘が終わってから受け渡せます。'};
   if(!Object.hasOwn(d.items,item)||!validHolder(s,from)||!validHolder(s,to)||from===to||!Number.isSafeInteger(count)||count<1)return {ok:false,reason:'受け渡す品物・相手・個数を選び直してください。'};
   if(heldCount(d,s,item,from)<count)return {ok:false,reason:'渡す品物が足りません。'};
+  if(lampId!==undefined&&(!isLampItem(item)||count!==1||!s.personalLights?.some(l=>l.id===lampId&&l.owner===from&&l.item===item)))
+    return {ok:false,reason:'渡す灯具と持ち主を選び直してください。'};
   return {ok:true};
 }
 export function equipmentPlan(engine,actorId,itemId,source){
