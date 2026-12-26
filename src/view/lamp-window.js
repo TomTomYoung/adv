@@ -22,7 +22,7 @@ export function lampWindow(model,run,dismiss,feedback,portrait){
   const header=make('header','map-dialog-header'),title=make('h2','','灯具の管理');
   title.id='lamp-heading';
   const close=button('閉じる','lamp:close',dismiss);close.className='map-dialog-close';
-  header.append(title,make('span','lamp-brightness','現在地の光量 '+(model.dungeon.lighting?.current??0)+'/8'));
+  header.append(title,make('span','lamp-brightness',model.dungeon?'現在地の光量 '+(model.dungeon.lighting?.current??0)+'/8':'町での準備'));
   const stock=make('div','lamp-stock');
   stock.append(make('span','',burning+'本点灯'),make('span','','予備油 '+reserve),make('span','','予備灯油 '+bottles+'瓶'),
     make('span','lamp-ember','種火　'+(ember??'なし')));
@@ -96,7 +96,7 @@ export function lampWindow(model,run,dismiss,feedback,portrait){
   }
   const note=make('div','lamp-result');
   note.setAttribute('role','status');
-  const hint=!burning?'隊員の灯具はすべて消えています。':rows.some(l=>l.specialFlame)?
+  const hint=!model.dungeon?'町では給油と受け渡しができます。点灯・消灯は探索中に行えます。':!burning?'隊員の灯具はすべて消えています。':rows.some(l=>l.specialFlame)?
     '火打石で点け直すと普通の火になります。':'消灯すると残りの燃料を温存できます。';
   note.textContent=feedback&&model.notice?model.notice:hint;
   const footer=make('footer','lamp-footer');

@@ -101,7 +101,7 @@ export function playerCommands(engine){
   const details=enabled?nearbyDetails(engine):null;
   const hint=details?.unread?'未読の小ネタがあります。':details?.turn;
   const command=(id,label)=>({id,...(id==='inspect'&&hint?{hint}:{}),label:id==='retreat'&&reason?'帰還印封印中':label,enabled:enabled&&!(id==='retreat'&&reason),reason:id==='retreat'?reason:'',intent:{type:'player.command',id}});
-  return {title:'プレイヤーコマンド',restrictions:[...new Set(dungeonRestrictions(engine.state).map(r=>r.reason))],movement:[['前へ','forward'],['左を向く','left'],['後ろへ','back'],['右を向く','right']].map(([label,direction])=>({label,direction,enabled,intent:{type:'move',direction}})),actions:[command('interact','便利調べる'),command('inspect','任意調べる'),...(commandTargets(engine,'portable').length?[command('portable','灯具を点灯・管理')]:[]),...(commandTargets(engine,'environment').length?[command('environment','待機・周囲への行動')]:[]),command('retreat','帰還印で町へ戻る')]};
+  return {title:'プレイヤーコマンド',restrictions:[...new Set(dungeonRestrictions(engine.state).map(r=>r.reason))],movement:[['前へ','forward'],['左を向く','left'],['後ろへ','back'],['右を向く','right']].map(([label,direction])=>({label,direction,enabled,intent:{type:'move',direction}})),actions:[command('interact','便利調べる'),command('inspect','任意調べる'),...(commandTargets(engine,'environment').length?[command('environment','待機・周囲への行動')]:[]),command('retreat','帰還印で町へ戻る')]};
 }
 
 export function commandDialog(engine){

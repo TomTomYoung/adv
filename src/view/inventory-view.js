@@ -90,7 +90,10 @@ export function renderShop(view,parent,m){
   targets.append(people,make('p','muted',item.slot?'カードを決定すると購入して持たせます。装備不可の品も持ち運べます。':'カードを決定すると購入して持たせます。'));section.append(targets);
 }
 export function renderBag(view,parent,m){
-  const section=make('section','panel-content inventory-panel');section.append(make('h2','','旅支度'));parent.append(section);
+  const section=make('section','panel-content inventory-panel');parent.append(section);
+  if(!view.partyItemOrigin)section.append(make('h2','','旅支度'));
+  else if(view.root.dataset.view==='classic')section.append(make('h2','','アイテム管理'),button('隊の状態に戻る',()=>view.closePanel(),'inventory:party'));
+  if(view.partyItemOrigin)section.classList.add('party-inventory');
   const holders=m.inventoryHolders??[];
   if(!holders.some(h=>h.id===view.bagActor))view.bagActor='shared';
   const holder=holders.find(h=>h.id===view.bagActor),actor=owner(m,view.bagActor),action=view.inventoryAction;
@@ -103,14 +106,16 @@ export function renderBag(view,parent,m){
     const key=`inventory:holder:${h.id}`,b=actorButton(view,owner(m,h.id),`${h.items.reduce((n,i)=>n+i.count,0)}個`,key,()=>{view.bagActor=h.id;view.inventoryAction=null;view.render(m);focusKey(view,key);});b.setAttribute('aria-pressed',String(h.id===view.bagActor));people.append(b);
   }section.append(people);
   if(m.busy)section.append(make('p','requirement','会話・戦闘中は内容の確認だけできます。'));
-  if(m.notice)section.append(make('p','inventory-notice',m.notice));
+  if(m.notice||view.partyItemOrigin)section.append(make('p','inventory-notice',m.notice||'持ち主を選び、品物の「渡す」で相手を選びます。'));
+  let equipment;
   if(actor?.id!=='shared'){
-    const equipment=make('section','inventory-equipment');equipment.append(make('h3','',`${actor.name}の装備`));
+    equipment=make('section','inventory-equipment');equipment.append(make('h3','',`${actor.name}の装備`));
     for(const [slot,label] of Object.entries(slots)){
       const equipped=actor.equipmentSlots.find(e=>e.slot===slot),row=make('div','equipment-row');row.append(make('span','',`${label}：${equipped?.name??'なし'}`));
       if(equipped){row.append(button('装備を外す',()=>view.act({type:'unequip',actor:actor.id,slot}),`inventory:unequip:${slot}`,!equipped.canRemove));if(!equipped.canRemove&&!m.busy)row.append(make('small','requirement','外した品物の所持数が上限です。'));}
       equipment.append(row);
-    }section.append(equipment);
+    }
+    if(!view.partyItemOrigin)section.append(equipment);
   }
   section.append(make('h3','',`${actor?.name??'共通の袋'}の持ち物`));
   if(!holder?.items.length)section.append(make('p','empty','持ち物はありません。'));
@@ -125,4 +130,5 @@ export function renderBag(view,parent,m){
     if(item.slot&&actor?.id!=='shared')actions.append(make('span','item-spec',item.equipmentTargets.find(t=>t.actor===actor.id)?.allowed?'装備可':'今の職業では装備不可'));
     row.append(actions);section.append(row);
   }
+  if(view.partyItemOrigin&&equipment)section.append(equipment);
 }

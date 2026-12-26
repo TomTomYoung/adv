@@ -50,6 +50,63 @@ for(const layout of ['scene','classic'])test(layout+': open next to light, opera
   });
 });
 
+for(const layout of ['scene','classic']){
+  test(layout+': party shortcuts retain the selected member, profile and return focus',()=>{
+    const g=field();
+    screen(g,layout,({view,get,render,control,document,key,root})=>{
+      const button=id=>get('[data-focus="'+id+'"]');
+      view.bagActor='sera';view.tab='party';render();
+      const controls=get('.party-management'),picker=controls.parentElement;
+      assert.equal(picker.children[1],button('front-formation:open'));
+      assert.equal(picker.children[2],controls);
+      assert.deepEqual([...controls.children].map(b=>b.textContent),['灯具管理','アイテム管理']);
+      button('roster:party:nio').click();button('profile:party:items').click();
+      button('party:lamps').focus();button('party:lamps').click();
+      control('1:transfer').click();control('1:to:nio').click();key('Escape');
+      assert.equal(g.state.personalLights[0].owner,'nio');
+      assert.equal(document.activeElement,button('party:lamps'));
+      assert.equal(view.tab,'party');
+      get('.party-card-list').scrollTop=32;
+      button('party:items').focus();button('party:items').click();
+      assert.equal(document.activeElement,button('inventory:holder:nio'));
+      assert.equal(button('inventory:holder:nio').getAttribute('aria-pressed'),'true');
+      button('inventory:holder:shared').click();
+      button('inventory:transfer:potion').click();key('Escape');
+      assert.equal(document.activeElement,button('inventory:transfer:potion'));
+      const count=id=>view.model.inventoryHolders.find(h=>h.id===id).items.find(i=>i.id==='potion')?.count??0;
+      const stock=count('shared');assert.ok(stock>1);
+      button('inventory:transfer:potion').click();button('inventory:target:nio').click();
+      assert.deepEqual([count('shared'),count('nio')],[stock-1,1]);
+      button('inventory:transfer:potion').click();button('inventory:all:nio').click();
+      assert.deepEqual([count('shared'),count('nio')],[0,stock]);
+      if(layout==='classic')button('inventory:party').click();else get('.scene-window-close').click();
+      assert.equal(view.tab,'party');assert.equal(view.bagActor,'sera');
+      assert.equal(button('profile:party:items').getAttribute('aria-current'),'page');
+      assert.equal(button('roster:party:nio').getAttribute('aria-pressed'),'true');
+      assert.equal(get('.party-card-list').scrollTop,32);
+      assert.equal(document.activeElement,button('party:items'));
+      button('party:items').click();key('Escape');
+      assert.equal(document.activeElement,button('party:items'));
+      view.tab='bag';render();key('Escape');assert.equal(view.tab,'explore');
+      assert.equal(root.querySelector('[data-focus="command:portable"]'),null);
+    });
+  });
+  test(layout+': town lamps allow refuelling and handoff but no field actions',()=>{
+    const g=newGame(),lamp=g.state.personalLights[0];lamp.fuel=8;publishLamps(g.data,g.state);
+    screen(g,layout,({view,root,get,render,control})=>{
+      view.tab='party';render();
+      assert.equal(root.querySelectorAll('.party-management').length,1);
+      get('[data-focus="party:lamps"]').click();
+      for(const action of ['switch','guard','special'])assert.equal(control('1:'+action).disabled,true);
+      control('1:fuel').click();assert.equal(lamp.fuel,lamp.capacity);
+      control('1:transfer').click();control('1:to:nio').click();
+      assert.equal(lamp.owner,'nio');control('close').click();assert.equal(view.tab,'party');
+      view.render({...projectGame(g),busy:true});
+      for(const id of ['lamps','items'])assert.ok(get('[data-focus="party:'+id+'"]').disabled);
+    });
+  });
+}
+
 test('expanded map retains scroll position and returns focus after a lamp action',()=>{
   const g=field();
   screen(g,'scene',({get,control,key,document,view})=>{
