@@ -55,7 +55,7 @@ export class GameView {
     const origin=this.lampOrigin=previous??{focus:this.mapReturnFocus};
     const run=(intent,control)=>{
       if(this.mapOverlay!==overlay)return;
-      const top=body.scrollTop;
+      const top=body.scrollTop,rosterTop=overlay.querySelector('.lamp-roster').scrollTop;
       this.act(intent);
       // A successful dispatch replaces the view synchronously. Leave field
       // events in front if the action started a scene or an encounter.
@@ -64,6 +64,7 @@ export class GameView {
       if(!this.lampOrigin)return;
       const next=this.mapOverlay.querySelector('.lamp-body');
       next.scrollTop=top;
+      this.mapOverlay.querySelector('.lamp-roster').scrollTop=rosterTop;
       const available=buttons(next);
       const same=available.find(b=>b.dataset.focus===control);
       // A full tank or an active guard disables its button. Keep keyboard
@@ -71,7 +72,7 @@ export class GameView {
       const fallback=available.find(b=>b.dataset.focus==='lamp:'+intent.lamp+':transfer');
       (same??fallback)?.focus({preventScroll:true});
     };
-    const {overlay,body,close}=lampWindow(m,run,()=>this.closeMap(),previous?.feedback);
+    const {overlay,body,close}=lampWindow(m,run,()=>this.closeMap(),previous?.feedback,a=>this.portrait(a,'lamp-portrait'));
     this.mapOverlay=overlay;this.root.append(overlay);
     prepareControls(overlay);focusButton(close);
     origin.feedback=true;

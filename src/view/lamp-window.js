@@ -14,18 +14,29 @@ function button(label,key,click,disabled=false){
   return b;
 }
 
-export function lampWindow(model,run,dismiss,feedback){
+export function lampWindow(model,run,dismiss,feedback,portrait){
   const {rows,reserve,bottles,burning,ember}=model.lampPanel;
   const overlay=make('div','map-overlay lamp-overlay'),panel=make('section','map-dialog lamp-dialog');
   panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');
   panel.setAttribute('aria-labelledby','lamp-heading');
   const header=make('header','map-dialog-header'),title=make('h2','','灯具の管理');
   title.id='lamp-heading';
-  const close=button('閉じる','lamp:close',dismiss);
-  header.append(title,make('span','lamp-brightness','現在地の光量 '+(model.dungeon.lighting?.current??0)+'/8'),close);
+  const close=button('閉じる','lamp:close',dismiss);close.className='map-dialog-close';
+  header.append(title,make('span','lamp-brightness','現在地の光量 '+(model.dungeon.lighting?.current??0)+'/8'));
   const stock=make('div','lamp-stock');
   stock.append(make('span','',burning+'本点灯'),make('span','','予備油 '+reserve),make('span','','予備灯油 '+bottles+'瓶'),
     make('span','lamp-ember','種火　'+(ember??'なし')));
+  const content=make('div','lamp-content'),summary=make('aside','lamp-summary'),roster=make('div','lamp-roster');
+  summary.setAttribute('aria-label','隊員ごとの灯具と燃料');
+  for(const actor of model.party){
+    const held=rows.filter(l=>l.owner===actor.id);
+    const row=make('div','lamp-holder');
+    row.dataset.lit=String(held.some(l=>l.lit));
+    const detail=held.map(l=>l.name+' #'+l.id+'　'+(l.lit?'点灯':'消灯')).join(' ／ ');
+    row.append(portrait(actor),make('strong','',actor.name),make('small','',detail||'灯具なし'));
+    roster.append(row);
+  }
+  summary.append(stock,roster);
   const stage=make('div','lamp-stage'),body=make('div','map-dialog-body lamp-body');
   stage.append(body);
   if(!rows.length)body.append(make('p','muted','隊員と共通の袋に灯具がありません。'));
@@ -86,8 +97,10 @@ export function lampWindow(model,run,dismiss,feedback){
   const note=make('div','lamp-result');
   note.setAttribute('role','status');
   const hint=!burning?'隊員の灯具はすべて消えています。':rows.some(l=>l.specialFlame)?
-    '特殊な火を消し、火打石で点け直すと普通の火になります。':'消灯すると残りの燃料を温存できます。';
+    '火打石で点け直すと普通の火になります。':'消灯すると残りの燃料を温存できます。';
   note.textContent=feedback&&model.notice?model.notice:hint;
-  panel.append(header,stock,stage,note);overlay.append(panel);
+  const footer=make('footer','lamp-footer');
+  footer.append(note,close);content.append(summary,stage);
+  panel.append(header,content,footer);overlay.append(panel);
   return {overlay,body,close};
 }
