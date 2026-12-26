@@ -1,5 +1,5 @@
-// Like the map, this window is rebuilt from the current projection after each
-// action. Lamp IDs survive changes in ownership and several identical items.
+// Each lamp keeps a fixed set of command slots. A choice replaces the list
+// visually, leaving its geometry, position in the list and scroll intact.
 function make(tag,cls,text){
   const e=document.createElement(tag);e.className=cls;
   if(text!==undefined)e.textContent=text;
@@ -24,10 +24,26 @@ export function lampWindow(model,run,dismiss,feedback){
   const close=button('閉じる','lamp:close',dismiss);
   header.append(title,make('span','lamp-brightness','現在地の光量 '+(model.dungeon.lighting?.current??0)+'/8'),close);
   const stock=make('div','lamp-stock');
-  stock.append(make('span','',burning+'本点灯'),make('span','','予備油 '+reserve),make('span','','予備灯油 '+bottles+'瓶'));
-  if(ember)stock.append(make('span','','種火　'+ember));
-  const body=make('div','map-dialog-body lamp-body');
+  stock.append(make('span','',burning+'本点灯'),make('span','','予備油 '+reserve),make('span','','予備灯油 '+bottles+'瓶'),
+    make('span','lamp-ember','種火　'+(ember??'なし')));
+  const stage=make('div','lamp-stage'),body=make('div','map-dialog-body lamp-body');
+  stage.append(body);
   if(!rows.length)body.append(make('p','muted','隊員と共通の袋に灯具がありません。'));
+
+  function choose(trigger,caption,choices){
+    const picker=make('section','button-picker lamp-picker'),bar=make('div','lamp-picker-header');
+    const back=button('戻る','lamp:back',()=>picker._close());
+    bar.append(make('h3','',caption),back);
+    const options=make('div','lamp-options');options.append(...choices);
+    picker.append(bar,options);
+    trigger.setAttribute('aria-expanded','true');body.inert=true;
+    picker._close=()=>{
+      picker.remove();body.inert=false;trigger.setAttribute('aria-expanded','false');
+      trigger.focus({preventScroll:true});
+    };
+    stage.append(picker);choices[0].focus({preventScroll:true});
+  }
+
   for(const l of rows){
     const key='lamp:'+l.id+':',card=make('section','lamp-row'),heading=make('div','lamp-heading');
     card.dataset.lamp=String(l.id);card.dataset.lit=String(l.lit);
@@ -37,47 +53,41 @@ export function lampWindow(model,run,dismiss,feedback){
     if(l.fuel<10)card.classList.add('lamp-low');
     heading.append(state,make('h3','',label));
     if(l.guard)heading.append(make('span','lamp-protection','消火防止 あと'+l.guard+'回'));
-    if(l.effect)heading.append(make('span','lamp-effect',l.effect));
     const line=make('div','lamp-gauge'),meter=make('span','lamp-track'),fill=make('span','lamp-fill');
     meter.setAttribute('role','meter');meter.setAttribute('aria-label',label+'の燃料');
     meter.setAttribute('aria-valuenow',String(l.fuel));meter.setAttribute('aria-valuemin','0');meter.setAttribute('aria-valuemax',String(l.capacity));
     fill.style.width=100*l.fuel/l.capacity+'%';meter.append(fill);
     line.append(meter,make('span','lamp-count','燃料 '+l.fuel+' / '+l.capacity));
-    card.append(heading,line);
     const actions=make('div','lamp-actions'),reasons=new Set();
-    const command=(a,id)=>{
-      const b=button(a.label,key+id,()=>run(a.intent,key+id),!a.intent||!!a.reason);
+    function slot(id,label,detail,click,disabled){
+      const b=button(label,key+id,click,disabled);
       b.dataset.lampAction=id;
-      if(a.reason){b.title=a.reason;reasons.add(a.reason);}
+      if(detail)b.append(make('small','',detail));
+      actions.append(b);
       return b;
-    };
-    if(l.shared)card.append(make('p','muted','点灯するには隊員に渡してください。'));
-    for(const a of l.actions)actions.append(command(a,a.key));
-    const targets=make('div','lamp-targets');targets.hidden=true;
-    const give=button(l.shared?'隊員に渡す':'渡す',key+'transfer',()=>{
-      targets.hidden=!targets.hidden;
-      give.setAttribute('aria-expanded',String(!targets.hidden));
-      if(!targets.hidden)targets.scrollIntoView?.({block:'nearest'});
-    });
-    give.dataset.lampAction='transfer';give.setAttribute('aria-expanded','false');
-    targets.append(make('span','muted','渡す先'));
-    for(const t of l.recipients)targets.append(button(t.label,key+'to:'+t.intent.to,()=>run(t.intent,key+'transfer')));
-    actions.append(give);card.append(actions,targets);
-    if(reasons.size)card.append(make('p','lamp-reasons',[...reasons].join(' ')));
-    if(l.special.length){
-      const more=make('details','lamp-special');more.dataset.controlGroup=key+'fire';
-      more.append(make('summary','','種火・火の技能'));
-      const extra=make('div','lamp-actions');
-      l.special.forEach((a,i)=>extra.append(command(a,'special-'+i)));
-      more.append(extra);card.append(more);
     }
-    body.append(card);
+    for(const [id,placeholder] of [['switch','点灯'],['guard',l.guard?'保護中':'護灯'],['fuel','給油']]){
+      const a=l.actions.find(a=>a.key===id);
+      const b=slot(id,a?.label??placeholder,a?.detail,()=>run(a.intent,key+id),!a?.intent||!!a.reason);
+      if(a?.reason){b.title=a.reason;reasons.add(a.reason);}
+    }
+    const special=slot('special','種火','技能',()=>choose(special,label+'　種火・技能',
+      l.special.map((a,i)=>button(a.label,key+'special-'+i,()=>run(a.intent,key+'special')))),!l.special.length);
+    const give=slot('transfer','渡す','',()=>choose(give,label+'　渡す先',
+      l.recipients.map(t=>button(t.label,key+'to:'+t.intent.to,()=>run(t.intent,key+'transfer')))),!l.recipients.length);
+    for(const b of [special,give])b.setAttribute('aria-expanded','false');
+    const hints=[];
+    if(l.shared)hints.push('点灯するには隊員に渡してください。');
+    else if(l.effect)hints.push(l.effect);
+    if(reasons.size)hints.push(...reasons);
+    const info=make('div','lamp-info '+(reasons.size?'lamp-reasons':'muted'),hints.join('　'));
+    card.append(heading,line,info,actions);body.append(card);
   }
   const note=make('div','lamp-result');
   note.setAttribute('role','status');
   const hint=!burning?'隊員の灯具はすべて消えています。':rows.some(l=>l.specialFlame)?
     '特殊な火を消し、火打石で点け直すと普通の火になります。':'消灯すると残りの燃料を温存できます。';
   note.textContent=feedback&&model.notice?model.notice:hint;
-  panel.append(header,stock,body,note);overlay.append(panel);
+  panel.append(header,stock,stage,note);overlay.append(panel);
   return {overlay,body,close};
 }

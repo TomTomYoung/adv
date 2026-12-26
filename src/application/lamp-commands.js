@@ -48,7 +48,7 @@ export function fieldLamps({data,state:s},fire){
         intent:{type:'inventory.transfer',item:l.item,from:l.owner,to:p.id,lamp:l.id}
       }))};
     if(shared)return row;
-    const add=(key,label,intent,reason='')=>row.actions.push({key,label,intent,reason});
+    const add=(key,label,intent,reason='',detail='')=>row.actions.push({key,label,intent,reason,detail});
     const agents=[l.owner,...s.members.filter(id=>id!==l.owner)];
     const plan=(actor,method)=>({intent:{type:'lamp',actor,lamp:l.id,method},reason:lampActionReason(data,s,actor,l,method)});
     const experts=agents.filter(id=>lampJobs[s.actors[id].job]);
@@ -57,21 +57,21 @@ export function fieldLamps({data,state:s},fire){
       add('switch','消灯',off.intent,off.reason);
       const guards=experts.map(id=>({...plan(id,'guard'),uses:s.actors[id].job==='lantern_keeper'?2:1})).sort((a,b)=>b.uses-a.uses);
       const best=guards.find(a=>!a.reason)??guards[0];
-      if(best&&best.uses>row.guard)add('guard',(best.uses===2?'護灯':'火覆い')+'（'+best.uses+'回）',best.intent,best.reason);
+      if(best&&best.uses>row.guard)add('guard',best.uses===2?'護灯':'火覆い',best.intent,best.reason,best.uses+'回');
     }else{
       const options=[...agents.filter(a=>hasFlint(s,a)).map(a=>plan(a,'flint')),...experts.map(a=>plan(a,'kindle'))];
       const ignite=options.find(a=>!a.reason)??options[0];
-      const how=ignite?.intent.method==='kindle'?lampJobs[s.actors[ignite.intent.actor].job]:'火打石で点灯';
-      add('switch',how,ignite?.intent,!l.fuel?'点灯するには給油してください。':(ignite?.reason??'火打石か、斥候・灯番が必要です。'));
+      const how=ignite?.intent.method==='kindle'?(s.actors[ignite.intent.actor].job==='scout'?'斥候':'灯番'):ignite?'火打石':'';
+      add('switch','点灯',ignite?.intent,!l.fuel?'点灯するには給油してください。':(ignite?.reason??'火打石か、斥候・灯番が必要です。'),how);
     }
     const missing=l.capacity-l.fuel;
     if(!missing)add('fuel','満タン',null);
     else if(reserve>0){
       const refuel=target?.actions.find(a=>a.intent.action==='refuel');
-      add('fuel','予備油 ＋'+Math.min(missing,reserve),refuel?.intent??{type:'expedition.action',action:'refill',lamp:l.id},
-        refuel&&!refuel.enabled?refuel.reason||'この灯具には補給できません。':'');
+      add('fuel','予備油',refuel?.intent??{type:'expedition.action',action:'refill',lamp:l.id},
+        refuel&&!refuel.enabled?refuel.reason||'この灯具には補給できません。':'','＋'+Math.min(missing,reserve));
     }else{
-      add('fuel','給油（1瓶）',{type:'item',item:'torch',source:bottle,actor:l.owner,lamp:l.id},bottleError);
+      add('fuel','給油',{type:'item',item:'torch',source:bottle,actor:l.owner,lamp:l.id},bottleError,'1瓶');
     }
     row.special=(target?.actions??[]).filter(a=>a.enabled&&['collect','transplant','skill'].includes(a.intent.action));
     return row;
