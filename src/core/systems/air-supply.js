@@ -38,7 +38,7 @@ function project(ctx){
 }
 export const airSupply={createPersistent:()=>({raised:[]}),createRun:s=>({air:s.capacity}),plan,
   waterDepth:(ctx,map,x,y)=>ctx.spec.water.some(p=>sameCell(p,{map:map.id,x,y}))&&!pockets(ctx).some(p=>sameCell(p,{map:map.id,x,y}))?3:0,
-  step:ctx=>consume(ctx,ctx.spec.perStep),battleStart:ctx=>consume(ctx,ctx.spec.perBattle),battleRound:ctx=>consume(ctx,ctx.spec.perRound),
+  step:ctx=>consume(ctx,ctx.spec.perStep),battleStart:ctx=>{if(submerged(ctx)&&ctx.state.firecraft?.sealed){delete ctx.state.firecraft.sealed;return;}consume(ctx,ctx.spec.perBattle);},battleRound:ctx=>consume(ctx,ctx.spec.perRound),
   danger(ctx){if(ctx.state.members.every(id=>ctx.state.actors[id].hp<=0)){ctx.engine.defeat();return true;}return false;},
   act(ctx,intent,p){if(p.device){ctx.persistent.raised.push(p.device.id);ctx.engine.reveal();ctx.engine.notify(`浮上完了。通路${coords(p.device.tiles)}を開放。`);}if(!submerged(ctx))ctx.run.air=ctx.spec.capacity;},
   tile:(ctx,map,x,y)=>patchTile(ctx.spec.devices.filter(d=>ctx.persistent.raised.includes(d.id)).flatMap(d=>d.tiles),map,x,y),

@@ -1,8 +1,9 @@
+import {sourceOf} from '../flame.js';
 import {integer} from './common.js';
 import {empty,exact,cellsValid,panel,sameCell,noAction,noAct} from './environment.js';
 const vectorAt=(ctx,p)=>ctx.spec.vectors.find(v=>sameCell(v,p));
 export const vectorCurse={createPersistent:()=>({}),createRun:()=>({stacks:0}),plan:noAction,act:noAct,
-  step(ctx){const m=ctx.movement;if(!m||m.from.map!==m.to.map)return;const v=vectorAt(ctx,m.from);if(v&&(m.to.x-m.from.x)*v.dx+(m.to.y-m.from.y)*v.dy<0){ctx.run.stacks=Math.min(ctx.spec.maxStacks,ctx.run.stacks+ctx.spec.perStep);ctx.engine.notify(`流れに逆らい、帰還の呪いが${ctx.run.stacks}重に累積しました。`);}},
+  step(ctx){const m=ctx.movement;if(!m||m.from.map!==m.to.map)return;const v=vectorAt(ctx,m.from);if(v&&(m.to.x-m.from.x)*v.dx+(m.to.y-m.from.y)*v.dy<0){const v=sourceOf(ctx.state,60);if(v&&(v.flame.reverse??0)<3){v.flame.reverse=(v.flame.reverse??0)+1;ctx.engine.notify('先帰りの霊が代わりに逆行した。');return;}ctx.run.stacks=Math.min(ctx.spec.maxStacks,ctx.run.stacks+ctx.spec.perStep);ctx.engine.notify(`流れに逆らい、帰還の呪いが${ctx.run.stacks}重に累積しました。`);}},
   actorStats(ctx,id,base){const stats={...base},factor=Math.pow(ctx.spec.factor,ctx.run.stacks);for(const key of ctx.spec.stats)stats[key]=Math.max(0,Math.floor(stats[key]*factor));return stats;},
   project(ctx){const v=vectorAt(ctx,ctx.state.location),arrow=v?{'0,-1':'↑','1,0':'→','0,1':'↓','-1,0':'←','0,0':'・'}[`${v.dx},${v.dy}`]:'・';return panel(ctx,'帰還の呪い',`足元の流れ ${arrow} ／ ${ctx.run.stacks}重 ／ 能力倍率 ${(Math.pow(ctx.spec.factor,ctx.run.stacks)*100).toFixed(1)}%。逆らう移動のたびに急激に弱体化し、深淵を出るまで解除されません。`,[],{markers:ctx.spec.vectors.filter(v=>v.map===ctx.state.location.map&&(ctx.state.discovered[v.map]??[]).includes(`${v.x},${v.y}`)).map(v=>({id:`flow_${v.x}_${v.y}`,name:'流れの向き',x:v.x,y:v.y,kind:'vector',glyph:{'0,-1':'↑','1,0':'→','0,1':'↓','-1,0':'←','0,0':'・'}[`${v.dx},${v.dy}`],inInteractionRange:v.x===ctx.state.location.x&&v.y===ctx.state.location.y}))});},
   validate(data,d,s){

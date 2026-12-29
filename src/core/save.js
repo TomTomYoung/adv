@@ -1,3 +1,4 @@
+import {validFireState} from './flame.js';
 import {validIncidents} from './incidents.js';
 import {scaleForDarkness} from './battle-light.js';
 import {personalLightErrors} from './personal-lights.js';
@@ -420,6 +421,7 @@ export function validateSave(save,data){
   try{if(readSavedScenarioEdition(save)!==resolveScenarioEdition(data.scenarioEditions,data.scenarioEdition??'e1'))return ['記録と読込中のシナリオ版が一致しません'];}catch(error){return [error.message];}
   const revisionError=scenarioRevisionError(save,data);if(revisionError)return [revisionError];
   errors.push(...personalLightErrors(data,s));
+  if(!errors.length&&!validFireState(s))errors.push('火と油の記録が不正です');
   if('level' in s||'xp' in s)fail('隊共通経験値の旧形式です');
   if(s.gameId!==data.game.id||s.contentVersion!==data.game.version||s.version!==1)fail('状態のバージョン不正');
   for(const key of ['flags','vars','actors','inventory','quests','objects','events','discovered','presentation'])if(!isRecord(s[key]))fail(`${key}不正`);

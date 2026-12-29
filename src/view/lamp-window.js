@@ -36,7 +36,7 @@ export function lampWindow(model,run,dismiss,selection,feedback,portrait){
   const header=make('header','map-dialog-header'),title=make('h2','','灯具の管理');
   title.id='lamp-heading';
   const close=button('閉じる','close',dismiss);close.className='map-dialog-close';
-  header.append(title,make('span','lamp-brightness',model.dungeon?'現在地の光量 '+(model.dungeon.lighting?.current??0)+'/8':'町での準備'));
+  header.append(title,make('span','lamp-brightness',model.dungeon?'現在地の光量 '+(model.dungeon.lighting?.current??0)+'/'+(model.dungeon.lighting?.max??8):'町での準備'));
   const content=make('div','lamp-content'),summary=make('aside','lamp-summary'),roster=make('div','lamp-roster');
   const stock=make('div','lamp-stock');
   stock.append(make('span','','予備油 '+reserve),make('span','','予備灯油 '+bottles+'瓶'),make('span','lamp-ember','種火　'+(ember??'なし')));
@@ -51,9 +51,9 @@ export function lampWindow(model,run,dismiss,selection,feedback,portrait){
 
   // Only the choice of owner and physical lamp survives a dispatch. A pending
   // skill or bottle is never executed by rebuilding or leaving the panel.
-  let trigger=null;
+  let trigger=null,previousPage=null;
   function resetDetail(){
-    trigger=null;detail.replaceChildren();
+    trigger=null;previousPage=null;detail.replaceChildren();
     for(const b of actions.querySelectorAll('button'))b.setAttribute('aria-pressed','false');
   }
   function overview(lamp){
@@ -61,6 +61,7 @@ export function lampWindow(model,run,dismiss,selection,feedback,portrait){
     if(!lamp)return;
     const info=make('div','lamp-info');
     info.append(make('h3','',lamp.effect??'消灯中'));
+    if(lamp.nextOil)info.append(make('p','lamp-user','次の点火　'+lamp.nextOil));
     if(lamp.description)info.append(make('p','',lamp.description));
     if(lamp.guard)info.append(make('p','lamp-protection','消火防止　あと'+lamp.guard+'回'));
     const hints=[];
@@ -71,12 +72,13 @@ export function lampWindow(model,run,dismiss,selection,feedback,portrait){
       if(lamp.toggle?.reason)hints.push(lamp.toggle.reason);
       if(lamp.fuel<lamp.capacity&&!lamp.oils.length)hints.push('予備灯油がありません。');
       if(lamp.oils.length&&lamp.oils.every(o=>o.reason))hints.push(lamp.oils[0].reason);
-      if(lamp.lit&&lamp.effect!=='普通の火')hints.push('火打石で点け直すと普通の火になります。');
+      if(lamp.lit&&lamp.effect!=='普通の火')hints.push(lamp.nextOil==='普通の油'?'普通の火を起こすには一度消灯します。':'継ぎ足しでは現在の火の効果は変わりません。');
     }
     if(hints.length)info.append(make('p','lamp-reasons',hints.join('　')));
     detail.append(info);
   }
   function cancel(){
+    if(previousPage){previousPage();return true;}
     if(!trigger)return false;
     const previous=trigger;
     overview(rows.find(l=>l.id===selection.lamp));
@@ -90,6 +92,48 @@ export function lampWindow(model,run,dismiss,selection,feedback,portrait){
     note.textContent='';
     return list;
   }
+  function openBook(origin,section,restore){
+    const list=preview(origin,section??'油と採集');
+    const all=model.lampPanel.workshop??[],views=model.dungeon?.fireSight?.views??[];
+    const sections=[...new Set(all.map(row=>row.section))];
+    if(views.length)sections.unshift('火に映る地図');
+    let focused;
+    if(!section){
+      for(const name of sections){
+        const b=button(name,'group:'+name,()=>openBook(origin,name));
+        list.append(b);if(name===restore)focused=b;
+      }
+    }else{
+      previousPage=()=>openBook(origin,null,section);
+      if(section==='火に映る地図')for(const v of views){
+        list.append(make('strong','',v.title));
+        const grid=make('div','fire-map');
+        grid.style.gridTemplateColumns='repeat('+v.side+',minmax(0,1fr))';
+        for(const tile of v.tiles){
+          const sq=make('span','',tile);sq.dataset.terrain=tile;grid.append(sq);
+        }
+        list.append(grid);
+      }
+      for(const row of all.filter(r=>r.section===section)){
+        const b=button(row.label,'recipe:'+row.key,()=>{
+          const info=preview(origin,row.label);
+          previousPage=()=>openBook(origin,section,row.key);
+          info.append(make('p','',row.description));
+          if(row.reason&&row.reason!==row.description&&!row.description.includes(row.reason))info.append(make('p','lamp-reasons',row.reason));
+          const execute=button(row.reason?'条件未達':'実行','craft',()=>{
+            run({...row.intent,lamp:selection.lamp},origin.dataset.focus);
+          },!!row.reason);
+          execute.className='lamp-execute';detail.append(execute);
+          focusButton(execute.disabled?detail.querySelector('button'):execute);
+        });
+        if(row.reason)b.append(make('small','','入手方法・条件を見る'));
+        list.append(b);if(restore===row.key)focused=b;
+      }
+    }
+    focusButton(focused??list.querySelector('button')??detail.querySelector('button'));
+  }
+  const book=button('油と採集','book',b=>openBook(b));
+  book.className='lamp-book';summary.append(book);
   function showActions(lamp){
     selection.lamp=lamp?.id;
     for(const b of body.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.lamp===String(selection.lamp)));
@@ -108,7 +152,8 @@ export function lampWindow(model,run,dismiss,selection,feedback,portrait){
       for(const oil of lamp.oils){
         const source=button(oil.label,prefix+'oil:'+oil.key,()=>run(oil.intent,b.dataset.focus),!!oil.reason);
         source.append(make('small','',oil.stock),make('small','lamp-amount',oil.reason||
-          (oil.key==='reserve'?oil.amount+'単位':'1瓶')+'で ＋'+oil.amount));
+          (oil.amount?(oil.key==='reserve'?oil.amount+'単位':'1瓶')+'で ＋'+oil.amount:'1瓶で次回の油を交換')));
+        if(oil.description)source.append(make('small','',oil.description+'　次回点火時に有効。'));
         list.append(source);
       }
       focusButton(list.querySelector('button:not(:disabled)')??detail.querySelector('button'));

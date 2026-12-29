@@ -1,3 +1,4 @@
+import {consumeFuel,lightFire,trip,hasOil} from './flame.js';
 import {statusActionReason} from './status-effects.js';
 import {dungeonAbilityReason,dungeonEffectActive} from './dungeons.js';
 import {attemptIgnition,ignitionReason} from './fire-hazards.js';
@@ -8,7 +9,7 @@ export const lampJobs={scout:'斥候の火起こし',lantern_keeper:'灯番の�
 export const isLampItem=id=>Object.hasOwn(lampItems,id);
 export const partyLamps=state=>(state.personalLights??[]).filter(l=>state.members.includes(l.owner));
 export const burningLamps=state=>partyLamps(state).filter(l=>l.lit&&l.fuel>0);
-export const lowLamps=state=>burningLamps(state).length>0&&partyLamps(state).every(l=>l.fuel<10);
+export const lowLamps=state=>!hasOil(state,18)&&burningLamps(state).length>0&&partyLamps(state).every(l=>l.fuel<10);
 // Inside lamp management the selected character already identifies the owner.
 export function lampItemName(state,lamp){
   const duplicate=state.personalLights.some(other=>other.id!==lamp.id&&other.owner===lamp.owner&&other.item===lamp.item);
@@ -58,12 +59,12 @@ export function publishLamps(data,state){
   if(state.expedition)state.expedition.lamp={fuel:state.light,effect:flames[0]?.effect??null};
 }
 export function refillLamps(data,state){
-  for(const lamp of partyLamps(state))lamp.fuel=lamp.capacity;
+  for(const lamp of partyLamps(state))if(lamp.fuel<lamp.capacity){lamp.fuel=lamp.capacity;delete lamp.oil;}
   publishLamps(data,state);
 }
 export function burnLamps(engine){
   const {data,state}=engine,low=lowLamps(state);
-  for(const l of burningLamps(state))if(--l.fuel===0){l.lit=false;engine.notify(`${lampName(data,l)}が燃料切れで消えました。`);}
+  for(const l of burningLamps(state))if((l.fuel=Math.max(0,l.fuel-consumeFuel(l,state.location,trip(state).revisited,l.capacity)))===0){l.lit=false;engine.notify(`${lampName(data,l)}が燃料切れで消えました。`);}
   publishLamps(data,state);
   if(!low&&lowLamps(state))engine.notify('全員の灯具の燃料が残り10未満です。まもなく火が消えます。');
 }
@@ -94,7 +95,7 @@ export function actOnLamp(engine,actor,id,method){
   else if(method==='guard'){lamp.guard=state.actors[actor].job==='lantern_keeper'?2:1;text=`を守りました（消火をあと${lamp.guard}回防止）。`;}
   else {
     if(!attemptIgnition(engine))return true;
-    lamp.lit=true;lamp.effect='ordinary';engine.eventCue('light');text=`に${method==='flint'?'火打石':lampJobs[state.actors[actor].job]}で点灯しました。`;
+    lamp.lit=true;lamp.effect='ordinary';lightFire(lamp,lamp.item);engine.eventCue('light');text=`に${method==='flint'?'火打石':lampJobs[state.actors[actor].job]}で点灯しました。`;
   }
   const msg=`${data.actors[actor].name}は${state.battle?lampName(data,lamp):lampItemName(state,lamp)}${text}`;
   publishLamps(data,state);signalFieldChange(data,state,'light');engine.notify(msg);state.battle?.log.push(msg);return true;
@@ -103,11 +104,14 @@ export function douseLamp(engine,lamp){
   if(!lamp.lit)return false;
   let msg;
   if(lamp.guard){lamp.guard--;msg=`${lampName(engine.data,lamp)}の火を守りました。`;}
+  else if(lamp.flame?.oil===46&&!lamp.flame.relit&&lamp.fuel&&!ignitionReason(engine.data,engine.state)&&!engine.state.actors[lamp.owner].statuses.includes('wet')&&attemptIgnition(engine)){
+    lamp.flame.relit=true;msg='二番火油で火が戻りました。';
+  }
   else {lamp.lit=false;msg=`${lampName(engine.data,lamp)}の火が消えました。残燃料 ${lamp.fuel}。`;}
   engine.notify(msg);engine.state.battle?.log.push(msg);publishLamps(engine.data,engine.state);signalFieldChange(engine.data,engine.state,'light');return !lamp.lit;
 }
-export function waterOnLamps(engine,actor){
-  for(const l of burningLamps(engine.state).filter(l=>l.owner===actor))if(engine.random()<.3)douseLamp(engine,l);
+export function waterOnLamps(engine,actor,drip=false){
+  for(const l of burningLamps(engine.state).filter(l=>l.owner===actor))if(!(drip&&l.flame?.oil===15)&&engine.random()<(l.flame?.oil===5?.15:.3))douseLamp(engine,l);
 }
 export function personalLightErrors(data,state){
   const rows=state.personalLights;if(rows===undefined)return [];

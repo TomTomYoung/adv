@@ -4,7 +4,7 @@ import {applyImpact,impactErrors} from './hazard-effects.js';
 const at=(a,b)=>a?.map===b?.map&&a.x===b.x&&a.y===b.y;
 export function activeFireHazards(data,state,point=state.location){
   const d=data.dungeons?.[state.dungeons?.active?.id];
-  return (d?.hazards??[]).filter(h=>h.points.some(p=>at(p,point))&&evaluate(h.condition,state));
+  return (d?.hazards??[]).filter(h=>!state.firecraft?.trip?.pumps?.[h.id]&&h.points.some(p=>at(p,point))&&evaluate(h.condition,state));
 }
 export const ignitionReason=(data,state,point)=>activeFireHazards(data,state,point).some(h=>h.kind==='water_leak')?'漏水しているため、ここでは火を灯せません。':'';
 export function attemptIgnition(engine,point=engine.state.location){

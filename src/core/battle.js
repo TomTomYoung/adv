@@ -1,3 +1,7 @@
+import {beginFireBattle,fireEnemyStats,hitBonus,adjustParts,healingBonus,fireGuard,libraryUse} from './fire-battle.js';
+import {recordVictory} from './oil-sources.js';
+import {kit,current} from './flame.js';
+import {publishLamps} from './personal-lights.js';
 import {storyOpposition} from './story-opposition.js';
 import {updateBattleLight,enemyLampAction} from './battle-light.js';
 import {partyLamps,lampActionReason,actOnLamp,waterOnLamps} from './personal-lights.js';
@@ -79,6 +83,7 @@ export function startBattle(engine,id,continuations,options={}){
   engine.state.records.battles++;
   engine.state.battle={...layout,recordedKills:[],encounter:id,round:1,enemies:encounter.enemies.map((id,i)=>Object.assign(scaledEnemy(engine.data.enemies[id],i,enemyScale),roles?.foes[i])),acted:[],turnQueue:null,turnIndex:0,guards:[],buffs:[],covers:[],analyzed:[],continuations:clone(continuations),log:[opening],musicBefore:engine.state.presentation.music};
   if(isFrontline(engine.state))for(const key of encounter.frontlineDown??[]){const u=frontlineUnits(engine.state).find(u=>unitKey(u)===key);u.hp=0;}
+  beginFireBattle(engine);
   engine.state.battle.classParticipants=captureClassParticipants(engine.data,engine.state);
   if(enemyScale!==1)engine.state.battle.enemyScale=enemyScale;
   // Battles saved before the pace change finish with their original reward.
@@ -109,12 +114,13 @@ export function enemyStats(engine,enemy) {
   const stats=buffStats(engine.data,dungeonBuffs(engine.data,engine.state),unitKey(enemy),statusStats(engine.data,engine.state,enemy,enemy.stats));
   if(enemy.tactics?.ribs)stats.vit=Math.max(0,stats.vit-2*enemy.tactics.ribs);
   if (enemy.classSkill==='family_ogre_5_rock' && enemy.tactics?.spent) stats.agi+=4;
-  monsterEquipmentStats(engine,enemy,stats);
+  monsterEquipmentStats(engine,enemy,stats);fireEnemyStats(engine.state,enemy,stats);
   return stats;
 }
 export function endBattle(engine,result,skipEvents=false){
   const s=engine.state,b=s.battle,continuation=b.continuations;
   if(!skipEvents){b.pendingResult=result;if(triggerBattleEvent(engine,'before_end'))return;}
+  recordVictory(engine,b,result);
   recordClassBattle(engine,b,result);
   recordResult(engine,result);
   recoverMonsterLoot(engine);
@@ -257,6 +263,16 @@ function applySkillEffects(engine,source,target,skill,skillId,enemySource,itemId
   let damageTotal=0,critical=null,wakeChecked=false;
   const b=engine.state.battle,s=engine.state;
   if(target.swallowedBy || isFrontline(s)&&!frontlinePresent(s,target))return 0;
+  const protection=fireGuard(engine,source,target,skill,skillId);
+  if(protection){
+    if(feedback)feedback.blocked=true;
+    if(protection==='reflect'){
+      publishLamps(engine.data,s);
+      const damage=applySkill(engine,source,source,skill,skillId,true,null,false);
+      updateBattleLight(engine);return damage;
+    }
+    return 0;
+  }
   const sourceStats=series?.snapshot?.sourceStats??(enemySource?enemyStats(engine,source):engine.stats(source.id));
   const targetStats=series?.snapshot?.targetStats??(target.instance?enemyStats(engine,target):engine.stats(target.id));
   const powers=enemySource?{}:passives(engine.data,s,source.id),targetName=target.name??engine.data.actors[target.id]?.name;
@@ -286,7 +302,7 @@ function applySkillEffects(engine,source,target,skill,skillId,enemySource,itemId
     }
   }
   const accuracy=offensive&&checkAccuracy?(series?.snapshot?.accuracy??buffAccuracy(engine.data,s.battle,source,statusAccuracy(engine.data,s,source))):1;
-  const chanceToHit=offensive&&checkAccuracy?familyAccuracy(engine,source,target,accuracy):accuracy;
+  const chanceToHit=offensive&&checkAccuracy?Math.min(1,Math.max(0,familyAccuracy(engine,source,target,accuracy)+hitBonus(s,source,target))):accuracy;
   if(chanceToHit<1&&engine.random()>=chanceToHit){if(series)series.didHit=false;if(feedback)feedback.missed=true;(b?.log??s.log).push(`${source.name??engine.data.actors[source.id]?.name}の${skill.name}は${targetName}に当たらなかった。`);return 0;}
   if (offensive && hasActiveStatus(engine.data,s,target,'aegis_ward') && isProjectile(engine.data,source,skill,skillId)) {
     removeStatus(target,'aegis_ward');
@@ -420,6 +436,7 @@ function applySkillEffects(engine,source,target,skill,skillId,enemySource,itemId
         const rate=trapDamageRate(engine,source,target,null,projectile,trapAction??{});
         for(const part of parts)part.damage*=rate;
       }
+      adjustParts(s,source,target,parts,skillId);
       const habit=b&&parts.filter(part=>part.damage>0).map(part=>fatalHitHabit(engine.data,target,part.element)).find(Boolean);
       if(habit){
         const fatalDamage=protectedDamage(engine,source,target,target.hp,trapAction);
@@ -476,7 +493,7 @@ function applySkillEffects(engine,source,target,skill,skillId,enemySource,itemId
     }
     if(effect.type==='heal'){
       const multiplier=effect.itemHealing||itemId==='potion'?(powers.itemHealing??1):itemId?1:(powers.healingPower??1);
-      const amount=Math.floor(raw*multiplier*(effect.scale??1)),restored=passHealing(engine,source,target,amount,targetStats.hp,['ally','self'].includes(skill.target));
+      const amount=Math.floor(raw*multiplier*(effect.scale??1)*healingBonus(s,source,target,skill,skillId,itemId)),restored=passHealing(engine,source,target,amount,targetStats.hp,['ally','self'].includes(skill.target));
       if(isFrontline(s)&&target.hp<=0&&restored>0){const next=frontlineRevivePosition(s,target);if(next===false)return 0;b.frontline.positions[unitKey(target)]={...next};}
       if(isGrid(s)&&target.hp<=0&&restored>0){const next=revivePosition(s,target);if(next===false)return 0;b.grid.positions[unitKey(target)]={...next};}
       target.hp+=restored;
@@ -795,7 +812,7 @@ function performSkill(engine,source,selection){
   if(itemId&&s.battle.bestiary&&breakWaxSeal(engine,source))return false;
   if(itemId)engine.give(itemId,-1);
   else if(enemySource)source.mp-=paid.mp;
-  else payCost(engine,source.id,paid);
+  else {payCost(engine,source.id,paid);libraryUse(s,source.id,skillId);}
   const actionStart=engine.feedback.clock;
   const recordAction=()=>{
     if(enemySource||selection.reaction)return;
@@ -816,6 +833,7 @@ function performSkill(engine,source,selection){
   if(skill.effects.some(e=>e.type==='repel')){
     const lit=kindlePortable(engine.data,s,skill.fireEffect,engine,selection.lamp);
     if(s.battle&&lit){
+      kit(s).trip.shadow=current(s);
       const bindings=engine.data.presentation?.bindings;
       engine.cue(bindings?.skills?.[skillId]??bindings?.events?.light);
       recordAction();

@@ -24,7 +24,7 @@ export function applyImpact(engine,spec){
   for(const id of targets){const a=state.actors[id];a.hp=Math.max(0,a.hp-damage);for(const status of spec.statuses)applyStatus(data,state,a,status.status,status.duration,status.level??1);}
   for(const patch of spec.patches)applyMapPatch(engine,patch);
   for(const id of spec.extinguish){
-    if(id==='portable'&&state.personalLights){for(const actor of targets)waterOnLamps(engine,actor);}
+    if(id==='portable'&&state.personalLights){for(const actor of targets)waterOnLamps(engine,actor,true);}
     else extinguishFire(data,state,id);
   }
   if(damage)engine.eventCue('field_poison');

@@ -91,7 +91,7 @@ export function useReserve(engine,lampId){
   if(state.personalLights){
     const lamp=partyLamps(state).find(l=>l.fuel<l.capacity&&(lampId===undefined||l.id===lampId));
     if(!lamp||!e.reserve)return false;
-    const n=Math.min(e.reserve,lamp.capacity-lamp.fuel);e.reserve-=n;lamp.fuel+=n;publishLamps(data,state);
+    const n=Math.min(e.reserve,lamp.capacity-lamp.fuel);e.reserve-=n;lamp.fuel+=n;delete lamp.oil;publishLamps(data,state);
     engine.notify(`${lampItemName(state,lamp)}に燃料を${n}補充しました。`);return true;
   }
   if(!e.reserve||state.light>=data.system.lightCapacity)return false;

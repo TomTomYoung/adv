@@ -1,3 +1,4 @@
+import {lightingItems} from './oil-catalog.js';
 import {expandDungeonFloors} from './floor-expansion.js';
 import {applyQuestReception} from './quest-reception.js';
 import {buildInspectionDetails} from './inspection-details.js';
@@ -126,6 +127,12 @@ export async function loadContent(read = readContentJson, {edition='e1'}={}) {
     for(const id of data.regionalQuestIds??[])data.worldTravel.questSettlements[id]=data.quests[id].settlement;
     if(previous.worldTravel?.version!==1||data.worldTravel?.version!==2)throw Error('未対応の地理更新です。');
     data.settlementMigration={previous,settlements:Object.entries(data.worldTravel.settlements).filter(([id,s])=>!previous.worldTravel.settlements[id]&&previous.locations[s.root]).map(([id])=>id)};
+  }
+  data.items={...data.items,...lightingItems};
+  // The landing is shared by both editions, whose geography patches have distinct fingerprints.
+  const waterway=data.dungeons?.region_1;
+  if(waterway?.maps.includes('region_1_landing')&&!waterway.hazards?.some(h=>h.id==='landing_pipe')){
+    (waterway.hazards??=[]).push({id:'landing_pipe',name:'荷揚げ場の漏水',kind:'water_leak',points:[{map:'region_1_landing',x:5,y:3}],condition:true});
   }
   for (const map of Object.values(data.maps)) Object.assign(map, floorEncounterGroups(data, map));
   projectQuestObjects(data);

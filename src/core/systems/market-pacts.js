@@ -1,3 +1,4 @@
+import {hasOil} from '../flame.js';
 import {integer,closeTo} from './common.js';
 import {exact,idList,pointsValid,patchValid,patchTile,patchCell,materialsValid,inventoryPlan,action,markers,panel,sameCell} from './environment.js';
 const guardActive=(ctx,g)=>ctx.run.alarm>=g.alarm&&!ctx.run.cleared.includes(g.id);
@@ -9,7 +10,7 @@ function plan(ctx,intent){
   if(intent.action==='fight'&&guard&&guardActive(ctx,guard)&&guardInReach(ctx,guard))return {ok:true,guard};
   const offer=ctx.spec.offers.find(o=>o.id===intent.target);
   if(intent.action!=='trade'||!offer||!closeTo(ctx.state,offer))return {ok:false,reason:'取引相手のいるセルに立って交渉してください。'};
-  if(ctx.run.alarm>=ctx.spec.closeAt)return {ok:false,reason:'警戒により店と交渉窓口が閉じています。市場を出ると警戒が落ち着きます。'};
+  if(ctx.run.alarm>=ctx.spec.closeAt&&!(ctx.run.alarm===2&&hasOil(ctx.state,57)))return {ok:false,reason:'警戒により店と交渉窓口が閉じています。市場を出ると警戒が落ち着きます。'};
   if(offer.kind!=='buy'&&ctx.persistent.paid.includes(offer.id))return {ok:false,reason:'すでに契約済みです。'};
   if(ctx.state.gold<offer.gold)return {ok:false,reason:`${offer.gold}G必要です。`};
   if(offer.kind==='escort'&&ctx.run.escort>0)return {ok:false,reason:'護衛はすでに同行しています。'};
