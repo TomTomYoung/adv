@@ -1,3 +1,4 @@
+import {lampSpec} from '../core/rare-lamps.js';
 import {actionsFor} from '../core/oil-actions.js';
 import {oils,oil} from '../core/oil-catalog.js';
 import {flameTitle,oilTitle} from '../core/flame.js';
@@ -105,9 +106,10 @@ export function fieldLamps({data,state:s},fire){
   const rows=s.personalLights.filter(l=>carriers.some(p=>p.id===l.owner)).map(l=>{
     const shared=l.owner===SHARED_BAG;
     const target=available.find(t=>t.actions.some(a=>a.intent.lamp===l.id));
-    return {id:l.id,name:lampItemName(s,l),owner:l.owner,shared,lit:l.lit,fuel:l.fuel,capacity:l.capacity,guard:l.guard??0,
-      effect:l.lit?[target?.effect??'普通の火',flameTitle(l)].filter(Boolean).join(' ＋ '):null,
-      description:l.lit?[effects?.[l.effect]?.description,oil(l.flame?.oil)?.effect].filter(Boolean).join('　'):null,nextOil:oilTitle(l),
+    const rare=lampSpec(l.item),origin=lampSpec(l.flame?.origin);
+    return {intrinsic:rare?.effect,id:l.id,name:lampItemName(s,l),owner:l.owner,shared,lit:l.lit,fuel:l.fuel,capacity:l.capacity,guard:l.guard??0,
+      effect:l.lit?[origin?.name??target?.effect??'普通の火',flameTitle(l)].filter(Boolean).join(' ＋ '):null,
+      description:l.lit?[origin?.effect??effects?.[l.effect]?.description,oil(l.flame?.oil)?.effect].filter(Boolean).join('　'):null,nextOil:oilTitle(l),
       oils:shared?[]:[...lampOils(l,target,reserve,bottles),...special.map(({o,c,count,reason})=>({
         key:o.id+':'+c.id,label:o.name,stock:c.name+'　'+count+'瓶',description:o.effect,amount:l.capacity-l.fuel,
         reason:reason||(l.oil===o.n&&l.fuel===l.capacity?'同じ油で満タンです。':''),

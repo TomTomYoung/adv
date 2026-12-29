@@ -32,6 +32,8 @@ function tick(ctx){
 export const terrainShift={createPersistent:s=>({phase:s.initial}),createRun:()=>({remaining:0,changes:0}),step:tick,plan,
   act(ctx,intent,p){if(p.phase){
     const f=kit(ctx.state).flags;
+    if(at(ctx.state,'region_9_f1'))f.stars1=true;
+    if(at(ctx.state,'region_9_f2'))f.stars2=true;
     if(at(ctx.state,'region_9_f1')&&ctx.persistent.phase==='west'&&p.phase.id==='east')f.returnEast=true;
     shift(ctx,p.phase);
   }else tick(ctx);},

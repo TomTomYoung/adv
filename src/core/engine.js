@@ -1,3 +1,4 @@
+import {rareEvidence} from './rare-lamps.js';
 import {fireAction} from './oil-actions.js';
 import {routeEvidence} from './oil-sources.js';
 import {kit,onArrival,walkFire,encounterModifier,oilPool} from './flame.js';
@@ -281,7 +282,13 @@ export class GameEngine {
       if(!environment.encounter&&pool?.length===0)return true;
       if(pool?.length){let roll=this.random()*pool.reduce((sum,e)=>sum+e.weight,0);encounter=pool.at(-1).encounter;for(const entry of pool){roll-=entry.weight;if(roll<0){encounter=entry.encounter;break;}}}
       encounter=environment.encounter??encounter;
-      if(!encounterStoryJourney(this,encounter))this.startBattle(encounter,{win:[],escape:[],lose:[]},{enemyScale:environment.enemyScale});
+      if(map.dungeon==='region_4'&&!environment.encounter){
+        const t=kit(this.state).trip;
+        if(t.forecast?.[map.id]&&pool?.some(r=>r.encounter===t.forecast[map.id]))encounter=t.forecast[map.id];
+        if(t.forecast)delete t.forecast[map.id];
+        const count=t.nextFight??={};count[map.id]=(count[map.id]??0)+1;
+      }
+      if(!encounterStoryJourney(this,encounter))this.startBattle(encounter,{win:[],escape:[],lose:[]},{enemyScale:environment.enemyScale,normal:true});
     } else if (this.data.incidents) {
       tryIncident(this,dungeonCell(this.data,this.state,map,x,y));
     }
@@ -335,7 +342,7 @@ export class GameEngine {
       finishInspection(this);
       if(changed&&intent.type!=='battle.mode.set')syncSkillGrowth(this);
       if(changed&&intent.type!=='battle.mode.set'&&!commandPrompt&&this.state.waiting?.type!=='command'){processFieldEvents(this);if(intent.type!=='battle')dungeonDanger(this);this.cue(this.data.presentation?.bindings.actions[intent.type]);}
-      if(changed){routeEvidence(this);balanceOil(this.data,this.state);}
+      if(changed){routeEvidence(this);rareEvidence(this);balanceOil(this.data,this.state);}
       return changed;
     }finally{this.dispatching=false;settleHoldings(this.data,this.state);}
   }

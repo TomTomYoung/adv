@@ -58,13 +58,13 @@ export function consumeFuel(v,p,seen,capacity){
 export function lightShape(d,s,v,radius,loc=s.location){
   const n=v.flame?.oil;
   const offset=({21:1,23:-1,30:2,41:3,42:-1})[n]??([17,28].includes(n)&&underwater(d,s,loc)?(n===17?-1:2):0);
-  return {radius:Math.max(1,radius+offset),intensity:8,...(n===4?{beam:delta[loc.facing]??delta.north}:{}),...(n===11?{centerBoost:2}:{})};
+  return {radius:Math.max(1,radius+offset),intensity:8,...(v.flame?.origin==='relic_lamp_2'?{onlyFront:delta[loc.facing]??delta.north}:{}),...(n===4?{beam:delta[loc.facing]??delta.north}:{}),...(n===11?{centerBoost:2}:{})};
 }
 export const insect=id=>/oil_beetle|moth|candle_bee|nectar_bee|mantis|silverfish/.test(id);
 export const animal=id=>/rat|soot_ball|torch_thief|beaver|drill_mole|moon_wolf/.test(id);
 export function encounterModifier(s){
   const ids=oilsNow(s),down=s.members.some(id=>s.actors[id].hp<=0);
-  return (ids.has(7)?1.5:1)*(ids.has(43)?.5:1)*(ids.has(54)&&down?.25:1);
+  return (hasLamp(s,2)&&!trip(s).revisited?.5:1)*(ids.has(7)?1.5:1)*(ids.has(43)?.5:1)*(ids.has(54)&&down?.25:1);
 }
 export function oilPool(d,s,pool,fallback){
   const ids=oilsNow(s);
@@ -85,6 +85,10 @@ export function walkFire(s,from){
   run.revisited=!!run.visits?.[point];
   (run.visits??={})[point]=true;
   delete run.shadow;
+  if(hasLamp(s,1)){
+    const knots=run.knots??={};
+    knots[point]??={...s.location,from:{...from}};
+  }
   for(const v of currentFires(s)){
     const f=v.flame;if(!f)continue;
     if(f.oil===32){
@@ -106,4 +110,13 @@ export function validFireState(s){
   const valid=v=>!v||((v.oil===undefined||!!oil(v.oil))&&(!v.flame||Number.isInteger(v.flame.oil)&&v.flame.oil>=0&&v.flame.oil<=60&&typeof v.flame.origin==='string'&&(!v.flame.trail||Array.isArray(v.flame.trail)&&v.flame.trail.length<=12)));
   const k=s.firecraft;
   return (!k||!!k.flags&&!!k.trip&&[k.flags,k.trip].every(x=>typeof x==='object'&&!Array.isArray(x)))&&(s.personalLights??[]).every(valid);
+}
+export const hasLamp=(s,n)=>currentFires(s).some(v=>v.flame?.origin==='relic_lamp_'+n);
+export function mirrorForecast(d,s,map,pool){
+  if(!pool?.length)return map.encounter;
+  const count=trip(s).nextFight?.[map.id]??0;
+  // Stable across redraw, save/restore and an empty round trip through the mirror.
+  let r=(((count+7)*2654435761)>>>0)/4294967296*pool.reduce((t,v)=>t+v.weight,0);
+  for(const row of pool){r-=row.weight;if(r<0)return row.encounter;}
+  return pool.at(-1).encounter;
 }

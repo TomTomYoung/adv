@@ -83,6 +83,7 @@ export function startBattle(engine,id,continuations,options={}){
   engine.state.records.battles++;
   engine.state.battle={...layout,recordedKills:[],encounter:id,round:1,enemies:encounter.enemies.map((id,i)=>Object.assign(scaledEnemy(engine.data.enemies[id],i,enemyScale),roles?.foes[i])),acted:[],turnQueue:null,turnIndex:0,guards:[],buffs:[],covers:[],analyzed:[],continuations:clone(continuations),log:[opening],musicBefore:engine.state.presentation.music};
   if(isFrontline(engine.state))for(const key of encounter.frontlineDown??[]){const u=frontlineUnits(engine.state).find(u=>unitKey(u)===key);u.hp=0;}
+  if(options.normal)engine.state.battle.normal=true;
   beginFireBattle(engine);
   engine.state.battle.classParticipants=captureClassParticipants(engine.data,engine.state);
   if(enemyScale!==1)engine.state.battle.enemyScale=enemyScale;

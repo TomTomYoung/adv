@@ -61,6 +61,7 @@ export function lampWindow(model,run,dismiss,selection,feedback,portrait){
     if(!lamp)return;
     const info=make('div','lamp-info');
     info.append(make('h3','',lamp.effect??'消灯中'));
+    if(lamp.intrinsic)info.append(make('p','','この灯具で点火　'+lamp.intrinsic));
     if(lamp.nextOil)info.append(make('p','lamp-user','次の点火　'+lamp.nextOil));
     if(lamp.description)info.append(make('p','',lamp.description));
     if(lamp.guard)info.append(make('p','lamp-protection','消火防止　あと'+lamp.guard+'回'));

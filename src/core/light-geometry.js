@@ -23,6 +23,7 @@ export function computeLightGrid(geometry,sources,boundaries={}){
     const r=source.radius+(source.beam?3:0),peak=source.intensity??MAX_LIGHT;
     for(let y=Math.max(0,source.y-r);y<=Math.min(grid.length-1,source.y+r);y++)for(let x=Math.max(0,source.x-r);x<=Math.min(grid[y].length-1,source.x+r);x++){
       const distance=Math.hypot(x-source.x,y-source.y);if(distance>r)continue;
+      if(source.onlyFront&&source.onlyFront[0]*(x-source.x)+source.onlyFront[1]*(y-source.y)!==distance)continue;
       const forward=source.beam&&source.beam[0]*(x-source.x)+source.beam[1]*(y-source.y)===distance;
       if(!forward&&distance>source.radius)continue;
       const reach=forward?r:source.radius;

@@ -1,4 +1,4 @@
-import {at,kit,progress,trip,persistent,running,spec,same,airPockets,current} from './flame.js';
+import {at,kit,progress,trip,persistent,running,spec,same,airPockets,current,hasLamp} from './flame.js';
 import {oil,oilId} from './oil-catalog.js';
 
 // Purchases and local jobs are explicit actions, never rewards for displaying a page.
@@ -37,6 +37,8 @@ export function recordVictory(g,b,result){
   if(result==='repel')kit(s).trip.shadow=current(s);
   if(result!=='win')return;
   const t=kit(s).trip;
+  const market=running(s).market;
+  if(b.normal&&market?.escort>0&&hasLamp(s,7))market.escort=Math.min(30,market.escort+5);
   quarry.forEach(([map,...types],i)=>{
     if(map===p.map&&b.enemies.some(e=>types.includes(e.id)&&e.hp<=0)){
       (t.harvest??={})[31+i]=current(s);
