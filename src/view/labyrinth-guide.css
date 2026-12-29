@@ -520,3 +520,94 @@ tr.picked {
 .encounter-rank { display:grid; grid-template-columns:2.5em minmax(0,1fr); align-items:center; gap:.45rem; }
 .encounter-rank > b { color:var(--muted); font-size:.82rem; }
 .encounter-rank .member { min-width:0; }
+
+/* Keep all catalogue destinations in the opening view, including narrow screens. */
+main > nav[aria-label="図鑑のページ"] {gap:0 19px; padding:6px 0}
+main > nav[aria-label="図鑑のページ"] a {padding:10px 2px 7px}
+.codex {scroll-margin-top:10px; color:var(--ink)}
+.codex a {color:#215a51;text-underline-offset:3px}
+.catalog-title,.catalog-summary,.folio-pager,.detail-nav,.folio-head,.codex-links {
+  display:flex;align-items:center;flex-wrap:wrap;gap:10px
+}
+.catalog-title {gap:16px;margin:21px 0 17px}
+.catalog-title h2,.folio-head h2 {margin:0}
+.result-count {font-variant-numeric:tabular-nums;font-size:.93rem;color:#765022}
+.finder {display:grid;grid-template-columns:1.7fr 1fr 1fr 1.15fr auto;align-items:end;gap:12px}
+.finder label {display:grid;gap:6px;min-width:0;font-size:.84rem;font-weight:600;color:var(--muted)}
+.finder :is(input,select) {min-width:0;width:100%;font-weight:400}
+.codex button,.detail-nav a {
+  border-radius:5px; border:1px solid #a2b1a7; background:#fffdf7; text-decoration:none;
+  padding:8px 13px; min-height:42px; cursor:pointer; font-weight:600; color:#214a40
+}
+.codex button:disabled {opacity:.42;cursor:default}
+.codex button:not(:disabled):hover,.detail-nav a:hover {background:#e1eae0}
+.catalog-summary {justify-content:space-between;margin:12px 0;min-height:28px}
+.catalog-status {font-size:.88rem;color:var(--muted)}
+.folio-pager {justify-content:center; gap:7px}
+.folio-grid + .folio-pager {margin:18px 0}
+.folio-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.codex .folio {
+  display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:1fr auto;
+  text-decoration:none; padding:14px 15px 0; column-gap:14px; row-gap:12px;
+  border:1px solid #c8cabe; box-shadow:0 2px 2px #192c2110; border-radius:7px; color:var(--ink);background:#fffef9;
+}
+.folio:hover,.folio:focus-visible {border-color:#7e693b;box-shadow:0 2px 7px #6f512733}
+.plate {
+  display:grid;place-items:center;align-self:start;width:58px;aspect-ratio:1;border-radius:8px;
+  background:#e5eae3;color:#2c604f;border:1px solid #2748321a;
+}
+.catalog-art {width:80%;height:80%}
+.plate.weapon {width:80px;background:radial-gradient(ellipse,#fff8df,#e8e3d2)}
+.plate.tier1 {background:radial-gradient(ellipse,#fff4de,#e8d4bc)}
+.plate.tier2 {background:radial-gradient(ellipse,#f1fffc,#c8e1dc)}
+.weapon .catalog-art {width:100%;height:100%}
+.plate.magic,.plate.field-magic {color:#625185;background:#eeebf5}
+.plate.field-skill {color:#336272;background:#deedf0}
+.plate.enemy {color:#914839;background:#f7e7dc}
+.folio-main {min-width:0;overflow-wrap:anywhere}
+.folio-main small {color:#67522e;font-size:.81rem;font-weight:600}
+.folio-main strong {display:block;line-height:1.32;font-size:1.08rem;margin:4px 0 6px}
+.folio-main .blurb {display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;color:#44594e;font-size:.89rem;line-height:1.55}
+.folio-tail {grid-column:1/-1;border-top:1px solid #dfdfd4;display:flex;align-items:center;justify-content:space-between;font-size:.87rem;min-height:40px;font-weight:600}
+.folio-tail:after {content:'›';font-size:1.25rem;color:var(--accent)}
+.detail-nav {margin:18px 0 12px}
+.detail-nav a:first-child {margin-right:auto;color:white;background:var(--ink)}
+.folio-detail {background:#fffef9;border:1px solid var(--line);border-radius:8px;overflow-wrap:anywhere}
+.folio-head {gap:20px;flex-wrap:nowrap;background:#e9ede4;padding:21px;border-bottom:1px solid var(--line)}
+.folio-head .plate {width:112px;flex:none;background-color:#fffdf7;align-self:center}
+.folio-head p,.folio-block p {margin:5px 0;line-height:1.68}
+.folio-head .stat-line {font-weight:600;margin-bottom:0;color:#725023}
+.folio-body {display:grid;grid-template-columns:1.1fr 1fr;gap:32px;padding:22px}
+.folio-body>div {min-width:0}
+.folio-block {margin-bottom:23px}
+.folio-block h3 {font-size:1.12rem;padding-bottom:8px;margin-bottom:11px;border-bottom:1px solid var(--line)}
+.route {padding:4px 0 13px}
+.route + .route {border-top:1px dashed var(--line);padding-top:12px}
+.route strong {color:#784c1d}
+.codex-links {gap:7px;margin:9px 0 2px}
+.codex-links a {border:1px solid #d2ded3;border-radius:4px;background:#f3f7f0;padding:6px 9px;font-size:.92rem}
+.subnote {color:#516458;font-size:.89rem}
+.sibling {display:grid;grid-template-columns:1fr 1.25fr auto;gap:6px;padding:8px 0;align-items:center;font-variant-numeric:tabular-nums}
+.sibling:has(b) {background:#e8efe5}
+@media(max-width:950px) {
+  .folio-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .finder {grid-template-columns:repeat(4,minmax(0,1fr))}
+  .finder .query {grid-column:1/-1}
+  .folio-body {gap:20px}
+}
+@media(max-width:680px) {
+  main > nav[aria-label="図鑑のページ"] {gap:0 13px;font-size:.89rem}
+  .folio-grid,.folio-body {grid-template-columns:minmax(0,1fr);gap:9px}
+  .folio-body,.folio-head {padding:14px;gap:12px}
+  .folio-head .plate {width:68px;align-self:flex-start}
+  .finder {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .catalog-title {margin:14px 0 10px}
+  .catalog-status {font-size:.8rem}
+  .catalog-summary,.detail-nav {gap:5px}
+  .codex button,.detail-nav a,.folio-pager select {font-size:.89rem;padding:8px}
+  .folio-pager {gap:4px}
+  .folio-main .blurb {-webkit-line-clamp:3}
+  .folio-body .codex-links a {padding:9px 8px}
+  .sibling {font-size:.89rem}
+  .folio-head h2 {font-size:1.35rem}
+}

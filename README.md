@@ -1,6 +1,8 @@
 # 灯帰りの迷宮
 
-[キャラ図鑑](labyrinth-guide.html#allies) ／ [魔物図鑑](labyrinth-guide.html#monsters) ／ [魔物編成](labyrinth-guide.html#enemies)
+[キャラ図鑑](labyrinth-guide.html#allies) ／ [魔物図鑑](labyrinth-guide.html#monsters) ／ [魔物編成](labyrinth-guide.html#enemies) ／ [クラス図鑑](labyrinth-guide.html#classes) ／ [武器図鑑](labyrinth-guide.html#weapons) ／ [スキル図鑑](labyrinth-guide.html#skills)
+
+武器図鑑では初期装備・購入・製作・魔物の宝箱から入手先を探せます。スキル図鑑では「仲間が習得」で魔物専用技や借りるだけの術を除外できます。[水切り剣](labyrinth-guide.html#weapons/exp_t2_sword)と[水門の魔法剣](labyrinth-guide.html#skills/watergate_spellblade)のように、武器と技の間を行き来できます。
 
 [クエスト攻略パーティー試遊](quest-party-playtest.html) ／ [想定と操作方法](doc/battle/QUEST_PARTY_PLAYTEST.md)。
 
