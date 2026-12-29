@@ -87,3 +87,17 @@ test('Loans, item effects and scripted monster actions do not count as party les
   assert.equal(arts.forge_crush.paths[0].links[0].id,'orc_10_smith');
   assert.ok(arts.slime_press.monsters.some(l=>l.id==='slime_25_abyss'));
 });
+
+test('Every exchange choice matches a ticket weapon and lists all four first victories',async()=>{
+  const script=async name=>JSON.parse(await readFile(new URL('../data/scripts/'+name+'.json',import.meta.url),'utf8')).scripts;
+  const k=await script('kagaribi'), d=await script('dungeon-systems');
+  const choices=k['kagaribi.weapon_exchange'].commands.find(c=>c.op==='choice').options;
+  const granted=choices.flatMap(c=>c.commands??[]).filter(c=>c.op==='item.give').map(c=>c.item);
+  const eligible=weapons.filter(w=>w.paths.some(p=>p.kind==='ticket'));
+  assert.deepEqual(eligible.map(w=>w.id).sort(),granted.sort());
+  const grantsTicket=v=>v&&typeof v==='object'&&((v.op==='item.give'&&v.item==='exp_t2_ticket')||Object.values(v).some(grantsTicket));
+  const bosses=Object.values({...k,...d}).filter(grantsTicket);
+  assert.equal(bosses.length,4);
+  for (const w of eligible) assert.equal(w.paths.find(p=>p.kind==='ticket').links.length,bosses.length);
+  assert.ok(matchesText(arms.exp_t2_sword,'引換券 水門獣 大剪定虫'));
+});

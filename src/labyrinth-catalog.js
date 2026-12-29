@@ -40,7 +40,7 @@ function tile(r,section) {
   const hint=r.type?r.stats.join('　'):r.effect.replace(/^MP\d+。/,'');
   info.append(el('span','blurb',hint));
   const path=r.paths[0];
-  const tail=r.type ? ('購入 '+r.price+'G'+(r.recipe?'　工賃 '+r.recipe.price+'G':r.initial.length?'　初期装備あり':'')+(r.drops.length?'　宝箱':''))
+  const tail=r.type ? ('購入 '+r.price+'G'+(r.recipe?'　工賃 '+r.recipe.price+'G':r.initial.length?'　初期装備あり':'')+(r.paths.some(p=>p.kind==='ticket')?'　引換券':'')+(r.drops.length?'　宝箱':''))
     : path.label+(r.paths.length>1?'　ほか'+(r.paths.length-1)+'件':'');
   n.append(badge(r),info,el('span','folio-tail',tail));
   return n;
@@ -125,7 +125,7 @@ function makeView(data,section) {
   q.placeholder=arms?'水切り剣、製作、アダ…':'閃光斬り、ニオ、毒…';
   form.append(el('label','query',arms?'武器名・入手先・装備者':'技名・効果・習得条件',q));
   const category=select(form,arms?'武器の系統':'種別',arms?Object.fromEntries(data.jobProfile.equipmentTypes.weapon.map(k=>[k,typeName(k)])):skillKinds);
-  const access=select(form,arms?'入手方法':'習得方法',arms?{initial:'初期装備',shop:'購入',craft:'製作',drop:'宝箱'}:{party:'仲間が習得',...routes});
+  const access=select(form,arms?'入手方法':'習得方法',arms?{initial:'初期装備',shop:'購入',ticket:'引換券',craft:'製作',drop:'宝箱'}:{party:'仲間が習得',...routes});
   const ownerOptions={};
   if (!arms) {
     for (const [id,a] of Object.entries(data.actors)) ownerOptions['actor:'+id]=a.name+'の固有技';
