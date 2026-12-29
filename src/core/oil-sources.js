@@ -28,7 +28,7 @@ export function mature(d,s,id,species){
 }
 export function markHarvest(ctx,p){
   const f=kit(ctx.state).flags;
-  for(const [id,species,key] of [['root_crossing','root_bridge','bridge'],['herb_bed','cool_spore','mushroom'],['nursery_bed','quiet_moss','moss']]){
+  for(const [id,species,key] of [['root_crossing','root_bridge','bridge'],['herb_bed','cool_spore','mushroom'],['nursery_bed','quiet_moss','moss'],['nursery_bed','cool_spore','herb']]){
     if(p.plot.id===id&&mature(ctx.data,ctx.state,id,species))f[key]=true;
   }
 }

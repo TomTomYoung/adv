@@ -43,6 +43,7 @@ export function mapSection(model,{onExpand,onLamps,compact=false}={}){
   const position=make('p','muted map-position',`現在地 (${d.location.x}, ${d.location.y})`);
   if(d.lowFuel)position.append(make('span','map-fuel-warning','燃料わずか'));
   section.append(header,light,position);
+  if(d.here?.some(o=>o.id?.startsWith('site_')))section.append(make('p','map-note',d.here.find(o=>o.id?.startsWith('site_')).name+' ／ 灯具で操作'));
   if(d.fireSight?.notes.length)section.append(make('p','map-note fire-reading',d.fireSight.notes.join(' ／ ')));
   if(d.fireSight?.views.length)section.append(make('p','map-note','灯具 → 油と採集 → 火に映る地図'));
   if(model.scouting?.recon)section.append(make('p','map-note',`${model.scouting.recon.name}は偵察中（あと${model.scouting.recon.remaining}歩）。`));

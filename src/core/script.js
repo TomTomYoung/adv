@@ -1,3 +1,4 @@
+import {itemHealing} from './flame.js';
 import {refillLamps} from './personal-lights.js';
 import {syncFrontFormation} from './battle-frontline.js';
 import {nextFormation} from './battle-formation.js';
@@ -112,7 +113,7 @@ export function pump(engine){
       case 'actor.heal':case 'actor.damage':case 'actor.restore_mp':{
         const ids=c.target==='party'?state.members:[v(c.target)];
         const amount=Math.floor(v(c.amount)*(c.op==='actor.damage'&&engine.trapContext()?engine.partyEffect('trapDamage'):1));
-        for(const id of ids){const actor=state.actors[id];if(!actor)throw new Error(`不明な隊員: ${id}`);const key=c.op==='actor.restore_mp'?'mp':'hp',max=engine.stats(id)[key];actor[key]=Math.max(0,Math.min(max,actor[key]+amount*(c.op==='actor.damage'?-1:1)));}
+        for(const id of ids){const actor=state.actors[id];if(!actor)throw new Error(`不明な隊員: ${id}`);const key=c.op==='actor.restore_mp'?'mp':'hp',max=engine.stats(id)[key];actor[key]=Math.max(0,Math.min(max,actor[key]+Math.floor(amount*(c.op==='actor.heal'&&frame.script.startsWith('item.')?itemHealing(state,actor,max):1))*(c.op==='actor.damage'?-1:1)));}
         if(state.members.every(id=>state.actors[id].hp<=0)){engine.defeat();return;}
         break;
       }

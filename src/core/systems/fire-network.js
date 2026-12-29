@@ -1,4 +1,4 @@
-import {kit,lightFire,copyFire,consumeFuel,trip,hasOil} from '../flame.js';
+import {kit,lightFire,copyFire,consumeFuel,trip,hasOil,siteFire} from '../flame.js';
 import {partyLamps,burningLamps,publishLamps,burnLamps,hasFlint,lampName,lampItemName} from '../personal-lights.js';
 import {oilStepSaved} from '../expedition-field.js';
 import {managesOil,oilFuelPlan} from '../expedition-oil.js';
@@ -44,11 +44,11 @@ export function fireEnvironment(ctx){
   for(const fixture of ctx.spec.fixtures){const flame=ctx.persistent.fixtures[fixture.id];if(burning(flame)&&reaches(ctx,fixture))active.push({id:fixture.id,effect:flame.effect??fixture.effect});}
   for(const fixture of ctx.data.maps[ctx.state.location.map].objects){if(!fixture.fire||!objectVisible(ctx.state,ctx.data.maps[ctx.state.location.map],fixture))continue;const status=ctx.state.objects[`${ctx.state.location.map}/${fixture.id}`]??fixture.initialState;if(fixture.fire.litStates.includes(status)&&reaches(ctx,{...fixture,map:ctx.state.location.map,radius:fixture.fire.radius}))active.push({id:fixture.id,effect:fixture.fire.effect});}
   if(ctx.state.personalLights){
-    for(const l of burningLamps(ctx.state))active.push({unwarded:l.flame?.origin?.startsWith('relic_lamp_')||false,id:l.id===1?'portable':'lamp-'+l.id,effect:ctx.spec.effects[l.effect]?l.effect:ctx.spec.portable.baseEffect});
+    for(const l of burningLamps(ctx.state))active.push({unwarded:l.flame?.origin?.startsWith('relic_lamp_')||l.flame?.origin?.startsWith('site_')&&!['site_11','site_21'].includes(l.flame.origin)||false,id:l.id===1?'portable':'lamp-'+l.id,effect:ctx.spec.effects[l.effect]?l.effect:ctx.spec.portable.baseEffect});
   }else if((ctx.state.inventory[ctx.spec.portable.item]??0)>0&&burning(ctx.run.portable))active.push({id:'portable',effect:ctx.run.portable.effect});
   active.sort((a,b)=>ctx.spec.effects[b.effect].priority-ctx.spec.effects[a.effect].priority||a.id.localeCompare(b.id,'en'));
   const strongest=active.length?ctx.spec.effects[active[0].effect]:null;
-  return {protected:hasOil(ctx.state,44)||active.some(a=>!a.unwarded&&ctx.spec.effects[a.effect].repels),sources:active,rate:strongest?.encounterRate??1,enemyScale:strongest?.enemyScale??1};
+  return {protected:!!siteFire(ctx.state,11)||hasOil(ctx.state,44)||active.some(a=>!a.unwarded&&ctx.spec.effects[a.effect].repels),sources:active,rate:strongest?.encounterRate??1,enemyScale:strongest?.enemyScale??1};
 }
 export function fireSkillPlan(data,state,actor,ability){
   const ctx=fireContext(data,state),spec=data.fieldAbilities?.[ability];

@@ -1,3 +1,4 @@
+import {siteSaveErrors} from './fire-sites.js';
 import {validFireState} from './flame.js';
 import {validIncidents} from './incidents.js';
 import {scaleForDarkness} from './battle-light.js';
@@ -420,7 +421,7 @@ export function validateSave(save,data){
   data=acceptedStoryRouteData(data,s);
   try{if(readSavedScenarioEdition(save)!==resolveScenarioEdition(data.scenarioEditions,data.scenarioEdition??'e1'))return ['記録と読込中のシナリオ版が一致しません'];}catch(error){return [error.message];}
   const revisionError=scenarioRevisionError(save,data);if(revisionError)return [revisionError];
-  errors.push(...personalLightErrors(data,s));
+  errors.push(...personalLightErrors(data,s),...siteSaveErrors(s));
   if(!errors.length&&!validFireState(s))errors.push('火と油の記録が不正です');
   if('level' in s||'xp' in s)fail('隊共通経験値の旧形式です');
   if(s.gameId!==data.game.id||s.contentVersion!==data.game.version||s.version!==1)fail('状態のバージョン不正');

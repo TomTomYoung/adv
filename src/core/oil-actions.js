@@ -1,3 +1,4 @@
+import {siteMenu,transferChoices} from './fire-sites.js';
 import {rareActions} from './rare-lamps.js';
 import {oil,oilId,oils} from './oil-catalog.js';
 import {offer} from './oil-sources.js';
@@ -36,6 +37,7 @@ export const actionsFor=(d,s,l)=>{
     if(!p.reason&&(n<41||n>50))exchange('この場所で入手','get:'+n,label,detail,options,buy);
     if(stock>0&&n<=20)exchange('料理','cook:'+n,name+' ／ '+other.split('。')[0],other+'　生存者全員に適用。次の戦闘への効果は一食分だけ。',{cost:{[id]:1,ration:1}},g=>cook(g,n));
   }
+  siteMenu(d,s,action,exchange);
   rareActions(d,s,exchange);
   repairs(d,s,action,exchange);
   const mirror=sourceOf(s,50),p=mirror?.flame.mirror;
@@ -140,7 +142,7 @@ export function fireAction(g,intent){
     if(from!=='shared')moveHolding(d,s,o.id,from,'shared');
     g.give(o.id,-1);l.oil=o.n;l.fuel=l.capacity;publishLamps(d,s);g.notify(o.name+'を給油。'+(l.lit?'現在の火はそのまま。':'')+'次の点火から有効です。');return true;
   }
-  const row=actionsFor(d,s,l).find(r=>r.key===intent.key);
+  const row=transferChoices(d,s,l).find(r=>r.key===intent.key)??actionsFor(d,s,l).find(r=>r.key===intent.key);
   if(!row||row.reason){if(row)g.notify(row.reason);return false;}
   row.apply(g);return true;
 }

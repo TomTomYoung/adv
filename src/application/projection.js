@@ -1,3 +1,4 @@
+import {siteMarkers} from '../core/fire-sites.js';
 import {lampTiming} from '../core/rare-lamps.js';
 import {fireSight} from './fire-sight.js';
 import {questLockReason} from '../core/quest-reception.js';
@@ -118,6 +119,7 @@ export function projectGame(engine){
   const routePanel=travel&&map?{kind:'world_routes',id:'world_routes',title:'国境への道',summary:`${travel.country} ／ 帰還先：${travel.returnAnchor}`,actions:[],cards:travel.actions.length?[{name:'この場所の通過口',text:'通過口から先も徒歩で進みます。帰還印は出発した拠点へ戻ります。',actions:travel.actions}]:[],markers:travel.markers}:null;
   const {systems,wall,floorArt,scenes}=projectDungeonEvents(engine,[...dungeonViews(d,s),expeditionView(d,s),routePanel].filter(Boolean).filter(v=>!map?.voxels||v.kind!=='waterworks'));objects.push(...systems.flatMap(system=>system.markers??[]),...trapMarkers(d,s));
   if(map)for(const location of Object.values(d.locations??{})){const entrance=location.dungeonEntrance;if(entrance?.map===map.id)objects.push({id:`interior:${location.id}`,name:location.name,x:entrance.x,y:entrance.y,kind:'door',glyph:glyphs.door,inInteractionRange:canInteractAt(d,s,entrance),open:false});}
+  if(map)objects.unshift(...siteMarkers(s));
   const current=map?objects.filter(o=>o.x===s.location.x&&o.y===s.location.y):[];
   const terrain=projectDungeonSurfaces(engine,systems);
   const feedbackTarget=t=>({...clone(t),image:d.assets.images[t.image]??null,

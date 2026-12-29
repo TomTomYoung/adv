@@ -1,3 +1,4 @@
+import {siteOf,transferChoices} from '../core/fire-sites.js';
 import {lampSpec} from '../core/rare-lamps.js';
 import {actionsFor} from '../core/oil-actions.js';
 import {oils,oil} from '../core/oil-catalog.js';
@@ -106,7 +107,7 @@ export function fieldLamps({data,state:s},fire){
   const rows=s.personalLights.filter(l=>carriers.some(p=>p.id===l.owner)).map(l=>{
     const shared=l.owner===SHARED_BAG;
     const target=available.find(t=>t.actions.some(a=>a.intent.lamp===l.id));
-    const rare=lampSpec(l.item),origin=lampSpec(l.flame?.origin);
+    const rare=lampSpec(l.item),origin=lampSpec(l.flame?.origin)??siteOf(l.flame?.origin);
     return {intrinsic:rare?.effect,id:l.id,name:lampItemName(s,l),owner:l.owner,shared,lit:l.lit,fuel:l.fuel,capacity:l.capacity,guard:l.guard??0,
       effect:l.lit?[origin?.name??target?.effect??'普通の火',flameTitle(l)].filter(Boolean).join(' ＋ '):null,
       description:l.lit?[origin?.effect??effects?.[l.effect]?.description,oil(l.flame?.oil)?.effect].filter(Boolean).join('　'):null,nextOil:oilTitle(l),
@@ -121,6 +122,7 @@ export function fieldLamps({data,state:s},fire){
         intent:{type:'inventory.transfer',item:l.item,from:l.owner,to:p.id,lamp:l.id}
       }))};
   });
+  for(const row of rows)if(!row.shared&&exploring)row.embers.unshift(...transferChoices(data,s,s.personalLights.find(v=>v.id===row.id)).map(({apply,...c})=>c));
   const workshop=actionsFor(data,s).map(({apply,...row})=>row);
-  return {rows,carriers,reserve,workshop,bottles:bottles.reduce((sum,p)=>sum+p.count,0),ember:fire?.ember};
+  return {rows,carriers,reserve,workshop,bottles:bottles.reduce((sum,p)=>sum+p.count,0),ember:fire?.ember??siteOf(s.firecraft?.ember?.flame.origin)?.name??lampSpec(s.firecraft?.ember?.flame.origin)?.name??oil(s.firecraft?.ember?.flame.oil)?.name??(s.firecraft?.ember?'普通の火':null)};
 }

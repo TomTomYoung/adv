@@ -1,3 +1,4 @@
+import {tickSites} from './fire-sites.js';
 import {rareEvidence} from './rare-lamps.js';
 import {fireAction} from './oil-actions.js';
 import {routeEvidence} from './oil-sources.js';
@@ -261,7 +262,7 @@ export class GameEngine {
     const effects=this.state.scouting?.effects,oilSaving=this.state.expedition?.oilSaving;
     try{
     const loc=this.state.location,{x,y}=point,z=point.z??0;
-    const from={...loc};collapseAfterLeaving(this,from,{...loc,x,y});loc.x=x;loc.y=y;if(this.map().voxels)loc.z=z;syncWorldStories(this);this.state.steps++;walkFire(this.state,from);this.eventCue('step');advanceCampRoute(this.state);if(!dungeonReplacesLight(this.data,this.state)&&!oilStepSaved(this)){
+    const from={...loc};collapseAfterLeaving(this,from,{...loc,x,y});loc.x=x;loc.y=y;if(this.map().voxels)loc.z=z;syncWorldStories(this);this.state.steps++;walkFire(this.state,from);tickSites(this);this.eventCue('step');advanceCampRoute(this.state);if(!dungeonReplacesLight(this.data,this.state)&&!oilStepSaved(this)){
       if(this.state.personalLights)burnLamps(this);else this.state.light=Math.max(0,this.state.light-1);
     }this.reveal();
     for(const id of this.state.members){const actor=this.state.actors[id];if(actor.hp<=0)continue;const max=this.stats(id);for(const status of actor.statuses)applyStatusClock(this.data,this.state,actor,status,'steps',max,{lethal:false});}
