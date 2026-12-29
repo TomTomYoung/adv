@@ -1,4 +1,5 @@
-import {at,kit,progress,trip,persistent,running,spec,same,airPockets,current,hasLamp} from './flame.js';
+import {statusLevel,removeStatus} from './status-effects.js';
+import {at,kit,progress,trip,persistent,running,spec,same,airPockets,current,hasLamp,siteFire,saltiest} from './flame.js';
 import {oil,oilId} from './oil-catalog.js';
 
 // Purchases and local jobs are explicit actions, never rewards for displaying a page.
@@ -28,7 +29,8 @@ export function mature(d,s,id,species){
 }
 export function markHarvest(ctx,p){
   const f=kit(ctx.state).flags;
-  for(const [id,species,key] of [['root_crossing','root_bridge','bridge'],['herb_bed','cool_spore','mushroom'],['nursery_bed','quiet_moss','moss'],['nursery_bed','cool_spore','herb']]){
+  if(mature(ctx.data,ctx.state,p.plot.id,'cool_spore'))f.mushroom=true;
+  for(const [id,species,key] of [['root_crossing','root_bridge','bridge'],['nursery_bed','quiet_moss','moss'],['nursery_bed','cool_spore','herb']]){
     if(p.plot.id===id&&mature(ctx.data,ctx.state,id,species))f[key]=true;
   }
 }
@@ -36,6 +38,20 @@ export function recordVictory(g,b,result){
   const s=g.state,p=s.location;if(!p)return;
   if(result==='repel')kit(s).trip.shadow=current(s);
   if(result!=='win')return;
+  if(siteFire(s,23)){
+    const v=saltiest(s);
+    if(v){v.salt--;g.log('塩晶の舌火が'+g.data.items[v.item].name+'の塩を1段階落とした。');}
+  }
+  if(siteFire(s,25))for(const id of s.members){
+    const a=s.actors[id];if(a.hp<=0||!a.statuses.includes('poison'))continue;
+    const level=statusLevel(a,'poison');
+    if(level===1)removeStatus(a,'poison');
+    else if(level===2){
+      delete a.statusLevels.poison;
+      if(!Object.keys(a.statusLevels).length)delete a.statusLevels;
+    }else a.statusLevels.poison--;
+    g.log('熱取り茸の冷火が'+g.data.actors[id].name+'の毒を1段階軽くした。');
+  }
   const t=kit(s).trip;
   const market=running(s).market;
   if(b.normal&&market?.escort>0&&hasLamp(s,7))market.escort=Math.min(30,market.escort+5);

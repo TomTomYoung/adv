@@ -1,4 +1,5 @@
-import {kit,progress,trip,persistent,at,same,consumeFuel,lightShape,lightFire,hasOil,copyFire} from './flame.js';
+import {mature} from './oil-sources.js';
+import {kit,progress,trip,persistent,running,saltiest,at,same,consumeFuel,lightShape,lightFire,hasOil,copyFire} from './flame.js';
 import {lightReaches} from './light-geometry.js';
 import {oils,oil} from './oil-catalog.js';
 import {partyLamps,fireRun,publishLamps,hasFlint,lampItemName} from './personal-lights.js';
@@ -18,7 +19,34 @@ export const artificial=[
   {"n":19,"name":"鋼打ちの足踏み炉","place":"鉄胎の機関廟 1層。修復装置の東隣（5, 3）","effect":"防御を選ぶと次の巡の通常攻撃が1.5倍になる。別の行動を選ぶと蓄えた力は消える。","source":"移送系統に通電し、修復装置の横の踏み板を一度踏む。留め金が掛かり、以後は配電を変えても使える。","map":"region_8_f1","x":5,"y":3},
   {"n":20,"name":"東西二星の観測灯","place":"星欠けの地下観測所 1層。天球儀の南隣から東へ5マス（6, 3）","effect":"点火時に東星なら味方の命中率が15ポイント、西星なら素早さが15％上がる。点火後に星を替えても火は変わらない。","source":"天球儀を東星と西星に合わせ、それぞれの配置で観測灯を調べる。二枚のレンズがそろうと火口が開く。","map":"region_9_f1","x":6,"y":3},
 ];
-export const sites=artificial;
+export const natural=[
+  {"n":21,"name":"青火の噴き口","place":"篝火の迷宮 6F 旧炭焼き場。青銅火台と赤鉄火台の中間（6, 5）","effect":"「くらがり避け」。味方の火属性攻撃のダメージが20％増す。","source":"岩の裂け目から湧くガスが青く燃え続ける。搬出口の掛け金を外すと風が通り、外へなびいた火先から採れる。","map":"kagaribi_kilns","x":6,"y":5},
+  {"n":22,"name":"葦芯の水灯り","place":"灯守の地下水道 2F 第一水路。荷揚げ場側の水密扉から西へ3マス（6, 1）","effect":"水に沈んだ通路を照らすと、その区画の水を抜ける給排水盤の階と位置が地図に出る。","source":"1Fで第一水路を排水する。水が引くと、茎に油を蓄えた白葦の穂が水面に出て灯る。穂先から火を分けてもらう。","map":"region_1_canal_a","x":6,"y":1},
+  {"n":23,"name":"塩晶の舌火","place":"塩哭きの廃坑 8F 割晶坑。作業記録の北隣（5, 2）","effect":"戦闘に勝つたび、装備中で最も塩の多い1点から塩を1段階落とす。食べられた装備は戻らない。","source":"塩の付いた装備1点を結晶にかざす。塩を1段階吸った結晶から白い火が伸びる。火を採ると結晶は閉じる。","map":"region_2_f8","x":5,"y":2},
+  {"n":24,"name":"蜜吸いの灯花","place":"根喰みの地下庭園 6F 蜜の回廊。北の誘引床の東隣（4, 1）","effect":"虫を含む通常編成の抽選重みが2倍になる。第1巡だけ、虫に対する味方の命中率が30ポイント上がる。","source":"北の誘引床で赤蜜花を育て、収穫前に隣の野花を調べる。虫が花粉を運ぶと、おしべに灯る火を採れる。","map":"region_3_f6","x":4,"y":1},
+  {"n":25,"name":"熱取り茸の冷火","place":"根喰みの地下庭園 9F 薬草温室。覚え書きの西隣（6, 3）","effect":"戦闘に勝つと、生きている味方全員の「毒」が1段階軽くなる。代わりに照明半径が1マス縮む。","source":"植床で解熱胞子を育てて収穫する。地下の菌糸が熱を吸うと壁の茸が青白く灯る。傘の裏から採る。","map":"region_3_f9","x":6,"y":3},
+  {"n":26,"name":"鏡石の逆さ火","place":"鏡沈みの礼拝堂 2層。入口の鏡の南隣（1, 3）","effect":"味方1人に向けられた最初の通常攻撃を、逆さに映った本人の影が受けて砕ける。種火一つにつき1回。","source":"1層の告解室の鏡から渡る。鏡の南隣ですべての灯具を消すと、足元の鏡石にだけ残った炎をすくえる。","map":"region_4_f2","x":1,"y":3},
+  {"n":27,"name":"泡吐き珊瑚の火","place":"黒潮の沈没城 2層。西の通路、残存空気2の北2マス（3, 9）","effect":"水中を4歩進むごとに泡が弾けて空気を1補う。上限36。戦闘中は泡が出ない。","source":"空気が残り10以下になると、息を求める者に反応して珊瑚が開く。枝の間の泡に包まれた火を採る。","map":"region_7_f2","x":3,"y":9},
+  {"n":28,"name":"星喰い石の尾火","place":"星欠けの地下観測所 2層。天球儀から東へ4マス、南へ3マス（5, 5）","effect":"味方の通常攻撃が外れるたび星が一つ灯る。次に味方の通常攻撃が当たると、星1個につきダメージが25％増す。上限3個。命中か戦闘終了で消える。","source":"天球儀を西星に合わせる。壁の切れ目から星明かりを吸い込んだ隕石に、尾を引く火が現れる。尾の先を調べる。","map":"region_9_f2","x":5,"y":5},
+  {"n":29,"name":"帰らずの鬼火","place":"帰還者の深淵 1層。補給の箱から東へ6マス、東向きの流れの中（8, 3）","effect":"逆行による弱体化を実際より1重少なく扱う。蓄積自体は残り、消火すると元の強さの呪いに戻る。","source":"東隣から流れに逆らって西へ1歩戻る。自分の足跡に重なった帰還者の足跡から、後ろ向きに揺れる火を採る。","map":"region_10_f1","x":8,"y":3},
+  {"n":30,"name":"巨獣の息継ぎ穴","place":"巨獣上の移動集落 乗降台から東へ4マス、南へ2マス。巨獣の背の溝（5, 3）","effect":"巨獣の呼吸に合わせ、戦闘の偶数巡の終わりに生きている味方全員のHPを最大値の5％ずつ回復する。","source":"巨獣の背にある呼吸孔から熱い息と火の粉が出る。背が平らな間に穴を調べ、吐息に乗った火を採る。","map":"moving_village_f1","x":5,"y":3},
+];
+export const sites=[...artificial,...natural];
+export function naturalReason(d,s,a){
+  switch(a.n){
+    case 21:return s.flags.kagaribi?.kilnGate?'':'搬出口の掛け金を外してください。';
+    case 22:return persistent(s,'region_1').water?.controls.upper_gate===false?'':'第一水路を排水してください。';
+    case 23:return trip(s).crystal?'結晶は閉じています。次の遠征で開きます。':saltiest(s)?'':'塩の付いた装備が必要です。';
+    case 24:return mature(d,s,'nectar_bed','red_nectar')?'':'北の植床に収穫前の赤蜜花が必要です。';
+    case 25:return progress(s).mushroom?'':'植床で解熱胞子を収穫してください。';
+    case 26:return trip(s).lastMirror!=='mirror_1_2'?'告解室の鏡から渡ってください。':partyLamps(s).some(l=>l.lit)?'全員の灯具を消してください。':'';
+    case 27:return running(s).air?.air<=10?'':'残り空気10以下で珊瑚が開きます。';
+    case 28:return phase(s)==='west'?'':'天球儀を西星に合わせてください。';
+    case 29:return trip(s).footprint?'':'東隣から西へ1歩戻ってください。';
+    case 30:return persistent(s,'moving_village').terrain?.phase==='level'?'':'巨獣の背が平らになるのを待ってください。';
+  }
+}
+const shining=(d,s,a)=>a.n>=21?!naturalReason(d,s,a):!!placed(s,a.n)?.lit;
 export const siteOf=origin=>sites.find(a=>'site_'+a.n===origin);
 export const placed=(s,n)=>s.firecraft?.sites?.[n];
 const phase=s=>persistent(s,'region_9').terrain?.phase;
@@ -57,15 +85,15 @@ function parts(s,action){
   part(17,here('region_6_f1',1,4)&&persistent(s,'region_6').market?.paid.includes('barter_1'),'pass','横道で通行札を拾う');
   part(18,here('region_7_f1',1,13),'plug','空気溜まりで鐘の栓を拾う');
 }
-export function siteMarkers(s){
+export function siteMarkers(d,s){
   if(!s.location)return [];
   return sites.filter(a=>a.map===s.location.map&&s.discovered[a.map]?.includes(a.x+','+a.y)).map(a=>({
-    id:'site_'+a.n,name:a.name,x:a.x,y:a.y,kind:'brazier',glyph:placed(s,a.n)?.lit?'灯':'台',lit:!!placed(s,a.n)?.lit,inInteractionRange:same(a,s.location)
+    id:'site_'+a.n,name:a.name,x:a.x,y:a.y,kind:'brazier',glyph:a.n>=21?'火':placed(s,a.n)?.lit?'灯':'台',lit:shining(d,s,a),inInteractionRange:same(a,s.location)
   }));
 }
 export function fixedLights(d,s){
-  return sites.filter(a=>a.map===s.location?.map&&placed(s,a.n)?.lit).map(a=>({
-    id:'site_'+a.n,...loc(a),z:0,...lightShape(d,s,placed(s,a.n),3,a)
+  return sites.filter(a=>a.map===s.location?.map&&shining(d,s,a)).map(a=>({
+    id:'site_'+a.n,...loc(a),z:0,...(a.n>=21?{radius:2,intensity:8}:lightShape(d,s,placed(s,a.n),3,a))
   }));
 }
 function updateRange(d,v){
@@ -86,13 +114,25 @@ export function tickSites(g){
     }
   }
 }
-const explain=v=>[siteOf(v?.flame?.origin)?.name??v?.flame?.origin,oil(v?.flame?.oil)?.name,v?.flame?.phase==='west'?'西星':v?.flame?.phase==='east'?'東星':''].filter(Boolean).join(' ＋ ');
+export const explainFire=v=>[siteOf(v?.flame?.origin)?.name??v?.flame?.origin,oil(v?.flame?.oil)?.name,v?.flame?.phase==='west'?'西星':v?.flame?.phase==='east'?'東星':''].filter(Boolean).join(' ＋ ');
 export function siteMenu(d,s,action,exchange){
   parts(s,action);
+  for(const a of natural){
+    const here=same(a,s.location),detail=[a.place,a.effect,a.source].join('　');
+    action('天然火台','wildGuide:'+a.n,a.name,detail,here?'「足元の火台」で採火できます。':'現地の灯具管理で採火できます。');
+    if(!here)continue;
+    const lamps=partyLamps(s);
+    if(!lamps.length)action('足元の火台','empty:'+a.n,a.name,detail,'隊員に灯具を持たせてください。');
+    for(const l of lamps){
+      const row=transferChoices(d,s,l).find(r=>r.key==='wild:'+a.n);
+      action('足元の火台','take:'+a.n+':'+l.id,a.name+' → '+d.actors[l.owner].name+' ／ '+lampItemName(s,l),
+        row.description+'　'+a.source,row.reason,row.apply);
+    }
+  }
   for(const a of artificial){
     const v=placed(s,a.n),here=same(a,s.location),key='site:'+a.n+':',title=a.name+' ／ ';
     const detail=[a.place,a.effect,a.source].join('　');
-    const stock=v?(v.lit?'点灯 '+explain(v):'消灯')+'　'+v.fuel+'/'+v.capacity:'未復旧';
+    const stock=v?(v.lit?'点灯 '+explainFire(v):'消灯')+'　'+v.fuel+'/'+v.capacity:'未復旧';
     const ready=unlock(s,a);
     const pay=a.n===14?{medicinal_leaf:1}:{};
     if(!here||v)action('人工火台',key+'guide',title+stock,detail,here?'「足元の火台」から操作できます。':'現地で操作できます。');
@@ -127,7 +167,7 @@ export function siteMenu(d,s,action,exchange){
         if(!attemptIgnition(g))return;
         v.lit=true;v.effect=a.n===11?'ward':'ordinary';delete v.expired;
         lightFire(v,'site_'+a.n,a.n===20?{phase:phase(s)}:{});updateRange(d,v);
-        g.eventCue('light');g.notify(explain(v)+'が灯りました。');
+        g.eventCue('light');g.notify(explainFire(v)+'が灯りました。');
       }
       signalFieldChange(d,s,'light');
     });
@@ -143,11 +183,26 @@ export function transferChoices(d,s,l){
     if(to.map)updateRange(d,to);
     signalFieldChange(d,s,'light');publishLamps(d,s);
   }
+  if(here?.n>=21){
+    const cost=here.n===23&&saltiest(s);
+    const detail=here.name+' ／ '+here.effect+'　灯具の燃料を使います。'+(cost?'　'+d.items[cost.item].name+'の塩を1消費。':'');
+    add('wild:'+here.n,'天然火台から採火',detail,naturalReason(d,s,here)||deny,g=>{
+      if(!attemptIgnition(g))return;
+      const flame={origin:'site_'+here.n,oil:0};
+      if(cost){cost.salt--;kit(s).trip.crystal=true;}
+      if(here.n===26){
+        const k=kit(s);
+        flame.mirrorId=k.mirrors=(k.mirrors??0)+1;
+      }
+      move({effect:here.n===21?'ward':'ordinary',flame},l);
+      g.eventCue('light');g.notify(here.name+'から'+lampItemName(s,l)+'に採火しました。');
+    });
+  }
   if(v){
     const old=!v.lit&&v.expired&&hasOil(s,53),source=old?v.expired:v;
-    if(v.lit||old)add('adopt:'+here.n,old?'残り火を採る':'火台から採火',explain(source)+' → '+lampItemName(s,l)+'。現在の油を燃料として使います。',deny,g=>{
+    if(v.lit||old)add('adopt:'+here.n,old?'残り火を採る':'火台から採火',explainFire(source)+' → '+lampItemName(s,l)+'。現在の油を燃料として使います。',deny,g=>{
       if(!attemptIgnition(g))return;
-      move(source,l);if(old)delete v.expired;g.notify(explain(l)+'を灯具に移しました。');
+      move(source,l);if(old)delete v.expired;g.notify(explainFire(l)+'を灯具に移しました。');
     });
     if(!v.lit)add('give:'+here.n,'火台へ移火',lampItemName(s,l)+' → '+here.name+'。火の効果を引き継ぎます。',!l.lit?'点灯した灯具を選んでください。':!v.fuel?'火台を給油してください。':ignitionReason(d,s),g=>{
       if(!attemptIgnition(g))return;
@@ -159,7 +214,7 @@ export function transferChoices(d,s,l){
       kit(s).ember={effect:l.effect,flame:copyFire(l)};g.notify('種火を採りました。');
     });
     const ember=s.firecraft?.ember;
-    if(ember&&!l.lit)add('moveEmber','種火を移す',explain(ember)+' → '+lampItemName(s,l),deny,g=>{
+    if(ember&&!l.lit)add('moveEmber','種火を移す',explainFire(ember)+' → '+lampItemName(s,l),deny,g=>{
       if(!attemptIgnition(g))return;
       move(ember,l);delete kit(s).ember;g.notify('種火を移しました。');
     });
@@ -170,7 +225,7 @@ export function siteSaveErrors(s){
   const all=s.firecraft?.sites;if(all===undefined)return [];
   if(!all||typeof all!=='object'||Array.isArray(all))return ['火台の記録が不正です。'];
   for(const [id,v] of Object.entries(all)){
-    const a=sites.find(a=>String(a.n)===id);
+    const a=artificial.find(a=>String(a.n)===id);
     if(!a||!same(a,v)||v.capacity!==90||!Number.isInteger(v.fuel)||v.fuel<0||v.fuel>90||typeof v.lit!=='boolean'||v.lit&&(!v.fuel||!v.flame||!Array.isArray(v.reach)))return ['火台の座標または燃料が不正です。'];
   }
   return [];

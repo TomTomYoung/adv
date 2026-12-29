@@ -1,5 +1,6 @@
+import {artificial,placed,explainFire} from '../core/fire-sites.js';
 import {floorBattlePool} from '../core/battle-modes.js';
-import {hasLamp,mirrorForecast,oilPool,underwater} from '../core/flame.js';
+import {siteFire,hasLamp,mirrorForecast,oilPool,underwater} from '../core/flame.js';
 import {currentFires,trip,delta,spec,persistent,running,same,airPockets,oilsNow} from '../core/flame.js';
 import {trapDisabled,trapsOnFloor} from '../core/scouting.js';
 import {occurrencePolicy} from '../core/event-occurrence.js';
@@ -121,7 +122,9 @@ export function fireSight(g,terrain){
   if(on(47)||on(58)&&r.air?.air<=10){
     const targets=airPockets(d,s).filter(q=>here(q)&&(on(58)||known(q))),path=paths(g,p,targets);
     if(path.length){
-      const need=path.slice(1,-1).filter(q=>a.air.water.some(t=>same(t,q))).length;
+      const steps=path.slice(1,-1).filter(q=>a.air.water.some(t=>same(t,q))).length;
+      const coral=siteFire(s,27);
+      const need=steps*a.air.perStep-(coral?Math.floor((steps+(coral.flame.bubbles??0))/4):0);
       notes.push('空気補給まで '+(path.length-1)+'歩 ／ 必要な空気 '+need);
       if(on(58)&&r.air.air<=10)for(const q of path.slice(1))mark(q,'息','水夫の案内','#74dfff');
     }else notes.push('既知の空気補給地点なし');
@@ -129,9 +132,15 @@ export function fireSight(g,terrain){
   if(on(52)||on(53)){
     const context=fireContext(d,s);
     const unlit=(context?.spec.fixtures??[]).filter(f=>here(f)&&!context.persistent.fixtures[f.id].lit);
+    for(const q of artificial.filter(here)){
+      const v=placed(s,q.n);
+      if(!v||v.lit)continue;
+      unlit.push(q);
+      if(on(53)&&lit(q)&&v.expired)notes.push(q.name+'の残り火 ／ '+explainFire(v.expired));
+    }
     if(on(52))for(const t of paths(g,p,unlit).slice(1))mark(t,'·','巡灯夫の足跡');
     if(on(53))for(const f of unlit.filter(lit)){
-      const expired=context.persistent.fixtures[f.id].expired;
+      const expired=context?.persistent.fixtures[f.id]?.expired;
       if(expired)notes.push(f.name+'の残り火 ／ '+context.spec.effects[expired.effect].name);
     }
   }
@@ -139,6 +148,16 @@ export function fireSight(g,terrain){
     const entry=trip(s).entry,path=paths(g,p,[entry]);
     notes.push('★ この階の入口 '+(direction(p,entry)||'現在地')+' '+(path.length?(path.length-1)+'歩':'経路なし'));
     mark(entry,'★','入口');
+  }
+  if(siteFire(s,22))for(const link of a.connections?.links??[]){
+    const side=connectionSide(link,p.map);
+    if(!side||!lit(side.from))continue;
+    const zone=a.water?.zones?.find(q=>q.map===side.to.map);
+    if(!zone||!saved.water.controls[zone.control])continue;
+    for(const c of a.water.controls.filter(q=>q.id===zone.control)){
+      mark(c,'排',c.name,'#8ddfff');
+      notes.push(c.name+' ／ '+d.maps[c.map].name+'（'+c.x+', '+c.y+'）');
+    }
   }
   if(hasLamp(s,1))for(const q of Object.values(trip(s).knots??{}))if(here(q)){
     const ways=Object.values(delta).filter(([x,y])=>m.tiles[q.y+y]?.[q.x+x]==='.').length;
@@ -168,8 +187,9 @@ export function fireSight(g,terrain){
   if(hasLamp(s,8)&&r.air){
     const next={map:p.map,x:p.x+dx,y:p.y+dy};
     if(underwater(d,s,next)){
-      const air=r.air.air-a.air.perStep-(s.firecraft?.sealed?0:a.air.perBattle);
-      notes.push('前進後の水中戦　安全に戦えるのは '+Math.max(0,Math.floor((air-1)/a.air.perRound))+'巡');
+      const bubble=siteFire(s,27)?.flame.bubbles===3?1:0;
+      const air=r.air.air-a.air.perStep+bubble-(s.firecraft?.sealed?0:a.air.perBattle);
+      notes.push('前進後の水中戦　安全に戦えるのは '+Math.max(0,Math.floor((air-1)/(siteFire(s,18)?1:a.air.perRound)))+'巡');
     }else notes.push(airPockets(d,s).some(q=>same(q,next))?'正面で空気を補給できる':'正面は水中の通路ではない');
   }
   if(hasLamp(s,10)){

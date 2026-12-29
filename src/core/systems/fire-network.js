@@ -48,7 +48,7 @@ export function fireEnvironment(ctx){
   }else if((ctx.state.inventory[ctx.spec.portable.item]??0)>0&&burning(ctx.run.portable))active.push({id:'portable',effect:ctx.run.portable.effect});
   active.sort((a,b)=>ctx.spec.effects[b.effect].priority-ctx.spec.effects[a.effect].priority||a.id.localeCompare(b.id,'en'));
   const strongest=active.length?ctx.spec.effects[active[0].effect]:null;
-  return {protected:!!siteFire(ctx.state,11)||hasOil(ctx.state,44)||active.some(a=>!a.unwarded&&ctx.spec.effects[a.effect].repels),sources:active,rate:strongest?.encounterRate??1,enemyScale:strongest?.enemyScale??1};
+  return {protected:!!siteFire(ctx.state,11)||!!siteFire(ctx.state,21)||hasOil(ctx.state,44)||active.some(a=>!a.unwarded&&ctx.spec.effects[a.effect].repels),sources:active,rate:strongest?.encounterRate??1,enemyScale:strongest?.enemyScale??1};
 }
 export function fireSkillPlan(data,state,actor,ability){
   const ctx=fireContext(data,state),spec=data.fieldAbilities?.[ability];
