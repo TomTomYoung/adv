@@ -1,23 +1,11 @@
 name: Validate q087 wish ticket in Chromium
 on:
-  pull_request:
-    paths:
-      - 'src/**'
-      - 'data/**'
-      - 'authoring/editions/e2/oddland/observatory-first.mjs'
-      - 'authoring/relocated-character-art.mjs'
-      - 'tools/build-observatory-quests.mjs'
-      - 'tools/browser-wish-ticket-cast-smoke.mjs'
-      - 'tools/wish-ticket-art-fixtures.mjs'
-      - 'tools/character-art-browser.mjs'
-      - 'tests/wish-ticket-cast.test.mjs'
-      - 'tests/fixtures/e2-q087-before-cast.json'
-      - 'assets/images/**'
-      - '.github/workflows/q087-cast.yml'
   workflow_dispatch:
-concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  workflow_call:
+    inputs:
+      mode:
+        type: string
+        required: true
 permissions:
   contents: read
 jobs:

@@ -1,26 +1,11 @@
 name: Validate q051 change-counter routes in Chromium
 on:
-  pull_request:
-    paths:
-      - 'src/**'
-      - 'data/**'
-      - 'authoring/editions/e2/story-q051.mjs'
-      - 'tools/build-scenario-editions.mjs'
-      - 'tools/build-q051-world-route.mjs'
-      - 'tools/build-companion-edition.mjs'
-      - 'tools/preserved-world-quest.mjs'
-      - 'tools/browser-q051-world-route-smoke.mjs'
-      - 'tools/q051-world-route-fixtures.mjs'
-      - 'tools/character-art-browser.mjs'
-      - 'tools/measure-change-counter.mjs'
-      - 'playtests/quest-parties.json'
-      - 'tests/q051-*.mjs'
-      - 'tests/helpers.mjs'
-      - '.github/workflows/q051-world-route.yml'
   workflow_dispatch:
-concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  workflow_call:
+    inputs:
+      mode:
+        type: string
+        required: true
 permissions:
   contents: read
 jobs:

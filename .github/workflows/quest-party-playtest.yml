@@ -1,26 +1,15 @@
 name: Quest party playtest
 on:
-  pull_request:
-    paths:
-      - 'tools/ci-scope.mjs'
-      - '.github/actions/ci-plan/**'
-      - '.github/actions/ci-record/**'
-      - 'playtests/quest-parties.json'
-      - 'quest-party-playtest.html'
-      - 'src/application/quest-playtest.js'
-      - 'src/quest-party-playtest.js'
-      - 'src/core/loader.js'
-      - 'src/core/read-content-json.js'
-      - 'src/view/quest-playtest.css'
-      - 'tools/browser-quest-party-smoke.mjs'
-      - 'tests/quest-playtest.test.mjs'
-      - '.github/workflows/quest-party-playtest.yml'
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      mode:
+        type: string
+        required: true
 permissions:
   contents: read
-concurrency:
-  group: quest-party-playtest-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: true
+env:
+  CI_FULL: ${{ inputs.mode == 'full' }}
 jobs:
   browser:
     runs-on: ubuntu-24.04
@@ -55,7 +44,7 @@ jobs:
           path: /tmp/adv-quest-party-browser
           retention-days: 7
       - name: Remember successful inputs
-        if: success() && steps.ci.outputs.run == 'true' && github.event_name != 'workflow_dispatch'
+        if: success() && env.CI_FULL != 'true' && steps.ci.outputs.run == 'true' && github.event_name != 'workflow_dispatch'
         uses: ./.github/actions/ci-record
         with:
           key: ${{ steps.ci.outputs.key }}

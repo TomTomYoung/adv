@@ -1,26 +1,11 @@
 name: Validate q030 root-morning routes in Chromium
 on:
-  pull_request:
-    paths:
-      - 'src/**'
-      - 'data/**'
-      - 'authoring/editions/e2/story-q030.mjs'
-      - 'tools/build-scenario-editions.mjs'
-      - 'tools/build-q030-world-route.mjs'
-      - 'tools/build-companion-edition.mjs'
-      - 'tools/preserved-world-quest.mjs'
-      - 'tools/browser-q030-world-route-smoke.mjs'
-      - 'tools/q030-world-route-fixtures.mjs'
-      - 'tools/character-art-browser.mjs'
-      - 'tools/measure-root-morning.mjs'
-      - 'playtests/quest-parties.json'
-      - 'tests/q030-*.mjs'
-      - 'tests/helpers.mjs'
-      - '.github/workflows/q030-world-route.yml'
   workflow_dispatch:
-concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  workflow_call:
+    inputs:
+      mode:
+        type: string
+        required: true
 permissions:
   contents: read
 jobs:

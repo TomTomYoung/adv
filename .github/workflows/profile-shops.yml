@@ -1,39 +1,13 @@
 name: Profile resistances and separate shops
 on:
-  pull_request:
-    paths:
-      - 'src/application/character-*.js'
-      - 'src/application/projection.js'
-      - 'src/application/inventory-projection.js'
-      - 'src/application/world-projection.js'
-      - 'src/core/shops.js'
-      - 'src/core/inventory.js'
-      - 'src/core/expedition*.js'
-      - 'src/core/buffs.js'
-      - 'src/core/wet.js'
-      - 'src/core/status-effects.js'
-      - 'src/view/character-profile.js'
-      - 'src/view/inventory-view.js'
-      - 'src/view/view.js'
-      - 'src/view/scene-view.js'
-      - 'src/view/*style.css'
-      - 'data/actors.json'
-      - 'data/items.json'
-      - 'data/shops.json'
-      - 'data/locations.json'
-      - 'data/expedition.json'
-      - 'data/buffs.json'
-      - 'data/statuses.json'
-      - 'data/scenario-editions.json'
-      - 'data/scenario-editions/e2/*geography.json'
-      - 'tools/browser-profile-shops-smoke.mjs'
-      - '.github/workflows/profile-shops.yml'
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      mode:
+        type: string
+        required: true
 permissions:
   contents: read
-concurrency:
-  group: profile-shops-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: true
 jobs:
   browser:
     runs-on: ubuntu-24.04

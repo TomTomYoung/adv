@@ -1,26 +1,11 @@
 name: Validate q019 mine-scale routes in Chromium
 on:
-  pull_request:
-    paths:
-      - 'src/**'
-      - 'data/**'
-      - 'authoring/editions/e2/story-q019.mjs'
-      - 'tools/build-oddland-geography.mjs'
-      - 'tools/build-q019-world-route.mjs'
-      - 'tools/preserved-world-quest.mjs'
-      - 'tools/browser-q019-world-route-smoke.mjs'
-      - 'tools/q019-world-route-fixtures.mjs'
-      - 'tools/character-art-browser.mjs'
-      - 'tools/measure-mine-scale.mjs'
-      - 'playtests/quest-parties.json'
-      - 'tests/q019-*.mjs'
-      - 'tests/mine-world-travel.mjs'
-      - 'assets/images/**'
-      - '.github/workflows/q019-world-route.yml'
   workflow_dispatch:
-concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  workflow_call:
+    inputs:
+      mode:
+        type: string
+        required: true
 permissions:
   contents: read
 jobs:

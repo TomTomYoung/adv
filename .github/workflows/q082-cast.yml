@@ -1,23 +1,11 @@
 name: Validate q082 star bottle in Chromium
 on:
-  pull_request:
-    paths:
-      - 'src/**'
-      - 'data/**'
-      - 'authoring/editions/e2/oddland/observatory-first.mjs'
-      - 'authoring/relocated-character-art.mjs'
-      - 'tools/build-observatory-quests.mjs'
-      - 'tools/browser-star-bottle-cast-smoke.mjs'
-      - 'tools/star-bottle-art-fixtures.mjs'
-      - 'tools/character-art-browser.mjs'
-      - 'tests/star-bottle-cast.test.mjs'
-      - 'tests/fixtures/e2-q082-before-cast.json'
-      - 'assets/images/**'
-      - '.github/workflows/q082-cast.yml'
   workflow_dispatch:
-concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  workflow_call:
+    inputs:
+      mode:
+        type: string
+        required: true
 permissions:
   contents: read
 jobs:

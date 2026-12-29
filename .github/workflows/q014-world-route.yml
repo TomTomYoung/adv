@@ -1,25 +1,11 @@
 name: Validate q014 return-cart routes in Chromium
 on:
-  pull_request:
-    paths:
-      - 'src/**'
-      - 'data/**'
-      - 'authoring/editions/e2/story-q014.mjs'
-      - 'tools/build-oddland-geography.mjs'
-      - 'tools/build-q014-world-route.mjs'
-      - 'tools/browser-q014-world-route-smoke.mjs'
-      - 'tools/q014-world-route-fixtures.mjs'
-      - 'tools/character-art-browser.mjs'
-      - 'tools/measure-return-cart.mjs'
-      - 'playtests/quest-parties.json'
-      - 'tests/q014-*.mjs'
-      - 'tests/fixtures/e2-q014-before-world.json'
-      - 'assets/images/**'
-      - '.github/workflows/q014-world-route.yml'
   workflow_dispatch:
-concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  workflow_call:
+    inputs:
+      mode:
+        type: string
+        required: true
 permissions:
   contents: read
 jobs:

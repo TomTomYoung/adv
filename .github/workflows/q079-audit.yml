@@ -1,22 +1,11 @@
 name: Validate q079 restart ledger in Chromium
 on:
-  pull_request:
-    paths:
-      - 'src/**'
-      - 'data/**'
-      - 'authoring/editions/e2/salome/machine-first.mjs'
-      - 'tools/build-machine-quests.mjs'
-      - 'tools/browser-restart-ledger-smoke.mjs'
-      - 'tools/restart-ledger-art-fixtures.mjs'
-      - 'tools/character-art-browser.mjs'
-      - 'tests/restart-ledger.test.mjs'
-      - 'tests/fixtures/e2-q079-before-audit.json'
-      - 'assets/images/**'
-      - '.github/workflows/q079-audit.yml'
   workflow_dispatch:
-concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  workflow_call:
+    inputs:
+      mode:
+        type: string
+        required: true
 permissions:
   contents: read
 jobs:

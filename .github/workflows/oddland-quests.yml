@@ -1,54 +1,15 @@
 name: Validate Oddland border and quests in Chromium
 on:
-  pull_request:
-    paths:
-      - 'tools/ci-scope.mjs'
-      - '.github/actions/ci-plan/**'
-      - '.github/actions/ci-record/**'
-      - 'src/**'
-      - 'data/scenario-editions/**'
-      - 'data/scenario-editions.json'
-      - 'tools/browser-oddland-smoke.mjs'
-      - 'tools/browser-observatory-cast-smoke.mjs'
-      - 'tools/quiver-art-fixtures.mjs'
-      - 'tests/fixtures/e2-q181-before-cast.json'
-      - 'tools/browser-bridge-cast-smoke.mjs'
-      - 'tools/bridge-art-fixtures.mjs'
-      - 'tests/fixtures/e2-q185-before-cast.json'
-      - 'tools/browser-returning-soldier-cast-smoke.mjs'
-      - 'tools/returning-soldier-art-fixtures.mjs'
-      - 'tests/fixtures/e2-q188-before-cast.json'
-      - 'tools/browser-lullaby-cast-smoke.mjs'
-      - 'tools/lullaby-art-fixtures.mjs'
-      - 'tests/fixtures/e2-q189-before-cast.json'
-      - 'tools/browser-postwar-cast-smoke.mjs'
-      - 'tools/postwar-art-fixtures.mjs'
-      - 'tests/fixtures/e2-q190-before-cast.json'
-      - 'tools/browser-flagless-soldier-cast-smoke.mjs'
-      - 'tools/flagless-soldier-art-fixtures.mjs'
-      - 'tests/fixtures/e2-q187-before-cast.json'
-      - 'tools/browser-truce-cast-smoke.mjs'
-      - 'tools/truce-art-fixtures.mjs'
-      - 'tests/fixtures/e2-q186-before-cast.json'
-      - 'tools/browser-pot-cast-smoke.mjs'
-      - 'tools/pot-art-fixtures.mjs'
-      - 'tests/fixtures/e2-q184-before-cast.json'
-      - 'tools/browser-laundry-cast-smoke.mjs'
-      - 'tools/laundry-art-fixtures.mjs'
-      - 'tests/fixtures/e2-q183-before-cast.json'
-      - 'tools/browser-gunner-cast-smoke.mjs'
-      - 'tools/gunner-art-fixtures.mjs'
-      - 'tests/fixtures/e2-q182-before-cast.json'
-      - 'tools/browser-settlement-checkpoint.mjs'
-      - 'assets/images/locations/**'
-      - 'data/assets.json'
-      - '.github/workflows/oddland-quests.yml'
   workflow_dispatch:
-concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  workflow_call:
+    inputs:
+      mode:
+        type: string
+        required: true
 permissions:
   contents: read
+env:
+  CI_FULL: ${{ inputs.mode == 'full' }}
 jobs:
   oddland-browser:
     runs-on: ubuntu-24.04
@@ -206,7 +167,7 @@ jobs:
           path: /tmp/adv-postwar-art-browser
           if-no-files-found: error
       - name: Remember successful inputs
-        if: success() && steps.ci.outputs.run == 'true' && github.event_name != 'workflow_dispatch'
+        if: success() && env.CI_FULL != 'true' && steps.ci.outputs.run == 'true' && github.event_name != 'workflow_dispatch'
         uses: ./.github/actions/ci-record
         with:
           key: ${{ steps.ci.outputs.key }}

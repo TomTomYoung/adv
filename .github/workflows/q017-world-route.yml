@@ -1,26 +1,11 @@
 name: Validate q017 two-graves routes in Chromium
 on:
-  pull_request:
-    paths:
-      - 'src/**'
-      - 'data/**'
-      - 'authoring/editions/e2/story-q017.mjs'
-      - 'tools/build-oddland-geography.mjs'
-      - 'tools/build-q017-world-route.mjs'
-      - 'tools/preserved-world-quest.mjs'
-      - 'tools/browser-q017-world-route-smoke.mjs'
-      - 'tools/q017-world-route-fixtures.mjs'
-      - 'tools/character-art-browser.mjs'
-      - 'tools/measure-two-graves.mjs'
-      - 'playtests/quest-parties.json'
-      - 'tests/q017-*.mjs'
-      - 'tests/mine-world-travel.mjs'
-      - 'assets/images/**'
-      - '.github/workflows/q017-world-route.yml'
   workflow_dispatch:
-concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  workflow_call:
+    inputs:
+      mode:
+        type: string
+        required: true
 permissions:
   contents: read
 jobs:

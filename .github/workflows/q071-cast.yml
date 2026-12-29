@@ -1,23 +1,11 @@
 name: Validate q071 gatekeeper in Chromium
 on:
-  pull_request:
-    paths:
-      - 'src/**'
-      - 'data/**'
-      - 'authoring/editions/e2/salome/machine-first.mjs'
-      - 'authoring/relocated-character-art.mjs'
-      - 'tools/build-machine-quests.mjs'
-      - 'tools/browser-gatekeeper-cast-smoke.mjs'
-      - 'tools/gatekeeper-art-fixtures.mjs'
-      - 'tools/character-art-browser.mjs'
-      - 'tests/gatekeeper-cast.test.mjs'
-      - 'tests/fixtures/e2-q071-before-cast.json'
-      - 'assets/images/**'
-      - '.github/workflows/q071-cast.yml'
   workflow_dispatch:
-concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  workflow_call:
+    inputs:
+      mode:
+        type: string
+        required: true
 permissions:
   contents: read
 jobs:

@@ -1,17 +1,24 @@
 name: Validate dungeon RPG
 on:
+  pull_request:
   push:
     branches: [master]
-  pull_request:
+  schedule:
+    # 03:17 JST. Both partitions cover disjoint suites once per night.
+    - cron: '17 18 * * *'
   workflow_dispatch:
+permissions:
+  contents: read
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
-permissions:
-  contents: read
 jobs:
+  plan:
+    uses: ./.github/workflows/ci-plan.yml
   validate:
+    needs: plan
     runs-on: ubuntu-24.04
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
@@ -20,34 +27,326 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Select checks and reuse identical successful inputs
-        id: ci
-        uses: ./.github/actions/ci-plan
-        with:
-          suite: validate
-      - name: Verify distribution revision and content hashes
-        if: steps.ci.outputs.run == 'true'
+      - name: Verify runtime and content hashes
+        if: contains(fromJSON(needs.plan.outputs.checks), 'runtime')
         run: npm run check:runtime
-      - name: Validate all data and asset references
-        if: steps.ci.outputs.run == 'true'
+      - name: Validate data and asset references
+        if: contains(fromJSON(needs.plan.outputs.checks), 'data')
         run: node tools/validate.mjs
       - name: Verify authored scenario editions
-        if: steps.ci.outputs.run == 'true'
+        if: contains(fromJSON(needs.plan.outputs.checks), 'editions')
         run: npm run check:editions
-      - name: Validate config editor pages and source JSON
-        if: steps.ci.outputs.run == 'true'
+      - name: Validate editors and source JSON
+        if: contains(fromJSON(needs.plan.outputs.checks), 'config')
         run: node tools/check-config-editors.mjs
       - name: Check static files and view boundaries
-        if: steps.ci.outputs.run == 'true'
+        if: contains(fromJSON(needs.plan.outputs.checks), 'static')
         run: node tools/check-static.mjs
       - name: Validate generated documentation and links
+        if: contains(fromJSON(needs.plan.outputs.checks), 'docs')
         run: node tools/check-docs.mjs
       - name: Exercise all quest branches and a normal campaign
-        if: steps.ci.outputs.run == 'true'
+        if: needs.plan.outputs.mode == 'full'
         run: node --test tests/*.test.mjs
-      - name: Remember successful inputs
-        if: success() && steps.ci.outputs.run == 'true' && github.event_name != 'workflow_dispatch'
-        uses: ./.github/actions/ci-record
-        with:
-          key: ${{ steps.ci.outputs.key }}
-          path: ${{ steps.ci.outputs.path }}
+      - name: Test affected features
+        if: needs.plan.outputs.mode == 'diff'
+        env:
+          CI_TEST_FILES: ${{ needs.plan.outputs.tests }}
+        run: node tools/ci-select.mjs test
+
+  battle-feedback:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'battle-feedback')
+    uses: ./.github/workflows/battle-feedback.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+
+  canal-world-routes:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'canal-world-routes')
+    uses: ./.github/workflows/canal-world-routes.yml
+    with:
+      targets: ${{ toJSON(fromJSON(needs.plan.outputs.targets)['canal-world-routes']) }}
+      mode: ${{ needs.plan.outputs.mode }}
+      live: ${{ contains(fromJSON(needs.plan.outputs.live), 'canal-world-routes') }}
+
+  cast-presentation:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'cast-presentation')
+    uses: ./.github/workflows/cast-presentation.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+
+  damage-components:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'damage-components')
+    uses: ./.github/workflows/damage-components.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+
+  deep-abyss-world-routes:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'deep-abyss-world-routes')
+    uses: ./.github/workflows/deep-abyss-world-routes.yml
+    with:
+      targets: ${{ toJSON(fromJSON(needs.plan.outputs.targets)['deep-abyss-world-routes']) }}
+      mode: ${{ needs.plan.outputs.mode }}
+      live: ${{ contains(fromJSON(needs.plan.outputs.live), 'deep-abyss-world-routes') }}
+
+  event-controls:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'event-controls')
+    uses: ./.github/workflows/event-controls.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+
+  indoor-exploration:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'indoor-exploration')
+    uses: ./.github/workflows/indoor-exploration.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+
+  machine-quests:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'machine-quests')
+    uses: ./.github/workflows/machine-quests.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+
+  market-published-trial:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'market-published-trial')
+    uses: ./.github/workflows/market-published-trial.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+      live: ${{ contains(fromJSON(needs.plan.outputs.live), 'market-published-trial') }}
+
+  market-world-routes:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'market-world-routes')
+    uses: ./.github/workflows/market-world-routes.yml
+    with:
+      targets: ${{ toJSON(fromJSON(needs.plan.outputs.targets)['market-world-routes']) }}
+      mode: ${{ needs.plan.outputs.mode }}
+
+  oddland-quests:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'oddland-quests')
+    uses: ./.github/workflows/oddland-quests.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+
+  outdoor-exploration:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'outdoor-exploration')
+    uses: ./.github/workflows/outdoor-exploration.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+
+  profile-shops:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'profile-shops')
+    uses: ./.github/workflows/profile-shops.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+
+  q080-cast:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'q080-cast')
+    uses: ./.github/workflows/q080-cast.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+
+  q081-cast:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'q081-cast')
+    uses: ./.github/workflows/q081-cast.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+
+  q082-cast:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'q082-cast')
+    uses: ./.github/workflows/q082-cast.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+
+  q083-cast:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'q083-cast')
+    uses: ./.github/workflows/q083-cast.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+
+  q084-cast:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'q084-cast')
+    uses: ./.github/workflows/q084-cast.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+
+  q085-cast:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'q085-cast')
+    uses: ./.github/workflows/q085-cast.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+
+  q086-cast:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'q086-cast')
+    uses: ./.github/workflows/q086-cast.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+
+  q087-cast:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'q087-cast')
+    uses: ./.github/workflows/q087-cast.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+
+  q088-cast:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'q088-cast')
+    uses: ./.github/workflows/q088-cast.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+
+  q089-cast:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'q089-cast')
+    uses: ./.github/workflows/q089-cast.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+
+  q090-cast:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'q090-cast')
+    uses: ./.github/workflows/q090-cast.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+
+  q091-world-route:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'q091-world-route')
+    uses: ./.github/workflows/q091-world-route.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+      live: ${{ contains(fromJSON(needs.plan.outputs.live), 'q091-world-route') }}
+
+  q092-world-route:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'q092-world-route')
+    uses: ./.github/workflows/q092-world-route.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+      live: ${{ contains(fromJSON(needs.plan.outputs.live), 'q092-world-route') }}
+
+  q093-world-route:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'q093-world-route')
+    uses: ./.github/workflows/q093-world-route.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+      live: ${{ contains(fromJSON(needs.plan.outputs.live), 'q093-world-route') }}
+
+  q094-world-route:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'q094-world-route')
+    uses: ./.github/workflows/q094-world-route.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+      live: ${{ contains(fromJSON(needs.plan.outputs.live), 'q094-world-route') }}
+
+  q095-world-route:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'q095-world-route')
+    uses: ./.github/workflows/q095-world-route.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+      live: ${{ contains(fromJSON(needs.plan.outputs.live), 'q095-world-route') }}
+
+  q111-wagon:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'q111-wagon')
+    uses: ./.github/workflows/q111-wagon.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+      live: ${{ contains(fromJSON(needs.plan.outputs.live), 'q111-wagon') }}
+
+  q112-rescue:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'q112-rescue')
+    uses: ./.github/workflows/q112-rescue.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+      live: ${{ contains(fromJSON(needs.plan.outputs.live), 'q112-rescue') }}
+
+  q113-snow:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'q113-snow')
+    uses: ./.github/workflows/q113-snow.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+      live: ${{ contains(fromJSON(needs.plan.outputs.live), 'q113-snow') }}
+
+  q114-ferry:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'q114-ferry')
+    uses: ./.github/workflows/q114-ferry.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+      live: ${{ contains(fromJSON(needs.plan.outputs.live), 'q114-ferry') }}
+
+  q149-cast:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'q149-cast')
+    uses: ./.github/workflows/q149-cast.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+
+  q150-cast:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'q150-cast')
+    uses: ./.github/workflows/q150-cast.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+
+  q171-cast:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'q171-cast')
+    uses: ./.github/workflows/q171-cast.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+
+  quest-party-playtest:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'quest-party-playtest')
+    uses: ./.github/workflows/quest-party-playtest.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+
+  remaining-field-routes:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'remaining-field-routes')
+    uses: ./.github/workflows/remaining-field-routes.yml
+    with:
+      targets: ${{ toJSON(fromJSON(needs.plan.outputs.targets)['remaining-field-routes']) }}
+      mode: ${{ needs.plan.outputs.mode }}
+      live: ${{ contains(fromJSON(needs.plan.outputs.live), 'remaining-field-routes') }}
+
+  runtime-update:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'runtime-update')
+    uses: ./.github/workflows/runtime-update.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+
+  salome-quests:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'salome-quests')
+    uses: ./.github/workflows/salome-quests.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}

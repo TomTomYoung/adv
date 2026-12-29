@@ -1,23 +1,11 @@
 name: Validate q074 prayer order in Chromium
 on:
-  pull_request:
-    paths:
-      - 'src/**'
-      - 'data/**'
-      - 'authoring/editions/e2/salome/machine-first.mjs'
-      - 'authoring/relocated-character-art.mjs'
-      - 'tools/build-machine-quests.mjs'
-      - 'tools/browser-prayer-order-cast-smoke.mjs'
-      - 'tools/prayer-order-art-fixtures.mjs'
-      - 'tools/character-art-browser.mjs'
-      - 'tests/prayer-order-cast.test.mjs'
-      - 'tests/fixtures/e2-q074-before-cast.json'
-      - 'assets/images/**'
-      - '.github/workflows/q074-cast.yml'
   workflow_dispatch:
-concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  workflow_call:
+    inputs:
+      mode:
+        type: string
+        required: true
 permissions:
   contents: read
 jobs:
