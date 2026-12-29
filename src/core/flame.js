@@ -28,6 +28,8 @@ export function copyFire(source){
 export function currentFires(s){
   const list=(s.personalLights??[]).filter(l=>l.lit&&l.fuel>0&&s.members.includes(l.owner));
   if(!s.battle?.fieldDoused&&s.location){
+    const p=s.location;
+    for(const v of Object.values(s.firecraft?.sites??{}))if(v.lit&&v.map===p.map&&v.reach?.includes(p.x+','+p.y))list.push(v);
     const fires=persistent(s,'kagaribi').fires?.fixtures;
     if(fires&&s.dungeons?.active?.id==='kagaribi')for(const f of Object.values(fires)){
       if(f.lit&&f.flame&&same(f.flame.site,s.location))list.push(f);
@@ -119,4 +121,28 @@ export function mirrorForecast(d,s,map,pool){
   let r=(((count+7)*2654435761)>>>0)/4294967296*pool.reduce((t,v)=>t+v.weight,0);
   for(const row of pool){r-=row.weight;if(r<0)return row.encounter;}
   return pool.at(-1).encounter;
+}
+
+export const siteFire=(s,n)=>currentFires(s).find(l=>l.flame?.origin==='site_'+n);
+export function siteStats(s,id,stats){
+  if(!s.members.includes(id)||!s.location)return stats;
+  const origins=new Map(currentFires(s).map(v=>[v.flame?.origin,v.flame]));
+  const has=n=>origins.has('site_'+n);
+  function boost(key,factor){stats[key]=Math.floor(stats[key]*factor+1e-8);}
+  if(has(11)&&id===s.members[0])boost('vit',1.2);
+  if(has(12))boost('str',s.actors[id].statuses.includes('wet')?1.2:1.1);
+  if(has(13)){
+    const salt=s.gear.items[s.gear.equipped[id]?.weapon]?.salt??0;
+    boost('str',1+Math.min(3,salt)*.05);
+  }
+  if(has(16))boost('int',running(s).library?.loans[id]?1.25:1.1);
+  if(has(17)&&s.battle?.round===1){
+    const k=running(s).market?.escort>0?1.2:1.1;
+    boost('str',k);boost('vit',k);
+  }
+  if(origins.get('site_20')?.phase==='west')boost('agi',1.15);
+  return stats;
+}
+export function itemHealing(s,target,max){
+  return siteFire(s,14)?target.hp*2<=max?1.5:1.25:1;
 }

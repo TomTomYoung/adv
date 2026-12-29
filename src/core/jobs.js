@@ -1,3 +1,4 @@
+import {siteStats} from './flame.js';
 import {mealStats} from './fire-battle.js';
 import {expeditionFieldPlan,applyExpeditionField} from './expedition-field.js';
 import {EXPEDITION_FIELD_APIS} from './expedition-field-apis.js';
@@ -39,6 +40,7 @@ export function actorStats(data,state,id,battle=true){
   for(const [slot,item] of Object.entries(actor.equipment))for(const [key,amount] of Object.entries(dungeonEquipmentStats(data,state,item,id,slot)))stats[key]=(stats[key]??0)+amount;
   for(const key of STAT_KEYS)stats[key]=Math.max(key==='hp'?1:0,Math.floor(stats[key]));
   const environmental=statusStats(data,state,actor,dungeonActorStats(data,state,id,stats));
+  siteStats(state,id,environmental);
   return battle?mealStats(state,buffStats(data,dungeonBuffs(data,state),`actor:${id}`,environmental)):environmental;
 }
 export function initializeJob(data,actor){

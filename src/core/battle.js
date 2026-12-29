@@ -1,6 +1,6 @@
-import {beginFireBattle,fireEnemyStats,hitBonus,adjustParts,healingBonus,fireGuard,libraryUse} from './fire-battle.js';
+import {choirHeal,beginFireBattle,fireEnemyStats,hitBonus,adjustParts,healingBonus,fireGuard,libraryUse} from './fire-battle.js';
 import {recordVictory} from './oil-sources.js';
-import {kit,current} from './flame.js';
+import {kit,current,siteFire} from './flame.js';
 import {publishLamps} from './personal-lights.js';
 import {storyOpposition} from './story-opposition.js';
 import {updateBattleLight,enemyLampAction} from './battle-light.js';
@@ -357,6 +357,7 @@ function applySkillEffects(engine,source,target,skill,skillId,enemySource,itemId
     }
     if(effect.type==='guard'){
       applyGuard(b,target,effect.level??1);
+      if(!target.instance&&siteFire(s,19))(b.strike??={})[target.id]=b.round+1;
       if(b.bestiary&&hasMonsterHabit(engine.data,target,'shell_capacitor')){
         const st=target.instinct??={};st.charge=Math.min(3,(st.charge??0)+1);
         b.log.push(target.name+'が電荷を蓄えた。現在'+st.charge+'。');
@@ -494,10 +495,10 @@ function applySkillEffects(engine,source,target,skill,skillId,enemySource,itemId
     }
     if(effect.type==='heal'){
       const multiplier=effect.itemHealing||itemId==='potion'?(powers.itemHealing??1):itemId?1:(powers.healingPower??1);
-      const amount=Math.floor(raw*multiplier*(effect.scale??1)*healingBonus(s,source,target,skill,skillId,itemId)),restored=passHealing(engine,source,target,amount,targetStats.hp,['ally','self'].includes(skill.target));
+      const amount=Math.floor(raw*multiplier*(effect.scale??1)*healingBonus(s,source,target,skill,skillId,itemId,targetStats.hp)),restored=passHealing(engine,source,target,amount,targetStats.hp,['ally','self'].includes(skill.target));
       if(isFrontline(s)&&target.hp<=0&&restored>0){const next=frontlineRevivePosition(s,target);if(next===false)return 0;b.frontline.positions[unitKey(target)]={...next};}
       if(isGrid(s)&&target.hp<=0&&restored>0){const next=revivePosition(s,target);if(next===false)return 0;b.grid.positions[unitKey(target)]={...next};}
-      target.hp+=restored;
+      target.hp+=restored;choirHeal(engine,source,target,skill,skillId,itemId,restored);
       if(b?.bestiary&&restored>0)eraseScent(engine,target);
       (b?.log??s.log).push(`${targetName}のHPが${restored}回復。`);
       if(b?.bestiary)onPartyHealed(engine,target,(...args)=>instinctCast(engine,...args));

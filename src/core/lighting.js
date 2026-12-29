@@ -1,3 +1,4 @@
+import {fixedLights} from './fire-sites.js';
 import {lightShape} from './flame.js';
 import {burningLamps} from './personal-lights.js';
 import {edgeSurfaces} from './edge-layers.js';
@@ -13,6 +14,7 @@ const burning=f=>Boolean(f?.lit&&(f.fuel===null||f.fuel>0));
 export function lightSources(data,state){
   const loc=state.location;if(state.mode!=='dungeon'||!loc)return [];
   const sources=[],ctx=fireContext(data,state),z=loc.z??0,map=data.maps[loc.map];
+  sources.push(...fixedLights(data,state));
   if(state.personalLights)for(const l of burningLamps(state))sources.push({id:l.id===1?'portable':'lamp-'+l.id,personal:true,x:loc.x,y:loc.y,z,...lightShape(data,state,l,4)});
   if(ctx){
     if(!state.personalLights&&burning(ctx.run.portable)&&state.inventory[ctx.spec.portable.item]>0)sources.push({id:'portable',x:loc.x,y:loc.y,z,radius:4,intensity:8});

@@ -98,6 +98,7 @@ export function lampWindow(model,run,dismiss,selection,feedback,portrait){
     const all=model.lampPanel.workshop??[],views=model.dungeon?.fireSight?.views??[];
     const sections=[...new Set(all.map(row=>row.section))];
     if(views.length)sections.unshift('火に映る地図');
+    sections.sort((a,b)=>Number(b==='足元の火台')-Number(a==='足元の火台'));
     let focused;
     if(!section){
       for(const name of sections){
@@ -133,7 +134,7 @@ export function lampWindow(model,run,dismiss,selection,feedback,portrait){
     }
     focusButton(focused??list.querySelector('button')??detail.querySelector('button'));
   }
-  const book=button('油と採集','book',b=>openBook(b));
+  const book=button(model.lampPanel.workshop?.some(r=>r.section==='足元の火台')?'足元の火台・油':'油と採集','book',b=>openBook(b));
   book.className='lamp-book';summary.append(book);
   function showActions(lamp){
     selection.lamp=lamp?.id;

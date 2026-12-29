@@ -1,3 +1,4 @@
+import {fixedEvidence} from '../fire-sites.js';
 import {floorBattlePool} from '../battle-modes.js';
 import {kit,currentFires,hasLamp,mirrorForecast,oilPool} from '../flame.js';
 import {closeTo,integer} from './common.js';
@@ -10,7 +11,7 @@ function plan(ctx,intent){
 export const warpNetwork={createPersistent:()=>({}),createRun:()=>({uses:0}),plan,
   act(ctx,intent,p){const d=p.destination;if(!ctx.engine.walkable(ctx.data.maps[d.map],d.x,d.y)){ctx.engine.notify('移動先が塞がれています。');return;}ctx.run.uses++;
     const t=kit(ctx.state).trip;
-    t.lastMirror=p.portal.id;
+    fixedEvidence(ctx,p);t.lastMirror=p.portal.id;
     if(hasLamp(ctx.state,5)){
       const m=ctx.data.maps[d.map],pool=oilPool(ctx.data,ctx.state,floorBattlePool(ctx.data,ctx.state,m),m.encounter);
       if(pool?.length)(t.forecast??={})[m.id]=mirrorForecast(ctx.data,ctx.state,m,pool);
