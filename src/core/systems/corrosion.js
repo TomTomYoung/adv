@@ -1,3 +1,4 @@
+import {hasOil} from '../flame.js';
 import {battleAlive} from '../frontline-lifecycle.js';
 import {authoredCellLayers} from '../cell-layers.js';
 import {destroyGear} from '../equipment.js';
@@ -9,7 +10,7 @@ function equipmentStats(ctx,_item,stats,actor,slot){
 }
 function accumulate(copy,amount){if(copy.wax){delete copy.wax;return;}copy.salt+=amount;}
 function battleStart(ctx){
- let count=0;for(const actor of ctx.state.members.filter(id=>battleAlive(ctx.state,ctx.state.actors[id])))for(const id of Object.values(ctx.state.gear.equipped[actor]??{})){accumulate(ctx.state.gear.items[id],ctx.spec.perBattle);count++;}
+ let count=0;for(const actor of ctx.state.members.filter(id=>battleAlive(ctx.state,ctx.state.actors[id])))for(const id of Object.values(ctx.state.gear.equipped[actor]??{})){if(id===ctx.state.gear.equipped[ctx.state.members[0]]?.weapon&&hasOil(ctx.state,25))continue;accumulate(ctx.state.gear.items[id],ctx.spec.perBattle);count++;}
  clamp(ctx);if(count)ctx.engine.notify(`封蝋した個体は保護を1回消費し、それ以外の装備に塩が${ctx.spec.perBattle}累積しました。塩${ctx.spec.eater.threshold}以上の装備はソルトイーターに食われることがあります。水没区画で洗うか、廃坑を出ると塩を落とせます。洗浄ではHP・MPは回復しません。`);
 }
 function clamp(ctx){for(const a of Object.values(ctx.state.actors)){const stats=ctx.engine.stats(a.id);a.hp=Math.min(a.hp,stats.hp);a.mp=Math.min(a.mp,stats.mp);}}

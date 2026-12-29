@@ -1,3 +1,6 @@
+import {actionsFor} from '../core/oil-actions.js';
+import {oils,oil} from '../core/oil-catalog.js';
+import {flameTitle,oilTitle} from '../core/flame.js';
 import {SHARED_BAG,heldCount,holderName} from '../core/inventory.js';
 import {fieldItemUser} from '../core/status-effects.js';
 import {dungeonEffectActive} from '../core/dungeons.js';
@@ -90,6 +93,12 @@ export function fieldLamps({data,state:s},fire){
     const user=fieldItemUser(data,s,bottle.id);
     bottle.reason=!user.ok?user.reason:!dungeonEffectActive(data,s,'item','torch')?'ここでは予備灯油を使えません。':'';
   }
+  const special=[];
+  for(const o of oils)if(s.inventory[o.id])for(const c of carriers){
+    const count=heldCount(data,s,o.id,c.id);if(count<=0)continue;
+    const user=fieldItemUser(data,s,c.id);
+    special.push({o,c,count,reason:!user.ok?user.reason:!dungeonEffectActive(data,s,'item',o.id)?'ここでは使えません。':''});
+  }
   const reserve=exploring&&s.expedition?.managed?s.expedition.reserve:0;
   const available=fire?[fire.portable,...fire.fixtures].filter(t=>t.id==='portable'):[];
   const effects=fireRun(data,s)?.spec.effects;
@@ -97,13 +106,19 @@ export function fieldLamps({data,state:s},fire){
     const shared=l.owner===SHARED_BAG;
     const target=available.find(t=>t.actions.some(a=>a.intent.lamp===l.id));
     return {id:l.id,name:lampItemName(s,l),owner:l.owner,shared,lit:l.lit,fuel:l.fuel,capacity:l.capacity,guard:l.guard??0,
-      effect:l.lit?target?.effect??'普通の火':null,description:l.lit?effects?.[l.effect]?.description:null,
-      oils:shared?[]:lampOils(l,target,reserve,bottles),
+      effect:l.lit?[target?.effect??'普通の火',flameTitle(l)].filter(Boolean).join(' ＋ '):null,
+      description:l.lit?[effects?.[l.effect]?.description,oil(l.flame?.oil)?.effect].filter(Boolean).join('　'):null,nextOil:oilTitle(l),
+      oils:shared?[]:[...lampOils(l,target,reserve,bottles),...special.map(({o,c,count,reason})=>({
+        key:o.id+':'+c.id,label:o.name,stock:c.name+'　'+count+'瓶',description:o.effect,amount:l.capacity-l.fuel,
+        reason:reason||(l.oil===o.n&&l.fuel===l.capacity?'同じ油で満タンです。':''),
+        intent:{type:'firecraft',key:'pour',source:c.id,lamp:l.id,item:o.id,n:o.n}
+      }))],
       ...(!shared&&exploring?fieldActions(data,s,l,target,effects,fire?.ember):{skills:[],embers:[]}),
       recipients:carriers.filter(p=>p.id!==l.owner).map(p=>({
         label:p.id===SHARED_BAG?'袋にしまう'+(l.lit?'（消灯）':''):p.name,
         intent:{type:'inventory.transfer',item:l.item,from:l.owner,to:p.id,lamp:l.id}
       }))};
   });
-  return {rows,carriers,reserve,bottles:bottles.reduce((sum,p)=>sum+p.count,0),ember:fire?.ember};
+  const workshop=actionsFor(data,s).map(({apply,...row})=>row);
+  return {rows,carriers,reserve,workshop,bottles:bottles.reduce((sum,p)=>sum+p.count,0),ember:fire?.ember};
 }

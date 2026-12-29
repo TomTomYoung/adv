@@ -61,7 +61,9 @@ function cellEnterEvent(engine){
   for(const id of cell?.events??[]){
     const event=engine.data.cellEvents[id],firedId=cellEntryId(id),key=cellEventKey(entry.map,entry.x,entry.y,id);
     if(event.trigger!=='enter'||trapDisabled(s,key)||entry.fired.includes(firedId)||!occurrenceAvailable(s,event,key)||event.condition!==undefined&&!engine.value(event.condition,{cell}))continue;
-    entry.fired.push(firedId);if(!attemptOccurrence(engine,event,key))continue;
+    entry.fired.push(firedId);
+    if(s.firecraft?.trip?.safe?.[key]){delete s.firecraft.trip.safe[key];engine.notify('時計油で罠を止めて通過しました。');continue;}
+    if(!attemptOccurrence(engine,event,key))continue;
     discoverTriggeredTrap(engine.data,s,entry.map,entry.x,entry.y,id);
     engine.run(event.script,{map:entry.map,x:entry.x,y:entry.y,event:id});return true;
   }

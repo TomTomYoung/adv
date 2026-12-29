@@ -1,3 +1,6 @@
+import {fireAction} from './oil-actions.js';
+import {routeEvidence} from './oil-sources.js';
+import {kit,onArrival,walkFire,encounterModifier,oilPool} from './flame.js';
 import {questLockReason} from './quest-reception.js';
 import {tryIncident,newIncidents,chooseIncident} from './incidents.js';
 import {initLamps,publishLamps,settleLampStock,burnLamps,addLampCopies,actOnLamp,lampItemName} from './personal-lights.js';
@@ -167,6 +170,7 @@ export class GameEngine {
     this.state.discovered[loc.map]=[...seen];
   }
   teleport(mapId,x,y,facing='north',z=0,continueEntry=false){
+    const from=this.state.location;
     const freshLayout=this.data.maps[mapId]?.dungeon===SHIFTING_DUNGEON && this.state.dungeons?.active?.id!==SHIFTING_DUNGEON;
     let destination=this.data;
     if(freshLayout){
@@ -190,6 +194,7 @@ export class GameEngine {
     this.state.mode='dungeon';this.state.townLocation=null;this.state.location={map:mapId,x,y,facing,...(map.voxels?{z}: {})};enterDungeon(this,mapId);
     if (this.data.incidents?.sites[mapId]) this.state.dungeons.incidents??=newIncidents();
     if(freshLayout)this.state.dungeons.persistent[SHIFTING_DUNGEON].layoutSeed=destination.shiftingLayoutSeed;
+    onArrival(this.state,from);
     restoreOil(this.data,this.state);publishLamps(this.data,this.state);enterVoxelMap(this.data,this.state,map);this.reveal();syncWorldStories(this);
     this.state.presentation.background=map.background;this.state.presentation.music=map.music;
     recordFieldEntry(this.state,continueEntry);
@@ -214,6 +219,7 @@ export class GameEngine {
     }
     if(!quiet)this.eventCue('return');
     if(emergency){const cost=Math.ceil(this.state.gold*this.data.system.retreatGoldRate*this.partyEffect('retreatCost'));this.state.gold-=cost;this.notify(`帰還印で脱出した。救援費 ${cost}G。依頼と手掛かりは維持される。`);}
+    if(this.state.firecraft)this.state.firecraft.trip={};
     this.state.mode='town';this.state.townLocation=location??null;this.state.location=null;this.state.battle=null;this.state.presentation.music='exploration';this.state.presentation.background=townLocation(this.data,this.state)?.background??'corridor';syncWorldStories(this);
     this.state.fieldEntry=null;
     this.state.fieldReactions=freshFieldReactions();
@@ -254,7 +260,7 @@ export class GameEngine {
     const effects=this.state.scouting?.effects,oilSaving=this.state.expedition?.oilSaving;
     try{
     const loc=this.state.location,{x,y}=point,z=point.z??0;
-    const from={...loc};collapseAfterLeaving(this,from,{...loc,x,y});loc.x=x;loc.y=y;if(this.map().voxels)loc.z=z;syncWorldStories(this);this.state.steps++;this.eventCue('step');advanceCampRoute(this.state);if(!dungeonReplacesLight(this.data,this.state)&&!oilStepSaved(this)){
+    const from={...loc};collapseAfterLeaving(this,from,{...loc,x,y});loc.x=x;loc.y=y;if(this.map().voxels)loc.z=z;syncWorldStories(this);this.state.steps++;walkFire(this.state,from);this.eventCue('step');advanceCampRoute(this.state);if(!dungeonReplacesLight(this.data,this.state)&&!oilStepSaved(this)){
       if(this.state.personalLights)burnLamps(this);else this.state.light=Math.max(0,this.state.light-1);
     }this.reveal();
     for(const id of this.state.members){const actor=this.state.actors[id];if(actor.hp<=0)continue;const max=this.stats(id);for(const status of actor.statuses)applyStatusClock(this.data,this.state,actor,status,'steps',max,{lethal:false});}
@@ -269,9 +275,10 @@ export class GameEngine {
     if(processFieldEvents(this))return true;
     if(dungeonDanger(this))return true;
     const map=this.map(),environment=dungeonEncounter(this.data,this.state);
-    if(!campSafe(this.data,this.state)&&!dungeonCell(this.data,this.state,map,x,y)?.parameters.safe&&!this.objectAt(x,y).some(o=>o.safe) && this.state.steps%this.data.system.encounterCheckSteps===0 && this.random()<Math.min(1,(environment.encounterRate??(map.encounterRate+(this.state.light===0?this.data.system.darkEncounterBonus:0)))*this.partyEffect('encounterRate')*environment.rate*camouflageRate(this.state))){
+    if(!campSafe(this.data,this.state)&&!dungeonCell(this.data,this.state,map,x,y)?.parameters.safe&&!this.objectAt(x,y).some(o=>o.safe) && this.state.steps%this.data.system.encounterCheckSteps===0 && this.random()<Math.min(1,(environment.encounterRate??(map.encounterRate+(this.state.light===0?this.data.system.darkEncounterBonus:0)))*this.partyEffect('encounterRate')*environment.rate*camouflageRate(this.state)*encounterModifier(this.state))){
       let encounter=map.encounter;
-      const pool=environment.encounterPool??floorBattlePool(this.data,this.state,map);
+      const pool=environment.encounterPool??oilPool(this.data,this.state,floorBattlePool(this.data,this.state,map),encounter);
+      if(!environment.encounter&&pool?.length===0)return true;
       if(pool?.length){let roll=this.random()*pool.reduce((sum,e)=>sum+e.weight,0);encounter=pool.at(-1).encounter;for(const entry of pool){roll-=entry.weight;if(roll<0){encounter=entry.encounter;break;}}}
       encounter=environment.encounter??encounter;
       if(!encounterStoryJourney(this,encounter))this.startBattle(encounter,{win:[],escape:[],lose:[]},{enemyScale:environment.enemyScale});
@@ -328,7 +335,7 @@ export class GameEngine {
       finishInspection(this);
       if(changed&&intent.type!=='battle.mode.set')syncSkillGrowth(this);
       if(changed&&intent.type!=='battle.mode.set'&&!commandPrompt&&this.state.waiting?.type!=='command'){processFieldEvents(this);if(intent.type!=='battle')dungeonDanger(this);this.cue(this.data.presentation?.bindings.actions[intent.type]);}
-      if(changed)balanceOil(this.data,this.state);
+      if(changed){routeEvidence(this);balanceOil(this.data,this.state);}
       return changed;
     }finally{this.dispatching=false;settleHoldings(this.data,this.state);}
   }
@@ -346,6 +353,7 @@ export class GameEngine {
     if(type==='battle')return battleAction(this,intent);
     if(type==='battle.mode.set'){if(!battleModes(this.data).includes(intent.mode))return false;this.state.battleModePreference=intent.mode;return true;}
     if(this.state.waiting||this.state.battle)return false;
+    if(type==='firecraft')return fireAction(this,intent);
     if(type==='lamp'&&this.state.mode==='dungeon')return actOnLamp(this,intent.actor,intent.lamp,intent.method);
     if(type==='world.cross')return crossWorldRoute(this,intent.route);
     if(type==='world.supply')return publicSupply(this);
@@ -425,7 +433,7 @@ export class GameEngine {
         if(!l||l.fuel===l.capacity){this.notify('燃料を補充する灯具を持つ仲間を選んでください。');return false;}
         const user=fieldItemUser(this.data,this.state,intent.source);if(!user.ok){this.notify(user.reason);return false;}
         if(!dungeonEffectActive(this.data,this.state,'item','torch'))return false;
-        this.give('torch',-1);l.fuel=l.capacity;publishLamps(this.data,this.state);this.reveal(3);
+        this.give('torch',-1);l.fuel=l.capacity;delete l.oil;publishLamps(this.data,this.state);this.reveal(3);
         signalFieldChange(this.data,this.state,'light');this.notify(`${lampItemName(this.state,l)}を満タンにしました。`);return true;
       }
       return this.useItem(intent.item,intent.actor,intent.source);

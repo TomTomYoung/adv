@@ -47,7 +47,7 @@ export function projectInventory(engine){
   }).filter(Boolean)}));
   const shop=shopGoods(d,townLocation(d,s)).map(g=>{
     const item=details(g.item,s.inventory[g.item]??0),plan=purchasePlan(engine,g.item);
-    const recipe=d.expedition?.workshop?.recipes[g.item],craft=recipe?{price:recipe.price,materials:Object.entries(recipe.materials).map(([id,count])=>({name:d.items[id].name,count,held:s.inventory[id]??0})),...weaponCraftPlan(d,s,g.item)}:null;
+    const recipe=d.expedition?.workshop?.recipes[g.item],craft=recipe?{price:Math.max(0,recipe.price-(s.firecraft?.coupon?15:0)),materials:Object.entries(recipe.materials).map(([id,count])=>({name:d.items[id].name,count,held:s.inventory[id]??0})),...weaponCraftPlan(d,s,g.item)}:null;
     const recipients=s.members.map(actor=>{
       const equipAllowed=item.slot?canEquip(d,s,actor,g.item):null;
       const equippedCount=Object.values(s.actors[actor].equipment).filter(id=>id===g.item).length;

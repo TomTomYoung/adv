@@ -1,3 +1,5 @@
+import {returned} from '../oil-actions.js';
+import {libraryUse} from '../fire-battle.js';
 import {object,closeTo} from './common.js';
 import {baseGrantsFor,grantAvailable,permission,costProblem,payCost} from '../jobs.js';
 import {exact,idList,pointsValid,patchValid,patchTile,patchCell,action,markers,panel} from './environment.js';
@@ -22,8 +24,8 @@ function plan(ctx,intent){
 }
 export const skillLibrary={createPersistent:()=>({opened:[]}),createRun:()=>({loans:{}}),plan,
   act(ctx,intent,p){
-    if(p.gate){payCost(ctx.engine,intent.actor,p.ability);ctx.persistent.opened.push(p.gate.id);ctx.engine.reveal();ctx.engine.notify(`${p.gate.name}の通路を開きました。`);return;}
-    if(intent.action==='return'){delete ctx.run.loans[intent.actor];ctx.engine.notify('技能を返し、忘却の栞を外しました。');return;}
+    if(p.gate){libraryUse(ctx.state,intent.actor,p.gate.ability);payCost(ctx.engine,intent.actor,p.ability);ctx.persistent.opened.push(p.gate.id);ctx.engine.reveal();ctx.engine.notify(`${p.gate.name}の通路を開きました。`);return;}
+    if(intent.action==='return'){returned(ctx.state,intent.actor,ctx.run.loans[intent.actor].book);delete ctx.run.loans[intent.actor];ctx.engine.notify('技能を返し、忘却の栞を外しました。');return;}
     ctx.run.loans[intent.actor]={book:p.book.id,sealed:intent.sealed};ctx.engine.notify(`${ctx.data.actors[intent.actor].name}は技能を一つ封じ、${bookSkill(ctx,p.book).name}を借りました。`);
   },
   grants(ctx,actor,base){

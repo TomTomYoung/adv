@@ -31,7 +31,7 @@ export function mapSection(model,{onExpand,onLamps,compact=false}={}){
   const header=make('div','map-heading');header.append(make('span','eyebrow',local?'周辺図':'測量図'));
   if(onExpand){const expand=make('button','map-expand','拡大');expand.type='button';expand.dataset.focus='map:expand';expand.setAttribute('aria-label','地図を拡大');expand.setAttribute('aria-haspopup','dialog');expand.addEventListener('click',onExpand);header.append(expand);}
   const light=make('div','map-light-row');
-  light.append(make('span','muted',`現在地の光量 ${d.lighting?.current??0}/8`));
+  light.append(make('span','muted',`現在地の光量 ${d.lighting?.current??0}/${d.lighting?.max??8}`));
   if(onLamps&&model.lampPanel){
     const lamps=make('button','map-lamps','灯具');
     lamps.type='button';lamps.dataset.focus='map:lamps';
@@ -43,6 +43,8 @@ export function mapSection(model,{onExpand,onLamps,compact=false}={}){
   const position=make('p','muted map-position',`現在地 (${d.location.x}, ${d.location.y})`);
   if(d.lowFuel)position.append(make('span','map-fuel-warning','燃料わずか'));
   section.append(header,light,position);
+  if(d.fireSight?.notes.length)section.append(make('p','map-note fire-reading',d.fireSight.notes.join(' ／ ')));
+  if(d.fireSight?.views.length)section.append(make('p','map-note','灯具 → 油と採集 → 火に映る地図'));
   if(model.scouting?.recon)section.append(make('p','map-note',`${model.scouting.recon.name}は偵察中（あと${model.scouting.recon.remaining}歩）。`));
   const effects=model.scouting?.effects??{};
   for(const [id,label] of [['ambush','奇襲'],['patrol','哨戒'],['camouflage','迷彩']])if(effects[id])section.append(make('p','map-note',`${label}：残り${effects[id].remaining}歩${id==='ambush'?`・先制${effects[id].actions}回`:''}`));
@@ -54,6 +56,11 @@ export function mapSection(model,{onExpand,onLamps,compact=false}={}){
     const terrain=!known?'unknown':cell.wall?'wall':cell.water?'water':cell.floor===false||cell.relief?'pit':'floor';
     const square=make('span',`map-cell ${terrain}${here?' current':''}`);square.dataset.x=String(cell.x);square.dataset.y=String(cell.y);
     const tile=image(terrain,'map-terrain');square.append(tile);
+    const hint=d.fireSight?.marks.find(q=>q.x===cell.x&&q.y===cell.y);
+    if(hint&&!here){
+      const badge=make('span','fire-mark',hint.glyph);badge.style.color=hint.color;badge.title=hint.label;
+      badge.setAttribute('aria-label',hint.label);square.append(badge);
+    }
     if(known){
       const light=Math.max(0,Math.min(8,cell.illumination??0));square.dataset.light=String(light);
       tile.style.filter=`brightness(${.85+light*.05})`;

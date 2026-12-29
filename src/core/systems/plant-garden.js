@@ -1,3 +1,7 @@
+import {markHarvest} from '../oil-sources.js';
+import {sourceOf} from '../flame.js';
+import {lightSources} from '../lighting.js';
+import {lightReaches} from '../light-geometry.js';
 import {object,identifier,integer,closeTo} from './common.js';
 import {empty,exact,pointsValid,pointValid,floorValid,patchValid,patchTile,patchCell,materialsValid,inventoryPlan,action,markers,panel,sameCell} from './environment.js';
 const speciesOf=(ctx,plot)=>ctx.spec.species[ctx.persistent.plants[plot.id]?.species];
@@ -10,7 +14,11 @@ function tick(ctx){
     if(plant.age>=species.growth)continue;
     // A barrier waits one step instead of growing through the party's current cell.
     if(plant.age+1>=species.growth&&(plot.terrain[species.terrain]??[]).some?.(p=>p.tile==='#'&&sameCell(p,ctx.state.location)))continue;
-    plant.age++;if(plant.age===species.growth)ctx.engine.notify(`${plot.name}の${species.name}が生長しました。`);
+    const v=ctx.movement&&sourceOf(ctx.state,35);
+    const light=v&&lightSources(ctx.data,ctx.state).find(l=>l.id===(v.id===1?'portable':'lamp-'+v.id));
+    const twice=light&&plot.map===ctx.state.location.map&&Math.hypot(light.x-plot.x,light.y-plot.y)<=light.radius&&lightReaches(ctx.data.maps[plot.map].tiles,{},light,plot.x,plot.y);
+    if(twice&&plant.age+2>=species.growth&&(plot.terrain[species.terrain]??[]).some?.(p=>p.tile==='#'&&sameCell(p,ctx.state.location))){plant.age=species.growth-1;continue;}
+    plant.age=Math.min(species.growth,plant.age+(twice?2:1));if(plant.age===species.growth)ctx.engine.notify(`${plot.name}の${species.name}が生長しました。`);
   }
   for(const plot of nearPlants(ctx)){const amount=speciesOf(ctx,plot).heal??0;if(amount)for(const id of ctx.state.members){const a=ctx.state.actors[id];if(a.hp>0)a.hp=Math.min(ctx.engine.stats(id).hp,a.hp+amount);}}
 }
@@ -44,7 +52,7 @@ export const plantGarden={createPersistent:()=>({plants:{},supplied:false}),crea
     if(p.inventory)ctx.state.inventory=p.inventory;
     if(intent.action==='supplies'){ctx.persistent.supplied=true;ctx.engine.notify('育苗箱から種・胞子と培養土を受け取りました。');return;}
     if(intent.action==='plant'){ctx.persistent.plants[p.plot.id]={species:intent.species,age:0};ctx.engine.notify(`${p.species.name}を植えました。移動や待機で育ちます。`);}
-    if(intent.action==='harvest'){delete ctx.persistent.plants[p.plot.id];ctx.engine.reveal();ctx.engine.notify('植物を採取しました。周囲への効果と地形変化が消えました。');}
+    if(intent.action==='harvest'){markHarvest(ctx,p);delete ctx.persistent.plants[p.plot.id];ctx.engine.reveal();ctx.engine.notify('植物を採取しました。周囲への効果と地形変化が消えました。');}
     if(p.destination){const d=p.destination;ctx.engine.teleport(d.map,d.x,d.y,d.facing??'north');ctx.engine.notify('生長したツタを伝って階層を移りました。');}
   },
   tile:(ctx,map,x,y)=>patchTile(terrain(ctx),map,x,y),

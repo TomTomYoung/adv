@@ -1,3 +1,4 @@
+import {blockStatus} from './fire-battle.js';
 import {armChime} from './battle-trap-state.js';
 import {abilityCategory} from './ability-category.js';
 import {dungeonEffectActive} from './dungeons.js';
@@ -60,6 +61,7 @@ export function applyStatus(data,state,target,id,duration,level=1){
   if(!statusLevelValid(level))throw Error('状態異常Lvが不正です');
   if(statusEffectAtLevel(data,id,level)?.battleOnly&&!state.battle)return false;
   if(target.hp<=0||!dungeonEffectActive(data,state,'status',id)||(target.statusImmune??data.actors[target.id]?.statusImmune??[]).includes(id))return false;
+  if(blockStatus(state,target,id))return false;
   if (waterWardConflicts.includes(id) && consumeWaterWard(data,state,target,data.statuses[id].name)) return false;
   if (id === 'water_ward') {
     const cleared = clearWaterWardConflicts(target);

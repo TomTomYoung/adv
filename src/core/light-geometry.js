@@ -20,11 +20,14 @@ export function lightReaches(geometry,boundaries,source,x,y){
 export function computeLightGrid(geometry,sources,boundaries={}){
   const grid=geometry.map(row=>Array(row.length).fill(0));
   for(const source of sources){
-    const r=source.radius,peak=source.intensity??MAX_LIGHT;
+    const r=source.radius+(source.beam?3:0),peak=source.intensity??MAX_LIGHT;
     for(let y=Math.max(0,source.y-r);y<=Math.min(grid.length-1,source.y+r);y++)for(let x=Math.max(0,source.x-r);x<=Math.min(grid[y].length-1,source.x+r);x++){
       const distance=Math.hypot(x-source.x,y-source.y);if(distance>r)continue;
-      const level=r===0?peak:Math.max(1,Math.round(peak-(peak-1)*distance/r));
-      if(level>grid[y][x]&&lightReaches(geometry,boundaries,source,x,y))grid[y][x]=Math.min(MAX_LIGHT,level);
+      const forward=source.beam&&source.beam[0]*(x-source.x)+source.beam[1]*(y-source.y)===distance;
+      if(!forward&&distance>source.radius)continue;
+      const reach=forward?r:source.radius;
+      const level=reach===0?peak:Math.max(1,Math.round(peak-(peak-1)*distance/reach))+(distance===0?(source.centerBoost??0):0);
+      if(level>grid[y][x]&&lightReaches(geometry,boundaries,source,x,y))grid[y][x]=Math.min(MAX_LIGHT+(distance===0?(source.centerBoost??0):0),level);
     }
   }
   return grid;

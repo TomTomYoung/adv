@@ -35,7 +35,7 @@ export function upgradeCapacity(engine){
 }
 export function weaponCraftPlan(data,state,item){
  const recipes=data.expedition?.workshop?.recipes;if(!own(recipes,item))return {ok:false,reason:'製作する武器を選んでください。'};
- const recipe=recipes[item];
+ const recipe={...recipes[item],price:Math.max(0,recipes[item].price-(state.firecraft?.coupon?15:0))};
  if(!atShop(data,state,data.expedition.equipmentShopLocation?'equipmentShopLocation':'shopLocation'))return {ok:false,reason:'町の武器・防具屋で製作できます。'};
  if(!evaluate(recipe.condition,state))return {ok:false,reason:recipe.requirement};
  if((state.inventory[item]??0)>=data.system.maxStack)return {ok:false,reason:'この武器は所持数の上限です。'};
@@ -45,6 +45,7 @@ export function weaponCraftPlan(data,state,item){
 }
 export function craftWeapon(engine,item){
  const {data,state}=engine,p=weaponCraftPlan(data,state,item);if(!p.ok){engine.notify(p.reason);return false;}
+ if(state.firecraft)delete state.firecraft.coupon;
  state.gold-=p.recipe.price;for(const [id,count] of Object.entries(p.recipe.materials))engine.give(id,-count);
  engine.give(item,1);engine.notify(`${data.items[item].name}を製作し、共通の袋へ入れました。製法は残り、何度でも製作できます。`);return true;
 }

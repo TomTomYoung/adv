@@ -1,3 +1,4 @@
+import {kit,lightFire,copyFire,consumeFuel,trip,hasOil} from '../flame.js';
 import {partyLamps,burningLamps,publishLamps,burnLamps,hasFlint,lampName,lampItemName} from '../personal-lights.js';
 import {oilStepSaved} from '../expedition-field.js';
 import {managesOil,oilFuelPlan} from '../expedition-oil.js';
@@ -47,7 +48,7 @@ export function fireEnvironment(ctx){
   }else if((ctx.state.inventory[ctx.spec.portable.item]??0)>0&&burning(ctx.run.portable))active.push({id:'portable',effect:ctx.run.portable.effect});
   active.sort((a,b)=>ctx.spec.effects[b.effect].priority-ctx.spec.effects[a.effect].priority||a.id.localeCompare(b.id,'en'));
   const strongest=active.length?ctx.spec.effects[active[0].effect]:null;
-  return {protected:active.some(a=>ctx.spec.effects[a.effect].repels),sources:active,rate:strongest?.encounterRate??1,enemyScale:strongest?.enemyScale??1};
+  return {protected:hasOil(ctx.state,44)||active.some(a=>ctx.spec.effects[a.effect].repels),sources:active,rate:strongest?.encounterRate??1,enemyScale:strongest?.enemyScale??1};
 }
 export function fireSkillPlan(data,state,actor,ability){
   const ctx=fireContext(data,state),spec=data.fieldAbilities?.[ability];
@@ -62,7 +63,7 @@ export function kindlePortable(data,state,effect,engine,lampId){
   const lamps=partyLamps(state),l=lampId===undefined&&lamps.length===1?lamps[0]:lamps.find(l=>l.id===lampId);
   if(state.personalLights&&(!l||!l.fuel||state.actors[l.owner].statuses.includes('wet')))return false;
   if(ignitionReason(data,state)||(engine?!attemptIgnition(engine):activeFireHazards(data,state).some(h=>h.kind==='gas_leak')))return false;
-  if(l){l.lit=true;l.effect=effect;publishLamps(data,state);}
+  if(l){l.lit=true;l.effect=effect;l.flame={oil:0,origin:'skill'};publishLamps(data,state);}
   else ctx.run.portable=freshFlame(effect,ctx.spec.portable.capacity);
   state.inventory[ctx.spec.portable.item]=1;signalFieldChange(data,state,'light');return true;
 }
@@ -81,7 +82,7 @@ function plan(ctx,intent){
   if(['ignite','transplant','skill'].includes(intent.action)&&lamp&&state.actors[lamp.owner].statuses.includes('wet'))return {ok:false,reason:'濡れを解除してから点灯してください。'};
   if(intent.action==='ignite'&&state.personalLights&&!state.members.some(id=>state.actors[id].hp>0&&!state.actors[id].statuses.includes('wet')&&hasFlint(state,id)))return {ok:false,reason:'火打石を使える仲間が必要です。'};
   if(intent.action==='ignite'&&lamp){if(lit||!lamp.fuel)return {ok:false,reason:lit?'すでに点灯しています。':'先に燃料を補充してください。'};const reason=ignitionReason(ctx.data,state);return reason?{ok:false,reason}:{ok:true,flame,fixture,effect:spec.portable.baseEffect,fuelAmount:lamp.fuel};}
-  if(intent.action==='collect')return !lit?{ok:false,reason:'灯っている火から種火を採ってください。'}:run.ember?.effect===(flame.effect??fixture?.effect)?{ok:false,reason:'同じ種火をすでに持っています。'}:{ok:true,fixture,flame};
+  if(intent.action==='collect')return !lit?{ok:false,reason:'灯っている火から種火を採ってください。'}:run.ember?.effect===(flame.effect??fixture?.effect)&&JSON.stringify(run.ember?.flame)===JSON.stringify(flame.flame)?{ok:false,reason:'同じ種火をすでに持っています。'}:{ok:true,fixture,flame};
   if(intent.action==='extinguish')return lit?{ok:true,fixture,flame}:{ok:false,reason:'すでに消えています。'};
   if(!['ignite','transplant','skill','refuel'].includes(intent.action))return {ok:false,reason:'未知の火の操作です。'};
   const wetReason=ignitionReason(ctx.data,state,portable?state.location:fixture);if(intent.action!=='refuel'&&wetReason)return {ok:false,reason:wetReason};
@@ -110,7 +111,9 @@ function plan(ctx,intent){
 }
 function act(ctx,intent,p){
   const {engine,spec,run}=ctx,portable=intent.target==='portable',lamp=portable&&ctx.state.personalLights?p.flame:null,name=lamp?lampItemName(ctx.state,lamp):portable?'携帯松明':p.fixture.name;
-  if(intent.action==='collect'){run.ember={effect:p.flame.effect??p.fixture.effect};ctx.state.inventory[spec.emberItem]=1;engine.notify(`${name}から「${spec.effects[run.ember.effect].name}」の種火を採りました。`);return;}
+  if(intent.action==='collect'){run.ember={effect:p.flame.effect??p.fixture.effect,...(p.flame.flame?{flame:copyFire(p.flame)}:{})};
+    if(intent.target==='entry')kit(ctx.state).trip.entryEmber=true;else delete kit(ctx.state).trip.entryEmber;
+    ctx.state.inventory[spec.emberItem]=1;engine.notify(`${name}から「${spec.effects[run.ember.effect].name}」の種火を採りました。`);return;}
   if(intent.action==='extinguish'){p.flame.lit=false;if(lamp){lamp.effect='ordinary';publishLamps(ctx.data,ctx.state);}else {p.flame.effect=null;p.flame.fuel=0;}engine.notify(`${name}の火を消しました。${lamp?'残燃料 '+lamp.fuel+'。':'移した火の効果も消えました。'}`);return;}
   if(p.ability)payCost(engine,intent.actor,p.ability);
   if(p.oilCost)ctx.state.expedition.reserve-=p.oilCost;
@@ -118,6 +121,14 @@ function act(ctx,intent,p){
   if(intent.action!=='refuel'&&!attemptIgnition(engine,portable?ctx.state.location:p.fixture)){if(intent.action==='transplant'){run.ember=null;ctx.state.inventory[spec.emberItem]=0;}return;}
   const effect=p.effect??p.fixture?.effect;
   const capacity=portable?spec.portable.capacity:p.fixture.capacity,amount=capacity===null?null:p.fuelAmount===undefined?capacity:Math.min(capacity,(intent.action==='refuel'?p.flame.fuel:0)+p.fuelAmount);
+  if(intent.action==='refuel')delete p.flame.oil;
+  else if(intent.action==='transplant'){
+    p.flame.flame=copyFire(run.ember);
+    if(intent.target==='calm'&&trip(ctx.state).entryEmber)kit(ctx.state).flags.patrol=true;
+    delete kit(ctx.state).trip.entryEmber;
+  }else if(p.ability)p.flame.flame={oil:0,origin:'skill'};
+  else lightFire(p.flame,lamp?.item??p.fixture.id);
+  if(p.fixture&&p.flame.flame)p.flame.flame.site={map:p.fixture.map,x:p.fixture.x,y:p.fixture.y};
   if(lamp&&intent.action==='refuel'){lamp.fuel=amount;publishLamps(ctx.data,ctx.state);engine.notify(`${name}の燃料を${amount}に補充しました。`);return;}
   Object.assign(p.flame,freshFlame(effect,amount));if(lamp)publishLamps(ctx.data,ctx.state);
   if(intent.action==='transplant'){run.ember=null;ctx.state.inventory[spec.emberItem]=0;}
@@ -125,9 +136,9 @@ function act(ctx,intent,p){
 }
 function burn(flame,capacity,warnings,notify,name){
   if(!burning(flame)||flame.fuel===null)return;
-  const before=flame.fuel;flame.fuel=Math.max(0,before-1);
+  const before=flame.fuel;flame.fuel=Math.max(0,before-consumeFuel(flame,flame.flame?.site,false,capacity));
   for(const threshold of warnings)if(before>threshold&&flame.fuel<=threshold)notify(`${name}：残り${flame.fuel}歩です。${threshold===warnings.at(-1)?'まもなく消えます。安全な火の近くへ。':'燃料の補充を準備してください。'}`);
-  if(flame.fuel===0){flame.lit=false;flame.effect=null;notify(`${name}の火が消えました。`);}
+  if(flame.fuel===0){flame.expired={effect:flame.effect,flame:copyFire(flame)};flame.lit=false;flame.effect=null;notify(`${name}の火が消えました。`);}
 }
 function validate(data,definition,spec){
   const errors=[],bad=m=>errors.push(m),ids=new Set(),p=spec.portable;
@@ -189,7 +200,7 @@ export const fireNetwork={
     ctx.run.ember=ctx.persistent.ember?{...ctx.persistent.ember}:null;ctx.state.inventory[ctx.spec.emberItem]=Number(ctx.run.ember!==null);
     ctx.state.inventory[ctx.spec.portable.item]=1;
     const f=ctx.spec.fixtures.find(f=>f.id===ctx.spec.entryFixture);ctx.persistent.fixtures[f.id]=freshFlame(f.effect,f.capacity);
-    const l=partyLamps(ctx.state)[0];if(l?.lit)l.effect=ctx.spec.portable.entryEffect;
+    const l=partyLamps(ctx.state)[0];if(l?.lit&&!l.flame)l.effect=ctx.spec.portable.entryEffect;
     publishLamps(ctx.data,ctx.state);ctx.engine.notify('入口の篝火が灯っています。手元の灯具と台座の火を確かめて進んでください。');
   },
   leave:ctx=>{ctx.persistent.ember=ctx.run.ember?{...ctx.run.ember}:null;ctx.state.inventory[ctx.spec.portable.item]=0;},
@@ -214,7 +225,7 @@ export const fireNetwork={
 export function setPortableFire(data,state,{fuel,effect},engine){
  const ctx=fireContext(data,state);if(!ctx||!Number.isInteger(fuel)||fuel<0||fuel>ctx.spec.portable.capacity||fuel>0&&!ctx.spec.effects[effect])throw Error("携行松明の状態指定が不正です");
  if(fuel>0&&(ignitionReason(data,state)||(engine?!attemptIgnition(engine):activeFireHazards(data,state).some(h=>h.kind==='gas_leak'))))return false;
- if(state.personalLights){const l=partyLamps(state)[0];if(!l)return false;Object.assign(l,{lit:fuel>0,fuel,effect:effect??'ordinary'});publishLamps(data,state);signalFieldChange(data,state,'light');return true;}
+ if(state.personalLights){const l=partyLamps(state)[0];if(!l)return false;delete l.flame;Object.assign(l,{lit:fuel>0,fuel,effect:effect??'ordinary'});publishLamps(data,state);signalFieldChange(data,state,'light');return true;}
  const next={lit:fuel>0,fuel,effect:fuel>0?effect:null};
  if(Object.entries(next).some(([key,value])=>ctx.run.portable[key]!==value)){Object.assign(ctx.run.portable,next);signalFieldChange(data,state,'light');}
 }
