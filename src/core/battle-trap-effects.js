@@ -1,3 +1,4 @@
+import {lampCost} from './rare-lamps.js';
 import {eraseScent} from './monster-counterplay.js';
 import {unitKey} from './buffs.js';
 import {battleAlive} from './frontline-lifecycle.js';
@@ -145,6 +146,7 @@ export function spreadLegacyPoison(engine,t){
   }
 }
 export function trapSpellCost(engine,source,id,skill,commit=false) {
+  skill=lampCost(engine.state,source,id,skill,commit);
   if(!skill.mp || !engine.state.battle || abilityCategory(id)!=='magic')return skill;
   let cost=skill.mp;
   for(const t of traps(engine.state)){

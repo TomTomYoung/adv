@@ -1,10 +1,11 @@
+import {lamps} from './rare-lamps.js';
 import {consumeFuel,lightFire,trip,hasOil} from './flame.js';
 import {statusActionReason} from './status-effects.js';
 import {dungeonAbilityReason,dungeonEffectActive} from './dungeons.js';
 import {attemptIgnition,ignitionReason} from './fire-hazards.js';
 import {signalFieldChange} from './field-signals.js';
 
-export const lampItems={hand_torch:'松明',hand_lantern:'行燈',hand_light:'ライト'};
+export const lampItems={hand_torch:'松明',hand_lantern:'行燈',hand_light:'ライト',...Object.fromEntries(lamps.map(a=>[a.id,a.name]))};
 export const lampJobs={scout:'斥候の火起こし',lantern_keeper:'灯番の点火'};
 export const isLampItem=id=>Object.hasOwn(lampItems,id);
 export const partyLamps=state=>(state.personalLights??[]).filter(l=>state.members.includes(l.owner));

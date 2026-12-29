@@ -1,3 +1,4 @@
+import {rareActions} from './rare-lamps.js';
 import {oil,oilId,oils} from './oil-catalog.js';
 import {offer} from './oil-sources.js';
 import {kit,at,trip,progress,same,persistent,running,spec,delta,sourceOf,lightFire} from './flame.js';
@@ -35,6 +36,7 @@ export const actionsFor=(d,s,l)=>{
     if(!p.reason&&(n<41||n>50))exchange('この場所で入手','get:'+n,label,detail,options,buy);
     if(stock>0&&n<=20)exchange('料理','cook:'+n,name+' ／ '+other.split('。')[0],other+'　生存者全員に適用。次の戦闘への効果は一食分だけ。',{cost:{[id]:1,ration:1}},g=>cook(g,n));
   }
+  rareActions(d,s,exchange);
   repairs(d,s,action,exchange);
   const mirror=sourceOf(s,50),p=mirror?.flame.mirror;
   if(p&&s.dungeons?.active?.id==='region_4'&&p.steps<=8){

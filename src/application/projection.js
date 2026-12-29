@@ -1,3 +1,4 @@
+import {lampTiming} from '../core/rare-lamps.js';
 import {fireSight} from './fire-sight.js';
 import {questLockReason} from '../core/quest-reception.js';
 import {incidentView,incidentDialog} from '../core/incidents.js';
@@ -108,7 +109,10 @@ export function projectGame(engine){
   if(s.battle){const actorId=activeActor(engine),actor=actorId?s.actors[actorId]:null;
     battle={groundPieces:groundPieceLabels(engine),traps:battleTrapLabels(engine),mode:s.battle.mode??'classic',grid:projectBattleGrid(engine,actorId),frontline:projectFrontline(engine,actorId),control:actor?statusControl(d,s,actor):null,stunned:actor?stunned(s.battle,actor):false,openingSide:s.battle.openingSide,preemptive:clone(s.battle.preemptive??null),event:s.battle.event?{id:s.battle.event.id}:null,background:world.town?.background??d.assets.images[s.presentation.background],round:s.battle.round,actorId,actorName:d.actors[actorId]?.name??'',enemies:s.battle.enemies.map(e=>({id:e.instance,enemyId:e.id,marker:monsterMarker(e),...(feigning(e)?{feign:feignLabel(s.battle,e)}:{}),state:frontlineState(s,e),name:e.name,hp:e.hp,maxHp:e.stats.hp,sprite:feigning(e)?d.assets.images[FEIGNED_BONE_IMAGE]:slimeSprite(d,e),...(e.family==='slime'?{pose:e.tactics?.air?'air'+e.tactics.air:e.tactics?.phase}:{}),...(e.tactics?.shellRow!==undefined?{shell:{row:e.tactics.shellRow,image:d.assets.images.monster_slime_molt_shell}}:{}),guarded:e.guard,equipment:monsterEquipmentLabels(engine,e),statuses:familyBattleLabels(s,e).concat(knightLabels(engine,e),s.battle.bestiary?bestiaryLabels(engine,e):[],e.statuses.map(id=>statusLabel(d,s,e,id))),...projectEnemyJob(engine,e)})),skills:projectBattleSkills(engine,actorId),canEscape:d.encounters[s.battle.encounter].escape,log:clone(s.battle.log),items:Object.entries(s.inventory).filter(([id,n])=>n>0&&d.items[id].battleSkill).map(([id,count])=>({id,name:d.items[id].name,count,target:d.skills[d.items[id].battleSkill]?.target??'ally',enabled:Boolean(actor)&&!statusActionReason(d,s,actor,'items')&&!dungeonAbilityReason(d,s,d.items[id].battleSkill,'battle.skill')&&dungeonEffectActive(d,s,'item',id),reason:statusActionReason(d,s,actor,'items'),...(isFrontline(s)?frontlineItemView(engine,actorId,id):isGrid(s)?gridItemView(engine,actorId,id):{})}))};
   }
-  if(battle)battleLampCommands(engine,battle);
+  if(battle){
+    battleLampCommands(engine,battle);
+    const timing=lampTiming(engine);if(timing)battle.log.push(timing);
+  }
   if(battle)battle.commandGroups=skillCommandGroups(d,s,battle.actorId,battle.skills);
   const objects=map?.objects.filter(o=>(o.z??0)===(s.location?.z??0)&&objectMarkerVisible(d,s,map,o)).map(o=>({id:o.id,name:fieldObjectName(d,s,o),x:o.x,y:o.y,kind:o.kind,inInteractionRange:canInteractAt(d,s,{map:map.id,...o}),...(o.edge?{edge:o.edge}:{}),...(o.kind==='clue'?{unread:objectHasUnreadInformation(d,s,map,o)}:{}),glyph:glyphs[o.kind]??'·',quest:o.quest,open:engine.objectState(o)==='open'}))??[];
   const routePanel=travel&&map?{kind:'world_routes',id:'world_routes',title:'国境への道',summary:`${travel.country} ／ 帰還先：${travel.returnAnchor}`,actions:[],cards:travel.actions.length?[{name:'この場所の通過口',text:'通過口から先も徒歩で進みます。帰還印は出発した拠点へ戻ります。',actions:travel.actions}]:[],markers:travel.markers}:null;

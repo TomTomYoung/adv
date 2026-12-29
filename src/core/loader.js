@@ -1,3 +1,4 @@
+import {rareItems} from './rare-lamps.js';
 import {lightingItems} from './oil-catalog.js';
 import {expandDungeonFloors} from './floor-expansion.js';
 import {applyQuestReception} from './quest-reception.js';
@@ -128,7 +129,7 @@ export async function loadContent(read = readContentJson, {edition='e1'}={}) {
     if(previous.worldTravel?.version!==1||data.worldTravel?.version!==2)throw Error('未対応の地理更新です。');
     data.settlementMigration={previous,settlements:Object.entries(data.worldTravel.settlements).filter(([id,s])=>!previous.worldTravel.settlements[id]&&previous.locations[s.root]).map(([id])=>id)};
   }
-  data.items={...data.items,...lightingItems};
+  data.items={...data.items,...lightingItems,...rareItems};
   // The landing is shared by both editions, whose geography patches have distinct fingerprints.
   const waterway=data.dungeons?.region_1;
   if(waterway?.maps.includes('region_1_landing')&&!waterway.hazards?.some(h=>h.id==='landing_pipe')){

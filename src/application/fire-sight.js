@@ -1,3 +1,5 @@
+import {floorBattlePool} from '../core/battle-modes.js';
+import {hasLamp,mirrorForecast,oilPool,underwater} from '../core/flame.js';
 import {currentFires,trip,delta,spec,persistent,running,same,airPockets,oilsNow} from '../core/flame.js';
 import {trapDisabled,trapsOnFloor} from '../core/scouting.js';
 import {occurrencePolicy} from '../core/event-occurrence.js';
@@ -137,6 +139,48 @@ export function fireSight(g,terrain){
     const entry=trip(s).entry,path=paths(g,p,[entry]);
     notes.push('★ この階の入口 '+(direction(p,entry)||'現在地')+' '+(path.length?(path.length-1)+'歩':'経路なし'));
     mark(entry,'★','入口');
+  }
+  if(hasLamp(s,1))for(const q of Object.values(trip(s).knots??{}))if(here(q)){
+    const ways=Object.values(delta).filter(([x,y])=>m.tiles[q.y+y]?.[q.x+x]==='.').length;
+    mark(q,ways>=3?({'北':'↑','南':'↓','西':'←','東':'→'})[direction(q,q.from)]??'結':'•','道糸 ／ 初めに来た側 '+direction(q,q.from));
+  }
+  if(hasLamp(s,3))for(const q of a.walls?.walls??[])if(front(q)&&!saved.walls.broken.includes(q.id)){
+    const x=q.x+dx,y=q.y+dy,through=m.tiles[y]?.[x]==='.'&&Object.values(delta).some(([u,v])=>(x+u!==q.x||y+v!==q.y)&&m.tiles[y+v]?.[x+u]==='.');
+    notes.push(through?'カン、カン。壁の裏は通路。':'カン。壁の裏は行き止まり。');
+  }
+  if(hasLamp(s,4))for(const q of a.garden?.plots??[])if(lit(q)){
+    const species=Object.values(a.garden.species).filter(v=>!v.terrain||q.terrain[v.terrain]);
+    for(const v of species){
+      const rows=[];
+      for(let y=-v.radius;y<=v.radius;y++)for(let x=-v.radius;x<=v.radius;x++)
+        rows.push(x===0&&y===0?'種':Math.abs(x)+Math.abs(y)<=v.radius&&m.tiles[q.y+y]?.[q.x+x]==='.'?'効':'');
+      views.push({title:q.name+' ／ '+v.name+' '+v.growth+'行動',tiles:rows,side:v.radius*2+1});
+    }
+    notes.push(q.name+' '+species.map(v=>v.name+' '+v.growth+'行動').join('・'));
+  }
+  if(hasLamp(s,5))for(const q of a.mirrors?.portals??[])if(lit(q)){
+    const map=d.maps[a.mirrors.portals.find(t=>t.id===q.destination).map];
+    const pool=oilPool(d,s,floorBattlePool(d,s,map),map.encounter);
+    const enc=trip(s).forecast?.[map.id]??mirrorForecast(d,s,map,pool);
+    notes.push(q.name+' ／ '+(pool?.length?d.encounters[enc].enemies.map(id=>d.enemies[id].name).join('・'):'魔物の影なし'));
+  }
+  if(hasLamp(s,7)&&r.market?.escort)notes.push('護衛 '+r.market.escort+'歩　'+'●'.repeat(Math.ceil(r.market.escort/5)));
+  if(hasLamp(s,8)&&r.air){
+    const next={map:p.map,x:p.x+dx,y:p.y+dy};
+    if(underwater(d,s,next)){
+      const air=r.air.air-a.air.perStep-(s.firecraft?.sealed?0:a.air.perBattle);
+      notes.push('前進後の水中戦　安全に戦えるのは '+Math.max(0,Math.floor((air-1)/a.air.perRound))+'巡');
+    }else notes.push(airPockets(d,s).some(q=>same(q,next))?'正面で空気を補給できる':'正面は水中の通路ではない');
+  }
+  if(hasLamp(s,10)){
+    const targets=(a.connections?.links??[]).map(link=>connectionSide(link,p.map)).filter(side=>side&&same(side.from,p)).map(side=>side.to.map);
+    for(const o of m.objects.filter(o=>o.x===p.x&&o.y===p.y&&['stairs','exit'].includes(o.kind))){
+      const q=d.scripts[o.script]?.commands.find(c=>c.op==='map.teleport');if(q)targets.push(q.map);
+    }
+    for(const map of new Set(targets))if(s.discovered[map]){
+      const count=kind=>d.maps[map].objects.filter(o=>o.kind===kind&&!s.events[map+'/'+o.id]).length;
+      notes.push(d.maps[map].name+' ／ 未開封の宝箱 '+count('chest')+'・未使用の泉 '+count('fountain'));
+    }
   }
   return {marks,notes,views};
 }
