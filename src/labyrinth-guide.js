@@ -3,6 +3,7 @@ import {portraitList, portraitRanks} from './view/encounter-portraits.js';
 import {damageExampleNote, monsterActionEffects} from './application/skill-effects.js';
 import {gearStages, guideActor, guideBands, loadGuide, monsterFloorText, monsterLevelRows} from './application/labyrinth-guide.js';
 import {conditionText, monsterGroups, monsterInCategory, targetText} from './application/monster-catalog.js';
+import {showCatalog} from './labyrinth-catalog.js';
 import {showClassGuide} from './labyrinth-class-guide.js';
 import {abilityKind} from './core/ability-category.js';
 import {guideLink, tableLink} from './view/guide-links.js';
@@ -433,12 +434,13 @@ function switchPage(event) {
   const [section, key, child] = location.hash.slice(1).split('/');
   const family = section === 'monsters' && Object.hasOwn(familyLabels, key ?? '') ? key : '';
   const entryId = family ? child : key;
-  const pages = ['allies', 'monsters', 'enemies', 'classes', 'traps', 'medicines'];
+  const pages = ['allies', 'monsters', 'enemies', 'classes', 'weapons', 'skills', 'traps', 'medicines'];
   const active = pages.includes(section) ? section : 'allies';
   for (const id of pages) {
     $(id).hidden = id !== active;
     $('nav-' + id).setAttribute('aria-current', id === active ? 'page' : 'false');
   }
+  if (active === 'weapons' || active === 'skills') return showCatalog(data, active, key, event);
   if (active === 'classes') showClassGuide(data, key, child, event);
   if (active === 'enemies' && !$('groups').childElementCount) { fillBandOptions(); drawGroups(); }
   if (['traps', 'medicines'].includes(active) && !$('trap-table').childElementCount) drawBattleReferences();

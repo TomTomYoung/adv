@@ -33,7 +33,7 @@ function brief(data,id,s){
   const verbs={damage:damageElementText(e)+'属性で攻撃します。',heal:'味方のHPを回復します。',status:(data.statuses[e.status]?.name??'状態変化')+'を付与します。',medicine:e.healRate?'副作用を伴う薬でHPを回復します。':'薬で対象の状態を変えます。',cleanse:'対象の状態異常を取り除きます。',buff:(data.buffs[e.buff]?.name??'強化')+'を付与します。',restore_mp:'味方のMPを回復します。',drain_mp:'相手のMPを減らします。',cover:'味方をかばって攻撃を引き受けます。',analyze:'魔物の能力と耐性を調べます。',stun:'相手の行動を止めます。',purge_undead:'光で攻撃し、不死者を祓います。',lay_to_rest:'仮死の敵にとどめを刺します。',repel:'火でくらがりを追い払います。'};
   return verbs[e.type]??s.description.split('。')[0]+'。';
 }
-function growth(c,data){
+export function growth(c,data){
   if(c.all||c.any)return '（'+(c.all??c.any).map(condition=>growth(condition,data)).join(c.all?' かつ ':' または ')+'）';
   const skill=id=>(data.skills[id]??data.fieldAbilities[id])?.name??id;
   switch(c.kind){
@@ -94,14 +94,18 @@ function access(data,id,s,field){
   const items=Object.values(data.items).filter(i=>i.battleSkill===id);if(items.length)g.add('この効果を使う道具',items.map(i=>i.name).join('、'));
   return {group:g,caps:[...caps].sort((a,b)=>a-b),sources};
 }
-function targeting(data,id,s,p,caps){
-  const g=section('対象・射程'),all=s.target.startsWith('all_'),ally=['ally','all_allies'].includes(s.target);
+export function targetLabels(id,s,p){
   let classic=targets[s.target],front=p.area.shape==='single'?classic:shapes[p.area.shape];
   if(s.effects.some(e=>e.type==='cover')){classic='自分以外の味方1人';front='前後または左右に隣接する味方1人';}
   if(s.effects.some(e=>e.type==='trigger_trap'))classic=front='敵味方を問わず本物の罠1基';
   if(torchTargetLabels[id])classic=front=torchTargetLabels[id];
   if(id==='armadillo_rampage')classic=front='一撃ごとに使用者以外の両陣営の生存者から無作為に1体';
   if(id==='hamelin')classic=front='笛吹きが号令を出し、行動できるネズミ全員が隊員1人を狙う';
+  return {classic,front};
+}
+function targeting(data,id,s,p,caps){
+  const g=section('対象・射程'),all=s.target.startsWith('all_'),ally=['ally','all_allies'].includes(s.target);
+  const {classic,front}=targetLabels(id,s,p);
   g.add('対象',classic,front);
   g.add('選択方法',all?'対象の陣営を自動選択':s.target==='self'?'自分':'対象を選ぶ',p.aim==='cell'?'地点を選ぶ':p.area.shape==='side_all'?'対象の陣営全体':s.target==='self'?'自分':'対象を選ぶ');
   const n=s.maxTargets??(caps.length?caps.at(-1):null);
