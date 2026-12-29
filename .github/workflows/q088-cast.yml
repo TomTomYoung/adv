@@ -1,23 +1,11 @@
 name: Validate q088 observation window in Chromium
 on:
-  pull_request:
-    paths:
-      - 'src/**'
-      - 'data/**'
-      - 'authoring/editions/e2/oddland/observatory-first.mjs'
-      - 'authoring/relocated-character-art.mjs'
-      - 'tools/build-observatory-quests.mjs'
-      - 'tools/browser-observation-window-cast-smoke.mjs'
-      - 'tools/observation-window-art-fixtures.mjs'
-      - 'tools/character-art-browser.mjs'
-      - 'tests/observation-window-cast.test.mjs'
-      - 'tests/fixtures/e2-q088-before-cast.json'
-      - 'assets/images/**'
-      - '.github/workflows/q088-cast.yml'
   workflow_dispatch:
-concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  workflow_call:
+    inputs:
+      mode:
+        type: string
+        required: true
 permissions:
   contents: read
 jobs:

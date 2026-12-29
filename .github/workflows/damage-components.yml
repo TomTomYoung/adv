@@ -1,29 +1,13 @@
 name: Independent damage components
 on:
-  pull_request:
-    paths:
-      - 'src/core/damage-*.js'
-      - 'src/core/battle.js'
-      - 'src/core/buffs.js'
-      - 'src/core/wet.js'
-      - 'src/core/battle-traps.js'
-      - 'src/application/skill-effects.js'
-      - 'src/application/class-skill-preview.js'
-      - 'src/application/ruleset-*.js'
-      - 'src/application/battle-rulesets.js'
-      - 'src/battle-guide-catalog.js'
-      - 'data/skills.json'
-      - 'data/buffs.json'
-      - 'data/statuses.json'
-      - 'doc/battle/catalog/**'
-      - 'tools/browser-damage-components-smoke.mjs'
-      - '.github/workflows/damage-components.yml'
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      mode:
+        type: string
+        required: true
 permissions:
   contents: read
-concurrency:
-  group: damage-components-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: true
 jobs:
   browser:
     runs-on: ubuntu-24.04

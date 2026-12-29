@@ -33,7 +33,7 @@ runs:
         echo "key=adv-ci-v1-${CI_SUITE}-${CI_FINGERPRINT}" >> "$GITHUB_OUTPUT"
         echo "path=${RUNNER_TEMP}/adv-ci-success/${CI_SUITE}" >> "$GITHUB_OUTPUT"
     - id: cache
-      if: steps.scope.outputs.docs_only != 'true' && github.event_name != 'workflow_dispatch'
+      if: env.CI_FULL != 'true' && steps.scope.outputs.docs_only != 'true' && github.event_name != 'workflow_dispatch'
       uses: actions/cache/restore@v4
       with:
         key: ${{ steps.key.outputs.key }}
@@ -42,7 +42,7 @@ runs:
       shell: bash
       env:
         CI_SUITE: ${{ inputs.suite }}
-        CI_DOCS_ONLY: ${{ steps.scope.outputs.docs_only }}
+        CI_DOCS_ONLY: ${{ env.CI_FULL != 'true' && steps.scope.outputs.docs_only == 'true' }}
         CI_CACHE_HIT: ${{ steps.cache.outputs.cache-hit }}
         CI_CACHE_KEY: ${{ steps.key.outputs.key }}
         CI_RESULT_PATH: ${{ steps.key.outputs.path }}

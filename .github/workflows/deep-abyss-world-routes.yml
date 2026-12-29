@@ -1,42 +1,17 @@
 name: Validate q096–q100 deep abyss routes in Chromium
 on:
-  pull_request:
-    paths:
-      - 'src/**'
-      - 'data/**'
-      - 'authoring/editions/e2/story-q09[6-9].mjs'
-      - 'authoring/editions/e2/story-q100.mjs'
-      - 'authoring/editions/e2/dungeon-world.mjs'
-      - 'authoring/*story-kit.mjs'
-      - 'tools/build-scenario-editions.mjs'
-      - 'tools/build-deep-abyss-world-routes.mjs'
-      - 'tools/build-companion-edition.mjs'
-      - 'tools/preserved-world-quest.mjs'
-      - 'tools/browser-deep-abyss-world-routes.mjs'
-      - 'tools/world-route-browser-fixtures.mjs'
-      - 'tools/character-art-browser.mjs'
-      - 'tools/measure-world-routes.mjs'
-      - 'tests/world-route-helpers.mjs'
-      - 'tests/abyss-world-helpers.mjs'
-      - 'playtests/quest-parties.json'
-      - 'tests/deep-abyss-*.mjs'
-      - 'tools/verify-deep-abyss-saves.mjs'
-      - 'tools/verify-published-saves.mjs'
-      - 'tools/verify-market-published.mjs'
-      - 'tests/helpers.mjs'
-      - '.github/workflows/deep-abyss-world-routes.yml'
-  push:
-    branches: [master]
-    paths:
-      - 'data/scenario-editions/e2/q09[6-9].json'
-      - 'data/scenario-editions/e2/q100.json'
-      - 'tools/verify-deep-abyss-saves.mjs'
-      - 'tools/verify-published-saves.mjs'
-      - 'tools/verify-market-published.mjs'
   workflow_dispatch:
-concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  workflow_call:
+    inputs:
+      mode:
+        type: string
+        required: true
+      targets:
+        type: string
+        default: '["q096","q097","q098","q099","q100"]'
+      live:
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -44,8 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        quest: [q096, q097, q098, q099, q100]
-    if: github.event_name != 'push'
+        quest: ${{ fromJSON(inputs.targets || '["q096","q097","q098","q099","q100"]') }}
     runs-on: ubuntu-24.04
     container:
       image: mcr.microsoft.com/playwright:v1.58.2-noble
@@ -83,7 +57,7 @@ jobs:
           retention-days: 7
 
   published:
-    if: github.event_name == 'push'
+    if: inputs.live
     runs-on: ubuntu-24.04
     container:
       image: mcr.microsoft.com/playwright:v1.58.2-noble

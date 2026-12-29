@@ -1,25 +1,11 @@
 name: Validate q025 rain-song routes in Chromium
 on:
-  pull_request:
-    paths:
-      - 'src/**'
-      - 'data/**'
-      - 'authoring/editions/e2/story-q025.mjs'
-      - 'tools/build-scenario-editions.mjs'
-      - 'tools/build-q025-world-route.mjs'
-      - 'tools/build-companion-edition.mjs'
-      - 'tools/preserved-world-quest.mjs'
-      - 'tools/browser-q025-world-route-smoke.mjs'
-      - 'tools/q025-world-route-fixtures.mjs'
-      - 'tools/character-art-browser.mjs'
-      - 'tools/measure-rain-song.mjs'
-      - 'playtests/quest-parties.json'
-      - 'tests/q025-*.mjs'
-      - '.github/workflows/q025-world-route.yml'
   workflow_dispatch:
-concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  workflow_call:
+    inputs:
+      mode:
+        type: string
+        required: true
 permissions:
   contents: read
 jobs:

@@ -1,23 +1,11 @@
 name: Validate q006 wage-box routes in Chromium
 on:
-  pull_request:
-    paths:
-      - 'src/**'
-      - 'data/**'
-      - 'authoring/editions/e2/story-q006.mjs'
-      - 'tools/build-q006-world-route.mjs'
-      - 'tools/browser-q006-world-route-smoke.mjs'
-      - 'tools/q006-world-route-fixtures.mjs'
-      - 'tools/character-art-browser.mjs'
-      - 'tools/measure-wage-box.mjs'
-      - 'tests/q006-*.mjs'
-      - 'tests/fixtures/e2-q006-before-world.json'
-      - 'assets/images/**'
-      - '.github/workflows/q006-world-route.yml'
   workflow_dispatch:
-concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  workflow_call:
+    inputs:
+      mode:
+        type: string
+        required: true
 permissions:
   contents: read
 jobs:

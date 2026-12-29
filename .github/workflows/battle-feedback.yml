@@ -1,47 +1,15 @@
 name: Battle impact feedback
 on:
-  pull_request:
-    paths:
-      - 'tools/ci-scope.mjs'
-      - '.github/actions/ci-plan/**'
-      - '.github/actions/ci-record/**'
-      - 'src/core/battle.js'
-      - 'src/core/feedback*'
-      - 'src/view/**'
-      - 'src/application/audio.js'
-      - 'src/application/battle-sound.js'
-      - 'src/battle-accent.js'
-      - 'src/presentation-*.js'
-      - 'config/battle-presentation.json'
-      - 'battle-presentation-editor.html'
-      - 'sound-library.html'
-      - 'assets/audio/auditions/**'
-      - 'src/sound-library.js'
-      - 'data/sounds.json'
-      - 'data/assets.json'
-      - 'src/main.js'
-      - 'src/battle-engine-playtest.js'
-      - 'config/presentation.json'
-      - 'data/effects.json'
-      - 'data/presentation.json'
-      - 'tools/browser-effects-smoke.mjs'
-      - 'tools/browser-battle-mix.mjs'
-      - 'tools/browser-regional-ambience.mjs'
-      - 'tools/browser-scene-sounds.mjs'
-      - 'src/core/story.js'
-      - 'authoring/editions/e2/salome/library-second.mjs'
-      - 'authoring/editions/e2/salome/machine-second.mjs'
-      - 'src/core/field-ambiences.js'
-      - 'src/core/regional-music.js'
-      - 'assets/audio/ambience_*.ogg'
-      - 'assets/audio/se/**'
-      - '.github/workflows/battle-feedback.yml'
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      mode:
+        type: string
+        required: true
 permissions:
   contents: read
-concurrency:
-  group: battle-feedback-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: true
+env:
+  CI_FULL: ${{ inputs.mode == 'full' }}
 jobs:
   browser:
     runs-on: ubuntu-24.04
@@ -75,13 +43,13 @@ jobs:
           path: /tmp/adv-effects-browser
           retention-days: 7
       - uses: actions/upload-artifact@v4
-        if: success() && steps.ci.outputs.run == 'true'
+        if: success() && env.CI_FULL != 'true' && steps.ci.outputs.run == 'true'
         with:
           name: battle-mix
           path: /tmp/adv-effects-browser/battle-mix
           retention-days: 7
       - name: Remember successful inputs
-        if: success() && steps.ci.outputs.run == 'true' && github.event_name != 'workflow_dispatch'
+        if: success() && env.CI_FULL != 'true' && steps.ci.outputs.run == 'true' && github.event_name != 'workflow_dispatch'
         uses: ./.github/actions/ci-record
         with:
           key: ${{ steps.ci.outputs.key }}

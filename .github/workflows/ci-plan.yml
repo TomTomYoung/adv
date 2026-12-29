@@ -2,6 +2,10 @@ name: Select affected checks
 on:
   workflow_call:
     outputs:
+      targets:
+        value: ${{ jobs.select.outputs.targets }}
+      live:
+        value: ${{ jobs.select.outputs.live }}
       suites:
         value: ${{ jobs.select.outputs.suites }}
       mode:
@@ -17,6 +21,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     outputs:
+      targets: ${{ steps.plan.outputs.targets }}
+      live: ${{ steps.plan.outputs.live }}
       suites: ${{ steps.plan.outputs.suites }}
       mode: ${{ steps.plan.outputs.mode }}
       tests: ${{ steps.plan.outputs.tests }}
@@ -30,6 +36,7 @@ jobs:
           sparse-checkout: |
             /tools/ci-*.mjs
             /tools/ci-suites.json
+            /tests/*.test.mjs
       - uses: actions/setup-node@v4
         with:
           node-version: '22'

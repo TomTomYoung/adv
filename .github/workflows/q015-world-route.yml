@@ -1,27 +1,11 @@
 name: Validate q015 weeping-pillar routes in Chromium
 on:
-  pull_request:
-    paths:
-      - 'src/**'
-      - 'data/**'
-      - 'authoring/editions/e2/story-q015.mjs'
-      - 'tools/build-oddland-geography.mjs'
-      - 'tools/build-q015-world-route.mjs'
-      - 'tools/preserved-world-quest.mjs'
-      - 'tools/browser-q015-world-route-smoke.mjs'
-      - 'tools/q015-world-route-fixtures.mjs'
-      - 'tools/character-art-browser.mjs'
-      - 'tools/measure-weeping-pillar.mjs'
-      - 'playtests/quest-parties.json'
-      - 'tests/q015-*.mjs'
-      - 'tests/mine-world-travel.mjs'
-      - 'tests/fixtures/e2-q015-before-world.json'
-      - 'assets/images/**'
-      - '.github/workflows/q015-world-route.yml'
   workflow_dispatch:
-concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  workflow_call:
+    inputs:
+      mode:
+        type: string
+        required: true
 permissions:
   contents: read
 jobs:

@@ -1,26 +1,11 @@
 name: Validate q018 white-debt routes in Chromium
 on:
-  pull_request:
-    paths:
-      - 'src/**'
-      - 'data/**'
-      - 'authoring/editions/e2/story-q018.mjs'
-      - 'tools/build-oddland-geography.mjs'
-      - 'tools/build-q018-world-route.mjs'
-      - 'tools/preserved-world-quest.mjs'
-      - 'tools/browser-q018-world-route-smoke.mjs'
-      - 'tools/q018-world-route-fixtures.mjs'
-      - 'tools/character-art-browser.mjs'
-      - 'tools/measure-white-debt.mjs'
-      - 'playtests/quest-parties.json'
-      - 'tests/q018-*.mjs'
-      - 'tests/oddland-helpers.mjs'
-      - 'assets/images/**'
-      - '.github/workflows/q018-world-route.yml'
   workflow_dispatch:
-concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  workflow_call:
+    inputs:
+      mode:
+        type: string
+        required: true
 permissions:
   contents: read
 jobs:

@@ -1,25 +1,11 @@
 name: Validate q011 saltbride routes in Chromium
 on:
-  pull_request:
-    paths:
-      - 'src/**'
-      - 'data/**'
-      - 'authoring/editions/e2/story-q011.mjs'
-      - 'authoring/editions/e2/saltbride-geography.mjs'
-      - 'tools/build-q011-world-route.mjs'
-      - 'tools/browser-q011-world-route-smoke.mjs'
-      - 'tools/q011-world-route-fixtures.mjs'
-      - 'tools/character-art-browser.mjs'
-      - 'tools/measure-saltbride.mjs'
-      - 'playtests/quest-parties.json'
-      - 'tests/q011-*.mjs'
-      - 'tests/fixtures/e2-q011-before-world.json'
-      - 'assets/images/**'
-      - '.github/workflows/q011-world-route.yml'
   workflow_dispatch:
-concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  workflow_call:
+    inputs:
+      mode:
+        type: string
+        required: true
 permissions:
   contents: read
 jobs:

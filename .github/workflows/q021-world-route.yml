@@ -1,25 +1,11 @@
 name: Validate q021 seed-bird routes in Chromium
 on:
-  pull_request:
-    paths:
-      - 'src/**'
-      - 'data/**'
-      - 'authoring/editions/e2/story-q021.mjs'
-      - 'tools/build-scenario-editions.mjs'
-      - 'tools/build-q021-world-route.mjs'
-      - 'tools/build-companion-edition.mjs'
-      - 'tools/preserved-world-quest.mjs'
-      - 'tools/browser-q021-world-route-smoke.mjs'
-      - 'tools/q021-world-route-fixtures.mjs'
-      - 'tools/character-art-browser.mjs'
-      - 'tools/measure-seed-bird.mjs'
-      - 'playtests/quest-parties.json'
-      - 'tests/q021-*.mjs'
-      - '.github/workflows/q021-world-route.yml'
   workflow_dispatch:
-concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  workflow_call:
+    inputs:
+      mode:
+        type: string
+        required: true
 permissions:
   contents: read
 jobs:

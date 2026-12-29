@@ -1,49 +1,15 @@
 name: Validate dungeon and battle controls in Chromium
 on:
-  pull_request:
-    paths:
-      - 'tools/ci-scope.mjs'
-      - '.github/actions/ci-plan/**'
-      - '.github/actions/ci-record/**'
-      - 'src/view/**'
-      - 'tools/browser-event-controls-smoke.mjs'
-      - 'tools/browser-battle-smoke.mjs'
-      - 'tools/browser-grid-smoke.mjs'
-      - 'tools/browser-frontline-smoke.mjs'
-      - 'tools/browser-frontline-lifecycle-smoke.mjs'
-      - 'src/battle-tester.js'
-      - 'battle-tester.html'
-      - 'battle-engine-playtest.html'
-      - 'src/battle-engine-playtest.js'
-      - 'tools/browser-battle-engine-smoke.mjs'
-      - 'tools/browser-kagaribi-smoke.mjs'
-      - 'tools/browser-q001-return-smoke.mjs'
-      - 'tools/browser-field-skills-smoke.mjs'
-      - 'tools/browser-expedition-smoke.mjs'
-      - 'tools/browser-shop-smoke.mjs'
-      - 'config/expedition-content.json'
-      - 'tools/browser-scouting-smoke.mjs'
-      - 'tools/browser-action-statuses-smoke.mjs'
-      - 'tools/browser-config-smoke.mjs'
-      - 'tools/browser-packages-smoke.mjs'
-      - 'config/shared/**'
-      - 'data/schemas/**'
-      - 'config/kagaribi-content.json'
-      - 'config/dungeons/kagaribi.json'
-      - 'config/cell-layers.json'
-      - 'config/locations.json'
-      - 'src/core/**'
-      - 'src/application/**'
-      - 'dungeon-engine-playtest.html'
-      - 'src/dungeon-engine-playtest.js'
-      - 'tools/browser-generated-dungeon-engine-smoke.mjs'
-      - '.github/workflows/event-controls.yml'
   workflow_dispatch:
-concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  workflow_call:
+    inputs:
+      mode:
+        type: string
+        required: true
 permissions:
   contents: read
+env:
+  CI_FULL: ${{ inputs.mode == 'full' }}
 jobs:
   event-controls-browser:
     # Match the pinned Playwright release; ubuntu-latest may move ahead of its supported OSes.
@@ -140,7 +106,7 @@ jobs:
             /tmp/adv-packages-editor.png
           if-no-files-found: ignore
       - name: Remember successful inputs
-        if: success() && steps.ci.outputs.run == 'true' && github.event_name != 'workflow_dispatch'
+        if: success() && env.CI_FULL != 'true' && steps.ci.outputs.run == 'true' && github.event_name != 'workflow_dispatch'
         uses: ./.github/actions/ci-record
         with:
           key: ${{ steps.ci.outputs.key }}

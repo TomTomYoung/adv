@@ -1,25 +1,11 @@
 name: Validate q016 silent-blast routes in Chromium
 on:
-  pull_request:
-    paths:
-      - 'src/**'
-      - 'data/**'
-      - 'authoring/editions/e2/story-q016.mjs'
-      - 'tools/build-oddland-geography.mjs'
-      - 'tools/build-q016-world-route.mjs'
-      - 'tools/preserved-world-quest.mjs'
-      - 'tools/browser-q016-world-route-smoke.mjs'
-      - 'tools/q016-world-route-fixtures.mjs'
-      - 'tools/character-art-browser.mjs'
-      - 'tools/measure-silent-blast.mjs'
-      - 'playtests/quest-parties.json'
-      - 'tests/q016-*.mjs'
-      - 'assets/images/**'
-      - '.github/workflows/q016-world-route.yml'
   workflow_dispatch:
-concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  workflow_call:
+    inputs:
+      mode:
+        type: string
+        required: true
 permissions:
   contents: read
 jobs:

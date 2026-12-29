@@ -1,23 +1,11 @@
 name: Validate q075 unpaid saint in Chromium
 on:
-  pull_request:
-    paths:
-      - 'src/**'
-      - 'data/**'
-      - 'authoring/editions/e2/salome/machine-first.mjs'
-      - 'authoring/relocated-character-art.mjs'
-      - 'tools/build-machine-quests.mjs'
-      - 'tools/browser-unpaid-saint-cast-smoke.mjs'
-      - 'tools/unpaid-saint-art-fixtures.mjs'
-      - 'tools/character-art-browser.mjs'
-      - 'tests/unpaid-saint-cast.test.mjs'
-      - 'tests/fixtures/e2-q075-before-cast.json'
-      - 'assets/images/**'
-      - '.github/workflows/q075-cast.yml'
   workflow_dispatch:
-concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  workflow_call:
+    inputs:
+      mode:
+        type: string
+        required: true
 permissions:
   contents: read
 jobs:

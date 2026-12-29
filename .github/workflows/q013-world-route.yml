@@ -1,24 +1,11 @@
 name: Validate q013 breathing-vein routes in Chromium
 on:
-  pull_request:
-    paths:
-      - 'src/**'
-      - 'data/**'
-      - 'authoring/editions/e2/story-q013.mjs'
-      - 'tools/build-q013-world-route.mjs'
-      - 'tools/browser-q013-world-route-smoke.mjs'
-      - 'tools/q013-world-route-fixtures.mjs'
-      - 'tools/character-art-browser.mjs'
-      - 'tools/measure-breathing-vein.mjs'
-      - 'playtests/quest-parties.json'
-      - 'tests/q013-*.mjs'
-      - 'tests/fixtures/e2-q013-before-world.json'
-      - 'assets/images/**'
-      - '.github/workflows/q013-world-route.yml'
   workflow_dispatch:
-concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  workflow_call:
+    inputs:
+      mode:
+        type: string
+        required: true
 permissions:
   contents: read
 jobs:

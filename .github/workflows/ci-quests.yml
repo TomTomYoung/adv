@@ -1,0 +1,269 @@
+name: Validate quest routes
+on:
+  pull_request:
+  push:
+    branches: [master]
+  schedule:
+    # 03:17 JST. Both partitions cover disjoint suites once per night.
+    - cron: '17 18 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  plan:
+    uses: ./.github/workflows/ci-plan.yml
+
+  q005-world-route:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'q005-world-route')
+    uses: ./.github/workflows/q005-world-route.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+
+  q006-world-route:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'q006-world-route')
+    uses: ./.github/workflows/q006-world-route.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+
+  q007-world-route:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'q007-world-route')
+    uses: ./.github/workflows/q007-world-route.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+
+  q008-world-route:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'q008-world-route')
+    uses: ./.github/workflows/q008-world-route.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+
+  q009-world-route:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'q009-world-route')
+    uses: ./.github/workflows/q009-world-route.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+
+  q010-world-route:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'q010-world-route')
+    uses: ./.github/workflows/q010-world-route.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+
+  q011-world-route:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'q011-world-route')
+    uses: ./.github/workflows/q011-world-route.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+
+  q012-world-route:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'q012-world-route')
+    uses: ./.github/workflows/q012-world-route.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+
+  q013-world-route:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'q013-world-route')
+    uses: ./.github/workflows/q013-world-route.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+
+  q014-world-route:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'q014-world-route')
+    uses: ./.github/workflows/q014-world-route.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+
+  q015-world-route:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'q015-world-route')
+    uses: ./.github/workflows/q015-world-route.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+
+  q016-world-route:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'q016-world-route')
+    uses: ./.github/workflows/q016-world-route.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+
+  q017-world-route:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'q017-world-route')
+    uses: ./.github/workflows/q017-world-route.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+
+  q018-world-route:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'q018-world-route')
+    uses: ./.github/workflows/q018-world-route.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+
+  q019-world-route:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'q019-world-route')
+    uses: ./.github/workflows/q019-world-route.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+
+  q020-world-route:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'q020-world-route')
+    uses: ./.github/workflows/q020-world-route.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+
+  q021-world-route:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'q021-world-route')
+    uses: ./.github/workflows/q021-world-route.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+
+  q022-world-route:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'q022-world-route')
+    uses: ./.github/workflows/q022-world-route.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+
+  q023-world-route:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'q023-world-route')
+    uses: ./.github/workflows/q023-world-route.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+
+  q024-world-route:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'q024-world-route')
+    uses: ./.github/workflows/q024-world-route.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+
+  q025-world-route:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'q025-world-route')
+    uses: ./.github/workflows/q025-world-route.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+
+  q026-world-route:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'q026-world-route')
+    uses: ./.github/workflows/q026-world-route.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+
+  q027-world-route:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'q027-world-route')
+    uses: ./.github/workflows/q027-world-route.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+
+  q028-world-route:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'q028-world-route')
+    uses: ./.github/workflows/q028-world-route.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+
+  q029-world-route:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'q029-world-route')
+    uses: ./.github/workflows/q029-world-route.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+
+  q030-world-route:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'q030-world-route')
+    uses: ./.github/workflows/q030-world-route.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+
+  q051-world-route:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'q051-world-route')
+    uses: ./.github/workflows/q051-world-route.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+
+  q071-cast:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'q071-cast')
+    uses: ./.github/workflows/q071-cast.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+
+  q072-cast:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'q072-cast')
+    uses: ./.github/workflows/q072-cast.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+
+  q073-cast:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'q073-cast')
+    uses: ./.github/workflows/q073-cast.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+
+  q074-cast:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'q074-cast')
+    uses: ./.github/workflows/q074-cast.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+
+  q075-cast:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'q075-cast')
+    uses: ./.github/workflows/q075-cast.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+
+  q076-audit:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'q076-audit')
+    uses: ./.github/workflows/q076-audit.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+
+  q077-cast:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'q077-cast')
+    uses: ./.github/workflows/q077-cast.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+
+  q078-cast:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'q078-cast')
+    uses: ./.github/workflows/q078-cast.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}
+
+  q079-audit:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.suites), 'q079-audit')
+    uses: ./.github/workflows/q079-audit.yml
+    with:
+      mode: ${{ needs.plan.outputs.mode }}

@@ -1,39 +1,15 @@
 name: Validate machinery quests in Chromium
 on:
-  pull_request:
-    paths:
-      - 'tools/ci-scope.mjs'
-      - '.github/actions/ci-plan/**'
-      - '.github/actions/ci-record/**'
-      - 'src/**'
-      - 'data/scenario-editions/**'
-      - 'data/scenario-editions.json'
-      - 'tools/browser-machine-smoke.mjs'
-      - 'tools/browser-machine-cast-smoke.mjs'
-      - 'tools/night-soldier-art-fixtures.mjs'
-      - 'tools/funeral-art-fixtures.mjs'
-      - 'tools/hunter-art-fixtures.mjs'
-      - 'tools/god-sandals-art-fixtures.mjs'
-      - 'tools/truth-mirror-art-fixtures.mjs'
-      - 'tools/tomorrow-door-art-fixtures.mjs'
-      - 'tools/garden-art-fixtures.mjs'
-      - 'tools/last-tale-art-fixtures.mjs'
-      - 'tools/character-art-browser.mjs'
-      - 'tests/fixtures/e2-q173-before-cast.json'
-      - 'tests/fixtures/e2-q174-before-cast.json'
-      - 'tests/fixtures/e2-q175-before-cast.json'
-      - 'tests/fixtures/e2-q176-before-cast.json'
-      - 'tests/fixtures/e2-q177-before-cast.json'
-      - 'tests/fixtures/e2-q178-before-cast.json'
-      - 'tests/fixtures/e2-q179-before-cast.json'
-      - 'tests/fixtures/e2-q180-before-cast.json'
-      - '.github/workflows/machine-quests.yml'
   workflow_dispatch:
-concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  workflow_call:
+    inputs:
+      mode:
+        type: string
+        required: true
 permissions:
   contents: read
+env:
+  CI_FULL: ${{ inputs.mode == 'full' }}
 jobs:
   machine-browser:
     runs-on: ubuntu-24.04
@@ -164,7 +140,7 @@ jobs:
           path: /tmp/adv-last-tale-art-browser
           if-no-files-found: ignore
       - name: Remember successful inputs
-        if: success() && steps.ci.outputs.run == 'true' && github.event_name != 'workflow_dispatch'
+        if: success() && env.CI_FULL != 'true' && steps.ci.outputs.run == 'true' && github.event_name != 'workflow_dispatch'
         uses: ./.github/actions/ci-record
         with:
           key: ${{ steps.ci.outputs.key }}

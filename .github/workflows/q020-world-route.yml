@@ -1,25 +1,11 @@
 name: Validate q020 crown routes in Chromium
 on:
-  pull_request:
-    paths:
-      - 'src/**'
-      - 'data/**'
-      - 'authoring/editions/e2/story-q020.mjs'
-      - 'tools/build-oddland-geography.mjs'
-      - 'tools/build-q020-world-route.mjs'
-      - 'tools/preserved-world-quest.mjs'
-      - 'tools/browser-q020-world-route-smoke.mjs'
-      - 'tools/q020-world-route-fixtures.mjs'
-      - 'tools/character-art-browser.mjs'
-      - 'tools/measure-crown.mjs'
-      - 'playtests/quest-parties.json'
-      - 'tests/q020-*.mjs'
-      - 'tests/mine-world-travel.mjs'
-      - '.github/workflows/q020-world-route.yml'
   workflow_dispatch:
-concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  workflow_call:
+    inputs:
+      mode:
+        type: string
+        required: true
 permissions:
   contents: read
 jobs:

@@ -1,43 +1,18 @@
 name: Validate q112 mine rescue in Chromium
 on:
-  pull_request:
-    paths:
-      - 'src/**'
-      - 'data/**'
-      - 'authoring/editions/e2/story-q112.mjs'
-      - 'tools/build-q112-world-route.mjs'
-      - 'authoring/*story-kit.mjs'
-      - 'tools/build-scenario-editions.mjs'
-      - 'tools/build-oddland-geography.mjs'
-      - 'tools/build-companion-edition.mjs'
-      - 'tools/preserved-world-quest.mjs'
-      - 'tools/browser-q112-world-route.mjs'
-      - 'tools/world-route-browser-fixtures.mjs'
-      - 'tools/character-art-browser.mjs'
-      - 'tools/measure-world-routes.mjs'
-      - 'tools/verify-market-published.mjs'
-      - 'tools/verify-published-saves.mjs'
-      - 'tests/*world-helpers.mjs'
-      - 'tests/world-route-helpers.mjs'
-      - 'tests/q112-world-route.test.mjs'
-      - 'tests/helpers.mjs'
-      - 'playtests/quest-parties.json'
-      - '.github/workflows/q112-rescue.yml'
-  push:
-    branches: [master]
-    paths:
-      - 'data/scenario-editions/e2/q112.json'
-      - 'tools/verify-market-published.mjs'
-      - 'tools/verify-published-saves.mjs'
   workflow_dispatch:
-concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  workflow_call:
+    inputs:
+      mode:
+        type: string
+        required: true
+      live:
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
   browser:
-    if: github.event_name != 'push'
     runs-on: ubuntu-24.04
     container:
       image: mcr.microsoft.com/playwright:v1.58.2-noble
@@ -74,7 +49,7 @@ jobs:
           retention-days: 7
 
   published:
-    if: github.event_name == 'push'
+    if: inputs.live
     runs-on: ubuntu-24.04
     container:
       image: mcr.microsoft.com/playwright:v1.58.2-noble

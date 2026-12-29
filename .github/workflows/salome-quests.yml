@@ -1,60 +1,15 @@
 name: Validate Salome access and library quests in Chromium
 on:
-  pull_request:
-    paths:
-      - 'tools/ci-scope.mjs'
-      - '.github/actions/ci-plan/**'
-      - '.github/actions/ci-record/**'
-      - 'src/**'
-      - 'data/scenario-editions/**'
-      - 'data/scenario-editions.json'
-      - 'tools/browser-salome-smoke.mjs'
-      - 'tools/browser-scale-comparison-cast-smoke.mjs'
-      - 'tools/scale-comparison-art-fixtures.mjs'
-      - 'tests/fixtures/e2-q148-before-cast.json'
-      - 'tools/browser-flower-delivery-cast-smoke.mjs'
-      - 'tools/flower-delivery-art-fixtures.mjs'
-      - 'tests/fixtures/e2-q147-before-cast.json'
-      - 'tools/browser-final-chapter-cast-smoke.mjs'
-      - 'tools/final-chapter-art-fixtures.mjs'
-      - 'tests/fixtures/e2-q050-before-cast.json'
-      - 'tools/browser-bookmark-cast-smoke.mjs'
-      - 'tools/bookmark-art-fixtures.mjs'
-      - 'tests/fixtures/e2-q049-before-cast.json'
-      - 'tools/browser-proofreader-cast-smoke.mjs'
-      - 'tools/proofreader-art-fixtures.mjs'
-      - 'tests/fixtures/e2-q048-before-cast.json'
-      - 'tools/browser-war-page-cast-smoke.mjs'
-      - 'tools/war-page-art-fixtures.mjs'
-      - 'tests/fixtures/e2-q047-before-cast.json'
-      - 'tools/browser-index-cast-smoke.mjs'
-      - 'tools/index-art-fixtures.mjs'
-      - 'tests/fixtures/e2-q046-before-cast.json'
-      - 'tools/browser-inheritance-cast-smoke.mjs'
-      - 'tools/inheritance-art-fixtures.mjs'
-      - 'tests/fixtures/e2-q045-before-cast.json'
-      - 'tools/browser-obituary-cast-smoke.mjs'
-      - 'tools/obituary-art-fixtures.mjs'
-      - 'tests/fixtures/e2-q044-before-cast.json'
-      - 'tools/browser-ink-fire-cast-smoke.mjs'
-      - 'tools/ink-fire-art-fixtures.mjs'
-      - 'tools/browser-hourglass-cast-smoke.mjs'
-      - 'tools/hourglass-art-fixtures.mjs'
-      - 'tests/fixtures/e2-q042-before-cast.json'
-      - 'tools/browser-borrower-cast-smoke.mjs'
-      - 'tools/borrower-art-fixtures.mjs'
-      - 'tests/fixtures/e2-q041-before-cast.json'
-      - 'tools/character-art-browser.mjs'
-      - 'tools/browser-settlement-checkpoint.mjs'
-      - 'assets/images/locations/**'
-      - 'data/assets.json'
-      - '.github/workflows/salome-quests.yml'
   workflow_dispatch:
-concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  workflow_call:
+    inputs:
+      mode:
+        type: string
+        required: true
 permissions:
   contents: read
+env:
+  CI_FULL: ${{ inputs.mode == 'full' }}
 jobs:
   salome-browser:
     runs-on: ubuntu-24.04
@@ -215,7 +170,7 @@ jobs:
           if-no-files-found: error
           retention-days: 7
       - name: Remember successful inputs
-        if: success() && steps.ci.outputs.run == 'true' && github.event_name != 'workflow_dispatch'
+        if: success() && env.CI_FULL != 'true' && steps.ci.outputs.run == 'true' && github.event_name != 'workflow_dispatch'
         uses: ./.github/actions/ci-record
         with:
           key: ${{ steps.ci.outputs.key }}

@@ -1,22 +1,11 @@
 name: Validate q005 drainage routes in Chromium
 on:
-  pull_request:
-    paths:
-      - 'src/**'
-      - 'data/**'
-      - 'authoring/editions/e2/story-q005.mjs'
-      - 'tools/build-q005-world-route.mjs'
-      - 'tools/browser-q005-world-route-smoke.mjs'
-      - 'tools/q005-world-route-fixtures.mjs'
-      - 'tools/character-art-browser.mjs'
-      - 'tests/q005-*.mjs'
-      - 'tests/fixtures/e2-q005-before-world.json'
-      - 'assets/images/**'
-      - '.github/workflows/q005-world-route.yml'
   workflow_dispatch:
-concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  workflow_call:
+    inputs:
+      mode:
+        type: string
+        required: true
 permissions:
   contents: read
 jobs:

@@ -1,48 +1,17 @@
 name: Validate q101–q110 canal quarter routes in Chromium
 on:
-  pull_request:
-    paths:
-      - 'src/**'
-      - 'data/**'
-      - 'authoring/editions/e2/story-q10[1-9].mjs'
-      - 'authoring/editions/e2/story-q110.mjs'
-      - 'authoring/editions/e2/canal-quarter.mjs'
-      - 'authoring/editions/e2/facility-quest.mjs'
-      - 'authoring/*story-kit.mjs'
-      - 'tools/build-scenario-editions.mjs'
-      - 'tools/build-canal-world-routes.mjs'
-      - 'tools/build-companion-edition.mjs'
-      - 'tools/preserved-world-quest.mjs'
-      - 'tools/browser-canal-world-routes.mjs'
-      - 'tools/world-route-browser-fixtures.mjs'
-      - 'tools/character-art-browser.mjs'
-      - 'tools/measure-world-routes.mjs'
-      - 'tests/world-route-helpers.mjs'
-      - 'tests/abyss-world-helpers.mjs'
-      - 'tools/build-oddland-geography.mjs'
-      - 'playtests/quest-parties.json'
-      - 'tests/canal-world-*.mjs'
-      - 'tests/q106-world-route.test.mjs'
-      - 'tests/q107-world-route.test.mjs'
-      - 'tests/q108-world-route.test.mjs'
-      - 'tests/q109-world-route.test.mjs'
-      - 'tests/q110-world-route.test.mjs'
-      - 'authoring/editions/e2/hikarigaeri-districts.mjs'
-      - 'tools/verify-published-saves.mjs'
-      - 'tools/verify-market-published.mjs'
-      - 'tests/helpers.mjs'
-      - '.github/workflows/canal-world-routes.yml'
-  push:
-    branches: [master]
-    paths:
-      - 'data/scenario-editions/e2/q10[1-9].json'
-      - 'data/scenario-editions/e2/q110.json'
-      - 'tools/verify-published-saves.mjs'
-      - 'tools/verify-market-published.mjs'
   workflow_dispatch:
-concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  workflow_call:
+    inputs:
+      mode:
+        type: string
+        required: true
+      targets:
+        type: string
+        default: '["q101","q102","q103","q104","q105","q106","q107","q108","q109","q110"]'
+      live:
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -50,8 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        quest: [q101, q102, q103, q104, q105, q106, q107, q108, q109, q110]
-    if: github.event_name != 'push'
+        quest: ${{ fromJSON(inputs.targets || '["q101","q102","q103","q104","q105","q106","q107","q108","q109","q110"]') }}
     runs-on: ubuntu-24.04
     container:
       image: mcr.microsoft.com/playwright:v1.58.2-noble
@@ -88,7 +56,7 @@ jobs:
           retention-days: 7
 
   published:
-    if: github.event_name == 'push'
+    if: inputs.live
     runs-on: ubuntu-24.04
     container:
       image: mcr.microsoft.com/playwright:v1.58.2-noble
