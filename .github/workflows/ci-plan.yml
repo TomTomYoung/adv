@@ -1,0 +1,37 @@
+name: Select affected checks
+on:
+  workflow_call:
+    outputs:
+      suites:
+        value: ${{ jobs.select.outputs.suites }}
+      mode:
+        value: ${{ jobs.select.outputs.mode }}
+      tests:
+        value: ${{ jobs.select.outputs.tests }}
+      checks:
+        value: ${{ jobs.select.outputs.checks }}
+permissions:
+  contents: read
+jobs:
+  select:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    outputs:
+      suites: ${{ steps.plan.outputs.suites }}
+      mode: ${{ steps.plan.outputs.mode }}
+      tests: ${{ steps.plan.outputs.tests }}
+      checks: ${{ steps.plan.outputs.checks }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/ci-*.mjs
+            /tools/ci-suites.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - id: plan
+        run: node tools/ci-select.mjs plan
