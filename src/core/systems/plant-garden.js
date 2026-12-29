@@ -15,7 +15,9 @@ function tick(ctx){
     // A barrier waits one step instead of growing through the party's current cell.
     if(plant.age+1>=species.growth&&(plot.terrain[species.terrain]??[]).some?.(p=>p.tile==='#'&&sameCell(p,ctx.state.location)))continue;
     const v=ctx.movement&&sourceOf(ctx.state,35);
-    const light=v&&lightSources(ctx.data,ctx.state).find(l=>l.id===(v.id===1?'portable':'lamp-'+v.id));
+    const light=v&&lightSources(ctx.data,ctx.state).find(l=>v.map
+      ?l.id.startsWith('site_')&&l.x===v.x&&l.y===v.y
+      :l.id===(v.id===1?'portable':'lamp-'+v.id));
     const twice=light&&plot.map===ctx.state.location.map&&Math.hypot(light.x-plot.x,light.y-plot.y)<=light.radius&&lightReaches(ctx.data.maps[plot.map].tiles,{},light,plot.x,plot.y);
     if(twice&&plant.age+2>=species.growth&&(plot.terrain[species.terrain]??[]).some?.(p=>p.tile==='#'&&sameCell(p,ctx.state.location))){plant.age=species.growth-1;continue;}
     plant.age=Math.min(species.growth,plant.age+(twice?2:1));if(plant.age===species.growth)ctx.engine.notify(`${plot.name}の${species.name}が生長しました。`);

@@ -60,7 +60,7 @@ export function consumeFuel(v,p,seen,capacity){
 export function lightShape(d,s,v,radius,loc=s.location){
   const n=v.flame?.oil;
   const offset=({21:1,23:-1,30:2,41:3,42:-1})[n]??([17,28].includes(n)&&underwater(d,s,loc)?(n===17?-1:2):0);
-  return {radius:Math.max(1,radius+offset),intensity:8,...(v.flame?.origin==='relic_lamp_2'?{onlyFront:delta[loc.facing]??delta.north}:{}),...(n===4?{beam:delta[loc.facing]??delta.north}:{}),...(n===11?{centerBoost:2}:{})};
+  return {radius:Math.max(1,radius+offset-(v.flame?.origin==='site_25'?1:0)),intensity:8,...(v.flame?.origin==='relic_lamp_2'?{onlyFront:delta[loc.facing]??delta.north}:{}),...(n===4?{beam:delta[loc.facing]??delta.north}:{}),...(n===11?{centerBoost:2}:{})};
 }
 export const insect=id=>/oil_beetle|moth|candle_bee|nectar_bee|mantis|silverfish/.test(id);
 export const animal=id=>/rat|soot_ball|torch_thief|beaver|drill_mole|moon_wolf/.test(id);
@@ -70,13 +70,14 @@ export function encounterModifier(s){
 }
 export function oilPool(d,s,pool,fallback){
   const ids=oilsNow(s);
-  if(![2,6,14,17,19,45].some(n=>ids.has(n)))return pool;
+  const nectar=siteFire(s,24);
+  if(!nectar&&![2,6,14,17,19,45].some(n=>ids.has(n)))return pool;
   const down=s.members.some(id=>s.actors[id].hp<=0);
   return (pool?.length?pool:[{encounter:fallback,weight:1}]).map(row=>{
     const enemies=d.encounters[row.encounter]?.enemies??[];
     let weight=row.weight;
     if(ids.has(2)&&enemies.some(id=>d.enemies[id]?.name.includes('煤ネズミ')))weight*=3;
-    if(enemies.some(insect))weight*=ids.has(45)?0:ids.has(6)?.25:1;
+    if(enemies.some(insect))weight*=(nectar?2:1)*(ids.has(45)?0:ids.has(6)?.25:1);
     if(enemies.some(animal))weight*=(ids.has(14)?2:1)*(ids.has(19)?down?2:.5:1);
     if(ids.has(17)&&enemies.some(id=>/crocodile|anchor_squid/.test(id)))weight*=3;
     return {...row,weight};
@@ -87,6 +88,7 @@ export function walkFire(s,from){
   run.revisited=!!run.visits?.[point];
   (run.visits??={})[point]=true;
   delete run.shadow;
+  run.footprint=at(s,'region_10_f1',8,3)&&from.map===s.location.map&&from.x===9&&from.y===3;
   if(hasLamp(s,1)){
     const knots=run.knots??={};
     knots[point]??={...s.location,from:{...from}};
@@ -105,6 +107,7 @@ export function walkFire(s,from){
 export function onArrival(s,from){
   const run=kit(s).trip,p=s.location;
   (run.visits??={})[current(s)]=true;
+  delete run.footprint;
   if(!from||from.map!==p.map)run.entry={...p};
   if(from?.map==='region_3_f8'&&p.map==='region_3_f6'&&from.x===3&&from.y===3)kit(s).flags.vine=true;
 }
@@ -123,6 +126,10 @@ export function mirrorForecast(d,s,map,pool){
   return pool.at(-1).encounter;
 }
 
+export function saltiest(s){
+  return s.members.flatMap(id=>Object.values(s.gear.equipped[id]??{}))
+    .map(id=>s.gear.items[id]).filter(v=>v?.salt>0).sort((a,b)=>b.salt-a.salt)[0];
+}
 export const siteFire=(s,n)=>currentFires(s).find(l=>l.flame?.origin==='site_'+n);
 export function siteStats(s,id,stats){
   if(!s.members.includes(id)||!s.location)return stats;

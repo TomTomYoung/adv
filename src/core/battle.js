@@ -1,4 +1,4 @@
-import {choirHeal,beginFireBattle,fireEnemyStats,hitBonus,adjustParts,healingBonus,fireGuard,libraryUse} from './fire-battle.js';
+import {missStar,breathe,choirHeal,beginFireBattle,fireEnemyStats,hitBonus,adjustParts,healingBonus,fireGuard,libraryUse} from './fire-battle.js';
 import {recordVictory} from './oil-sources.js';
 import {kit,current,siteFire} from './flame.js';
 import {publishLamps} from './personal-lights.js';
@@ -298,13 +298,16 @@ function applySkillEffects(engine,source,target,skill,skillId,enemySource,itemId
     if(abilityCategory(skillId)==='magic'&&skill.effects.some(e=>effectHasElement(e,concealment.dispelMagicElement))){
       removeStatus(target,concealment.id);b.log.push(targetName+'の煙幕が風で吹き払われた。');
     }else{
+      missStar(s,source,target,skillId);
       if(feedback)feedback.missed=true;if(series)series.didHit=false;
       b.log.push(targetName+'は煙幕に隠れ、'+skill.name+'をかわした。');return 0;
     }
   }
   const accuracy=offensive&&checkAccuracy?(series?.snapshot?.accuracy??buffAccuracy(engine.data,s.battle,source,statusAccuracy(engine.data,s,source))):1;
   const chanceToHit=offensive&&checkAccuracy?Math.min(1,Math.max(0,familyAccuracy(engine,source,target,accuracy)+hitBonus(s,source,target))):accuracy;
-  if(chanceToHit<1&&engine.random()>=chanceToHit){if(series)series.didHit=false;if(feedback)feedback.missed=true;(b?.log??s.log).push(`${source.name??engine.data.actors[source.id]?.name}の${skill.name}は${targetName}に当たらなかった。`);return 0;}
+  if(chanceToHit<1&&engine.random()>=chanceToHit){
+    missStar(s,source,target,skillId);
+    if(series)series.didHit=false;if(feedback)feedback.missed=true;(b?.log??s.log).push(`${source.name??engine.data.actors[source.id]?.name}の${skill.name}は${targetName}に当たらなかった。`);return 0;}
   if (offensive && hasActiveStatus(engine.data,s,target,'aegis_ward') && isProjectile(engine.data,source,skill,skillId)) {
     removeStatus(target,'aegis_ward');
     if (feedback) { feedback.guarded=true; feedback.blocked=true; feedback.wardAbsorbed=true; }
@@ -683,7 +686,7 @@ function useSkill(engine,source,targets,skill,skillId,enemySource=false,itemId=n
   const habitImpacts=[];
   const hit=(target,context)=>{
     const result={...describeTarget(engine,unitKey(target)),hpBefore:target.hp,mpBefore:target.mp};
-    if(blank){blank=false;result.hpAfter=target.hp;result.mpAfter=target.mp;result.hit=false;result.missed=true;return result;}
+    if(blank){missStar(engine.state,source,target,skillId);blank=false;result.hpAfter=target.hp;result.mpAfter=target.mp;result.hit=false;result.missed=true;return result;}
     const opensPlate=gateAttack && closedGate(engine,target);
     const statuses=[...target.statuses];
     const damage=applySkill(engine,source,target,skill,skillId,enemySource,itemId,skillId!=='soot_beetle_dust',context,physicalPower,result,habitImpacts,trapAction);
@@ -1105,6 +1108,7 @@ function finishRound(engine){
   if(s.members.every(id=>!battleAlive(engine.state,s.actors[id]))){endBattle(engine,'lose');return;}
   if(b.traps)settleTrapDeaths(engine);
   for(const unit of [...s.members.map(id=>s.actors[id]),...b.enemies])if(battleAlive(s,unit)){tickStatuses(engine.data,s,unit,'turns',poisonTicked.has(unit)?null:'poison');recoverStatuses(engine,unit);}
+  breathe(engine);
   tickBuffs(b,engine.data);b.acted=[];for(const id of [...b.guards])clearGuard(b,s.actors[id]);b.turnQueue=null;b.turnIndex=0;b.round++;if(b.shadowThrough!==undefined&&b.round>b.shadowThrough){delete b.shadowThrough;updateBattleLight(engine);}else if(b.shadePending)updateBattleLight(engine);b.log=b.log.slice(-30);
   if(b.familyField)settleSkeletonCrown(engine);
   for(const enemy of b.enemies)if(feigning(enemy)&&enemy.reviveRound<=b.round)reviveBones(engine,enemy);
