@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {guideCatalog, matchesText} from '../src/application/guide-catalog.js';
-import {loadGuide} from '../src/application/labyrinth-guide.js';
+import {loadGuide, guideActor, gearStages} from '../src/application/labyrinth-guide.js';
 import {classBattleThresholds} from '../src/core/skill-progression.js';
 import {lessonPrice} from '../src/core/expedition.js';
 
@@ -100,4 +100,11 @@ test('Every exchange choice matches a ticket weapon and lists all four first vic
   assert.equal(bosses.length,4);
   for (const w of eligible) assert.equal(w.paths.find(p=>p.kind==='ticket').links.length,bosses.length);
   assert.ok(matchesText(arms.exp_t2_sword,'引換券 水門獣 大剪定虫'));
+});
+
+test('All actor cards and equipment presets can be opened from the guide outside a dungeon',()=>{
+  for (const mode of Object.keys(gearStages)) for (const [id,actor] of Object.entries(data.actors)) {
+    const preview=guideActor(data,id,actor.initialJob,1,mode,1);
+    assert.ok(Number.isFinite(preview.stats.str),id+' '+mode);
+  }
 });

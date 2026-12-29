@@ -129,7 +129,8 @@ export function guideActor(data, id, job, level, mode, trainingLevel = 1) {
   const battles=thresholds[index];
   // Character growth and class training are independent simulation inputs.
   const actor = {id, level, job, growthHistory: {[job]: level - 1}, classBattles:{[job]:battles}, equipment: {}, statuses: []};
-  const state = {actors: {[id]: actor}};
+  // The guide previews one actor outside any dungeon or active fire site.
+  const state = {actors: {[id]: actor}, members: [id], location: null};
   const base = actorStats(data, state, id, false);
   actor.equipment = gear.equipment;
   const stats = actorStats(data, state, id, false);
