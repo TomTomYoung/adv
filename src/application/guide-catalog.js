@@ -152,6 +152,12 @@ function skillRow(data, id, spec, field, actors, unlocked, loans, enemyIds, weap
   return {id,name:spec.name,spec,kind,effect,costs,target:scope(data,id,spec,field),paths,people,jobs,gear,requires,usage,monsters,advancement,search};
 }
 
+// Each of the four first victories grants one ticket. The equipment shop
+// exchange is a scripted choice, separate from the sale and recipe tables.
+const ticketBosses=[
+  ['篝火の迷宮','kagaribi_altar_keeper'],['灯守の地下水道','waterway_sluice_beast'],
+  ['塩哭きの廃坑','mine_shellbreaker'],['根喰みの地下庭園','garden_great_pruner']
+];
 function weaponRows(data) {
   const offers=data.shops.goods;
   return ids(data.items,w=>w.slot==='weapon').map(id=>{
@@ -172,6 +178,12 @@ function weaponRows(data) {
       if (condition.left?.ref==='expedition.camps.kagaribi_crossroads.supply') return ['「帰らない灯番」を終え、篝火の迷宮3Fの配油分岐室、4F「交差路の補給営」の順に給油設備を修理。修理には1か所につきロープ1本が必要。'];
       return [sale.requirement];
     };
+    if (id.startsWith('exp_t2_')) {
+      add('ticket',data.items.exp_t2_ticket.name+'　1枚',
+        ['下記の迷宮の10Fで、主を初めて倒すと各1枚もらえる。',
+         '灯帰りの武器・防具屋で「第2段階の武器を引き換える」を選び、9種から1本を受け取る。お金と材料は不要。'],
+        ticketBosses.map(([place,boss])=>linked(place+'・'+data.enemies[boss].name,'monsters',boss)));
+    }
     if (sale) add('shop','購入　'+sale.price+'G',['灯帰りの武器・防具屋。価格は割引前。',...gate(sale.condition)]);
     if (recipe) {
       const parts=Object.entries(recipe.materials).map(([key,n])=>{
@@ -179,7 +191,7 @@ function weaponRows(data) {
         return data.items[key].name+' × '+n+(goods?'（店頭単価 '+goods.price+'G）':'');
       });
       const same=JSON.stringify(sale?.condition)===JSON.stringify(recipe.condition);
-      add('craft','製作　工賃'+recipe.price+'G',[same?'購入と同じ条件で製法を入手。武器・防具屋で何度でも製作できる。':recipe.requirement,...parts]);
+      add('craft','製作　工賃'+recipe.price+'G',[same?'購入と同じ条件で製法を入手。武器・防具屋で品名を開き「1個製作」を選ぶ。何度でも製作できる。':recipe.requirement,...parts,'工賃は通常価格。エンの炉に火を入れると次の1本は15G引き。']);
     }
     if (drops.length) add('drop','魔物の宝箱（基本確率）',[],drops.map(k=>linked(data.enemies[k].name+' '+percent(data.enemies[k].drop.chance),'monsters',k)));
     const search=normalize([item.name,id,typeName(type),...stats,...jobs.map(k=>data.jobs[k].name),

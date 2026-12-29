@@ -113,7 +113,9 @@ try{
   assert.deepEqual(await page.evaluate(()=>g.state.expedition.workshop.claims),['mine_hoist']);await finishText(page);
   await page.evaluate(()=>{g.returnTown();g.dispatch({type:'location.move',id:g.data.expedition.equipmentShopLocation});g.state.gold=1000;g.give('machine_part',4);g.give('soft_fiber',4);refreshView();view.tab='shop';view.shopItem='exp_t2_sword';show();});
   const workshopBefore=await page.evaluate(()=>({gold:g.state.gold,oil:g.state.expedition.reserve+g.state.expedition.lamp.fuel+(g.state.inventory.torch??0)*90,count:g.state.inventory.exp_t2_sword}));
-  await page.getByRole('button',{name:'水切り剣を1個製作',exact:true}).click();
+  const swordDetails=page.locator('.shop-details[data-scroll="shop:details:exp_t2_sword"]');
+  await swordDetails.getByRole('heading',{name:'水切り剣',exact:true}).waitFor();
+  await swordDetails.getByRole('button',{name:'1個製作',exact:true}).click();
   assert.equal(await page.evaluate(()=>g.state.gold),workshopBefore.gold-170);assert.equal(await page.evaluate(()=>g.state.inventory.exp_t2_sword),workshopBefore.count+1);
   await page.screenshot({path:path.join(output,`workshop-${layout}-${width}.png`)});
   await page.getByRole('button',{name:layout==='scene'?'閉じる':'町・施設',exact:true}).click();

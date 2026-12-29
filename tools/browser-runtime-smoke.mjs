@@ -117,12 +117,40 @@ try{
   await guide.locator('#allies').waitFor();
   const guideNav=guide.getByRole('navigation',{name:'図鑑のページ'});
   assert.deepEqual(await guideNav.getByRole('link').allTextContents(), [
-    'キャラ図鑑','魔物図鑑','魔物編成','クラス図鑑','罠表','薬表','効果表','状態異常表','魔物の習性表','戦闘方式別の一覧','クラシック専用表','フロントライン専用表'
+    'キャラ図鑑','魔物図鑑','魔物編成','クラス図鑑','武器図鑑','スキル図鑑','罠表','薬表','効果表','状態異常表','魔物の習性表','戦闘方式別の一覧','クラシック専用表','フロントライン専用表'
   ]);
   for(const [name,mode] of [['クラシック専用表','classic'],['フロントライン専用表','frontline']]){
     const link=guideNav.getByRole('link',{name,exact:true});
     assert.equal(await link.getAttribute('href'),'doc/battle/BATTLE_RULESETS.html?mode='+mode);
   }
+  // Check both indexes in the same mobile tab as the game's 迷宮図鑑 button.
+  await guideNav.getByRole('link',{name:'武器図鑑',exact:true}).click();
+  const armGuide=guide.locator('#weapons'), skillGuide=guide.locator('#skills');
+  await armGuide.getByRole('combobox',{name:'入手方法'}).selectOption({label:'引換券'});
+  assert.equal(await armGuide.locator('.folio').count(),9);
+  await armGuide.getByRole('searchbox').fill('水切り剣');
+  const waterCard=armGuide.locator('.folio');
+  await waterCard.click();
+  await armGuide.getByRole('heading',{name:'入手方法'}).waitFor();
+  assert.match(await armGuide.innerText(),/第2段階の武器引換券/);
+  assert.match(await armGuide.innerText(),/工賃170G/);
+  assert.equal(await guide.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+  await armGuide.getByRole('link',{name:'水門の魔法剣',exact:true}).click();
+  await skillGuide.getByRole('heading',{name:'習得条件'}).waitFor();
+  assert.match(await skillGuide.innerText(),/魔法剣士.*水切り剣.*20回/);
+  assert.equal(await guide.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+  await skillGuide.getByRole('link',{name:'水切り剣',exact:true}).click();
+  await armGuide.getByRole('link',{name:/武器一覧に戻る/}).click();
+  await waterCard.waitFor();
+  assert.equal(await armGuide.getByRole('searchbox').inputValue(),'水切り剣');
+  assert.equal(await waterCard.evaluate(el=>document.activeElement===el),true);
+  await guideNav.getByRole('link',{name:'スキル図鑑',exact:true}).click();
+  await skillGuide.getByRole('combobox',{name:'習得方法'}).selectOption({label:'閃き'});
+  await skillGuide.locator('.folio').filter({hasText:'閃光斬り'}).click();
+  await skillGuide.getByRole('heading',{name:'習得条件'}).waitFor();
+  assert.match(await skillGuide.innerText(),/15回.*4%/);
+  await guide.screenshot({path:path.join(output,'mobile-skill-guide.png')});
+  checks.push('Mobile weapon acquisition, skill learning, filters and focus restoration');
   await guideNav.getByRole('link',{name:'クラス図鑑'}).click();
   await guide.locator('#class-grid').getByRole('link',{name:'盗賊',exact:true}).click();
   const gearTable=guide.getByRole('table',{name:'装備品の性能表'});
